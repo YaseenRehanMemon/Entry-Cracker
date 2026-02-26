@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { prisma } from "@/lib/db";
 import Card from "@/components/ui/Card";
 import ProgressBar from "@/components/ui/ProgressBar";
