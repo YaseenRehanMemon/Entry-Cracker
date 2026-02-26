@@ -1,10 +1,16 @@
 export const dynamic = "force-dynamic";
 
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 
 export default async function AdminContentPage() {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id) redirect("/login");
+  if (session.user.role !== "ADMIN") redirect("/dashboard");
   const books = await prisma.book.findMany({
     include: {
       subject: { include: { exam: true } },
