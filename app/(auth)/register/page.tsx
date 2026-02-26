@@ -51,10 +51,9 @@ export default function RegisterPage() {
       setLoading(false);
 
       if (result?.error) {
-        router.push("/login");
+        window.location.href = "/login";
       } else {
-        router.push("/dashboard");
-        router.refresh();
+        window.location.href = "/dashboard";
       }
     } catch {
       setError("Something went wrong");
