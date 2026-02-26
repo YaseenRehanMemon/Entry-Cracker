@@ -1,0 +1,119 @@
+import { prisma } from "@/lib/db";
+import Card from "@/components/ui/Card";
+import ProgressBar from "@/components/ui/ProgressBar";
+
+export default async function AdminStatsPage() {
+  const [users, questions, attempts, correct, topUsers, topChapters] = await Promise.all([
+    prisma.user.count(),
+    prisma.question.count(),
+    prisma.userAttempt.count(),
+    prisma.userAttempt.count({ where: { isCorrect: true } }),
+    prisma.user.findMany({
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        _count: { select: { attempts: true } },
+      },
+      orderBy: { attempts: { _count: "desc" } },
+      take: 10,
+    }),
+    prisma.userAttempt.groupBy({
+      by: ["questionId"],
+      _count: true,
+      orderBy: { _count: { questionId: "desc" } },
+      take: 10,
+    }),
+  ]);
+
+  const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
+
+  // Difficulty breakdown
+  const [easy, medium, hard] = await Promise.all([
+    prisma.userAttempt.count({ where: { question: { difficulty: "EASY" }, isCorrect: true } }),
+    prisma.userAttempt.count({ where: { question: { difficulty: "MEDIUM" }, isCorrect: true } }),
+    prisma.userAttempt.count({ where: { question: { difficulty: "HARD" }, isCorrect: true } }),
+  ]);
+  const [easyTotal, mediumTotal, hardTotal] = await Promise.all([
+    prisma.userAttempt.count({ where: { question: { difficulty: "EASY" } } }),
+    prisma.userAttempt.count({ where: { question: { difficulty: "MEDIUM" } } }),
+    prisma.userAttempt.count({ where: { question: { difficulty: "HARD" } } }),
+  ]);
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-h1 text-text-primary">Platform Stats</h1>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {[
+          { label: "Total Users", value: users },
+          { label: "Total Questions", value: questions.toLocaleString() },
+          { label: "Total Attempts", value: attempts.toLocaleString() },
+          { label: "Avg Accuracy", value: `${accuracy}%` },
+        ].map((s) => (
+          <Card key={s.label} compact>
+            <p className="text-h2 text-text-primary">{s.value}</p>
+            <p className="text-caption text-text-tertiary">{s.label}</p>
+          </Card>
+        ))}
+      </div>
+
+      {/* Difficulty */}
+      <div>
+        <h2 className="text-h3 text-text-primary mb-3">Accuracy by Difficulty</h2>
+        <Card>
+          <div className="space-y-4">
+            {[
+              { label: "Easy", correct: easy, total: easyTotal },
+              { label: "Medium", correct: medium, total: mediumTotal },
+              { label: "Hard", correct: hard, total: hardTotal },
+            ].map((d) => {
+              const acc = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+              return (
+                <div key={d.label}>
+                  <div className="flex justify-between mb-1.5">
+                    <span className="text-body text-text-primary">{d.label}</span>
+                    <span className="text-body-sm text-text-secondary">{acc}% ({d.total})</span>
+                  </div>
+                  <ProgressBar
+                    value={acc}
+                    color={acc >= 70 ? "success" : acc >= 50 ? "warning" : "error"}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+      </div>
+
+      {/* Most Active Users */}
+      <div>
+        <h2 className="text-h3 text-text-primary mb-3">Most Active Users</h2>
+        <div className="bg-surface-secondary border border-border-default rounded-[12px] overflow-hidden">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border-default bg-surface-tertiary">
+                <th className="text-left px-4 py-2 text-caption text-text-tertiary font-medium">#</th>
+                <th className="text-left px-4 py-2 text-caption text-text-tertiary font-medium">Name</th>
+                <th className="text-left px-4 py-2 text-caption text-text-tertiary font-medium">Email</th>
+                <th className="text-right px-4 py-2 text-caption text-text-tertiary font-medium">Attempts</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-default">
+              {topUsers.map((u, i) => (
+                <tr key={u.id}>
+                  <td className="px-4 py-2.5 text-body-sm text-text-tertiary">{i + 1}</td>
+                  <td className="px-4 py-2.5 text-body text-text-primary">{u.name}</td>
+                  <td className="px-4 py-2.5 text-body text-text-secondary">{u.email}</td>
+                  <td className="px-4 py-2.5 text-body-sm text-text-tertiary text-right">
+                    {u._count.attempts}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
