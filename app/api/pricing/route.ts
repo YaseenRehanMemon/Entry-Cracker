@@ -1,0 +1,65 @@
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { BUNDLE_TYPES, BANK_DETAILS } from "@/lib/constants";
+import { getUserAccessibleBookIds } from "@/lib/access";
+
+export async function GET() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const userId = session.user.id;
+    const role = session.user.role;
+
+    const [books, accessibleIds, pendingPurchases] = await Promise.all([
+      prisma.book.findMany({
+        where: { price: { gt: 0 } },
+        include: {
+          subject: { include: { exam: true } },
+        },
+        orderBy: { name: "asc" },
+      }),
+      getUserAccessibleBookIds(userId, role),
+      prisma.purchase.findMany({
+        where: { userId, status: "PENDING" },
+        select: { bookId: true, bundleType: true },
+      }),
+    ]);
+
+    const pendingBookIds = new Set(pendingPurchases.filter((p) => p.bookId).map((p) => p.bookId!));
+    const pendingBundles = new Set(pendingPurchases.filter((p) => p.bundleType).map((p) => p.bundleType!));
+
+    const bookList = books.map((b) => ({
+      id: b.id,
+      name: b.name,
+      price: b.price,
+      subject: b.subject.name,
+      exam: b.subject.exam.name,
+      examSlug: b.subject.exam.slug,
+      owned: accessibleIds.has(b.id),
+      pending: pendingBookIds.has(b.id),
+    }));
+
+    const bundles = Object.values(BUNDLE_TYPES).map((bundle) => ({
+      ...bundle,
+      owned: role === "ADMIN" || (
+        bundle.examSlug
+          ? bookList.filter((b) => b.examSlug === bundle.examSlug).every((b) => b.owned)
+          : bookList.every((b) => b.owned)
+      ),
+      pending: pendingBundles.has(bundle.id),
+    }));
+
+    return NextResponse.json({
+      books: bookList,
+      bundles,
+      bankDetails: BANK_DETAILS,
+    });
+  } catch {
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+  }
+}

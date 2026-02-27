@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { hasBookAccess } from "@/lib/access";
 
 export async function GET(
   request: Request,
@@ -17,12 +18,10 @@ export async function GET(
 
     const chapter = await prisma.chapter.findUnique({
       where: { id: chapterId },
-      include: {
-        book: {
-          include: {
-            userAccess: { where: { userId: session.user.id } },
-          },
-        },
+      select: {
+        id: true,
+        isFreeDemo: true,
+        bookId: true,
       },
     });
 
@@ -30,12 +29,11 @@ export async function GET(
       return NextResponse.json({ error: "Chapter not found" }, { status: 404 });
     }
 
-    const hasAccess =
-      session.user.role === "ADMIN" ||
+    const canAccess =
       chapter.isFreeDemo ||
-      chapter.book.userAccess.length > 0;
+      (await hasBookAccess(session.user.id, session.user.role, chapter.bookId));
 
-    if (!hasAccess) {
+    if (!canAccess) {
       return NextResponse.json({ error: "Access denied" }, { status: 403 });
     }
 

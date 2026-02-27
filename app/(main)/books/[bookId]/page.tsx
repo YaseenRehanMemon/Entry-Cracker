@@ -5,6 +5,7 @@ import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import ChapterGrid from "@/components/book/ChapterGrid";
+import { hasBookAccess as checkBookAccess } from "@/lib/access";
 
 export default async function BookDetailPage({
   params,
@@ -16,7 +17,6 @@ export default async function BookDetailPage({
 
   const { bookId } = await params;
   const userId = session.user.id;
-  const isAdmin = session.user.role === "ADMIN";
 
   const book = await prisma.book.findUnique({
     where: { id: bookId },
@@ -26,13 +26,12 @@ export default async function BookDetailPage({
         orderBy: { sortOrder: "asc" },
         include: { _count: { select: { questions: true } } },
       },
-      userAccess: { where: { userId }, select: { id: true } },
     },
   });
 
   if (!book) notFound();
 
-  const hasBookAccess = isAdmin || book.userAccess.length > 0;
+  const hasBookAccessResult = await checkBookAccess(userId, session.user.role, bookId);
 
   // Get per-chapter attempt stats
   const chapterAttempts = await prisma.userAttempt.findMany({
@@ -96,6 +95,24 @@ export default async function BookDetailPage({
         ))}
       </div>
 
+      {/* Upsell banner for locked books */}
+      {!hasBookAccessResult && book.price > 0 && (
+        <Link
+          href="/pricing"
+          className="block p-4 rounded-lg bg-accent-subtle border border-accent/20 hover:border-accent/40 transition-colors"
+        >
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-body font-semibold text-accent">Unlock this book</p>
+              <p className="text-body-sm text-text-secondary mt-0.5">
+                Get full access to all chapters for Rs. {book.price.toLocaleString()}
+              </p>
+            </div>
+            <span className="text-h3 font-bold text-accent">Rs. {book.price.toLocaleString()}</span>
+          </div>
+        </Link>
+      )}
+
       {/* Chapters */}
       <div>
         <h2 className="text-h3 text-text-primary mb-3">
@@ -105,7 +122,7 @@ export default async function BookDetailPage({
           bookId={bookId}
           chapters={book.chapters.map((ch, i) => {
             const stats = chapterStats.get(ch.id);
-            const canAccess = hasBookAccess || ch.isFreeDemo;
+            const canAccess = hasBookAccessResult || ch.isFreeDemo;
             const solved = stats?.solved.size || 0;
             const accuracy = stats && stats.total > 0
               ? Math.round((stats.correct / stats.total) * 100) : null;

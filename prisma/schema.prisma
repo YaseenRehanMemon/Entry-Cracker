@@ -14,11 +14,17 @@ model User {
   hashedPassword String
   role           String           @default("USER")
   isActive       Boolean          @default(true)
+  phone          String?
+  academicGoals  String[]         @default([])
+  notifyWeekly   Boolean          @default(true)
+  notifyNewBooks Boolean          @default(true)
+  notifyReminder Boolean          @default(true)
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
   bookAccess     UserBookAccess[]
   attempts       UserAttempt[]
   testSessions   TestSession[]
+  purchases      Purchase[]
 }
 
 model Exam {
@@ -45,10 +51,12 @@ model Book {
   slug        String           @unique
   description String?
   coverColor  String           @default("#1152d4")
+  price       Int              @default(0)
   subjectId   String
   subject     Subject          @relation(fields: [subjectId], references: [id])
   chapters    Chapter[]
   userAccess  UserBookAccess[]
+  purchases   Purchase[]
 }
 
 model Chapter {
@@ -173,4 +181,24 @@ model TestAnswer {
   question       Question    @relation(fields: [questionId], references: [id])
 
   @@unique([testSessionId, questionId])
+}
+
+model Purchase {
+  id             String    @id @default(cuid())
+  userId         String
+  bookId         String?
+  bundleType     String?
+  amount         Int
+  status         String    @default("PENDING")
+  screenshotUrl  String
+  rejectionNote  String?
+  startDate      DateTime?
+  endDate        DateTime?
+  createdAt      DateTime  @default(now())
+  approvedAt     DateTime?
+  approvedBy     String?
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book           Book?     @relation(fields: [bookId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
 }

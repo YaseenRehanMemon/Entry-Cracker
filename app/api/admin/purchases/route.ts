@@ -1,0 +1,117 @@
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { BUNDLE_TYPES, DEFAULT_ACCESS_DURATION_DAYS } from "@/lib/constants";
+
+export async function GET(request: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id || session.user.role !== "ADMIN") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { searchParams } = new URL(request.url);
+    const status = searchParams.get("status");
+
+    const purchases = await prisma.purchase.findMany({
+      where: status ? { status } : undefined,
+      include: {
+        user: { select: { name: true, email: true } },
+        book: { select: { name: true } },
+      },
+      orderBy: [
+        { status: "asc" }, // PENDING first (alphabetically before others)
+        { createdAt: "desc" },
+      ],
+    });
+
+    const result = purchases.map((p) => ({
+      id: p.id,
+      userId: p.userId,
+      userName: p.user.name,
+      userEmail: p.user.email,
+      bookId: p.bookId,
+      bookName: p.book?.name ?? null,
+      bundleType: p.bundleType,
+      bundleLabel: p.bundleType
+        ? BUNDLE_TYPES[p.bundleType as keyof typeof BUNDLE_TYPES]?.label ?? p.bundleType
+        : null,
+      amount: p.amount,
+      status: p.status,
+      screenshotUrl: p.screenshotUrl,
+      rejectionNote: p.rejectionNote,
+      startDate: p.startDate?.toISOString() ?? null,
+      endDate: p.endDate?.toISOString() ?? null,
+      createdAt: p.createdAt.toISOString(),
+      approvedAt: p.approvedAt?.toISOString() ?? null,
+    }));
+
+    return NextResponse.json({ purchases: result });
+  } catch {
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+  }
+}
+
+export async function PATCH(request: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id || session.user.role !== "ADMIN") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const { purchaseId, action, durationDays, rejectionNote } = body;
+
+    if (!purchaseId || !action) {
+      return NextResponse.json({ error: "Missing purchaseId or action" }, { status: 400 });
+    }
+
+    const purchase = await prisma.purchase.findUnique({
+      where: { id: purchaseId },
+    });
+
+    if (!purchase) {
+      return NextResponse.json({ error: "Purchase not found" }, { status: 404 });
+    }
+
+    if (purchase.status !== "PENDING") {
+      return NextResponse.json({ error: "Purchase is not pending" }, { status: 400 });
+    }
+
+    if (action === "approve") {
+      const days = durationDays || DEFAULT_ACCESS_DURATION_DAYS;
+      const startDate = new Date();
+      const endDate = days === 0 ? null : new Date(startDate.getTime() + days * 24 * 60 * 60 * 1000);
+
+      const updated = await prisma.purchase.update({
+        where: { id: purchaseId },
+        data: {
+          status: "APPROVED",
+          startDate,
+          endDate,
+          approvedAt: new Date(),
+          approvedBy: session.user.id,
+        },
+      });
+
+      return NextResponse.json({ purchase: updated });
+    }
+
+    if (action === "reject") {
+      const updated = await prisma.purchase.update({
+        where: { id: purchaseId },
+        data: {
+          status: "REJECTED",
+          rejectionNote: rejectionNote || null,
+        },
+      });
+
+      return NextResponse.json({ purchase: updated });
+    }
+
+    return NextResponse.json({ error: "Invalid action" }, { status: 400 });
+  } catch {
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+  }
+}

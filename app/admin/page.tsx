@@ -11,7 +11,7 @@ export default async function AdminDashboardPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
   if (session.user.role !== "ADMIN") redirect("/dashboard");
-  const [users, questions, attempts, correct, recentUsers] = await Promise.all([
+  const [users, questions, attempts, correct, recentUsers, pendingPurchases] = await Promise.all([
     prisma.user.count(),
     prisma.question.count(),
     prisma.userAttempt.count(),
@@ -21,6 +21,7 @@ export default async function AdminDashboardPage() {
       take: 5,
       select: { id: true, name: true, email: true, role: true, createdAt: true },
     }),
+    prisma.purchase.count({ where: { status: "PENDING" } }),
   ]);
 
   const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
@@ -29,14 +30,15 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       <h1 className="text-h1 text-text-primary">Admin Dashboard</h1>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         {[
           { label: "USERS", value: users },
           { label: "QUESTIONS", value: questions.toLocaleString() },
           { label: "ATTEMPTS", value: attempts.toLocaleString() },
           { label: "ACCURACY", value: `${accuracy}%` },
+          { label: "PENDING PURCHASES", value: pendingPurchases, highlight: pendingPurchases > 0 },
         ].map((s) => (
-          <div key={s.label} className="bg-surface-tertiary rounded-md p-3">
+          <div key={s.label} className={`bg-surface-tertiary rounded-md p-3 ${"highlight" in s && s.highlight ? "border-l-[3px] border-warning" : ""}`}>
             <p className="text-overline text-text-tertiary">{s.label}</p>
             <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
           </div>
@@ -81,6 +83,11 @@ export default async function AdminDashboardPage() {
       <div className="flex gap-2 flex-wrap">
         <Link href="/admin/users">
           <Button variant="secondary" size="sm">Manage Users</Button>
+        </Link>
+        <Link href="/admin/purchases">
+          <Button variant={pendingPurchases > 0 ? "primary" : "secondary"} size="sm">
+            Review Purchases {pendingPurchases > 0 && `(${pendingPurchases})`}
+          </Button>
         </Link>
         <Link href="/admin/books">
           <Button variant="secondary" size="sm">Book Access</Button>

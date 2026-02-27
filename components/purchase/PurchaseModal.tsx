@@ -1,0 +1,246 @@
+"use client";
+
+import { useState, useRef } from "react";
+import Button from "@/components/ui/Button";
+import { BANK_DETAILS } from "@/lib/constants";
+import { X, Copy, Check, Upload, ImageIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type Step = "confirm" | "bank" | "upload" | "success";
+
+interface PurchaseModalProps {
+  open: boolean;
+  onClose: () => void;
+  itemName: string;
+  price: number;
+  bookId?: string;
+  bundleType?: string;
+}
+
+export default function PurchaseModal({
+  open,
+  onClose,
+  itemName,
+  price,
+  bookId,
+  bundleType,
+}: PurchaseModalProps) {
+  const [step, setStep] = useState<Step>("confirm");
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  if (!open) return null;
+
+  const handleCopy = async (text: string, field: string) => {
+    await navigator.clipboard.writeText(text);
+    setCopied(field);
+    setTimeout(() => setCopied(null), 2000);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = e.target.files?.[0];
+    if (!selected) return;
+
+    const validTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!validTypes.includes(selected.type)) {
+      setError("Only JPG, PNG, and WebP images are allowed");
+      return;
+    }
+    if (selected.size > 5 * 1024 * 1024) {
+      setError("File must be under 5MB");
+      return;
+    }
+
+    setError(null);
+    setFile(selected);
+    setPreview(URL.createObjectURL(selected));
+  };
+
+  const handleSubmit = async () => {
+    if (!file) return;
+
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      const formData = new FormData();
+      if (bookId) formData.append("bookId", bookId);
+      if (bundleType) formData.append("bundleType", bundleType);
+      formData.append("screenshot", file);
+
+      const res = await fetch("/api/purchases", { method: "POST", body: formData });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || "Failed to submit purchase");
+
+      setStep("success");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to submit");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleClose = () => {
+    setStep("confirm");
+    setFile(null);
+    setPreview(null);
+    setError(null);
+    onClose();
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
+
+      {/* Modal */}
+      <div className="relative w-full max-w-md bg-surface-primary border border-border-default rounded-lg shadow-lg">
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 py-4 border-b border-border-default">
+          <h2 className="text-h3 text-text-primary">
+            {step === "success" ? "Purchase Submitted" : "Purchase"}
+          </h2>
+          <button onClick={handleClose} className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="px-5 py-5">
+          {error && (
+            <div className="mb-4 px-3 py-2 rounded-md bg-error-bg text-error text-body-sm font-medium">
+              {error}
+            </div>
+          )}
+
+          {step === "confirm" && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-md bg-surface-tertiary">
+                <p className="text-body-sm text-text-secondary">Item</p>
+                <p className="text-body font-semibold text-text-primary mt-0.5">{itemName}</p>
+              </div>
+              <div className="p-4 rounded-md bg-surface-tertiary">
+                <p className="text-body-sm text-text-secondary">Amount</p>
+                <p className="text-h2 font-bold text-accent mt-0.5">Rs. {price.toLocaleString()}</p>
+              </div>
+              <Button onClick={() => setStep("bank")} className="w-full">
+                Continue to Payment
+              </Button>
+            </div>
+          )}
+
+          {step === "bank" && (
+            <div className="space-y-4">
+              <p className="text-body-sm text-text-secondary">
+                Transfer <span className="font-semibold text-text-primary">Rs. {price.toLocaleString()}</span> to the following account:
+              </p>
+              {[
+                { label: "Bank / Wallet", value: BANK_DETAILS.bankName, field: "bank" },
+                { label: "Account Title", value: BANK_DETAILS.accountTitle, field: "title" },
+                { label: "Account Number", value: BANK_DETAILS.accountNumber, field: "number" },
+              ].map((item) => (
+                <div key={item.field} className="flex items-center justify-between p-3 rounded-md bg-surface-tertiary">
+                  <div>
+                    <p className="text-caption text-text-tertiary">{item.label}</p>
+                    <p className="text-body font-medium text-text-primary">{item.value}</p>
+                  </div>
+                  <button
+                    onClick={() => handleCopy(item.value, item.field)}
+                    className="p-1.5 rounded-md hover:bg-surface-hover transition-colors cursor-pointer"
+                  >
+                    {copied === item.field ? (
+                      <Check className="h-4 w-4 text-success" />
+                    ) : (
+                      <Copy className="h-4 w-4 text-text-tertiary" />
+                    )}
+                  </button>
+                </div>
+              ))}
+              <div className="p-3 rounded-md bg-warning-bg">
+                <p className="text-body-sm text-warning font-medium">
+                  Send exactly Rs. {price.toLocaleString()} — mismatched amounts may delay approval.
+                </p>
+              </div>
+              <Button onClick={() => setStep("upload")} className="w-full">
+                I&apos;ve Sent the Payment
+              </Button>
+            </div>
+          )}
+
+          {step === "upload" && (
+            <div className="space-y-4">
+              <p className="text-body-sm text-text-secondary">
+                Upload a screenshot of your payment confirmation.
+              </p>
+
+              <div
+                onClick={() => inputRef.current?.click()}
+                className={cn(
+                  "flex flex-col items-center justify-center gap-2 p-6 border-2 border-dashed rounded-lg cursor-pointer transition-colors",
+                  preview
+                    ? "border-accent bg-accent-subtle/30"
+                    : "border-border-default hover:border-border-strong bg-surface-tertiary"
+                )}
+              >
+                {preview ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={preview} alt="Screenshot preview" className="max-h-48 rounded-md object-contain" />
+                ) : (
+                  <>
+                    <ImageIcon className="h-8 w-8 text-text-tertiary" />
+                    <p className="text-body-sm text-text-secondary">Click to select screenshot</p>
+                    <p className="text-caption text-text-tertiary">JPG, PNG, or WebP · Max 5MB</p>
+                  </>
+                )}
+              </div>
+
+              <input
+                ref={inputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+
+              {file && (
+                <p className="text-caption text-text-secondary truncate">
+                  Selected: {file.name}
+                </p>
+              )}
+
+              <Button
+                onClick={handleSubmit}
+                disabled={!file}
+                loading={submitting}
+                className="w-full"
+              >
+                <Upload className="h-4 w-4" />
+                Submit for Review
+              </Button>
+            </div>
+          )}
+
+          {step === "success" && (
+            <div className="text-center space-y-3">
+              <div className="w-14 h-14 mx-auto rounded-full bg-success-bg flex items-center justify-center">
+                <Check className="h-7 w-7 text-success" />
+              </div>
+              <h3 className="text-h3 text-text-primary">Purchase Submitted!</h3>
+              <p className="text-body-sm text-text-secondary">
+                Your payment is under review. Admin will verify and approve it within 24 hours.
+              </p>
+              <Button onClick={handleClose} variant="secondary" className="w-full mt-4">
+                Done
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

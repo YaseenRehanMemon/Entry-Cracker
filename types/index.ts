@@ -3,6 +3,23 @@ export type Difficulty = "EASY" | "MEDIUM" | "HARD";
 export type AttemptMode = "PRACTICE" | "TEST";
 export type TestStatus = "IN_PROGRESS" | "COMPLETED";
 export type PracticePhase = "answering" | "revealed";
+export type PurchaseStatus = "PENDING" | "APPROVED" | "REJECTED" | "EXPIRED";
+
+export interface PurchaseInfo {
+  id: string;
+  bookId: string | null;
+  bundleType: string | null;
+  amount: number;
+  status: PurchaseStatus;
+  screenshotUrl: string;
+  rejectionNote: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  createdAt: string;
+  approvedAt: string | null;
+  bookName?: string;
+  bundleLabel?: string;
+}
 
 export interface SessionUser {
   id: string;

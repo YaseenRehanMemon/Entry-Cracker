@@ -16,6 +16,7 @@ export interface BookItem {
   totalQuestions: number;
   hasAccess: boolean;
   hasFreeDemo: boolean;
+  price: number;
   subjectColor: string;
   attempted: number;
   accuracy: number | null;
@@ -143,8 +144,18 @@ export default function LibraryGrid({ books }: LibraryGridProps) {
                         </div>
                         <ProgressBar value={book.attempted} max={book.totalQuestions} />
                       </div>
-                    ) : !book.hasAccess && book.hasFreeDemo ? (
-                      <p className="text-caption text-accent font-medium mt-3">Free demo available</p>
+                    ) : !book.hasAccess ? (
+                      <div className="mt-3 pt-3 border-t border-border-default flex items-center justify-between">
+                        {book.price > 0 ? (
+                          <span className="text-caption font-semibold text-accent">
+                            From Rs. {book.price.toLocaleString()}
+                          </span>
+                        ) : book.hasFreeDemo ? (
+                          <span className="text-caption text-accent font-medium">Free demo available</span>
+                        ) : (
+                          <span className="text-caption text-text-tertiary">Locked</span>
+                        )}
+                      </div>
                     ) : null}
                   </div>
                 </div>

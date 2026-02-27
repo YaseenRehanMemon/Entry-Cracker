@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { SUBJECT_COLORS } from "@/lib/constants";
 import LibraryGrid from "@/components/library/LibraryGrid";
+import { getUserAccessibleBookIds } from "@/lib/access";
 
 export default async function LibraryPage() {
   const session = await getServerSession(authOptions);
@@ -12,20 +13,19 @@ export default async function LibraryPage() {
   const userId = session.user.id;
   const isAdmin = session.user.role === "ADMIN";
 
-  const books = await prisma.book.findMany({
-    include: {
-      subject: { include: { exam: true } },
-      chapters: {
-        include: {
-          _count: { select: { questions: true } },
+  const [books, accessibleIds] = await Promise.all([
+    prisma.book.findMany({
+      include: {
+        subject: { include: { exam: true } },
+        chapters: {
+          include: {
+            _count: { select: { questions: true } },
+          },
         },
       },
-      userAccess: {
-        where: { userId },
-        select: { id: true },
-      },
-    },
-  });
+    }),
+    getUserAccessibleBookIds(userId, session.user.role),
+  ]);
 
   // Get user attempt counts per book
   const attempts = await prisma.userAttempt.groupBy({
@@ -69,7 +69,7 @@ export default async function LibraryPage() {
 
   const bookData = books.map((b) => {
     const totalQuestions = b.chapters.reduce((sum, ch) => sum + ch._count.questions, 0);
-    const hasAccess = isAdmin || b.userAccess.length > 0;
+    const hasAccess = isAdmin || accessibleIds.has(b.id);
     const hasFreeDemo = b.chapters.some((ch) => ch.isFreeDemo);
     const attemptInfo = bookAttemptMap.get(b.id);
     const accuracyInfo = bookAccuracyMap.get(b.id);
@@ -85,6 +85,7 @@ export default async function LibraryPage() {
       totalQuestions,
       hasAccess,
       hasFreeDemo,
+      price: b.price,
       subjectColor: SUBJECT_COLORS[b.subject.name] || b.coverColor,
       attempted: attemptInfo?.attempted || 0,
       accuracy,
