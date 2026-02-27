@@ -43,10 +43,16 @@ export async function GET(
     const mode = searchParams.get("mode") || "practice";
     const limit = parseInt(searchParams.get("limit") || "0");
 
+    const isPractice = mode === "practice";
+
     let questions = await prisma.question.findMany({
       where: { chapterId },
       include: {
-        options: { select: { id: true, key: true, text: true } },
+        options: {
+          select: isPractice
+            ? { id: true, key: true, text: true, isCorrect: true }
+            : { id: true, key: true, text: true },
+        },
         tags: { include: { tag: { select: { name: true } } } },
         examHistory: { select: { examName: true, year: true, session: true } },
       },

@@ -68,7 +68,7 @@ export default function PracticePage() {
   // Keyboard shortcuts
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
-      if (practice.phase === "answering" && !practice.isSubmitting) {
+      if (practice.phase === "answering") {
         const keys = ["a", "b", "c", "d"];
         const idx = keys.indexOf(e.key.toLowerCase());
         if (idx !== -1 && practice.currentQuestion?.options[idx]) {
@@ -174,14 +174,8 @@ export default function PracticePage() {
       if (optKey === practice.selectedOption && !practice.isCorrect) return "wrong" as const;
       return "disabled" as const;
     }
-    if (practice.isSubmitting && optKey === practice.selectedOption) return "selected" as const;
     return "default" as const;
   };
-
-  // Pick a random explanation from the two available
-  const explanation = practice.explanation1 && practice.explanation2
-    ? Math.random() < 0.5 ? practice.explanation1 : practice.explanation2
-    : practice.explanation1 || practice.explanation2;
 
   return (
     <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
@@ -273,18 +267,11 @@ export default function PracticePage() {
                 text={opt.text}
                 state={getOptionState(opt.key)}
                 onClick={() => practice.answerQuestion(opt.key, timer.timeMs)}
-                disabled={practice.phase === "revealed" || practice.isSubmitting}
+                disabled={practice.phase === "revealed"}
               />
             ))}
           </div>
 
-          {/* Submitting indicator */}
-          {practice.isSubmitting && (
-            <div className="flex items-center justify-center gap-2 mt-4 text-text-secondary">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              <span className="text-body-sm">Checking...</span>
-            </div>
-          )}
         </div>
 
         {/* Result + Explain with AI */}
@@ -311,7 +298,7 @@ export default function PracticePage() {
             </div>
 
             {/* Explain with AI button */}
-            {explanation && !practice.showExplanation && !practice.explanationLoading && (
+            {practice.explanation && !practice.showExplanation && !practice.explanationLoading && (
               <button
                 onClick={practice.showExplanationWithDelay}
                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border-default bg-surface-secondary hover:bg-surface-hover text-body-sm font-medium text-text-primary transition-colors duration-150 cursor-pointer w-full"
@@ -330,14 +317,14 @@ export default function PracticePage() {
             )}
 
             {/* Explanation content */}
-            {practice.showExplanation && explanation && (
+            {practice.showExplanation && practice.explanation && (
               <div className="p-4 rounded-lg bg-surface-secondary border border-accent/20 animate-slide-down">
                 <div className="flex items-center gap-2 mb-2.5">
                   <Sparkles className="h-4 w-4 text-accent" />
                   <span className="text-caption font-semibold text-accent">AI Explanation</span>
                 </div>
                 <div className="text-body text-text-primary leading-relaxed">
-                  <MathText text={explanation} />
+                  <MathText text={practice.explanation} />
                 </div>
               </div>
             )}

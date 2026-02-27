@@ -9,12 +9,10 @@ interface PracticeState {
   selectedOption: string | null;
   isCorrect: boolean | null;
   correctOption: string | null;
-  explanation1: string | null;
-  explanation2: string | null;
+  explanation: string | null;
   showExplanation: boolean;
   explanationLoading: boolean;
   stats: { correct: number; incorrect: number; skipped: number };
-  isSubmitting: boolean;
   error: string | null;
   isComplete: boolean;
 }
@@ -26,64 +24,63 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
     selectedOption: null,
     isCorrect: null,
     correctOption: null,
-    explanation1: null,
-    explanation2: null,
+    explanation: null,
     showExplanation: false,
     explanationLoading: false,
     stats: { correct: 0, incorrect: 0, skipped: 0 },
-    isSubmitting: false,
     error: null,
     isComplete: false,
   });
 
   const currentQuestion = questions[state.currentIndex] || null;
 
-  // Single action: select option + submit + reveal — no separate submit button needed
+  // Instant local check — no API call needed for answer validation
   const answerQuestion = useCallback(
-    async (optionKey: string, timeTakenMs: number) => {
+    (optionKey: string, timeTakenMs: number) => {
       if (!currentQuestion) return;
+
+      const correctOpt = currentQuestion.options.find((o) => o.isCorrect);
+      const isCorrect = correctOpt?.key === optionKey;
+
+      // Pick one random explanation and lock it in state
+      const e1 = currentQuestion.explanation1;
+      const e2 = currentQuestion.explanation2;
+      const explanation = e1 && e2
+        ? (Math.random() < 0.5 ? e1 : e2)
+        : (e1 || e2 || null);
 
       setState((s) => {
         if (s.phase !== "answering") return s;
-        return { ...s, selectedOption: optionKey, isSubmitting: true, error: null };
-      });
-
-      try {
-        const res = await fetch("/api/practice/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            questionId: currentQuestion.id,
-            selectedOption: optionKey,
-            timeTakenMs,
-          }),
-        });
-
-        if (!res.ok) throw new Error("Failed to submit");
-
-        const data = await res.json();
-
-        setState((s) => ({
+        return {
           ...s,
           phase: "revealed",
-          isCorrect: data.isCorrect,
-          correctOption: data.correctOption,
-          explanation1: data.explanation1,
-          explanation2: data.explanation2,
-          isSubmitting: false,
+          selectedOption: optionKey,
+          isCorrect,
+          correctOption: correctOpt?.key || null,
+          explanation,
+          showExplanation: false,
+          explanationLoading: false,
           stats: {
             ...s.stats,
-            correct: s.stats.correct + (data.isCorrect ? 1 : 0),
-            incorrect: s.stats.incorrect + (data.isCorrect ? 0 : 1),
+            correct: s.stats.correct + (isCorrect ? 1 : 0),
+            incorrect: s.stats.incorrect + (isCorrect ? 0 : 1),
           },
-        }));
-      } catch {
-        setState((s) => ({
-          ...s,
-          isSubmitting: false,
-          error: "Failed to submit answer. Please try again.",
-        }));
-      }
+          error: null,
+        };
+      });
+
+      // Fire-and-forget: record attempt in background
+      fetch("/api/practice/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          questionId: currentQuestion.id,
+          selectedOption: optionKey,
+          timeTakenMs,
+        }),
+      }).catch(() => {
+        // Silently fail — answer is already shown to user
+      });
     },
     [currentQuestion]
   );
@@ -93,10 +90,6 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
     setTimeout(() => {
       setState((s) => ({ ...s, explanationLoading: false, showExplanation: true }));
     }, 500);
-  }, []);
-
-  const hideExplanation = useCallback(() => {
-    setState((s) => ({ ...s, showExplanation: false }));
   }, []);
 
   const nextQuestion = useCallback(() => {
@@ -112,8 +105,7 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         selectedOption: null,
         isCorrect: null,
         correctOption: null,
-        explanation1: null,
-        explanation2: null,
+        explanation: null,
         showExplanation: false,
         explanationLoading: false,
         error: null,
@@ -131,8 +123,7 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         selectedOption: null,
         isCorrect: null,
         correctOption: null,
-        explanation1: null,
-        explanation2: null,
+        explanation: null,
         showExplanation: false,
         explanationLoading: false,
         error: null,
@@ -153,8 +144,7 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         selectedOption: null,
         isCorrect: null,
         correctOption: null,
-        explanation1: null,
-        explanation2: null,
+        explanation: null,
         showExplanation: false,
         explanationLoading: false,
         error: null,
@@ -169,7 +159,6 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
     totalQuestions: questions.length,
     answerQuestion,
     showExplanationWithDelay,
-    hideExplanation,
     nextQuestion,
     previousQuestion,
     skip,
