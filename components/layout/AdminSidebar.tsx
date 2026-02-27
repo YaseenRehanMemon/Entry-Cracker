@@ -10,15 +10,15 @@ export default function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden lg:flex flex-col w-60 h-screen fixed left-0 top-0 bg-surface-secondary border-r border-border-default z-30">
-      <div className="px-5 h-14 flex items-center gap-2 border-b border-border-default">
+    <aside className="hidden lg:flex flex-col w-64 h-screen fixed left-0 top-0 bg-surface-secondary border-r border-border-default z-30">
+      <div className="h-14 px-4 flex items-center gap-2 border-b border-border-default">
         <span className="text-h3 text-text-primary font-bold">{APP_NAME}</span>
-        <span className="text-caption text-accent bg-accent-subtle px-1.5 py-0.5 rounded-full font-semibold">
+        <span className="text-[11px] font-medium text-accent bg-accent-subtle px-1.5 py-0.5 rounded-md">
           Admin
         </span>
       </div>
 
-      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <nav className="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
         {ADMIN_NAV_LINKS.map((link) => {
           const isActive =
             link.href === "/admin"
@@ -29,13 +29,13 @@ export default function AdminSidebar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "flex items-center gap-3 h-10 px-3 rounded-[8px] text-sm transition-colors duration-150",
+                "flex items-center gap-2.5 h-9 px-3 rounded-md text-body font-medium transition-colors duration-150",
                 isActive
-                  ? "bg-accent-subtle text-accent font-medium"
-                  : "text-text-secondary hover:bg-surface-hover"
+                  ? "bg-surface-tertiary text-text-primary font-semibold"
+                  : "text-text-secondary hover:bg-surface-hover hover:text-text-primary"
               )}
             >
-              <link.icon className="h-5 w-5 shrink-0" />
+              <link.icon className="h-[18px] w-[18px] shrink-0" />
               {link.label}
             </Link>
           );
@@ -45,9 +45,9 @@ export default function AdminSidebar() {
       <div className="px-3 py-3 border-t border-border-default">
         <Link
           href="/dashboard"
-          className="flex items-center gap-3 h-10 px-3 rounded-[8px] text-sm text-text-secondary hover:bg-surface-hover transition-colors"
+          className="flex items-center gap-2.5 h-9 px-3 rounded-md text-body text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors duration-150"
         >
-          <ArrowLeft className="h-5 w-5" />
+          <ArrowLeft className="h-[18px] w-[18px]" />
           Back to App
         </Link>
       </div>

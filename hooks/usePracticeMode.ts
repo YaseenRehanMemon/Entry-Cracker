@@ -12,6 +12,7 @@ interface PracticeState {
   explanation1: string | null;
   explanation2: string | null;
   showExplanation: boolean;
+  explanationLoading: boolean;
   stats: { correct: number; incorrect: number; skipped: number };
   isSubmitting: boolean;
   error: string | null;
@@ -28,6 +29,7 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
     explanation1: null,
     explanation2: null,
     showExplanation: false,
+    explanationLoading: false,
     stats: { correct: 0, incorrect: 0, skipped: 0 },
     isSubmitting: false,
     error: null,
@@ -36,18 +38,15 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
 
   const currentQuestion = questions[state.currentIndex] || null;
 
-  const selectOption = useCallback((key: string) => {
-    setState((s) => {
-      if (s.phase !== "answering") return s;
-      return { ...s, selectedOption: key, error: null };
-    });
-  }, []);
+  // Single action: select option + submit + reveal — no separate submit button needed
+  const answerQuestion = useCallback(
+    async (optionKey: string, timeTakenMs: number) => {
+      if (!currentQuestion) return;
 
-  const submitAnswer = useCallback(
-    async (timeTakenMs: number) => {
-      if (!currentQuestion || !state.selectedOption) return;
-
-      setState((s) => ({ ...s, isSubmitting: true, error: null }));
+      setState((s) => {
+        if (s.phase !== "answering") return s;
+        return { ...s, selectedOption: optionKey, isSubmitting: true, error: null };
+      });
 
       try {
         const res = await fetch("/api/practice/submit", {
@@ -55,7 +54,7 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             questionId: currentQuestion.id,
-            selectedOption: state.selectedOption,
+            selectedOption: optionKey,
             timeTakenMs,
           }),
         });
@@ -86,8 +85,19 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         }));
       }
     },
-    [currentQuestion, state.selectedOption]
+    [currentQuestion]
   );
+
+  const showExplanationWithDelay = useCallback(() => {
+    setState((s) => ({ ...s, explanationLoading: true }));
+    setTimeout(() => {
+      setState((s) => ({ ...s, explanationLoading: false, showExplanation: true }));
+    }, 500);
+  }, []);
+
+  const hideExplanation = useCallback(() => {
+    setState((s) => ({ ...s, showExplanation: false }));
+  }, []);
 
   const nextQuestion = useCallback(() => {
     setState((s) => {
@@ -105,6 +115,7 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         explanation1: null,
         explanation2: null,
         showExplanation: false,
+        explanationLoading: false,
         error: null,
       };
     });
@@ -123,6 +134,7 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         explanation1: null,
         explanation2: null,
         showExplanation: false,
+        explanationLoading: false,
         error: null,
       };
     });
@@ -144,25 +156,22 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         explanation1: null,
         explanation2: null,
         showExplanation: false,
+        explanationLoading: false,
         error: null,
         stats: { ...s.stats, skipped: s.stats.skipped + 1 },
       };
     });
   }, [questions.length]);
 
-  const toggleExplanation = useCallback(() => {
-    setState((s) => ({ ...s, showExplanation: !s.showExplanation }));
-  }, []);
-
   return {
     ...state,
     currentQuestion,
     totalQuestions: questions.length,
-    selectOption,
-    submitAnswer,
+    answerQuestion,
+    showExplanationWithDelay,
+    hideExplanation,
     nextQuestion,
     previousQuestion,
     skip,
-    toggleExplanation,
   };
 }

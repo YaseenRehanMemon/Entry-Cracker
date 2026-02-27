@@ -5,7 +5,7 @@ import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import Card from "@/components/ui/Card";
 import ProgressBar from "@/components/ui/ProgressBar";
-import { ArrowLeft, ArrowRight, BookOpen, Timer } from "lucide-react";
+import { ChevronRight, BookOpen, Timer } from "lucide-react";
 
 export default async function ChapterDetailPage({
   params,
@@ -46,74 +46,70 @@ export default async function ChapterDetailPage({
   });
 
   return (
-    <div className="space-y-6 max-w-2xl">
-      <Link
-        href={`/books/${bookId}`}
-        className="inline-flex items-center gap-1.5 text-body-sm text-text-secondary hover:text-text-primary transition-colors"
-      >
-        <ArrowLeft className="h-4 w-4" /> {chapter.book.name}
-      </Link>
+    <div className="space-y-6 max-w-[680px]">
+      {/* Breadcrumb */}
+      <nav className="flex items-center gap-1.5 text-caption">
+        <Link href="/library" className="text-text-secondary hover:text-text-primary transition-colors">
+          Library
+        </Link>
+        <span className="text-text-tertiary">/</span>
+        <Link href={`/books/${bookId}`} className="text-text-secondary hover:text-text-primary transition-colors">
+          {chapter.book.name}
+        </Link>
+        <span className="text-text-tertiary">/</span>
+        <span className="text-text-primary font-medium">{chapter.name}</span>
+      </nav>
 
       <div>
         <h1 className="text-h1 text-text-primary">{chapter.name}</h1>
         <p className="text-body text-text-secondary mt-1">
-          {chapter._count.questions} MCQs
+          {chapter._count.questions} questions
         </p>
       </div>
 
-      {/* Progress */}
+      {/* Progress — inline bar */}
       {solved > 0 && (
-        <div className="space-y-2">
-          <h2 className="text-overline text-text-tertiary">Your Progress</h2>
-          <ProgressBar value={solved} max={chapter._count.questions} />
-          <p className="text-body-sm text-text-secondary">
+        <div className="flex items-center gap-4">
+          <ProgressBar value={solved} max={chapter._count.questions} className="flex-1" />
+          <span className="text-body-sm font-medium text-text-primary shrink-0">
             {solved}/{chapter._count.questions} solved
-            {accuracy !== null && ` · ${accuracy}% accuracy`}
-            {bestTest?.score !== undefined && ` · Best test: ${bestTest.score}%`}
-          </p>
+          </span>
+          {accuracy !== null && (
+            <span className="text-body-sm text-text-secondary shrink-0">{accuracy}% accuracy</span>
+          )}
+          {bestTest?.score !== undefined && (
+            <span className="text-body-sm text-text-secondary shrink-0">Best: {bestTest.score}%</span>
+          )}
         </div>
       )}
 
-      {/* Mode Cards */}
-      <div>
-        <h2 className="text-h3 text-text-primary mb-3">Choose Mode</h2>
-        <div className="space-y-3">
-          <Link href={`/books/${bookId}/chapters/${chapterId}/practice`}>
-            <Card interactive className="group">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-[10px] bg-accent-subtle flex items-center justify-center shrink-0">
-                  <BookOpen className="h-5 w-5 text-accent" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-h3 text-text-primary mb-1">Practice Mode</h3>
-                  <p className="text-body text-text-secondary">
-                    Solve one by one with instant feedback. See explanations
-                    after each question. No timer. Learn at your pace.
-                  </p>
-                </div>
-                <ArrowRight className="h-4 w-4 text-text-tertiary mt-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+      {/* Mode Selection */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Link href={`/books/${bookId}/chapters/${chapterId}/practice`}>
+          <Card interactive>
+            <div className="flex items-center gap-3">
+              <BookOpen className="h-5 w-5 text-accent shrink-0" />
+              <div className="flex-1 min-w-0">
+                <h3 className="text-body font-semibold text-text-primary">Practice Mode</h3>
+                <p className="text-caption text-text-secondary">Learn at your pace with explanations</p>
               </div>
-            </Card>
-          </Link>
+              <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0" />
+            </div>
+          </Card>
+        </Link>
 
-          <Link href={`/books/${bookId}/chapters/${chapterId}/test`}>
-            <Card interactive className="group">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-[10px] bg-warning-bg flex items-center justify-center shrink-0">
-                  <Timer className="h-5 w-5 text-warning" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-h3 text-text-primary mb-1">Test Mode</h3>
-                  <p className="text-body text-text-secondary">
-                    Timed exam simulation. See results only after submission.
-                    Real exam feel.
-                  </p>
-                </div>
-                <ArrowRight className="h-4 w-4 text-text-tertiary mt-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+        <Link href={`/books/${bookId}/chapters/${chapterId}/test`}>
+          <Card interactive>
+            <div className="flex items-center gap-3">
+              <Timer className="h-5 w-5 text-warning shrink-0" />
+              <div className="flex-1 min-w-0">
+                <h3 className="text-body font-semibold text-text-primary">Test Mode</h3>
+                <p className="text-caption text-text-secondary">Timed exam simulation</p>
               </div>
-            </Card>
-          </Link>
-        </div>
+              <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0" />
+            </div>
+          </Card>
+        </Link>
       </div>
     </div>
   );

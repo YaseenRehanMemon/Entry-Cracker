@@ -43,7 +43,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              "flex items-center gap-3 px-4 py-3 rounded-[10px] bg-surface-secondary border border-border-default shadow-md animate-slide-up",
+              "flex items-center gap-2.5 px-4 py-3 rounded-md bg-surface-secondary border border-border-default shadow-md animate-slide-up",
               "text-sm text-text-primary"
             )}
           >
@@ -54,9 +54,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 "text-info": t.type === "info",
               })}
             >
-              {t.type === "success" && <CheckCircle2 className="h-5 w-5" />}
-              {t.type === "error" && <XCircle className="h-5 w-5" />}
-              {t.type === "info" && <Info className="h-5 w-5" />}
+              {t.type === "success" && <CheckCircle2 className="h-4 w-4" />}
+              {t.type === "error" && <XCircle className="h-4 w-4" />}
+              {t.type === "info" && <Info className="h-4 w-4" />}
             </div>
             <span className="flex-1">{t.message}</span>
             <button

@@ -2,36 +2,41 @@
 
 import { cn } from "@/lib/utils";
 import { InputHTMLAttributes, forwardRef, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, type LucideIcon } from "lucide-react";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
+  icon?: LucideIcon;
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, type, ...props }, ref) => {
+  ({ className, label, error, type, icon: Icon, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState(false);
     const isPassword = type === "password";
 
     return (
       <div className="space-y-1.5">
         {label && (
-          <label className="text-caption text-text-secondary block">
+          <label className="text-caption font-medium text-text-primary block">
             {label}
           </label>
         )}
         <div className="relative">
+          {Icon && (
+            <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary" />
+          )}
           <input
             ref={ref}
             type={isPassword && showPassword ? "text" : type}
             className={cn(
-              "h-10 w-full px-3 bg-surface-tertiary border border-border-default rounded-[8px]",
+              "h-9 w-full px-3 bg-surface-primary border border-border-default rounded-md",
               "text-sm text-text-primary placeholder:text-text-tertiary",
               "focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30",
               "transition-colors duration-150",
               error && "border-error focus:border-error focus:ring-error/30",
-              isPassword && "pr-10",
+              Icon && "pl-9",
+              isPassword && "pr-9",
               className
             )}
             {...props}
@@ -47,7 +52,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             </button>
           )}
         </div>
-        {error && <p className="text-caption text-error">{error}</p>}
+        {error && <p className="text-caption text-error mt-1">{error}</p>}
       </div>
     );
   }

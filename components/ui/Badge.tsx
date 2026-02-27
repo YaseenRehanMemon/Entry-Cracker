@@ -3,14 +3,15 @@ import { cn } from "@/lib/utils";
 interface BadgeProps {
   children: React.ReactNode;
   variant?: "accent" | "success" | "error" | "warning" | "neutral";
+  dot?: boolean;
   className?: string;
 }
 
-export default function Badge({ children, variant = "neutral", className }: BadgeProps) {
+export default function Badge({ children, variant = "neutral", dot, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2 py-0.5 rounded-full text-caption font-semibold",
+        "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium tracking-wide",
         {
           "bg-accent-subtle text-accent": variant === "accent",
           "bg-success-bg text-success": variant === "success",
@@ -21,6 +22,17 @@ export default function Badge({ children, variant = "neutral", className }: Badg
         className
       )}
     >
+      {dot && (
+        <span
+          className={cn("w-1.5 h-1.5 rounded-full", {
+            "bg-accent": variant === "accent",
+            "bg-success": variant === "success",
+            "bg-error": variant === "error",
+            "bg-warning": variant === "warning",
+            "bg-text-secondary": variant === "neutral",
+          })}
+        />
+      )}
       {children}
     </span>
   );

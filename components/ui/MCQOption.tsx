@@ -24,46 +24,47 @@ export default function MCQOption({
   disabled,
 }: MCQOptionProps) {
   const isRevealed = state === "correct" || state === "wrong";
+  const isCorrectShown = showCorrect && state !== "wrong" && state !== "correct";
 
   return (
     <button
       onClick={onClick}
       disabled={disabled || isRevealed}
       className={cn(
-        "w-full flex items-center gap-3 px-4 py-3 min-h-[48px] rounded-[10px] border transition-all duration-150 text-left cursor-pointer",
+        "w-full flex items-center gap-3.5 px-4 py-3.5 rounded-lg border transition-colors duration-150 text-left cursor-pointer",
         "disabled:cursor-default",
-        state === "default" && !disabled && "bg-option-default border-border-default hover:bg-surface-hover hover:border-border-strong",
-        state === "selected" && "bg-option-selected border-option-selected-border",
-        state === "correct" && "bg-option-correct border-option-correct-border",
-        state === "wrong" && "bg-option-wrong border-option-wrong-border",
-        state === "disabled" && "bg-option-default border-border-default opacity-50",
-        showCorrect && state !== "wrong" && state !== "correct" && "bg-option-correct border-option-correct-border"
+        state === "default" && !disabled && "bg-[var(--color-option-default)] border-border-default hover:bg-[var(--color-option-default-hover)] hover:border-border-strong",
+        state === "selected" && "bg-[var(--color-option-selected)] border-[var(--color-option-selected-border)]",
+        (state === "correct" || isCorrectShown) && "bg-[var(--color-option-correct)] border-[var(--color-option-correct-border)] text-white",
+        state === "wrong" && "bg-[var(--color-option-wrong)] border-[var(--color-option-wrong-border)] text-white",
+        state === "disabled" && "bg-[var(--color-option-default)] border-border-default opacity-50",
       )}
     >
       <span
         className={cn(
-          "shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-caption font-semibold border",
+          "shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-caption font-semibold border",
           {
             "border-border-strong text-text-secondary bg-surface-tertiary":
               state === "default" || state === "disabled",
-            "border-accent text-accent bg-accent-subtle":
+            "border-[var(--color-option-selected-border)] text-[var(--color-option-selected-border)] bg-[var(--color-option-selected)]":
               state === "selected",
-            "border-option-correct-border text-white bg-success":
-              state === "correct" || (showCorrect && state !== "wrong"),
-            "border-option-wrong-border text-white bg-error":
-              state === "wrong",
+            "border-white/30 text-white bg-white/20":
+              state === "correct" || isCorrectShown || state === "wrong",
           }
         )}
       >
-        {state === "correct" || (showCorrect && state !== "wrong") ? (
-          <Check className="h-3.5 w-3.5" />
+        {state === "correct" || isCorrectShown ? (
+          <Check className="h-3.5 w-3.5" strokeWidth={3} />
         ) : state === "wrong" ? (
-          <X className="h-3.5 w-3.5" />
+          <X className="h-3.5 w-3.5" strokeWidth={3} />
         ) : (
           optionKey
         )}
       </span>
-      <span className="text-sm text-text-primary flex-1">
+      <span className={cn(
+        "text-body flex-1",
+        (state === "correct" || state === "wrong" || isCorrectShown) ? "text-white" : "text-text-primary"
+      )}>
         <MathText text={text} />
       </span>
     </button>

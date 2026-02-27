@@ -2,12 +2,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
-import Link from "next/link";
-import Card from "@/components/ui/Card";
-import Badge from "@/components/ui/Badge";
-import ProgressBar from "@/components/ui/ProgressBar";
-import { Lock, ArrowRight } from "lucide-react";
 import { SUBJECT_COLORS } from "@/lib/constants";
+import LibraryGrid from "@/components/library/LibraryGrid";
 
 export default async function LibraryPage() {
   const session = await getServerSession(authOptions);
@@ -36,7 +32,6 @@ export default async function LibraryPage() {
     by: ["questionId"],
     where: { userId },
     _count: true,
-    _max: { isCorrect: true },
   });
 
   const attemptedQuestionIds = new Set(attempts.map((a) => a.questionId));
@@ -97,59 +92,13 @@ export default async function LibraryPage() {
   });
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
         <h1 className="text-h1 text-text-primary">Library</h1>
         <p className="text-body text-text-secondary mt-1">Browse your MCQ books</p>
       </div>
 
-      <div className="space-y-3">
-        {bookData.map((book) => (
-          <Link key={book.id} href={`/books/${book.id}`} className="block">
-            <Card interactive className="flex items-start gap-4">
-              {/* Color bar */}
-              <div
-                className="w-1 self-stretch rounded-full shrink-0"
-                style={{ backgroundColor: book.subjectColor }}
-              />
-
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <h3 className="text-h3 text-text-primary">{book.name}</h3>
-                  {!book.hasAccess && <Lock className="h-4 w-4 text-text-tertiary" />}
-                </div>
-
-                <div className="flex items-center gap-2 mb-2">
-                  <Badge variant="neutral">{book.exam}</Badge>
-                  <span className="text-body-sm text-text-secondary">
-                    {book.chapterCount} chapters &middot; {book.totalQuestions.toLocaleString()} MCQs
-                  </span>
-                </div>
-
-                {book.hasAccess && book.attempted > 0 && (
-                  <div className="space-y-1.5">
-                    <ProgressBar
-                      value={book.attempted}
-                      max={book.totalQuestions}
-                      thin
-                    />
-                    <p className="text-caption text-text-tertiary">
-                      {Math.round((book.attempted / book.totalQuestions) * 100)}% complete
-                      {book.accuracy !== null && ` · ${book.accuracy}% accuracy`}
-                    </p>
-                  </div>
-                )}
-
-                {!book.hasAccess && book.hasFreeDemo && (
-                  <p className="text-caption text-accent">Free demo available</p>
-                )}
-              </div>
-
-              <ArrowRight className="h-4 w-4 text-text-tertiary shrink-0 mt-1" />
-            </Card>
-          </Link>
-        ))}
-      </div>
+      <LibraryGrid books={bookData} />
     </div>
   );
 }

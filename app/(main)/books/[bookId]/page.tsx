@@ -3,10 +3,8 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
-import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
-import ProgressBar from "@/components/ui/ProgressBar";
-import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
+import ChapterGrid from "@/components/book/ChapterGrid";
 
 export default async function BookDetailPage({
   params,
@@ -64,97 +62,69 @@ export default async function BookDetailPage({
   const totalCorrect = chapterAttempts.filter((a) => a.isCorrect).length;
   const overallAccuracy = chapterAttempts.length > 0
     ? Math.round((totalCorrect / chapterAttempts.length) * 100) : 0;
+  const mastery = totalQuestions > 0 ? Math.round((totalSolved / totalQuestions) * 100) : 0;
 
   return (
     <div className="space-y-6">
-      {/* Back link */}
-      <Link
-        href="/library"
-        className="inline-flex items-center gap-1.5 text-body-sm text-text-secondary hover:text-text-primary transition-colors"
-      >
-        <ArrowLeft className="h-4 w-4" /> Library
-      </Link>
+      {/* Breadcrumb */}
+      <nav className="flex items-center gap-1.5 text-caption">
+        <Link href="/library" className="text-text-secondary hover:text-text-primary transition-colors">
+          Library
+        </Link>
+        <span className="text-text-tertiary">/</span>
+        <span className="text-text-primary font-medium">{book.name}</span>
+      </nav>
 
       {/* Header */}
-      <div>
+      <div className="flex items-baseline justify-between">
         <h1 className="text-h1 text-text-primary">{book.name}</h1>
-        <p className="text-body text-text-secondary mt-1">
-          {book.subject.exam.name} &middot; {book.subject.name} &middot;{" "}
-          {book.chapters.length} chapters &middot; {totalQuestions.toLocaleString()} MCQs
-        </p>
+        <Badge variant="neutral">{book.subject.exam.name} · {book.subject.name}</Badge>
       </div>
 
-      {/* Stats */}
-      {totalSolved > 0 && (
-        <div className="grid grid-cols-3 gap-3">
-          <Card compact>
-            <p className="text-h2 text-text-primary">{totalSolved.toLocaleString()}</p>
-            <p className="text-caption text-text-tertiary">Attempted</p>
-          </Card>
-          <Card compact>
-            <p className="text-h2 text-text-primary">{overallAccuracy}%</p>
-            <p className="text-caption text-text-tertiary">Accuracy</p>
-          </Card>
-          <Card compact>
-            <p className="text-h2 text-text-primary">
-              {chapterStats.size}/{book.chapters.length}
-            </p>
-            <p className="text-caption text-text-tertiary">Chapters</p>
-          </Card>
-        </div>
-      )}
+      {/* Stat bar */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {[
+          { label: "TOTAL MCQs", value: totalQuestions.toLocaleString(), border: "border-accent" },
+          { label: "SOLVED", value: totalSolved.toLocaleString(), border: "border-success" },
+          { label: "ACCURACY", value: `${overallAccuracy}%`, border: "border-[#10B981]" },
+          { label: "MASTERY", value: `${mastery}%`, border: "border-warning" },
+        ].map((s) => (
+          <div key={s.label} className={`bg-surface-tertiary rounded-md p-3 border-l-[3px] ${s.border}`}>
+            <p className="text-overline text-text-tertiary">{s.label}</p>
+            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
+          </div>
+        ))}
+      </div>
 
       {/* Chapters */}
       <div>
-        <h2 className="text-h3 text-text-primary mb-3">Chapters</h2>
-        <div className="bg-surface-secondary border border-border-default rounded-[12px] divide-y divide-border-default overflow-hidden">
-          {book.chapters.map((ch, i) => {
+        <h2 className="text-h3 text-text-primary mb-3">
+          Chapters <span className="text-text-tertiary font-normal">({book.chapters.length})</span>
+        </h2>
+        <ChapterGrid
+          bookId={bookId}
+          chapters={book.chapters.map((ch, i) => {
             const stats = chapterStats.get(ch.id);
             const canAccess = hasBookAccess || ch.isFreeDemo;
             const solved = stats?.solved.size || 0;
             const accuracy = stats && stats.total > 0
               ? Math.round((stats.correct / stats.total) * 100) : null;
+            const progress = ch._count.questions > 0
+              ? Math.round((solved / ch._count.questions) * 100) : 0;
 
-            return (
-              <div key={ch.id} className="px-4 py-3">
-                {canAccess ? (
-                  <Link
-                    href={`/books/${bookId}/chapters/${ch.id}`}
-                    className="flex items-center gap-3 group"
-                  >
-                    <span className={`w-2 h-2 rounded-full shrink-0 ${solved > 0 ? "bg-accent" : "bg-border-strong"}`} />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-body font-medium text-text-primary group-hover:text-accent transition-colors">
-                          {i + 1}. {ch.name}
-                        </span>
-                        {ch.isFreeDemo && <Badge variant="accent">FREE</Badge>}
-                      </div>
-                      <p className="text-body-sm text-text-tertiary">
-                        {ch._count.questions} MCQs
-                        {solved > 0 && ` · ${solved} solved`}
-                        {accuracy !== null && ` · ${accuracy}%`}
-                      </p>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-text-tertiary opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                  </Link>
-                ) : (
-                  <div className="flex items-center gap-3 opacity-50">
-                    <Lock className="h-4 w-4 text-text-tertiary shrink-0" />
-                    <div className="flex-1 min-w-0">
-                      <span className="text-body text-text-primary">
-                        {i + 1}. {ch.name}
-                      </span>
-                      <p className="text-body-sm text-text-tertiary">
-                        {ch._count.questions} MCQs &middot; Premium
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
+            return {
+              id: ch.id,
+              name: ch.name,
+              index: i + 1,
+              questionCount: ch._count.questions,
+              isFreeDemo: ch.isFreeDemo,
+              canAccess,
+              solved,
+              progress,
+              accuracy,
+            };
           })}
-        </div>
+        />
       </div>
     </div>
   );

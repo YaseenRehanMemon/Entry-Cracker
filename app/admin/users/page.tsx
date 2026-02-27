@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
 import Badge from "@/components/ui/Badge";
 import { useToast } from "@/components/ui/Toast";
 import { Search, Loader2 } from "lucide-react";
@@ -85,7 +83,7 @@ export default function AdminUsersPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name or email..."
-            className="h-10 w-full pl-9 pr-3 bg-surface-tertiary border border-border-default rounded-[8px] text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent"
+            className="h-9 w-full pl-9 pr-3 bg-surface-tertiary border border-border-default rounded-md text-body-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150"
           />
         </div>
         <Button type="submit" size="sm">Search</Button>
@@ -96,7 +94,7 @@ export default function AdminUsersPage() {
           <Loader2 className="h-6 w-6 animate-spin text-accent" />
         </div>
       ) : (
-        <div className="bg-surface-secondary border border-border-default rounded-[12px] overflow-x-auto">
+        <div className="border border-border-default rounded-md overflow-x-auto">
           <table className="w-full text-sm min-w-[700px]">
             <thead>
               <tr className="border-b border-border-default bg-surface-tertiary">
@@ -112,8 +110,8 @@ export default function AdminUsersPage() {
             <tbody className="divide-y divide-border-default">
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td className="px-4 py-2.5 text-body text-text-primary font-medium">{u.name}</td>
-                  <td className="px-4 py-2.5 text-body text-text-secondary">{u.email}</td>
+                  <td className="px-4 py-2.5 text-body-sm text-text-primary font-medium">{u.name}</td>
+                  <td className="px-4 py-2.5 text-body-sm text-text-secondary">{u.email}</td>
                   <td className="px-4 py-2.5">
                     <Badge variant={u.role === "ADMIN" ? "accent" : "neutral"}>{u.role}</Badge>
                   </td>

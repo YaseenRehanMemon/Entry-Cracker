@@ -4,7 +4,6 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 
 export default async function AdminContentPage() {
@@ -34,12 +33,12 @@ export default async function AdminContentPage() {
               <Badge variant="neutral">{book.subject.exam.name}</Badge>
               <Badge variant="accent">{totalQ.toLocaleString()} MCQs</Badge>
             </div>
-            <div className="bg-surface-secondary border border-border-default rounded-[12px] divide-y divide-border-default overflow-hidden">
+            <div className="border border-border-default rounded-md divide-y divide-border-default overflow-hidden">
               {book.chapters.map((ch, i) => (
                 <div key={ch.id} className="flex items-center justify-between px-4 py-2.5">
                   <div className="flex items-center gap-2">
                     <span className="text-caption text-text-tertiary w-6">{i + 1}.</span>
-                    <span className="text-body text-text-primary">{ch.name}</span>
+                    <span className="text-body-sm text-text-primary">{ch.name}</span>
                     {ch.isFreeDemo && <Badge variant="accent">FREE</Badge>}
                   </div>
                   <span className="text-body-sm text-text-tertiary">

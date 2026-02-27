@@ -5,7 +5,7 @@ import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import { useToast } from "@/components/ui/Toast";
-import { Loader2, Search, Plus, Minus } from "lucide-react";
+import { Loader2, Plus, Minus } from "lucide-react";
 
 interface BookInfo {
   id: string;
@@ -106,13 +106,12 @@ export default function AdminBooksPage() {
         {books.map((b) => (
           <Card
             key={b.id}
-            compact
             interactive
             onClick={() => selectBook(b.id)}
             className={selectedBook === b.id ? "!border-accent" : ""}
           >
-            <h3 className="text-body font-medium text-text-primary">{b.name}</h3>
-            <p className="text-body-sm text-text-tertiary">
+            <h3 className="text-body-sm font-medium text-text-primary">{b.name}</h3>
+            <p className="text-caption text-text-tertiary">
               {b._count.chapters} chapters &middot; {b._count.userAccess} users
             </p>
           </Card>
@@ -127,12 +126,12 @@ export default function AdminBooksPage() {
             <h2 className="text-h3 text-text-primary mb-3">
               Has Access <Badge variant="success">{accessUserIds.size}</Badge>
             </h2>
-            <div className="bg-surface-secondary border border-border-default rounded-[12px] divide-y divide-border-default overflow-hidden max-h-[400px] overflow-y-auto">
+            <div className="border border-border-default rounded-md divide-y divide-border-default overflow-hidden max-h-[400px] overflow-y-auto">
               {users.filter((u) => accessUserIds.has(u.id)).map((u) => (
                 <div key={u.id} className="flex items-center justify-between px-4 py-2.5">
                   <div>
-                    <p className="text-body text-text-primary">{u.name}</p>
-                    <p className="text-body-sm text-text-tertiary">{u.email}</p>
+                    <p className="text-body-sm text-text-primary font-medium">{u.name}</p>
+                    <p className="text-caption text-text-tertiary">{u.email}</p>
                   </div>
                   <Button size="sm" variant="ghost" onClick={() => revokeAccess(u.id)}>
                     <Minus className="h-3 w-3" /> Revoke
@@ -150,12 +149,12 @@ export default function AdminBooksPage() {
             <h2 className="text-h3 text-text-primary mb-3">
               No Access <Badge variant="neutral">{users.filter((u) => !accessUserIds.has(u.id)).length}</Badge>
             </h2>
-            <div className="bg-surface-secondary border border-border-default rounded-[12px] divide-y divide-border-default overflow-hidden max-h-[400px] overflow-y-auto">
+            <div className="border border-border-default rounded-md divide-y divide-border-default overflow-hidden max-h-[400px] overflow-y-auto">
               {users.filter((u) => !accessUserIds.has(u.id)).map((u) => (
                 <div key={u.id} className="flex items-center justify-between px-4 py-2.5">
                   <div>
-                    <p className="text-body text-text-primary">{u.name}</p>
-                    <p className="text-body-sm text-text-tertiary">{u.email}</p>
+                    <p className="text-body-sm text-text-primary font-medium">{u.name}</p>
+                    <p className="text-caption text-text-tertiary">{u.email}</p>
                   </div>
                   <Button size="sm" variant="ghost" onClick={() => grantAccess(u.id)}>
                     <Plus className="h-3 w-3" /> Grant

@@ -6,10 +6,11 @@ import { Clock } from "lucide-react";
 interface TimerProps {
   timeMs: number;
   mode?: "countdown" | "stopwatch";
+  pill?: boolean;
   className?: string;
 }
 
-export default function Timer({ timeMs, mode = "stopwatch", className }: TimerProps) {
+export default function Timer({ timeMs, mode = "stopwatch", pill, className }: TimerProps) {
   const totalSeconds = Math.max(0, Math.floor(timeMs / 1000));
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
@@ -21,16 +22,24 @@ export default function Timer({ timeMs, mode = "stopwatch", className }: TimerPr
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 font-mono text-h3",
+        "inline-flex items-center gap-1.5 font-mono font-semibold tabular-nums tracking-tight",
         {
           "text-text-secondary": !isWarning && !isCritical,
           "text-warning": isWarning,
-          "text-error animate-pulse-warning": isCritical,
+          "text-error": isCritical,
         },
+        pill &&
+          cn(
+            "px-4 py-2 rounded-md border text-body-lg",
+            !isWarning && !isCritical && "bg-[var(--color-timer-bg)] border-border-default",
+            isWarning && "bg-[var(--color-timer-warning-bg)] border-warning/40",
+            isCritical && "bg-[var(--color-timer-critical-bg)] border-error/40 animate-pulse-glow"
+          ),
+        !pill && "text-body",
         className
       )}
     >
-      <Clock className="h-4 w-4" />
+      <Clock className={cn(pill ? "h-5 w-5" : "h-4 w-4")} />
       {formatted}
     </span>
   );

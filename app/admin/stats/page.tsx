@@ -4,14 +4,13 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import Card from "@/components/ui/Card";
 import ProgressBar from "@/components/ui/ProgressBar";
 
 export default async function AdminStatsPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
   if (session.user.role !== "ADMIN") redirect("/dashboard");
-  const [users, questions, attempts, correct, topUsers, topChapters] = await Promise.all([
+  const [users, questions, attempts, correct, topUsers] = await Promise.all([
     prisma.user.count(),
     prisma.question.count(),
     prisma.userAttempt.count(),
@@ -24,12 +23,6 @@ export default async function AdminStatsPage() {
         _count: { select: { attempts: true } },
       },
       orderBy: { attempts: { _count: "desc" } },
-      take: 10,
-    }),
-    prisma.userAttempt.groupBy({
-      by: ["questionId"],
-      _count: true,
-      orderBy: { _count: { questionId: "desc" } },
       take: 10,
     }),
   ]);
@@ -54,50 +47,48 @@ export default async function AdminStatsPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
-          { label: "Total Users", value: users },
-          { label: "Total Questions", value: questions.toLocaleString() },
-          { label: "Total Attempts", value: attempts.toLocaleString() },
-          { label: "Avg Accuracy", value: `${accuracy}%` },
+          { label: "USERS", value: users },
+          { label: "QUESTIONS", value: questions.toLocaleString() },
+          { label: "ATTEMPTS", value: attempts.toLocaleString() },
+          { label: "ACCURACY", value: `${accuracy}%` },
         ].map((s) => (
-          <Card key={s.label} compact>
-            <p className="text-h2 text-text-primary">{s.value}</p>
-            <p className="text-caption text-text-tertiary">{s.label}</p>
-          </Card>
+          <div key={s.label} className="bg-surface-tertiary rounded-md p-3">
+            <p className="text-overline text-text-tertiary">{s.label}</p>
+            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
+          </div>
         ))}
       </div>
 
       {/* Difficulty */}
       <div>
         <h2 className="text-h3 text-text-primary mb-3">Accuracy by Difficulty</h2>
-        <Card>
-          <div className="space-y-4">
-            {[
-              { label: "Easy", correct: easy, total: easyTotal },
-              { label: "Medium", correct: medium, total: mediumTotal },
-              { label: "Hard", correct: hard, total: hardTotal },
-            ].map((d) => {
-              const acc = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
-              return (
-                <div key={d.label}>
-                  <div className="flex justify-between mb-1.5">
-                    <span className="text-body text-text-primary">{d.label}</span>
-                    <span className="text-body-sm text-text-secondary">{acc}% ({d.total})</span>
-                  </div>
-                  <ProgressBar
-                    value={acc}
-                    color={acc >= 70 ? "success" : acc >= 50 ? "warning" : "error"}
-                  />
+        <div className="space-y-3">
+          {[
+            { label: "Easy", correct: easy, total: easyTotal },
+            { label: "Medium", correct: medium, total: mediumTotal },
+            { label: "Hard", correct: hard, total: hardTotal },
+          ].map((d) => {
+            const acc = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+            return (
+              <div key={d.label}>
+                <div className="flex justify-between mb-1.5">
+                  <span className="text-body-sm text-text-primary">{d.label}</span>
+                  <span className="text-body-sm text-text-secondary">{acc}% ({d.total})</span>
                 </div>
-              );
-            })}
-          </div>
-        </Card>
+                <ProgressBar
+                  value={acc}
+                  color={acc >= 70 ? "success" : acc >= 50 ? "warning" : "error"}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {/* Most Active Users */}
       <div>
         <h2 className="text-h3 text-text-primary mb-3">Most Active Users</h2>
-        <div className="bg-surface-secondary border border-border-default rounded-[12px] overflow-hidden">
+        <div className="border border-border-default rounded-md overflow-hidden">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border-default bg-surface-tertiary">
@@ -111,8 +102,8 @@ export default async function AdminStatsPage() {
               {topUsers.map((u, i) => (
                 <tr key={u.id}>
                   <td className="px-4 py-2.5 text-body-sm text-text-tertiary">{i + 1}</td>
-                  <td className="px-4 py-2.5 text-body text-text-primary">{u.name}</td>
-                  <td className="px-4 py-2.5 text-body text-text-secondary">{u.email}</td>
+                  <td className="px-4 py-2.5 text-body-sm text-text-primary font-medium">{u.name}</td>
+                  <td className="px-4 py-2.5 text-body-sm text-text-secondary">{u.email}</td>
                   <td className="px-4 py-2.5 text-body-sm text-text-tertiary text-right">
                     {u._count.attempts}
                   </td>

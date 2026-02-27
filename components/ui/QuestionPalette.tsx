@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { Flag } from "lucide-react";
 
 interface QuestionPaletteProps {
   total: number;
@@ -39,18 +40,21 @@ export default function QuestionPalette({
             key={i}
             onClick={() => onJump(i)}
             className={cn(
-              "w-9 h-9 rounded-[8px] text-caption font-semibold transition-all duration-150 cursor-pointer",
-              "flex items-center justify-center",
+              "relative w-10 h-10 rounded-lg text-caption font-semibold transition-colors duration-150 cursor-pointer",
+              "flex items-center justify-center hover:bg-surface-hover",
               {
                 "bg-surface-tertiary text-text-tertiary": !hasAnswer && !isFlagged && !isCurrent,
-                "bg-accent-subtle text-accent": hasAnswer && !isCurrent,
-                "border-2 border-warning border-dashed bg-warning-bg text-warning":
+                "bg-accent-subtle text-accent border border-accent/20": hasAnswer && !isCurrent,
+                "border border-dashed border-warning bg-warning-bg text-warning":
                   isFlagged && !isCurrent,
-                "ring-2 ring-accent ring-offset-1 ring-offset-surface-primary":
+                "bg-accent text-white ring-2 ring-accent/40 ring-offset-2 ring-offset-surface-primary":
                   isCurrent,
               }
             )}
           >
+            {isFlagged && (
+              <Flag className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 text-warning" fill="currentColor" />
+            )}
             {i + 1}
           </button>
         );

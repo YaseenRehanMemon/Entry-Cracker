@@ -4,9 +4,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import Card from "@/components/ui/Card";
 import Link from "next/link";
-import { Users, BookOpen, FileText, TrendingUp } from "lucide-react";
+import Button from "@/components/ui/Button";
 
 export default async function AdminDashboardPage() {
   const session = await getServerSession(authOptions);
@@ -26,37 +25,28 @@ export default async function AdminDashboardPage() {
 
   const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
 
-  const stats = [
-    { label: "Users", value: users, icon: Users },
-    { label: "Questions", value: questions.toLocaleString(), icon: FileText },
-    { label: "Attempts", value: attempts.toLocaleString(), icon: TrendingUp },
-    { label: "Accuracy", value: `${accuracy}%`, icon: BookOpen },
-  ];
-
   return (
     <div className="space-y-6">
       <h1 className="text-h1 text-text-primary">Admin Dashboard</h1>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {stats.map((s) => (
-          <Card key={s.label} compact>
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-[8px] bg-accent-subtle flex items-center justify-center shrink-0">
-                <s.icon className="h-4 w-4 text-accent" />
-              </div>
-              <div>
-                <p className="text-h2 text-text-primary leading-none">{s.value}</p>
-                <p className="text-caption text-text-tertiary mt-0.5">{s.label}</p>
-              </div>
-            </div>
-          </Card>
+        {[
+          { label: "USERS", value: users },
+          { label: "QUESTIONS", value: questions.toLocaleString() },
+          { label: "ATTEMPTS", value: attempts.toLocaleString() },
+          { label: "ACCURACY", value: `${accuracy}%` },
+        ].map((s) => (
+          <div key={s.label} className="bg-surface-tertiary rounded-md p-3">
+            <p className="text-overline text-text-tertiary">{s.label}</p>
+            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
+          </div>
         ))}
       </div>
 
       {/* Recent Registrations */}
       <div>
         <h2 className="text-h3 text-text-primary mb-3">Recent Registrations</h2>
-        <div className="bg-surface-secondary border border-border-default rounded-[12px] overflow-hidden">
+        <div className="border border-border-default rounded-md overflow-hidden">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border-default bg-surface-tertiary">
@@ -69,11 +59,11 @@ export default async function AdminDashboardPage() {
             <tbody className="divide-y divide-border-default">
               {recentUsers.map((u) => (
                 <tr key={u.id}>
-                  <td className="px-4 py-2.5 text-body text-text-primary">{u.name}</td>
-                  <td className="px-4 py-2.5 text-body text-text-secondary">{u.email}</td>
+                  <td className="px-4 py-2.5 text-body-sm text-text-primary font-medium">{u.name}</td>
+                  <td className="px-4 py-2.5 text-body-sm text-text-secondary">{u.email}</td>
                   <td className="px-4 py-2.5">
                     <span
-                      className={`text-caption font-semibold ${u.role === "ADMIN" ? "text-accent" : "text-text-tertiary"}`}
+                      className={`text-caption font-medium ${u.role === "ADMIN" ? "text-accent" : "text-text-tertiary"}`}
                     >
                       {u.role}
                     </span>
@@ -88,24 +78,15 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="flex gap-3 flex-wrap">
-        <Link
-          href="/admin/users"
-          className="h-10 px-5 inline-flex items-center text-sm font-medium text-accent border border-accent rounded-[10px] hover:bg-accent-subtle transition-colors"
-        >
-          Manage Users
+      <div className="flex gap-2 flex-wrap">
+        <Link href="/admin/users">
+          <Button variant="secondary" size="sm">Manage Users</Button>
         </Link>
-        <Link
-          href="/admin/books"
-          className="h-10 px-5 inline-flex items-center text-sm font-medium text-accent border border-accent rounded-[10px] hover:bg-accent-subtle transition-colors"
-        >
-          Book Access
+        <Link href="/admin/books">
+          <Button variant="secondary" size="sm">Book Access</Button>
         </Link>
-        <Link
-          href="/admin/stats"
-          className="h-10 px-5 inline-flex items-center text-sm font-medium text-accent border border-accent rounded-[10px] hover:bg-accent-subtle transition-colors"
-        >
-          View Stats
+        <Link href="/admin/stats">
+          <Button variant="secondary" size="sm">View Stats</Button>
         </Link>
       </div>
     </div>

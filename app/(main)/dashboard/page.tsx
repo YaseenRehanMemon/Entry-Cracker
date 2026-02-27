@@ -3,9 +3,9 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import Card from "@/components/ui/Card";
 import ProgressBar from "@/components/ui/ProgressBar";
-import { ArrowRight, BookOpen, Target, CheckCircle2, XCircle } from "lucide-react";
+import Button from "@/components/ui/Button";
+import { ArrowRight, BookOpen, ChevronRight, CheckCircle2 } from "lucide-react";
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -13,7 +13,7 @@ export default async function DashboardPage() {
 
   const userId = session.user.id;
 
-  const [totalAttempts, correctAttempts, recentAttempts, chaptersAttempted] =
+  const [totalAttempts, correctAttempts, recentAttempts, chaptersAttempted, allAttempts] =
     await Promise.all([
       prisma.userAttempt.count({ where: { userId } }),
       prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
@@ -32,112 +32,172 @@ export default async function DashboardPage() {
         select: { question: { select: { chapterId: true } } },
         distinct: ["questionId"],
       }),
+      prisma.userAttempt.findMany({
+        where: { userId },
+        select: {
+          isCorrect: true,
+          question: {
+            select: {
+              chapter: {
+                select: { id: true, name: true, book: { select: { subject: { select: { name: true } } } } },
+              },
+            },
+          },
+        },
+      }),
     ]);
 
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
   const uniqueChapters = new Set(chaptersAttempted.map((a) => a.question.chapterId)).size;
 
-  const firstName = session.user.name?.split(" ")[0] || "Student";
+  // Calculate weak areas
+  const chapterMap = new Map<string, { name: string; subject: string; correct: number; total: number }>();
+  for (const a of allAttempts) {
+    const ch = a.question.chapter;
+    const entry = chapterMap.get(ch.id) || { name: ch.name, subject: ch.book.subject.name, correct: 0, total: 0 };
+    entry.total++;
+    if (a.isCorrect) entry.correct++;
+    chapterMap.set(ch.id, entry);
+  }
 
-  const stats = [
-    { icon: BookOpen, value: totalAttempts.toLocaleString(), label: "Solved" },
-    { icon: Target, value: `${accuracy}%`, label: "Accuracy" },
-    { icon: CheckCircle2, value: uniqueChapters.toString(), label: "Chapters" },
-    { icon: XCircle, value: correctAttempts.toLocaleString(), label: "Correct" },
-  ];
+  const weakChapters = Array.from(chapterMap.values())
+    .filter((ch) => ch.total >= 3)
+    .map((ch) => ({ ...ch, accuracy: Math.round((ch.correct / ch.total) * 100) }))
+    .filter((ch) => ch.accuracy < 60)
+    .sort((a, b) => a.accuracy - b.accuracy)
+    .slice(0, 4);
+
+  const firstName = session.user.name?.split(" ")[0] || "Student";
+  const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
 
   return (
     <div className="space-y-6">
-      {/* Greeting */}
-      <div>
-        <h1 className="text-h1 text-text-primary">Good to see you, {firstName}</h1>
-        <p className="text-body text-text-secondary mt-1">
-          You&apos;ve solved {totalAttempts} questions total
-        </p>
+      {/* Header */}
+      <div className="flex items-baseline justify-between">
+        <div>
+          <h1 className="text-h1 text-text-primary">Good to see you, {firstName}</h1>
+          <p className="text-body text-text-secondary mt-1">
+            You&apos;ve solved {totalAttempts} questions so far.
+          </p>
+        </div>
+        <span className="text-body-sm text-text-tertiary hidden sm:block">{today}</span>
       </div>
 
-      {/* Stats */}
+      {/* Stat bar */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {stats.map((s) => (
-          <Card key={s.label} compact>
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-[8px] bg-accent-subtle flex items-center justify-center shrink-0">
-                <s.icon className="h-4 w-4 text-accent" />
-              </div>
-              <div>
-                <p className="text-h2 text-text-primary leading-none">{s.value}</p>
-                <p className="text-caption text-text-tertiary mt-0.5">{s.label}</p>
-              </div>
-            </div>
-          </Card>
+        {[
+          { label: "QUESTIONS SOLVED", value: totalAttempts.toLocaleString(), border: "border-accent" },
+          { label: "ACCURACY", value: `${accuracy}%`, border: "border-success" },
+          { label: "CORRECT", value: correctAttempts.toLocaleString(), border: "border-[#10B981]" },
+          { label: "CHAPTERS", value: uniqueChapters.toString(), border: "border-warning" },
+        ].map((s) => (
+          <div key={s.label} className={`bg-surface-tertiary rounded-md p-3 border-l-[3px] ${s.border}`}>
+            <p className="text-overline text-text-tertiary">{s.label}</p>
+            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
+          </div>
         ))}
       </div>
 
-      {/* Continue */}
-      {recentAttempts.length > 0 && (
-        <div>
-          <h2 className="text-h3 text-text-primary mb-3">Continue where you left off</h2>
-          <Card interactive>
-            <Link
-              href={`/books/${recentAttempts[0].question.chapter.bookId}/chapters/${recentAttempts[0].question.chapterId}/practice`}
-              className="flex items-center justify-between"
-            >
-              <div>
-                <p className="text-body font-medium text-text-primary">
-                  {recentAttempts[0].question.chapter.book.name}
-                </p>
-                <p className="text-body-sm text-text-secondary">
-                  {recentAttempts[0].question.chapter.name} &middot; Practice Mode
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 text-accent shrink-0" />
-            </Link>
-          </Card>
-        </div>
-      )}
-
-      {/* Recent Activity */}
-      {recentAttempts.length > 0 && (
-        <div>
-          <h2 className="text-h3 text-text-primary mb-3">Recent Activity</h2>
-          <Card>
-            <div className="divide-y divide-border-default">
-              {recentAttempts.map((a) => (
-                <div key={a.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-                  <div
-                    className={`w-2 h-2 rounded-full shrink-0 ${a.isCorrect ? "bg-success" : "bg-error"}`}
-                  />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-body-sm text-text-primary truncate">
-                      {a.question.chapter.book.name} &middot; {a.question.chapter.name}
-                    </p>
-                  </div>
-                  <span
-                    className={`text-caption font-medium ${a.isCorrect ? "text-success" : "text-error"}`}
+      {/* Main grid */}
+      <div className="grid grid-cols-12 gap-6">
+        {/* Left column */}
+        <div className="col-span-12 lg:col-span-8 space-y-6">
+          {recentAttempts.length > 0 && (
+            <div>
+              <h2 className="text-h3 text-text-primary mb-3">Continue Learning</h2>
+              <div className="space-y-1.5">
+                {recentAttempts.slice(0, 3).map((a) => (
+                  <Link
+                    key={a.id}
+                    href={`/books/${a.question.chapter.bookId}/chapters/${a.question.chapterId}/practice`}
+                    className="flex items-center justify-between px-4 py-3 rounded-md bg-surface-secondary border border-border-default hover:bg-surface-hover hover:border-border-strong transition-colors duration-150"
                   >
-                    {a.isCorrect ? "Correct" : "Wrong"}
-                  </span>
-                </div>
-              ))}
+                    <div className="min-w-0">
+                      <p className="text-body font-medium text-text-primary truncate">
+                        {a.question.chapter.book.name}
+                      </p>
+                      <p className="text-body-sm text-text-secondary">
+                        {a.question.chapter.name.split(" - ")[0]} · Practice
+                      </p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0 ml-3" />
+                  </Link>
+                ))}
+              </div>
             </div>
-          </Card>
+          )}
+
+          {/* Recent Activity */}
+          {recentAttempts.length > 0 && (
+            <div>
+              <h2 className="text-h3 text-text-primary mb-3">Recent Activity</h2>
+              <div className="border border-border-default rounded-md overflow-hidden divide-y divide-border-default">
+                {recentAttempts.map((a) => (
+                  <div key={a.id} className="flex items-center gap-3 px-4 py-2.5">
+                    <span className={`w-2 h-2 rounded-full shrink-0 ${a.isCorrect ? "bg-success" : "bg-error"}`} />
+                    <p className="text-body-sm text-text-primary truncate flex-1 font-medium">
+                      {a.question.chapter.book.name} · {a.question.chapter.name.split(" - ")[0]}
+                    </p>
+                    <span className={`text-caption font-medium ${a.isCorrect ? "text-success" : "text-error"}`}>
+                      {a.isCorrect ? "Correct" : "Wrong"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-      )}
+
+        {/* Right column */}
+        <div className="col-span-12 lg:col-span-4">
+          {weakChapters.length > 0 && (
+            <div>
+              <h2 className="text-h3 text-text-primary mb-3">Weak Areas</h2>
+              <div className="space-y-3">
+                {weakChapters.map((ch) => (
+                  <div key={ch.name} className="flex items-center gap-3">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-body-sm font-medium text-text-primary">{ch.name.split(" - ")[0]}</p>
+                      <p className="text-caption text-text-tertiary">{ch.subject}</p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <ProgressBar value={ch.accuracy} color="error" className="w-16" />
+                      <span className="text-caption text-error font-medium w-8 text-right">{ch.accuracy}%</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {weakChapters.length === 0 && totalAttempts > 0 && (
+            <div>
+              <h2 className="text-h3 text-text-primary mb-3">Performance</h2>
+              <div className="text-center py-6">
+                <CheckCircle2 className="h-8 w-8 text-success mx-auto mb-2" />
+                <p className="text-body font-medium text-text-primary">Great job!</p>
+                <p className="text-body-sm text-text-secondary mt-0.5">No weak areas detected.</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
 
       {totalAttempts === 0 && (
-        <Card className="text-center py-12">
-          <BookOpen className="h-12 w-12 text-text-tertiary mx-auto mb-3" strokeWidth={1.5} />
-          <h3 className="text-h3 text-text-primary mb-1">Welcome to EntryCracker</h3>
-          <p className="text-body text-text-secondary mb-4">
+        <div className="text-center py-10">
+          <div className="w-16 h-16 rounded-md bg-surface-tertiary flex items-center justify-center mx-auto mb-4">
+            <BookOpen className="h-8 w-8 text-text-tertiary" strokeWidth={1.5} />
+          </div>
+          <h3 className="text-h2 text-text-primary mb-1.5">Welcome to EntryCracker</h3>
+          <p className="text-body text-text-secondary mb-5">
             Start by picking a book from the Library.
           </p>
-          <Link
-            href="/library"
-            className="inline-flex items-center gap-2 h-10 px-5 text-sm font-medium bg-accent text-text-inverse rounded-[10px] hover:bg-accent-hover transition-colors"
-          >
-            Go to Library <ArrowRight className="h-4 w-4" />
+          <Link href="/library">
+            <Button>
+              Go to Library <ArrowRight className="h-4 w-4" />
+            </Button>
           </Link>
-        </Card>
+        </div>
       )}
     </div>
   );

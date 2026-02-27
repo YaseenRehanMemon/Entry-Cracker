@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 interface CardProps {
   children: React.ReactNode;
   className?: string;
-  compact?: boolean;
   interactive?: boolean;
   onClick?: () => void;
 }
@@ -11,7 +10,6 @@ interface CardProps {
 export default function Card({
   children,
   className,
-  compact,
   interactive,
   onClick,
 }: CardProps) {
@@ -20,9 +18,10 @@ export default function Card({
     <Component
       onClick={onClick}
       className={cn(
-        "bg-surface-secondary border border-border-default rounded-[12px] shadow-sm dark:shadow-none",
-        compact ? "p-4" : "p-5",
-        interactive && "hover:border-border-strong transition-colors duration-150 cursor-pointer",
+        "rounded-md p-4 bg-surface-secondary border border-border-default",
+        interactive &&
+          "hover:bg-surface-hover hover:border-border-strong transition-colors duration-150 cursor-pointer",
+        !interactive && "transition-colors duration-150",
         onClick && "w-full text-left",
         className
       )}

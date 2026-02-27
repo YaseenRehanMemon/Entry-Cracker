@@ -17,18 +17,22 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 cursor-pointer",
+          "inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150 cursor-pointer",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           {
-            "bg-accent text-text-inverse hover:bg-accent-hover": variant === "primary",
-            "bg-transparent text-accent border border-accent hover:bg-accent-subtle": variant === "secondary",
-            "bg-transparent text-text-secondary hover:bg-surface-hover": variant === "ghost",
-            "bg-error text-white hover:opacity-90": variant === "danger",
+            "bg-accent text-white hover:bg-accent-hover dark:bg-accent dark:hover:bg-accent-hover":
+              variant === "primary",
+            "bg-transparent text-text-primary border border-border-strong hover:bg-surface-hover":
+              variant === "secondary",
+            "bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text-primary":
+              variant === "ghost",
+            "bg-error text-white hover:bg-error/90":
+              variant === "danger",
           },
           {
-            "h-9 px-3 text-[13px] rounded-[8px]": size === "sm",
-            "h-10 px-5 text-sm rounded-[10px]": size === "md",
-            "h-12 px-6 text-base rounded-[10px]": size === "lg",
+            "h-8 px-3 text-body-sm rounded-md": size === "sm",
+            "h-9 px-4 text-body rounded-md": size === "md",
+            "h-10 px-5 text-body rounded-md": size === "lg",
           },
           className
         )}

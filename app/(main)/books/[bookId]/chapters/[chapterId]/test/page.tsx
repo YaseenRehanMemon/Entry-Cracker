@@ -9,9 +9,9 @@ import MathText from "@/components/ui/MathText";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import Timer from "@/components/ui/Timer";
+import ProgressBar from "@/components/ui/ProgressBar";
 import QuestionPalette from "@/components/ui/QuestionPalette";
-import Card from "@/components/ui/Card";
-import { ArrowLeft, ArrowRight, Flag, Loader2, XCircle, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Flag, Loader2, XCircle, CheckCircle2, Pause, Play, Send, X } from "lucide-react";
 import { QUESTIONS_PER_TEST, TEST_TIME_LIMIT_MS } from "@/lib/constants";
 
 export default function TestPage() {
@@ -62,11 +62,19 @@ export default function TestPage() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [test]);
 
+  // Body scroll lock
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, []);
+
   // Loading
   if (test.status === "loading" || test.status === "idle") {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-6 w-6 animate-spin text-accent" />
+      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+        <div className="flex items-center justify-center min-h-screen">
+          <Loader2 className="h-6 w-6 animate-spin text-accent" />
+        </div>
       </div>
     );
   }
@@ -74,12 +82,16 @@ export default function TestPage() {
   // Error
   if (test.error && test.status !== "active") {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-        <XCircle className="h-12 w-12 text-error mb-3" />
-        <h2 className="text-h3 text-text-primary mb-1">{test.error}</h2>
-        <Button onClick={() => window.location.reload()} variant="secondary" className="mt-3">
-          Retry
-        </Button>
+      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+        <div className="flex flex-col items-center justify-center min-h-screen text-center px-4">
+          <div className="w-14 h-14 rounded-md bg-error-bg flex items-center justify-center mb-4">
+            <XCircle className="h-7 w-7 text-error" />
+          </div>
+          <h2 className="text-h2 text-text-primary mb-1">{test.error}</h2>
+          <Button onClick={() => window.location.reload()} variant="secondary" className="mt-4">
+            Retry
+          </Button>
+        </div>
       </div>
     );
   }
@@ -89,42 +101,44 @@ export default function TestPage() {
     const { score, correct, total, answered } = test.results;
 
     return (
-      <div className="max-w-lg mx-auto py-10 space-y-6 text-center animate-fade-in">
-        <div className={`text-display ${score >= 70 ? "text-success" : score >= 50 ? "text-warning" : "text-error"}`}>
-          {score}%
-        </div>
-        <h1 className="text-h1 text-text-primary">Test Complete</h1>
+      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+        <div className="max-w-sm mx-auto py-8 space-y-6 text-center animate-scale-in min-h-screen flex flex-col items-center justify-center">
+          <div className={`text-display ${score >= 70 ? "text-success" : score >= 50 ? "text-warning" : "text-error"}`}>
+            {score}%
+          </div>
+          <h1 className="text-h2 text-text-primary">Test Complete</h1>
 
-        <div className="grid grid-cols-3 gap-3">
-          <Card compact>
-            <p className="text-h2 text-success">{correct}</p>
-            <p className="text-caption text-text-tertiary">Correct</p>
-          </Card>
-          <Card compact>
-            <p className="text-h2 text-error">{total - correct}</p>
-            <p className="text-caption text-text-tertiary">Wrong</p>
-          </Card>
-          <Card compact>
-            <p className="text-h2 text-text-primary">{answered}/{total}</p>
-            <p className="text-caption text-text-tertiary">Answered</p>
-          </Card>
-        </div>
+          <div className="flex justify-center gap-6">
+            <div>
+              <p className="text-h2 font-bold text-success">{correct}</p>
+              <p className="text-caption text-text-tertiary">Correct</p>
+            </div>
+            <div>
+              <p className="text-h2 font-bold text-error">{total - correct}</p>
+              <p className="text-caption text-text-tertiary">Wrong</p>
+            </div>
+            <div>
+              <p className="text-h2 font-bold text-text-primary">{answered}/{total}</p>
+              <p className="text-caption text-text-tertiary">Answered</p>
+            </div>
+          </div>
 
-        <div className="flex gap-3 justify-center pt-2">
-          {test.sessionId && (
-            <Button onClick={() => router.push(`/test/results/${test.sessionId}`)}>
-              Review Answers
+          <div className="flex gap-3 justify-center pt-2">
+            {test.sessionId && (
+              <Button onClick={() => router.push(`/test/results/${test.sessionId}`)}>
+                Review Answers
+              </Button>
+            )}
+            <Button variant="secondary" onClick={() => window.location.reload()}>
+              Retake Test
             </Button>
-          )}
-          <Button variant="secondary" onClick={() => window.location.reload()}>
-            Retake Test
-          </Button>
-          <Button
-            variant="ghost"
-            onClick={() => router.push(`/books/${bookId}/chapters/${chapterId}`)}
-          >
-            Back
-          </Button>
+            <Button
+              variant="ghost"
+              onClick={() => router.push(`/books/${bookId}/chapters/${chapterId}`)}
+            >
+              Back
+            </Button>
+          </div>
         </div>
       </div>
     );
@@ -140,87 +154,164 @@ export default function TestPage() {
   const selectedOption = test.answers.get(q.id);
 
   return (
-    <div className="max-w-[960px] mx-auto">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-body-sm text-text-secondary font-medium">
-          Test &middot; Q{test.currentIndex + 1}/{test.questions.length}
-        </span>
-        <Timer timeMs={timer.timeMs} mode="countdown" />
-        <Button
-          size="sm"
-          onClick={() => setShowSubmitModal(true)}
-        >
-          Submit
-        </Button>
+    <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      {/* Sticky header */}
+      <div className="sticky top-0 z-10 bg-surface-primary/95 backdrop-blur-sm border-b border-border-default">
+        <div className="max-w-[1120px] mx-auto px-5 lg:px-8 flex items-center justify-between h-14">
+          <span className="text-body font-semibold text-text-primary">
+            Q {test.currentIndex + 1}/{test.questions.length}
+          </span>
+
+          <Timer timeMs={timer.timeMs} mode="countdown" pill />
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => { timer.isRunning ? timer.pause() : timer.start(); }}
+            >
+              {timer.isRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            </Button>
+            <Button
+              size="sm"
+              onClick={() => setShowSubmitModal(true)}
+            >
+              <Send className="h-3.5 w-3.5" /> Submit
+            </Button>
+          </div>
+        </div>
       </div>
 
-      <div className="lg:flex lg:gap-6">
-        {/* Main */}
-        <div className="flex-1 min-w-0">
-          <div className="animate-fade-in" key={test.currentIndex}>
-            {/* Question */}
-            <div className="flex items-center gap-2 mb-3">
-              <Badge
-                variant={
-                  q.difficulty === "EASY" ? "success" : q.difficulty === "HARD" ? "error" : "warning"
-                }
+      {/* Main layout */}
+      <div className="max-w-[1120px] mx-auto px-5 lg:px-8 py-6">
+        <div className="grid grid-cols-12 gap-6">
+          {/* Question area */}
+          <div className="col-span-12 lg:col-span-8">
+            <div className="animate-question-enter" key={test.currentIndex}>
+              <div className="flex items-center gap-2 mb-4">
+                <Badge
+                  variant={
+                    q.difficulty === "EASY" ? "success" : q.difficulty === "HARD" ? "error" : "warning"
+                  }
+                >
+                  {q.difficulty}
+                </Badge>
+              </div>
+
+              <div className="bg-surface-secondary border-l-3 border-accent rounded-lg p-5 mb-5">
+                <div className="text-body-lg text-text-primary leading-relaxed">
+                  <MathText text={q.questionText} />
+                </div>
+              </div>
+
+              {/* Options */}
+              <div className="space-y-2.5">
+                {q.options.map((opt) => (
+                  <MCQOption
+                    key={opt.key}
+                    optionKey={opt.key}
+                    text={opt.text}
+                    state={selectedOption === opt.key ? "selected" : "default"}
+                    onClick={() => test.selectAnswer(q.id, opt.key)}
+                  />
+                ))}
+              </div>
+
+              {/* Flag */}
+              <button
+                onClick={() => test.toggleFlag(q.id)}
+                className={`mt-3 inline-flex items-center gap-1.5 text-caption cursor-pointer transition-colors font-medium ${
+                  isFlagged ? "text-warning" : "text-text-tertiary hover:text-warning"
+                }`}
               >
-                {q.difficulty}
-              </Badge>
+                <Flag className="h-3.5 w-3.5" fill={isFlagged ? "currentColor" : "none"} />
+                {isFlagged ? "Flagged" : "Flag for review"}
+              </button>
             </div>
 
-            <div className="text-body-lg text-text-primary mb-5 leading-relaxed">
-              <MathText text={q.questionText} />
-            </div>
+            {/* Navigation */}
+            <div className="flex items-center justify-between mt-6 pt-4 border-t border-border-default">
+              <Button variant="ghost" size="sm" onClick={test.prev} disabled={test.currentIndex === 0}>
+                <ArrowLeft className="h-4 w-4" /> Prev
+              </Button>
 
-            {/* Options */}
-            <div className="space-y-2.5">
-              {q.options.map((opt) => (
-                <MCQOption
-                  key={opt.key}
-                  optionKey={opt.key}
-                  text={opt.text}
-                  state={selectedOption === opt.key ? "selected" : "default"}
-                  onClick={() => test.selectAnswer(q.id, opt.key)}
-                />
-              ))}
-            </div>
+              {/* Mobile palette toggle */}
+              <button
+                onClick={() => setShowPalette(true)}
+                className="lg:hidden text-body-sm text-accent font-medium cursor-pointer"
+              >
+                Q {test.currentIndex + 1}/{test.questions.length}
+              </button>
 
-            {/* Flag */}
-            <button
-              onClick={() => test.toggleFlag(q.id)}
-              className={`mt-4 inline-flex items-center gap-1.5 text-body-sm cursor-pointer transition-colors ${
-                isFlagged ? "text-warning" : "text-text-tertiary hover:text-warning"
-              }`}
-            >
-              <Flag className="h-4 w-4" fill={isFlagged ? "currentColor" : "none"} />
-              {isFlagged ? "Flagged" : "Flag for review"}
-            </button>
+              <Button variant="ghost" size="sm" onClick={test.next} disabled={test.currentIndex === test.questions.length - 1}>
+                Next <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
 
-          {/* Navigation */}
-          <div className="flex items-center justify-between mt-6 pt-4 border-t border-border-default">
-            <Button variant="ghost" size="sm" onClick={test.prev} disabled={test.currentIndex === 0}>
-              <ArrowLeft className="h-4 w-4" /> Prev
-            </Button>
+          {/* Desktop palette sidebar */}
+          <div className="hidden lg:block col-span-4">
+            <div className="sticky top-20">
+              <p className="text-overline text-text-tertiary mb-3">Question Navigator</p>
+              <QuestionPalette
+                total={test.questions.length}
+                currentIndex={test.currentIndex}
+                answered={test.answers}
+                flagged={test.flagged}
+                questionIds={test.questions.map((q) => q.id)}
+                onJump={test.goTo}
+              />
 
-            {/* Mobile palette toggle */}
-            <button
-              onClick={() => setShowPalette(!showPalette)}
-              className="lg:hidden text-body-sm text-accent font-medium cursor-pointer"
-            >
-              Q{test.currentIndex + 1}/{test.questions.length}
-            </button>
+              {/* Progress */}
+              <div className="mt-4 pt-3 border-t border-border-default">
+                <ProgressBar value={test.answers.size} max={test.questions.length} />
+                <p className="text-caption text-text-secondary mt-1.5">
+                  {test.answers.size} of {test.questions.length} answered
+                </p>
+              </div>
 
-            <Button variant="ghost" size="sm" onClick={test.next} disabled={test.currentIndex === test.questions.length - 1}>
-              Next <ArrowRight className="h-4 w-4" />
-            </Button>
+              {/* Legend */}
+              <div className="mt-3 pt-3 border-t border-border-default flex gap-4 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-accent-subtle border border-accent/30" />
+                  Answered
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
+                  <span className="w-2.5 h-2.5 rounded-sm border border-dashed border-warning bg-warning-bg" />
+                  Flagged
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-surface-tertiary" />
+                  Remaining
+                </span>
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
 
-          {/* Mobile palette */}
-          {showPalette && (
-            <div className="lg:hidden mt-4 p-4 bg-surface-secondary border border-border-default rounded-[12px] animate-slide-up">
+      {/* Mobile bottom sheet */}
+      {showPalette && (
+        <>
+          <div
+            className="lg:hidden fixed inset-0 z-[55] bg-black/50"
+            onClick={() => setShowPalette(false)}
+          />
+          <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[56] bg-surface-secondary rounded-t-2xl animate-bottom-sheet-up">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-2">
+              <div className="w-10 h-1 rounded-full bg-border-strong" />
+            </div>
+            <div className="px-5 pb-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <p className="text-overline text-text-tertiary">Question Navigator</p>
+                <button
+                  onClick={() => setShowPalette(false)}
+                  className="text-text-tertiary hover:text-text-primary cursor-pointer"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
               <QuestionPalette
                 total={test.questions.length}
                 currentIndex={test.currentIndex}
@@ -229,41 +320,21 @@ export default function TestPage() {
                 questionIds={test.questions.map((q) => q.id)}
                 onJump={(i) => { test.goTo(i); setShowPalette(false); }}
               />
-            </div>
-          )}
-        </div>
-
-        {/* Desktop palette */}
-        <div className="hidden lg:block w-52 shrink-0">
-          <div className="sticky top-20 p-4 bg-surface-secondary border border-border-default rounded-[12px]">
-            <p className="text-overline text-text-tertiary mb-3">Questions</p>
-            <QuestionPalette
-              total={test.questions.length}
-              currentIndex={test.currentIndex}
-              answered={test.answers}
-              flagged={test.flagged}
-              questionIds={test.questions.map((q) => q.id)}
-              onJump={test.goTo}
-            />
-            <div className="mt-3 pt-3 border-t border-border-default space-y-1">
-              <p className="text-caption text-text-tertiary">
-                <span className="text-accent font-medium">{test.answers.size}</span> answered
-              </p>
-              <p className="text-caption text-text-tertiary">
-                <span className="text-warning font-medium">{flaggedCount}</span> flagged
-              </p>
-              <p className="text-caption text-text-tertiary">
-                <span className="text-text-secondary font-medium">{unansweredCount}</span> remaining
-              </p>
+              <div className="pt-3 border-t border-border-default">
+                <ProgressBar value={test.answers.size} max={test.questions.length} />
+                <p className="text-caption text-text-secondary mt-1.5">
+                  {test.answers.size} of {test.questions.length} answered
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
 
       {/* Submit Modal */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-          <div className="bg-surface-secondary border border-border-default rounded-[14px] p-6 max-w-sm w-full animate-slide-up">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4">
+          <div className="max-w-sm w-full bg-surface-secondary border border-border-default rounded-xl shadow-lg p-6 animate-scale-in">
             <h2 className="text-h2 text-text-primary mb-2">Submit Test?</h2>
             <p className="text-body text-text-secondary mb-1">
               {unansweredCount > 0 && (
@@ -275,7 +346,7 @@ export default function TestPage() {
               )}
               {unansweredCount === 0 && flaggedCount === 0 && "All questions answered."}
             </p>
-            <p className="text-body-sm text-text-tertiary mb-4">
+            <p className="text-body-sm text-text-tertiary mb-5">
               You can&apos;t change answers after submission.
             </p>
             <div className="flex gap-2">
@@ -286,8 +357,8 @@ export default function TestPage() {
               >
                 Submit
               </Button>
-              <Button variant="ghost" className="flex-1" onClick={() => setShowSubmitModal(false)}>
-                Continue
+              <Button variant="secondary" className="flex-1" onClick={() => setShowSubmitModal(false)}>
+                Continue Test
               </Button>
             </div>
           </div>
