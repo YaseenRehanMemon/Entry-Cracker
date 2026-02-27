@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import usePracticeMode from "@/hooks/usePracticeMode";
 import useTimer from "@/hooks/useTimer";
@@ -21,6 +21,7 @@ import {
   AlertTriangle,
   X,
   Sparkles,
+  Save,
 } from "lucide-react";
 import type { QuestionWithOptions } from "@/types";
 
@@ -67,6 +68,7 @@ export default function PracticePage() {
 
   // Keyboard shortcuts
   useEffect(() => {
+    if (practice.inReview) return;
     function handleKey(e: KeyboardEvent) {
       if (practice.phase === "answering") {
         const keys = ["a", "b", "c", "d"];
@@ -86,13 +88,20 @@ export default function PracticePage() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [practice, timer.timeMs]);
 
-  // Body scroll lock
+  // Body scroll lock (only during active practice, not review)
   useEffect(() => {
+    if (practice.inReview) {
+      document.body.style.overflow = "";
+      return;
+    }
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [practice.inReview]);
+
+  const chapterDisplayName = chapterName ? chapterName.split(" - ")[0] : "Back";
+  const chapterUrl = `/books/${bookId}/chapters/${chapterId}`;
 
   if (loading) {
     return (
@@ -120,48 +129,18 @@ export default function PracticePage() {
     );
   }
 
-  // Practice Complete
-  if (practice.isComplete) {
-    const total = practice.stats.correct + practice.stats.incorrect + practice.stats.skipped;
-    const accuracy =
-      total > 0
-        ? Math.round(
-            (practice.stats.correct / (practice.stats.correct + practice.stats.incorrect || 1)) *
-              100
-          )
-        : 0;
-
+  // ── REVIEW MODE ──
+  if (practice.inReview || practice.isComplete) {
     return (
-      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
-        <div className="max-w-sm mx-auto py-8 space-y-6 text-center animate-scale-in min-h-screen flex flex-col items-center justify-center">
-          <CheckCircle2 className="h-12 w-12 text-success mx-auto" />
-          <h1 className="text-h2 text-text-primary">Practice Complete</h1>
-
-          <div className="flex justify-center gap-6">
-            <div>
-              <p className="text-h2 font-bold text-success">{practice.stats.correct}</p>
-              <p className="text-caption text-text-tertiary">Correct</p>
-            </div>
-            <div>
-              <p className="text-h2 font-bold text-error">{practice.stats.incorrect}</p>
-              <p className="text-caption text-text-tertiary">Wrong</p>
-            </div>
-            <div>
-              <p className="text-h2 font-bold text-text-primary">{accuracy}%</p>
-              <p className="text-caption text-text-tertiary">Accuracy</p>
-            </div>
-          </div>
-
-          <div className="flex gap-3 justify-center pt-2">
-            <Button variant="secondary" onClick={() => window.location.reload()}>
-              Practice Again
-            </Button>
-            <Button onClick={() => router.push(`/books/${bookId}/chapters/${chapterId}`)}>
-              Back to Chapter
-            </Button>
-          </div>
-        </div>
-      </div>
+      <ReviewScreen
+        questions={questions}
+        results={practice.results}
+        reviewExplanations={practice.reviewExplanations}
+        stats={practice.stats}
+        totalTimeMs={timer.timeMs}
+        chapterDisplayName={chapterDisplayName}
+        chapterUrl={chapterUrl}
+      />
     );
   }
 
@@ -184,23 +163,32 @@ export default function PracticePage() {
         <div className="max-w-[680px] mx-auto px-5 lg:px-8 flex items-center justify-between h-14">
           <div className="flex items-center gap-3">
             <button
-              onClick={() => router.push(`/books/${bookId}/chapters/${chapterId}`)}
+              onClick={() => router.push(chapterUrl)}
               className="inline-flex items-center gap-1.5 text-body-sm text-text-secondary hover:text-text-primary transition-colors cursor-pointer font-medium"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">
-                {chapterName ? chapterName.split(" - ")[0] : "Back"}
-              </span>
+              <span className="hidden sm:inline">{chapterDisplayName}</span>
             </button>
             <span className="text-body font-semibold text-text-primary">
               {practice.currentIndex + 1}/{practice.totalQuestions}
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <Timer timeMs={timer.timeMs} />
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                timer.pause();
+                practice.saveAndQuit();
+              }}
+              className="text-text-secondary"
+            >
+              <Save className="h-4 w-4" /> <span className="hidden sm:inline">Save & Quit</span>
+            </Button>
             <button
-              onClick={() => router.push(`/books/${bookId}/chapters/${chapterId}`)}
+              onClick={() => router.push(chapterUrl)}
               className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer"
               title="Exit Practice"
             >
@@ -208,7 +196,6 @@ export default function PracticePage() {
             </button>
           </div>
         </div>
-        {/* Progress bar under header */}
         <ProgressBar
           value={practice.currentIndex + 1}
           max={practice.totalQuestions}
@@ -271,13 +258,11 @@ export default function PracticePage() {
               />
             ))}
           </div>
-
         </div>
 
         {/* Result + Explain with AI */}
         {practice.phase === "revealed" && (
           <div className="animate-slide-down mt-6 space-y-4">
-            {/* Result indicator */}
             <div
               className={`flex items-center gap-2.5 px-4 py-3 rounded-lg ${
                 practice.isCorrect ? "bg-success-bg" : "bg-error-bg"
@@ -297,7 +282,6 @@ export default function PracticePage() {
               </span>
             </div>
 
-            {/* Explain with AI button */}
             {practice.explanation && !practice.showExplanation && !practice.explanationLoading && (
               <button
                 onClick={practice.showExplanationWithDelay}
@@ -308,7 +292,6 @@ export default function PracticePage() {
               </button>
             )}
 
-            {/* Loading spinner */}
             {practice.explanationLoading && (
               <div className="flex items-center gap-2.5 px-4 py-3 rounded-lg bg-surface-secondary border border-border-default">
                 <Loader2 className="h-4 w-4 animate-spin text-accent" />
@@ -316,7 +299,6 @@ export default function PracticePage() {
               </div>
             )}
 
-            {/* Explanation content */}
             {practice.showExplanation && practice.explanation && (
               <div className="p-4 rounded-lg bg-surface-secondary border border-accent/20 animate-slide-down">
                 <div className="flex items-center gap-2 mb-2.5">
@@ -331,7 +313,6 @@ export default function PracticePage() {
           </div>
         )}
 
-        {/* Error */}
         {practice.error && (
           <div className="mt-4 p-3 rounded-md bg-error-bg text-error text-body-sm font-medium">
             {practice.error}
@@ -362,6 +343,223 @@ export default function PracticePage() {
               Next <ArrowRight className="h-4 w-4" />
             </Button>
           )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── REVIEW SCREEN ──
+
+import type { QuestionResult } from "@/hooks/usePracticeMode";
+
+function ReviewScreen({
+  questions,
+  results,
+  reviewExplanations,
+  stats,
+  totalTimeMs,
+  chapterDisplayName,
+  chapterUrl,
+}: {
+  questions: QuestionWithOptions[];
+  results: Map<number, QuestionResult>;
+  reviewExplanations: Map<number, string | null>;
+  stats: { correct: number; incorrect: number; skipped: number };
+  totalTimeMs: number;
+  chapterDisplayName: string;
+  chapterUrl: string;
+}) {
+  const router = useRouter();
+
+  const attempted = stats.correct + stats.incorrect;
+  const total = questions.length;
+  const skipped = total - attempted;
+  const accuracy = attempted > 0 ? Math.round((stats.correct / attempted) * 100) : 0;
+  const avgTimeMs = attempted > 0 ? Math.round(totalTimeMs / attempted) : 0;
+
+  // Stable explanations: for attempted questions use their stored explanation,
+  // for unattempted use pre-picked ones from reviewExplanations
+  const explanations = useMemo(() => {
+    const map = new Map<number, string | null>();
+    for (let i = 0; i < questions.length; i++) {
+      if (reviewExplanations.has(i)) {
+        map.set(i, reviewExplanations.get(i)!);
+      } else {
+        // Fallback: pick one now
+        const q = questions[i];
+        const e1 = q.explanation1;
+        const e2 = q.explanation2;
+        map.set(i, e1 && e2 ? (Math.random() < 0.5 ? e1 : e2) : (e1 || e2 || null));
+      }
+    }
+    return map;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questions.length]);
+
+  function formatTime(ms: number) {
+    const s = Math.round(ms / 1000);
+    if (s < 60) return `${s}s`;
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}m ${rem}s`;
+  }
+
+  return (
+    <div className="dark min-h-screen bg-surface-primary animate-fade-in">
+      <div className="max-w-[760px] mx-auto px-5 lg:px-8 py-8 space-y-8">
+        {/* Top actions */}
+        <div className="flex items-center justify-between">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => window.location.reload()}
+          >
+            <RotateCcw className="h-4 w-4" /> Start New Session
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => router.push(chapterUrl)}
+          >
+            Back to {chapterDisplayName}
+          </Button>
+        </div>
+
+        {/* Performance Analysis */}
+        <div>
+          <h2 className="text-h2 text-text-primary mb-4">Performance Analysis</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Overall Score</p>
+              <p className="text-h1 text-text-primary mt-1">{accuracy}%</p>
+              <p className="text-caption text-text-secondary mt-0.5">
+                {stats.correct} out of {attempted} correct
+              </p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Questions Status</p>
+              <p className="text-h1 text-text-primary mt-1">
+                {attempted}/{total}
+              </p>
+              <p className="text-caption text-text-secondary mt-0.5">
+                {skipped} skipped
+              </p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Average Time</p>
+              <p className="text-h1 text-text-primary mt-1">{formatTime(avgTimeMs)}</p>
+              <p className="text-caption text-text-secondary mt-0.5">per attempted question</p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Total Time</p>
+              <p className="text-h1 text-text-primary mt-1">{formatTime(totalTimeMs)}</p>
+              <p className="text-caption text-text-secondary mt-0.5">completion time</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Question Review */}
+        <div>
+          <h2 className="text-h2 text-text-primary mb-4">Question Review</h2>
+          <div className="space-y-4">
+            {questions.map((q, i) => {
+              const result = results.get(i);
+              const correctOpt = q.options.find((o) => o.isCorrect);
+              const explanation = explanations.get(i);
+
+              let status: "correct" | "incorrect" | "unattempted";
+              if (!result) {
+                status = "unattempted";
+              } else {
+                status = result.isCorrect ? "correct" : "incorrect";
+              }
+
+              return (
+                <div
+                  key={q.id}
+                  className="bg-surface-secondary border border-border-default rounded-lg p-5"
+                >
+                  {/* Header: Question N + status badge */}
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-body font-semibold text-text-primary">
+                      Question {i + 1}
+                    </span>
+                    <Badge
+                      variant={
+                        status === "correct"
+                          ? "success"
+                          : status === "incorrect"
+                            ? "error"
+                            : "warning"
+                      }
+                    >
+                      {status === "correct"
+                        ? "Correct"
+                        : status === "incorrect"
+                          ? "Incorrect"
+                          : "Unattempted"}
+                    </Badge>
+                  </div>
+
+                  {/* Question text */}
+                  <div className="text-body text-text-primary leading-relaxed mb-4">
+                    <MathText text={q.questionText} />
+                  </div>
+
+                  {/* Options */}
+                  <div className="space-y-2">
+                    {q.options.map((opt) => {
+                      const isCorrectOpt = opt.key === correctOpt?.key;
+                      const isUserSelection = result?.selectedOption === opt.key;
+                      const isWrongSelection = isUserSelection && !result?.isCorrect;
+
+                      let bgClass = "bg-surface-tertiary border-border-default";
+                      if (isCorrectOpt) {
+                        bgClass = "bg-success/15 border-success";
+                      } else if (isWrongSelection) {
+                        bgClass = "bg-error/15 border-error";
+                      }
+
+                      return (
+                        <div
+                          key={opt.key}
+                          className={`flex items-center gap-3 px-4 py-3 rounded-lg border ${bgClass}`}
+                        >
+                          <span
+                            className={`shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-caption font-semibold ${
+                              isCorrectOpt
+                                ? "bg-success/20 text-success"
+                                : isWrongSelection
+                                  ? "bg-error/20 text-error"
+                                  : "bg-surface-hover text-text-secondary"
+                            }`}
+                          >
+                            {opt.key}
+                          </span>
+                          <span className="text-body text-text-primary flex-1">
+                            <MathText text={opt.text} />
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Explanation */}
+                  {explanation && (
+                    <div className="mt-4 pt-4 border-t border-border-default">
+                      <p className="text-caption font-semibold text-text-secondary mb-2">
+                        Explanation:
+                      </p>
+                      <div className="text-body text-text-primary leading-relaxed">
+                        <MathText text={explanation} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

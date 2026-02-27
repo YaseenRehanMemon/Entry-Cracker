@@ -99,41 +99,53 @@ export default function TestPage() {
   // Completed
   if (test.status === "completed" && test.results) {
     const { score, correct, total, answered } = test.results;
+    const wrong = answered - correct;
+    const unattempted = total - answered;
 
     return (
       <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
-        <div className="max-w-sm mx-auto py-8 space-y-6 text-center animate-scale-in min-h-screen flex flex-col items-center justify-center">
-          <div className={`text-display ${score >= 70 ? "text-success" : score >= 50 ? "text-warning" : "text-error"}`}>
-            {score}%
+        <div className="max-w-md mx-auto py-8 space-y-8 text-center animate-scale-in min-h-screen flex flex-col items-center justify-center px-5">
+          {/* Score circle */}
+          <div>
+            <div className={`text-display ${score >= 70 ? "text-success" : score >= 50 ? "text-warning" : "text-error"}`}>
+              {score}%
+            </div>
+            <h1 className="text-h2 text-text-primary mt-2">Test Complete</h1>
           </div>
-          <h1 className="text-h2 text-text-primary">Test Complete</h1>
 
-          <div className="flex justify-center gap-6">
-            <div>
-              <p className="text-h2 font-bold text-success">{correct}</p>
+          {/* Stats grid */}
+          <div className="grid grid-cols-2 gap-3 w-full">
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[3px] border-l-success">
+              <p className="text-h1 font-bold text-success">{correct}</p>
               <p className="text-caption text-text-tertiary">Correct</p>
             </div>
-            <div>
-              <p className="text-h2 font-bold text-error">{total - correct}</p>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[3px] border-l-error">
+              <p className="text-h1 font-bold text-error">{wrong}</p>
               <p className="text-caption text-text-tertiary">Wrong</p>
             </div>
-            <div>
-              <p className="text-h2 font-bold text-text-primary">{answered}/{total}</p>
-              <p className="text-caption text-text-tertiary">Answered</p>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[3px] border-l-warning">
+              <p className="text-h1 font-bold text-warning">{unattempted}</p>
+              <p className="text-caption text-text-tertiary">Unattempted</p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[3px] border-l-accent">
+              <p className="text-h1 font-bold text-text-primary">{answered}/{total}</p>
+              <p className="text-caption text-text-tertiary">Attempted</p>
             </div>
           </div>
 
-          <div className="flex gap-3 justify-center pt-2">
+          {/* Actions */}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2 w-full">
             {test.sessionId && (
-              <Button onClick={() => router.push(`/test/results/${test.sessionId}`)}>
+              <Button className="flex-1" onClick={() => router.push(`/test/results/${test.sessionId}`)}>
                 Review Answers
               </Button>
             )}
-            <Button variant="secondary" onClick={() => window.location.reload()}>
+            <Button variant="secondary" className="flex-1" onClick={() => window.location.reload()}>
               Retake Test
             </Button>
             <Button
               variant="ghost"
+              className="flex-1"
               onClick={() => router.push(`/books/${bookId}/chapters/${chapterId}`)}
             >
               Back
@@ -158,9 +170,14 @@ export default function TestPage() {
       {/* Sticky header */}
       <div className="sticky top-0 z-10 bg-surface-primary/95 backdrop-blur-sm border-b border-border-default">
         <div className="max-w-[1120px] mx-auto px-5 lg:px-8 flex items-center justify-between h-14">
-          <span className="text-body font-semibold text-text-primary">
-            Q {test.currentIndex + 1}/{test.questions.length}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-body font-semibold text-text-primary">
+              Q {test.currentIndex + 1}/{test.questions.length}
+            </span>
+            <span className="text-caption text-text-tertiary hidden sm:inline">
+              {test.answers.size} answered
+            </span>
+          </div>
 
           <Timer timeMs={timer.timeMs} mode="countdown" pill />
 
@@ -180,6 +197,8 @@ export default function TestPage() {
             </Button>
           </div>
         </div>
+        {/* Progress bar under header */}
+        <ProgressBar value={test.answers.size} max={test.questions.length} className="h-0.5" />
       </div>
 
       {/* Main layout */}
@@ -188,6 +207,22 @@ export default function TestPage() {
           {/* Question area */}
           <div className="col-span-12 lg:col-span-8">
             <div className="animate-question-enter" key={test.currentIndex}>
+              {/* Tags */}
+              {q.tags && q.tags.filter((t: { tag: { name: string } }) => t.tag).length > 0 && (
+                <div className="mb-3 flex gap-1.5 flex-wrap">
+                  {q.tags
+                    .filter((t: { tag: { name: string } }) => t.tag)
+                    .map((t: { tag: { name: string } }) => (
+                      <span
+                        key={t.tag.name}
+                        className="text-[11px] text-accent bg-accent-subtle px-2 py-0.5 rounded-md font-medium"
+                      >
+                        {t.tag.name}
+                      </span>
+                    ))}
+                </div>
+              )}
+
               <div className="flex items-center gap-2 mb-4">
                 <Badge
                   variant={
@@ -196,9 +231,14 @@ export default function TestPage() {
                 >
                   {q.difficulty}
                 </Badge>
+                {q.examHistory && q.examHistory.length > 0 && (
+                  <span className="text-caption text-text-tertiary">
+                    {q.examHistory.map((h: { examName: string; year: number }) => `${h.examName} ${h.year}`).join(", ")}
+                  </span>
+                )}
               </div>
 
-              <div className="bg-surface-secondary border-l-3 border-accent rounded-lg p-5 mb-5">
+              <div className="bg-surface-secondary border border-border-default border-l-[3px] border-l-accent rounded-lg p-5 mb-5">
                 <div className="text-body-lg text-text-primary leading-relaxed">
                   <MathText text={q.questionText} />
                 </div>
@@ -220,12 +260,12 @@ export default function TestPage() {
               {/* Flag */}
               <button
                 onClick={() => test.toggleFlag(q.id)}
-                className={`mt-3 inline-flex items-center gap-1.5 text-caption cursor-pointer transition-colors font-medium ${
+                className={`mt-4 inline-flex items-center gap-1.5 text-caption cursor-pointer transition-colors font-medium ${
                   isFlagged ? "text-warning" : "text-text-tertiary hover:text-warning"
                 }`}
               >
                 <Flag className="h-3.5 w-3.5" fill={isFlagged ? "currentColor" : "none"} />
-                {isFlagged ? "Flagged" : "Flag for review"}
+                {isFlagged ? "Flagged for review" : "Flag for review"}
               </button>
             </div>
 
@@ -252,38 +292,47 @@ export default function TestPage() {
           {/* Desktop palette sidebar */}
           <div className="hidden lg:block col-span-4">
             <div className="sticky top-20">
-              <p className="text-overline text-text-tertiary mb-3">Question Navigator</p>
-              <QuestionPalette
-                total={test.questions.length}
-                currentIndex={test.currentIndex}
-                answered={test.answers}
-                flagged={test.flagged}
-                questionIds={test.questions.map((q) => q.id)}
-                onJump={test.goTo}
-              />
+              <div className="bg-surface-secondary border border-border-default rounded-lg p-4">
+                <p className="text-overline text-text-tertiary mb-3">Question Navigator</p>
+                <QuestionPalette
+                  total={test.questions.length}
+                  currentIndex={test.currentIndex}
+                  answered={test.answers}
+                  flagged={test.flagged}
+                  questionIds={test.questions.map((q) => q.id)}
+                  onJump={test.goTo}
+                />
 
-              {/* Progress */}
-              <div className="mt-4 pt-3 border-t border-border-default">
-                <ProgressBar value={test.answers.size} max={test.questions.length} />
-                <p className="text-caption text-text-secondary mt-1.5">
-                  {test.answers.size} of {test.questions.length} answered
-                </p>
-              </div>
+                {/* Progress */}
+                <div className="mt-4 pt-3 border-t border-border-default">
+                  <ProgressBar value={test.answers.size} max={test.questions.length} />
+                  <div className="flex justify-between mt-1.5">
+                    <p className="text-caption text-text-secondary">
+                      {test.answers.size} of {test.questions.length} answered
+                    </p>
+                    {flaggedCount > 0 && (
+                      <p className="text-caption text-warning font-medium">
+                        {flaggedCount} flagged
+                      </p>
+                    )}
+                  </div>
+                </div>
 
-              {/* Legend */}
-              <div className="mt-3 pt-3 border-t border-border-default flex gap-4 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-accent-subtle border border-accent/30" />
-                  Answered
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
-                  <span className="w-2.5 h-2.5 rounded-sm border border-dashed border-warning bg-warning-bg" />
-                  Flagged
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-surface-tertiary" />
-                  Remaining
-                </span>
+                {/* Legend */}
+                <div className="mt-3 pt-3 border-t border-border-default flex gap-4 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
+                    <span className="w-2.5 h-2.5 rounded-sm bg-accent-subtle border border-accent/30" />
+                    Answered
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
+                    <span className="w-2.5 h-2.5 rounded-sm border border-dashed border-warning bg-warning-bg" />
+                    Flagged
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-caption text-text-tertiary">
+                    <span className="w-2.5 h-2.5 rounded-sm bg-surface-tertiary" />
+                    Remaining
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -344,7 +393,9 @@ export default function TestPage() {
               {flaggedCount > 0 && (
                 <span className="text-warning font-medium">{flaggedCount} flagged</span>
               )}
-              {unansweredCount === 0 && flaggedCount === 0 && "All questions answered."}
+              {unansweredCount === 0 && flaggedCount === 0 && (
+                <span className="text-success font-medium">All questions answered!</span>
+              )}
             </p>
             <p className="text-body-sm text-text-tertiary mb-5">
               You can&apos;t change answers after submission.

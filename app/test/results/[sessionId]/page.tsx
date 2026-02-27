@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import MathText from "@/components/ui/MathText";
-import { ArrowLeft, ChevronDown, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2, RotateCcw } from "lucide-react";
 
 interface TestAnswer {
   id: string;
@@ -15,7 +15,9 @@ interface TestAnswer {
     id: string;
     questionText: string;
     explanation1: string | null;
+    explanation2: string | null;
     options: { key: string; text: string; isCorrect: boolean }[];
+    tags?: { tag: { name: string } }[];
   };
 }
 
@@ -30,6 +32,21 @@ interface SessionData {
   answers: TestAnswer[];
 }
 
+function pickExplanation(q: TestAnswer["question"]): string | null {
+  const e1 = q.explanation1;
+  const e2 = q.explanation2;
+  if (e1 && e2) return Math.random() < 0.5 ? e1 : e2;
+  return e1 || e2 || null;
+}
+
+function formatTime(ms: number) {
+  const s = Math.round(ms / 1000);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}m ${rem}s`;
+}
+
 export default function TestResultsPage() {
   const params = useParams();
   const router = useRouter();
@@ -37,7 +54,6 @@ export default function TestResultsPage() {
 
   const [session, setSession] = useState<SessionData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [expandedQ, setExpandedQ] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     async function load() {
@@ -54,6 +70,16 @@ export default function TestResultsPage() {
     }
     load();
   }, [sessionId]);
+
+  // Pre-pick one random explanation per question (stable across re-renders)
+  const explanations = useMemo(() => {
+    if (!session) return new Map<string, string | null>();
+    const map = new Map<string, string | null>();
+    for (const a of session.answers) {
+      map.set(a.id, pickExplanation(a.question));
+    }
+    return map;
+  }, [session]);
 
   if (loading) {
     return (
@@ -80,105 +106,212 @@ export default function TestResultsPage() {
 
   const correctCount = session.answers.filter((a) => {
     if (!a.selectedOption) return false;
-    const correctOpt = a.question.options.find((o) => o.isCorrect);
-    return correctOpt?.key === a.selectedOption;
+    return a.question.options.find((o) => o.isCorrect)?.key === a.selectedOption;
   }).length;
 
   const answeredCount = session.answers.filter((a) => a.selectedOption).length;
-  const timeTaken = session.submittedAt && session.startedAt
-    ? new Date(session.submittedAt).getTime() - new Date(session.startedAt).getTime()
-    : 0;
-  const minutes = Math.floor(timeTaken / 60000);
-  const seconds = Math.floor((timeTaken % 60000) / 1000);
+  const wrongCount = answeredCount - correctCount;
+  const unattemptedCount = session.answers.length - answeredCount;
+  const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+  const timeTaken =
+    session.submittedAt && session.startedAt
+      ? new Date(session.submittedAt).getTime() - new Date(session.startedAt).getTime()
+      : 0;
+  const avgTime = answeredCount > 0 ? Math.round(timeTaken / answeredCount) : 0;
+
+  const chapterDisplayName = session.chapter.name.split(" - ")[0];
+  const bookId = session.chapter.book.id;
 
   return (
-    <div className="dark min-h-screen bg-surface-primary">
-      <div className="max-w-[680px] mx-auto px-5 lg:px-8 py-6 space-y-6 animate-fade-in">
-        <button
-          onClick={() => router.back()}
-          className="inline-flex items-center gap-1 text-body-sm text-text-secondary hover:text-text-primary transition-colors cursor-pointer font-medium"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back
-        </button>
+    <div className="dark min-h-screen bg-surface-primary animate-fade-in">
+      <div className="max-w-[760px] mx-auto px-5 lg:px-8 py-8 space-y-8">
+        {/* Top actions */}
+        <div className="flex items-center justify-between">
+          <button
+            onClick={() => router.back()}
+            className="inline-flex items-center gap-1.5 text-body-sm text-text-secondary hover:text-text-primary transition-colors cursor-pointer font-medium"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back
+          </button>
+          <div className="flex gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => router.push(`/books/${bookId}`)}
+            >
+              Back to Book
+            </Button>
+            <Button size="sm" onClick={() => router.push("/dashboard")}>
+              Dashboard
+            </Button>
+          </div>
+        </div>
 
-        {/* Score — large number, no donut */}
-        <div className="text-center py-6">
-          <p className={`text-display ${session.score >= 70 ? "text-success" : session.score >= 50 ? "text-warning" : "text-error"}`}>
+        {/* Score header */}
+        <div className="text-center py-4">
+          <p
+            className={`text-display ${
+              session.score >= 70
+                ? "text-success"
+                : session.score >= 50
+                  ? "text-warning"
+                  : "text-error"
+            }`}
+          >
             {session.score}%
           </p>
           <h1 className="text-h2 text-text-primary mt-2">Test Complete</h1>
           <p className="text-body text-text-secondary mt-1">
-            {session.chapter.book.name} · {session.chapter.name}
+            {session.chapter.book.name} · {chapterDisplayName}
           </p>
         </div>
 
-        {/* Stat bar */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="bg-success-bg rounded-lg p-4 text-center">
-            <p className="text-h2 font-bold text-success">{correctCount}</p>
-            <p className="text-caption text-text-secondary">Correct</p>
+        {/* Performance Analysis */}
+        <div>
+          <h2 className="text-h2 text-text-primary mb-4">Performance Analysis</h2>
+          {/* Main score + stats */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center border-l-[3px] border-l-success">
+              <p className="text-caption text-text-tertiary">Correct</p>
+              <p className="text-h1 text-success mt-1">{correctCount}</p>
+              <p className="text-caption text-text-secondary mt-0.5">
+                {accuracy}% accuracy
+              </p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center border-l-[3px] border-l-error">
+              <p className="text-caption text-text-tertiary">Wrong</p>
+              <p className="text-h1 text-error mt-1">{wrongCount}</p>
+              <p className="text-caption text-text-secondary mt-0.5">
+                incorrect answers
+              </p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center border-l-[3px] border-l-warning">
+              <p className="text-caption text-text-tertiary">Unattempted</p>
+              <p className="text-h1 text-warning mt-1">{unattemptedCount}</p>
+              <p className="text-caption text-text-secondary mt-0.5">
+                not answered
+              </p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center border-l-[3px] border-l-accent">
+              <p className="text-caption text-text-tertiary">Attempted</p>
+              <p className="text-h1 text-text-primary mt-1">{answeredCount}/{session.answers.length}</p>
+              <p className="text-caption text-text-secondary mt-0.5">
+                questions
+              </p>
+            </div>
           </div>
-          <div className="bg-error-bg rounded-lg p-4 text-center">
-            <p className="text-h2 font-bold text-error">{answeredCount - correctCount}</p>
-            <p className="text-caption text-text-secondary">Wrong</p>
-          </div>
-          <div className="bg-surface-tertiary rounded-lg p-4 text-center">
-            <p className="text-h2 font-bold text-text-primary">{minutes}:{String(seconds).padStart(2, "0")}</p>
-            <p className="text-caption text-text-secondary">Time</p>
+          {/* Time stats */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Average Time</p>
+              <p className="text-h2 text-text-primary mt-1">{formatTime(avgTime)}</p>
+              <p className="text-caption text-text-secondary mt-0.5">per attempted question</p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Total Time</p>
+              <p className="text-h2 text-text-primary mt-1">{formatTime(timeTaken)}</p>
+              <p className="text-caption text-text-secondary mt-0.5">completion time</p>
+            </div>
           </div>
         </div>
 
-        {/* Review */}
+        {/* Question Review */}
         <div>
-          <h2 className="text-h3 text-text-primary mb-3">Review Answers</h2>
-          <div className="border border-border-default rounded-lg overflow-hidden divide-y divide-border-default">
+          <h2 className="text-h2 text-text-primary mb-4">Question Review</h2>
+          <div className="space-y-4">
             {session.answers.map((a, i) => {
               const correctOpt = a.question.options.find((o) => o.isCorrect);
               const isCorrect = correctOpt?.key === a.selectedOption;
-              const isExpanded = expandedQ.has(a.id);
+              const isUnattempted = !a.selectedOption;
+              const explanation = explanations.get(a.id);
+
+              let status: "correct" | "incorrect" | "unattempted";
+              if (isUnattempted) {
+                status = "unattempted";
+              } else {
+                status = isCorrect ? "correct" : "incorrect";
+              }
 
               return (
-                <div key={a.id} className="px-4 py-3">
-                  <button
-                    onClick={() => {
-                      const next = new Set(expandedQ);
-                      isExpanded ? next.delete(a.id) : next.add(a.id);
-                      setExpandedQ(next);
-                    }}
-                    className="w-full flex items-center gap-3 text-left cursor-pointer"
-                  >
-                    <span className="text-caption text-text-tertiary w-6 shrink-0 font-medium">
-                      Q{i + 1}
+                <div
+                  key={a.id}
+                  className="bg-surface-secondary border border-border-default rounded-lg p-5"
+                >
+                  {/* Header */}
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-body font-semibold text-text-primary">
+                      Question {i + 1}
                     </span>
-                    <span className="flex-1 text-body text-text-primary truncate">
-                      <MathText text={a.question.questionText} />
-                    </span>
-                    {a.selectedOption ? (
-                      isCorrect ? (
-                        <Badge variant="success">Correct</Badge>
-                      ) : (
-                        <Badge variant="error">Incorrect</Badge>
-                      )
-                    ) : (
-                      <Badge variant="neutral">Skipped</Badge>
-                    )}
-                    <ChevronDown
-                      className={`h-4 w-4 text-text-tertiary shrink-0 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
-                    />
-                  </button>
+                    <Badge
+                      variant={
+                        status === "correct"
+                          ? "success"
+                          : status === "incorrect"
+                            ? "error"
+                            : "warning"
+                      }
+                    >
+                      {status === "correct"
+                        ? "Correct"
+                        : status === "incorrect"
+                          ? "Incorrect"
+                          : "Unattempted"}
+                    </Badge>
+                  </div>
 
-                  {isExpanded && (
-                    <div className="mt-3 ml-9 space-y-2 animate-slide-down">
-                      {!isCorrect && a.selectedOption && (
-                        <p className="text-body-sm text-error font-medium">
-                          Your answer: {a.selectedOption} · Correct: {correctOpt?.key}
-                        </p>
-                      )}
-                      {a.question.explanation1 && (
-                        <div className="p-3 rounded-md bg-surface-tertiary text-body-sm text-text-secondary">
-                          <MathText text={a.question.explanation1} />
+                  {/* Question text */}
+                  <div className="text-body text-text-primary leading-relaxed mb-4">
+                    <MathText text={a.question.questionText} />
+                  </div>
+
+                  {/* Options */}
+                  <div className="space-y-2">
+                    {a.question.options.map((opt) => {
+                      const isCorrectOpt = opt.key === correctOpt?.key;
+                      const isUserSelection = a.selectedOption === opt.key;
+                      const isWrongSelection = isUserSelection && !isCorrect;
+
+                      let bgClass = "bg-surface-tertiary border-border-default";
+                      if (isCorrectOpt) {
+                        bgClass = "bg-success/15 border-success";
+                      } else if (isWrongSelection) {
+                        bgClass = "bg-error/15 border-error";
+                      }
+
+                      return (
+                        <div
+                          key={opt.key}
+                          className={`flex items-center gap-3 px-4 py-3 rounded-lg border ${bgClass}`}
+                        >
+                          <span
+                            className={`shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-caption font-semibold ${
+                              isCorrectOpt
+                                ? "bg-success/20 text-success"
+                                : isWrongSelection
+                                  ? "bg-error/20 text-error"
+                                  : "bg-surface-hover text-text-secondary"
+                            }`}
+                          >
+                            {opt.key}
+                          </span>
+                          <span className="text-body text-text-primary flex-1">
+                            <MathText text={opt.text} />
+                          </span>
                         </div>
-                      )}
+                      );
+                    })}
+                  </div>
+
+                  {/* Explanation */}
+                  {explanation && (
+                    <div className="mt-4 pt-4 border-t border-border-default">
+                      <p className="text-caption font-semibold text-text-secondary mb-2">
+                        Explanation:
+                      </p>
+                      <div className="text-body text-text-primary leading-relaxed">
+                        <MathText text={explanation} />
+                      </div>
                     </div>
                   )}
                 </div>
@@ -187,8 +320,9 @@ export default function TestResultsPage() {
           </div>
         </div>
 
+        {/* Bottom actions */}
         <div className="flex gap-3 justify-center pt-2">
-          <Button onClick={() => router.push(`/books/${session.chapter.book.id}`)}>
+          <Button onClick={() => router.push(`/books/${bookId}`)}>
             Back to Book
           </Button>
           <Button variant="secondary" onClick={() => router.push("/dashboard")}>

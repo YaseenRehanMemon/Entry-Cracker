@@ -1,7 +1,15 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import type { QuestionWithOptions, PracticePhase } from "@/types";
+
+export interface QuestionResult {
+  selectedOption: string;
+  isCorrect: boolean;
+  correctOption: string;
+  explanation: string | null;
+  timeTakenMs: number;
+}
 
 interface PracticeState {
   currentIndex: number;
@@ -15,6 +23,14 @@ interface PracticeState {
   stats: { correct: number; incorrect: number; skipped: number };
   error: string | null;
   isComplete: boolean;
+  inReview: boolean;
+}
+
+function pickExplanation(q: QuestionWithOptions): string | null {
+  const e1 = q.explanation1;
+  const e2 = q.explanation2;
+  if (e1 && e2) return Math.random() < 0.5 ? e1 : e2;
+  return e1 || e2 || null;
 }
 
 export default function usePracticeMode(questions: QuestionWithOptions[]) {
@@ -30,24 +46,32 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
     stats: { correct: 0, incorrect: 0, skipped: 0 },
     error: null,
     isComplete: false,
+    inReview: false,
   });
+
+  // Track per-question results (index → result)
+  const resultsRef = useRef<Map<number, QuestionResult>>(new Map());
+  // Pre-picked explanations for review (index → explanation), computed once on save & quit
+  const reviewExplanationsRef = useRef<Map<number, string | null>>(new Map());
 
   const currentQuestion = questions[state.currentIndex] || null;
 
-  // Instant local check — no API call needed for answer validation
   const answerQuestion = useCallback(
     (optionKey: string, timeTakenMs: number) => {
       if (!currentQuestion) return;
 
       const correctOpt = currentQuestion.options.find((o) => o.isCorrect);
       const isCorrect = correctOpt?.key === optionKey;
+      const explanation = pickExplanation(currentQuestion);
 
-      // Pick one random explanation and lock it in state
-      const e1 = currentQuestion.explanation1;
-      const e2 = currentQuestion.explanation2;
-      const explanation = e1 && e2
-        ? (Math.random() < 0.5 ? e1 : e2)
-        : (e1 || e2 || null);
+      // Store result
+      resultsRef.current.set(state.currentIndex, {
+        selectedOption: optionKey,
+        isCorrect,
+        correctOption: correctOpt?.key || "",
+        explanation,
+        timeTakenMs,
+      });
 
       setState((s) => {
         if (s.phase !== "answering") return s;
@@ -78,11 +102,9 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
           selectedOption: optionKey,
           timeTakenMs,
         }),
-      }).catch(() => {
-        // Silently fail — answer is already shown to user
-      });
+      }).catch(() => {});
     },
-    [currentQuestion]
+    [currentQuestion, state.currentIndex]
   );
 
   const showExplanationWithDelay = useCallback(() => {
@@ -92,49 +114,78 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
     }, 500);
   }, []);
 
+  const buildReviewExplanations = useCallback(() => {
+    const explanations = new Map<number, string | null>();
+    for (let i = 0; i < questions.length; i++) {
+      const result = resultsRef.current.get(i);
+      if (result) {
+        explanations.set(i, result.explanation);
+      } else {
+        explanations.set(i, pickExplanation(questions[i]));
+      }
+    }
+    reviewExplanationsRef.current = explanations;
+  }, [questions]);
+
+  const saveAndQuit = useCallback(() => {
+    buildReviewExplanations();
+    setState((s) => ({ ...s, inReview: true }));
+  }, [buildReviewExplanations]);
+
+  const restoreOrReset = useCallback(
+    (index: number): Partial<PracticeState> => {
+      const prev = resultsRef.current.get(index);
+      if (prev) {
+        return {
+          currentIndex: index,
+          phase: "revealed",
+          selectedOption: prev.selectedOption,
+          isCorrect: prev.isCorrect,
+          correctOption: prev.correctOption,
+          explanation: prev.explanation,
+          showExplanation: false,
+          explanationLoading: false,
+          error: null,
+        };
+      }
+      return {
+        currentIndex: index,
+        phase: "answering",
+        selectedOption: null,
+        isCorrect: null,
+        correctOption: null,
+        explanation: null,
+        showExplanation: false,
+        explanationLoading: false,
+        error: null,
+      };
+    },
+    []
+  );
+
   const nextQuestion = useCallback(() => {
     setState((s) => {
       const nextIndex = s.currentIndex + 1;
       if (nextIndex >= questions.length) {
+        buildReviewExplanations();
         return { ...s, isComplete: true };
       }
-      return {
-        ...s,
-        currentIndex: nextIndex,
-        phase: "answering",
-        selectedOption: null,
-        isCorrect: null,
-        correctOption: null,
-        explanation: null,
-        showExplanation: false,
-        explanationLoading: false,
-        error: null,
-      };
+      return { ...s, ...restoreOrReset(nextIndex) };
     });
-  }, [questions.length]);
+  }, [questions.length, buildReviewExplanations, restoreOrReset]);
 
   const previousQuestion = useCallback(() => {
     setState((s) => {
       if (s.currentIndex <= 0) return s;
-      return {
-        ...s,
-        currentIndex: s.currentIndex - 1,
-        phase: "answering",
-        selectedOption: null,
-        isCorrect: null,
-        correctOption: null,
-        explanation: null,
-        showExplanation: false,
-        explanationLoading: false,
-        error: null,
-      };
+      return { ...s, ...restoreOrReset(s.currentIndex - 1) };
     });
-  }, []);
+  }, [restoreOrReset]);
 
   const skip = useCallback(() => {
     setState((s) => {
       const nextIndex = s.currentIndex + 1;
       if (nextIndex >= questions.length) {
+        buildReviewExplanations();
         return { ...s, isComplete: true, stats: { ...s.stats, skipped: s.stats.skipped + 1 } };
       }
       return {
@@ -151,14 +202,17 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         stats: { ...s.stats, skipped: s.stats.skipped + 1 },
       };
     });
-  }, [questions.length]);
+  }, [questions.length, buildReviewExplanations]);
 
   return {
     ...state,
     currentQuestion,
     totalQuestions: questions.length,
+    results: resultsRef.current,
+    reviewExplanations: reviewExplanationsRef.current,
     answerQuestion,
     showExplanationWithDelay,
+    saveAndQuit,
     nextQuestion,
     previousQuestion,
     skip,

@@ -63,7 +63,12 @@ export async function GET(
         answers: {
           orderBy: { orderIndex: "asc" },
           include: {
-            question: { include: { options: true } },
+            question: {
+              include: {
+                options: true,
+                tags: { include: { tag: { select: { name: true } } } },
+              },
+            },
           },
         },
       },
