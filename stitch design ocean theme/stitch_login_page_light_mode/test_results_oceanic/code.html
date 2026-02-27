@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EntryCracker - Test Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#27d7e6",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112021",
+                        "surface-dark": "#1A2C2E",
+                        "border-dark": "#293F42",
+                        "text-secondary": "#9db6b8",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #112021; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #293F42; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #27d7e6; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark bg-background-light dark:bg-background-dark px-10 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl">water_drop</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">EntryCracker</h2>
+</div>
+<div class="hidden md:flex items-center gap-9">
+<a class="text-slate-600 dark:text-text-secondary hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Dashboard</a>
+<a class="text-slate-900 dark:text-white text-sm font-medium leading-normal" href="#">Exams</a>
+<a class="text-slate-600 dark:text-text-secondary hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">History</a>
+<a class="text-slate-600 dark:text-text-secondary hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Profile</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark focus-within:border-primary transition-colors">
+<div class="text-slate-400 dark:text-text-secondary flex items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg bg-transparent text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none h-full placeholder:text-slate-400 dark:placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search exams..." value=""/>
+</div>
+</label>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA0_MO6MBeq3XLM6-8uaA5q3iQU9xuVmOrUzIp7J9o0jbmRgyDTxd4pBoIG5vRgZc2CqIkvKKpg0W7ganiq2-7zKns0jXsCdZ7MPnfAoJ7pv0iCphzGVFSbLpGmdjaQBvYY71203H8AsfJeTFUngX1eq2cM0FcMpVPgDp3xAIVEqEv5-dTvqZa4y4SM5KVaUu4AEm6vnakMVwSytVlHQD5iT5AJvOY1OiN3vDhvc37R9AUN8RK1ihL_RiqK2slzsuo6j_gjMF23hAA");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-4 md:px-10 py-8">
+<!-- Header Section -->
+<div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="text-sm font-medium uppercase tracking-wider">Back to Dashboard</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-tight">Test Results</h1>
+<p class="text-slate-500 dark:text-text-secondary text-lg font-normal">Practice Exam #4 - Oceanic Navigation</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-200 dark:bg-surface-dark text-slate-900 dark:text-white hover:bg-slate-300 dark:hover:bg-border-dark transition-colors font-medium">
+<span class="material-symbols-outlined text-[20px]">share</span>
+                    Share
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-background-dark hover:bg-cyan-400 transition-colors font-bold">
+<span class="material-symbols-outlined text-[20px]">restart_alt</span>
+                    Retake Exam
+                </button>
+</div>
+</div>
+<!-- Score & Stats Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+<!-- Main Score Card -->
+<div class="lg:col-span-1 bg-white dark:bg-surface-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-9xl text-primary">analytics</span>
+</div>
+<h3 class="text-slate-500 dark:text-text-secondary text-sm font-medium uppercase tracking-wider mb-6">Overall Score</h3>
+<!-- Circular Progress Gauge Simulation -->
+<div class="relative size-48 flex items-center justify-center">
+<!-- Background Circle -->
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-slate-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-width="3"></path>
+<!-- Value Circle (85%) -->
+<path class="text-primary drop-shadow-[0_0_10px_rgba(39,215,230,0.5)]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="85, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<!-- Center Text -->
+<div class="absolute flex flex-col items-center">
+<span class="text-5xl font-black text-slate-900 dark:text-white">85%</span>
+<span class="text-xs font-medium text-primary mt-1">PASSED</span>
+</div>
+</div>
+<div class="flex gap-8 mt-8 w-full justify-center">
+<div class="text-center">
+<p class="text-slate-400 text-xs uppercase">Your Best</p>
+<p class="text-slate-900 dark:text-white font-bold text-lg">92%</p>
+</div>
+<div class="w-px h-10 bg-slate-200 dark:bg-border-dark"></div>
+<div class="text-center">
+<p class="text-slate-400 text-xs uppercase">Average</p>
+<p class="text-slate-900 dark:text-white font-bold text-lg">78%</p>
+</div>
+</div>
+</div>
+<!-- Stats Cards Grid -->
+<div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Correct -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 border-l-4 border-l-[#0bda54] border-y border-r border-slate-200 dark:border-y-border-dark dark:border-r-border-dark shadow-sm flex flex-col justify-between group hover:bg-slate-50 dark:hover:bg-[#1e3436] transition-colors">
+<div class="flex justify-between items-start">
+<div class="p-2 rounded-lg bg-[#0bda54]/10 text-[#0bda54]">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="text-[#0bda54] text-xs font-bold bg-[#0bda54]/10 px-2 py-1 rounded">+5% vs avg</span>
+</div>
+<div class="mt-4">
+<p class="text-slate-500 dark:text-text-secondary text-sm font-medium">Correct Answers</p>
+<p class="text-slate-900 dark:text-white text-3xl font-bold">42</p>
+</div>
+</div>
+<!-- Wrong -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 border-l-4 border-l-[#fa5c38] border-y border-r border-slate-200 dark:border-y-border-dark dark:border-r-border-dark shadow-sm flex flex-col justify-between group hover:bg-slate-50 dark:hover:bg-[#1e3436] transition-colors">
+<div class="flex justify-between items-start">
+<div class="p-2 rounded-lg bg-[#fa5c38]/10 text-[#fa5c38]">
+<span class="material-symbols-outlined">cancel</span>
+</div>
+<span class="text-[#fa5c38] text-xs font-bold bg-[#fa5c38]/10 px-2 py-1 rounded">-2% vs avg</span>
+</div>
+<div class="mt-4">
+<p class="text-slate-500 dark:text-text-secondary text-sm font-medium">Wrong Answers</p>
+<p class="text-slate-900 dark:text-white text-3xl font-bold">5</p>
+</div>
+</div>
+<!-- Skipped -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 border-l-4 border-l-amber-400 border-y border-r border-slate-200 dark:border-y-border-dark dark:border-r-border-dark shadow-sm flex flex-col justify-between group hover:bg-slate-50 dark:hover:bg-[#1e3436] transition-colors">
+<div class="flex justify-between items-start">
+<div class="p-2 rounded-lg bg-amber-400/10 text-amber-400">
+<span class="material-symbols-outlined">skip_next</span>
+</div>
+<span class="text-slate-500 dark:text-text-secondary text-xs font-bold bg-slate-200 dark:bg-border-dark px-2 py-1 rounded">No change</span>
+</div>
+<div class="mt-4">
+<p class="text-slate-500 dark:text-text-secondary text-sm font-medium">Skipped</p>
+<p class="text-slate-900 dark:text-white text-3xl font-bold">3</p>
+</div>
+</div>
+<!-- Time Taken -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 border-l-4 border-l-primary border-y border-r border-slate-200 dark:border-y-border-dark dark:border-r-border-dark shadow-sm flex flex-col justify-between group hover:bg-slate-50 dark:hover:bg-[#1e3436] transition-colors">
+<div class="flex justify-between items-start">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<span class="text-primary text-xs font-bold bg-primary/10 px-2 py-1 rounded">Fast Pace</span>
+</div>
+<div class="mt-4">
+<p class="text-slate-500 dark:text-text-secondary text-sm font-medium">Time Taken</p>
+<p class="text-slate-900 dark:text-white text-3xl font-bold">45m 20s</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Question Review Section -->
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm overflow-hidden">
+<!-- Filter Bar -->
+<div class="p-6 border-b border-slate-200 dark:border-border-dark flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold">Question Review</h2>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-lg bg-primary text-background-dark text-sm font-bold shadow-lg shadow-primary/20">All (50)</button>
+<button class="px-4 py-2 rounded-lg bg-transparent border border-slate-200 dark:border-border-dark text-slate-500 dark:text-text-secondary hover:text-primary hover:border-primary transition-colors text-sm font-medium">Incorrect (5)</button>
+<button class="px-4 py-2 rounded-lg bg-transparent border border-slate-200 dark:border-border-dark text-slate-500 dark:text-text-secondary hover:text-primary hover:border-primary transition-colors text-sm font-medium">Skipped (3)</button>
+<button class="px-4 py-2 rounded-lg bg-transparent border border-slate-200 dark:border-border-dark text-slate-500 dark:text-text-secondary hover:text-primary hover:border-primary transition-colors text-sm font-medium">Flagged (1)</button>
+</div>
+</div>
+<!-- Question List -->
+<div class="divide-y divide-slate-200 dark:divide-border-dark">
+<!-- Question Item 1 (Wrong) -->
+<details class="group open:bg-slate-50 dark:open:bg-[#182628]">
+<summary class="flex flex-col md:flex-row gap-4 p-6 cursor-pointer hover:bg-slate-50 dark:hover:bg-[#182628] transition-colors list-none">
+<div class="flex items-center gap-4 min-w-[80px]">
+<span class="text-slate-400 font-mono text-sm">Q.05</span>
+<span class="flex items-center justify-center size-8 rounded-full bg-red-500/10 text-red-500">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-900 dark:text-white font-medium text-lg leading-snug">What is the primary factor influencing the Coriolis effect in oceanic currents?</p>
+<div class="flex gap-2 mt-2">
+<span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-border-dark text-slate-500 dark:text-text-secondary">Oceanography</span>
+<span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-border-dark text-slate-500 dark:text-text-secondary">Difficulty: Hard</span>
+</div>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</div>
+</summary>
+<div class="px-6 pb-6 pt-0 ml-0 md:ml-[96px]">
+<div class="p-4 rounded-lg bg-red-500/5 border border-red-500/20 mb-4">
+<div class="flex gap-2 mb-1">
+<span class="text-xs font-bold text-red-500 uppercase">Your Answer</span>
+</div>
+<p class="text-slate-300">Water temperature gradients</p>
+</div>
+<div class="p-4 rounded-lg bg-green-500/5 border border-green-500/20">
+<div class="flex gap-2 mb-1">
+<span class="text-xs font-bold text-green-500 uppercase">Correct Answer</span>
+</div>
+<p class="text-slate-900 dark:text-white font-medium">Earth's rotation</p>
+<div class="mt-3 pt-3 border-t border-green-500/20 text-sm text-slate-500 dark:text-text-secondary">
+<span class="font-bold text-green-500 block mb-1">Explanation:</span>
+                                The Coriolis effect describes the pattern of deflection taken by objects not firmly connected to the ground as they travel long distances around Earth. The key factor is the Earth's rotation on its axis.
+                            </div>
+</div>
+</div>
+</details>
+<!-- Question Item 2 (Correct) -->
+<details class="group">
+<summary class="flex flex-col md:flex-row gap-4 p-6 cursor-pointer hover:bg-slate-50 dark:hover:bg-[#182628] transition-colors list-none">
+<div class="flex items-center gap-4 min-w-[80px]">
+<span class="text-slate-400 font-mono text-sm">Q.06</span>
+<span class="flex items-center justify-center size-8 rounded-full bg-green-500/10 text-green-500">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-900 dark:text-white font-medium text-lg leading-snug">Which zone of the ocean is the deepest?</p>
+<div class="flex gap-2 mt-2">
+<span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-border-dark text-slate-500 dark:text-text-secondary">Oceanography</span>
+<span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-border-dark text-slate-500 dark:text-text-secondary">Difficulty: Medium</span>
+</div>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</div>
+</summary>
+<div class="px-6 pb-6 pt-0 ml-0 md:ml-[96px]">
+<div class="p-4 rounded-lg bg-green-500/5 border border-green-500/20">
+<div class="flex gap-2 mb-1">
+<span class="text-xs font-bold text-green-500 uppercase">Correct Answer</span>
+</div>
+<p class="text-slate-900 dark:text-white font-medium">Hadalpelagic Zone</p>
+<div class="mt-3 pt-3 border-t border-green-500/20 text-sm text-slate-500 dark:text-text-secondary">
+<span class="font-bold text-green-500 block mb-1">Explanation:</span>
+                                The Hadalpelagic Zone extends from 6,000 meters to the bottom of the deepest parts of the ocean, typically in trenches.
+                            </div>
+</div>
+</div>
+</details>
+<!-- Question Item 3 (Skipped) -->
+<details class="group">
+<summary class="flex flex-col md:flex-row gap-4 p-6 cursor-pointer hover:bg-slate-50 dark:hover:bg-[#182628] transition-colors list-none">
+<div class="flex items-center gap-4 min-w-[80px]">
+<span class="text-slate-400 font-mono text-sm">Q.07</span>
+<span class="flex items-center justify-center size-8 rounded-full bg-amber-400/10 text-amber-400">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-900 dark:text-white font-medium text-lg leading-snug">Identify the migratory pattern of the Loggerhead Sea Turtle.</p>
+<div class="flex gap-2 mt-2">
+<span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-border-dark text-slate-500 dark:text-text-secondary">Marine Biology</span>
+<span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-border-dark text-slate-500 dark:text-text-secondary">Difficulty: Hard</span>
+</div>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</div>
+</summary>
+<div class="px-6 pb-6 pt-0 ml-0 md:ml-[96px]">
+<div class="p-4 rounded-lg bg-amber-400/5 border border-amber-400/20 mb-4">
+<div class="flex gap-2 mb-1">
+<span class="text-xs font-bold text-amber-400 uppercase">Status</span>
+</div>
+<p class="text-slate-300">Skipped</p>
+</div>
+<div class="p-4 rounded-lg bg-green-500/5 border border-green-500/20">
+<div class="flex gap-2 mb-1">
+<span class="text-xs font-bold text-green-500 uppercase">Correct Answer</span>
+</div>
+<p class="text-slate-900 dark:text-white font-medium">Trans-Pacific migration between Japan and Baja California</p>
+</div>
+</div>
+</details>
+<!-- Question Item 4 (Correct) -->
+<details class="group">
+<summary class="flex flex-col md:flex-row gap-4 p-6 cursor-pointer hover:bg-slate-50 dark:hover:bg-[#182628] transition-colors list-none">
+<div class="flex items-center gap-4 min-w-[80px]">
+<span class="text-slate-400 font-mono text-sm">Q.08</span>
+<span class="flex items-center justify-center size-8 rounded-full bg-green-500/10 text-green-500">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</span>
+</div>
+<div class="flex-1">
+<p class="text-slate-900 dark:text-white font-medium text-lg leading-snug">What is the salinity of average seawater?</p>
+<div class="flex gap-2 mt-2">
+<span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-border-dark text-slate-500 dark:text-text-secondary">Oceanography</span>
+<span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-border-dark text-slate-500 dark:text-text-secondary">Difficulty: Easy</span>
+</div>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</div>
+</summary>
+<div class="px-6 pb-6 pt-0 ml-0 md:ml-[96px]">
+<div class="p-4 rounded-lg bg-green-500/5 border border-green-500/20">
+<div class="flex gap-2 mb-1">
+<span class="text-xs font-bold text-green-500 uppercase">Correct Answer</span>
+</div>
+<p class="text-slate-900 dark:text-white font-medium">35 parts per thousand (ppt)</p>
+</div>
+</div>
+</details>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-slate-200 dark:border-border-dark flex justify-center">
+<nav class="flex gap-2">
+<a class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark text-slate-500 dark:text-text-secondary hover:bg-slate-100 dark:hover:bg-border-dark" href="#">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</a>
+<a class="size-8 flex items-center justify-center rounded-lg bg-primary text-background-dark font-bold" href="#">1</a>
+<a class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark text-slate-500 dark:text-text-secondary hover:bg-slate-100 dark:hover:bg-border-dark hover:text-white" href="#">2</a>
+<a class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark text-slate-500 dark:text-text-secondary hover:bg-slate-100 dark:hover:bg-border-dark hover:text-white" href="#">3</a>
+<span class="size-8 flex items-center justify-center text-slate-500">...</span>
+<a class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark text-slate-500 dark:text-text-secondary hover:bg-slate-100 dark:hover:bg-border-dark hover:text-white" href="#">5</a>
+<a class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark text-slate-500 dark:text-text-secondary hover:bg-slate-100 dark:hover:bg-border-dark" href="#">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</main>
+</body></html>

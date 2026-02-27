@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chapter Detail - EntryCracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#27d7e6",
+                        "primary-dark": "#1aa8b5",
+                        "primary-light": "#76eef6",
+                        "background-light": "#f0f8fa",
+                        "background-dark": "#0b1517", // Very dark oceanic blue
+                        "surface-dark": "#112023",    // Slightly lighter dark blue for cards
+                        "surface-lighter": "#1a2c30", // Even lighter for hover states
+                        "accent-teal": "#0ea5e9",     // Deep Sea Blue
+                        "text-main": "#e2e8f0",
+                        "text-muted": "#94a3b8",
+                    },
+                    fontFamily: {
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        lg: "0.75rem",
+                        xl: "1rem",
+                        "2xl": "1.5rem",
+                        full: "9999px",
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col overflow-x-hidden text-slate-900 dark:text-text-main">
+<div class="flex h-full grow flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-surface-lighter px-10 py-4 bg-white dark:bg-surface-dark sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">EntryCracker</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-slate-500 dark:text-text-muted text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Chapters</a>
+<a class="text-slate-500 dark:text-text-muted text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Performance</a>
+<a class="text-slate-500 dark:text-text-muted text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="hidden sm:flex flex-col min-w-40 h-10 max-w-64 relative group">
+<div class="flex w-full flex-1 items-center rounded-xl bg-slate-100 dark:bg-surface-lighter overflow-hidden border border-transparent group-focus-within:border-primary/50 transition-colors">
+<div class="text-slate-400 pl-3 pr-2">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none text-slate-900 dark:text-white placeholder-slate-400 focus:ring-0 text-sm h-full py-0" placeholder="Search topics..."/>
+</div>
+</label>
+<button class="relative flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-surface-lighter transition-colors text-slate-500 dark:text-text-muted">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border-2 border-white dark:border-surface-dark"></span>
+</button>
+<div class="size-10 rounded-full bg-slate-200 dark:bg-surface-lighter overflow-hidden cursor-pointer border-2 border-transparent hover:border-primary transition-colors">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Portrait of a young woman with sunglasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtJGMPlbwsfLh9S4eKgNaqTtZlL9CiUCwPe4Xhh7Bw6ZdNoyPni8dFli3FhoEzay8-Mo3lLsTZ2FCG09rV8CK8kW8qgrq7XuSecLEOZG4U9cVfUopqpSQzV-pDBCOjzp7jvExomcklLMiaKQmRHzVMX2PdNEQTHgL1X-ScQN17tXoKSugUmpKgvJGAcqKLbpmpoDPYWvKAz2AFKhJgJbHCNrQHwo1PAcgCPTVZHs-P1dcgNyBTSF899XWGJkQvoxP8CsKa43YbqPs"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-8 px-4 sm:px-8 lg:px-12">
+<div class="w-full max-w-[1024px] flex flex-col gap-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-sm text-slate-500 dark:text-text-muted">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px] opacity-50">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Chapters</a>
+<span class="material-symbols-outlined text-[16px] opacity-50">chevron_right</span>
+<span class="text-slate-900 dark:text-primary font-medium">Chapter 4: Algebra</span>
+</nav>
+<!-- Chapter Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-6 border-b border-slate-200 dark:border-surface-lighter">
+<div class="flex flex-col gap-3 max-w-2xl">
+<div class="flex items-center gap-3">
+<div class="bg-primary/20 text-primary p-2 rounded-lg">
+<span class="material-symbols-outlined">function</span>
+</div>
+<span class="text-primary font-bold tracking-wide uppercase text-xs">Mathematics</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">Chapter 4: Algebra</h1>
+<p class="text-lg text-slate-600 dark:text-text-muted leading-relaxed">
+                            Master linear equations, quadratic functions, and inequalities through interactive practice and timed simulation testing.
+                        </p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<div class="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-text-muted">
+<span>Progress</span>
+<span class="text-slate-900 dark:text-white">65%</span>
+</div>
+<div class="w-32 h-2 bg-slate-200 dark:bg-surface-lighter rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[65%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Main Action Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Practice Mode Card -->
+<div class="group relative overflow-hidden rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-surface-lighter hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-primary/5 cursor-pointer min-h-[280px] flex flex-col">
+<!-- Background Gradient overlay -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute right-0 top-0 p-32 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+<div class="relative z-10 p-8 flex flex-col h-full justify-between">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-[28px]">fitness_center</span>
+</div>
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary uppercase tracking-wider">Untimed</span>
+</div>
+<div class="mt-8">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary transition-colors">Practice Mode</h3>
+<p class="text-slate-500 dark:text-text-muted mb-6">Learn at your own pace with immediate feedback and detailed explanations for every question.</p>
+<button class="flex items-center gap-2 text-sm font-bold text-primary group-hover:gap-3 transition-all">
+                                    Start Practice
+                                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Test Mode Card -->
+<div class="group relative overflow-hidden rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-surface-lighter hover:border-accent-teal/50 dark:hover:border-accent-teal/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-accent-teal/5 cursor-pointer min-h-[280px] flex flex-col">
+<!-- Background Gradient overlay -->
+<div class="absolute inset-0 bg-gradient-to-br from-accent-teal/5 via-transparent to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute right-0 top-0 p-32 bg-accent-teal/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+<div class="relative z-10 p-8 flex flex-col h-full justify-between">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-xl bg-accent-teal/10 text-accent-teal flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-[28px]">timer</span>
+</div>
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-accent-teal/10 text-accent-teal uppercase tracking-wider">Timed</span>
+</div>
+<div class="mt-8">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-accent-teal transition-colors">Test Mode</h3>
+<p class="text-slate-500 dark:text-text-muted mb-6">Simulate real exam conditions. No immediate feedback, strict time limits per section.</p>
+<button class="flex items-center gap-2 text-sm font-bold text-accent-teal group-hover:gap-3 transition-all">
+                                    Start Simulation
+                                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-4">
+<!-- Config Panel -->
+<div class="lg:col-span-1 bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-surface-lighter shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">tune</span>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Configure Test</h2>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Question Count Slider -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-medium text-slate-600 dark:text-text-muted">Number of Questions</label>
+<span class="text-lg font-bold text-primary">25</span>
+</div>
+<div class="relative h-2 bg-slate-200 dark:bg-surface-lighter rounded-full w-full">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full w-1/2"></div>
+<div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 size-5 bg-white border-2 border-primary rounded-full shadow cursor-pointer hover:scale-110 transition-transform"></div>
+</div>
+<div class="flex justify-between text-xs text-slate-400">
+<span>5</span>
+<span>50</span>
+</div>
+</div>
+<!-- Difficulty Select -->
+<div class="space-y-3">
+<label class="text-sm font-medium text-slate-600 dark:text-text-muted">Difficulty Level</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="px-3 py-2 rounded-lg border border-slate-200 dark:border-surface-lighter bg-slate-50 dark:bg-surface-lighter text-sm font-medium hover:border-primary hover:text-primary transition-colors text-slate-600 dark:text-text-muted">Easy</button>
+<button class="px-3 py-2 rounded-lg border border-primary bg-primary/10 text-primary text-sm font-bold shadow-sm">Medium</button>
+<button class="px-3 py-2 rounded-lg border border-slate-200 dark:border-surface-lighter bg-slate-50 dark:bg-surface-lighter text-sm font-medium hover:border-primary hover:text-primary transition-colors text-slate-600 dark:text-text-muted">Hard</button>
+</div>
+</div>
+<!-- Topics Toggles -->
+<div class="space-y-3 pt-2">
+<label class="text-sm font-medium text-slate-600 dark:text-text-muted">Include Topics</label>
+<div class="flex flex-col gap-3">
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Linear Equations</span>
+<div class="w-10 h-5 bg-primary rounded-full relative transition-colors">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full transition-transform"></div>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Inequalities</span>
+<div class="w-10 h-5 bg-slate-200 dark:bg-surface-lighter rounded-full relative transition-colors">
+<div class="absolute left-1 top-1 w-3 h-3 bg-white/50 rounded-full transition-transform"></div>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Quadratics</span>
+<div class="w-10 h-5 bg-primary rounded-full relative transition-colors">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full transition-transform"></div>
+</div>
+</label>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-200 dark:border-surface-lighter">
+<button class="w-full py-3 px-4 bg-primary hover:bg-primary-dark text-slate-900 font-bold rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_arrow</span>
+                                Launch Session
+                            </button>
+</div>
+</div>
+<!-- Performance Chart -->
+<div class="lg:col-span-2 bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-surface-lighter shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">monitoring</span>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Past Performance</h2>
+</div>
+<select class="bg-slate-50 dark:bg-surface-lighter border-none rounded-lg text-sm text-slate-600 dark:text-text-muted py-1.5 px-3 focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>All Time</option>
+</select>
+</div>
+<div class="flex-1 w-full min-h-[200px] relative flex items-end justify-between px-4 pb-8 border-b border-l border-slate-200 dark:border-surface-lighter gap-4">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-8 pl-4">
+<div class="w-full h-px bg-slate-100 dark:bg-surface-lighter border-t border-dashed border-slate-200 dark:border-slate-700/30"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-surface-lighter border-t border-dashed border-slate-200 dark:border-slate-700/30"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-surface-lighter border-t border-dashed border-slate-200 dark:border-slate-700/30"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-surface-lighter border-t border-dashed border-slate-200 dark:border-slate-700/30"></div>
+</div>
+<!-- Data Points & Line Visualization (Simplified with CSS) -->
+<!-- Day 1 -->
+<div class="relative group flex flex-col items-center gap-2 h-full justify-end w-full">
+<div class="w-full h-[40%] bg-gradient-to-t from-primary/20 to-primary/5 rounded-t-sm relative flex justify-center">
+<div class="absolute -top-1.5 w-3 h-3 bg-primary rounded-full border-2 border-white dark:border-surface-dark shadow z-10 group-hover:scale-125 transition-transform"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 bg-surface-dark text-white text-xs py-1 px-2 rounded transition-opacity whitespace-nowrap">Score: 40%</div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Mon</span>
+</div>
+<!-- Day 2 -->
+<div class="relative group flex flex-col items-center gap-2 h-full justify-end w-full">
+<div class="w-full h-[55%] bg-gradient-to-t from-primary/20 to-primary/5 rounded-t-sm relative flex justify-center">
+<div class="absolute -top-1.5 w-3 h-3 bg-primary rounded-full border-2 border-white dark:border-surface-dark shadow z-10 group-hover:scale-125 transition-transform"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 bg-surface-dark text-white text-xs py-1 px-2 rounded transition-opacity whitespace-nowrap">Score: 55%</div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Tue</span>
+</div>
+<!-- Day 3 -->
+<div class="relative group flex flex-col items-center gap-2 h-full justify-end w-full">
+<div class="w-full h-[45%] bg-gradient-to-t from-primary/20 to-primary/5 rounded-t-sm relative flex justify-center">
+<div class="absolute -top-1.5 w-3 h-3 bg-primary rounded-full border-2 border-white dark:border-surface-dark shadow z-10 group-hover:scale-125 transition-transform"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 bg-surface-dark text-white text-xs py-1 px-2 rounded transition-opacity whitespace-nowrap">Score: 45%</div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Wed</span>
+</div>
+<!-- Day 4 -->
+<div class="relative group flex flex-col items-center gap-2 h-full justify-end w-full">
+<div class="w-full h-[70%] bg-gradient-to-t from-primary/20 to-primary/5 rounded-t-sm relative flex justify-center">
+<div class="absolute -top-1.5 w-3 h-3 bg-primary rounded-full border-2 border-white dark:border-surface-dark shadow z-10 group-hover:scale-125 transition-transform"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 bg-surface-dark text-white text-xs py-1 px-2 rounded transition-opacity whitespace-nowrap">Score: 70%</div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Thu</span>
+</div>
+<!-- Day 5 -->
+<div class="relative group flex flex-col items-center gap-2 h-full justify-end w-full">
+<div class="w-full h-[65%] bg-gradient-to-t from-primary/20 to-primary/5 rounded-t-sm relative flex justify-center">
+<div class="absolute -top-1.5 w-3 h-3 bg-primary rounded-full border-2 border-white dark:border-surface-dark shadow z-10 group-hover:scale-125 transition-transform"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 bg-surface-dark text-white text-xs py-1 px-2 rounded transition-opacity whitespace-nowrap">Score: 65%</div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Fri</span>
+</div>
+<!-- Day 6 -->
+<div class="relative group flex flex-col items-center gap-2 h-full justify-end w-full">
+<div class="w-full h-[85%] bg-gradient-to-t from-primary/20 to-primary/5 rounded-t-sm relative flex justify-center">
+<div class="absolute -top-1.5 w-3 h-3 bg-primary rounded-full border-2 border-white dark:border-surface-dark shadow z-10 group-hover:scale-125 transition-transform"></div>
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 bg-surface-dark text-white text-xs py-1 px-2 rounded transition-opacity whitespace-nowrap">Score: 85%</div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Sat</span>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-surface-lighter">
+<p class="text-xs text-slate-500 dark:text-text-muted mb-1">Total Questions</p>
+<p class="text-2xl font-black text-slate-900 dark:text-white">1,248</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-surface-lighter">
+<p class="text-xs text-slate-500 dark:text-text-muted mb-1">Avg. Accuracy</p>
+<p class="text-2xl font-black text-primary">76%</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-surface-lighter">
+<p class="text-xs text-slate-500 dark:text-text-muted mb-1">Time Spent</p>
+<p class="text-2xl font-black text-slate-900 dark:text-white">12h</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-surface-lighter">
+<p class="text-xs text-slate-500 dark:text-text-muted mb-1">Streak</p>
+<p class="text-2xl font-black text-accent-teal">5 Days</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

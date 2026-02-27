@@ -36,6 +36,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate*
+infra/terraform/terraform.tfvars
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

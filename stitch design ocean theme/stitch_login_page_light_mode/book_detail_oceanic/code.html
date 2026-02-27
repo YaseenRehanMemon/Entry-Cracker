@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EntryCracker - Book Detail</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#27d7e6",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112021",
+                        "surface-dark": "#1a2c2e",
+                        "surface-light": "#ffffff",
+                        "coral": "#ff7f50",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">EntryCracker</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Dashboard</a>
+<a class="text-primary dark:text-primary text-sm font-bold leading-normal" href="#">My Books</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Progress</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-slate-700">
+<div class="text-slate-400 dark:text-slate-500 flex items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search books..." value=""/>
+</div>
+</label>
+<button class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20 hover:ring-primary transition-all cursor-pointer" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAoqFgm1MHbC9vt-MPAFLWtgOgPMsi9S7d8s__x5jm4kzDen7FPYkrQO8zJdnJe5npxlefGGke52IGIYWYI9VHQ3c16HwqHoEupVr3G3BdW4zXwxnN1rvmrR1n0mcUJtmvomIi73m0ztuPKqe2JpSgnSJIrWUoLfEw8QCIGV1xlSciConmepQEgb_MznKKV8L4jWXz-1-AmWMkuKdcoEQZFVSt-Hmy1Nq-zP-yxlF5iCv7-TY2FaMj_ekUjuQSoWjn3bJT9VsZ93zQ");'>
+</button>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-5 w-full">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 w-full px-4 md:px-6">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6">
+<a class="hover:text-primary transition-colors" href="#">My Books</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-slate-900 dark:text-slate-100 font-medium">Advanced Mathematics Vol. 2</span>
+</div>
+<!-- Book Hero Section -->
+<div class="@container mb-8">
+<div class="flex flex-col md:flex-row bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800">
+<!-- Cover Image Background -->
+<div class="md:w-1/3 min-h-[240px] md:min-h-[320px] bg-cover bg-center relative group" data-alt="Abstract open book with glowing pages representing knowledge" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAH7x4MAO2f-RuCLgRdC2_OoNKb_O1nm-nkPbCRclCMLYfDgkF-f7fhGEaMmklcWaDawIzIhK-Qg_9hA4WCLYury1_Ued1yU6zfLop0QMSQmeJHml0X4woEUquPefhvVRNmzklF1OaQbEw6WtdN9EoCzuSiFbCOfCL6PaosvIBLSc89f04h8m_gJisCZzyYQy4uD-__rQ1QDeGJKXXxO0CTUyLnAGgP4FwZoISpb_OFxlgTtdgbu-ekJGT2vNdC6qyE-NxHJlhT44");'>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/90 to-transparent md:bg-gradient-to-r md:from-transparent md:to-surface-dark/40"></div>
+<!-- Mobile only title overlay -->
+<div class="absolute bottom-0 left-0 p-6 md:hidden">
+<span class="inline-block px-2 py-1 rounded bg-primary/20 text-primary text-xs font-bold mb-2 uppercase tracking-wider">Science &amp; Math</span>
+<h1 class="text-white text-2xl font-bold leading-tight mb-1">Advanced Mathematics Vol. 2</h1>
+<p class="text-slate-300 text-sm">By Dr. Alan Turing</p>
+</div>
+</div>
+<!-- Details -->
+<div class="md:w-2/3 p-6 md:p-8 flex flex-col">
+<div class="hidden md:block mb-6">
+<div class="flex justify-between items-start">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3 uppercase tracking-wider border border-primary/20">Science &amp; Math</span>
+<h1 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-bold leading-tight mb-2">Advanced Mathematics Vol. 2</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg">By Dr. Alan Turing</p>
+</div>
+<!-- Circular Progress Gauge (Desktop) -->
+<div class="relative size-20 shrink-0">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+<circle class="stroke-slate-200 dark:stroke-slate-700" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100" stroke-dashoffset="32" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+<span class="text-slate-900 dark:text-white text-sm font-bold">68%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Progress (linear) -->
+<div class="md:hidden mb-6 mt-2">
+<div class="flex justify-between items-end mb-2">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Overall Progress</span>
+<span class="text-lg font-bold text-primary">68%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 68%"></div>
+</div>
+</div>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 line-clamp-3">
+                                Explore complex algebraic structures, differential equations, and statistical modeling in this comprehensive second volume. Designed for advanced learners looking to deepen their analytical skills.
+                            </p>
+<div class="mt-auto flex flex-wrap gap-4">
+<button class="flex items-center justify-center gap-2 px-6 py-3 bg-coral hover:bg-coral/90 text-white rounded-lg font-bold transition-all shadow-lg shadow-coral/20">
+<span class="material-symbols-outlined">play_arrow</span>
+<span>Continue Learning</span>
+</button>
+<button class="flex items-center justify-center gap-2 px-6 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-medium transition-colors border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined">bookmark</span>
+<span>Save for Later</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-1 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-base">timer</span>
+                            Time Spent
+                        </div>
+<div class="text-slate-900 dark:text-white text-xl md:text-2xl font-bold">12h 45m</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-1 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-base">menu_book</span>
+                            Pages Read
+                        </div>
+<div class="text-slate-900 dark:text-white text-xl md:text-2xl font-bold">342<span class="text-slate-400 text-lg font-normal">/500</span></div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-1 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-base">quiz</span>
+                            Quiz Avg
+                        </div>
+<div class="text-primary text-xl md:text-2xl font-bold">92%</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-1 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-base">group</span>
+                            Rank
+                        </div>
+<div class="text-slate-900 dark:text-white text-xl md:text-2xl font-bold">#42</div>
+</div>
+</div>
+<!-- Chapter List Section -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between px-2">
+<h2 class="text-slate-900 dark:text-white text-xl md:text-2xl font-bold leading-tight">Chapters</h2>
+<div class="flex gap-2">
+<span class="text-sm text-slate-500 dark:text-slate-400">8 of 12 Completed</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold bg-slate-50 dark:bg-slate-800/50">
+<th class="p-4 w-16 text-center">#</th>
+<th class="p-4">Chapter Name</th>
+<th class="p-4 w-1/4 hidden md:table-cell">Progress</th>
+<th class="p-4 w-32 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<!-- Chapter 1: Completed -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="p-4 text-center text-slate-400 font-medium">01</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-semibold">Calculus Foundations</span>
+<span class="text-xs text-slate-500 dark:text-slate-400 md:hidden">100% Complete</span>
+</div>
+</td>
+<td class="p-4 hidden md:table-cell">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center gap-1 transition-colors">
+<span>Review</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Chapter 2: Completed -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="p-4 text-center text-slate-400 font-medium">02</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-semibold">Linear Algebra</span>
+<span class="text-xs text-slate-500 dark:text-slate-400 md:hidden">100% Complete</span>
+</div>
+</td>
+<td class="p-4 hidden md:table-cell">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center gap-1 transition-colors">
+<span>Review</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Chapter 3: In Progress -->
+<tr class="group bg-primary/5 dark:bg-primary/5 hover:bg-primary/10 dark:hover:bg-primary/10 transition-colors border-l-4 border-l-primary">
+<td class="p-4 text-center text-primary font-bold">03</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-bold">Complex Variables</span>
+<span class="text-xs text-primary md:hidden">45% Complete</span>
+</div>
+</td>
+<td class="p-4 hidden md:table-cell">
+<div class="flex items-center gap-3">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 flex-1">
+<div class="bg-primary h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+<span class="text-xs font-bold text-primary">45%</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="bg-coral hover:bg-coral/90 text-white text-sm font-bold px-4 py-2 rounded-lg shadow-sm shadow-coral/20 transition-all inline-flex items-center gap-1">
+                                            Continue
+                                        </button>
+</td>
+</tr>
+<!-- Chapter 4: Locked -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors opacity-75">
+<td class="p-4 text-center text-slate-500 dark:text-slate-600 font-medium">04</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-500 dark:text-slate-400 font-medium">Probability Theory</span>
+<span class="material-symbols-outlined text-base text-slate-400 dark:text-slate-600">lock</span>
+</div>
+</td>
+<td class="p-4 hidden md:table-cell">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-transparent h-1.5 rounded-full" style="width: 0%"></div>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-slate-400 dark:text-slate-600 cursor-not-allowed font-medium text-sm inline-flex items-center gap-1">
+                                            Locked
+                                        </button>
+</td>
+</tr>
+<!-- Chapter 5: Locked -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors opacity-75">
+<td class="p-4 text-center text-slate-500 dark:text-slate-600 font-medium">05</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-500 dark:text-slate-400 font-medium">Statistical Inference</span>
+<span class="material-symbols-outlined text-base text-slate-400 dark:text-slate-600">lock</span>
+</div>
+</td>
+<td class="p-4 hidden md:table-cell">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-transparent h-1.5 rounded-full" style="width: 0%"></div>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="text-slate-400 dark:text-slate-600 cursor-not-allowed font-medium text-sm inline-flex items-center gap-1">
+                                            Locked
+                                        </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

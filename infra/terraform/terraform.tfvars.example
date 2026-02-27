@@ -1,0 +1,28 @@
+# ──────────────────────────────────────────────
+# Copy this file to terraform.tfvars and fill in your values
+# DO NOT commit terraform.tfvars to git
+# ──────────────────────────────────────────────
+
+# OCI Authentication
+# Find these: Console > Profile icon (top right) > My Profile
+tenancy_ocid        = "ocid1.tenancy.oc1..aaaa..."
+user_ocid           = "ocid1.user.oc1..aaaa..."
+api_key_fingerprint = "aa:bb:cc:dd:..."
+private_key_path    = "~/.oci/oci_api_key.pem"
+
+# Region where your instance is running
+# Common: ap-mumbai-1, me-jeddah-1, ap-hyderabad-1, us-ashburn-1
+region = "ap-mumbai-1"
+
+# Existing resources
+# Find these: Console > Networking > Virtual Cloud Networks
+compartment_ocid = "ocid1.compartment.oc1..aaaa..."
+vcn_ocid         = "ocid1.vcn.oc1..aaaa..."
+subnet_ocid      = "ocid1.subnet.oc1..aaaa..."
+
+# Find this: Console > Compute > Instances
+instance_ocid = "ocid1.instance.oc1..aaaa..."
+
+# Optional: restrict SSH to your IP only (recommended for production)
+# Find your IP: curl ifconfig.me
+# allowed_ssh_cidrs = ["YOUR.IP.HERE/32"]

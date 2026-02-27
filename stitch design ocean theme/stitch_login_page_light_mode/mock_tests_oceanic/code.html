@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mock Tests - EntryCracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#27d7e6",
+                        secondary: "#FF7F50", // Coral for accents
+                        accent: "#FFD700", // Gold for premium
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#111718",
+                        "surface-dark": "#1c2626",
+                        "surface-light": "#ffffff",
+                        "border-dark": "#293738",
+                        "border-light": "#e2e8e8",
+                        "text-main-dark": "#ffffff",
+                        "text-muted-dark": "#9db6b8",
+                        "text-main-light": "#111718",
+                        "text-muted-light": "#5f7476",
+                    },
+                    fontFamily: {
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        "2xl": "1rem",
+                        full: "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col overflow-x-hidden text-text-main-light dark:text-text-main-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-10 py-3 bg-surface-light dark:bg-background-dark sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-text-main-light dark:text-text-main-dark">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">EntryCracker</h2>
+</div>
+<nav class="flex items-center gap-9 hidden md:flex">
+<a class="text-text-muted-light dark:text-text-muted-dark hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Home</a>
+<a class="text-text-muted-light dark:text-text-muted-dark hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Study Material</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Mock Tests</a>
+<a class="text-text-muted-light dark:text-text-muted-dark hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Profile</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden sm:flex">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark focus-within:border-primary transition-colors">
+<div class="text-text-muted-light dark:text-text-muted-dark flex items-center justify-center pl-3">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none text-text-main-light dark:text-text-main-dark focus:ring-0 placeholder:text-text-muted-light dark:placeholder:text-text-muted-dark px-3 text-sm" placeholder="Search"/>
+</div>
+</label>
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary text-background-dark text-sm font-bold hover:bg-opacity-90 transition-opacity">
+<span class="truncate">Logout</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBWL7xhzcse5gfYunDvgmzHyLeAp0ZUF99WZEZWqs1RO4ZMrXvzBNADeNYOhET2JRtcpKOy6veOaVrDNOykJW-0KdK7ZE4sy4wdLH1gYHBvGiPOTosnwntrbqQ1vddJkERQwnnMxhyTQ2DZIwOv13DF2HyKQVwwafuoRDhl96y-r0Ivo1y3JWHZATBQe_Nl11NCsOjEd0eYrlzJuNHXNMUHfh4e1wLBye5E8rwVvQcrcPVAbNALhhrkuAb_eHeTX1Q8i8-FvtxC1c0");'></div>
+</div>
+</header>
+<div class="flex flex-1 justify-center py-8 px-4 sm:px-6 lg:px-40">
+<div class="flex flex-col max-w-[1024px] flex-1 gap-8">
+<!-- Page Title & Stats -->
+<div class="flex flex-col gap-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-4xl font-black leading-tight tracking-[-0.033em] text-text-main-light dark:text-text-main-dark">Mock Tests</h1>
+<p class="text-text-muted-light dark:text-text-muted-dark text-base">Practice with oceanic-themed mock exams to crack your entry test.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Stat Card 1 -->
+<div class="flex flex-col justify-between rounded-xl p-6 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">quiz</span>
+</div>
+<span class="text-emerald-500 text-sm font-bold flex items-center gap-1">
+                                        +2% <span class="material-symbols-outlined text-sm">trending_up</span>
+</span>
+</div>
+<div>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium mb-1">Total Tests Taken</p>
+<p class="text-3xl font-bold">12</p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="flex flex-col justify-between rounded-xl p-6 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px] text-primary">show_chart</span>
+</div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="text-emerald-500 text-sm font-bold flex items-center gap-1">
+                                        +5% <span class="material-symbols-outlined text-sm">trending_up</span>
+</span>
+</div>
+<div class="relative z-10">
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium mb-1">Average Score</p>
+<p class="text-3xl font-bold">78%</p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="flex flex-col justify-between rounded-xl p-6 border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">emoji_events</span>
+</div>
+<span class="text-emerald-500 text-sm font-bold flex items-center gap-1">
+                                        +1% <span class="material-symbols-outlined text-sm">trending_up</span>
+</span>
+</div>
+<div>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-medium mb-1">Highest Rank</p>
+<p class="text-3xl font-bold">Top 5%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Available Mock Tests Section -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-bold tracking-tight">Available Mock Tests</h2>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-sm font-medium rounded-md bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors">All</button>
+<button class="px-3 py-1.5 text-sm font-medium rounded-md bg-primary/10 text-primary border border-transparent">Premium</button>
+<button class="px-3 py-1.5 text-sm font-medium rounded-md bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors">Free</button>
+</div>
+</div>
+<!-- Card Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Card 1: Free -->
+<div class="group flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark overflow-hidden hover:border-primary/50 transition-all shadow-sm hover:shadow-md hover:shadow-primary/5">
+<div class="h-40 w-full bg-cover bg-center relative" data-alt="Abstract blue wavy pattern background representing ocean surface" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAV5oZZgqXBB1uimGMteuioMLikWyYfK0DJMnbNLQXwBwO_5-fBNXSoc9q0A_Knc_G7YqkhWyTxO6guc1_u7CPzwKh5newt3ncZ0iJ8VwIbO4zW4gnpUMpmDQ5CqhFsemrXP2Feh0rCF2hVFgpjCP6FoxiwQFy-ePXSLXbVe39Q6ki8S4WIEOC2CN9wQYlAm3k_IFIYqziI-9AOiSPBPYwRtq-y0UFC2A1CiZ8_LWrIhvQZrhj9-CWodZZAGQcTjD2lis-bCQO-n_0");'>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-light dark:from-surface-dark to-transparent"></div>
+<div class="absolute top-4 left-4 bg-emerald-500/20 backdrop-blur-sm border border-emerald-500/30 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                        Free
+                                    </div>
+</div>
+<div class="p-6 flex flex-col gap-4 flex-1">
+<div class="flex flex-col gap-1">
+<h3 class="text-xl font-bold group-hover:text-primary transition-colors">Full Length Mock 1</h3>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm">Physics, Chemistry, Mathematics</p>
+</div>
+<div class="flex items-center gap-4 text-sm text-text-muted-light dark:text-text-muted-dark border-t border-border-light dark:border-border-dark pt-4 mt-auto">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">format_list_numbered</span>
+<span>120 Qs</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">timer</span>
+<span>180 Mins</span>
+</div>
+</div>
+<button class="mt-2 w-full flex items-center justify-center gap-2 h-10 rounded-lg bg-secondary hover:bg-opacity-90 text-white font-bold transition-all shadow-[0_0_15px_rgba(255,127,80,0.3)] hover:shadow-[0_0_20px_rgba(255,127,80,0.5)]">
+<span>Start Test</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Premium -->
+<div class="group flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark border border-accent/30 overflow-hidden hover:border-accent transition-all shadow-sm relative">
+<div class="absolute top-0 right-0 p-3 z-10">
+<span class="flex items-center gap-1 bg-gradient-to-r from-teal-500 to-accent text-background-dark text-xs font-black px-3 py-1 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-sm">workspace_premium</span> PREMIUM
+                                    </span>
+</div>
+<div class="h-40 w-full bg-cover bg-center relative" data-alt="Deep blue abstract data visualization with glowing nodes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAn6StRRpqysQM9iRNWK18Lr-u-mLLWSd42WbXu4bLd__xjfrQnCaB1flpGHaur0QLMaNUYn5ERw-uIIp0aNbrjXMSfpOWOFQaGG8zq-XOSInDgP33IaE0RkeQ-5SC_Wj8AJgu_RDKCDglrbwDHc3C0xAFfrBx1TwkTTHgAWjvU-YZBVpZw6lvzREMCvZxZts7Kzfc3Irb4w4zrNlitLgz4VyoSFmaa58t968_YDbbTHqifp1l3GxSWwMPuiSUMAsa-oh28E849Aos");'>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-light dark:from-surface-dark to-transparent"></div>
+</div>
+<div class="p-6 flex flex-col gap-4 flex-1">
+<div class="flex flex-col gap-1">
+<h3 class="text-xl font-bold group-hover:text-accent transition-colors">Advanced Mock Series A</h3>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm">Comprehensive Engineering Bundle</p>
+</div>
+<div class="flex items-center gap-4 text-sm text-text-muted-light dark:text-text-muted-dark border-t border-border-light dark:border-border-dark pt-4 mt-auto">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">format_list_numbered</span>
+<span>150 Qs</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">timer</span>
+<span>200 Mins</span>
+</div>
+</div>
+<button class="mt-2 w-full flex items-center justify-center gap-2 h-10 rounded-lg bg-secondary hover:bg-opacity-90 text-white font-bold transition-all shadow-[0_0_15px_rgba(255,127,80,0.3)] hover:shadow-[0_0_20px_rgba(255,127,80,0.5)]">
+<span>Start Test</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Standard -->
+<div class="group flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark overflow-hidden hover:border-primary/50 transition-all shadow-sm hover:shadow-md hover:shadow-primary/5">
+<div class="h-40 w-full bg-cover bg-center relative" data-alt="Dark ocean water texture with ripples" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWYJ4PV1CkDK05-wQ0IgQINczNt0hLMREKNd9BybVcLiJ5EXPURiItSXi8tUmAeF_BVOrIrZXPEGKA7go998QMII5NXx7jlXC-s7pLMsPAkl43kJsJjBkmPRWQMIbF_6T79NF1P81wGNpriPVQ8esJAAwsI3VWTFXB3vx3h6Glylhlm1aB5FC8ualuNcERp7QlRN_vto9CaS6RH1dm-pp9e5rVWrc7Lwp6TRgAhzzw85LJdPlzpYgNQ0vcW0zzdkTbeAK68VYmBZc");'>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-light dark:from-surface-dark to-transparent"></div>
+<div class="absolute top-4 left-4 bg-primary/20 backdrop-blur-sm border border-primary/30 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                        Standard
+                                    </div>
+</div>
+<div class="p-6 flex flex-col gap-4 flex-1">
+<div class="flex flex-col gap-1">
+<h3 class="text-xl font-bold group-hover:text-primary transition-colors">Sectional Test: Mechanics</h3>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm">Physics Focus - Newtonian Mechanics</p>
+</div>
+<div class="flex items-center gap-4 text-sm text-text-muted-light dark:text-text-muted-dark border-t border-border-light dark:border-border-dark pt-4 mt-auto">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">format_list_numbered</span>
+<span>45 Qs</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">timer</span>
+<span>60 Mins</span>
+</div>
+</div>
+<button class="mt-2 w-full flex items-center justify-center gap-2 h-10 rounded-lg bg-secondary hover:bg-opacity-90 text-white font-bold transition-all shadow-[0_0_15px_rgba(255,127,80,0.3)] hover:shadow-[0_0_20px_rgba(255,127,80,0.5)]">
+<span>Start Test</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Premium -->
+<div class="group flex flex-col rounded-xl bg-surface-light dark:bg-surface-dark border border-accent/30 overflow-hidden hover:border-accent transition-all shadow-sm relative">
+<div class="absolute top-0 right-0 p-3 z-10">
+<span class="flex items-center gap-1 bg-gradient-to-r from-teal-500 to-accent text-background-dark text-xs font-black px-3 py-1 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-sm">workspace_premium</span> PREMIUM
+                                    </span>
+</div>
+<div class="h-40 w-full bg-cover bg-center relative" data-alt="Futuristic earth global network connection blue background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxUucrnKyY8l6HYHncbpvffpbgAI3fQ6GCujaLb2RTdfyfohokdkKHORoY8g_mJYI2aNyOWnZ22YrgNZpHsBZvrwLMU-poo4pdPTjsRCnZA99-cD7PvIBf5trnmkcFgnLetJWLbdY3KLVkfMdH_PnxHHLKa80B8-dveNOGH6tlBRFruEBlrqWugjzgqfsUnswDYrKNZwAtIUjJn1GdvrAAwO4JES1l0hu3LbkAGduJcFLioIeBxAOBsBeyazv7hbUjUH-fHyyCOpM");'>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-light dark:from-surface-dark to-transparent"></div>
+</div>
+<div class="p-6 flex flex-col gap-4 flex-1">
+<div class="flex flex-col gap-1">
+<h3 class="text-xl font-bold group-hover:text-accent transition-colors">Advanced Mock Series B</h3>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm">Medical Entrance Simulation</p>
+</div>
+<div class="flex items-center gap-4 text-sm text-text-muted-light dark:text-text-muted-dark border-t border-border-light dark:border-border-dark pt-4 mt-auto">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">format_list_numbered</span>
+<span>200 Qs</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">timer</span>
+<span>240 Mins</span>
+</div>
+</div>
+<button class="mt-2 w-full flex items-center justify-center gap-2 h-10 rounded-lg bg-secondary hover:bg-opacity-90 text-white font-bold transition-all shadow-[0_0_15px_rgba(255,127,80,0.3)] hover:shadow-[0_0_20px_rgba(255,127,80,0.5)]">
+<span>Start Test</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- History Table -->
+<div class="flex flex-col gap-4 pt-4">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-bold tracking-tight">Recent Activity</h2>
+<button class="text-primary text-sm font-bold hover:underline">View All</button>
+</div>
+<div class="rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-surface-light dark:bg-background-dark/50 border-b border-border-light dark:border-border-dark">
+<tr>
+<th class="px-6 py-4 font-semibold text-text-muted-light dark:text-text-muted-dark">Test Name</th>
+<th class="px-6 py-4 font-semibold text-text-muted-light dark:text-text-muted-dark">Date</th>
+<th class="px-6 py-4 font-semibold text-text-muted-light dark:text-text-muted-dark">Score</th>
+<th class="px-6 py-4 font-semibold text-text-muted-light dark:text-text-muted-dark">Rank</th>
+<th class="px-6 py-4 font-semibold text-text-muted-light dark:text-text-muted-dark text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-medium">Mock Test #4 - Full Syllabus</td>
+<td class="px-6 py-4 text-text-muted-light dark:text-text-muted-dark">Oct 24, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-emerald-500/10 px-2 py-1 text-xs font-bold text-emerald-500 ring-1 ring-inset ring-emerald-500/20">88%</span>
+</td>
+<td class="px-6 py-4 text-text-muted-light dark:text-text-muted-dark">#142</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-white font-medium transition-colors">Analysis</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-medium">Sectional Test - Organic Chemistry</td>
+<td class="px-6 py-4 text-text-muted-light dark:text-text-muted-dark">Oct 20, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-yellow-500/10 px-2 py-1 text-xs font-bold text-yellow-500 ring-1 ring-inset ring-yellow-500/20">65%</span>
+</td>
+<td class="px-6 py-4 text-text-muted-light dark:text-text-muted-dark">#890</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-white font-medium transition-colors">Analysis</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 font-medium">Mock Test #3 - Full Syllabus</td>
+<td class="px-6 py-4 text-text-muted-light dark:text-text-muted-dark">Oct 15, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-md bg-emerald-500/10 px-2 py-1 text-xs font-bold text-emerald-500 ring-1 ring-inset ring-emerald-500/20">72%</span>
+</td>
+<td class="px-6 py-4 text-text-muted-light dark:text-text-muted-dark">#450</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-white font-medium transition-colors">Analysis</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

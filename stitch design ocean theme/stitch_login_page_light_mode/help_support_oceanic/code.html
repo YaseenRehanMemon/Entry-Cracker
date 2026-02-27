@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EntryCracker - Help &amp; Support</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#27d7e6",
+                        "primary-hover": "#22b8c5",
+                        "background-light": "#f0f8f9",
+                        "background-dark": "#0d1b1e",
+                        "surface-dark": "#162629",
+                        "surface-highlight": "#1e3336",
+                        "border-dark": "#2a4245",
+                        "text-secondary": "#9db6b8",
+                    },
+                    fontFamily: {
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                    },
+                    backgroundImage: {
+                        'ocean-gradient': 'linear-gradient(180deg, rgba(13, 27, 30, 0) 0%, rgba(39, 215, 230, 0.05) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1b1e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a4245;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a585c;
+        }
+        
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-border-dark bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<div class="flex items-center gap-2">
+<div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">waves</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-white">EntryCracker</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-text-secondary hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-medium text-text-secondary hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-sm font-medium text-text-secondary hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-sm font-medium text-primary" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex items-center justify-center rounded-lg bg-surface-highlight px-4 py-2 text-sm font-medium text-white hover:bg-border-dark transition-colors">
+                    Log In
+                </button>
+<button class="flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-background-dark hover:bg-primary-hover transition-colors shadow-[0_0_15px_rgba(39,215,230,0.3)]">
+                    Get Started
+                </button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section with Search -->
+<section class="relative bg-surface-dark border-b border-border-dark py-16 lg:py-24">
+<div class="absolute inset-0 bg-ocean-gradient pointer-events-none"></div>
+<div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+<span class="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary ring-1 ring-inset ring-primary/20 mb-6">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+                    24/7 Support Center
+                </span>
+<h1 class="text-4xl font-black tracking-tight text-white sm:text-6xl mb-6">
+                    How can we help you today?
+                </h1>
+<p class="mx-auto max-w-2xl text-lg text-text-secondary mb-10">
+                    Search our knowledge base or browse the categories below to find the answers you need.
+                </p>
+<!-- Search Bar -->
+<div class="mx-auto max-w-2xl">
+<div class="relative group">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+<span class="material-symbols-outlined text-text-secondary group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full rounded-xl border-border-dark bg-background-dark py-4 pl-12 pr-4 text-white placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/50 sm:text-sm sm:leading-6 shadow-lg transition-all" placeholder="Search for articles, guides, and more..." type="text"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-2">
+<kbd class="inline-flex items-center rounded border border-border-dark px-1 font-sans text-xs text-text-secondary">⌘K</kbd>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+<!-- Left Column: FAQ & Categories (8 columns) -->
+<div class="lg:col-span-8 flex flex-col gap-10">
+<!-- Quick Support Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<a class="group relative overflow-hidden rounded-xl border border-border-dark bg-surface-dark p-6 hover:border-primary/50 transition-all hover:shadow-[0_0_20px_rgba(39,215,230,0.1)]" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="rounded-lg bg-primary/10 p-3 text-primary group-hover:bg-primary group-hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-3xl">chat</span>
+</div>
+<span class="material-symbols-outlined text-border-dark group-hover:text-primary transition-colors">arrow_outward</span>
+</div>
+<h3 class="text-lg font-bold text-white mb-1">WhatsApp Support</h3>
+<p class="text-sm text-text-secondary">Chat instantly with our agents.</p>
+</a>
+<a class="group relative overflow-hidden rounded-xl border border-border-dark bg-surface-dark p-6 hover:border-primary/50 transition-all hover:shadow-[0_0_20px_rgba(39,215,230,0.1)]" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="rounded-lg bg-primary/10 p-3 text-primary group-hover:bg-primary group-hover:text-background-dark transition-colors">
+<span class="material-symbols-outlined text-3xl">mail</span>
+</div>
+<span class="material-symbols-outlined text-border-dark group-hover:text-primary transition-colors">arrow_outward</span>
+</div>
+<h3 class="text-lg font-bold text-white mb-1">Email Support</h3>
+<p class="text-sm text-text-secondary">Get detailed responses within 24h.</p>
+</a>
+</div>
+<!-- FAQ Section -->
+<div class="flex flex-col gap-6">
+<div class="flex items-end justify-between border-b border-border-dark pb-4">
+<h2 class="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+<a class="text-sm font-medium text-primary hover:text-primary-hover" href="#">View all FAQs</a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Accordion Item 1 -->
+<details class="group rounded-xl border border-border-dark bg-surface-dark [&amp;_summary::-webkit-details-marker]:hidden" open="">
+<summary class="flex cursor-pointer items-center justify-between p-6 text-white hover:bg-surface-highlight/50 transition-colors rounded-xl">
+<span class="font-medium text-lg">How do I reset my password?</span>
+<span class="transition group-open:rotate-180">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</summary>
+<div class="px-6 pb-6 text-text-secondary">
+<p>You can reset your password by clicking on 'Forgot Password' on the login page. We will send a secure link to your registered email address. Follow the instructions in the email to set a new password.</p>
+</div>
+</details>
+<!-- Accordion Item 2 -->
+<details class="group rounded-xl border border-border-dark bg-surface-dark [&amp;_summary::-webkit-details-marker]:hidden">
+<summary class="flex cursor-pointer items-center justify-between p-6 text-white hover:bg-surface-highlight/50 transition-colors rounded-xl">
+<span class="font-medium text-lg">Where can I find my purchase history?</span>
+<span class="transition group-open:rotate-180">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</summary>
+<div class="px-6 pb-6 text-text-secondary">
+<p>Navigate to your account settings and select the "Billing" tab. There you will find a complete history of all your transactions and downloadable invoices.</p>
+</div>
+</details>
+<!-- Accordion Item 3 -->
+<details class="group rounded-xl border border-border-dark bg-surface-dark [&amp;_summary::-webkit-details-marker]:hidden">
+<summary class="flex cursor-pointer items-center justify-between p-6 text-white hover:bg-surface-highlight/50 transition-colors rounded-xl">
+<span class="font-medium text-lg">How do I upgrade my subscription?</span>
+<span class="transition group-open:rotate-180">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</summary>
+<div class="px-6 pb-6 text-text-secondary">
+<p>Go to the Pricing page or your Account Dashboard. Select the plan you wish to upgrade to, and the pro-rated amount will be calculated automatically for the remainder of your billing cycle.</p>
+</div>
+</details>
+<!-- Accordion Item 4 -->
+<details class="group rounded-xl border border-border-dark bg-surface-dark [&amp;_summary::-webkit-details-marker]:hidden">
+<summary class="flex cursor-pointer items-center justify-between p-6 text-white hover:bg-surface-highlight/50 transition-colors rounded-xl">
+<span class="font-medium text-lg">Is my data secure?</span>
+<span class="transition group-open:rotate-180">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</summary>
+<div class="px-6 pb-6 text-text-secondary">
+<p>Yes, we use industry-standard encryption for all data transmission and storage. We are SOC2 compliant and perform regular security audits to ensure your information remains safe.</p>
+</div>
+</details>
+</div>
+</div>
+</div>
+<!-- Right Column: Contact Form (4 columns) -->
+<div class="lg:col-span-4">
+<div class="sticky top-24 rounded-2xl border border-border-dark bg-surface-dark p-6 lg:p-8 shadow-xl">
+<div class="mb-6">
+<h3 class="text-xl font-bold text-white mb-2">Send us a message</h3>
+<p class="text-sm text-text-secondary">Can't find what you're looking for? Fill out the form below and we'll get back to you.</p>
+</div>
+<form class="flex flex-col gap-4">
+<div>
+<label class="block text-xs font-medium text-text-secondary mb-1 uppercase tracking-wider" for="name">Name</label>
+<input class="block w-full rounded-lg border-border-dark bg-background-dark py-2.5 px-3 text-white placeholder:text-gray-600 focus:border-primary focus:ring-1 focus:ring-primary sm:text-sm" id="name" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-secondary mb-1 uppercase tracking-wider" for="email">Email</label>
+<input class="block w-full rounded-lg border-border-dark bg-background-dark py-2.5 px-3 text-white placeholder:text-gray-600 focus:border-primary focus:ring-1 focus:ring-primary sm:text-sm" id="email" placeholder="john@example.com" type="email"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-secondary mb-1 uppercase tracking-wider" for="topic">Topic</label>
+<div class="relative">
+<select class="block w-full appearance-none rounded-lg border-border-dark bg-background-dark py-2.5 px-3 text-white focus:border-primary focus:ring-1 focus:ring-primary sm:text-sm" id="topic">
+<option>General Inquiry</option>
+<option>Billing Support</option>
+<option>Technical Issue</option>
+<option>Feature Request</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-text-secondary">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-secondary mb-1 uppercase tracking-wider" for="message">Message</label>
+<textarea class="block w-full rounded-lg border-border-dark bg-background-dark py-2.5 px-3 text-white placeholder:text-gray-600 focus:border-primary focus:ring-1 focus:ring-primary sm:text-sm resize-none" id="message" placeholder="Describe your issue..." rows="4"></textarea>
+</div>
+<button class="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-bold text-background-dark hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-dark transition-all" type="button">
+<span class="material-symbols-outlined text-lg">send</span>
+                                Send Message
+                            </button>
+</form>
+<div class="mt-6 border-t border-border-dark pt-6 text-center">
+<p class="text-xs text-text-secondary">
+                                By submitting this form, you agree to our 
+                                <a class="text-primary hover:underline" href="#">Privacy Policy</a> 
+                                and 
+                                <a class="text-primary hover:underline" href="#">Terms of Service</a>.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="border-t border-border-dark bg-background-dark py-12">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="flex h-6 w-6 items-center justify-center rounded bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-sm">waves</span>
+</div>
+<span class="text-sm font-bold text-text-secondary">© 2023 EntryCracker Inc.</span>
+</div>
+<div class="flex gap-6">
+<a class="text-text-secondary hover:text-white transition-colors" href="#">
+<span class="sr-only">Twitter</span>
+<svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
+</svg>
+</a>
+<a class="text-text-secondary hover:text-white transition-colors" href="#">
+<span class="sr-only">GitHub</span>
+<svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

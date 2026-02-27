@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EntryCracker - Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#27d7e6", // Teal
+                        "primary-dark": "#1aaebd",
+                        "secondary": "#ff7f50", // Coral
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#0f1c1f", // Deep Sea Blue
+                        "surface-dark": "#162629", // Slightly lighter deep blue for cards/nav
+                        "surface-light": "#ffffff",
+                        "border-dark": "#23393d",
+                        "border-light": "#e2e8f0",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col overflow-x-hidden text-slate-900 dark:text-slate-100">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">EntryCracker</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Home</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Library</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Exams</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Progress</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Profile</a>
+</nav>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-primary-dark transition-colors text-slate-900 text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Go Premium</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBDBMCUa3wBAlJw4mnXNWzJrAQCdWxJ0ozB1adR4lBN_7MR8b0uvqSY0qX5gr6TaqxQSjyDIogtT8ynevoBeiAncQlvlzLhOvY0zd6RTzvkgblOM9jhMf72yp7gKZSuT5mX039PV44s9mmKDtR_TwHBentXysduu441gA5fGzGsekvn8Xuu7BV1oTU3iVLkyiQai3_OGQdw9CNIvf7wIO7PKaG5VAhqdCktLTnBTlSkCI9bfbaJnAyZWSBGd5-nI0xjblKjZCI1NOE");'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-5 px-4 md:px-10 lg:px-40">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<!-- Hero Section -->
+<div class="flex flex-wrap justify-between gap-3 p-4 items-end">
+<div class="flex min-w-72 flex-col gap-3">
+<h1 class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">My Library</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal">Access your study materials and track your progress</p>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full group focus-within:ring-2 focus-within:ring-primary/50 transition-shadow">
+<div class="text-slate-500 dark:text-slate-400 flex bg-white dark:bg-surface-dark items-center justify-center pl-4 rounded-l-lg border border-r-0 border-border-light dark:border-border-dark group-focus-within:border-primary/50">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border border-l-0 border-border-light dark:border-border-dark bg-white dark:bg-surface-dark h-full placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 pl-2 text-base font-normal leading-normal group-focus-within:border-primary/50" placeholder="Search for books, subjects, or topics..." value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Tabs -->
+<div class="flex gap-3 p-4 overflow-x-auto pb-6 scrollbar-hide">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-slate-900 px-6 shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95">
+<p class="text-sm font-bold leading-normal">All</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary/50 px-6 transition-all hover:bg-slate-50 dark:hover:bg-surface-dark/80">
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">MDCAT</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary/50 px-6 transition-all hover:bg-slate-50 dark:hover:bg-surface-dark/80">
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">ECAT</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary/50 px-6 transition-all hover:bg-slate-50 dark:hover:bg-surface-dark/80">
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">FSc</p>
+</button>
+</div>
+<!-- Biology Section -->
+<div class="mb-8">
+<div class="flex items-center justify-between px-4 pb-4 pt-2">
+<h2 class="text-slate-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] flex items-center gap-2">
+<span class="w-2 h-8 rounded-full bg-primary block"></span>
+                            Biology
+                        </h2>
+<a class="text-primary text-sm font-bold hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+<!-- Book Card 1 (In Progress) -->
+<div class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden border border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="Abstract biology cellular pattern background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuASEGAoDRz_m6TKKV4e-7R_p12bT91ND2VPaKkFLnX2hFN0eu1R8WKk8sjRpiYuVpPjdsFWIMGciisEItxMjlMOkOF7UZn1gI6GkAAhgSwHiaEIfZb9iOrdJwNBcQE3kKcQVJ75VDODztuwphnsLRV5beiYDKhks38sEVkmgYkx2xNkYMWKQ_P7MDnSfb7KQqb-q1Qsp6-S-kfSSneQtU6r7J8m_CJMixTYILtGmxdXC6xBNWuKLUGlPgdwWjn8BmgMA549ZAF128s');">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark/90 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-primary text-slate-900 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">MDCAT</span>
+<h3 class="text-white text-xl font-bold truncate">Cellular Structure</h3>
+<p class="text-slate-300 text-sm truncate">Chapter 1-4 • 12 Topics</p>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Progress</span>
+<span class="text-primary font-bold">65%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-background-dark rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 65%"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">target</span>
+<span class="text-slate-600 dark:text-slate-300 text-sm">Accuracy: <span class="text-secondary font-bold">82%</span></span>
+</div>
+<button class="mt-auto w-full py-2.5 rounded-lg border border-primary text-primary hover:bg-primary hover:text-slate-900 font-bold text-sm transition-all duration-300">
+                                    Continue
+                                </button>
+</div>
+</div>
+<!-- Book Card 2 (In Progress) -->
+<div class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden border border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="Microscopic view of plant cells" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTFr8HNM4TNJGnfEB5xhnk82hpqMbL_36OvrZ2VVkHyvk67X5VM0gsMoueYufVgYvyy0ahQCM2RdaqgcV7TfIWWxQmAiJ4CzrBhg0_esUFgtQV4fnt_3YOdVnH5oOkgIx_2ltq2eQ9yTrmXRQmzKVHHYqwKJ7FROxnv331xWSoNqYFN9Hpoe0AooKpFxqazgOLjEh4PaHWbBZ-Gtf1L8JpmBFj69SDhKfQaeqvmHLhvEpt4axrNjHSVNYHiZ4ghguqjoLEprkziV8');">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark/90 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-primary text-slate-900 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">FSc</span>
+<h3 class="text-white text-xl font-bold truncate">Bioenergetics</h3>
+<p class="text-slate-300 text-sm truncate">Chapter 5 • 8 Topics</p>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Progress</span>
+<span class="text-primary font-bold">30%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-background-dark rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 30%"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">target</span>
+<span class="text-slate-600 dark:text-slate-300 text-sm">Accuracy: <span class="text-secondary font-bold">75%</span></span>
+</div>
+<button class="mt-auto w-full py-2.5 rounded-lg border border-primary text-primary hover:bg-primary hover:text-slate-900 font-bold text-sm transition-all duration-300">
+                                    Continue
+                                </button>
+</div>
+</div>
+<!-- Book Card 3 (Locked) -->
+<div class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden border border-border-light dark:border-border-dark relative">
+<!-- Overlay -->
+<div class="absolute inset-0 bg-background-dark/60 backdrop-blur-[2px] z-10 flex flex-col items-center justify-center text-center p-6 border border-white/5">
+<div class="bg-secondary/10 p-4 rounded-full mb-3 ring-1 ring-secondary/30 shadow-[0_0_15px_rgba(255,127,80,0.3)]">
+<span class="material-symbols-outlined text-secondary text-3xl">lock</span>
+</div>
+<p class="text-white font-bold text-lg mb-1">Premium Content</p>
+<p class="text-slate-300 text-sm mb-4">Unlock this comprehensive guide to Genetics.</p>
+<button class="bg-secondary hover:bg-secondary/90 text-white font-bold text-sm py-2 px-6 rounded-lg transition-colors shadow-lg shadow-secondary/20">
+                                    Unlock Now
+                                </button>
+</div>
+<div class="h-48 w-full bg-cover bg-center relative opacity-50" data-alt="DNA double helix structure illustration" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtMvNNwQXJUk-CYF2tQkjgThNmR1JaqCDHhil7mwumJBZIUQwoZHpxKnt_IQQVmWOVdM6Lm0pAYDitTlyHwokIobYBxNtxF3hJFPS-vUuzMG_OFuBWP5NfUMbVmV4wDxQF0g0xRSRkgAKKRedUQnBsWeMXuiTbXgyJip2Iz1LxoeQbARv2lZ-VtFSQMkIXefwC7H09gphsm7ABRAH1OI6TRy6h5EbyGYtxwwoE2u7-FPa36H7dRhi3NLDtZrfAIcHh79mgZWA7dOE');">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark/90 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-slate-600 text-white text-xs font-bold px-2 py-1 rounded mb-2 inline-block">MDCAT</span>
+<h3 class="text-white text-xl font-bold truncate">Genetics</h3>
+<p class="text-slate-300 text-sm truncate">Chapter 8-10 • 15 Topics</p>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1 opacity-50 pointer-events-none">
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Progress</span>
+<span class="text-slate-500 font-bold">0%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-background-dark rounded-full h-2">
+<div class="bg-slate-500 h-2 rounded-full" style="width: 0%"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 text-[20px]">target</span>
+<span class="text-slate-600 dark:text-slate-300 text-sm">Accuracy: <span class="text-slate-500 font-bold">--</span></span>
+</div>
+<button class="mt-auto w-full py-2.5 rounded-lg border border-slate-600 text-slate-500 font-bold text-sm">
+                                    Locked
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Chemistry Section -->
+<div class="mb-8">
+<div class="flex items-center justify-between px-4 pb-4 pt-2">
+<h2 class="text-slate-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] flex items-center gap-2">
+<span class="w-2 h-8 rounded-full bg-blue-500 block"></span>
+                            Chemistry
+                        </h2>
+<a class="text-primary text-sm font-bold hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+<!-- Book Card 4 -->
+<div class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden border border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="Colorful chemical reaction in flask" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7IucuSH3y-_UcrQw02lqW9zvsiJdba7ZNmoWGDWlnXNbet4T81qWwoPuA36IFnHTmcJkEfp2ETI_cu9CDGc5woDyDEBd9fVwT0Jq6b_DCZ72B4pf-GfwxMZcR5QoQiF0H34fjWIQ6pKwY7lCD-T9RFV7czCmps8UfkTqJUA5Ej_P9RSzh2Df_gFfcyL8Eg5uBsVSfpmqXwdOfxXHZsTAUH80Jfy5oOG-_FpU3KY5C8WbyM-l4yLwGGLR6RiFLH2zz6x4QD8e7WKM');">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark/90 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-primary text-slate-900 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">ECAT</span>
+<h3 class="text-white text-xl font-bold truncate">Organic Chemistry</h3>
+<p class="text-slate-300 text-sm truncate">Chapter 1-5 • 20 Topics</p>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1">
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Progress</span>
+<span class="text-primary font-bold">12%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-background-dark rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 12%"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">target</span>
+<span class="text-slate-600 dark:text-slate-300 text-sm">Accuracy: <span class="text-secondary font-bold">90%</span></span>
+</div>
+<button class="mt-auto w-full py-2.5 rounded-lg border border-primary text-primary hover:bg-primary hover:text-slate-900 font-bold text-sm transition-all duration-300">
+                                    Start Learning
+                                </button>
+</div>
+</div>
+<!-- Book Card 5 (Locked) -->
+<div class="group flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden border border-border-light dark:border-border-dark relative">
+<!-- Overlay -->
+<div class="absolute inset-0 bg-background-dark/60 backdrop-blur-[2px] z-10 flex flex-col items-center justify-center text-center p-6 border border-white/5">
+<div class="bg-secondary/10 p-4 rounded-full mb-3 ring-1 ring-secondary/30 shadow-[0_0_15px_rgba(255,127,80,0.3)]">
+<span class="material-symbols-outlined text-secondary text-3xl">lock</span>
+</div>
+<p class="text-white font-bold text-lg mb-1">Premium Content</p>
+<p class="text-slate-300 text-sm mb-4">Master Electrochemistry with our pro guide.</p>
+<button class="bg-secondary hover:bg-secondary/90 text-white font-bold text-sm py-2 px-6 rounded-lg transition-colors shadow-lg shadow-secondary/20">
+                                    Unlock Now
+                                </button>
+</div>
+<div class="h-48 w-full bg-cover bg-center relative opacity-50" data-alt="Abstract blue electric sparks background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBApS0V5qytQTCOUhAwvH5KjZmdlS5C8t-TaRNgBmRDiuu3kMNVEJqQvOL7wXoWPATePrrrSkLzgJ5xGlRKnAN6R-7jwNMu0JTlBXFG5dbUPHdnrzzE1x0RBoWjtLZ7XK-xOX_H6m86IJME0aJksc5DaQ00P3uGOKETJ2I5rVqqTx_znA2CjP2uOHJ8d1PWGHoxZaMdNHVjuKlG6h3rFHoe8TcJXVbfeaeJRaSGasTiUCVZfxa6bKu9FgLknph4lhPfzP64TVczX-E');">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark/90 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="bg-slate-600 text-white text-xs font-bold px-2 py-1 rounded mb-2 inline-block">MDCAT</span>
+<h3 class="text-white text-xl font-bold truncate">Electrochemistry</h3>
+<p class="text-slate-300 text-sm truncate">Chapter 9 • 6 Topics</p>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-4 flex-1 opacity-50 pointer-events-none">
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Progress</span>
+<span class="text-slate-500 font-bold">0%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-background-dark rounded-full h-2">
+<div class="bg-slate-500 h-2 rounded-full" style="width: 0%"></div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 text-[20px]">target</span>
+<span class="text-slate-600 dark:text-slate-300 text-sm">Accuracy: <span class="text-slate-500 font-bold">--</span></span>
+</div>
+<button class="mt-auto w-full py-2.5 rounded-lg border border-slate-600 text-slate-500 font-bold text-sm">
+                                    Locked
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
