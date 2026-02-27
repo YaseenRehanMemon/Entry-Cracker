@@ -1,0 +1,20 @@
+import { prisma } from "@/lib/db";
+import { BANK_DETAILS, BUNDLE_TYPES, DEFAULT_ACCESS_DURATION_DAYS } from "@/lib/constants";
+
+export async function getSiteSettings() {
+  const rows = await prisma.siteSetting.findMany();
+  const map = new Map(rows.map((r) => [r.key, r.value]));
+
+  return {
+    bankDetails: {
+      bankName: map.get("bank_name") ?? BANK_DETAILS.bankName,
+      accountTitle: map.get("account_title") ?? BANK_DETAILS.accountTitle,
+      accountNumber: map.get("account_number") ?? BANK_DETAILS.accountNumber,
+    },
+    bundlePrices: {
+      MDCAT_BUNDLE: Number(map.get("mdcat_bundle_price") ?? BUNDLE_TYPES.MDCAT_BUNDLE.price),
+      FULL_ACCESS: Number(map.get("full_access_price") ?? BUNDLE_TYPES.FULL_ACCESS.price),
+    },
+    defaultDuration: Number(map.get("default_access_duration_days") ?? DEFAULT_ACCESS_DURATION_DAYS),
+  };
+}

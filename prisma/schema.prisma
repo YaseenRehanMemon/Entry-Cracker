@@ -202,3 +202,8 @@ model Purchase {
 
   @@index([userId, status])
 }
+
+model SiteSetting {
+  key   String @id
+  value String
+}

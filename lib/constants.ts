@@ -31,6 +31,7 @@ export const ADMIN_NAV_LINKS = [
   { label: "Book Access", href: "/admin/books", icon: BookOpen },
   { label: "Content", href: "/admin/content", icon: FileText },
   { label: "Stats", href: "/admin/stats", icon: TrendingUp },
+  { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
 export const TEST_TIME_LIMIT_MS = 30 * 60 * 1000;
@@ -70,3 +71,4 @@ export const SUBJECT_COLORS: Record<string, string> = {
   "Computer Science": "#06B6D4",
   Intelligence: "#EC4899",
 };
+

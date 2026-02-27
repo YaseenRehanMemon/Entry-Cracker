@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { BUNDLE_TYPES, BANK_DETAILS } from "@/lib/constants";
+import { BUNDLE_TYPES } from "@/lib/constants";
+import { getSiteSettings } from "@/lib/settings";
 import { getUserAccessibleBookIds } from "@/lib/access";
 
 export async function GET() {
@@ -14,6 +15,8 @@ export async function GET() {
 
     const userId = session.user.id;
     const role = session.user.role;
+
+    const siteSettings = await getSiteSettings();
 
     const [books, accessibleIds, pendingPurchases] = await Promise.all([
       prisma.book.findMany({
@@ -46,6 +49,7 @@ export async function GET() {
 
     const bundles = Object.values(BUNDLE_TYPES).map((bundle) => ({
       ...bundle,
+      price: siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices],
       owned: role === "ADMIN" || (
         bundle.examSlug
           ? bookList.filter((b) => b.examSlug === bundle.examSlug).every((b) => b.owned)
@@ -57,7 +61,7 @@ export async function GET() {
     return NextResponse.json({
       books: bookList,
       bundles,
-      bankDetails: BANK_DETAILS,
+      bankDetails: siteSettings.bankDetails,
     });
   } catch {
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });

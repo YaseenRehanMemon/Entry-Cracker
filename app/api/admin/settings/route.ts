@@ -1,0 +1,79 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { getSiteSettings } from "@/lib/settings";
+
+export async function GET() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (session?.user?.role !== "ADMIN") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    const [settings, books] = await Promise.all([
+      getSiteSettings(),
+      prisma.book.findMany({
+        select: { id: true, name: true, price: true },
+        orderBy: { name: "asc" },
+      }),
+    ]);
+
+    return NextResponse.json({ ...settings, books });
+  } catch {
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+  }
+}
+
+const SETTING_KEYS = [
+  "bank_name",
+  "account_title",
+  "account_number",
+  "mdcat_bundle_price",
+  "full_access_price",
+  "default_access_duration_days",
+];
+
+export async function PATCH(req: NextRequest) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (session?.user?.role !== "ADMIN") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    const body = await req.json();
+    const { settings, bookPrices } = body as {
+      settings?: Record<string, string>;
+      bookPrices?: { id: string; price: number }[];
+    };
+
+    // Upsert site settings
+    if (settings) {
+      const upserts = Object.entries(settings)
+        .filter(([key]) => SETTING_KEYS.includes(key))
+        .map(([key, value]) =>
+          prisma.siteSetting.upsert({
+            where: { key },
+            update: { value: String(value) },
+            create: { key, value: String(value) },
+          })
+        );
+      await Promise.all(upserts);
+    }
+
+    // Update book prices
+    if (bookPrices && Array.isArray(bookPrices)) {
+      const updates = bookPrices.map((bp) =>
+        prisma.book.update({
+          where: { id: bp.id },
+          data: { price: Math.max(0, Math.round(bp.price)) },
+        })
+      );
+      await Promise.all(updates);
+    }
+
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+  }
+}

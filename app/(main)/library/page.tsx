@@ -92,6 +92,11 @@ export default async function LibraryPage() {
     };
   });
 
+  bookData.sort((a, b) => {
+    if (a.hasAccess !== b.hasAccess) return a.hasAccess ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
+
   return (
     <div className="space-y-6">
       <div>
