@@ -52,7 +52,7 @@ export default async function AnalyticsPage() {
   }
 
   const accuracy = Math.round((correctAttempts / totalAttempts) * 100);
-  const avgTime = attempts.reduce((sum, a) => sum + (a.timeTakenMs || 0), 0) / totalAttempts;
+  const avgTime = attempts.reduce((sum: number, a: { timeTakenMs: number | null }) => sum + (a.timeTakenMs || 0), 0) / totalAttempts;
   const avgTimeSec = Math.round(avgTime / 1000);
 
   // Subject accuracy
