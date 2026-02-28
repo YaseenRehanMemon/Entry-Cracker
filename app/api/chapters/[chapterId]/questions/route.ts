@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { hasBookAccess } from "@/lib/access";
+import { shuffle } from "@/lib/utils";
 
 export async function GET(
   request: Request,
@@ -92,7 +93,7 @@ export async function GET(
       orderBy: { sourceId: "asc" },
     });
 
-    questions = questions.sort(() => Math.random() - 0.5);
+    questions = shuffle(questions);
     if (limit > 0) questions = questions.slice(0, limit);
 
     return NextResponse.json({ questions });

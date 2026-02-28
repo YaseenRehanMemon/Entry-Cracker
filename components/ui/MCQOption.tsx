@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import MathText from "./MathText";
+import MathText from "./MathTextDynamic";
 import { Check, X } from "lucide-react";
 
 type OptionState = "default" | "selected" | "correct" | "wrong" | "disabled";

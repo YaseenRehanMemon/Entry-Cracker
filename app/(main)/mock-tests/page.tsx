@@ -6,6 +6,8 @@ import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import Link from "next/link";
 import { ClipboardList, ChevronRight, Timer, BookOpen } from "lucide-react";
+import { getCachedBooksForMockTests } from "@/lib/cached-queries";
+import { getUserAccessibleBookIds } from "@/lib/access";
 
 export default async function MockTestsPage() {
   const session = await getServerSession(authOptions);
@@ -23,21 +25,20 @@ export default async function MockTestsPage() {
     },
   });
 
-  // Get available books for quick test
-  const books = await prisma.book.findMany({
-    include: {
-      chapters: {
-        where: {
-          OR: [
-            { isFreeDemo: true },
-            { book: { userAccess: { some: { userId } } } },
-          ],
-        },
-        select: { id: true, name: true, _count: { select: { questions: true } } },
-        orderBy: { sortOrder: "asc" },
-      },
-    },
-  });
+  // Get available books from cache + filter by user access
+  const [allBooks, accessibleIds] = await Promise.all([
+    getCachedBooksForMockTests(),
+    getUserAccessibleBookIds(userId, session.user.role),
+  ]);
+
+  const books = allBooks
+    .map((b) => ({
+      ...b,
+      chapters: b.chapters.filter(
+        (ch) => ch.isFreeDemo || accessibleIds.has(b.id)
+      ),
+    }))
+    .filter((b) => b.chapters.length > 0);
 
   return (
     <div className="space-y-6">

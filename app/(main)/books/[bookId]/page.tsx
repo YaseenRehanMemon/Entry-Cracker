@@ -6,6 +6,7 @@ import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import ChapterGrid from "@/components/book/ChapterGrid";
 import { hasBookAccess as checkBookAccess } from "@/lib/access";
+import { getCachedBook } from "@/lib/cached-queries";
 
 export default async function BookDetailPage({
   params,
@@ -18,16 +19,7 @@ export default async function BookDetailPage({
   const { bookId } = await params;
   const userId = session.user.id;
 
-  const book = await prisma.book.findUnique({
-    where: { id: bookId },
-    include: {
-      subject: { include: { exam: true } },
-      chapters: {
-        orderBy: { sortOrder: "asc" },
-        include: { _count: { select: { questions: true } } },
-      },
-    },
-  });
+  const book = await getCachedBook(bookId);
 
   if (!book) notFound();
 
@@ -44,34 +36,49 @@ export default async function BookDetailPage({
   });
   const activeSessionMap = new Map(activeSessions.map((s) => [s.chapterId, s]));
 
-  // Get per-chapter attempt stats
-  const chapterAttempts = await prisma.userAttempt.findMany({
-    where: {
-      userId,
-      question: { chapter: { bookId } },
-    },
-    select: {
-      isCorrect: true,
-      questionId: true,
-      question: { select: { chapterId: true } },
-    },
-  });
+  // Get per-chapter + book-level attempt stats via DB aggregation
+  const [chapterStatsRaw, bookTotals] = await Promise.all([
+    prisma.$queryRaw<
+      { chapterId: string; solved: bigint; correct: bigint; total: bigint }[]
+    >`
+      SELECT
+        q."chapterId",
+        COUNT(DISTINCT ua."questionId")               AS solved,
+        COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+        COUNT(*)                                       AS total
+      FROM "UserAttempt" ua
+      JOIN "Question" q  ON q.id  = ua."questionId"
+      JOIN "Chapter"  ch ON ch.id = q."chapterId"
+      WHERE ua."userId" = ${userId}
+        AND ch."bookId" = ${bookId}
+      GROUP BY q."chapterId"
+    `,
+    prisma.$queryRaw<[{ solved: bigint; correct: bigint; total: bigint }]>`
+      SELECT
+        COUNT(DISTINCT ua."questionId")               AS solved,
+        COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+        COUNT(*)                                       AS total
+      FROM "UserAttempt" ua
+      JOIN "Question" q  ON q.id  = ua."questionId"
+      JOIN "Chapter"  ch ON ch.id = q."chapterId"
+      WHERE ua."userId" = ${userId}
+        AND ch."bookId" = ${bookId}
+    `,
+  ]);
 
-  const chapterStats = new Map<string, { solved: Set<string>; correct: number; total: number }>();
-  for (const a of chapterAttempts) {
-    const cid = a.question.chapterId;
-    const entry = chapterStats.get(cid) || { solved: new Set(), correct: 0, total: 0 };
-    entry.solved.add(a.questionId);
-    entry.total++;
-    if (a.isCorrect) entry.correct++;
-    chapterStats.set(cid, entry);
-  }
+  const chapterStatsMap = new Map(
+    chapterStatsRaw.map((r) => [r.chapterId, {
+      solved: Number(r.solved),
+      correct: Number(r.correct),
+      total: Number(r.total),
+    }])
+  );
 
   const totalQuestions = book.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
-  const totalSolved = new Set(chapterAttempts.map((a: { questionId: string }) => a.questionId)).size;
-  const totalCorrect = chapterAttempts.filter((a: { isCorrect: boolean }) => a.isCorrect).length;
-  const overallAccuracy = chapterAttempts.length > 0
-    ? Math.round((totalCorrect / chapterAttempts.length) * 100) : 0;
+  const totalSolved   = Number(bookTotals[0]?.solved  ?? 0);
+  const totalCorrect  = Number(bookTotals[0]?.correct ?? 0);
+  const totalAttempts  = Number(bookTotals[0]?.total   ?? 0);
+  const overallAccuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
   const mastery = totalQuestions > 0 ? Math.round((totalSolved / totalQuestions) * 100) : 0;
 
   return (
@@ -132,9 +139,9 @@ export default async function BookDetailPage({
         <ChapterGrid
           bookId={bookId}
           chapters={book.chapters.map((ch: typeof book.chapters[number], i: number) => {
-            const stats = chapterStats.get(ch.id);
+            const stats = chapterStatsMap.get(ch.id);
             const canAccess = hasBookAccessResult || ch.isFreeDemo;
-            const solved = stats?.solved.size || 0;
+            const solved = stats?.solved || 0;
             const accuracy = stats && stats.total > 0
               ? Math.round((stats.correct / stats.total) * 100) : null;
             const progress = ch._count.questions > 0

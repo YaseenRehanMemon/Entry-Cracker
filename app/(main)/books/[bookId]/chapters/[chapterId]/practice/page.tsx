@@ -6,7 +6,7 @@ import { useSession } from "next-auth/react";
 import usePracticeMode from "@/hooks/usePracticeMode";
 import useTimer from "@/hooks/useTimer";
 import MCQOption from "@/components/ui/MCQOption";
-import MathText from "@/components/ui/MathText";
+import MathText from "@/components/ui/MathTextDynamic";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import ProgressBar from "@/components/ui/ProgressBar";

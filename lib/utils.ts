@@ -20,6 +20,16 @@ export function formatPercentage(correct: number, total: number): number {
   return Math.round((correct / total) * 100);
 }
 
+/** Fisher-Yates (Knuth) shuffle. Returns a new array. */
+export function shuffle<T>(array: T[]): T[] {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 export function slugify(text: string): string {
   return text
     .toLowerCase()

@@ -13,29 +13,58 @@ export default async function AnalyticsPage() {
 
   const userId = session.user.id;
 
-  const [totalAttempts, correctAttempts, attempts] = await Promise.all([
-    prisma.userAttempt.count({ where: { userId } }),
-    prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
-    prisma.userAttempt.findMany({
-      where: { userId },
-      select: {
-        isCorrect: true,
-        timeTakenMs: true,
-        question: {
-          select: {
-            difficulty: true,
-            chapter: {
-              select: {
-                id: true,
-                name: true,
-                book: { select: { subject: { select: { name: true } } } },
-              },
-            },
-          },
-        },
-      },
-    }),
-  ]);
+  const [totalAttempts, correctAttempts, subjectStatsRaw, weakChaptersRaw, diffStatsRaw, avgTimeResult] =
+    await Promise.all([
+      prisma.userAttempt.count({ where: { userId } }),
+      prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
+      prisma.$queryRaw<{ subject: string; correct: bigint; total: bigint }[]>`
+        SELECT
+          s.name AS subject,
+          COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+          COUNT(*) AS total
+        FROM "UserAttempt" ua
+        JOIN "Question" q  ON q.id  = ua."questionId"
+        JOIN "Chapter"  ch ON ch.id = q."chapterId"
+        JOIN "Book"     b  ON b.id  = ch."bookId"
+        JOIN "Subject"  s  ON s.id  = b."subjectId"
+        WHERE ua."userId" = ${userId}
+        GROUP BY s.name
+        ORDER BY (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) DESC
+      `,
+      prisma.$queryRaw<{ name: string; subject: string; correct: bigint; total: bigint }[]>`
+        SELECT
+          ch.name,
+          s.name AS subject,
+          COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+          COUNT(*) AS total
+        FROM "UserAttempt" ua
+        JOIN "Question" q  ON q.id  = ua."questionId"
+        JOIN "Chapter"  ch ON ch.id = q."chapterId"
+        JOIN "Book"     b  ON b.id  = ch."bookId"
+        JOIN "Subject"  s  ON s.id  = b."subjectId"
+        WHERE ua."userId" = ${userId}
+        GROUP BY ch.name, s.name
+        HAVING COUNT(*) >= 5
+          AND (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) < 0.60
+        ORDER BY (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) ASC
+        LIMIT 5
+      `,
+      prisma.$queryRaw<{ difficulty: string; correct: bigint; total: bigint }[]>`
+        SELECT
+          q.difficulty,
+          COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+          COUNT(*) AS total
+        FROM "UserAttempt" ua
+        JOIN "Question" q ON q.id = ua."questionId"
+        WHERE ua."userId" = ${userId}
+        GROUP BY q.difficulty
+      `,
+      prisma.$queryRaw<[{ avg_ms: number | null }]>`
+        SELECT AVG("timeTakenMs") AS avg_ms
+        FROM "UserAttempt"
+        WHERE "userId" = ${userId}
+      `,
+    ]);
 
   if (totalAttempts === 0) {
     return (
@@ -52,54 +81,24 @@ export default async function AnalyticsPage() {
   }
 
   const accuracy = Math.round((correctAttempts / totalAttempts) * 100);
-  const avgTime = attempts.reduce((sum: number, a: { timeTakenMs: number | null }) => sum + (a.timeTakenMs || 0), 0) / totalAttempts;
-  const avgTimeSec = Math.round(avgTime / 1000);
+  const avgTimeSec = Math.round((Number(avgTimeResult[0]?.avg_ms) || 0) / 1000);
 
-  // Subject accuracy
-  const subjectMap = new Map<string, { correct: number; total: number }>();
-  for (const a of attempts) {
-    const subj = a.question.chapter.book.subject.name;
-    const entry = subjectMap.get(subj) || { correct: 0, total: 0 };
-    entry.total++;
-    if (a.isCorrect) entry.correct++;
-    subjectMap.set(subj, entry);
-  }
+  const subjectAccuracy = subjectStatsRaw.map((s) => ({
+    name: s.subject,
+    accuracy: Math.round((Number(s.correct) / Number(s.total)) * 100),
+    total: Number(s.total),
+  }));
 
-  const subjectAccuracy = Array.from(subjectMap.entries())
-    .map(([name, stats]) => ({
-      name,
-      accuracy: Math.round((stats.correct / stats.total) * 100),
-      total: stats.total,
-    }))
-    .sort((a, b) => b.accuracy - a.accuracy);
-
-  // Weak chapters (below 60%)
-  const chapterMap = new Map<string, { name: string; subject: string; correct: number; total: number }>();
-  for (const a of attempts) {
-    const ch = a.question.chapter;
-    const entry = chapterMap.get(ch.id) || { name: ch.name, subject: ch.book.subject.name, correct: 0, total: 0 };
-    entry.total++;
-    if (a.isCorrect) entry.correct++;
-    chapterMap.set(ch.id, entry);
-  }
-
-  const weakChapters = Array.from(chapterMap.values())
-    .filter((ch) => ch.total >= 5)
-    .map((ch) => ({ ...ch, accuracy: Math.round((ch.correct / ch.total) * 100) }))
-    .filter((ch) => ch.accuracy < 60)
-    .sort((a, b) => a.accuracy - b.accuracy)
-    .slice(0, 5);
+  const weakChapters = weakChaptersRaw.map((ch) => ({
+    name: ch.name,
+    subject: ch.subject,
+    correct: Number(ch.correct),
+    total: Number(ch.total),
+    accuracy: Math.round((Number(ch.correct) / Number(ch.total)) * 100),
+  }));
 
   // Difficulty breakdown
-  const diffMap = new Map<string, { correct: number; total: number }>();
-  for (const a of attempts) {
-    const diff = a.question.difficulty;
-    const entry = diffMap.get(diff) || { correct: 0, total: 0 };
-    entry.total++;
-    if (a.isCorrect) entry.correct++;
-    diffMap.set(diff, entry);
-  }
-
+  const diffMap = new Map(diffStatsRaw.map((d) => [d.difficulty, { correct: Number(d.correct), total: Number(d.total) }]));
   const easyD = diffMap.get("EASY");
   const medD = diffMap.get("MEDIUM");
   const hardD = diffMap.get("HARD");
@@ -121,7 +120,7 @@ export default async function AnalyticsPage() {
           { label: "SOLVED", value: totalAttempts.toLocaleString() },
           { label: "ACCURACY", value: `${accuracy}%` },
           { label: "AVG TIME", value: `${avgTimeSec}s` },
-          { label: "SUBJECTS", value: subjectMap.size.toString() },
+          { label: "SUBJECTS", value: subjectStatsRaw.length.toString() },
         ].map((s) => (
           <div key={s.label} className="bg-surface-tertiary rounded-md p-3">
             <p className="text-overline text-text-tertiary">{s.label}</p>

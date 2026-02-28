@@ -26,7 +26,7 @@ export default async function DashboardPage() {
     };
   };
 
-  const [totalAttempts, correctAttempts, recentAttempts, chaptersAttempted, allAttempts, activeSession] =
+  const [totalAttempts, correctAttempts, recentAttempts, uniqueChaptersResult, weakChaptersRaw, activeSession] =
     await Promise.all([
       prisma.userAttempt.count({ where: { userId } }),
       prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
@@ -40,24 +40,34 @@ export default async function DashboardPage() {
           },
         },
       }),
-      prisma.userAttempt.findMany({
-        where: { userId },
-        select: { question: { select: { chapterId: true } } },
-        distinct: ["questionId"],
-      }),
-      prisma.userAttempt.findMany({
-        where: { userId },
-        select: {
-          isCorrect: true,
-          question: {
-            select: {
-              chapter: {
-                select: { id: true, name: true, book: { select: { subject: { select: { name: true } } } } },
-              },
-            },
-          },
-        },
-      }),
+      prisma.$queryRaw<[{ count: bigint }]>`
+        SELECT COUNT(DISTINCT q."chapterId") AS count
+        FROM "UserAttempt" ua
+        JOIN "Question" q ON q.id = ua."questionId"
+        WHERE ua."userId" = ${userId}
+      `,
+      prisma.$queryRaw<
+        { chapterId: string; name: string; subject: string; correct: bigint; total: bigint }[]
+      >`
+        SELECT
+          q."chapterId",
+          ch.name,
+          s.name AS subject,
+          COUNT(*) FILTER (WHERE ua."isCorrect" = true)  AS correct,
+          COUNT(*)                                         AS total
+        FROM "UserAttempt" ua
+        JOIN "Question"    q  ON q.id        = ua."questionId"
+        JOIN "Chapter"     ch ON ch.id       = q."chapterId"
+        JOIN "Book"        b  ON b.id        = ch."bookId"
+        JOIN "Subject"     s  ON s.id        = b."subjectId"
+        WHERE ua."userId" = ${userId}
+        GROUP BY q."chapterId", ch.name, s.name
+        HAVING COUNT(*) >= 3
+          AND (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) < 0.60
+        ORDER BY
+          (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) ASC
+        LIMIT 4
+      `,
       prisma.practiceSession.findFirst({
         where: {
           userId,
@@ -74,24 +84,15 @@ export default async function DashboardPage() {
     ]);
 
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
-  const uniqueChapters = new Set(chaptersAttempted.map((a: { question: { chapterId: string } }) => a.question.chapterId)).size;
+  const uniqueChapters = Number(uniqueChaptersResult[0].count);
 
-  // Calculate weak areas
-  const chapterMap = new Map<string, { name: string; subject: string; correct: number; total: number }>();
-  for (const a of allAttempts) {
-    const ch = a.question.chapter;
-    const entry = chapterMap.get(ch.id) || { name: ch.name, subject: ch.book.subject.name, correct: 0, total: 0 };
-    entry.total++;
-    if (a.isCorrect) entry.correct++;
-    chapterMap.set(ch.id, entry);
-  }
-
-  const weakChapters = Array.from(chapterMap.values())
-    .filter((ch) => ch.total >= 3)
-    .map((ch) => ({ ...ch, accuracy: Math.round((ch.correct / ch.total) * 100) }))
-    .filter((ch) => ch.accuracy < 60)
-    .sort((a, b) => a.accuracy - b.accuracy)
-    .slice(0, 4);
+  const weakChapters = weakChaptersRaw.map((ch) => ({
+    name: ch.name,
+    subject: ch.subject,
+    correct: Number(ch.correct),
+    total: Number(ch.total),
+    accuracy: Math.round((Number(ch.correct) / Number(ch.total)) * 100),
+  }));
 
   const firstName = session.user.name?.split(" ")[0] || "Student";
   const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });

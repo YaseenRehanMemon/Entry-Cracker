@@ -6,6 +6,7 @@ import Link from "next/link";
 import Card from "@/components/ui/Card";
 import ProgressBar from "@/components/ui/ProgressBar";
 import { ChevronRight, BookOpen, Timer } from "lucide-react";
+import { getCachedChapter } from "@/lib/cached-queries";
 
 export default async function ChapterDetailPage({
   params,
@@ -18,13 +19,7 @@ export default async function ChapterDetailPage({
   const { bookId, chapterId } = await params;
   const userId = session.user.id;
 
-  const chapter = await prisma.chapter.findUnique({
-    where: { id: chapterId },
-    include: {
-      book: { include: { subject: { include: { exam: true } } } },
-      _count: { select: { questions: true } },
-    },
-  });
+  const chapter = await getCachedChapter(chapterId);
 
   if (!chapter || chapter.bookId !== bookId) notFound();
 

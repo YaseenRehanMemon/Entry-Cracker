@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
-import MathText from "@/components/ui/MathText";
+import MathText from "@/components/ui/MathTextDynamic";
 import { ArrowLeft, Loader2, RotateCcw } from "lucide-react";
 
 interface TestAnswer {

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { SUBJECT_COLORS } from "@/lib/constants";
 import LibraryGrid from "@/components/library/LibraryGrid";
 import { getUserAccessibleBookIds } from "@/lib/access";
+import { getCachedBooks } from "@/lib/cached-queries";
 
 export default async function LibraryPage() {
   const session = await getServerSession(authOptions);
@@ -14,67 +15,43 @@ export default async function LibraryPage() {
   const isAdmin = session.user.role === "ADMIN";
 
   const [books, accessibleIds] = await Promise.all([
-    prisma.book.findMany({
-      include: {
-        subject: { include: { exam: true } },
-        chapters: {
-          include: {
-            _count: { select: { questions: true } },
-          },
-        },
-      },
-    }),
+    getCachedBooks(),
     getUserAccessibleBookIds(userId, session.user.role),
   ]);
 
-  // Get user attempt counts per book
-  const attempts = await prisma.userAttempt.groupBy({
-    by: ["questionId"],
-    where: { userId },
-    _count: true,
-  });
+  // Get per-book attempt stats in a single query
+  const bookStats = await prisma.$queryRaw<
+    { bookId: string; attempted: bigint; correct: bigint; total: bigint }[]
+  >`
+    SELECT
+      ch."bookId",
+      COUNT(DISTINCT ua."questionId")               AS attempted,
+      COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+      COUNT(*)                                       AS total
+    FROM "UserAttempt" ua
+    JOIN "Question" q  ON q.id  = ua."questionId"
+    JOIN "Chapter"  ch ON ch.id = q."chapterId"
+    WHERE ua."userId" = ${userId}
+    GROUP BY ch."bookId"
+  `;
 
-  const attemptedQuestionIds = new Set(attempts.map((a: { questionId: string }) => a.questionId));
-
-  // Get question-to-book mapping
-  const questionBooks = await prisma.question.findMany({
-    where: { id: { in: Array.from(attemptedQuestionIds) } },
-    select: { id: true, chapter: { select: { bookId: true } } },
-  });
-
-  const bookAttemptMap = new Map<string, { attempted: number; total: number }>();
-  for (const q of questionBooks) {
-    const entry = bookAttemptMap.get(q.chapter.bookId) || { attempted: 0, total: 0 };
-    entry.attempted++;
-    bookAttemptMap.set(q.chapter.bookId, entry);
-  }
-
-  // Get accuracy per book
-  const correctByBook = await prisma.userAttempt.findMany({
-    where: { userId },
-    select: {
-      isCorrect: true,
-      question: { select: { chapter: { select: { bookId: true } } } },
-    },
-  });
-
-  const bookAccuracyMap = new Map<string, { correct: number; total: number }>();
-  for (const a of correctByBook) {
-    const bid = a.question.chapter.bookId;
-    const entry = bookAccuracyMap.get(bid) || { correct: 0, total: 0 };
-    entry.total++;
-    if (a.isCorrect) entry.correct++;
-    bookAccuracyMap.set(bid, entry);
-  }
+  const bookStatsMap = new Map(
+    bookStats.map((r) => [
+      r.bookId,
+      {
+        attempted: Number(r.attempted),
+        accuracy: Number(r.total) > 0
+          ? Math.round((Number(r.correct) / Number(r.total)) * 100)
+          : null,
+      },
+    ])
+  );
 
   const bookData = books.map((b: (typeof books)[number]) => {
     const totalQuestions = b.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
     const hasAccess = isAdmin || accessibleIds.has(b.id);
     const hasFreeDemo = b.chapters.some((ch: { isFreeDemo: boolean }) => ch.isFreeDemo);
-    const attemptInfo = bookAttemptMap.get(b.id);
-    const accuracyInfo = bookAccuracyMap.get(b.id);
-    const accuracy = accuracyInfo && accuracyInfo.total > 0
-      ? Math.round((accuracyInfo.correct / accuracyInfo.total) * 100) : null;
+    const stats = bookStatsMap.get(b.id);
 
     return {
       id: b.id,
@@ -87,8 +64,8 @@ export default async function LibraryPage() {
       hasFreeDemo,
       price: b.price,
       subjectColor: SUBJECT_COLORS[b.subject.name] || b.coverColor,
-      attempted: attemptInfo?.attempted || 0,
-      accuracy,
+      attempted: stats?.attempted || 0,
+      accuracy: stats?.accuracy ?? null,
     };
   });
 

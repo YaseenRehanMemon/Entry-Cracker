@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { testStartSchema } from "@/lib/validations";
 import { hasBookAccess } from "@/lib/access";
+import { shuffle } from "@/lib/utils";
 
 export async function POST(request: Request) {
   try {
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
       },
     });
 
-    questions = questions.sort(() => Math.random() - 0.5).slice(0, questionCount);
+    questions = shuffle(questions).slice(0, questionCount);
 
     const testSession = await prisma.testSession.create({
       data: {
