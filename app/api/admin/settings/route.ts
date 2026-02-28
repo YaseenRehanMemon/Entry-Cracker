@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getSiteSettings } from "@/lib/settings";
+import { adminSettingsPatchSchema } from "@/lib/validations";
 
 export async function GET() {
   try {
@@ -41,11 +42,11 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
-    const body = await req.json();
-    const { settings, bookPrices } = body as {
-      settings?: Record<string, string>;
-      bookPrices?: { id: string; price: number }[];
-    };
+    const parsed = adminSettingsPatchSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
+    }
+    const { settings, bookPrices } = parsed.data;
 
     // Upsert site settings
     if (settings) {

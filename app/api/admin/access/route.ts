@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { adminAccessGrantSchema } from "@/lib/validations";
 
 export async function GET(request: Request) {
   const session = await getServerSession(authOptions);
@@ -47,7 +48,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const { userId, bookId } = await request.json();
+  const parsed = adminAccessGrantSchema.safeParse(await request.json());
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
+  }
+  const { userId, bookId } = parsed.data;
 
   await prisma.userBookAccess.upsert({
     where: { userId_bookId: { userId, bookId } },
@@ -64,7 +69,11 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const { userId, bookId } = await request.json();
+  const parsed = adminAccessGrantSchema.safeParse(await request.json());
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
+  }
+  const { userId, bookId } = parsed.data;
 
   await prisma.userBookAccess.deleteMany({ where: { userId, bookId } });
 

@@ -8,29 +8,31 @@ function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
 }
 
 function renderMath(text: string): string {
-  // Display math: $$...$$
-  let result = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, math) => {
-    try {
-      return katex.renderToString(math.trim(), { displayMode: true, throwOnError: false });
-    } catch {
-      return `<span class="text-error">${escapeHtml(math)}</span>`;
-    }
-  });
+  // Split into alternating plain-text and math-expression tokens
+  const tokens = text.split(/(\$\$[\s\S]+?\$\$|\$[^\$]+?\$)/g);
 
-  // Inline math: $...$
-  result = result.replace(/\$([^\$]+?)\$/g, (_, math) => {
-    try {
-      return katex.renderToString(math.trim(), { displayMode: false, throwOnError: false });
-    } catch {
-      return `<span class="text-error">${escapeHtml(math)}</span>`;
-    }
-  });
-
-  return result;
+  return tokens
+    .map((token, i) => {
+      // Odd-indexed tokens are captured math expressions
+      if (i % 2 === 1) {
+        const isDisplay = token.startsWith("$$");
+        const math = isDisplay ? token.slice(2, -2).trim() : token.slice(1, -1).trim();
+        try {
+          return katex.renderToString(math, { displayMode: isDisplay, throwOnError: false });
+        } catch {
+          return `<span class="text-error">${escapeHtml(math)}</span>`;
+        }
+      }
+      // Even-indexed tokens are plain text — escape to prevent XSS
+      return escapeHtml(token);
+    })
+    .join("");
 }
 
 function MathText({ text, className }: { text: string; className?: string }) {

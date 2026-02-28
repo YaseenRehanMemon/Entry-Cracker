@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { BUNDLE_TYPES, DEFAULT_ACCESS_DURATION_DAYS } from "@/lib/constants";
+import { adminPurchaseActionSchema } from "@/lib/validations";
 
 export async function GET(request: Request) {
   try {
@@ -60,12 +61,11 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const body = await request.json();
-    const { purchaseId, action, durationDays, rejectionNote } = body;
-
-    if (!purchaseId || !action) {
-      return NextResponse.json({ error: "Missing purchaseId or action" }, { status: 400 });
+    const parsed = adminPurchaseActionSchema.safeParse(await request.json());
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
     }
+    const { purchaseId, action, durationDays, rejectionNote } = parsed.data;
 
     const purchase = await prisma.purchase.findUnique({
       where: { id: purchaseId },

@@ -57,3 +57,42 @@ export const practiceSessionSchema = z.object({
 
 export type TestUpdateInput = z.infer<typeof testUpdateSchema>;
 export type PracticeSessionInput = z.infer<typeof practiceSessionSchema>;
+
+// Admin schemas
+export const adminAccessGrantSchema = z.object({
+  userId: z.string().min(1),
+  bookId: z.string().min(1),
+});
+
+export const adminPurchaseActionSchema = z.object({
+  purchaseId: z.string().min(1),
+  action: z.enum(["approve", "reject"]),
+  durationDays: z.number().int().nonnegative().optional(),
+  rejectionNote: z.string().max(500).optional(),
+});
+
+export const adminUserPatchSchema = z
+  .object({
+    userId: z.string().min(1),
+    isActive: z.boolean().optional(),
+    role: z.enum(["ADMIN", "USER"]).optional(),
+  })
+  .refine((data) => data.isActive !== undefined || data.role !== undefined, {
+    message: "At least one of isActive or role must be provided",
+  });
+
+export const adminSettingsPatchSchema = z
+  .object({
+    settings: z.record(z.string(), z.string()).optional(),
+    bookPrices: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          price: z.number().nonnegative(),
+        })
+      )
+      .optional(),
+  })
+  .refine((data) => data.settings !== undefined || data.bookPrices !== undefined, {
+    message: "At least one of settings or bookPrices must be provided",
+  });

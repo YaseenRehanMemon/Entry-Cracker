@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { adminUserPatchSchema } from "@/lib/validations";
 
 export async function GET(request: Request) {
   const session = await getServerSession(authOptions);
@@ -42,25 +43,15 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const body = await request.json();
-  const { userId, isActive, role } = body;
-
-  if (!userId) {
-    return NextResponse.json({ error: "userId is required" }, { status: 400 });
+  const parsed = adminUserPatchSchema.safeParse(await request.json());
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
   }
+  const { userId, isActive, role } = parsed.data;
 
   const updateData: { isActive?: boolean; role?: string } = {};
   if (isActive !== undefined) updateData.isActive = isActive;
-  if (role !== undefined) {
-    if (role !== "ADMIN" && role !== "USER") {
-      return NextResponse.json({ error: "Invalid role" }, { status: 400 });
-    }
-    updateData.role = role;
-  }
-
-  if (Object.keys(updateData).length === 0) {
-    return NextResponse.json({ error: "No valid fields" }, { status: 400 });
-  }
+  if (role !== undefined) updateData.role = role;
 
   await prisma.user.update({ where: { id: userId }, data: updateData });
 

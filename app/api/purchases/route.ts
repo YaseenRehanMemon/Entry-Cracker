@@ -8,6 +8,11 @@ import { BUNDLE_TYPES } from "@/lib/constants";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MIME_TO_EXT: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
 
 export async function POST(request: Request) {
   try {
@@ -85,7 +90,7 @@ export async function POST(request: Request) {
     }
 
     // Save screenshot
-    const ext = screenshot.name.split(".").pop() || "jpg";
+    const ext = MIME_TO_EXT[screenshot.type] ?? "jpg";
     const filename = `${session.user.id}-${Date.now()}.${ext}`;
     const uploadDir = path.join(process.cwd(), "uploads", "screenshots");
 
