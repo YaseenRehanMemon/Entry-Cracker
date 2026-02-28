@@ -151,8 +151,8 @@ export default function SettingsPage() {
       setMessage({ type: "error", text: "Passwords do not match" });
       return;
     }
-    if (newPassword.length < 6) {
-      setMessage({ type: "error", text: "Password must be at least 6 characters" });
+    if (newPassword.length < 8) {
+      setMessage({ type: "error", text: "Password must be at least 8 characters" });
       return;
     }
 
@@ -413,6 +413,8 @@ export default function SettingsPage() {
                       <p className="text-body-sm text-text-secondary">{item.desc}</p>
                     </div>
                     <button
+                      role="switch"
+                      aria-checked={item.value}
                       onClick={() => item.setter(!item.value)}
                       className={cn(
                         "w-10 h-6 rounded-full shrink-0 relative transition-colors duration-200 cursor-pointer",

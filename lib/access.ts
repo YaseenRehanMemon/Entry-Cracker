@@ -48,17 +48,19 @@ export async function hasBookAccess(
 
   if (bundlePurchases.length === 0) return false;
 
+  // Fetch book once before the loop
+  const book = await prisma.book.findUnique({
+    where: { id: bookId },
+    select: { subject: { select: { exam: { select: { slug: true } } } } },
+  });
+
   // Check if any bundle covers this book
   for (const bp of bundlePurchases) {
     if (bp.bundleType === "FULL_ACCESS") return true;
 
     const bundleDef = BUNDLE_TYPES[bp.bundleType as keyof typeof BUNDLE_TYPES];
-    if (bundleDef && "examSlug" in bundleDef && bundleDef.examSlug) {
-      const book = await prisma.book.findUnique({
-        where: { id: bookId },
-        select: { subject: { select: { exam: { select: { slug: true } } } } },
-      });
-      if (book && book.subject.exam.slug === bundleDef.examSlug) return true;
+    if (bundleDef && "examSlug" in bundleDef && bundleDef.examSlug && book) {
+      if (book.subject.exam.slug === bundleDef.examSlug) return true;
     }
   }
 

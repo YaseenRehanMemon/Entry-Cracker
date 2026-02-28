@@ -97,9 +97,9 @@ export default function RegisterPage() {
           icon={Lock}
           value={form.password}
           onChange={update("password")}
-          placeholder="At least 6 characters"
+          placeholder="8+ chars, upper, lower, number"
           required
-          minLength={6}
+          minLength={8}
         />
         <Input
           label="Confirm Password"

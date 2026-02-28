@@ -9,23 +9,32 @@ export async function GET(request: Request) {
   try {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id || session.user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
+    const page = Math.max(1, parseInt(searchParams.get("page") || "1"));
+    const pageSize = Math.min(100, Math.max(1, parseInt(searchParams.get("pageSize") || "50")));
 
-    const purchases = await prisma.purchase.findMany({
-      where: status ? { status } : undefined,
-      include: {
-        user: { select: { name: true, email: true } },
-        book: { select: { name: true } },
-      },
-      orderBy: [
-        { status: "asc" }, // PENDING first (alphabetically before others)
-        { createdAt: "desc" },
-      ],
-    });
+    const where = status ? { status } : undefined;
+
+    const [purchases, total] = await Promise.all([
+      prisma.purchase.findMany({
+        where,
+        include: {
+          user: { select: { name: true, email: true } },
+          book: { select: { name: true } },
+        },
+        orderBy: [
+          { status: "asc" },
+          { createdAt: "desc" },
+        ],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      prisma.purchase.count({ where }),
+    ]);
 
     const result = purchases.map((p: (typeof purchases)[number]) => ({
       id: p.id,
@@ -48,7 +57,7 @@ export async function GET(request: Request) {
       approvedAt: p.approvedAt?.toISOString() ?? null,
     }));
 
-    return NextResponse.json({ purchases: result });
+    return NextResponse.json({ purchases: result, total, page, pageSize });
   } catch {
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
@@ -58,7 +67,7 @@ export async function PATCH(request: Request) {
   try {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id || session.user.role !== "ADMIN") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const parsed = adminPurchaseActionSchema.safeParse(await request.json());

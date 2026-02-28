@@ -21,6 +21,9 @@ export default function Timer({ timeMs, mode = "stopwatch", pill, className }: T
 
   return (
     <span
+      role="timer"
+      aria-live="off"
+      aria-label={`${mode === "countdown" ? "Time remaining" : "Elapsed time"}: ${formatted}`}
       className={cn(
         "inline-flex items-center gap-1.5 font-mono font-semibold tabular-nums tracking-tight",
         {

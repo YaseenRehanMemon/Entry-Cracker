@@ -23,7 +23,7 @@ export default function useTimer({ mode, initialMs = 0, onComplete, onWarning, w
   const tick = useCallback(() => {
     setTimeMs((prev) => {
       if (mode === "countdown") {
-        const next = prev - 100;
+        const next = prev - 1000;
         if (next <= 0) {
           setIsRunning(false);
           onCompleteRef.current?.();
@@ -39,13 +39,13 @@ export default function useTimer({ mode, initialMs = 0, onComplete, onWarning, w
         }
         return next;
       }
-      return prev + 100;
+      return prev + 1000;
     });
   }, [mode, warningThresholds]);
 
   useEffect(() => {
     if (isRunning) {
-      intervalRef.current = setInterval(tick, 100);
+      intervalRef.current = setInterval(tick, 1000);
     }
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);

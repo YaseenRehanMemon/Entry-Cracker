@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { readFile } from "fs/promises";
+import { createReadStream, existsSync } from "fs";
+import { Readable } from "stream";
 import path from "path";
 
 const MIME_TYPES: Record<string, string> = {
@@ -35,11 +36,17 @@ export async function GET(
       return NextResponse.json({ error: "Invalid file type" }, { status: 400 });
     }
 
-    const filePath = path.join(process.cwd(), "uploads", "screenshots", sanitized);
+    const uploadsBase = process.env.UPLOADS_DIR ?? path.join(process.cwd(), "uploads");
+    const filePath = path.join(uploadsBase, "screenshots", sanitized);
 
-    const fileBuffer = await readFile(filePath);
+    if (!existsSync(filePath)) {
+      return NextResponse.json({ error: "File not found" }, { status: 404 });
+    }
 
-    return new NextResponse(fileBuffer, {
+    const nodeStream = createReadStream(filePath);
+    const webStream = Readable.toWeb(nodeStream) as ReadableStream;
+
+    return new NextResponse(webStream, {
       headers: {
         "Content-Type": contentType,
         "Cache-Control": "private, max-age=3600",

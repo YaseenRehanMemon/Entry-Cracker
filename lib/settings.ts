@@ -1,7 +1,9 @@
 import { prisma } from "@/lib/db";
 import { BANK_DETAILS, BUNDLE_TYPES, DEFAULT_ACCESS_DURATION_DAYS } from "@/lib/constants";
 
-export async function getSiteSettings() {
+let cache: { value: Awaited<ReturnType<typeof fetchSettings>>; expiresAt: number } | null = null;
+
+async function fetchSettings() {
   const rows = await prisma.siteSetting.findMany();
   const map = new Map(rows.map((r) => [r.key, r.value]));
 
@@ -17,4 +19,17 @@ export async function getSiteSettings() {
     },
     defaultDuration: Number(map.get("default_access_duration_days") ?? DEFAULT_ACCESS_DURATION_DAYS),
   };
+}
+
+export async function getSiteSettings() {
+  const now = Date.now();
+  const ttl = Number(process.env.SETTINGS_CACHE_TTL_MS ?? 60_000);
+  if (cache && now < cache.expiresAt) return cache.value;
+  const value = await fetchSettings();
+  cache = { value, expiresAt: now + ttl };
+  return value;
+}
+
+export function invalidateSettingsCache() {
+  cache = null;
 }

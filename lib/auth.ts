@@ -1,7 +1,10 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { getServerSession } from "next-auth";
+import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "./db";
+import type { Role } from "@/types";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -37,7 +40,7 @@ export const authOptions: NextAuthOptions = {
           id: user.id,
           email: user.email,
           name: user.name,
-          role: user.role,
+          role: user.role as Role,
         };
       },
     }),
@@ -45,16 +48,32 @@ export const authOptions: NextAuthOptions = {
   session: { strategy: "jwt" },
   callbacks: {
     async jwt({ token, user }) {
+      // Initial sign-in
       if (user) {
         token.id = user.id;
-        token.role = (user as unknown as { role: string }).role;
+        token.role = user.role;
+        token.refreshedAt = Date.now();
+        return token;
       }
+
+      // Periodic re-validation (every 5 minutes)
+      const fiveMin = 5 * 60 * 1000;
+      if (Date.now() - ((token.refreshedAt as number) ?? 0) > fiveMin) {
+        const dbUser = await prisma.user.findUnique({
+          where: { id: token.id as string },
+          select: { role: true, isActive: true },
+        });
+        if (!dbUser || !dbUser.isActive) return null as unknown as typeof token;
+        token.role = dbUser.role as Role;
+        token.refreshedAt = Date.now();
+      }
+
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
-        (session.user as { id: string }).id = token.id as string;
-        (session.user as { role: string }).role = token.role as string;
+        session.user.id = token.id;
+        session.user.role = token.role;
       }
       return session;
     },
@@ -62,3 +81,20 @@ export const authOptions: NextAuthOptions = {
   pages: { signIn: "/login" },
   secret: process.env.NEXTAUTH_SECRET,
 };
+
+export async function requireAuth() {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id) {
+    return { session: null, error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+  }
+  return { session, error: null };
+}
+
+export async function requireAdmin() {
+  const { session, error } = await requireAuth();
+  if (error) return { session: null, error };
+  if (session!.user.role !== "ADMIN") {
+    return { session: null, error: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
+  }
+  return { session, error: null };
+}

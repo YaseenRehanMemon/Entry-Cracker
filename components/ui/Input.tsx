@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { InputHTMLAttributes, forwardRef, useState } from "react";
+import { InputHTMLAttributes, forwardRef, useState, useId } from "react";
 import { Eye, EyeOff, type LucideIcon } from "lucide-react";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -11,14 +11,16 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, type, icon: Icon, ...props }, ref) => {
+  ({ className, label, error, type, icon: Icon, id: propId, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState(false);
+    const generatedId = useId();
+    const inputId = propId ?? generatedId;
     const isPassword = type === "password";
 
     return (
       <div className="space-y-1.5">
         {label && (
-          <label className="text-caption font-medium text-text-primary block">
+          <label htmlFor={inputId} className="text-caption font-medium text-text-primary block">
             {label}
           </label>
         )}
@@ -27,6 +29,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary" />
           )}
           <input
+            id={inputId}
             ref={ref}
             type={isPassword && showPassword ? "text" : type}
             className={cn(

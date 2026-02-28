@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { testUpdateSchema } from "@/lib/validations";
 
 export async function PATCH(
   request: Request,
@@ -15,7 +16,11 @@ export async function PATCH(
 
     const { sessionId } = await params;
     const body = await request.json();
-    const { questionId, selectedOption, isFlagged } = body;
+    const parsed = testUpdateSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
+    }
+    const { questionId, selectedOption, isFlagged } = parsed.data;
 
     const testSession = await prisma.testSession.findUnique({
       where: { id: sessionId },

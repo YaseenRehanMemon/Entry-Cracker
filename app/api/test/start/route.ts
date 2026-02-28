@@ -4,7 +4,6 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { testStartSchema } from "@/lib/validations";
 import { hasBookAccess } from "@/lib/access";
-import { shuffle } from "@/lib/utils";
 
 export async function POST(request: Request) {
   try {
@@ -41,14 +40,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Access denied" }, { status: 403 });
     }
 
-    let questions = await prisma.question.findMany({
-      where: { chapterId },
+    // Use DB-level random sampling instead of fetch-all-then-slice
+    const randomIds = await prisma.$queryRaw<{ id: string }[]>`
+      SELECT id FROM "Question"
+      WHERE "chapterId" = ${chapterId}
+      ORDER BY RANDOM()
+      LIMIT ${questionCount}
+    `;
+
+    const questions = await prisma.question.findMany({
+      where: { id: { in: randomIds.map((q) => q.id) } },
       include: {
         options: { select: { id: true, key: true, text: true } },
       },
     });
-
-    questions = shuffle(questions).slice(0, questionCount);
 
     const testSession = await prisma.testSession.create({
       data: {

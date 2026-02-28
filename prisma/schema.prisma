@@ -73,6 +73,7 @@ model Chapter {
   practiceSessions PracticeSession[]
 
   @@unique([slug, bookId])
+  @@index([bookId])
 }
 
 model Question {
@@ -89,6 +90,8 @@ model Question {
   examHistory  ExamHistory[]
   attempts     UserAttempt[]
   testAnswers  TestAnswer[]
+
+  @@index([chapterId])
 }
 
 model Option {
@@ -124,6 +127,8 @@ model ExamHistory {
   session    String?
   questionId String
   question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
 }
 
 model UserBookAccess {
@@ -170,6 +175,8 @@ model TestSession {
   chapter        Chapter     @relation(fields: [chapterId], references: [id])
   answers        TestAnswer[]
   attempts       UserAttempt[]
+
+  @@index([userId, status])
 }
 
 model TestAnswer {

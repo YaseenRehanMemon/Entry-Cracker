@@ -1,4 +1,5 @@
 import "next-auth";
+import type { Role } from "./index";
 
 declare module "next-auth" {
   interface Session {
@@ -7,19 +8,20 @@ declare module "next-auth" {
       name?: string | null;
       email?: string | null;
       image?: string | null;
-      role: string;
+      role: Role;
     };
   }
 
   interface User {
     id: string;
-    role: string;
+    role: Role;
   }
 }
 
 declare module "next-auth/jwt" {
   interface JWT {
     id: string;
-    role: string;
+    role: Role;
+    refreshedAt?: number;
   }
 }

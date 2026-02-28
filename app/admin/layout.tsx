@@ -1,24 +1,13 @@
-"use client";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import AdminLayoutClient from "@/components/layout/AdminLayoutClient";
 
-import { useState } from "react";
-import AdminSidebar from "@/components/layout/AdminSidebar";
-import Topbar from "@/components/layout/Topbar";
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id || session.user.role !== "ADMIN") {
+    redirect("/dashboard");
+  }
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  return (
-    <div className="min-h-screen bg-surface-primary">
-      <AdminSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="lg:ml-64">
-        <Topbar
-          breadcrumb="Admin Panel"
-          onMenuClick={() => setSidebarOpen(true)}
-        />
-        <main className="px-5 lg:px-8 py-6 max-w-[1120px] mx-auto animate-fade-in">
-          {children}
-        </main>
-      </div>
-    </div>
-  );
+  return <AdminLayoutClient>{children}</AdminLayoutClient>;
 }

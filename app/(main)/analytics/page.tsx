@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
+
+export const metadata: Metadata = { title: "Analytics | EntryCracker" };
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
@@ -13,10 +16,18 @@ export default async function AnalyticsPage() {
 
   const userId = session.user.id;
 
-  const [totalAttempts, correctAttempts, subjectStatsRaw, weakChaptersRaw, diffStatsRaw, avgTimeResult] =
+  const now = new Date();
+  const dayOfWeek = now.getDay();
+  const diffToMonday = (dayOfWeek + 6) % 7;
+  const startOfWeek = new Date(now);
+  startOfWeek.setDate(now.getDate() - diffToMonday);
+  startOfWeek.setHours(0, 0, 0, 0);
+
+  const [totalAttempts, correctAttempts, weeklyAttempts, subjectStatsRaw, weakChaptersRaw, diffStatsRaw, avgTimeResult] =
     await Promise.all([
       prisma.userAttempt.count({ where: { userId } }),
       prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
+      prisma.userAttempt.count({ where: { userId, createdAt: { gte: startOfWeek } } }),
       prisma.$queryRaw<{ subject: string; correct: bigint; total: bigint }[]>`
         SELECT
           s.name AS subject,
@@ -108,7 +119,7 @@ export default async function AnalyticsPage() {
   const hardPct = diffTotal > 0 ? 100 - easyPct - medPct : 0;
 
   const weeklyGoalTarget = 200;
-  const weeklyPct = Math.min(100, Math.round((totalAttempts / weeklyGoalTarget) * 100));
+  const weeklyPct = Math.min(100, Math.round((weeklyAttempts / weeklyGoalTarget) * 100));
 
   return (
     <div className="space-y-6">
@@ -182,7 +193,7 @@ export default async function AnalyticsPage() {
           {/* Weekly Goal */}
           <div className="bg-surface-tertiary rounded-md p-4">
             <p className="text-overline text-text-tertiary">THIS WEEK</p>
-            <p className="text-h2 text-text-primary mt-1">{totalAttempts} / {weeklyGoalTarget}</p>
+            <p className="text-h2 text-text-primary mt-1">{weeklyAttempts} / {weeklyGoalTarget}</p>
             <p className="text-body-sm text-text-secondary">questions solved</p>
             <ProgressBar value={weeklyPct} className="mt-3" />
           </div>

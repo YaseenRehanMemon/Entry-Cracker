@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Button from "@/components/ui/Button";
-import { BANK_DETAILS } from "@/lib/constants";
 import { X, Copy, Check, Upload, ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import useFocusTrap from "@/hooks/useFocusTrap";
@@ -16,6 +15,7 @@ interface PurchaseModalProps {
   price: number;
   bookId?: string;
   bundleType?: string;
+  bankDetails: { bankName: string; accountTitle: string; accountNumber: string };
 }
 
 export default function PurchaseModal({
@@ -25,6 +25,7 @@ export default function PurchaseModal({
   price,
   bookId,
   bundleType,
+  bankDetails,
 }: PurchaseModalProps) {
   const [step, setStep] = useState<Step>("confirm");
   const [file, setFile] = useState<File | null>(null);
@@ -35,6 +36,13 @@ export default function PurchaseModal({
   const inputRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   useFocusTrap(modalRef, open);
+
+  useEffect(() => {
+    if (open) {
+      const id = setTimeout(() => modalRef.current?.focus(), 50);
+      return () => clearTimeout(id);
+    }
+  }, [open]);
 
   if (!open) return null;
 
@@ -104,6 +112,7 @@ export default function PurchaseModal({
       {/* Modal */}
       <div
         ref={modalRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Purchase"
@@ -149,9 +158,9 @@ export default function PurchaseModal({
                 Transfer <span className="font-semibold text-text-primary">Rs. {price.toLocaleString()}</span> to the following account:
               </p>
               {[
-                { label: "Bank / Wallet", value: BANK_DETAILS.bankName, field: "bank" },
-                { label: "Account Title", value: BANK_DETAILS.accountTitle, field: "title" },
-                { label: "Account Number", value: BANK_DETAILS.accountNumber, field: "number" },
+                { label: "Bank / Wallet", value: bankDetails.bankName, field: "bank" },
+                { label: "Account Title", value: bankDetails.accountTitle, field: "title" },
+                { label: "Account Number", value: bankDetails.accountNumber, field: "number" },
               ].map((item) => (
                 <div key={item.field} className="flex items-center justify-between p-3 rounded-md bg-surface-tertiary">
                   <div>

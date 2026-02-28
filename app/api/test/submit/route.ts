@@ -56,13 +56,18 @@ export async function POST(request: Request) {
         ? Math.round((correctCount / testSession.totalQuestions) * 100)
         : 0;
 
-    await prisma.$transaction([
-      prisma.testSession.update({
-        where: { id: sessionId },
+    // Atomic update with race condition protection
+    const [updated] = await prisma.$transaction([
+      prisma.testSession.updateMany({
+        where: { id: sessionId, userId: session.user.id, status: "IN_PROGRESS" },
         data: { status: "COMPLETED", submittedAt: new Date(), score },
       }),
-      ...attemptData.map((data) => prisma.userAttempt.create({ data })),
+      prisma.userAttempt.createMany({ data: attemptData }),
     ]);
+
+    if (updated.count === 0) {
+      return NextResponse.json({ error: "Test already submitted" }, { status: 400 });
+    }
 
     return NextResponse.json({
       score,

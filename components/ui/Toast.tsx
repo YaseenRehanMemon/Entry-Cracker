@@ -38,10 +38,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast: addToast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-md:left-4 max-md:right-4 max-md:bottom-20">
+      <div aria-live="polite" aria-atomic="true" className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-md:left-4 max-md:right-4 max-md:bottom-20">
         {toasts.map((t) => (
           <div
             key={t.id}
+            role={t.type === "error" ? "alert" : "status"}
             className={cn(
               "flex items-center gap-2.5 px-4 py-3 rounded-md bg-surface-secondary border border-border-default shadow-md animate-slide-up",
               "text-sm text-text-primary"

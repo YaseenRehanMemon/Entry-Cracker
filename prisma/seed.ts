@@ -50,7 +50,10 @@ interface DataSource {
 }
 
 // ─── Config ────────────────────────────────────────────────────────────
-const BASE = "/home/yaseen/study/mcq_extraction";
+const BASE = process.env.SEED_DATA_DIR;
+if (!BASE) {
+  throw new Error("SEED_DATA_DIR environment variable is required to run the seed script.");
+}
 
 const DATA_SOURCES: DataSource[] = [
   // KIPS MDCAT (4 subjects)

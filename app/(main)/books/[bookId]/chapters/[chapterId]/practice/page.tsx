@@ -215,7 +215,7 @@ export default function PracticePage() {
 
   if (loading) {
     return (
-      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
         <div className="flex items-center justify-center min-h-screen">
           <Loader2 className="h-6 w-6 animate-spin text-accent" />
         </div>
@@ -225,7 +225,7 @@ export default function PracticePage() {
 
   if (fetchError) {
     return (
-      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
         <div className="flex flex-col items-center justify-center min-h-screen text-center px-4">
           <div className="w-14 h-14 rounded-md bg-error-bg flex items-center justify-center mb-4">
             <XCircle className="h-7 w-7 text-error" />
@@ -257,7 +257,7 @@ export default function PracticePage() {
   // Wait for decision
   if (resumeDecision === "pending") {
     return (
-      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
         <div className="flex items-center justify-center min-h-screen">
           <Loader2 className="h-6 w-6 animate-spin text-accent" />
         </div>
@@ -284,7 +284,7 @@ export default function PracticePage() {
   // Waiting for next page to load
   if (practice.waitingForNextPage) {
     return (
-      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
         <div className="flex items-center justify-center min-h-screen">
           <Loader2 className="h-5 w-5 animate-spin text-accent" />
         </div>
@@ -305,7 +305,7 @@ export default function PracticePage() {
   };
 
   return (
-    <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+    <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
       {/* Sticky header */}
       <div className="sticky top-0 z-10 bg-surface-primary/95 backdrop-blur-sm border-b border-border-default">
         <div className="max-w-[680px] mx-auto px-5 lg:px-8 flex items-center justify-between h-14">
@@ -556,7 +556,7 @@ function ReviewScreen({
   }
 
   return (
-    <div className="dark min-h-screen bg-surface-primary animate-fade-in">
+    <div className="min-h-screen bg-surface-primary animate-fade-in">
       <div className="max-w-[760px] mx-auto px-5 lg:px-8 py-8 space-y-8">
         {/* Top actions */}
         <div className="flex items-center justify-between">

@@ -3,7 +3,6 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { hasBookAccess } from "@/lib/access";
-import { shuffle } from "@/lib/utils";
 
 export async function GET(
   request: Request,
@@ -80,9 +79,17 @@ export async function GET(
       });
     }
 
-    // Test mode: no pagination, shuffle and limit
-    let questions = await prisma.question.findMany({
-      where: { chapterId },
+    // Test mode: use DB-level random sampling
+    const effectiveLimit = limit > 0 ? limit : 1000;
+    const randomIds = await prisma.$queryRaw<{ id: string }[]>`
+      SELECT id FROM "Question"
+      WHERE "chapterId" = ${chapterId}
+      ORDER BY RANDOM()
+      LIMIT ${effectiveLimit}
+    `;
+
+    const questions = await prisma.question.findMany({
+      where: { id: { in: randomIds.map((q) => q.id) } },
       include: {
         options: {
           select: { id: true, key: true, text: true },
@@ -90,11 +97,7 @@ export async function GET(
         tags: { include: { tag: { select: { name: true } } } },
         examHistory: { select: { examName: true, year: true, session: true } },
       },
-      orderBy: { sourceId: "asc" },
     });
-
-    questions = shuffle(questions);
-    if (limit > 0) questions = questions.slice(0, limit);
 
     return NextResponse.json({ questions });
   } catch {

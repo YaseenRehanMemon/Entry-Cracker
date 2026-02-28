@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getToken } from "next-auth/jwt";
 
 // --- Rate limiting store (in-memory, per-worker) ---
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
@@ -35,29 +36,48 @@ function checkRateLimit(ip: string, endpoint: string, limit: number): boolean {
   return true;
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { method, nextUrl } = request;
   const pathname = nextUrl.pathname;
 
-  // --- Rate limiting on auth endpoints (POST only) ---
-  if (method === "POST") {
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  // --- Skip auth routes and health ---
+  if (pathname.startsWith("/api/auth") || pathname === "/api/health") {
+    // Rate limiting on auth endpoints (POST only)
+    if (method === "POST") {
+      const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 
-    if (pathname === "/api/auth/callback/credentials") {
-      if (!checkRateLimit(ip, "auth-login", AUTH_RATE_LIMIT)) {
-        return NextResponse.json(
-          { error: "Too many requests" },
-          { status: 429, headers: { "Retry-After": "60" } }
-        );
+      if (pathname === "/api/auth/callback/credentials") {
+        if (!checkRateLimit(ip, "auth-login", AUTH_RATE_LIMIT)) {
+          return NextResponse.json(
+            { error: "Too many requests" },
+            { status: 429, headers: { "Retry-After": "60" } }
+          );
+        }
+      }
+
+      if (pathname === "/api/auth/register") {
+        if (!checkRateLimit(ip, "auth-register", REGISTER_RATE_LIMIT)) {
+          return NextResponse.json(
+            { error: "Too many requests" },
+            { status: 429, headers: { "Retry-After": "60" } }
+          );
+        }
       }
     }
+    return NextResponse.next();
+  }
 
-    if (pathname === "/api/auth/register") {
-      if (!checkRateLimit(ip, "auth-register", REGISTER_RATE_LIMIT)) {
-        return NextResponse.json(
-          { error: "Too many requests" },
-          { status: 429, headers: { "Retry-After": "60" } }
-        );
+  // --- JWT authentication for API routes ---
+  if (pathname.startsWith("/api/")) {
+    const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
+
+    if (!token) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (pathname.startsWith("/api/admin/")) {
+      if (token.role !== "ADMIN") {
+        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
       }
     }
   }
@@ -71,7 +91,6 @@ export function middleware(request: NextRequest) {
     const appOrigin = process.env.NEXTAUTH_URL;
 
     if (!appOrigin) {
-      // If NEXTAUTH_URL is not set, skip CSRF check (dev environment)
       return NextResponse.next();
     }
 
@@ -86,7 +105,6 @@ export function middleware(request: NextRequest) {
         return NextResponse.json({ error: "Forbidden" }, { status: 403 });
       }
     } else {
-      // No Origin or Referer header — reject
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
   }

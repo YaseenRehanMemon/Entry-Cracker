@@ -97,7 +97,7 @@ export default function TestPage() {
   // Loading
   if (test.status === "loading" || test.status === "idle") {
     return (
-      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
         <div className="flex items-center justify-center min-h-screen">
           <Loader2 className="h-6 w-6 animate-spin text-accent" />
         </div>
@@ -108,7 +108,7 @@ export default function TestPage() {
   // Error
   if (test.error && test.status !== "active") {
     return (
-      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
         <div className="flex flex-col items-center justify-center min-h-screen text-center px-4">
           <div className="w-14 h-14 rounded-md bg-error-bg flex items-center justify-center mb-4">
             <XCircle className="h-7 w-7 text-error" />
@@ -129,7 +129,7 @@ export default function TestPage() {
     const unattempted = total - answered;
 
     return (
-      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
         <div className="max-w-md mx-auto py-8 space-y-8 text-center animate-scale-in min-h-screen flex flex-col items-center justify-center px-5">
           {/* Score circle */}
           <div>
@@ -192,7 +192,7 @@ export default function TestPage() {
   const selectedOption = test.answers.get(q.id);
 
   return (
-    <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+    <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
       {/* Timer warning toast */}
       {warningMessage && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-[70] bg-warning text-white px-4 py-2 rounded-lg shadow-lg text-body-sm font-medium animate-slide-down">
@@ -445,15 +445,15 @@ export default function TestPage() {
               You can&apos;t change answers after submission.
             </p>
             <div className="flex gap-2">
+              <Button variant="secondary" className="flex-1" onClick={() => setShowSubmitModal(false)}>
+                Continue Test
+              </Button>
               <Button
                 className="flex-1"
                 onClick={() => { setShowSubmitModal(false); test.submitTest(); }}
                 loading={test.status === "submitting"}
               >
                 Submit
-              </Button>
-              <Button variant="secondary" className="flex-1" onClick={() => setShowSubmitModal(false)}>
-                Continue Test
               </Button>
             </div>
           </div>

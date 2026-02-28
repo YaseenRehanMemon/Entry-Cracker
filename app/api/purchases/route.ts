@@ -92,7 +92,8 @@ export async function POST(request: Request) {
     // Save screenshot
     const ext = MIME_TO_EXT[screenshot.type] ?? "jpg";
     const filename = `${session.user.id}-${Date.now()}.${ext}`;
-    const uploadDir = path.join(process.cwd(), "uploads", "screenshots");
+    const uploadsBase = process.env.UPLOADS_DIR ?? path.join(process.cwd(), "uploads");
+    const uploadDir = path.join(uploadsBase, "screenshots");
 
     await mkdir(uploadDir, { recursive: true });
 

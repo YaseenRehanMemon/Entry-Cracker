@@ -75,14 +75,13 @@ cp .env .next/standalone/.env 2>/dev/null || true
 log "Restarting app with PM2..."
 
 if pm2 describe entrycracker > /dev/null 2>&1; then
-  pm2 restart entrycracker --update-env
-else
-  pm2 start .next/standalone/server.js \
-    --name entrycracker \
-    --max-memory-restart 1G \
-    --exp-backoff-restart-delay=100 \
-    --env production
+  pm2 delete entrycracker
 fi
+pm2 start .next/standalone/server.js \
+  --name entrycracker \
+  --max-memory-restart 1G \
+  --exp-backoff-restart-delay=100 \
+  --env production
 
 pm2 save
 
@@ -90,7 +89,7 @@ pm2 save
 # 8. Verify
 # ──────────────────────────────────────────────
 sleep 3
-if curl -sf http://localhost:3000 > /dev/null 2>&1; then
+if curl -sf http://localhost:3000/api/health > /dev/null 2>&1; then
   log "App is running on port 3000"
 else
   warn "App may still be starting up... check: pm2 logs entrycracker"

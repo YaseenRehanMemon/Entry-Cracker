@@ -225,6 +225,7 @@ export default function PricingPage() {
         price={modal.price}
         bookId={modal.bookId}
         bundleType={modal.bundleType}
+        bankDetails={data.bankDetails}
       />
     </div>
   );

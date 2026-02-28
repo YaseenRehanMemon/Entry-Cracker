@@ -35,10 +35,22 @@ export default function QuestionPalette({
         const hasAnswer = qId ? isAnswered(qId) : false;
         const isFlagged = qId ? flagged.has(qId) : false;
 
+        const stateLabel = isCurrent
+          ? "current"
+          : hasAnswer && isFlagged
+            ? "answered and flagged"
+            : hasAnswer
+              ? "answered"
+              : isFlagged
+                ? "flagged"
+                : "unanswered";
+
         return (
           <button
             key={i}
             onClick={() => onJump(i)}
+            aria-label={`Question ${i + 1}, ${stateLabel}`}
+            aria-current={isCurrent ? "true" : undefined}
             className={cn(
               "relative w-10 h-10 rounded-lg text-caption font-semibold transition-colors duration-150 cursor-pointer",
               "flex items-center justify-center hover:bg-surface-hover",

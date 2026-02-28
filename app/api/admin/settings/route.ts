@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, invalidateSettingsCache } from "@/lib/settings";
 import { adminSettingsPatchSchema } from "@/lib/validations";
 
 export async function GET() {
@@ -72,6 +72,8 @@ export async function PATCH(req: NextRequest) {
       );
       await Promise.all(updates);
     }
+
+    invalidateSettingsCache();
 
     return NextResponse.json({ success: true });
   } catch {

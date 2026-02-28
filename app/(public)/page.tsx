@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { APP_NAME } from "@/lib/constants";
+import LandingNav from "@/components/layout/LandingNav";
 import {
   ArrowRight,
   BookOpen,
@@ -21,28 +22,7 @@ export default function LandingPage() {
   return (
     <div className="dark min-h-screen bg-[#0B1220] text-slate-100 overflow-x-hidden antialiased">
       {/* Navbar */}
-      <nav className="sticky top-0 z-50 w-full border-b border-slate-800/50 bg-[#111827]/70 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#6324eb]/20 flex items-center justify-center text-[#6324eb]">
-              <GraduationCap className="h-5 w-5" />
-            </div>
-            <span className="text-white font-bold text-xl tracking-tight">{APP_NAME}</span>
-          </div>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-            <a href="#features" className="hover:text-white transition-colors">Features</a>
-            <a href="#how-it-works" className="hover:text-white transition-colors">How it Works</a>
-            <a href="#analytics" className="hover:text-white transition-colors">Analytics</a>
-            <a href="#testimonials" className="hover:text-white transition-colors">Reviews</a>
-          </div>
-          <Link
-            href="/register"
-            className="bg-[#6324eb] hover:bg-[#501ac7] text-white px-5 py-2 rounded-full text-sm font-bold shadow-[0_0_15px_rgba(99,36,235,0.4)] hover:shadow-[0_0_25px_rgba(99,36,235,0.6)] transition-all duration-300"
-          >
-            Get Started
-          </Link>
-        </div>
-      </nav>
+      <LandingNav />
 
       {/* Hero Section */}
       <section className="relative pt-20 pb-32 overflow-hidden">
