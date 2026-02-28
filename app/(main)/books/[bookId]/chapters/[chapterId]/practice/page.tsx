@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useMemo, useRef } from "react";
+import { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import usePracticeMode from "@/hooks/usePracticeMode";
 import useTimer from "@/hooks/useTimer";
 import MCQOption from "@/components/ui/MCQOption";
@@ -10,6 +11,8 @@ import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Timer from "@/components/ui/Timer";
+import ResumePrompt from "@/components/ui/ResumePrompt";
+import { loadSession, type PersistedPracticeSession } from "@/lib/practiceSession";
 import {
   ArrowLeft,
   ArrowRight,
@@ -28,8 +31,10 @@ import type { QuestionWithOptions } from "@/types";
 export default function PracticePage() {
   const params = useParams();
   const router = useRouter();
+  const { data: authSession } = useSession();
   const bookId = params.bookId as string;
   const chapterId = params.chapterId as string;
+  const userId = authSession?.user?.id || "";
 
   const PAGE_SIZE = 20;
 
@@ -39,17 +44,25 @@ export default function PracticePage() {
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [chapterName, setChapterName] = useState("");
+  const [bookName, setBookName] = useState("");
   const prefetchedRef = useRef<Set<number>>(new Set());
 
-  const timer = useTimer({ mode: "stopwatch" });
+  // Resume flow state
+  const [resumeDecision, setResumeDecision] = useState<"pending" | "prompt" | "resume" | "fresh">("pending");
+  const [savedSession, setSavedSession] = useState<PersistedPracticeSession | null>(null);
 
-  async function fetchPage(pageNum: number) {
+  const timer = useTimer({
+    mode: "stopwatch",
+    initialMs: resumeDecision === "resume" && savedSession ? savedSession.elapsedMs : 0,
+  });
+
+  const fetchPage = useCallback(async (pageNum: number) => {
     const res = await fetch(
       `/api/chapters/${chapterId}/questions?mode=practice&page=${pageNum}&pageSize=${PAGE_SIZE}`
     );
     if (!res.ok) throw new Error("Failed to load");
     return res.json();
-  }
+  }, [chapterId]);
 
   useEffect(() => {
     async function load() {
@@ -67,7 +80,20 @@ export default function PracticePage() {
         setTotalPages(qData.pagination.totalPages);
         prefetchedRef.current.add(1);
         setChapterName(cData.chapter.name);
-        timer.start();
+        setBookName(cData.chapter.book?.name || "");
+
+        // Check for saved session after data loads
+        if (userId) {
+          const existing = loadSession(userId, chapterId);
+          if (existing && existing.totalQuestions === qData.pagination.totalQuestions) {
+            setSavedSession(existing);
+            setResumeDecision("prompt");
+          } else {
+            setResumeDecision("fresh");
+          }
+        } else {
+          setResumeDecision("fresh");
+        }
       } catch {
         setFetchError("Failed to load questions.");
       } finally {
@@ -76,9 +102,44 @@ export default function PracticePage() {
     }
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chapterId]);
+  }, [chapterId, userId]);
 
-  const practice = usePracticeMode({ questions, totalQuestions });
+  // Start timer once decision is made (not during prompt)
+  useEffect(() => {
+    if (resumeDecision === "fresh" || resumeDecision === "resume") {
+      timer.start();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeDecision]);
+
+  // Reset timer for resume with correct offset
+  useEffect(() => {
+    if (resumeDecision === "resume" && savedSession) {
+      timer.reset(savedSession.elapsedMs);
+      timer.start();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeDecision]);
+
+  const initialSession = resumeDecision === "resume" ? savedSession : null;
+  const initialElapsedMs = resumeDecision === "resume" && savedSession ? savedSession.elapsedMs : 0;
+
+  const practice = usePracticeMode({
+    questions,
+    totalQuestions,
+    chapterId,
+    bookId,
+    chapterName,
+    bookName,
+    userId,
+    initialSession,
+    initialElapsedMs,
+  });
+
+  // Keep elapsed time synced
+  useEffect(() => {
+    practice.updateElapsedMs(timer.timeMs);
+  }, [timer.timeMs, practice.updateElapsedMs]);
 
   // Prefetch next page based on current question index
   useEffect(() => {
@@ -97,6 +158,31 @@ export default function PracticePage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [practice.currentIndex, totalPages]);
+
+  // On restore from a high currentIndex, fetch all needed pages
+  const hasRestoredPages = useRef(false);
+  useEffect(() => {
+    if (resumeDecision !== "resume" || !savedSession || hasRestoredPages.current || totalPages === 0) return;
+    hasRestoredPages.current = true;
+
+    const targetPage = Math.floor(savedSession.currentIndex / PAGE_SIZE) + 1;
+    if (targetPage <= 1) return;
+
+    async function fetchNeededPages() {
+      for (let p = 2; p <= Math.min(targetPage + 1, totalPages); p++) {
+        if (prefetchedRef.current.has(p)) continue;
+        prefetchedRef.current.add(p);
+        try {
+          const data = await fetchPage(p);
+          setQuestions((prev) => [...prev, ...data.questions]);
+        } catch {
+          prefetchedRef.current.delete(p);
+        }
+      }
+    }
+    fetchNeededPages();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeDecision, totalPages]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -156,6 +242,32 @@ export default function PracticePage() {
           <Button onClick={() => window.location.reload()} variant="secondary" className="mt-4">
             <RotateCcw className="h-4 w-4" /> Retry
           </Button>
+        </div>
+      </div>
+    );
+  }
+
+  // Resume prompt
+  if (resumeDecision === "prompt" && savedSession) {
+    return (
+      <ResumePrompt
+        session={savedSession}
+        onResume={() => setResumeDecision("resume")}
+        onStartFresh={() => {
+          practice.clearSession();
+          setSavedSession(null);
+          setResumeDecision("fresh");
+        }}
+      />
+    );
+  }
+
+  // Wait for decision
+  if (resumeDecision === "pending") {
+    return (
+      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+        <div className="flex items-center justify-center min-h-screen">
+          <Loader2 className="h-6 w-6 animate-spin text-accent" />
         </div>
       </div>
     );

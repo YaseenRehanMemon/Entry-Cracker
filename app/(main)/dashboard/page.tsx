@@ -26,7 +26,7 @@ export default async function DashboardPage() {
     };
   };
 
-  const [totalAttempts, correctAttempts, recentAttempts, chaptersAttempted, allAttempts] =
+  const [totalAttempts, correctAttempts, recentAttempts, chaptersAttempted, allAttempts, activeSession] =
     await Promise.all([
       prisma.userAttempt.count({ where: { userId } }),
       prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
@@ -55,6 +55,19 @@ export default async function DashboardPage() {
                 select: { id: true, name: true, book: { select: { subject: { select: { name: true } } } } },
               },
             },
+          },
+        },
+      }),
+      prisma.practiceSession.findFirst({
+        where: {
+          userId,
+          isComplete: false,
+          lastActiveAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
+        },
+        orderBy: { lastActiveAt: "desc" },
+        include: {
+          chapter: {
+            include: { book: true },
           },
         },
       }),
@@ -115,6 +128,34 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-12 gap-6">
         {/* Left column */}
         <div className="col-span-12 lg:col-span-8 space-y-6">
+          {activeSession && (
+            <div>
+              <h2 className="text-h3 text-text-primary mb-3">Continue where you left off</h2>
+              <Link
+                href={`/books/${activeSession.chapter.bookId}/chapters/${activeSession.chapterId}/practice`}
+                className="flex items-center justify-between px-4 py-4 rounded-lg bg-accent-subtle border border-accent/20 hover:border-accent/40 transition-colors"
+              >
+                <div className="min-w-0">
+                  <p className="text-body font-semibold text-text-primary truncate">
+                    {activeSession.chapter.book.name}
+                  </p>
+                  <p className="text-body-sm text-text-secondary mt-0.5">
+                    {activeSession.chapter.name.split(" - ")[0]}
+                  </p>
+                  <p className="text-caption text-text-tertiary mt-1">
+                    Question {activeSession.currentIndex + 1} of {activeSession.totalQuestions}
+                    {" · "}
+                    {activeSession.correctCount} correct
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0 ml-3">
+                  <span className="text-caption font-medium text-accent">Resume</span>
+                  <ChevronRight className="h-4 w-4 text-accent" />
+                </div>
+              </Link>
+            </div>
+          )}
+
           {recentAttempts.length > 0 && (
             <div>
               <h2 className="text-h3 text-text-primary mb-3">Continue Learning</h2>

@@ -4,7 +4,13 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import ProgressBar from "@/components/ui/ProgressBar";
-import { Lock, ArrowRight, Search, BookOpen, ChevronDown } from "lucide-react";
+import { Lock, ArrowRight, Search, BookOpen, ChevronDown, Play } from "lucide-react";
+
+export interface ResumeSessionInfo {
+  chapterId: string;
+  currentIndex: number;
+  totalQuestions: number;
+}
 
 export interface ChapterItem {
   id: string;
@@ -16,6 +22,7 @@ export interface ChapterItem {
   solved: number;
   progress: number;
   accuracy: number | null;
+  resumeSession?: ResumeSessionInfo | null;
 }
 
 interface ChapterGridProps {
@@ -391,7 +398,12 @@ function SubChapterRow({ ch, bookId }: { ch: ParsedChapter; bookId: string }) {
         <span className="text-caption text-text-tertiary ml-2">{ch.questionCount} MCQs</span>
       </div>
       {/* Progress */}
-      {ch.canAccess && ch.solved > 0 && (
+      {ch.resumeSession && ch.canAccess && (
+        <span className="text-caption font-medium text-accent shrink-0">
+          Q {ch.resumeSession.currentIndex + 1}/{ch.resumeSession.totalQuestions}
+        </span>
+      )}
+      {ch.canAccess && ch.solved > 0 && !ch.resumeSession && (
         <span className="text-caption text-text-secondary shrink-0">{ch.progress}%</span>
       )}
       {ch.isFreeDemo && <Badge variant="accent">FREE</Badge>}
@@ -431,6 +443,15 @@ function ChapterCard({ ch, bookId }: { ch: ParsedChapter; bookId: string }) {
       </h3>
 
       <p className="text-caption text-text-tertiary mt-1.5">{ch.questionCount} MCQs</p>
+
+      {ch.resumeSession && ch.canAccess && (
+        <div className="flex items-center gap-1.5 mt-2">
+          <Play className="h-3 w-3 text-accent fill-accent" />
+          <span className="text-caption font-medium text-accent">
+            Q {ch.resumeSession.currentIndex + 1}/{ch.resumeSession.totalQuestions}
+          </span>
+        </div>
+      )}
 
       <div className="flex-1" />
 

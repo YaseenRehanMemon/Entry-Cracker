@@ -44,4 +44,16 @@ export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type PracticeSubmitInput = z.infer<typeof practiceSubmitSchema>;
 export type TestStartInput = z.infer<typeof testStartSchema>;
+export const practiceSessionSchema = z.object({
+  chapterId: z.string().min(1),
+  currentIndex: z.number().int().nonnegative(),
+  totalQuestions: z.number().int().min(1),
+  correctCount: z.number().int().nonnegative(),
+  incorrectCount: z.number().int().nonnegative(),
+  skippedCount: z.number().int().nonnegative(),
+  elapsedMs: z.number().int().nonnegative(),
+  isComplete: z.boolean(),
+});
+
 export type TestUpdateInput = z.infer<typeof testUpdateSchema>;
+export type PracticeSessionInput = z.infer<typeof practiceSessionSchema>;

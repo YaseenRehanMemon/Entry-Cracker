@@ -2,6 +2,12 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import type { QuestionWithOptions, PracticePhase } from "@/types";
+import {
+  saveSessionLocally,
+  clearSessionLocally,
+  type PersistedPracticeSession,
+  type PersistedQuestionResult,
+} from "@/lib/practiceSession";
 
 export interface QuestionResult {
   selectedOption: string;
@@ -11,9 +17,16 @@ export interface QuestionResult {
   timeTakenMs: number;
 }
 
-interface UsePracticeModeOptions {
+export interface UsePracticeModeOptions {
   questions: QuestionWithOptions[];
   totalQuestions: number;
+  chapterId: string;
+  bookId: string;
+  chapterName: string;
+  bookName: string;
+  userId: string;
+  initialSession: PersistedPracticeSession | null;
+  initialElapsedMs: number;
 }
 
 interface PracticeState {
@@ -39,29 +52,186 @@ function pickExplanation(q: QuestionWithOptions): string | null {
   return e1 || e2 || null;
 }
 
-export default function usePracticeMode({ questions, totalQuestions }: UsePracticeModeOptions) {
-  const [state, setState] = useState<PracticeState>({
-    currentIndex: 0,
-    phase: "answering",
-    selectedOption: null,
-    isCorrect: null,
-    correctOption: null,
-    explanation: null,
-    showExplanation: false,
-    explanationLoading: false,
-    stats: { correct: 0, incorrect: 0, skipped: 0 },
-    error: null,
-    isComplete: false,
-    inReview: false,
-    waitingForNextPage: false,
+export default function usePracticeMode({
+  questions,
+  totalQuestions,
+  chapterId,
+  bookId,
+  chapterName,
+  bookName,
+  userId,
+  initialSession,
+  initialElapsedMs,
+}: UsePracticeModeOptions) {
+  const [state, setState] = useState<PracticeState>(() => {
+    if (initialSession && !initialSession.isComplete) {
+      return {
+        currentIndex: initialSession.currentIndex,
+        phase: "answering",
+        selectedOption: null,
+        isCorrect: null,
+        correctOption: null,
+        explanation: null,
+        showExplanation: false,
+        explanationLoading: false,
+        stats: initialSession.stats,
+        error: null,
+        isComplete: false,
+        inReview: false,
+        waitingForNextPage: false,
+      };
+    }
+    return {
+      currentIndex: 0,
+      phase: "answering",
+      selectedOption: null,
+      isCorrect: null,
+      correctOption: null,
+      explanation: null,
+      showExplanation: false,
+      explanationLoading: false,
+      stats: { correct: 0, incorrect: 0, skipped: 0 },
+      error: null,
+      isComplete: false,
+      inReview: false,
+      waitingForNextPage: false,
+    };
   });
 
   // Track per-question results (index → result)
-  const resultsRef = useRef<Map<number, QuestionResult>>(new Map());
+  const resultsRef = useRef<Map<number, QuestionResult>>(
+    initialSession
+      ? new Map(
+          initialSession.results.map(([idx, r]: [number, PersistedQuestionResult]) => [
+            idx,
+            {
+              selectedOption: r.selectedOption,
+              isCorrect: r.isCorrect,
+              correctOption: r.correctOption,
+              explanation: r.explanation,
+              timeTakenMs: r.timeTakenMs,
+            },
+          ])
+        )
+      : new Map()
+  );
   // Pre-picked explanations for review (index → explanation), computed once on save & quit
   const reviewExplanationsRef = useRef<Map<number, string | null>>(new Map());
 
+  // Elapsed time ref for session persistence
+  const elapsedMsRef = useRef(initialElapsedMs);
+
   const currentQuestion = questions[state.currentIndex] || null;
+
+  // --- Session persistence ---
+  const saveSession = useCallback(
+    (currentState: PracticeState) => {
+      const session: PersistedPracticeSession = {
+        version: 1,
+        chapterId,
+        bookId,
+        chapterName,
+        bookName,
+        totalQuestions,
+        currentIndex: currentState.currentIndex,
+        stats: currentState.stats,
+        results: Array.from(resultsRef.current.entries()),
+        elapsedMs: elapsedMsRef.current,
+        savedAt: Date.now(),
+        isComplete: currentState.isComplete,
+      };
+
+      saveSessionLocally(userId, session);
+
+      fetch("/api/practice/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chapterId,
+          currentIndex: currentState.currentIndex,
+          totalQuestions,
+          correctCount: currentState.stats.correct,
+          incorrectCount: currentState.stats.incorrect,
+          skippedCount: currentState.stats.skipped,
+          elapsedMs: elapsedMsRef.current,
+          isComplete: currentState.isComplete,
+        }),
+      }).catch(() => {});
+    },
+    [chapterId, bookId, chapterName, bookName, totalQuestions, userId]
+  );
+
+  // Auto-save on state changes
+  const hasSavedInitial = useRef(false);
+  useEffect(() => {
+    if (questions.length === 0) return;
+    // Skip the very first render to avoid saving the initial state immediately
+    if (!hasSavedInitial.current) {
+      hasSavedInitial.current = true;
+      // But if restoring a session, do save to update DB lastActiveAt
+      if (initialSession) {
+        saveSession(state);
+      }
+      return;
+    }
+    saveSession(state);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.currentIndex, state.stats.correct, state.stats.incorrect, state.stats.skipped, state.isComplete]);
+
+  // beforeunload: synchronous localStorage save only
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
+  useEffect(() => {
+    const onUnload = () => {
+      const s = stateRef.current;
+      if (s.isComplete || s.inReview) return;
+      const session: PersistedPracticeSession = {
+        version: 1,
+        chapterId,
+        bookId,
+        chapterName,
+        bookName,
+        totalQuestions,
+        currentIndex: s.currentIndex,
+        stats: s.stats,
+        results: Array.from(resultsRef.current.entries()),
+        elapsedMs: elapsedMsRef.current,
+        savedAt: Date.now(),
+        isComplete: false,
+      };
+      saveSessionLocally(userId, session);
+    };
+    window.addEventListener("beforeunload", onUnload);
+    return () => window.removeEventListener("beforeunload", onUnload);
+  }, [chapterId, bookId, chapterName, bookName, totalQuestions, userId]);
+
+  const clearSession = useCallback(() => {
+    clearSessionLocally(userId, chapterId);
+    fetch("/api/practice/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chapterId,
+        currentIndex: 0,
+        totalQuestions,
+        correctCount: 0,
+        incorrectCount: 0,
+        skippedCount: 0,
+        elapsedMs: 0,
+        isComplete: true,
+      }),
+    }).catch(() => {});
+  }, [chapterId, totalQuestions, userId]);
+
+  // Allow the page to update elapsed time
+  const updateElapsedMs = useCallback((ms: number) => {
+    elapsedMsRef.current = ms;
+  }, []);
+
+  // --- Core practice logic ---
 
   const answerQuestion = useCallback(
     (optionKey: string, timeTakenMs: number) => {
@@ -241,5 +411,7 @@ export default function usePracticeMode({ questions, totalQuestions }: UsePracti
     nextQuestion,
     previousQuestion,
     skip,
+    clearSession,
+    updateElapsedMs,
   };
 }

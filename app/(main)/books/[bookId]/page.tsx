@@ -33,6 +33,17 @@ export default async function BookDetailPage({
 
   const hasBookAccessResult = await checkBookAccess(userId, session.user.role, bookId);
 
+  // Get active practice sessions for this book's chapters
+  const activeSessions = await prisma.practiceSession.findMany({
+    where: {
+      userId,
+      isComplete: false,
+      chapter: { bookId },
+    },
+    select: { chapterId: true, currentIndex: true, totalQuestions: true },
+  });
+  const activeSessionMap = new Map(activeSessions.map((s) => [s.chapterId, s]));
+
   // Get per-chapter attempt stats
   const chapterAttempts = await prisma.userAttempt.findMany({
     where: {
@@ -129,6 +140,8 @@ export default async function BookDetailPage({
             const progress = ch._count.questions > 0
               ? Math.round((solved / ch._count.questions) * 100) : 0;
 
+            const resumeSession = activeSessionMap.get(ch.id) ?? null;
+
             return {
               id: ch.id,
               name: ch.name,
@@ -139,6 +152,7 @@ export default async function BookDetailPage({
               solved,
               progress,
               accuracy,
+              resumeSession,
             };
           })}
         />

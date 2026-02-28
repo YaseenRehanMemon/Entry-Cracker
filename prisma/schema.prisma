@@ -8,23 +8,24 @@ datasource db {
 }
 
 model User {
-  id             String           @id @default(cuid())
-  name           String
-  email          String           @unique
-  hashedPassword String
-  role           String           @default("USER")
-  isActive       Boolean          @default(true)
-  phone          String?
-  academicGoals  String[]         @default([])
-  notifyWeekly   Boolean          @default(true)
-  notifyNewBooks Boolean          @default(true)
-  notifyReminder Boolean          @default(true)
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
-  bookAccess     UserBookAccess[]
-  attempts       UserAttempt[]
-  testSessions   TestSession[]
-  purchases      Purchase[]
+  id               String             @id @default(cuid())
+  name             String
+  email            String             @unique
+  hashedPassword   String
+  role             String             @default("USER")
+  isActive         Boolean            @default(true)
+  phone            String?
+  academicGoals    String[]           @default([])
+  notifyWeekly     Boolean            @default(true)
+  notifyNewBooks   Boolean            @default(true)
+  notifyReminder   Boolean            @default(true)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  bookAccess       UserBookAccess[]
+  attempts         UserAttempt[]
+  testSessions     TestSession[]
+  purchases        Purchase[]
+  practiceSessions PracticeSession[]
 }
 
 model Exam {
@@ -60,15 +61,16 @@ model Book {
 }
 
 model Chapter {
-  id           String        @id @default(cuid())
-  name         String
-  slug         String
-  sortOrder    Int
-  isFreeDemo   Boolean       @default(false)
-  bookId       String
-  book         Book          @relation(fields: [bookId], references: [id])
-  questions    Question[]
-  testSessions TestSession[]
+  id               String            @id @default(cuid())
+  name             String
+  slug             String
+  sortOrder        Int
+  isFreeDemo       Boolean           @default(false)
+  bookId           String
+  book             Book              @relation(fields: [bookId], references: [id])
+  questions        Question[]
+  testSessions     TestSession[]
+  practiceSessions PracticeSession[]
 
   @@unique([slug, bookId])
 }
@@ -206,4 +208,25 @@ model Purchase {
 model SiteSetting {
   key   String @id
   value String
+}
+
+model PracticeSession {
+  id             String   @id @default(cuid())
+  userId         String
+  chapterId      String
+  currentIndex   Int
+  totalQuestions  Int
+  correctCount   Int      @default(0)
+  incorrectCount Int      @default(0)
+  skippedCount   Int      @default(0)
+  elapsedMs      Int      @default(0)
+  isComplete     Boolean  @default(false)
+  startedAt      DateTime @default(now())
+  lastActiveAt   DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, chapterId])
+  @@index([userId, isComplete, lastActiveAt])
 }
