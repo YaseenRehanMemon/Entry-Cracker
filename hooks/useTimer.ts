@@ -39,16 +39,16 @@ export default function useTimer({ mode, initialMs = 0, onComplete, onWarning, w
     }
   }, [timeMs, isRunning, mode]);
 
-  // Fire warning callbacks when thresholds are crossed
+  // Fire warning callbacks when thresholds are crossed (only while running)
   useEffect(() => {
-    if (mode !== "countdown" || !warningThresholds || !onWarningRef.current) return;
+    if (!isRunning || mode !== "countdown" || !warningThresholds || !onWarningRef.current) return;
     for (const threshold of warningThresholds) {
       if (timeMs <= threshold && !firedThresholdsRef.current.has(threshold)) {
         firedThresholdsRef.current.add(threshold);
         onWarningRef.current(timeMs);
       }
     }
-  }, [timeMs, mode, warningThresholds]);
+  }, [timeMs, isRunning, mode, warningThresholds]);
 
   useEffect(() => {
     if (isRunning) {

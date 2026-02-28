@@ -262,7 +262,7 @@ SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
 # Daily DB backup at 3:00 AM (with verification)
-0 3 * * * ${APP_USER} bash -c 'DEST=${BACKUP_DIR}/db-\$(date +\%Y\%m\%d-\%H\%M).sql.gz && pg_dump -U ${DB_USER} ${DB_NAME} | gzip > "\$\$DEST" && [ -s "\$\$DEST" ] && echo "Backup OK: \$\$DEST" || { echo "Backup FAILED" >&2; rm -f "\$\$DEST"; exit 1; }' >> /var/log/entrycracker-backup.log 2>&1
+0 3 * * * ${APP_USER} bash -c 'DEST=${BACKUP_DIR}/db-\$(date +\%Y\%m\%d-\%H\%M).sql.gz && pg_dump -U ${DB_USER} ${DB_NAME} | gzip > "\$DEST" && [ -s "\$DEST" ] && echo "Backup OK: \$DEST" || { echo "Backup FAILED" >&2; rm -f "\$DEST"; exit 1; }' >> /var/log/entrycracker-backup.log 2>&1
 
 # Daily uploads backup at 3:10 AM
 10 3 * * * ${APP_USER} rsync -a --delete /home/${APP_USER}/entrycracker/Entry-Cracker/uploads/ ${BACKUP_DIR}/uploads/
