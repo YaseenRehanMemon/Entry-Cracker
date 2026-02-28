@@ -27,6 +27,8 @@ import {
   Save,
 } from "lucide-react";
 import type { QuestionWithOptions } from "@/types";
+import { pickExplanation, formatDuration } from "@/lib/utils";
+import QuestionReviewCard from "@/components/ui/QuestionReviewCard";
 
 export default function PracticePage() {
   const params = useParams();
@@ -538,22 +540,12 @@ function ReviewScreen({
       } else {
         // Fallback: pick one now
         const q = questions[i];
-        const e1 = q.explanation1;
-        const e2 = q.explanation2;
-        map.set(i, e1 && e2 ? (Math.random() < 0.5 ? e1 : e2) : (e1 || e2 || null));
+        map.set(i, pickExplanation(q.explanation1, q.explanation2));
       }
     }
     return map;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questions.length]);
-
-  function formatTime(ms: number) {
-    const s = Math.round(ms / 1000);
-    if (s < 60) return `${s}s`;
-    const m = Math.floor(s / 60);
-    const rem = s % 60;
-    return `${m}m ${rem}s`;
-  }
 
   return (
     <div className="min-h-screen bg-surface-primary animate-fade-in">
@@ -598,12 +590,12 @@ function ReviewScreen({
             </div>
             <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
               <p className="text-caption text-text-tertiary">Average Time</p>
-              <p className="text-h1 text-text-primary mt-1">{formatTime(avgTimeMs)}</p>
+              <p className="text-h1 text-text-primary mt-1">{formatDuration(avgTimeMs)}</p>
               <p className="text-caption text-text-secondary mt-0.5">per attempted question</p>
             </div>
             <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
               <p className="text-caption text-text-tertiary">Total Time</p>
-              <p className="text-h1 text-text-primary mt-1">{formatTime(totalTimeMs)}</p>
+              <p className="text-h1 text-text-primary mt-1">{formatDuration(totalTimeMs)}</p>
               <p className="text-caption text-text-secondary mt-0.5">completion time</p>
             </div>
           </div>
@@ -613,102 +605,16 @@ function ReviewScreen({
         <div>
           <h2 className="text-h2 text-text-primary mb-4">Question Review</h2>
           <div className="space-y-4">
-            {questions.map((q, i) => {
-              const result = results.get(i);
-              const correctOpt = q.options.find((o) => o.isCorrect);
-              const explanation = explanations.get(i);
-
-              let status: "correct" | "incorrect" | "unattempted";
-              if (!result) {
-                status = "unattempted";
-              } else {
-                status = result.isCorrect ? "correct" : "incorrect";
-              }
-
-              return (
-                <div
-                  key={q.id}
-                  className="bg-surface-secondary border border-border-default rounded-lg p-5"
-                >
-                  {/* Header: Question N + status badge */}
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-body font-semibold text-text-primary">
-                      Question {i + 1}
-                    </span>
-                    <Badge
-                      variant={
-                        status === "correct"
-                          ? "success"
-                          : status === "incorrect"
-                            ? "error"
-                            : "warning"
-                      }
-                    >
-                      {status === "correct"
-                        ? "Correct"
-                        : status === "incorrect"
-                          ? "Incorrect"
-                          : "Unattempted"}
-                    </Badge>
-                  </div>
-
-                  {/* Question text */}
-                  <div className="text-body text-text-primary leading-relaxed mb-4">
-                    <MathText text={q.questionText} />
-                  </div>
-
-                  {/* Options */}
-                  <div className="space-y-2">
-                    {q.options.map((opt) => {
-                      const isCorrectOpt = opt.key === correctOpt?.key;
-                      const isUserSelection = result?.selectedOption === opt.key;
-                      const isWrongSelection = isUserSelection && !result?.isCorrect;
-
-                      let bgClass = "bg-surface-tertiary border-border-default";
-                      if (isCorrectOpt) {
-                        bgClass = "bg-success/15 border-success";
-                      } else if (isWrongSelection) {
-                        bgClass = "bg-error/15 border-error";
-                      }
-
-                      return (
-                        <div
-                          key={opt.key}
-                          className={`flex items-center gap-3 px-4 py-3 rounded-lg border ${bgClass}`}
-                        >
-                          <span
-                            className={`shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-caption font-semibold ${
-                              isCorrectOpt
-                                ? "bg-success/20 text-success"
-                                : isWrongSelection
-                                  ? "bg-error/20 text-error"
-                                  : "bg-surface-hover text-text-secondary"
-                            }`}
-                          >
-                            {opt.key}
-                          </span>
-                          <span className="text-body text-text-primary flex-1">
-                            <MathText text={opt.text} />
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Explanation */}
-                  {explanation && (
-                    <div className="mt-4 pt-4 border-t border-border-default">
-                      <p className="text-caption font-semibold text-text-secondary mb-2">
-                        Explanation:
-                      </p>
-                      <div className="text-body text-text-primary leading-relaxed">
-                        <MathText text={explanation} />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            {questions.map((q, i) => (
+              <QuestionReviewCard
+                key={q.id}
+                index={i}
+                questionText={q.questionText}
+                options={q.options.map((o) => ({ key: o.key, text: o.text, isCorrect: !!o.isCorrect }))}
+                selectedOption={results.get(i)?.selectedOption}
+                explanation={explanations.get(i)}
+              />
+            ))}
           </div>
         </div>
       </div>

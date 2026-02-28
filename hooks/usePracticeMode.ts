@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import type { QuestionWithOptions, PracticePhase } from "@/types";
+import { pickExplanation } from "@/lib/utils";
 import {
   saveSessionLocally,
   clearSessionLocally,
@@ -43,13 +44,6 @@ interface PracticeState {
   isComplete: boolean;
   inReview: boolean;
   waitingForNextPage: boolean;
-}
-
-function pickExplanation(q: QuestionWithOptions): string | null {
-  const e1 = q.explanation1;
-  const e2 = q.explanation2;
-  if (e1 && e2) return Math.random() < 0.5 ? e1 : e2;
-  return e1 || e2 || null;
 }
 
 export default function usePracticeMode({
@@ -276,7 +270,7 @@ export default function usePracticeMode({
 
       const correctOpt = currentQuestion.options.find((o) => o.isCorrect);
       const isCorrect = correctOpt?.key === optionKey;
-      const explanation = pickExplanation(currentQuestion);
+      const explanation = pickExplanation(currentQuestion.explanation1, currentQuestion.explanation2);
 
       // Store result
       resultsRef.current.set(state.currentIndex, {
@@ -335,7 +329,7 @@ export default function usePracticeMode({
       if (result) {
         explanations.set(i, result.explanation);
       } else {
-        explanations.set(i, pickExplanation(questions[i]));
+        explanations.set(i, pickExplanation(questions[i].explanation1, questions[i].explanation2));
       }
     }
     reviewExplanationsRef.current = explanations;
@@ -436,7 +430,7 @@ export default function usePracticeMode({
     }
   }, [questions.length, state.waitingForNextPage, state.currentIndex, restoreOrReset]);
 
-  return {
+  return useMemo(() => ({
     ...state,
     currentQuestion,
     totalQuestions,
@@ -450,5 +444,17 @@ export default function usePracticeMode({
     skip,
     clearSession,
     updateElapsedMs,
-  };
+  }), [
+    state,
+    currentQuestion,
+    totalQuestions,
+    answerQuestion,
+    showExplanationWithDelay,
+    saveAndQuit,
+    nextQuestion,
+    previousQuestion,
+    skip,
+    clearSession,
+    updateElapsedMs,
+  ]);
 }

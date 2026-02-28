@@ -49,7 +49,7 @@ export default function PricingPage() {
     fetch("/api/pricing")
       .then((r) => r.json())
       .then((d) => setData(d))
-      .catch(() => {})
+      .catch((err) => console.error("[PricingPage] fetch failed:", err))
       .finally(() => setLoading(false));
   }, []);
 

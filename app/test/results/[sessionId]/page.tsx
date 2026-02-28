@@ -2,10 +2,10 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
-import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
-import MathText from "@/components/ui/MathTextDynamic";
-import { ArrowLeft, Loader2, RotateCcw } from "lucide-react";
+import QuestionReviewCard from "@/components/ui/QuestionReviewCard";
+import { ArrowLeft, Loader2 } from "lucide-react";
+import { pickExplanation, formatDuration } from "@/lib/utils";
 
 interface TestAnswer {
   id: string;
@@ -30,21 +30,6 @@ interface SessionData {
   submittedAt: string;
   chapter: { name: string; book: { id: string; name: string } };
   answers: TestAnswer[];
-}
-
-function pickExplanation(q: TestAnswer["question"]): string | null {
-  const e1 = q.explanation1;
-  const e2 = q.explanation2;
-  if (e1 && e2) return Math.random() < 0.5 ? e1 : e2;
-  return e1 || e2 || null;
-}
-
-function formatTime(ms: number) {
-  const s = Math.round(ms / 1000);
-  if (s < 60) return `${s}s`;
-  const m = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${m}m ${rem}s`;
 }
 
 export default function TestResultsPage() {
@@ -76,7 +61,7 @@ export default function TestResultsPage() {
     if (!session) return new Map<string, string | null>();
     const map = new Map<string, string | null>();
     for (const a of session.answers) {
-      map.set(a.id, pickExplanation(a.question));
+      map.set(a.id, pickExplanation(a.question.explanation1, a.question.explanation2));
     }
     return map;
   }, [session]);
@@ -205,12 +190,12 @@ export default function TestResultsPage() {
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
               <p className="text-caption text-text-tertiary">Average Time</p>
-              <p className="text-h2 text-text-primary mt-1">{formatTime(avgTime)}</p>
+              <p className="text-h2 text-text-primary mt-1">{formatDuration(avgTime)}</p>
               <p className="text-caption text-text-secondary mt-0.5">per attempted question</p>
             </div>
             <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
               <p className="text-caption text-text-tertiary">Total Time</p>
-              <p className="text-h2 text-text-primary mt-1">{formatTime(timeTaken)}</p>
+              <p className="text-h2 text-text-primary mt-1">{formatDuration(timeTaken)}</p>
               <p className="text-caption text-text-secondary mt-0.5">completion time</p>
             </div>
           </div>
@@ -220,103 +205,16 @@ export default function TestResultsPage() {
         <div>
           <h2 className="text-h2 text-text-primary mb-4">Question Review</h2>
           <div className="space-y-4">
-            {session.answers.map((a, i) => {
-              const correctOpt = a.question.options.find((o) => o.isCorrect);
-              const isCorrect = correctOpt?.key === a.selectedOption;
-              const isUnattempted = !a.selectedOption;
-              const explanation = explanations.get(a.id);
-
-              let status: "correct" | "incorrect" | "unattempted";
-              if (isUnattempted) {
-                status = "unattempted";
-              } else {
-                status = isCorrect ? "correct" : "incorrect";
-              }
-
-              return (
-                <div
-                  key={a.id}
-                  className="bg-surface-secondary border border-border-default rounded-lg p-5"
-                >
-                  {/* Header */}
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-body font-semibold text-text-primary">
-                      Question {i + 1}
-                    </span>
-                    <Badge
-                      variant={
-                        status === "correct"
-                          ? "success"
-                          : status === "incorrect"
-                            ? "error"
-                            : "warning"
-                      }
-                    >
-                      {status === "correct"
-                        ? "Correct"
-                        : status === "incorrect"
-                          ? "Incorrect"
-                          : "Unattempted"}
-                    </Badge>
-                  </div>
-
-                  {/* Question text */}
-                  <div className="text-body text-text-primary leading-relaxed mb-4">
-                    <MathText text={a.question.questionText} />
-                  </div>
-
-                  {/* Options */}
-                  <div className="space-y-2">
-                    {a.question.options.map((opt) => {
-                      const isCorrectOpt = opt.key === correctOpt?.key;
-                      const isUserSelection = a.selectedOption === opt.key;
-                      const isWrongSelection = isUserSelection && !isCorrect;
-
-                      let bgClass = "bg-surface-tertiary border-border-default";
-                      if (isCorrectOpt) {
-                        bgClass = "bg-success/15 border-success";
-                      } else if (isWrongSelection) {
-                        bgClass = "bg-error/15 border-error";
-                      }
-
-                      return (
-                        <div
-                          key={opt.key}
-                          className={`flex items-center gap-3 px-4 py-3 rounded-lg border ${bgClass}`}
-                        >
-                          <span
-                            className={`shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-caption font-semibold ${
-                              isCorrectOpt
-                                ? "bg-success/20 text-success"
-                                : isWrongSelection
-                                  ? "bg-error/20 text-error"
-                                  : "bg-surface-hover text-text-secondary"
-                            }`}
-                          >
-                            {opt.key}
-                          </span>
-                          <span className="text-body text-text-primary flex-1">
-                            <MathText text={opt.text} />
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Explanation */}
-                  {explanation && (
-                    <div className="mt-4 pt-4 border-t border-border-default">
-                      <p className="text-caption font-semibold text-text-secondary mb-2">
-                        Explanation:
-                      </p>
-                      <div className="text-body text-text-primary leading-relaxed">
-                        <MathText text={explanation} />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            {session.answers.map((a, i) => (
+              <QuestionReviewCard
+                key={a.id}
+                index={i}
+                questionText={a.question.questionText}
+                options={a.question.options}
+                selectedOption={a.selectedOption}
+                explanation={explanations.get(a.id)}
+              />
+            ))}
           </div>
         </div>
 

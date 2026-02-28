@@ -46,39 +46,6 @@ export interface QuestionWithOptions {
   examHistory?: { examName: string; year: number; session?: string | null }[];
 }
 
-export interface PracticeState {
-  questions: QuestionWithOptions[];
-  currentIndex: number;
-  phase: PracticePhase;
-  selectedOption: string | null;
-  isCorrect: boolean | null;
-  correctOption: string | null;
-  explanation1: string | null;
-  explanation2: string | null;
-  showExplanation: boolean;
-  stats: { correct: number; incorrect: number; skipped: number };
-  isLoading: boolean;
-  isSubmitting: boolean;
-  error: string | null;
-  isComplete: boolean;
-}
-
-export interface TestState {
-  sessionId: string | null;
-  questions: QuestionWithOptions[];
-  answers: Map<string, string>;
-  flagged: Set<string>;
-  currentIndex: number;
-  status: "idle" | "loading" | "active" | "submitting" | "completed";
-  results: {
-    score: number;
-    correct: number;
-    total: number;
-    answered: number;
-  } | null;
-  error: string | null;
-}
-
 export interface BookWithProgress {
   id: string;
   name: string;

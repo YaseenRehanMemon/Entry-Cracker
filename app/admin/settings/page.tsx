@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import { Loader2, Save } from "lucide-react";
 
@@ -14,6 +14,7 @@ interface BookPrice {
 
 export default function AdminSettingsPage() {
   const { data: session } = useSession();
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
 
@@ -32,7 +33,11 @@ export default function AdminSettingsPage() {
   // Book prices
   const [books, setBooks] = useState<BookPrice[]>([]);
 
-  if (session && session.user?.role !== "ADMIN") redirect("/dashboard");
+  useEffect(() => {
+    if (session && session.user?.role !== "ADMIN") {
+      router.replace("/dashboard");
+    }
+  }, [session, router]);
 
   useEffect(() => {
     fetch("/api/admin/settings")
@@ -46,7 +51,7 @@ export default function AdminSettingsPage() {
         setDefaultDuration(data.defaultDuration);
         setBooks(data.books || []);
       })
-      .catch(() => {})
+      .catch((err) => console.error("[AdminSettings] fetch failed:", err))
       .finally(() => setLoading(false));
   }, []);
 

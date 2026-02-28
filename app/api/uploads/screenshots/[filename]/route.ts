@@ -30,6 +30,12 @@ export async function GET(
       return NextResponse.json({ error: "Invalid filename" }, { status: 400 });
     }
 
+    // Scope access: regular users can only view their own screenshots
+    const ownerId = sanitized.split("-")[0];
+    if (session.user.role !== "ADMIN" && session.user.id !== ownerId) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     const ext = filename.split(".").pop()?.toLowerCase() || "";
     const contentType = MIME_TYPES[ext];
     if (!contentType) {

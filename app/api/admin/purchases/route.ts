@@ -100,7 +100,7 @@ export async function PATCH(request: Request) {
           startDate,
           endDate,
           approvedAt: new Date(),
-          approvedBy: session.user.id,
+          approvedById: session.user.id,
         },
       });
 

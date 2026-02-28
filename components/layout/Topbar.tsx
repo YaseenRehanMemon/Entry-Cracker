@@ -17,6 +17,7 @@ export default function Topbar({ breadcrumb, onMenuClick }: TopbarProps) {
     <header className="sticky top-0 z-20 h-14 bg-surface-primary border-b border-border-default flex items-center px-5 lg:px-8">
       <button
         onClick={onMenuClick}
+        aria-label="Open menu"
         className="h-9 w-9 flex items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover transition-colors duration-150 cursor-pointer mr-2"
       >
         <Menu className="h-5 w-5" />
@@ -34,6 +35,7 @@ export default function Topbar({ breadcrumb, onMenuClick }: TopbarProps) {
 
       <button
         onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
+        aria-label={resolved === "dark" ? "Switch to light mode" : "Switch to dark mode"}
         className="h-9 w-9 flex items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
       >
         {resolved === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}

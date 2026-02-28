@@ -103,9 +103,9 @@ ALTER DATABASE ${DB_NAME} SET timezone TO 'Asia/Karachi';
 SQL
 
 # ──────────────────────────────────────────────
-# 4. Tune PostgreSQL for 6GB RAM
+# 4. Tune PostgreSQL for 24GB RAM
 # ──────────────────────────────────────────────
-log "Tuning PostgreSQL for 6GB RAM..."
+log "Tuning PostgreSQL for 24GB RAM..."
 PG_CONF="/etc/postgresql/16/main/postgresql.conf"
 PG_HBA="/etc/postgresql/16/main/pg_hba.conf"
 
@@ -115,22 +115,22 @@ cp ${PG_HBA} ${PG_HBA}.backup
 
 cat >> ${PG_CONF} <<'PGCONF'
 
-# ── EntryCracker tuning for 6GB RAM ──
-shared_buffers = 1536MB
-effective_cache_size = 4GB
-maintenance_work_mem = 384MB
-work_mem = 8MB
-wal_buffers = 48MB
+# ── EntryCracker tuning for 24GB RAM ──
+shared_buffers = 6GB
+effective_cache_size = 18GB
+maintenance_work_mem = 1536MB
+work_mem = 32MB
+wal_buffers = 64MB
 max_connections = 100
 checkpoint_completion_target = 0.9
 random_page_cost = 1.1
 effective_io_concurrency = 200
 min_wal_size = 1GB
 max_wal_size = 4GB
-max_worker_processes = 4
-max_parallel_workers_per_gather = 2
-max_parallel_workers = 4
-max_parallel_maintenance_workers = 2
+max_worker_processes = 8
+max_parallel_workers_per_gather = 4
+max_parallel_workers = 8
+max_parallel_maintenance_workers = 4
 
 # Logging
 log_min_duration_statement = 1000
@@ -161,6 +161,13 @@ log "npm version: $(npm --version)"
 # ──────────────────────────────────────────────
 log "Installing PM2..."
 npm install -g pm2
+
+# Configure PM2 log rotation
+pm2 install pm2-logrotate
+pm2 set pm2-logrotate:max_size 50M
+pm2 set pm2-logrotate:retain 7
+pm2 set pm2-logrotate:compress true
+log "PM2 log rotation configured"
 
 # Configure PM2 to start on boot as the app user
 sudo -u ${APP_USER} pm2 startup systemd -u ${APP_USER} --hp /home/${APP_USER} 2>/dev/null || true
@@ -254,8 +261,8 @@ cat > /etc/cron.d/entrycracker-backup <<CRON
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
-# Daily DB backup at 3:00 AM
-0 3 * * * ${APP_USER} pg_dump -U ${DB_USER} ${DB_NAME} | gzip > ${BACKUP_DIR}/db-\$(date +\%Y\%m\%d-\%H\%M).sql.gz
+# Daily DB backup at 3:00 AM (with verification)
+0 3 * * * ${APP_USER} bash -c 'DEST=${BACKUP_DIR}/db-\$(date +\%Y\%m\%d-\%H\%M).sql.gz && pg_dump -U ${DB_USER} ${DB_NAME} | gzip > "\$\$DEST" && [ -s "\$\$DEST" ] && echo "Backup OK: \$\$DEST" || { echo "Backup FAILED" >&2; rm -f "\$\$DEST"; exit 1; }' >> /var/log/entrycracker-backup.log 2>&1
 
 # Daily uploads backup at 3:10 AM
 10 3 * * * ${APP_USER} rsync -a --delete /home/${APP_USER}/entrycracker/Entry-Cracker/uploads/ ${BACKUP_DIR}/uploads/

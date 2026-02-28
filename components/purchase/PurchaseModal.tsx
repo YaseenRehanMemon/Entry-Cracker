@@ -35,6 +35,7 @@ export default function PurchaseModal({
   const [copied, setCopied] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const previewUrlRef = useRef<string | null>(null);
   useFocusTrap(modalRef, open);
 
   useEffect(() => {
@@ -68,7 +69,10 @@ export default function PurchaseModal({
 
     setError(null);
     setFile(selected);
-    setPreview(URL.createObjectURL(selected));
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    const url = URL.createObjectURL(selected);
+    previewUrlRef.current = url;
+    setPreview(url);
   };
 
   const handleSubmit = async () => {
@@ -100,6 +104,10 @@ export default function PurchaseModal({
     setStep("confirm");
     setFile(null);
     setPreview(null);
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
     setError(null);
     onClose();
   };

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import { Loader2, Eye, Check, X } from "lucide-react";
@@ -39,6 +39,7 @@ const DURATION_OPTIONS = [
 
 export default function AdminPurchasesPage() {
   const { data: session } = useSession();
+  const router = useRouter();
   const [purchases, setPurchases] = useState<AdminPurchase[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<StatusFilter>("PENDING");
@@ -49,7 +50,11 @@ export default function AdminPurchasesPage() {
   const [durationId, setDurationId] = useState<string | null>(null);
   const [selectedDuration, setSelectedDuration] = useState(365);
 
-  if (session && session.user?.role !== "ADMIN") redirect("/dashboard");
+  useEffect(() => {
+    if (session && session.user?.role !== "ADMIN") {
+      router.replace("/dashboard");
+    }
+  }, [session, router]);
 
   useEffect(() => {
     setLoading(true);
@@ -57,7 +62,7 @@ export default function AdminPurchasesPage() {
     fetch(`/api/admin/purchases${params}`)
       .then((r) => r.json())
       .then((d) => setPurchases(d.purchases || []))
-      .catch(() => {})
+      .catch((err) => console.error("[AdminPurchases] fetch failed:", err))
       .finally(() => setLoading(false));
   }, [filter]);
 

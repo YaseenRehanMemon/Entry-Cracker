@@ -30,6 +30,22 @@ export function shuffle<T>(array: T[]): T[] {
   return arr;
 }
 
+export function pickExplanation(
+  e1: string | null | undefined,
+  e2: string | null | undefined
+): string | null {
+  if (e1 && e2) return Math.random() < 0.5 ? e1 : e2;
+  return e1 || e2 || null;
+}
+
+export function formatDuration(ms: number): string {
+  const s = Math.round(ms / 1000);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}m ${rem}s`;
+}
+
 export function slugify(text: string): string {
   return text
     .toLowerCase()

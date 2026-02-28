@@ -24,8 +24,9 @@ model User {
   bookAccess       UserBookAccess[]
   attempts         UserAttempt[]
   testSessions     TestSession[]
-  purchases        Purchase[]
-  practiceSessions PracticeSession[]
+  purchases          Purchase[]
+  approvedPurchases  Purchase[]         @relation("PurchaseApprover")
+  practiceSessions   PracticeSession[]
 }
 
 model Exam {
@@ -192,6 +193,9 @@ model TestAnswer {
   @@unique([testSessionId, questionId])
 }
 
+// DB-level CHECK constraint enforces that exactly one of bookId/bundleType is set.
+// Apply via: ALTER TABLE "Purchase" ADD CONSTRAINT purchase_book_or_bundle_exclusive
+//   CHECK (("bookId" IS NOT NULL AND "bundleType" IS NULL) OR ("bookId" IS NULL AND "bundleType" IS NOT NULL));
 model Purchase {
   id             String    @id @default(cuid())
   userId         String
@@ -205,9 +209,10 @@ model Purchase {
   endDate        DateTime?
   createdAt      DateTime  @default(now())
   approvedAt     DateTime?
-  approvedBy     String?
+  approvedById   String?
   user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   book           Book?     @relation(fields: [bookId], references: [id], onDelete: SetNull)
+  approver       User?     @relation("PurchaseApprover", fields: [approvedById], references: [id], onDelete: SetNull)
 
   @@index([userId, status])
 }

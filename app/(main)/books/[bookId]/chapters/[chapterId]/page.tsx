@@ -72,7 +72,7 @@ export default async function ChapterDetailPage({
           {accuracy !== null && (
             <span className="text-body-sm text-text-secondary shrink-0">{accuracy}% accuracy</span>
           )}
-          {bestTest?.score !== undefined && (
+          {bestTest?.score != null && (
             <span className="text-body-sm text-text-secondary shrink-0">Best: {bestTest.score}%</span>
           )}
         </div>

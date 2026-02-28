@@ -95,7 +95,7 @@ export default function useTestMode() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ questionId, selectedOption: optionKey }),
           });
-        } catch { /* silent fail, answer is saved locally */ }
+        } catch (err) { console.error("[useTestMode] answer persist failed:", err); }
       }
     }
   }, []);

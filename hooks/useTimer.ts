@@ -21,27 +21,34 @@ export default function useTimer({ mode, initialMs = 0, onComplete, onWarning, w
   const firedThresholdsRef = useRef<Set<number>>(new Set());
 
   const tick = useCallback(() => {
-    setTimeMs((prev) => {
-      if (mode === "countdown") {
+    if (mode === "countdown") {
+      setTimeMs((prev) => {
         const next = prev - 1000;
-        if (next <= 0) {
-          setIsRunning(false);
-          onCompleteRef.current?.();
-          return 0;
-        }
-        if (warningThresholds && onWarningRef.current) {
-          for (const threshold of warningThresholds) {
-            if (prev > threshold && next <= threshold && !firedThresholdsRef.current.has(threshold)) {
-              firedThresholdsRef.current.add(threshold);
-              onWarningRef.current(next);
-            }
-          }
-        }
-        return next;
+        return next <= 0 ? 0 : next;
+      });
+    } else {
+      setTimeMs((prev) => prev + 1000);
+    }
+  }, [mode]);
+
+  // Stop the interval and fire callbacks when countdown reaches zero
+  useEffect(() => {
+    if (mode === "countdown" && timeMs <= 0 && isRunning) {
+      setIsRunning(false);
+      onCompleteRef.current?.();
+    }
+  }, [timeMs, isRunning, mode]);
+
+  // Fire warning callbacks when thresholds are crossed
+  useEffect(() => {
+    if (mode !== "countdown" || !warningThresholds || !onWarningRef.current) return;
+    for (const threshold of warningThresholds) {
+      if (timeMs <= threshold && !firedThresholdsRef.current.has(threshold)) {
+        firedThresholdsRef.current.add(threshold);
+        onWarningRef.current(timeMs);
       }
-      return prev + 1000;
-    });
-  }, [mode, warningThresholds]);
+    }
+  }, [timeMs, mode, warningThresholds]);
 
   useEffect(() => {
     if (isRunning) {
