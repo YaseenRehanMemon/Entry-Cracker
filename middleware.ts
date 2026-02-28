@@ -38,6 +38,19 @@ function checkRateLimit(ip: string, endpoint: string, limit: number): boolean {
   return true;
 }
 
+/*
+ * Route protection truth table:
+ * ┌──────────────────────────────────┬───────────┬─────┬──────┐
+ * │ Route                            │ RateLimit │ JWT │ CSRF │
+ * ├──────────────────────────────────┼───────────┼─────┼──────┤
+ * │ /api/health                      │     -     │  -  │  -   │
+ * │ /api/auth/* (NextAuth-managed)   │  login ✓  │  -  │  -   │
+ * │ /api/auth/register (custom)      │     ✓     │  -  │  ✓   │
+ * │ /api/admin/*                     │     -     │ ✓+A │  ✓   │
+ * │ /api/* (all other)               │     -     │  ✓  │  ✓   │
+ * └──────────────────────────────────┴───────────┴─────┴──────┘
+ *  ✓+A = JWT required + ADMIN role check
+ */
 export async function middleware(request: NextRequest) {
   const { method, nextUrl } = request;
   const pathname = nextUrl.pathname;
@@ -93,7 +106,9 @@ export async function middleware(request: NextRequest) {
   // --- CSRF protection for mutation requests ---
   const isMutation = ["POST", "PUT", "PATCH", "DELETE"].includes(method);
 
-  if (isMutation && !(pathname.startsWith("/api/auth/") && pathname !== "/api/auth/register")) {
+  const needsCsrf = isMutation && (!pathname.startsWith("/api/auth/") || pathname === "/api/auth/register");
+
+  if (needsCsrf) {
     const origin = request.headers.get("origin");
     const referer = request.headers.get("referer");
     const appOrigin = process.env.NEXTAUTH_URL;

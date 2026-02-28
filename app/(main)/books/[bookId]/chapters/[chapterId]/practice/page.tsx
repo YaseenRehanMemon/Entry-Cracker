@@ -49,6 +49,7 @@ export default function PracticePage() {
   const [bookName, setBookName] = useState("");
   const prefetchedRef = useRef<Set<number>>(new Set());
   const retryCountRef = useRef<Map<number, number>>(new Map());
+  const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [retryTick, setRetryTick] = useState(0);
 
   // Resume flow state
@@ -154,12 +155,19 @@ export default function PracticePage() {
           const retries = retryCountRef.current.get(nextPage) || 0;
           if (retries < 3) {
             retryCountRef.current.set(nextPage, retries + 1);
-            setTimeout(() => {
+            retryTimerRef.current = setTimeout(() => {
               setRetryTick((t) => t + 1);
             }, 1000 * Math.pow(2, retries)); // 1s, 2s, 4s
           }
         });
     }
+
+    return () => {
+      if (retryTimerRef.current) {
+        clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [practice.currentIndex, totalPages, retryTick]);
 
