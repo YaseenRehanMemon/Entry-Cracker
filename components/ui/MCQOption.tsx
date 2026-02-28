@@ -35,8 +35,8 @@ export default function MCQOption({
         "disabled:cursor-default",
         state === "default" && !disabled && "bg-[var(--color-option-default)] border-border-default hover:bg-[var(--color-option-default-hover)] hover:border-border-strong",
         state === "selected" && "bg-[var(--color-option-selected)] border-[var(--color-option-selected-border)]",
-        (state === "correct" || isCorrectShown) && "bg-[var(--color-option-correct)] border-[var(--color-option-correct-border)] text-white",
-        state === "wrong" && "bg-[var(--color-option-wrong)] border-[var(--color-option-wrong-border)] text-white",
+        (state === "correct" || isCorrectShown) && "bg-[var(--color-option-correct)] border-[var(--color-option-correct-border)] text-[var(--color-option-correct-border)] dark:text-white",
+        state === "wrong" && "bg-[var(--color-option-wrong)] border-[var(--color-option-wrong-border)] text-[var(--color-option-wrong-border)] dark:text-white",
         state === "disabled" && "bg-[var(--color-option-default)] border-border-default opacity-50",
       )}
     >
@@ -48,8 +48,10 @@ export default function MCQOption({
               state === "default" || state === "disabled",
             "border-[var(--color-option-selected-border)] text-[var(--color-option-selected-border)] bg-[var(--color-option-selected)]":
               state === "selected",
-            "border-white/30 text-white bg-white/20":
-              state === "correct" || isCorrectShown || state === "wrong",
+            "border-[var(--color-option-correct-border)]/40 text-[var(--color-option-correct-border)] bg-[var(--color-option-correct-border)]/10 dark:border-white/30 dark:text-white dark:bg-white/20":
+              (state === "correct" || isCorrectShown),
+            "border-[var(--color-option-wrong-border)]/40 text-[var(--color-option-wrong-border)] bg-[var(--color-option-wrong-border)]/10 dark:border-white/30 dark:text-white dark:bg-white/20":
+              state === "wrong",
           }
         )}
       >
@@ -63,7 +65,11 @@ export default function MCQOption({
       </span>
       <span className={cn(
         "text-body flex-1",
-        (state === "correct" || state === "wrong" || isCorrectShown) ? "text-white" : "text-text-primary"
+        (state === "correct" || isCorrectShown)
+          ? "text-[var(--color-option-correct-border)] dark:text-white"
+          : state === "wrong"
+          ? "text-[var(--color-option-wrong-border)] dark:text-white"
+          : "text-text-primary"
       )}>
         <MathText text={text} />
       </span>

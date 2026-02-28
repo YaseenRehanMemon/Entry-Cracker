@@ -1,11 +1,13 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS, APP_NAME } from "@/lib/constants";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import useFocusTrap from "@/hooks/useFocusTrap";
 import { LogOut, Sun, Moon, Shield, X } from "lucide-react";
 
 interface SidebarProps {
@@ -14,6 +16,8 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
+  const panelRef = useRef<HTMLElement>(null);
+  useFocusTrap(panelRef, open);
   const pathname = usePathname();
   const { data: session } = useSession();
   const { resolved, setTheme } = useTheme();
@@ -32,6 +36,10 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
 
       {/* Panel */}
       <aside
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
         className={cn(
           "fixed left-0 top-0 h-screen w-72 z-50 flex flex-col bg-surface-secondary border-r border-border-default transition-transform duration-300",
           open ? "translate-x-0" : "-translate-x-full"

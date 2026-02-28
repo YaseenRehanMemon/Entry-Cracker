@@ -6,14 +6,19 @@ interface UseTimerOptions {
   mode: "stopwatch" | "countdown";
   initialMs?: number;
   onComplete?: () => void;
+  onWarning?: (remainingMs: number) => void;
+  warningThresholds?: number[];
 }
 
-export default function useTimer({ mode, initialMs = 0, onComplete }: UseTimerOptions) {
+export default function useTimer({ mode, initialMs = 0, onComplete, onWarning, warningThresholds }: UseTimerOptions) {
   const [timeMs, setTimeMs] = useState(initialMs);
   const [isRunning, setIsRunning] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
+  const onWarningRef = useRef(onWarning);
+  onWarningRef.current = onWarning;
+  const firedThresholdsRef = useRef<Set<number>>(new Set());
 
   const tick = useCallback(() => {
     setTimeMs((prev) => {
@@ -24,11 +29,19 @@ export default function useTimer({ mode, initialMs = 0, onComplete }: UseTimerOp
           onCompleteRef.current?.();
           return 0;
         }
+        if (warningThresholds && onWarningRef.current) {
+          for (const threshold of warningThresholds) {
+            if (prev > threshold && next <= threshold && !firedThresholdsRef.current.has(threshold)) {
+              firedThresholdsRef.current.add(threshold);
+              onWarningRef.current(next);
+            }
+          }
+        }
         return next;
       }
       return prev + 100;
     });
-  }, [mode]);
+  }, [mode, warningThresholds]);
 
   useEffect(() => {
     if (isRunning) {
@@ -44,6 +57,7 @@ export default function useTimer({ mode, initialMs = 0, onComplete }: UseTimerOp
   const reset = useCallback((ms?: number) => {
     setIsRunning(false);
     setTimeMs(ms ?? initialMs);
+    firedThresholdsRef.current = new Set();
   }, [initialMs]);
 
   return { timeMs, isRunning, start, pause, reset };

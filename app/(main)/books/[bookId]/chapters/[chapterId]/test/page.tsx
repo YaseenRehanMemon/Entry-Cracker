@@ -22,14 +22,40 @@ export default function TestPage() {
 
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [showPalette, setShowPalette] = useState(false);
+  const [warningMessage, setWarningMessage] = useState<string | null>(null);
+  const [showTimesUp, setShowTimesUp] = useState(false);
 
   const test = useTestMode();
 
   const timer = useTimer({
     mode: "countdown",
     initialMs: test.timeLimitMs || TEST_TIME_LIMIT_MS,
-    onComplete: () => test.submitTest(),
+    warningThresholds: [300_000, 60_000, 30_000],
+    onWarning: (remainingMs) => {
+      if (remainingMs <= 30_000) {
+        setWarningMessage("30 seconds remaining!");
+      } else if (remainingMs <= 60_000) {
+        setWarningMessage("1 minute remaining!");
+      } else if (remainingMs <= 300_000) {
+        setWarningMessage("5 minutes remaining!");
+      }
+      setTimeout(() => setWarningMessage(null), 4000);
+    },
+    onComplete: () => {
+      setShowTimesUp(true);
+    },
   });
+
+  // Auto-submit after "Time's up" interstitial
+  useEffect(() => {
+    if (!showTimesUp) return;
+    const id = setTimeout(() => {
+      setShowTimesUp(false);
+      test.submitTest();
+    }, 3000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showTimesUp]);
 
   // Start test
   useEffect(() => {
@@ -167,6 +193,24 @@ export default function TestPage() {
 
   return (
     <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      {/* Timer warning toast */}
+      {warningMessage && (
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-[70] bg-warning text-white px-4 py-2 rounded-lg shadow-lg text-body-sm font-medium animate-slide-down">
+          {warningMessage}
+        </div>
+      )}
+
+      {/* Time's up interstitial */}
+      {showTimesUp && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70">
+          <div className="text-center space-y-3">
+            <div className="text-display text-white">Time&apos;s Up!</div>
+            <p className="text-body text-white/70">Submitting your test...</p>
+            <div className="w-8 h-8 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto" />
+          </div>
+        </div>
+      )}
+
       {/* Sticky header */}
       <div className="sticky top-0 z-10 bg-surface-primary/95 backdrop-blur-sm border-b border-border-default">
         <div className="max-w-[1120px] mx-auto px-5 lg:px-8 flex items-center justify-between h-14">

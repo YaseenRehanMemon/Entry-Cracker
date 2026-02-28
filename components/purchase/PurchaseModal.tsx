@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button";
 import { BANK_DETAILS } from "@/lib/constants";
 import { X, Copy, Check, Upload, ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import useFocusTrap from "@/hooks/useFocusTrap";
 
 type Step = "confirm" | "bank" | "upload" | "success";
 
@@ -32,6 +33,8 @@ export default function PurchaseModal({
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(modalRef, open);
 
   if (!open) return null;
 
@@ -99,7 +102,13 @@ export default function PurchaseModal({
       <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
 
       {/* Modal */}
-      <div className="relative w-full max-w-md bg-surface-primary border border-border-default rounded-lg shadow-lg">
+      <div
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Purchase"
+        className="relative w-full max-w-md bg-surface-primary border border-border-default rounded-lg shadow-lg"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border-default">
           <h2 className="text-h3 text-text-primary">
