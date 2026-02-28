@@ -43,13 +43,48 @@ export async function GET(
 
     const isPractice = mode === "practice";
 
+    if (isPractice) {
+      const page = parseInt(searchParams.get("page") || "1");
+      const pageSize = parseInt(searchParams.get("pageSize") || "20");
+      const skip = (page - 1) * pageSize;
+
+      const [totalQuestions, questions] = await Promise.all([
+        prisma.question.count({ where: { chapterId } }),
+        prisma.question.findMany({
+          where: { chapterId },
+          include: {
+            options: {
+              select: { id: true, key: true, text: true, isCorrect: true },
+            },
+            tags: { include: { tag: { select: { name: true } } } },
+            examHistory: { select: { examName: true, year: true, session: true } },
+          },
+          orderBy: { sourceId: "asc" },
+          skip,
+          take: pageSize,
+        }),
+      ]);
+
+      const totalPages = Math.ceil(totalQuestions / pageSize);
+
+      return NextResponse.json({
+        questions,
+        pagination: {
+          page,
+          pageSize,
+          totalQuestions,
+          totalPages,
+          hasNext: page < totalPages,
+        },
+      });
+    }
+
+    // Test mode: no pagination, shuffle and limit
     let questions = await prisma.question.findMany({
       where: { chapterId },
       include: {
         options: {
-          select: isPractice
-            ? { id: true, key: true, text: true, isCorrect: true }
-            : { id: true, key: true, text: true },
+          select: { id: true, key: true, text: true },
         },
         tags: { include: { tag: { select: { name: true } } } },
         examHistory: { select: { examName: true, year: true, session: true } },
@@ -57,10 +92,8 @@ export async function GET(
       orderBy: { sourceId: "asc" },
     });
 
-    if (mode === "test") {
-      questions = questions.sort(() => Math.random() - 0.5);
-      if (limit > 0) questions = questions.slice(0, limit);
-    }
+    questions = questions.sort(() => Math.random() - 0.5);
+    if (limit > 0) questions = questions.slice(0, limit);
 
     return NextResponse.json({ questions });
   } catch {

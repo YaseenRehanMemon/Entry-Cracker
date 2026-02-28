@@ -75,7 +75,7 @@ export async function getUserAccessibleBookIds(
 ): Promise<Set<string>> {
   if (role === "ADMIN") {
     const allBooks = await prisma.book.findMany({ select: { id: true } });
-    return new Set(allBooks.map((b) => b.id));
+    return new Set(allBooks.map((b: { id: string }) => b.id));
   }
 
   const now = new Date();

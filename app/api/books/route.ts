@@ -21,7 +21,7 @@ export async function GET() {
   });
 
   return NextResponse.json({
-    books: books.map((b) => ({
+    books: books.map((b: (typeof books)[number]) => ({
       id: b.id,
       name: b.name,
       slug: b.slug,

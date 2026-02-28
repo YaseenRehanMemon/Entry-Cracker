@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import usePracticeMode from "@/hooks/usePracticeMode";
 import useTimer from "@/hooks/useTimer";
@@ -31,27 +31,41 @@ export default function PracticePage() {
   const bookId = params.bookId as string;
   const chapterId = params.chapterId as string;
 
+  const PAGE_SIZE = 20;
+
   const [questions, setQuestions] = useState<QuestionWithOptions[]>([]);
+  const [totalQuestions, setTotalQuestions] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [chapterName, setChapterName] = useState("");
+  const prefetchedRef = useRef<Set<number>>(new Set());
 
   const timer = useTimer({ mode: "stopwatch" });
+
+  async function fetchPage(pageNum: number) {
+    const res = await fetch(
+      `/api/chapters/${chapterId}/questions?mode=practice&page=${pageNum}&pageSize=${PAGE_SIZE}`
+    );
+    if (!res.ok) throw new Error("Failed to load");
+    return res.json();
+  }
 
   useEffect(() => {
     async function load() {
       try {
-        const [qRes, cRes] = await Promise.all([
-          fetch(`/api/chapters/${chapterId}/questions?mode=practice`),
+        const [qData, cRes] = await Promise.all([
+          fetchPage(1),
           fetch(`/api/chapters/${chapterId}`),
         ]);
 
-        if (!qRes.ok || !cRes.ok) throw new Error("Failed to load");
-
-        const qData = await qRes.json();
+        if (!cRes.ok) throw new Error("Failed to load");
         const cData = await cRes.json();
 
         setQuestions(qData.questions);
+        setTotalQuestions(qData.pagination.totalQuestions);
+        setTotalPages(qData.pagination.totalPages);
+        prefetchedRef.current.add(1);
         setChapterName(cData.chapter.name);
         timer.start();
       } catch {
@@ -64,7 +78,25 @@ export default function PracticePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterId]);
 
-  const practice = usePracticeMode(questions);
+  const practice = usePracticeMode({ questions, totalQuestions });
+
+  // Prefetch next page based on current question index
+  useEffect(() => {
+    const currentPage = Math.floor(practice.currentIndex / PAGE_SIZE) + 1;
+    const nextPage = currentPage + 1;
+
+    if (nextPage <= totalPages && !prefetchedRef.current.has(nextPage)) {
+      prefetchedRef.current.add(nextPage);
+      fetchPage(nextPage)
+        .then((data) => {
+          setQuestions((prev) => [...prev, ...data.questions]);
+        })
+        .catch(() => {
+          prefetchedRef.current.delete(nextPage);
+        });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [practice.currentIndex, totalPages]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -134,6 +166,7 @@ export default function PracticePage() {
     return (
       <ReviewScreen
         questions={questions}
+        totalQuestions={totalQuestions}
         results={practice.results}
         reviewExplanations={practice.reviewExplanations}
         stats={practice.stats}
@@ -141,6 +174,17 @@ export default function PracticePage() {
         chapterDisplayName={chapterDisplayName}
         chapterUrl={chapterUrl}
       />
+    );
+  }
+
+  // Waiting for next page to load
+  if (practice.waitingForNextPage) {
+    return (
+      <div className="dark fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+        <div className="flex items-center justify-center min-h-screen">
+          <Loader2 className="h-5 w-5 animate-spin text-accent" />
+        </div>
+      </div>
     );
   }
 
@@ -355,6 +399,7 @@ import type { QuestionResult } from "@/hooks/usePracticeMode";
 
 function ReviewScreen({
   questions,
+  totalQuestions,
   results,
   reviewExplanations,
   stats,
@@ -363,6 +408,7 @@ function ReviewScreen({
   chapterUrl,
 }: {
   questions: QuestionWithOptions[];
+  totalQuestions: number;
   results: Map<number, QuestionResult>;
   reviewExplanations: Map<number, string | null>;
   stats: { correct: number; incorrect: number; skipped: number };
@@ -373,7 +419,7 @@ function ReviewScreen({
   const router = useRouter();
 
   const attempted = stats.correct + stats.incorrect;
-  const total = questions.length;
+  const total = totalQuestions;
   const skipped = total - attempted;
   const accuracy = attempted > 0 ? Math.round((stats.correct / attempted) * 100) : 0;
   const avgTimeMs = attempted > 0 ? Math.round(totalTimeMs / attempted) : 0;

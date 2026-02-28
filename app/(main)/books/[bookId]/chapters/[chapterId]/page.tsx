@@ -34,8 +34,8 @@ export default async function ChapterDetailPage({
     select: { isCorrect: true, questionId: true },
   });
 
-  const solved = new Set(attempts.map((a) => a.questionId)).size;
-  const correct = attempts.filter((a) => a.isCorrect).length;
+  const solved = new Set(attempts.map((a: { questionId: string; isCorrect: boolean }) => a.questionId)).size;
+  const correct = attempts.filter((a: { isCorrect: boolean }) => a.isCorrect).length;
   const accuracy = attempts.length > 0 ? Math.round((correct / attempts.length) * 100) : null;
 
   // Best test score

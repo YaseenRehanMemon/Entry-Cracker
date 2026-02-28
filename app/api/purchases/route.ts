@@ -129,7 +129,7 @@ export async function GET() {
       orderBy: { createdAt: "desc" },
     });
 
-    const result = purchases.map((p) => ({
+    const result = purchases.map((p: (typeof purchases)[number]) => ({
       id: p.id,
       bookId: p.bookId,
       bundleType: p.bundleType,

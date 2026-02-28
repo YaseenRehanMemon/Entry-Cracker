@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Question not found" }, { status: 404 });
     }
 
-    const correctOpt = question.options.find((o) => o.isCorrect);
+    const correctOpt = question.options.find((o: { isCorrect: boolean; key: string }) => o.isCorrect);
     const isCorrect = correctOpt?.key === selectedOption;
 
     await prisma.userAttempt.create({

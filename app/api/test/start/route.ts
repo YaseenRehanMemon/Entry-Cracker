@@ -56,7 +56,7 @@ export async function POST(request: Request) {
         totalQuestions: questions.length,
         timeLimitMs,
         answers: {
-          create: questions.map((q, i) => ({
+          create: questions.map((q: (typeof questions)[number], i: number) => ({
             questionId: q.id,
             orderIndex: i,
           })),
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       sessionId: testSession.id,
-      questions: questions.map((q) => ({
+      questions: questions.map((q: (typeof questions)[number]) => ({
         id: q.id,
         questionText: q.questionText,
         difficulty: q.difficulty,

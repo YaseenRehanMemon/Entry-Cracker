@@ -24,8 +24,8 @@ export default async function AdminContentPage() {
     <div className="space-y-5">
       <h1 className="text-h1 text-text-primary">Content</h1>
 
-      {books.map((book) => {
-        const totalQ = book.chapters.reduce((s, c) => s + c._count.questions, 0);
+      {books.map((book: (typeof books)[number]) => {
+        const totalQ = book.chapters.reduce((s: number, c: { _count: { questions: number } }) => s + c._count.questions, 0);
         return (
           <div key={book.id}>
             <div className="flex items-center gap-2 mb-3">
@@ -34,7 +34,7 @@ export default async function AdminContentPage() {
               <Badge variant="accent">{totalQ.toLocaleString()} MCQs</Badge>
             </div>
             <div className="border border-border-default rounded-md divide-y divide-border-default overflow-hidden">
-              {book.chapters.map((ch, i) => (
+              {book.chapters.map((ch: { id: string; name: string; isFreeDemo: boolean; _count: { questions: number } }, i: number) => (
                 <div key={ch.id} className="flex items-center justify-between px-4 py-2.5">
                   <div className="flex items-center gap-2">
                     <span className="text-caption text-text-tertiary w-6">{i + 1}.</span>

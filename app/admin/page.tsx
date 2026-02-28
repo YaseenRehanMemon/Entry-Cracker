@@ -59,7 +59,7 @@ export default async function AdminDashboardPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border-default">
-              {recentUsers.map((u) => (
+              {recentUsers.map((u: (typeof recentUsers)[number]) => (
                 <tr key={u.id}>
                   <td className="px-4 py-2.5 text-body-sm text-text-primary font-medium">{u.name}</td>
                   <td className="px-4 py-2.5 text-body-sm text-text-secondary">{u.email}</td>

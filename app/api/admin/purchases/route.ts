@@ -26,7 +26,7 @@ export async function GET(request: Request) {
       ],
     });
 
-    const result = purchases.map((p) => ({
+    const result = purchases.map((p: (typeof purchases)[number]) => ({
       id: p.id,
       userId: p.userId,
       userName: p.user.name,

@@ -33,10 +33,11 @@ export async function GET() {
       }),
     ]);
 
-    const pendingBookIds = new Set(pendingPurchases.filter((p) => p.bookId).map((p) => p.bookId!));
-    const pendingBundles = new Set(pendingPurchases.filter((p) => p.bundleType).map((p) => p.bundleType!));
+    type PurchaseSelect = { bookId: string | null; bundleType: string | null };
+    const pendingBookIds = new Set((pendingPurchases as PurchaseSelect[]).filter((p) => p.bookId).map((p) => p.bookId!));
+    const pendingBundles = new Set((pendingPurchases as PurchaseSelect[]).filter((p) => p.bundleType).map((p) => p.bundleType!));
 
-    const bookList = books.map((b) => ({
+    const bookList = books.map((b: (typeof books)[number]) => ({
       id: b.id,
       name: b.name,
       price: b.price,
@@ -52,8 +53,8 @@ export async function GET() {
       price: siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices],
       owned: role === "ADMIN" || (
         bundle.examSlug
-          ? bookList.filter((b) => b.examSlug === bundle.examSlug).every((b) => b.owned)
-          : bookList.every((b) => b.owned)
+          ? bookList.filter((b: { examSlug: string; owned: boolean }) => b.examSlug === bundle.examSlug).every((b: { owned: boolean }) => b.owned)
+          : bookList.every((b: { owned: boolean }) => b.owned)
       ),
       pending: pendingBundles.has(bundle.id),
     }));

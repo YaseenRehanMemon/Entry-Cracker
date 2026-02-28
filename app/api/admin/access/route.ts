@@ -18,7 +18,7 @@ export async function GET(request: Request) {
       where: { userId },
       select: { bookId: true },
     });
-    return NextResponse.json({ accessBookIds: access.map((a) => a.bookId) });
+    return NextResponse.json({ accessBookIds: access.map((a: { bookId: string }) => a.bookId) });
   }
 
   if (bookId) {
@@ -26,7 +26,7 @@ export async function GET(request: Request) {
       where: { bookId },
       select: { userId: true },
     });
-    return NextResponse.json({ userIds: access.map((a) => a.userId) });
+    return NextResponse.json({ userIds: access.map((a: { userId: string }) => a.userId) });
   }
 
   const books = await prisma.book.findMany({

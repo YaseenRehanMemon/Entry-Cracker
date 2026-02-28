@@ -99,7 +99,7 @@ export default async function AdminStatsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border-default">
-              {topUsers.map((u, i) => (
+              {topUsers.map((u: (typeof topUsers)[number], i: number) => (
                 <tr key={u.id}>
                   <td className="px-4 py-2.5 text-body-sm text-text-tertiary">{i + 1}</td>
                   <td className="px-4 py-2.5 text-body-sm text-text-primary font-medium">{u.name}</td>

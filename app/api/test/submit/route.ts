@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     for (const answer of testSession.answers) {
       if (!answer.selectedOption) continue;
 
-      const correctOpt = answer.question.options.find((o) => o.isCorrect);
+      const correctOpt = answer.question.options.find((o: { isCorrect: boolean; key: string }) => o.isCorrect);
       const isCorrect = correctOpt?.key === answer.selectedOption;
 
       if (isCorrect) correctCount++;
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
       });
     }
 
-    const answeredCount = testSession.answers.filter((a) => a.selectedOption).length;
+    const answeredCount = testSession.answers.filter((a: { selectedOption: string | null }) => a.selectedOption).length;
     const score =
       answeredCount > 0
         ? Math.round((correctCount / testSession.totalQuestions) * 100)

@@ -34,7 +34,7 @@ export default async function LibraryPage() {
     _count: true,
   });
 
-  const attemptedQuestionIds = new Set(attempts.map((a) => a.questionId));
+  const attemptedQuestionIds = new Set(attempts.map((a: { questionId: string }) => a.questionId));
 
   // Get question-to-book mapping
   const questionBooks = await prisma.question.findMany({
@@ -67,10 +67,10 @@ export default async function LibraryPage() {
     bookAccuracyMap.set(bid, entry);
   }
 
-  const bookData = books.map((b) => {
-    const totalQuestions = b.chapters.reduce((sum, ch) => sum + ch._count.questions, 0);
+  const bookData = books.map((b: (typeof books)[number]) => {
+    const totalQuestions = b.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
     const hasAccess = isAdmin || accessibleIds.has(b.id);
-    const hasFreeDemo = b.chapters.some((ch) => ch.isFreeDemo);
+    const hasFreeDemo = b.chapters.some((ch: { isFreeDemo: boolean }) => ch.isFreeDemo);
     const attemptInfo = bookAttemptMap.get(b.id);
     const accuracyInfo = bookAccuracyMap.get(b.id);
     const accuracy = accuracyInfo && accuracyInfo.total > 0
@@ -92,7 +92,7 @@ export default async function LibraryPage() {
     };
   });
 
-  bookData.sort((a, b) => {
+  bookData.sort((a: { hasAccess: boolean; name: string }, b: { hasAccess: boolean; name: string }) => {
     if (a.hasAccess !== b.hasAccess) return a.hasAccess ? -1 : 1;
     return a.name.localeCompare(b.name);
   });

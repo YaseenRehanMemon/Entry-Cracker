@@ -56,9 +56,9 @@ export default async function BookDetailPage({
     chapterStats.set(cid, entry);
   }
 
-  const totalQuestions = book.chapters.reduce((sum, ch) => sum + ch._count.questions, 0);
-  const totalSolved = new Set(chapterAttempts.map((a) => a.questionId)).size;
-  const totalCorrect = chapterAttempts.filter((a) => a.isCorrect).length;
+  const totalQuestions = book.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
+  const totalSolved = new Set(chapterAttempts.map((a: { questionId: string }) => a.questionId)).size;
+  const totalCorrect = chapterAttempts.filter((a: { isCorrect: boolean }) => a.isCorrect).length;
   const overallAccuracy = chapterAttempts.length > 0
     ? Math.round((totalCorrect / chapterAttempts.length) * 100) : 0;
   const mastery = totalQuestions > 0 ? Math.round((totalSolved / totalQuestions) * 100) : 0;
@@ -120,7 +120,7 @@ export default async function BookDetailPage({
         </h2>
         <ChapterGrid
           bookId={bookId}
-          chapters={book.chapters.map((ch, i) => {
+          chapters={book.chapters.map((ch: typeof book.chapters[number], i: number) => {
             const stats = chapterStats.get(ch.id);
             const canAccess = hasBookAccessResult || ch.isFreeDemo;
             const solved = stats?.solved.size || 0;

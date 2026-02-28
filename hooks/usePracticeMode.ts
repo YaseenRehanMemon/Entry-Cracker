@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import type { QuestionWithOptions, PracticePhase } from "@/types";
 
 export interface QuestionResult {
@@ -9,6 +9,11 @@ export interface QuestionResult {
   correctOption: string;
   explanation: string | null;
   timeTakenMs: number;
+}
+
+interface UsePracticeModeOptions {
+  questions: QuestionWithOptions[];
+  totalQuestions: number;
 }
 
 interface PracticeState {
@@ -24,6 +29,7 @@ interface PracticeState {
   error: string | null;
   isComplete: boolean;
   inReview: boolean;
+  waitingForNextPage: boolean;
 }
 
 function pickExplanation(q: QuestionWithOptions): string | null {
@@ -33,7 +39,7 @@ function pickExplanation(q: QuestionWithOptions): string | null {
   return e1 || e2 || null;
 }
 
-export default function usePracticeMode(questions: QuestionWithOptions[]) {
+export default function usePracticeMode({ questions, totalQuestions }: UsePracticeModeOptions) {
   const [state, setState] = useState<PracticeState>({
     currentIndex: 0,
     phase: "answering",
@@ -47,6 +53,7 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
     error: null,
     isComplete: false,
     inReview: false,
+    waitingForNextPage: false,
   });
 
   // Track per-question results (index → result)
@@ -166,13 +173,16 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
   const nextQuestion = useCallback(() => {
     setState((s) => {
       const nextIndex = s.currentIndex + 1;
-      if (nextIndex >= questions.length) {
+      if (nextIndex >= totalQuestions) {
         buildReviewExplanations();
         return { ...s, isComplete: true };
       }
+      if (nextIndex >= questions.length) {
+        return { ...s, waitingForNextPage: true };
+      }
       return { ...s, ...restoreOrReset(nextIndex) };
     });
-  }, [questions.length, buildReviewExplanations, restoreOrReset]);
+  }, [totalQuestions, questions.length, buildReviewExplanations, restoreOrReset]);
 
   const previousQuestion = useCallback(() => {
     setState((s) => {
@@ -184,9 +194,13 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
   const skip = useCallback(() => {
     setState((s) => {
       const nextIndex = s.currentIndex + 1;
-      if (nextIndex >= questions.length) {
+      const newStats = { ...s.stats, skipped: s.stats.skipped + 1 };
+      if (nextIndex >= totalQuestions) {
         buildReviewExplanations();
-        return { ...s, isComplete: true, stats: { ...s.stats, skipped: s.stats.skipped + 1 } };
+        return { ...s, isComplete: true, stats: newStats };
+      }
+      if (nextIndex >= questions.length) {
+        return { ...s, waitingForNextPage: true, stats: newStats };
       }
       return {
         ...s,
@@ -199,15 +213,26 @@ export default function usePracticeMode(questions: QuestionWithOptions[]) {
         showExplanation: false,
         explanationLoading: false,
         error: null,
-        stats: { ...s.stats, skipped: s.stats.skipped + 1 },
+        stats: newStats,
       };
     });
-  }, [questions.length, buildReviewExplanations]);
+  }, [totalQuestions, questions.length, buildReviewExplanations]);
+
+  // Auto-advance when new questions arrive and we were waiting
+  useEffect(() => {
+    if (state.waitingForNextPage && state.currentIndex + 1 < questions.length) {
+      setState((s) => ({
+        ...s,
+        ...restoreOrReset(s.currentIndex + 1),
+        waitingForNextPage: false,
+      }));
+    }
+  }, [questions.length, state.waitingForNextPage, state.currentIndex, restoreOrReset]);
 
   return {
     ...state,
     currentQuestion,
-    totalQuestions: questions.length,
+    totalQuestions,
     results: resultsRef.current,
     reviewExplanations: reviewExplanationsRef.current,
     answerQuestion,

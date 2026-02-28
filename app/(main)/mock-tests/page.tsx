@@ -75,7 +75,7 @@ export default async function MockTestsPage() {
         <div>
           <h2 className="text-h3 text-text-primary mb-3">Recent Results</h2>
           <div className="border border-border-default rounded-md overflow-hidden divide-y divide-border-default">
-            {recentTests.map((t) => (
+            {recentTests.map((t: (typeof recentTests)[number]) => (
               <Link
                 key={t.id}
                 href={`/test/results/${t.id}`}
