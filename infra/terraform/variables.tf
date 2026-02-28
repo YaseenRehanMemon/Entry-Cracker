@@ -56,9 +56,9 @@ variable "instance_ocid" {
 # ──────────────────────────────────────────────
 
 variable "allowed_ssh_cidrs" {
-  description = "CIDR blocks allowed for SSH access (restrict to your IP for security)"
+  description = "CIDR blocks allowed for SSH access. Set in terraform.tfvars (e.g. [\"1.2.3.4/32\"]). Do NOT use 0.0.0.0/0."
   type        = list(string)
-  default     = ["0.0.0.0/0"]
+  # No default — must be explicitly set in terraform.tfvars
 }
 
 variable "project_name" {

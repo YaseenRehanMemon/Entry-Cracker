@@ -19,15 +19,17 @@ resource "oci_core_network_security_group" "app" {
 # Ingress Rules (incoming traffic)
 # ──────────────────────────────────────────────
 
-# SSH — port 22
+# SSH — port 22 (one rule per CIDR in allowed_ssh_cidrs)
 resource "oci_core_network_security_group_security_rule" "ingress_ssh" {
+  for_each = toset(var.allowed_ssh_cidrs)
+
   network_security_group_id = oci_core_network_security_group.app.id
   direction                 = "INGRESS"
   protocol                  = "6" # TCP
 
-  source      = var.allowed_ssh_cidrs[0]
+  source      = each.value
   source_type = "CIDR_BLOCK"
-  description = "SSH access"
+  description = "SSH access from ${each.value}"
 
   tcp_options {
     destination_port_range {

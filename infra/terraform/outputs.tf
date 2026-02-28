@@ -11,7 +11,7 @@ output "nsg_id" {
 output "nsg_rules_summary" {
   description = "Summary of configured security rules"
   value = {
-    ssh   = "Port 22 — ${var.allowed_ssh_cidrs[0]}"
+    ssh    = "Port 22 — ${join(", ", var.allowed_ssh_cidrs)}"
     http  = "Port 80 — 0.0.0.0/0"
     https = "Port 443 — 0.0.0.0/0"
     egress = "All outbound — 0.0.0.0/0"

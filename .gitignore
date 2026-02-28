@@ -31,6 +31,7 @@ yarn-error.log*
 # env files
 .env
 .env.*
+!.env.example
 .env*.local
 
 # vercel
@@ -48,3 +49,7 @@ infra/terraform/terraform.tfvars
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ralph orchestrator
+.reviews/
+.agent-logs/

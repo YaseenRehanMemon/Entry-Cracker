@@ -43,13 +43,13 @@ log "Installing dependencies..."
 npm ci --production=false
 
 # ──────────────────────────────────────────────
-# 3. Generate Prisma client + push schema
+# 3. Generate Prisma client + apply migrations
 # ──────────────────────────────────────────────
 log "Generating Prisma client..."
 npx prisma generate
 
-log "Pushing database schema..."
-npx prisma db push --accept-data-loss 2>/dev/null || npx prisma db push
+log "Running database migrations..."
+npx prisma migrate deploy
 
 # ──────────────────────────────────────────────
 # 4. Build Next.js (standalone mode)

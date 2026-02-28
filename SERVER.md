@@ -2,18 +2,18 @@
 
 ## Oracle Cloud Server
 
-- **IP:** 161.118.178.19
-- **OS:** Ubuntu 22.04 (aarch64) — Linux 6.8.0-1029-oracle
-- **SSH:** `ssh -i ~/assets/'oracle cloud'/oracle.key ubuntu@161.118.178.19`
+- **IP:** YOUR_SERVER_IP  (check OCI Console > Compute > Instances)
+- **OS:** Ubuntu 22.04 (aarch64)
+- **SSH:** `ssh -i ~/.ssh/your-oracle-key.pem ubuntu@YOUR_SERVER_IP`
 
 ## Stack on Server
 
 | Component    | Details                                                        |
 |-------------|----------------------------------------------------------------|
-| **Node.js** | v20.20.0                                                       |
-| **PostgreSQL** | v16.13, listening on `127.0.0.1:5432`, database: `entrycracker` |
+| **Node.js** | v20.x                                                          |
+| **PostgreSQL** | v16, listening on `127.0.0.1:5432`, database: `entrycracker` |
 | **PM2**     | Process manager, app name: `entrycracker`                      |
-| **Caddy**   | Reverse proxy on `:80` → `localhost:3000`, with gzip + security headers |
+| **Caddy**   | Reverse proxy on `:80`/`:443` -> `localhost:3000`, gzip + security headers |
 
 ## File Paths on Server
 
@@ -27,15 +27,12 @@
 | PM2 logs (error)  | `~/.pm2/logs/entrycracker-error.log`                      |
 | Caddyfile         | `/etc/caddy/Caddyfile`                                    |
 | Uploads dir       | `/home/ubuntu/entrycracker/Entry-Cracker/uploads/`        |
+| Uploads backup    | `/home/ubuntu/backups/uploads/`                           |
 
 ## Environment Variables (Production)
 
-```
-DATABASE_URL=postgresql://entrycracker:<password>@localhost:5432/entrycracker
-NEXTAUTH_SECRET=<production-secret>
-NEXTAUTH_URL=http://161.118.178.19
-NODE_ENV=production
-```
+See `.env.example` in the repo root for the full list of required variables.
+Do NOT store actual values here or in any committed file.
 
 ## Deployment Workflow
 
@@ -44,34 +41,30 @@ NODE_ENV=production
    git add . && git commit -m "..." && git push
    ```
 
-2. **Server:** SSH in, pull, build, restart
+2. **Server:** SSH in and run deploy script
    ```bash
-   ssh -i ~/assets/'oracle cloud'/oracle.key ubuntu@161.118.178.19
+   ssh -i ~/.ssh/your-oracle-key.pem ubuntu@YOUR_SERVER_IP
    cd ~/entrycracker/Entry-Cracker
-   git pull
-   npm run build
-   # Copy static files for standalone
-   cp -r .next/static .next/standalone/.next/
-   cp -r public .next/standalone/
-   pm2 restart entrycracker
+   ./infra/deploy.sh
    ```
 
 3. **Database migrations:**
    ```bash
-   # On server:
-   npx prisma db push
-   # Or locally via SSH tunnel:
-   ssh -L 5432:localhost:5432 -i ~/assets/'oracle cloud'/oracle.key ubuntu@161.118.178.19
-   npx prisma db push
+   # Create migration locally after editing schema.prisma:
+   npx prisma migrate dev --name describe_your_change
+   # Commit the migration file, then deploy — script runs migrate deploy automatically
+
+   # SSH tunnel to prod DB for local Prisma commands:
+   ssh -L 5432:localhost:5432 -i ~/.ssh/your-oracle-key.pem ubuntu@YOUR_SERVER_IP
    ```
 
 ## Local Development with Oracle DB
 
-PostgreSQL on Oracle only listens on `127.0.0.1:5432` (not externally accessible). Use SSH tunnel:
+PostgreSQL on Oracle only listens on `127.0.0.1:5432`. Use SSH tunnel:
 
 ```bash
 # Start tunnel (runs in background)
-ssh -i ~/assets/'oracle cloud'/oracle.key -f -N -L 5432:localhost:5432 ubuntu@161.118.178.19
+ssh -i ~/.ssh/your-oracle-key.pem -f -N -L 5432:localhost:5432 ubuntu@YOUR_SERVER_IP
 
 # Now local .env DATABASE_URL with localhost:5432 connects to Oracle DB
 ```

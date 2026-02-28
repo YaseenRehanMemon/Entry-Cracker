@@ -246,7 +246,8 @@ log "fail2ban configured"
 # ──────────────────────────────────────────────
 log "Setting up daily database backups..."
 mkdir -p ${BACKUP_DIR}
-chown ${APP_USER}:${APP_USER} ${BACKUP_DIR}
+mkdir -p ${BACKUP_DIR}/uploads
+chown -R ${APP_USER}:${APP_USER} ${BACKUP_DIR}
 
 # Daily backup at 3 AM, keep 14 days
 cat > /etc/cron.d/entrycracker-backup <<CRON
@@ -256,7 +257,10 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 # Daily DB backup at 3:00 AM
 0 3 * * * ${APP_USER} pg_dump -U ${DB_USER} ${DB_NAME} | gzip > ${BACKUP_DIR}/db-\$(date +\%Y\%m\%d-\%H\%M).sql.gz
 
-# Delete backups older than 14 days at 4:00 AM
+# Daily uploads backup at 3:10 AM
+10 3 * * * ${APP_USER} rsync -a --delete /home/${APP_USER}/entrycracker/Entry-Cracker/uploads/ ${BACKUP_DIR}/uploads/
+
+# Delete DB backups older than 14 days at 4:00 AM
 0 4 * * * ${APP_USER} find ${BACKUP_DIR} -name "*.sql.gz" -mtime +14 -delete
 CRON
 
@@ -278,7 +282,7 @@ DATABASE_URL="postgresql://${DB_USER}:${DB_PASS}@localhost:5432/${DB_NAME}"
 
 # ── NextAuth ──
 NEXTAUTH_SECRET="$(openssl rand -base64 32)"
-NEXTAUTH_URL="http://$(curl -s ifconfig.me)"
+NEXTAUTH_URL="https://REPLACE_WITH_YOUR_DOMAIN"
 
 # ── Node ──
 NODE_ENV=production

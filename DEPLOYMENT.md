@@ -71,8 +71,10 @@ cd infra/terraform
 # Create your config from the example
 cp terraform.tfvars.example terraform.tfvars
 
-# Edit terraform.tfvars with your actual OCIDs
+# Edit terraform.tfvars with your actual OCIDs and SSH CIDR
 # (use the values from Step 1.3)
+# IMPORTANT: Set allowed_ssh_cidrs = ["YOUR_PUBLIC_IP/32"]
+#   Find your IP at ifconfig.me. Do NOT use 0.0.0.0/0.
 nano terraform.tfvars
 
 # Initialize Terraform
@@ -111,7 +113,11 @@ sudo ~/entrycracker/infra/setup.sh
 The script automatically creates the `.env` file at `~/entrycracker/.env` with:
 - Database connection string
 - A generated NEXTAUTH_SECRET
-- Your server's public IP as NEXTAUTH_URL
+- A placeholder NEXTAUTH_URL
+
+**IMPORTANT:** After setup, edit `~/entrycracker/.env` and set:
+- `NEXTAUTH_URL` to your HTTPS domain (e.g. `https://yourdomain.com`)
+- Do NOT leave it as `https://REPLACE_WITH_YOUR_DOMAIN`
 
 ---
 
@@ -120,7 +126,7 @@ The script automatically creates the `.env` file at `~/entrycracker/.env` with:
 ```bash
 cd ~/entrycracker
 
-# Deploy (install deps, build, push schema, start PM2)
+# Deploy (install deps, build, run migrations, start PM2)
 ./infra/deploy.sh
 ```
 
@@ -234,7 +240,8 @@ pg_dump -U entrycracker entrycracker > backup.sql  # Manual backup
 ### Check backups
 
 ```bash
-ls -la ~/backups/     # Daily backups stored here
+ls -la ~/backups/              # DB backup files (.sql.gz)
+ls -la ~/backups/uploads/      # Uploads mirror (rsync'd daily)
 ```
 
 ---
