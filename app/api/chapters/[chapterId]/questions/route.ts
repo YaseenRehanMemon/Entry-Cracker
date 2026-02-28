@@ -44,8 +44,10 @@ export async function GET(
     const isPractice = mode === "practice";
 
     if (isPractice) {
-      const page = parseInt(searchParams.get("page") || "1");
-      const pageSize = parseInt(searchParams.get("pageSize") || "20");
+      const rawPage = parseInt(searchParams.get("page") || "1");
+      const rawPageSize = parseInt(searchParams.get("pageSize") || "20");
+      const page = isNaN(rawPage) || rawPage < 1 ? 1 : rawPage;
+      const pageSize = isNaN(rawPageSize) || rawPageSize < 1 ? 20 : Math.min(rawPageSize, 100);
       const skip = (page - 1) * pageSize;
 
       const [totalQuestions, questions] = await Promise.all([

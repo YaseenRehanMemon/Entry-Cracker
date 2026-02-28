@@ -40,15 +40,22 @@ export default function useTimer({ mode, initialMs = 0, onComplete, onWarning, w
   }, [timeMs, isRunning, mode]);
 
   // Fire warning callbacks when thresholds are crossed (only while running)
+  // Use prevTimeMsRef to detect actual crossing (avoids spurious fire on mount/resume)
+  const prevTimeMsRef = useRef(initialMs);
   useEffect(() => {
-    if (!isRunning || mode !== "countdown" || !warningThresholds || !onWarningRef.current) return;
+    if (!isRunning || mode !== "countdown" || !warningThresholds || !onWarningRef.current) {
+      prevTimeMsRef.current = timeMs;
+      return;
+    }
     for (const threshold of warningThresholds) {
-      if (timeMs <= threshold && !firedThresholdsRef.current.has(threshold)) {
+      // Only fire when crossing: previous was above threshold, current is at/below
+      if (prevTimeMsRef.current > threshold && timeMs <= threshold && !firedThresholdsRef.current.has(threshold)) {
         firedThresholdsRef.current.add(threshold);
         onWarningRef.current(timeMs);
       }
     }
-  }, [timeMs, isRunning, mode, warningThresholds]);
+    prevTimeMsRef.current = timeMs;
+  }, [timeMs, isRunning, mode, warningThresholds, initialMs]);
 
   useEffect(() => {
     if (isRunning) {

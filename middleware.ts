@@ -3,6 +3,7 @@ import { getToken } from "next-auth/jwt";
 
 // --- Rate limiting store (in-memory, per-worker) ---
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+let rateLimitCounter = 0;
 const AUTH_RATE_LIMIT = 10; // max requests per window
 const REGISTER_RATE_LIMIT = 5;
 const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
@@ -16,8 +17,9 @@ function checkRateLimit(ip: string, endpoint: string, limit: number): boolean {
   const key = getRateLimitKey(ip, endpoint);
   const entry = rateLimitStore.get(key);
 
-  // Prune expired entries periodically (every 100th call)
-  if (Math.random() < 0.01) {
+  // Prune expired entries deterministically every 100 calls
+  rateLimitCounter++;
+  if (rateLimitCounter % 100 === 0) {
     for (const [k, v] of rateLimitStore) {
       if (v.resetAt < now) rateLimitStore.delete(k);
     }
@@ -40,23 +42,18 @@ export async function middleware(request: NextRequest) {
   const { method, nextUrl } = request;
   const pathname = nextUrl.pathname;
 
-  // --- Skip auth routes and health ---
-  if (pathname.startsWith("/api/auth") || pathname === "/api/health") {
-    // Rate limiting on auth endpoints (POST only)
+  // --- Skip NextAuth-managed auth routes and health ---
+  // /api/auth/register is a custom route — keep it for CSRF check below
+  if (pathname === "/api/health") {
+    return NextResponse.next();
+  }
+
+  if (pathname.startsWith("/api/auth/") && pathname !== "/api/auth/register") {
+    // Rate limiting on login (POST only)
     if (method === "POST") {
       const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-
       if (pathname === "/api/auth/callback/credentials") {
         if (!checkRateLimit(ip, "auth-login", AUTH_RATE_LIMIT)) {
-          return NextResponse.json(
-            { error: "Too many requests" },
-            { status: 429, headers: { "Retry-After": "60" } }
-          );
-        }
-      }
-
-      if (pathname === "/api/auth/register") {
-        if (!checkRateLimit(ip, "auth-register", REGISTER_RATE_LIMIT)) {
           return NextResponse.json(
             { error: "Too many requests" },
             { status: 429, headers: { "Retry-After": "60" } }
@@ -67,8 +64,19 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // --- JWT authentication for API routes ---
-  if (pathname.startsWith("/api/")) {
+  // Rate limit /api/auth/register separately (still subject to CSRF below)
+  if (pathname === "/api/auth/register" && method === "POST") {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    if (!checkRateLimit(ip, "auth-register", REGISTER_RATE_LIMIT)) {
+      return NextResponse.json(
+        { error: "Too many requests" },
+        { status: 429, headers: { "Retry-After": "60" } }
+      );
+    }
+  }
+
+  // --- JWT authentication for API routes (skip auth routes) ---
+  if (pathname.startsWith("/api/") && !pathname.startsWith("/api/auth/")) {
     const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
 
     if (!token) {
@@ -85,12 +93,16 @@ export async function middleware(request: NextRequest) {
   // --- CSRF protection for mutation requests ---
   const isMutation = ["POST", "PUT", "PATCH", "DELETE"].includes(method);
 
-  if (isMutation && !pathname.startsWith("/api/auth/")) {
+  if (isMutation && !(pathname.startsWith("/api/auth/") && pathname !== "/api/auth/register")) {
     const origin = request.headers.get("origin");
     const referer = request.headers.get("referer");
     const appOrigin = process.env.NEXTAUTH_URL;
 
     if (!appOrigin) {
+      if (process.env.NODE_ENV === "production") {
+        console.error("CSRF: NEXTAUTH_URL not set in production — blocking mutation");
+        return new NextResponse("Server configuration error", { status: 500 });
+      }
       return NextResponse.next();
     }
 

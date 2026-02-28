@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import SessionProvider from "@/components/providers/SessionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   title: "EntryCracker — Crack Every Entry Test",
   description:
     "Practice 8,000+ MCQs from top entry test books with instant feedback, detailed explanations, and real exam simulation.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

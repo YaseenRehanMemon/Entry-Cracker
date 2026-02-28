@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     // Verify chapter exists and user has access to the book
     const chapter = await prisma.chapter.findUnique({
       where: { id: chapterId },
-      select: { id: true, bookId: true },
+      select: { id: true, bookId: true, isFreeDemo: true },
     });
 
     if (!chapter) {
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     const userRole = (session.user as { role?: string }).role || "USER";
-    const canAccess = await hasBookAccess(session.user.id, userRole, chapter.bookId);
+    const canAccess = chapter.isFreeDemo || await hasBookAccess(session.user.id, userRole, chapter.bookId);
     if (!canAccess) {
       return NextResponse.json({ error: "Access denied" }, { status: 403 });
     }

@@ -1,10 +1,12 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { ADMIN_NAV_LINKS, APP_NAME } from "@/lib/constants";
 import { ArrowLeft, X } from "lucide-react";
+import useFocusTrap from "@/hooks/useFocusTrap";
 
 interface AdminSidebarProps {
   open?: boolean;
@@ -13,6 +15,8 @@ interface AdminSidebarProps {
 
 export default function AdminSidebar({ open = false, onClose }: AdminSidebarProps) {
   const pathname = usePathname();
+  const drawerRef = useRef<HTMLElement>(null);
+  useFocusTrap(drawerRef, open);
 
   const navContent = (
     <>
@@ -26,6 +30,7 @@ export default function AdminSidebar({ open = false, onClose }: AdminSidebarProp
         {onClose && (
           <button
             onClick={onClose}
+            aria-label="Close navigation"
             className="lg:hidden h-9 w-9 flex items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
@@ -75,6 +80,8 @@ export default function AdminSidebar({ open = false, onClose }: AdminSidebarProp
     <>
       {/* Mobile backdrop */}
       <div
+        role="presentation"
+        aria-hidden="true"
         className={cn(
           "lg:hidden fixed inset-0 z-40 bg-black/40 transition-opacity duration-300",
           open ? "opacity-100" : "opacity-0 pointer-events-none"
@@ -89,6 +96,11 @@ export default function AdminSidebar({ open = false, onClose }: AdminSidebarProp
 
       {/* Mobile drawer — slides in from left */}
       <aside
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Admin navigation"
+        aria-hidden={!open}
         className={cn(
           "lg:hidden fixed left-0 top-0 h-screen w-72 z-50 flex flex-col bg-surface-secondary border-r border-border-default transition-transform duration-300",
           open ? "translate-x-0" : "-translate-x-full"

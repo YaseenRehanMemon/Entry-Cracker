@@ -1,0 +1,6 @@
+# Copy this file to backend.hcl and fill in your OCI namespace.
+# Usage: terraform init -backend-config="backend.hcl"
+#
+# Find your namespace in OCI Console → Tenancy Details → Object Storage Namespace
+
+endpoints = { s3 = "https://YOUR_NAMESPACE.compat.objectstorage.me-jeddah-1.oraclecloud.com" }

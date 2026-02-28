@@ -1,11 +1,14 @@
 terraform {
   required_version = ">= 1.5.0"
 
+  # Backend endpoint requires OCI namespace. Since backend blocks don't support
+  # variables, provide it via partial config at init time:
+  #   terraform init -backend-config="backend.hcl"
+  # See backend.hcl.example for the required format.
   backend "s3" {
     bucket                      = "entrycracker-tfstate"
     key                         = "terraform.tfstate"
     region                      = "me-jeddah-1"
-    endpoints                   = { s3 = "https://<namespace>.compat.objectstorage.me-jeddah-1.oraclecloud.com" }
     skip_credentials_validation = true
     skip_metadata_api_check     = true
     skip_region_validation      = true

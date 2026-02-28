@@ -43,13 +43,10 @@ log "Installing dependencies..."
 npm ci --production=false
 
 # ──────────────────────────────────────────────
-# 3. Generate Prisma client + apply migrations
+# 3. Generate Prisma client
 # ──────────────────────────────────────────────
 log "Generating Prisma client..."
 npx prisma generate
-
-log "Running database migrations..."
-npx prisma migrate deploy
 
 # ──────────────────────────────────────────────
 # 4. Build Next.js (standalone mode)
@@ -58,19 +55,29 @@ log "Building Next.js..."
 npm run build
 
 # ──────────────────────────────────────────────
-# 5. Copy static files to standalone build
+# 5. Apply migrations (after build to avoid schema/code mismatch)
+# ──────────────────────────────────────────────
+if [ -d "prisma/migrations" ]; then
+  log "Running database migrations..."
+  npx prisma migrate deploy
+else
+  warn "No prisma/migrations directory found — skipping migrate deploy"
+fi
+
+# ──────────────────────────────────────────────
+# 6. Copy static files to standalone build
 # ──────────────────────────────────────────────
 log "Copying static assets to standalone..."
 cp -r .next/static .next/standalone/.next/static 2>/dev/null || true
 cp -r public .next/standalone/public 2>/dev/null || true
 
 # ──────────────────────────────────────────────
-# 6. Copy .env to standalone
+# 7. Copy .env to standalone
 # ──────────────────────────────────────────────
 cp .env .next/standalone/.env 2>/dev/null || true
 
 # ──────────────────────────────────────────────
-# 7. Restart with PM2
+# 8. Restart with PM2
 # ──────────────────────────────────────────────
 log "Restarting app with PM2..."
 
@@ -86,7 +93,7 @@ pm2 start .next/standalone/server.js \
 pm2 save
 
 # ──────────────────────────────────────────────
-# 8. Verify
+# 9. Verify
 # ──────────────────────────────────────────────
 sleep 3
 if curl -sf http://localhost:3000/api/health > /dev/null 2>&1; then

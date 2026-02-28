@@ -87,7 +87,7 @@ export default async function DashboardPage() {
     ]);
 
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
-  const uniqueChapters = Number(uniqueChaptersResult[0].count);
+  const uniqueChapters = Number(uniqueChaptersResult[0]?.count ?? 0);
 
   const weakChapters = weakChaptersRaw.map((ch) => ({
     name: ch.name,

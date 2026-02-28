@@ -48,6 +48,8 @@ export default function PracticePage() {
   const [chapterName, setChapterName] = useState("");
   const [bookName, setBookName] = useState("");
   const prefetchedRef = useRef<Set<number>>(new Set());
+  const retryCountRef = useRef<Map<number, number>>(new Map());
+  const [retryTick, setRetryTick] = useState(0);
 
   // Resume flow state
   const [resumeDecision, setResumeDecision] = useState<"pending" | "prompt" | "resume" | "fresh">("pending");
@@ -135,7 +137,7 @@ export default function PracticePage() {
   timerMsRef.current = timer.timeMs;
   practice.updateElapsedMs(timer.timeMs);
 
-  // Prefetch next page based on current question index
+  // Prefetch next page based on current question index (with retry on failure)
   useEffect(() => {
     const currentPage = Math.floor(practice.currentIndex / PAGE_SIZE) + 1;
     const nextPage = currentPage + 1;
@@ -145,13 +147,21 @@ export default function PracticePage() {
       fetchPage(nextPage)
         .then((data) => {
           setQuestions((prev) => [...prev, ...data.questions]);
+          retryCountRef.current.delete(nextPage);
         })
         .catch(() => {
           prefetchedRef.current.delete(nextPage);
+          const retries = retryCountRef.current.get(nextPage) || 0;
+          if (retries < 3) {
+            retryCountRef.current.set(nextPage, retries + 1);
+            setTimeout(() => {
+              setRetryTick((t) => t + 1);
+            }, 1000 * Math.pow(2, retries)); // 1s, 2s, 4s
+          }
         });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [practice.currentIndex, totalPages]);
+  }, [practice.currentIndex, totalPages, retryTick]);
 
   // On restore from a high currentIndex, fetch all needed pages
   const hasRestoredPages = useRef(false);
@@ -283,19 +293,8 @@ export default function PracticePage() {
     );
   }
 
-  // Waiting for next page to load
-  if (practice.waitingForNextPage) {
-    return (
-      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
-        <div className="flex items-center justify-center min-h-screen">
-          <Loader2 className="h-5 w-5 animate-spin text-accent" />
-        </div>
-      </div>
-    );
-  }
-
   const q = practice.currentQuestion;
-  if (!q) return null;
+  if (!q && !practice.waitingForNextPage) return null;
 
   const getOptionState = (optKey: string) => {
     if (practice.phase === "revealed") {
@@ -355,6 +354,13 @@ export default function PracticePage() {
 
       {/* Content */}
       <div className="max-w-[680px] mx-auto px-5 lg:px-8 py-6">
+        {practice.waitingForNextPage ? (
+          <div className="flex items-center justify-center py-20">
+            <Loader2 className="h-5 w-5 animate-spin text-accent" />
+            <span className="ml-2 text-body-sm text-text-secondary">Loading more questions...</span>
+          </div>
+        ) : q ? (
+        <>
         <div className="animate-question-enter" key={practice.currentIndex}>
           {/* Tags above question */}
           {q.tags && q.tags.filter((t) => t.tag).length > 0 && (
@@ -494,6 +500,8 @@ export default function PracticePage() {
             </Button>
           )}
         </div>
+        </>
+        ) : null}
       </div>
     </div>
   );
@@ -604,6 +612,11 @@ function ReviewScreen({
         {/* Question Review */}
         <div>
           <h2 className="text-h2 text-text-primary mb-4">Question Review</h2>
+          {questions.length < totalQuestions && (
+            <p className="text-body-sm text-text-secondary text-center mb-4">
+              Showing {questions.length} of {totalQuestions} questions (session ended early)
+            </p>
+          )}
           <div className="space-y-4">
             {questions.map((q, i) => (
               <QuestionReviewCard

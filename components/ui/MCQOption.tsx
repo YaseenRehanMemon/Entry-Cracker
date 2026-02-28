@@ -48,9 +48,9 @@ export default function MCQOption({
               state === "default" || state === "disabled",
             "border-[var(--color-option-selected-border)] text-[var(--color-option-selected-border)] bg-[var(--color-option-selected)]":
               state === "selected",
-            "border-[var(--color-option-correct-border)]/40 text-[var(--color-option-correct-border)] bg-[var(--color-option-correct-border)]/10 dark:border-white/30 dark:text-white dark:bg-white/20":
+            "border-[color-mix(in_srgb,var(--color-option-correct-border)_40%,transparent)] text-[var(--color-option-correct-border)] bg-[color-mix(in_srgb,var(--color-option-correct-border)_10%,transparent)] dark:border-white/30 dark:text-white dark:bg-white/20":
               (state === "correct" || isCorrectShown),
-            "border-[var(--color-option-wrong-border)]/40 text-[var(--color-option-wrong-border)] bg-[var(--color-option-wrong-border)]/10 dark:border-white/30 dark:text-white dark:bg-white/20":
+            "border-[color-mix(in_srgb,var(--color-option-wrong-border)_40%,transparent)] text-[var(--color-option-wrong-border)] bg-[color-mix(in_srgb,var(--color-option-wrong-border)_10%,transparent)] dark:border-white/30 dark:text-white dark:bg-white/20":
               state === "wrong",
           }
         )}
