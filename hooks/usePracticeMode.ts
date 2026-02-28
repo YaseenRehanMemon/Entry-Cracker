@@ -121,6 +121,43 @@ export default function usePracticeMode({
   // Elapsed time ref for session persistence
   const elapsedMsRef = useRef(initialElapsedMs);
 
+  // Reset state when initialSession changes (user clicks Resume after hook already mounted)
+  const prevSessionRef = useRef(initialSession);
+  useEffect(() => {
+    if (initialSession === prevSessionRef.current) return;
+    prevSessionRef.current = initialSession;
+    if (initialSession && !initialSession.isComplete) {
+      setState({
+        currentIndex: initialSession.currentIndex,
+        phase: "answering",
+        selectedOption: null,
+        isCorrect: null,
+        correctOption: null,
+        explanation: null,
+        showExplanation: false,
+        explanationLoading: false,
+        stats: initialSession.stats,
+        error: null,
+        isComplete: false,
+        inReview: false,
+        waitingForNextPage: false,
+      });
+      resultsRef.current = new Map(
+        initialSession.results.map(([idx, r]: [number, PersistedQuestionResult]) => [
+          idx,
+          {
+            selectedOption: r.selectedOption,
+            isCorrect: r.isCorrect,
+            correctOption: r.correctOption,
+            explanation: r.explanation,
+            timeTakenMs: r.timeTakenMs,
+          },
+        ])
+      );
+      elapsedMsRef.current = initialElapsedMs;
+    }
+  }, [initialSession, initialElapsedMs]);
+
   const currentQuestion = questions[state.currentIndex] || null;
 
   // --- Session persistence ---

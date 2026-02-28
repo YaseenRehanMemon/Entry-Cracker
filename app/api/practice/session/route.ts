@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { practiceSessionSchema } from "@/lib/validations";
+import { hasBookAccess } from "@/lib/access";
 
 export async function POST(request: Request) {
   try {
@@ -23,14 +24,20 @@ export async function POST(request: Request) {
 
     const { chapterId, currentIndex, totalQuestions, correctCount, incorrectCount, skippedCount, elapsedMs, isComplete } = parsed.data;
 
-    // Verify chapter exists
+    // Verify chapter exists and user has access to the book
     const chapter = await prisma.chapter.findUnique({
       where: { id: chapterId },
-      select: { id: true },
+      select: { id: true, bookId: true },
     });
 
     if (!chapter) {
       return NextResponse.json({ error: "Chapter not found" }, { status: 404 });
+    }
+
+    const userRole = (session.user as { role?: string }).role || "USER";
+    const canAccess = await hasBookAccess(session.user.id, userRole, chapter.bookId);
+    if (!canAccess) {
+      return NextResponse.json({ error: "Access denied" }, { status: 403 });
     }
 
     await prisma.practiceSession.upsert({

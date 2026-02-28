@@ -65,6 +65,8 @@ export default function PracticePage() {
   }, [chapterId]);
 
   useEffect(() => {
+    // Wait for userId to resolve before loading to avoid double-fetch
+    if (!userId) return;
     async function load() {
       try {
         const [qData, cRes] = await Promise.all([
@@ -83,14 +85,10 @@ export default function PracticePage() {
         setBookName(cData.chapter.book?.name || "");
 
         // Check for saved session after data loads
-        if (userId) {
-          const existing = loadSession(userId, chapterId);
-          if (existing && existing.totalQuestions === qData.pagination.totalQuestions) {
-            setSavedSession(existing);
-            setResumeDecision("prompt");
-          } else {
-            setResumeDecision("fresh");
-          }
+        const existing = loadSession(userId, chapterId);
+        if (existing && existing.totalQuestions === qData.pagination.totalQuestions) {
+          setSavedSession(existing);
+          setResumeDecision("prompt");
         } else {
           setResumeDecision("fresh");
         }
@@ -106,15 +104,9 @@ export default function PracticePage() {
 
   // Start timer once decision is made (not during prompt)
   useEffect(() => {
-    if (resumeDecision === "fresh" || resumeDecision === "resume") {
+    if (resumeDecision === "fresh") {
       timer.start();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resumeDecision]);
-
-  // Reset timer for resume with correct offset
-  useEffect(() => {
-    if (resumeDecision === "resume" && savedSession) {
+    } else if (resumeDecision === "resume" && savedSession) {
       timer.reset(savedSession.elapsedMs);
       timer.start();
     }
@@ -136,10 +128,10 @@ export default function PracticePage() {
     initialElapsedMs,
   });
 
-  // Keep elapsed time synced
-  useEffect(() => {
-    practice.updateElapsedMs(timer.timeMs);
-  }, [timer.timeMs, practice.updateElapsedMs]);
+  // Keep elapsed time synced via ref (avoids useEffect on every 100ms tick)
+  const timerMsRef = useRef(timer.timeMs);
+  timerMsRef.current = timer.timeMs;
+  practice.updateElapsedMs(timer.timeMs);
 
   // Prefetch next page based on current question index
   useEffect(() => {
