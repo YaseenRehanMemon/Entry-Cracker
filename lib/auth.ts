@@ -1,5 +1,6 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
@@ -8,6 +9,10 @@ import type { Role } from "@/types";
 
 export const authOptions: NextAuthOptions = {
   providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+    }),
     CredentialsProvider({
       name: "credentials",
       credentials: {
@@ -47,6 +52,27 @@ export const authOptions: NextAuthOptions = {
   ],
   session: { strategy: "jwt" },
   callbacks: {
+    async signIn({ user, account }) {
+      if (account?.provider === "google") {
+        if (!user.email) return false;
+        const dbUser = await prisma.user.upsert({
+          where: { email: user.email },
+          update: {
+            name: user.name || "",
+            image: user.image,
+          },
+          create: {
+            email: user.email,
+            name: user.name || "",
+            image: user.image,
+            role: "USER",
+          },
+        });
+        user.id = dbUser.id;
+        user.role = dbUser.role as Role;
+      }
+      return true;
+    },
     async jwt({ token, user }) {
       // Initial sign-in
       if (user) {

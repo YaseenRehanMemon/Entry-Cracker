@@ -30,7 +30,7 @@ function renderMath(text: string): string {
         }
       }
       // Even-indexed tokens are plain text — escape to prevent XSS
-      return escapeHtml(token);
+      return escapeHtml(token).replace(/\n/g, "<br />");
     })
     .join("");
 }

@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import MathText from "./MathTextDynamic";
-import { Check, X } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 
 type OptionState = "default" | "selected" | "correct" | "wrong" | "disabled";
 
@@ -25,54 +25,53 @@ export default function MCQOption({
 }: MCQOptionProps) {
   const isRevealed = state === "correct" || state === "wrong";
   const isCorrectShown = showCorrect && state !== "wrong" && state !== "correct";
+  const finalState = isCorrectShown ? "correct" : state;
 
   return (
     <button
       onClick={onClick}
       disabled={disabled || isRevealed}
       className={cn(
-        "w-full flex items-center gap-3.5 px-4 py-3.5 rounded-lg border transition-colors duration-150 text-left cursor-pointer",
+        "w-full flex items-start gap-3.5 px-4 py-4 rounded-xl border transition-all duration-200 text-left cursor-pointer",
         "disabled:cursor-default",
-        state === "default" && !disabled && "bg-[var(--color-option-default)] border-border-default hover:bg-[var(--color-option-default-hover)] hover:border-border-strong",
-        state === "selected" && "bg-[var(--color-option-selected)] border-[var(--color-option-selected-border)]",
-        (state === "correct" || isCorrectShown) && "bg-[var(--color-option-correct)] border-[var(--color-option-correct-border)] text-[var(--color-option-correct-border)] dark:text-white",
-        state === "wrong" && "bg-[var(--color-option-wrong)] border-[var(--color-option-wrong-border)] text-[var(--color-option-wrong-border)] dark:text-white",
-        state === "disabled" && "bg-[var(--color-option-default)] border-border-default opacity-50",
+        finalState === "default" && !disabled && "bg-surface-secondary border-border-default hover:border-border-strong hover:bg-surface-hover",
+        finalState === "selected" && "bg-accent-subtle border-accent/40 shadow-sm",
+        finalState === "correct" && "bg-success/5 border-success/30 text-success",
+        finalState === "wrong" && "bg-error/5 border-error/30 text-error",
+        finalState === "disabled" && "opacity-40 border-border-default grayscale-[0.2]",
       )}
     >
-      <span
+      <div
         className={cn(
-          "shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-caption font-semibold border",
+          "shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border mt-0.5 transition-colors",
           {
-            "border-border-strong text-text-secondary bg-surface-tertiary":
-              state === "default" || state === "disabled",
-            "border-[var(--color-option-selected-border)] text-[var(--color-option-selected-border)] bg-[var(--color-option-selected)]":
-              state === "selected",
-            "border-[color-mix(in_srgb,var(--color-option-correct-border)_40%,transparent)] text-[var(--color-option-correct-border)] bg-[color-mix(in_srgb,var(--color-option-correct-border)_10%,transparent)] dark:border-white/30 dark:text-white dark:bg-white/20":
-              (state === "correct" || isCorrectShown),
-            "border-[color-mix(in_srgb,var(--color-option-wrong-border)_40%,transparent)] text-[var(--color-option-wrong-border)] bg-[color-mix(in_srgb,var(--color-option-wrong-border)_10%,transparent)] dark:border-white/30 dark:text-white dark:bg-white/20":
-              state === "wrong",
+            "border-border-strong text-text-tertiary bg-surface-tertiary":
+              finalState === "default" || finalState === "disabled",
+            "border-accent text-accent bg-accent-subtle":
+              finalState === "selected",
+            "border-success/40 text-success bg-success/10":
+              finalState === "correct",
+            "border-error/40 text-error bg-error/10":
+              finalState === "wrong",
           }
         )}
       >
-        {state === "correct" || isCorrectShown ? (
-          <Check className="h-3.5 w-3.5" strokeWidth={3} />
-        ) : state === "wrong" ? (
-          <X className="h-3.5 w-3.5" strokeWidth={3} />
+        {finalState === "correct" ? (
+          <CheckCircle2 className="h-4 w-4" strokeWidth={2.5} />
+        ) : finalState === "wrong" ? (
+          <XCircle className="h-4 w-4" strokeWidth={2.5} />
         ) : (
           optionKey
         )}
-      </span>
-      <span className={cn(
-        "text-body flex-1",
-        (state === "correct" || isCorrectShown)
-          ? "text-[var(--color-option-correct-border)] dark:text-white"
-          : state === "wrong"
-          ? "text-[var(--color-option-wrong-border)] dark:text-white"
-          : "text-text-primary"
+      </div>
+      <div className={cn(
+        "text-body leading-relaxed flex-1 mt-0.5 transition-colors",
+        finalState === "correct" ? "text-success font-medium" : 
+        finalState === "wrong" ? "text-error font-medium" : 
+        "text-text-primary"
       )}>
         <MathText text={text} />
-      </span>
+      </div>
     </button>
   );
 }
