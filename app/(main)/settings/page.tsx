@@ -4,16 +4,18 @@ import { useState, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
-import { User, Mail, Phone, Shield, Bell, CreditCard, Check, Loader2, Clock, ExternalLink } from "lucide-react";
+import { User, Mail, Phone, Shield, Bell, CreditCard, Check, Loader2, Clock, ExternalLink, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import type { PurchaseInfo } from "@/types";
+import { resetOnboarding } from "@/lib/onboarding";
 
 const TABS = [
   { id: "profile", label: "Profile", icon: User },
   { id: "subscription", label: "Subscription", icon: CreditCard },
   { id: "security", label: "Security", icon: Shield },
   { id: "notifications", label: "Notifications", icon: Bell },
+  { id: "help", label: "Help", icon: Play },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -433,6 +435,44 @@ export default function SettingsPage() {
               </div>
               <div className="pt-2">
                 <Button onClick={saveNotifications} loading={saving}>Save Preferences</Button>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "help" && (
+            <div className="space-y-6">
+              <h2 className="text-h3 text-text-primary">Help & Support</h2>
+
+              {/* Onboarding */}
+              <div className="p-4 rounded-md bg-surface-secondary border border-border-default">
+                <h3 className="text-body font-semibold text-text-primary mb-2">Retake Onboarding Tour</h3>
+                <p className="text-body-sm text-text-secondary mb-3">
+                  Want to see the welcome tour again? Click the button below to reset and retake the onboarding.
+                </p>
+                <Button
+                  onClick={() => {
+                    resetOnboarding();
+                    window.location.href = "/dashboard";
+                  }}
+                  variant="secondary"
+                >
+                  <Play className="h-4 w-4" />
+                  Retake Tour
+                </Button>
+              </div>
+
+              {/* Contact */}
+              <div className="p-4 rounded-md bg-accent-subtle border border-accent/20">
+                <h3 className="text-body font-semibold text-text-primary mb-2">Need Help?</h3>
+                <p className="text-body-sm text-text-secondary mb-3">
+                  Have questions or facing issues? Contact our support team.
+                </p>
+                <a href="mailto:support@entrycracker.com">
+                  <Button variant="primary">
+                    <Mail className="h-4 w-4" />
+                    Contact Support
+                  </Button>
+                </a>
               </div>
             </div>
           )}

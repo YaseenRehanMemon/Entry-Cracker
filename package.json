@@ -7,7 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "npx tsx prisma/seed.ts"
+    "seed": "npx tsx prisma/seed.ts",
+    "export:books": "npx tsx scripts/export-books.ts",
+    "import:books": "npx tsx scripts/import-books.ts",
+    "update:latex": "npx tsx scripts/update-latex-fixes.ts",
+    "replace:dogar-ecat": "npx tsx scripts/replace-dogar-ecat-books.ts",
+    "import:dogar-ecat-fixed": "npx tsx scripts/import-dogar-ecat-fixed.ts"
   },
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"
@@ -17,6 +22,7 @@
     "@prisma/client": "^7.4.1",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
     "katex": "^0.16.32",
     "lucide-react": "^0.511.0",
     "next": "16.1.6",

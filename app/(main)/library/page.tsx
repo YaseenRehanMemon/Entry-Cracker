@@ -79,9 +79,17 @@ export default async function LibraryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-h1 text-text-primary">Library</h1>
-        <p className="text-body text-text-secondary mt-1">Browse your MCQ books</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-h1 text-text-primary">Library</h1>
+          <p className="text-body text-text-secondary mt-1">Browse your MCQ books</p>
+        </div>
+        <a
+          href="/library/wrong-questions"
+          className="text-body-sm font-medium text-accent hover:text-accent-hover"
+        >
+          View Wrong Questions →
+        </a>
       </div>
 
       <LibraryGrid books={bookData} />

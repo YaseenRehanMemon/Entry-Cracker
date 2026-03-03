@@ -8,25 +8,27 @@ datasource db {
 }
 
 model User {
-  id               String             @id @default(cuid())
-  name             String
-  email            String             @unique
-  hashedPassword   String
-  role             String             @default("USER")
-  isActive         Boolean            @default(true)
-  phone            String?
-  academicGoals    String[]           @default([])
-  notifyWeekly     Boolean            @default(true)
-  notifyNewBooks   Boolean            @default(true)
-  notifyReminder   Boolean            @default(true)
-  createdAt        DateTime           @default(now())
-  updatedAt        DateTime           @updatedAt
-  bookAccess       UserBookAccess[]
-  attempts         UserAttempt[]
-  testSessions     TestSession[]
-  purchases          Purchase[]
-  approvedPurchases  Purchase[]         @relation("PurchaseApprover")
-  practiceSessions   PracticeSession[]
+  id                String            @id @default(cuid())
+  name              String
+  email             String            @unique
+  hashedPassword    String
+  role              String            @default("USER")
+  isActive          Boolean           @default(true)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  academicGoals     String[]          @default([])
+  notifyNewBooks    Boolean           @default(true)
+  notifyReminder    Boolean           @default(true)
+  notifyWeekly      Boolean           @default(true)
+  phone             String?
+  dailyGoal         Int               @default(20)
+  bookmarks         Bookmark[]
+  practiceSessions  PracticeSession[]
+  approvedPurchases Purchase[]        @relation("PurchaseApprover")
+  purchases         Purchase[]
+  testSessions      TestSession[]
+  attempts          UserAttempt[]
+  bookAccess        UserBookAccess[]
 }
 
 model Exam {
@@ -41,8 +43,8 @@ model Subject {
   name   String
   slug   String
   examId String
-  exam   Exam   @relation(fields: [examId], references: [id])
   books  Book[]
+  exam   Exam   @relation(fields: [examId], references: [id])
 
   @@unique([slug, examId])
 }
@@ -53,12 +55,12 @@ model Book {
   slug        String           @unique
   description String?
   coverColor  String           @default("#1152d4")
-  price       Int              @default(0)
   subjectId   String
+  price       Int              @default(0)
   subject     Subject          @relation(fields: [subjectId], references: [id])
   chapters    Chapter[]
-  userAccess  UserBookAccess[]
   purchases   Purchase[]
+  userAccess  UserBookAccess[]
 }
 
 model Chapter {
@@ -69,9 +71,9 @@ model Chapter {
   isFreeDemo       Boolean           @default(false)
   bookId           String
   book             Book              @relation(fields: [bookId], references: [id])
+  practiceSessions PracticeSession[]
   questions        Question[]
   testSessions     TestSession[]
-  practiceSessions PracticeSession[]
 
   @@unique([slug, bookId])
   @@index([bookId])
@@ -85,12 +87,13 @@ model Question {
   explanation2 String?
   difficulty   String        @default("MEDIUM")
   chapterId    String
-  chapter      Chapter       @relation(fields: [chapterId], references: [id])
-  options      Option[]
-  tags         QuestionTag[]
+  bookmarks    Bookmark[]
   examHistory  ExamHistory[]
-  attempts     UserAttempt[]
+  options      Option[]
+  chapter      Chapter       @relation(fields: [chapterId], references: [id])
+  tags         QuestionTag[]
   testAnswers  TestAnswer[]
+  attempts     UserAttempt[]
 
   @@index([chapterId])
 }
@@ -138,8 +141,8 @@ model UserBookAccess {
   bookId    String
   grantedAt DateTime @default(now())
   grantedBy String?
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, bookId])
 }
@@ -154,27 +157,29 @@ model UserAttempt {
   mode           String       @default("PRACTICE")
   testSessionId  String?
   createdAt      DateTime     @default(now())
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  masteredAt     DateTime?
+  reviewedAt     DateTime?
   question       Question     @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  testSession    TestSession? @relation(fields: [testSessionId], references: [id], onDelete: SetNull)
+  testSession    TestSession? @relation(fields: [testSessionId], references: [id])
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, questionId])
   @@index([userId, createdAt])
 }
 
 model TestSession {
-  id             String      @id @default(cuid())
+  id             String        @id @default(cuid())
   userId         String
   chapterId      String
-  totalQuestions  Int
+  totalQuestions Int
   timeLimitMs    Int
-  startedAt      DateTime    @default(now())
+  startedAt      DateTime      @default(now())
   submittedAt    DateTime?
   score          Int?
-  status         String      @default("IN_PROGRESS")
-  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  chapter        Chapter     @relation(fields: [chapterId], references: [id])
+  status         String        @default("IN_PROGRESS")
   answers        TestAnswer[]
+  chapter        Chapter       @relation(fields: [chapterId], references: [id])
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   attempts       UserAttempt[]
 
   @@index([userId, status])
@@ -187,32 +192,29 @@ model TestAnswer {
   selectedOption String?
   isFlagged      Boolean     @default(false)
   orderIndex     Int
-  testSession    TestSession @relation(fields: [testSessionId], references: [id], onDelete: Cascade)
   question       Question    @relation(fields: [questionId], references: [id])
+  testSession    TestSession @relation(fields: [testSessionId], references: [id], onDelete: Cascade)
 
   @@unique([testSessionId, questionId])
 }
 
-// DB-level CHECK constraint enforces that exactly one of bookId/bundleType is set.
-// Apply via: ALTER TABLE "Purchase" ADD CONSTRAINT purchase_book_or_bundle_exclusive
-//   CHECK (("bookId" IS NOT NULL AND "bundleType" IS NULL) OR ("bookId" IS NULL AND "bundleType" IS NOT NULL));
 model Purchase {
-  id             String    @id @default(cuid())
-  userId         String
-  bookId         String?
-  bundleType     String?
-  amount         Int
-  status         String    @default("PENDING")
-  screenshotUrl  String
-  rejectionNote  String?
-  startDate      DateTime?
-  endDate        DateTime?
-  createdAt      DateTime  @default(now())
-  approvedAt     DateTime?
-  approvedById   String?
-  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  book           Book?     @relation(fields: [bookId], references: [id], onDelete: SetNull)
-  approver       User?     @relation("PurchaseApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  id            String    @id @default(cuid())
+  userId        String
+  bookId        String?
+  bundleType    String?
+  amount        Int
+  status        String    @default("PENDING")
+  screenshotUrl String
+  rejectionNote String?
+  startDate     DateTime?
+  endDate       DateTime?
+  createdAt     DateTime  @default(now())
+  approvedAt    DateTime?
+  approvedById  String?
+  approver      User?     @relation("PurchaseApprover", fields: [approvedById], references: [id])
+  book          Book?     @relation(fields: [bookId], references: [id])
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, status])
 }
@@ -227,7 +229,7 @@ model PracticeSession {
   userId         String
   chapterId      String
   currentIndex   Int
-  totalQuestions  Int
+  totalQuestions Int
   correctCount   Int      @default(0)
   incorrectCount Int      @default(0)
   skippedCount   Int      @default(0)
@@ -235,10 +237,22 @@ model PracticeSession {
   isComplete     Boolean  @default(false)
   startedAt      DateTime @default(now())
   lastActiveAt   DateTime @updatedAt
-
-  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  chapter        Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, chapterId])
   @@index([userId, isComplete, lastActiveAt])
+}
+
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  note       String?
+  createdAt  DateTime @default(now())
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId])
 }

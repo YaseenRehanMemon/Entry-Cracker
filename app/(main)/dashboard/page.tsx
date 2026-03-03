@@ -8,6 +8,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
+import StreakCounter from "@/components/ui/StreakCounter";
+import { getStreakData } from "@/lib/streaks";
 import { ArrowRight, BookOpen, ChevronRight, CheckCircle2 } from "lucide-react";
 
 export default async function DashboardPage() {
@@ -16,20 +18,7 @@ export default async function DashboardPage() {
 
   const userId = session.user.id;
 
-  type RecentAttempt = {
-    id: string;
-    isCorrect: boolean;
-    question: {
-      chapterId: string;
-      chapter: {
-        name: string;
-        bookId: string;
-        book: { name: string };
-      };
-    };
-  };
-
-  const [totalAttempts, correctAttempts, recentAttempts, uniqueChaptersResult, weakChaptersRaw, activeSession] =
+  const [totalAttempts, correctAttempts, recentAttempts, uniqueChaptersResult, weakChaptersRaw, activeSession, streakData] =
     await Promise.all([
       prisma.userAttempt.count({ where: { userId } }),
       prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
@@ -84,6 +73,7 @@ export default async function DashboardPage() {
           },
         },
       }),
+      getStreakData(userId),
     ]);
 
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
@@ -103,14 +93,22 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-baseline justify-between">
+      <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-h1 text-text-primary">Good to see you, {firstName}</h1>
           <p className="text-body text-text-secondary mt-1">
             You&apos;ve solved {totalAttempts} questions so far.
           </p>
         </div>
-        <span className="text-body-sm text-text-tertiary hidden sm:block">{today}</span>
+        <div className="flex items-center gap-4">
+          <StreakCounter
+            streak={streakData.currentStreak}
+            todayCount={streakData.todayCount}
+            dailyGoal={streakData.dailyGoal}
+            size="md"
+          />
+          <span className="text-body-sm text-text-tertiary hidden sm:block">{today}</span>
+        </div>
       </div>
 
       {/* Stat bar */}
@@ -164,7 +162,7 @@ export default async function DashboardPage() {
             <div>
               <h2 className="text-h3 text-text-primary mb-3">Continue Learning</h2>
               <div className="space-y-1.5">
-                {(recentAttempts as RecentAttempt[]).slice(0, 3).map((a) => (
+                {recentAttempts.slice(0, 3).map((a) => (
                   <Link
                     key={a.id}
                     href={`/books/${a.question.chapter.bookId}/chapters/${a.question.chapterId}/practice`}
@@ -190,7 +188,7 @@ export default async function DashboardPage() {
             <div>
               <h2 className="text-h3 text-text-primary mb-3">Recent Activity</h2>
               <div className="border border-border-default rounded-md overflow-hidden divide-y divide-border-default">
-                {(recentAttempts as RecentAttempt[]).map((a) => (
+                {recentAttempts.map((a) => (
                   <div key={a.id} className="flex items-center gap-3 px-4 py-2.5">
                     <span className={`w-2 h-2 rounded-full shrink-0 ${a.isCorrect ? "bg-success" : "bg-error"}`} />
                     <p className="text-body-sm text-text-primary truncate flex-1 font-medium">
