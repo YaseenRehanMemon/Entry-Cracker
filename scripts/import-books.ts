@@ -242,7 +242,11 @@ async function importBook(bookSlug: string): Promise<boolean> {
         chapterSlug: chapterData.slug,
         options: questionData.options,
         tags: questionData.tags,
-        examHistory: questionData.examHistory,
+        examHistory: questionData.examHistory.map((h) => ({
+          examName: h.examName,
+          year: h.year,
+          session: h.session ?? null,
+        })),
       });
     }
   }

@@ -28,7 +28,7 @@ export const authOptions: NextAuthOptions = {
           where: { email: credentials.email },
         });
 
-        if (!user || !user.isActive) {
+        if (!user || !user.isActive || !user.hashedPassword) {
           throw new Error("Invalid email or password");
         }
 
