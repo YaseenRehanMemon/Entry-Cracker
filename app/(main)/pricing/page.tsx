@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import PurchaseModal from "@/components/purchase/PurchaseModal";
@@ -35,6 +37,8 @@ interface PricingData {
 }
 
 export default function PricingPage() {
+  const { data: session } = useSession();
+  const router = useRouter();
   const [data, setData] = useState<PricingData | null>(null);
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState<{
@@ -131,25 +135,33 @@ export default function PricingPage() {
                     <span className="text-body-sm font-normal text-text-tertiary"> / year</span>
                   </p>
 
-                  <div className="mt-3">
-                    {bundle.owned ? (
-                      <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
-                        <Check className="h-4 w-4" /> Active
-                      </div>
-                    ) : bundle.pending ? (
-                      <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
-                        <Clock className="h-4 w-4" /> Pending Review
-                      </div>
-                    ) : (
-                      <Button
-                        onClick={() => openModal(bundle.label, bundle.price, undefined, bundle.id)}
-                        className="w-full"
-                        variant={isBestValue ? "primary" : "secondary"}
-                      >
-                        Buy Bundle
-                      </Button>
-                    )}
-                  </div>
+                    <div className="mt-3">
+                      {bundle.owned ? (
+                        <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
+                          <Check className="h-4 w-4" /> Active
+                        </div>
+                      ) : bundle.pending ? (
+                        <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
+                          <Clock className="h-4 w-4" /> Pending Review
+                        </div>
+                      ) : !session ? (
+                        <Button
+                          onClick={() => router.push("/login?callback=/pricing")}
+                          className="w-full"
+                          variant={isBestValue ? "primary" : "secondary"}
+                        >
+                          Sign In to Buy
+                        </Button>
+                      ) : (
+                        <Button
+                          onClick={() => openModal(bundle.label, bundle.price, undefined, bundle.id)}
+                          className="w-full"
+                          variant={isBestValue ? "primary" : "secondary"}
+                        >
+                          Buy Bundle
+                        </Button>
+                      )}
+                    </div>
                 </div>
               </div>
             );
@@ -200,6 +212,15 @@ export default function PricingPage() {
                     <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
                       <Clock className="h-4 w-4" /> Pending Review
                     </div>
+                  ) : !session ? (
+                    <Button
+                      onClick={() => router.push("/login?callback=/pricing")}
+                      variant="secondary"
+                      size="sm"
+                      className="w-full"
+                    >
+                      Sign In to Buy
+                    </Button>
                   ) : (
                     <Button
                       onClick={() => openModal(book.name, book.price, book.id)}

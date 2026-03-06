@@ -12,16 +12,16 @@ export default function Badge({ children, variant = "neutral", dot, size = "md",
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium tracking-wide",
-        size === "sm" && "px-1.5 py-0.5 text-[10px]",
+        "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase",
+        size === "sm" && "px-2 py-0.5 text-[9px]",
         {
-          "bg-accent-subtle text-accent": variant === "accent",
-          "bg-success-bg text-success": variant === "success",
-          "bg-error-bg text-error": variant === "error",
-          "bg-warning-bg text-warning": variant === "warning",
-          "bg-surface-tertiary text-text-secondary": variant === "neutral",
-          "border border-border-default text-text-secondary bg-transparent": variant === "outline",
-          "bg-surface-hover text-text-primary": variant === "secondary",
+          "bg-accent/10 border border-accent/20 text-accent": variant === "accent",
+          "bg-success/10 border border-success/20 text-success": variant === "success",
+          "bg-error/10 border border-error/20 text-error": variant === "error",
+          "bg-warning/10 border border-warning/20 text-warning": variant === "warning",
+          "bg-slate-800/50 border border-slate-700/50 text-slate-400": variant === "neutral",
+          "border border-slate-700 text-slate-400 bg-transparent": variant === "outline",
+          "bg-slate-800 text-slate-200": variant === "secondary",
         },
         className
       )}

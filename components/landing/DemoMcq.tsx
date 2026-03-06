@@ -63,16 +63,16 @@ export default function DemoMcq() {
   };
 
   return (
-    <div className="w-full max-w-lg bg-[#111827]/80 backdrop-blur-xl rounded-2xl p-4 sm:p-6 shadow-2xl border border-white/[0.08] animate-fade-in min-h-[480px] flex flex-col">
+    <div className="w-full max-w-lg mx-auto bg-surface-secondary backdrop-blur-xl rounded-2xl p-4 sm:p-6 shadow-xl border border-border-default dark:bg-[#111827]/80 dark:border-white/[0.08] animate-fade-in min-h-[480px] flex flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between mb-5 border-b border-slate-700/50 pb-4">
+      <div className="flex items-center justify-between mb-5 border-b border-border-default pb-4 dark:border-slate-700/50">
         <div className="flex items-center gap-3">
-          <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded border border-indigo-500/20">
+          <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded border border-indigo-500/20">
             {q.subject}
           </span>
-          <span className="text-xs sm:text-sm font-semibold text-slate-300">{q.topic}</span>
+          <span className="text-xs sm:text-sm font-semibold text-text-secondary dark:text-slate-300">{q.topic}</span>
         </div>
-        <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+        <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-text-tertiary uppercase tracking-wider dark:text-slate-500">
           <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
           <span className="hidden xs:inline">Interactive Demo</span>
           <span className="xs:hidden">Demo</span>
@@ -81,7 +81,7 @@ export default function DemoMcq() {
 
       {/* Question */}
       <div className="flex-grow space-y-5">
-        <div className="text-base sm:text-lg text-white font-medium leading-relaxed">
+        <div className="text-base sm:text-lg text-text-primary font-medium leading-relaxed dark:text-white">
           <MathText text={q.question} />
         </div>
 
@@ -92,19 +92,19 @@ export default function DemoMcq() {
             const showResult = selected !== null;
             const isOptCorrect = opt.isCorrect;
 
-            let bgColor = "bg-transparent border-slate-700 hover:border-slate-500 hover:bg-slate-800/40";
-            let textColor = "text-slate-300";
+            let bgColor = "bg-transparent border-border-default hover:border-border-strong hover:bg-surface-hover";
+            let textColor = "text-text-primary dark:text-slate-300";
 
             if (showResult) {
               if (isOptCorrect) {
                 bgColor = "bg-emerald-500/10 border-emerald-500/50";
-                textColor = "text-emerald-400";
+                textColor = "text-emerald-600 dark:text-emerald-400";
               } else if (isSelected) {
                 bgColor = "bg-rose-500/10 border-rose-500/50";
-                textColor = "text-rose-400";
+                textColor = "text-rose-600 dark:text-rose-400";
               } else {
-                bgColor = "bg-transparent border-slate-800 opacity-40";
-                textColor = "text-slate-50";
+                bgColor = "bg-transparent border-border-default opacity-40";
+                textColor = "text-text-tertiary dark:text-slate-50";
               }
             }
 
@@ -115,7 +115,7 @@ export default function DemoMcq() {
                 onClick={() => handleSelect(opt.key)}
                 className={`w-full text-left p-3.5 sm:p-4 rounded-xl border ${bgColor} transition-all duration-200 group relative flex items-start gap-3 cursor-pointer`}
               >
-                <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border ${isSelected ? 'border-current' : 'border-slate-600'} flex items-center justify-center shrink-0 mt-0.5 text-[10px] sm:text-xs font-bold ${textColor}`}>
+                <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border ${isSelected ? 'border-current' : 'border-border-strong dark:border-slate-600'} flex items-center justify-center shrink-0 mt-0.5 text-[10px] sm:text-xs font-bold ${textColor}`}>
                   {opt.key}
                 </div>
                 <div className={`text-sm sm:text-base font-medium ${textColor}`}>
@@ -134,14 +134,14 @@ export default function DemoMcq() {
       </div>
 
       {/* Footer / Results */}
-      <div className="mt-8 pt-6 border-t border-slate-800/50">
+      <div className="mt-8 pt-6 border-t border-border-default dark:border-slate-800/50">
         {!selected ? (
-          <p className="text-center text-sm text-slate-500 italic">
+          <p className="text-center text-sm text-text-tertiary italic">
             Select an option to see the magic happen...
           </p>
         ) : (
           <div className="space-y-4 animate-slide-up">
-            <div className={`flex items-center gap-3 p-3 rounded-lg ${isCorrect ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}`}>
+            <div className={`flex items-center gap-3 p-3 rounded-lg ${isCorrect ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>
               {isCorrect ? <CheckCircle2 className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
               <span className="font-bold">{isCorrect ? "Correct! Excellent work." : "Oops! Incorrect answer."}</span>
             </div>
@@ -149,24 +149,24 @@ export default function DemoMcq() {
             {!showExplanation ? (
               <Button 
                 onClick={handleShowExpl} 
-                className="w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 py-6"
+                className="w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 py-6 text-white"
                 loading={loadingExpl}
               >
                 <Sparkles className="h-4 w-4" /> Explain with AI
               </Button>
             ) : (
-              <div className="bg-slate-800/50 rounded-xl p-4 border border-indigo-500/20 animate-fade-in">
-                <div className="flex items-center gap-2 mb-3 text-indigo-400 font-bold text-xs uppercase tracking-tighter">
+              <div className="bg-surface-tertiary rounded-xl p-4 border border-border-default dark:bg-slate-800/50 dark:border-indigo-500/20 animate-fade-in">
+                <div className="flex items-center gap-2 mb-3 text-indigo-600 dark:text-indigo-400 font-bold text-xs uppercase tracking-tighter">
                   <Sparkles className="h-3 w-3" /> AI Explanation
                 </div>
-                <div className="text-sm text-slate-300 leading-relaxed overflow-y-auto max-h-40 pr-2 custom-scrollbar">
+                <div className="text-sm text-text-secondary dark:text-slate-300 leading-relaxed overflow-y-auto max-h-40 pr-2 custom-scrollbar">
                   <MathText text={q.explanation} />
                 </div>
                 <Button 
                   variant="ghost" 
                   size="sm" 
                   onClick={nextQuestion} 
-                  className="w-full mt-4 text-indigo-400 hover:text-indigo-300"
+                  className="w-full mt-4 text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
                 >
                   Try Next Question <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -176,7 +176,7 @@ export default function DemoMcq() {
             {!showExplanation && (
                <button 
                 onClick={nextQuestion} 
-                className="w-full text-center text-xs text-slate-500 hover:text-slate-300 transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                className="w-full text-center text-xs text-text-tertiary hover:text-text-secondary transition-colors flex items-center justify-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" /> Try Another Question
               </button>

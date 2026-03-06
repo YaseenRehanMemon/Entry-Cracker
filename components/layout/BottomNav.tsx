@@ -9,7 +9,6 @@ const TABS = [
   { label: "Home", href: "/dashboard", icon: LayoutDashboard },
   { label: "Library", href: "/library", icon: Library },
   { label: "Analytics", href: "/analytics", icon: BarChart3 },
-  { label: "Tests", href: "/mock-tests", icon: ClipboardList },
   { label: "Settings", href: "/settings", icon: Settings },
 ];
 

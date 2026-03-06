@@ -18,7 +18,7 @@ export const APP_TAGLINE = "Crack Every Entry Test";
 export const NAV_LINKS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Library", href: "/library", icon: Library },
-  { label: "Mock Tests", href: "/mock-tests", icon: ClipboardList },
+  { label: "Pricing", href: "/pricing", icon: CreditCard },
   { label: "Analytics", href: "/analytics", icon: BarChart3 },
   { label: "Saved", href: "/saved", icon: Bookmark },
   { label: "Settings", href: "/settings", icon: Settings },

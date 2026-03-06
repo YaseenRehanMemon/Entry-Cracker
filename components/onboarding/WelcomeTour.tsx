@@ -14,6 +14,12 @@ interface Step {
 
 const STEPS: Step[] = [
   {
+    title: "Select Your Focus",
+    description: "Choose your primary exam to help us personalize your preparation journey.",
+    icon: Target,
+    color: "bg-accent",
+  },
+  {
     title: "Welcome to EntryCracker",
     description: "Your one-stop platform for MDCAT and ECAT preparation. Practice thousands of MCQs with detailed explanations.",
     icon: BookOpen,
@@ -45,8 +51,33 @@ interface WelcomeTourProps {
 
 export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
   const [currentStep, setCurrentStep] = useState(0);
+  const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
+
+  const saveGoal = async (goal: string) => {
+    try {
+      // First get current name to avoid overwriting with placeholder
+      const res = await fetch("/api/settings");
+      const data = await res.json();
+      
+      await fetch("/api/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          section: "profile", 
+          academicGoals: [goal], 
+          name: data.user?.name || "Student" 
+        }),
+      });
+    } catch (err) {
+      console.error("Failed to save goal:", err);
+    }
+  };
 
   const handleNext = () => {
+    if (currentStep === 0 && !selectedGoal) {
+      // Don't allow proceeding from focus step without selection
+      return;
+    }
     if (currentStep === STEPS.length - 1) {
       onComplete();
     } else {
@@ -91,6 +122,28 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
 
           <h3 className="text-h2 text-text-primary mb-2">{step.title}</h3>
           <p className="text-body text-text-secondary leading-relaxed">{step.description}</p>
+
+          {currentStep === 0 && (
+            <div className="grid grid-cols-2 gap-3 mt-6">
+              {["MDCAT", "ECAT", "NUST", "NUMS"].map((goal) => (
+                <button
+                  key={goal}
+                  onClick={() => {
+                    setSelectedGoal(goal);
+                    saveGoal(goal);
+                  }}
+                  className={cn(
+                    "p-4 rounded-xl border-2 transition-all text-center font-bold",
+                    selectedGoal === goal
+                      ? "border-accent bg-accent-subtle text-accent shadow-md"
+                      : "border-border-default bg-surface-secondary text-text-secondary hover:border-accent/40"
+                  )}
+                >
+                  {goal}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Progress dots */}
           <div className="flex items-center gap-2 mt-6 justify-center">

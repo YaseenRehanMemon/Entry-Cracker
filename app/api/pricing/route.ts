@@ -9,12 +9,8 @@ import { getUserAccessibleBookIds } from "@/lib/access";
 export async function GET() {
   try {
     const session = await getServerSession(authOptions);
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const userId = session.user.id;
-    const role = session.user.role;
+    const userId = session?.user?.id;
+    const role = session?.user?.role || "USER";
 
     const siteSettings = await getSiteSettings();
 
@@ -26,11 +22,13 @@ export async function GET() {
         },
         orderBy: { name: "asc" },
       }),
-      getUserAccessibleBookIds(userId, role),
-      prisma.purchase.findMany({
-        where: { userId, status: "PENDING" },
-        select: { bookId: true, bundleType: true },
-      }),
+      userId ? getUserAccessibleBookIds(userId, role) : Promise.resolve(new Set<string>()),
+      userId 
+        ? prisma.purchase.findMany({
+            where: { userId, status: "PENDING" },
+            select: { bookId: true, bundleType: true },
+          })
+        : Promise.resolve([]),
     ]);
 
     type PurchaseSelect = { bookId: string | null; bundleType: string | null };

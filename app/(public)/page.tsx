@@ -34,62 +34,29 @@ export default async function LandingPage() {
   }));
 
   return (
-    <div className="dark min-h-screen bg-[#0a0a0f] text-slate-100 antialiased font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-surface-primary text-text-primary antialiased font-sans overflow-x-hidden">
       <LandingNav />
 
       {/* Hero Section */}
       <section className="relative pt-20 sm:pt-28 pb-24 overflow-hidden">
-        {/* Background Effects */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.15),transparent)]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/5 rounded-full blur-[120px] pointer-events-none" />
+        {/* Background Effects - Adaptive */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.1),transparent)] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.15),transparent)]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/[0.03] dark:bg-indigo-600/5 rounded-full blur-[120px] pointer-events-none" />
         
-        {/* Grid Pattern */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23334155%22%20stroke-width%3D%220.5%22%20opacity%3D%220.1%22%3E%3Cpath%20d%3D%22M0%200h40v40H0z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-30" />
+        {/* Grid Pattern - Adaptive */}
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23334155%22%20stroke-width%3D%220.5%22%20opacity%3D%220.1%22%3E%3Cpath%20d%3D%22M0%200h40v40H0z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-20 dark:opacity-30" />
 
         <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
-          {/* Main Hero Content */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-8">
-              <Sparkles className="h-4 w-4 text-indigo-400" />
-              <span className="text-sm font-semibold text-indigo-300">Trusted by 2,000+ Students</span>
-            </div>
-            
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
-              Ace Your <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">MDCAT</span> & <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">ECAT</span>
-            </h1>
-            
-            <p className="text-lg sm:text-xl text-slate-400 leading-relaxed max-w-2xl mx-auto mb-10">
-              The smartest way to prepare. Practice with 8,000+ real MCQs, crystal-clear math, and AI explanations that actually teach.
-            </p>
-
-            {/* Quick Stats */}
-            <div className="flex flex-wrap justify-center gap-8 mb-12">
-              {[
-                { icon: BookOpen, value: "8,000+", label: "MCQs" },
-                { icon: Users, value: "2,000+", label: "Students" },
-                { icon: Trophy, value: "98%", label: "Success Rate" },
-              ].map((stat) => (
-                <div key={stat.label} className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center">
-                    <stat.icon className="h-5 w-5 text-indigo-400" />
-                  </div>
-                  <div className="text-left">
-                    <div className="text-lg font-bold text-white">{stat.value}</div>
-                    <div className="text-xs text-slate-500">{stat.label}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Demo Section */}
+          {/* Direct Demo Section */}
           <div className="max-w-xl mx-auto">
-            <div className="flex items-center justify-center gap-4 mb-8">
-              <div className="h-px flex-1 max-w-[100px] bg-gradient-to-r from-transparent to-slate-700" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
-                Try It Now
-              </span>
-              <div className="h-px flex-1 max-w-[100px] bg-gradient-to-l from-transparent to-slate-700" />
+            <div className="flex flex-col items-center mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
+                <Sparkles className="h-3 w-3 text-indigo-500" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Interactive Practice Demo</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4 tracking-tight text-text-primary">
+                Try a Question Now
+              </h2>
             </div>
             <DemoMcq />
           </div>
@@ -103,39 +70,39 @@ export default async function LandingPage() {
       <section className="py-24 relative">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-600/5 to-transparent" />
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-text-primary">
             Ready to Start Your Journey?
           </h2>
-          <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
+          <p className="text-text-secondary text-lg mb-10 max-w-2xl mx-auto">
             Join thousands of students from KIPS, STEP, and Stars Academy who are already preparing smarter.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/register"
-              className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl hover:opacity-90 transition-all duration-300 shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
+              className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl hover:opacity-90 transition-all duration-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] dark:shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
             >
               Get Started Free
               <Rocket className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
               href="/library"
-              className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-slate-300 bg-slate-800/50 border border-slate-700 rounded-2xl hover:bg-slate-800 hover:border-slate-600 transition-all"
+              className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-text-primary bg-surface-secondary border border-border-default rounded-2xl hover:bg-surface-hover hover:border-border-strong transition-all shadow-sm"
             >
               Browse Library
             </Link>
           </div>
-          <p className="text-slate-500 text-sm mt-6">
+          <p className="text-text-tertiary text-sm mt-6">
             No credit card required. First 2 chapters free.
           </p>
         </div>
       </section>
 
       {/* Testimonials */}
-      <section className="py-24 bg-slate-900/30">
+      <section className="py-24 bg-surface-tertiary/50 dark:bg-slate-900/30">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">What Students Say</h2>
-            <p className="text-slate-400">Real results from real students</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-text-primary">What Students Say</h2>
+            <p className="text-text-secondary">Real results from real students</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -162,16 +129,16 @@ export default async function LandingPage() {
               },
             ].map((t, i) => (
               <div key={i} className="group relative">
-                <div className="absolute -inset-px bg-gradient-to-b from-slate-700 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity blur" />
-                <div className="relative p-8 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:border-slate-600 transition-all h-full flex flex-col">
-                  <p className="text-slate-300 leading-relaxed mb-8 flex-grow">&ldquo;{t.quote}&rdquo;</p>
+                <div className="absolute -inset-px bg-gradient-to-b from-slate-200 to-transparent dark:from-slate-700 dark:to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity blur" />
+                <div className="relative p-8 rounded-2xl bg-surface-secondary border border-border-default dark:bg-slate-800/50 dark:border-slate-700/50 hover:border-border-strong dark:hover:border-slate-600 transition-all h-full flex flex-col shadow-sm">
+                  <p className="text-text-secondary leading-relaxed mb-8 flex-grow">&ldquo;{t.quote}&rdquo;</p>
                   <div className="flex items-center gap-4">
                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${t.color} flex items-center justify-center text-lg font-bold text-white shadow-lg`}>
                       {t.initial}
                     </div>
                     <div>
-                      <div className="text-white font-semibold">{t.name}</div>
-                      <div className="text-sm text-indigo-400">{t.badge}</div>
+                      <div className="text-text-primary font-semibold">{t.name}</div>
+                      <div className="text-sm text-indigo-600 dark:text-indigo-400">{t.badge}</div>
                     </div>
                   </div>
                 </div>
@@ -181,22 +148,44 @@ export default async function LandingPage() {
         </div>
       </section>
 
+      {/* Stats Section */}
+      <section className="py-20 border-y border-border-default">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            {[
+              { icon: BookOpen, value: "8,000+", label: "Real MCQs", desc: "From past papers & academies" },
+              { icon: Users, value: "2,000+", label: "Active Students", desc: "Preparing for entry tests" },
+              { icon: Trophy, value: "98%", label: "Success Rate", desc: "Students achieved their goals" },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center group">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <stat.icon className="h-6 w-6" />
+                </div>
+                <div className="text-4xl sm:text-5xl font-bold text-text-primary mb-2">{stat.value}</div>
+                <div className="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">{stat.label}</div>
+                <div className="text-xs text-text-tertiary">{stat.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="py-12 border-t border-slate-800/50">
+      <footer className="py-12 border-t border-border-default">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-indigo-600/20 flex items-center justify-center">
-                <span className="text-indigo-400 font-bold text-sm">EC</span>
+                <span className="text-indigo-600 dark:text-indigo-400 font-bold text-sm">EC</span>
               </div>
-              <span className="text-slate-400 text-sm">
+              <span className="text-text-tertiary text-sm">
                 &copy; {new Date().getFullYear()} {APP_NAME}
               </span>
             </div>
-            <div className="flex gap-6 text-sm text-slate-500">
-              <Link href="/login" className="hover:text-white transition-colors">Sign In</Link>
-              <Link href="/register" className="hover:text-white transition-colors">Create Account</Link>
-              <a href="mailto:support@entrycracker.com" className="hover:text-white transition-colors">Support</a>
+            <div className="flex gap-6 text-sm text-text-tertiary">
+              <Link href="/login" className="hover:text-text-primary transition-colors">Sign In</Link>
+              <Link href="/register" className="hover:text-text-primary transition-colors">Create Account</Link>
+              <a href="mailto:support@entrycracker.com" className="hover:text-text-primary transition-colors">Support</a>
             </div>
           </div>
         </div>

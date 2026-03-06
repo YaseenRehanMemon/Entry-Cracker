@@ -9,6 +9,8 @@ import { SUBJECT_COLORS } from "@/lib/constants";
 import LibraryGrid from "@/components/library/LibraryGrid";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import { getCachedBooks } from "@/lib/cached-queries";
+import { Play, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default async function LibraryPage() {
   const session = await getServerSession(authOptions);
@@ -16,9 +18,16 @@ export default async function LibraryPage() {
   const role = session?.user?.role || "USER";
   const isAdmin = role === "ADMIN";
 
-  const [books, accessibleIds] = await Promise.all([
+  const [books, accessibleIds, lastSession] = await Promise.all([
     getCachedBooks(),
     userId ? getUserAccessibleBookIds(userId, role) : Promise.resolve(new Set<string>()),
+    userId 
+      ? prisma.practiceSession.findFirst({
+          where: { userId, isComplete: false },
+          orderBy: { lastActiveAt: "desc" },
+          include: { chapter: { include: { book: true } } }
+        })
+      : Promise.resolve(null),
   ]);
 
   // Get per-book attempt stats in a single query (only if logged in)
@@ -81,19 +90,64 @@ export default async function LibraryPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-h1 text-text-primary">Library</h1>
-          <p className="text-body text-text-secondary mt-1">Browse your MCQ books</p>
+          <h1 className="text-4xl font-black text-text-primary tracking-tight">Library</h1>
+          <p className="text-text-secondary mt-1">Select a subject to begin practicing</p>
         </div>
         <a
           href="/library/wrong-questions"
-          className="text-body-sm font-medium text-accent hover:text-accent-hover"
+          className="text-body-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-2"
         >
-          View Wrong Questions →
+          View Mistakes <ArrowRight className="h-4 w-4" />
         </a>
       </div>
+
+      {/* Global Resume Button — Direction B Style */}
+      {lastSession && (
+        <Link
+          href={`/books/${lastSession.chapter.bookId}/chapters/${lastSession.chapterId}/practice`}
+          className="flex items-center justify-between p-6 rounded-[2rem] bg-slate-900/40 border border-slate-800/50 hover:border-indigo-500/40 shadow-2xl shadow-black/20 transition-all group relative overflow-hidden"
+        >
+          <div className="absolute -right-10 -top-10 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl group-hover:bg-indigo-500/20 transition-all duration-500"></div>
+          
+          <div className="flex items-center gap-6">
+            <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+              <Play className="h-6 w-6 fill-current" />
+            </div>
+            <div>
+              <p className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">Resume Last Session</p>
+              <h3 className="text-xl font-black text-slate-100 mt-1">
+                {lastSession.chapter.book.name}
+              </h3>
+              <div className="flex items-center gap-3 mt-1 text-slate-500 text-sm font-medium">
+                <span>{lastSession.chapter.name.split(" - ")[0]}</span>
+                <span className="w-1 h-1 rounded-full bg-slate-700"></span>
+                <span>Q {lastSession.currentIndex + 1} of {lastSession.totalQuestions}</span>
+              </div>
+            </div>
+          </div>
+          <div className="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-500 group-hover:border-indigo-500 group-hover:text-indigo-400 transition-all">
+            <ArrowRight className="h-5 w-5" />
+          </div>
+        </Link>
+      )}
+
+      {!userId && (
+        <div className="p-6 rounded-xl bg-gradient-to-r from-accent to-accent-hover text-white shadow-lg mb-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <h2 className="text-xl font-bold">Unlock Full Access</h2>
+              <p className="text-white/80 mt-1">Sign in to track your progress and unlock thousands of MCQs.</p>
+            </div>
+            <div className="flex gap-3 shrink-0">
+              <a href="/login?callback=/library" className="px-5 py-2 bg-white text-accent rounded-lg font-bold text-sm hover:bg-slate-50 transition-colors">Sign In</a>
+              <a href="/register" className="px-5 py-2 bg-accent-subtle/20 border border-white/30 text-white rounded-lg font-bold text-sm hover:bg-accent-subtle/30 transition-colors">Create Account</a>
+            </div>
+          </div>
+        </div>
+      )}
 
       <LibraryGrid books={bookData} />
     </div>

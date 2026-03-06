@@ -10,7 +10,8 @@ import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
 import { getStreakData } from "@/lib/streaks";
-import { ArrowRight, BookOpen, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronRight, CheckCircle2, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -18,7 +19,7 @@ export default async function DashboardPage() {
 
   const userId = session.user.id;
 
-  const [totalAttempts, correctAttempts, recentAttempts, uniqueChaptersResult, weakChaptersRaw, activeSession, streakData] =
+  const [totalAttempts, correctAttempts, recentAttempts, uniqueChaptersResult, weakChaptersRaw, activeSession, streakData, userPurchases] =
     await Promise.all([
       prisma.userAttempt.count({ where: { userId } }),
       prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
@@ -74,7 +75,10 @@ export default async function DashboardPage() {
         },
       }),
       getStreakData(userId),
+      prisma.purchase.count({ where: { userId, status: "APPROVED" } }),
     ]);
+
+  const hasAccess = userPurchases > 0;
 
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
   const uniqueChapters = Number(uniqueChaptersResult[0]?.count ?? 0);
@@ -111,17 +115,42 @@ export default async function DashboardPage() {
         </div>
       </div>
 
+      {/* Upgrade Banner */}
+      {!hasAccess && (
+        <div className="p-4 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <Sparkles className="h-5 w-5 text-white" />
+            </div>
+            <div>
+              <p className="font-bold">Unlock Full Prep Power</p>
+              <p className="text-sm text-indigo-100">You&apos;re currently on the free plan. Upgrade to unlock all 8,000+ MCQs and AI explanations.</p>
+            </div>
+          </div>
+          <Link href="/pricing">
+            <Button className="bg-white text-indigo-600 hover:bg-indigo-50 border-none font-bold whitespace-nowrap">
+              Upgrade Now
+            </Button>
+          </Link>
+        </div>
+      )}
+
       {/* Stat bar */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "QUESTIONS SOLVED", value: totalAttempts.toLocaleString(), border: "border-accent" },
-          { label: "ACCURACY", value: `${accuracy}%`, border: "border-success" },
-          { label: "CORRECT", value: correctAttempts.toLocaleString(), border: "border-[#10B981]" },
-          { label: "CHAPTERS", value: uniqueChapters.toString(), border: "border-warning" },
+          { label: "QUESTIONS SOLVED", value: totalAttempts.toLocaleString(), color: "from-indigo-500/10 to-indigo-500/5", border: "border-indigo-500/30", text: "text-indigo-400" },
+          { label: "ACCURACY", value: `${accuracy}%`, color: "from-emerald-500/10 to-emerald-500/5", border: "border-emerald-500/30", text: "text-emerald-400" },
+          { label: "CORRECT", value: correctAttempts.toLocaleString(), color: "from-teal-500/10 to-teal-500/5", border: "border-teal-500/30", text: "text-teal-400" },
+          { label: "CHAPTERS", value: uniqueChapters.toString(), color: "from-amber-500/10 to-amber-500/5", border: "border-amber-500/30", text: "text-amber-400" },
         ].map((s) => (
-          <div key={s.label} className={`bg-surface-tertiary rounded-md p-3 border-l-[3px] ${s.border}`}>
-            <p className="text-overline text-text-tertiary">{s.label}</p>
-            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
+          <div key={s.label} className={cn(
+            "relative group bg-gradient-to-br border rounded-2xl p-5 shadow-lg shadow-black/20 overflow-hidden",
+            s.color,
+            s.border
+          )}>
+            <div className="absolute -right-4 -top-4 w-12 h-12 bg-white/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 text-slate-400">{s.label}</p>
+            <p className={cn("text-3xl font-black mt-1 tracking-tighter", s.text)}>{s.value}</p>
           </div>
         ))}
       </div>

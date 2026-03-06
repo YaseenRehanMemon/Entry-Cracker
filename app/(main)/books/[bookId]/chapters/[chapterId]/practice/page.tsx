@@ -13,6 +13,7 @@ import ProgressBar from "@/components/ui/ProgressBar";
 import Timer from "@/components/ui/Timer";
 import ResumePrompt from "@/components/ui/ResumePrompt";
 import { loadSession, type PersistedPracticeSession } from "@/lib/practiceSession";
+import BookmarkButton from "@/components/ui/BookmarkButton";
 import {
   ArrowLeft,
   ArrowRight,
@@ -494,9 +495,12 @@ export default function PracticePage() {
             <ArrowLeft className="h-4 w-4" /> Prev
           </Button>
 
-          <Button variant="ghost" size="sm" className="text-text-tertiary">
-            <AlertTriangle className="h-4 w-4" /> Report
-          </Button>
+          <div className="flex items-center gap-2">
+            <BookmarkButton questionId={q.id} size="sm" showLabel />
+            <Button variant="ghost" size="sm" className="text-text-tertiary">
+              <AlertTriangle className="h-4 w-4" /> Report
+            </Button>
+          </div>
 
           {practice.phase === "answering" ? (
             <Button variant="ghost" size="sm" onClick={practice.skip}>

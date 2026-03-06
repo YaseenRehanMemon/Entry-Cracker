@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
+import { ArrowRight } from "lucide-react";
 import ChapterGrid from "@/components/book/ChapterGrid";
 import { hasBookAccess as checkBookAccess } from "@/lib/access";
 import { getCachedBook } from "@/lib/cached-queries";
@@ -122,13 +123,15 @@ export default async function BookDetailPage({
 
       {/* Upsell banner for locked books */}
       {!hasBookAccessResult && (
-        <div
-          className="block p-4 rounded-lg bg-accent-subtle border border-accent/20"
+        <Link
+          href={userId ? "/pricing" : `/login?callback=/books/${bookId}`}
+          className="block p-4 rounded-lg bg-accent-subtle border border-accent/20 hover:bg-accent-subtle/80 transition-colors group"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-body font-semibold text-accent">
+              <p className="text-body font-semibold text-accent flex items-center gap-2">
                 {userId ? "Unlock this book" : "Sign in to unlock full access"}
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </p>
               <p className="text-body-sm text-text-secondary mt-0.5">
                 {book.price > 0 
@@ -138,7 +141,7 @@ export default async function BookDetailPage({
             </div>
             {book.price > 0 && <span className="text-h3 font-bold text-accent">Rs. {book.price.toLocaleString()}</span>}
           </div>
-        </div>
+        </Link>
       )}
 
       {/* Chapters */}

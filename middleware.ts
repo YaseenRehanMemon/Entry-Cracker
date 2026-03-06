@@ -55,9 +55,8 @@ export async function middleware(request: NextRequest) {
   const { method, nextUrl } = request;
   const pathname = nextUrl.pathname;
 
-  // --- Skip NextAuth-managed auth routes and health ---
-  // /api/auth/register is a custom route — keep it for CSRF check below
-  if (pathname === "/api/health") {
+  // --- Skip NextAuth-managed auth routes and public endpoints ---
+  if (pathname === "/api/health" || pathname === "/api/pricing") {
     return NextResponse.next();
   }
 

@@ -11,6 +11,7 @@ import Badge from "@/components/ui/Badge";
 import Timer from "@/components/ui/Timer";
 import ProgressBar from "@/components/ui/ProgressBar";
 import QuestionPalette from "@/components/ui/QuestionPalette";
+import BookmarkButton from "@/components/ui/BookmarkButton";
 import { ArrowLeft, ArrowRight, Flag, Loader2, XCircle, CheckCircle2, Pause, Play, Send, X } from "lucide-react";
 import { QUESTIONS_PER_TEST, TEST_TIME_LIMIT_MS } from "@/lib/constants";
 
@@ -301,16 +302,20 @@ export default function TestPage() {
                 ))}
               </div>
 
-              {/* Flag */}
-              <button
-                onClick={() => test.toggleFlag(q.id)}
-                className={`mt-4 inline-flex items-center gap-1.5 text-caption cursor-pointer transition-colors font-medium ${
-                  isFlagged ? "text-warning" : "text-text-tertiary hover:text-warning"
-                }`}
-              >
-                <Flag className="h-3.5 w-3.5" fill={isFlagged ? "currentColor" : "none"} />
-                {isFlagged ? "Flagged for review" : "Flag for review"}
-              </button>
+              {/* Flag & Bookmark */}
+              <div className="flex items-center gap-4 mt-4">
+                <button
+                  onClick={() => test.toggleFlag(q.id)}
+                  className={`inline-flex items-center gap-1.5 text-caption cursor-pointer transition-colors font-medium ${
+                    isFlagged ? "text-warning" : "text-text-tertiary hover:text-warning"
+                  }`}
+                >
+                  <Flag className="h-3.5 w-3.5" fill={isFlagged ? "currentColor" : "none"} />
+                  {isFlagged ? "Flagged for review" : "Flag for review"}
+                </button>
+
+                <BookmarkButton questionId={q.id} size="sm" showLabel variant="ghost" />
+              </div>
             </div>
 
             {/* Navigation */}
