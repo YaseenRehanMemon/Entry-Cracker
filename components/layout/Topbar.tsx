@@ -27,7 +27,7 @@ export default function Topbar({ breadcrumb, onMenuClick }: TopbarProps) {
         {breadcrumb ? (
           <span className="text-body-sm text-text-secondary truncate">{breadcrumb}</span>
         ) : (
-          <Link href="/dashboard" className="text-h3 font-bold text-text-primary">
+          <Link href="/" className="text-h3 font-bold text-text-primary">
             {APP_NAME}
           </Link>
         )}

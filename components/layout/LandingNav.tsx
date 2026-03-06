@@ -12,12 +12,12 @@ export default function LandingNav() {
     <nav className="sticky top-0 z-50 w-full border-b border-border-default/50 bg-surface-primary/70 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-6 h-16 grid grid-cols-2 md:grid-cols-3 items-center">
         {/* Left: Logo */}
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center text-accent">
+        <Link href="/" className="flex items-center gap-2 group">
+          <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
             <GraduationCap className="h-5 w-5" />
           </div>
           <span className="text-text-primary font-bold text-xl tracking-tight">{APP_NAME}</span>
-        </div>
+        </Link>
 
         {/* Center: Links (Desktop only) */}
         <div className="hidden md:flex items-center justify-center gap-8">

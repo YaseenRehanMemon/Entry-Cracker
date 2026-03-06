@@ -56,7 +56,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
       >
         {/* Header */}
         <div className="h-14 px-4 flex items-center justify-between border-b border-border-default">
-          <Link href="/dashboard" onClick={onClose} className="text-h3 font-bold tracking-tight text-text-primary">
+          <Link href="/" onClick={onClose} className="text-h3 font-bold tracking-tight text-text-primary">
             {APP_NAME}
           </Link>
           <button
