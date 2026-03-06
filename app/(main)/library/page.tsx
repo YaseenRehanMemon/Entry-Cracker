@@ -12,43 +12,46 @@ import { getCachedBooks } from "@/lib/cached-queries";
 
 export default async function LibraryPage() {
   const session = await getServerSession(authOptions);
-  if (!session?.user?.id) redirect("/login");
-
-  const userId = session.user.id;
-  const isAdmin = session.user.role === "ADMIN";
+  const userId = session?.user?.id;
+  const role = session?.user?.role || "USER";
+  const isAdmin = role === "ADMIN";
 
   const [books, accessibleIds] = await Promise.all([
     getCachedBooks(),
-    getUserAccessibleBookIds(userId, session.user.role),
+    userId ? getUserAccessibleBookIds(userId, role) : Promise.resolve(new Set<string>()),
   ]);
 
-  // Get per-book attempt stats in a single query
-  const bookStats = await prisma.$queryRaw<
-    { bookId: string; attempted: bigint; correct: bigint; total: bigint }[]
-  >`
-    SELECT
-      ch."bookId",
-      COUNT(DISTINCT ua."questionId")               AS attempted,
-      COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
-      COUNT(*)                                       AS total
-    FROM "UserAttempt" ua
-    JOIN "Question" q  ON q.id  = ua."questionId"
-    JOIN "Chapter"  ch ON ch.id = q."chapterId"
-    WHERE ua."userId" = ${userId}
-    GROUP BY ch."bookId"
-  `;
+  // Get per-book attempt stats in a single query (only if logged in)
+  let bookStatsMap = new Map<string, { attempted: number; accuracy: number | null }>();
+  
+  if (userId) {
+    const bookStats = await prisma.$queryRaw<
+      { bookId: string; attempted: bigint; correct: bigint; total: bigint }[]
+    >`
+      SELECT
+        ch."bookId",
+        COUNT(DISTINCT ua."questionId")               AS attempted,
+        COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+        COUNT(*)                                       AS total
+      FROM "UserAttempt" ua
+      JOIN "Question" q  ON q.id  = ua."questionId"
+      JOIN "Chapter"  ch ON ch.id = q."chapterId"
+      WHERE ua."userId" = ${userId}
+      GROUP BY ch."bookId"
+    `;
 
-  const bookStatsMap = new Map(
-    bookStats.map((r) => [
-      r.bookId,
-      {
-        attempted: Number(r.attempted),
-        accuracy: Number(r.total) > 0
-          ? Math.round((Number(r.correct) / Number(r.total)) * 100)
-          : null,
-      },
-    ])
-  );
+    bookStatsMap = new Map(
+      bookStats.map((r) => [
+        r.bookId,
+        {
+          attempted: Number(r.attempted),
+          accuracy: Number(r.total) > 0
+            ? Math.round((Number(r.correct) / Number(r.total)) * 100)
+            : null,
+        },
+      ])
+    );
+  }
 
   const bookData = books.map((b: (typeof books)[number]) => {
     const totalQuestions = b.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);

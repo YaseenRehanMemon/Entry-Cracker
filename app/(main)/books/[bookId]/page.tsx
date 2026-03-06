@@ -1,7 +1,7 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { redirect, notFound } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import ChapterGrid from "@/components/book/ChapterGrid";
@@ -14,65 +14,72 @@ export default async function BookDetailPage({
   params: Promise<{ bookId: string }>;
 }) {
   const session = await getServerSession(authOptions);
-  if (!session?.user?.id) redirect("/login");
-
   const { bookId } = await params;
-  const userId = session.user.id;
+  const userId = session?.user?.id;
+  const role = session?.user?.role || "USER";
 
   const book = await getCachedBook(bookId);
-
   if (!book) notFound();
 
-  const hasBookAccessResult = await checkBookAccess(userId, session.user.role, bookId);
+  const hasBookAccessResult = userId ? await checkBookAccess(userId, role, bookId) : false;
 
-  // Get active practice sessions for this book's chapters
-  const activeSessions = await prisma.practiceSession.findMany({
-    where: {
-      userId,
-      isComplete: false,
-      chapter: { bookId },
-    },
-    select: { chapterId: true, currentIndex: true, totalQuestions: true },
-  });
-  const activeSessionMap = new Map(activeSessions.map((s) => [s.chapterId, s]));
+  // Get active practice sessions (only if logged in)
+  let activeSessionMap = new Map<string, any>();
+  if (userId) {
+    const activeSessions = await prisma.practiceSession.findMany({
+      where: {
+        userId,
+        isComplete: false,
+        chapter: { bookId },
+      },
+      select: { chapterId: true, currentIndex: true, totalQuestions: true },
+    });
+    activeSessionMap = new Map(activeSessions.map((s) => [s.chapterId, s]));
+  }
 
-  // Get per-chapter + book-level attempt stats via DB aggregation
-  const [chapterStatsRaw, bookTotals] = await Promise.all([
-    prisma.$queryRaw<
-      { chapterId: string; solved: bigint; correct: bigint; total: bigint }[]
-    >`
-      SELECT
-        q."chapterId",
-        COUNT(DISTINCT ua."questionId")               AS solved,
-        COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
-        COUNT(*)                                       AS total
-      FROM "UserAttempt" ua
-      JOIN "Question" q  ON q.id  = ua."questionId"
-      JOIN "Chapter"  ch ON ch.id = q."chapterId"
-      WHERE ua."userId" = ${userId}
-        AND ch."bookId" = ${bookId}
-      GROUP BY q."chapterId"
-    `,
-    prisma.$queryRaw<[{ solved: bigint; correct: bigint; total: bigint }]>`
-      SELECT
-        COUNT(DISTINCT ua."questionId")               AS solved,
-        COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
-        COUNT(*)                                       AS total
-      FROM "UserAttempt" ua
-      JOIN "Question" q  ON q.id  = ua."questionId"
-      JOIN "Chapter"  ch ON ch.id = q."chapterId"
-      WHERE ua."userId" = ${userId}
-        AND ch."bookId" = ${bookId}
-    `,
-  ]);
+  // Get per-chapter + book-level attempt stats via DB aggregation (only if logged in)
+  let chapterStatsMap = new Map<string, { solved: number; correct: number; total: number }>();
+  let bookTotals = [{ solved: BigInt(0), correct: BigInt(0), total: BigInt(0) }];
 
-  const chapterStatsMap = new Map(
-    chapterStatsRaw.map((r) => [r.chapterId, {
-      solved: Number(r.solved),
-      correct: Number(r.correct),
-      total: Number(r.total),
-    }])
-  );
+  if (userId) {
+    const [chapterStatsRaw, bookTotalsRaw] = await Promise.all([
+      prisma.$queryRaw<
+        { chapterId: string; solved: bigint; correct: bigint; total: bigint }[]
+      >`
+        SELECT
+          q."chapterId",
+          COUNT(DISTINCT ua."questionId")               AS solved,
+          COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+          COUNT(*)                                       AS total
+        FROM "UserAttempt" ua
+        JOIN "Question" q  ON q.id  = ua."questionId"
+        JOIN "Chapter"  ch ON ch.id = q."chapterId"
+        WHERE ua."userId" = ${userId}
+          AND ch."bookId" = ${bookId}
+        GROUP BY q."chapterId"
+      `,
+      prisma.$queryRaw<[{ solved: bigint; correct: bigint; total: bigint }]>`
+        SELECT
+          COUNT(DISTINCT ua."questionId")               AS solved,
+          COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+          COUNT(*)                                       AS total
+        FROM "UserAttempt" ua
+        JOIN "Question" q  ON q.id  = ua."questionId"
+        JOIN "Chapter"  ch ON ch.id = q."chapterId"
+        WHERE ua."userId" = ${userId}
+          AND ch."bookId" = ${bookId}
+      `,
+    ]);
+    
+    chapterStatsMap = new Map(
+      chapterStatsRaw.map((r) => [r.chapterId, {
+        solved: Number(r.solved),
+        correct: Number(r.correct),
+        total: Number(r.total),
+      }])
+    );
+    bookTotals = bookTotalsRaw as any;
+  }
 
   const totalQuestions = book.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
   const totalSolved   = Number(bookTotals[0]?.solved  ?? 0);
@@ -114,21 +121,24 @@ export default async function BookDetailPage({
       </div>
 
       {/* Upsell banner for locked books */}
-      {!hasBookAccessResult && book.price > 0 && (
-        <Link
-          href="/pricing"
-          className="block p-4 rounded-lg bg-accent-subtle border border-accent/20 hover:border-accent/40 transition-colors"
+      {!hasBookAccessResult && (
+        <div
+          className="block p-4 rounded-lg bg-accent-subtle border border-accent/20"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-body font-semibold text-accent">Unlock this book</p>
+              <p className="text-body font-semibold text-accent">
+                {userId ? "Unlock this book" : "Sign in to unlock full access"}
+              </p>
               <p className="text-body-sm text-text-secondary mt-0.5">
-                Get full access to all chapters for Rs. {book.price.toLocaleString()}
+                {book.price > 0 
+                  ? `Get full access to all chapters for Rs. ${book.price.toLocaleString()}`
+                  : "Sign in to start practicing all chapters."}
               </p>
             </div>
-            <span className="text-h3 font-bold text-accent">Rs. {book.price.toLocaleString()}</span>
+            {book.price > 0 && <span className="text-h3 font-bold text-accent">Rs. {book.price.toLocaleString()}</span>}
           </div>
-        </Link>
+        </div>
       )}
 
       {/* Chapters */}
@@ -138,7 +148,7 @@ export default async function BookDetailPage({
         </h2>
         <ChapterGrid
           bookId={bookId}
-          chapters={book.chapters.map((ch: typeof book.chapters[number], i: number) => {
+          chapters={book.chapters.map((ch: any, i: number) => {
             const stats = chapterStatsMap.get(ch.id);
             const canAccess = hasBookAccessResult || ch.isFreeDemo;
             const solved = stats?.solved || 0;
