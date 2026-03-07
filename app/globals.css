@@ -57,45 +57,48 @@
 
 /* Dark mode overrides */
 .dark {
-  --color-accent: #6366F1;
-  --color-accent-hover: #4F46E5;
-  --color-accent-subtle: rgba(99, 102, 241, 0.12);
+  --color-accent: #3B82F6;
+  --color-accent-hover: #2563EB;
+  --color-accent-subtle: #3B82F615;
 
   --color-success: #10B981;
-  --color-success-bg: rgba(16, 185, 129, 0.08);
+  --color-success-bg: #10B98115;
   --color-error: #EF4444;
-  --color-error-bg: rgba(239, 68, 68, 0.08);
+  --color-error-bg: #EF444414;
   --color-warning: #F59E0B;
-  --color-warning-bg: rgba(245, 158, 11, 0.08);
-  --color-info: #3B82F6;
-  --color-info-bg: rgba(59, 130, 246, 0.08);
+  --color-warning-bg: #F59E0B14;
+  --color-info: #60A5FA;
+  --color-info-bg: #60A5FA14;
 
-  --color-surface-primary: #080C14;
-  --color-surface-secondary: #0F172A;
-  --color-surface-tertiary: #1E293B;
+  --color-surface-primary: #0B1120;
+  --color-surface-secondary: #141D2F;
+  --color-surface-tertiary: #1A2540;
   --color-surface-hover: #334155;
 
   --color-border-default: #1E293B;
   --color-border-strong: #334155;
 
-  --color-text-primary: #F8FAFC;
+  --color-text-primary: #F1F5F9;
   --color-text-secondary: #94A3B8;
   --color-text-tertiary: #64748B;
-  --color-text-inverse: #020617;
+  --color-text-inverse: #0F172A;
 
-  --color-option-default: #0F172A;
-  --color-option-default-hover: #1E293B;
-  --color-option-selected: rgba(99, 102, 241, 0.1);
-  --color-option-selected-border: #6366F1;
-  --color-option-correct: rgba(16, 185, 129, 0.15);
-  --color-option-correct-border: #10B981;
-  --color-option-wrong: rgba(239, 68, 68, 0.15);
-  --color-option-wrong-border: #EF4444;
+  --color-option-default: #141D2F;
+  --color-option-default-hover: #1A2540;
+  --color-option-selected: #3B82F615;
+  --color-option-selected-border: #3B82F6;
+  --color-option-correct: #10B98115;
+  --color-option-correct-border: #10B98180;
+  --color-option-wrong: #EF444415;
+  --color-option-wrong-border: #EF444480;
 
-  --color-timer-bg: #1E293B;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.6);
+  --color-timer-bg: #1A2540;
+  --color-timer-warning-bg: #78350F40;
+  --color-timer-critical-bg: #7F1D1D50;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 /* Base */

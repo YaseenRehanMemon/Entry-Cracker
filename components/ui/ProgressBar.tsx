@@ -25,18 +25,18 @@ export default function ProgressBar({
       aria-valuemax={100}
       aria-label={ariaLabel ?? `${percentage}% complete`}
       className={cn(
-        "w-full h-2 bg-slate-800/50 rounded-full overflow-hidden p-0.5 border border-slate-700/30",
+        "w-full h-1.5 bg-surface-tertiary rounded-sm overflow-hidden",
         className
       )}
     >
       <div
         className={cn(
-          "h-full rounded-full transition-all duration-500 ease-out relative",
+          "h-full rounded-sm transition-all duration-300 ease-out",
           {
-            "bg-gradient-to-r from-indigo-500 to-purple-500 shadow-[0_0_10px_rgba(99,102,241,0.3)]": color === "accent",
-            "bg-gradient-to-r from-emerald-500 to-teal-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]": color === "success",
-            "bg-gradient-to-r from-amber-400 to-orange-500 shadow-[0_0_10px_rgba(245,158,11,0.3)]": color === "warning",
-            "bg-gradient-to-r from-rose-500 to-red-600 shadow-[0_0_10px_rgba(239,68,68,0.3)]": color === "error",
+            "bg-accent": color === "accent",
+            "bg-success": color === "success",
+            "bg-warning": color === "warning",
+            "bg-error": color === "error",
           }
         )}
         style={{ width: `${percentage}%` }}

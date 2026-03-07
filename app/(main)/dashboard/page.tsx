@@ -136,21 +136,16 @@ export default async function DashboardPage() {
       )}
 
       {/* Stat bar */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
-          { label: "QUESTIONS SOLVED", value: totalAttempts.toLocaleString(), color: "from-indigo-500/10 to-indigo-500/5", border: "border-indigo-500/30", text: "text-indigo-400" },
-          { label: "ACCURACY", value: `${accuracy}%`, color: "from-emerald-500/10 to-emerald-500/5", border: "border-emerald-500/30", text: "text-emerald-400" },
-          { label: "CORRECT", value: correctAttempts.toLocaleString(), color: "from-teal-500/10 to-teal-500/5", border: "border-teal-500/30", text: "text-teal-400" },
-          { label: "CHAPTERS", value: uniqueChapters.toString(), color: "from-amber-500/10 to-amber-500/5", border: "border-amber-500/30", text: "text-amber-400" },
+          { label: "QUESTIONS SOLVED", value: totalAttempts.toLocaleString(), border: "border-accent" },
+          { label: "ACCURACY", value: `${accuracy}%`, border: "border-success" },
+          { label: "CORRECT", value: correctAttempts.toLocaleString(), border: "border-[#10B981]" },
+          { label: "CHAPTERS", value: uniqueChapters.toString(), border: "border-warning" },
         ].map((s) => (
-          <div key={s.label} className={cn(
-            "relative group bg-gradient-to-br border rounded-2xl p-5 shadow-lg shadow-black/20 overflow-hidden",
-            s.color,
-            s.border
-          )}>
-            <div className="absolute -right-4 -top-4 w-12 h-12 bg-white/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 text-slate-400">{s.label}</p>
-            <p className={cn("text-3xl font-black mt-1 tracking-tighter", s.text)}>{s.value}</p>
+          <div key={s.label} className={`bg-surface-tertiary rounded-md p-3 border-l-[3px] ${s.border}`}>
+            <p className="text-overline text-text-tertiary">{s.label}</p>
+            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
           </div>
         ))}
       </div>

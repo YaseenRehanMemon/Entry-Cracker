@@ -149,46 +149,21 @@ export default async function LandingPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-24 relative overflow-hidden bg-[#080C14]">
-        {/* Decorative Mesh Gradient Background */}
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="py-20 border-y border-border-default">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {[
-              { icon: BookOpen, value: "16,000+", label: "Real MCQs", desc: "Largest database in Pakistan", color: "from-indigo-500 to-indigo-700", accent: "indigo" },
-              { icon: Users, value: "5,000+", label: "Active Students", desc: "Trust from top academies", color: "from-purple-500 to-purple-700", accent: "purple" },
-              { icon: Trophy, value: "98%", label: "Success Rate", desc: "Proven track record", color: "from-emerald-500 to-emerald-700", accent: "emerald" },
+              { icon: BookOpen, value: "16,000+", label: "Real MCQs", desc: "From past papers & academies" },
+              { icon: Users, value: "5,000+", label: "Active Students", desc: "Preparing for entry tests" },
+              { icon: Trophy, value: "98%", label: "Success Rate", desc: "Students achieved their goals" },
             ].map((stat) => (
-              <div key={stat.label} className="group relative bg-[#111827] border border-slate-800 p-10 rounded-[3rem] overflow-hidden flex flex-col items-center text-center transition-all duration-500 hover:border-indigo-500/40 hover:shadow-2xl hover:shadow-indigo-500/10 hover:-translate-y-2">
-                {/* Background Glow */}
-                <div className={`absolute -right-10 -bottom-10 w-32 h-32 bg-${stat.accent}-500/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700`}></div>
-                <div className={`absolute -left-10 -top-10 w-24 h-24 bg-${stat.accent}-500/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700`}></div>
-
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${stat.color} text-white flex items-center justify-center shadow-2xl shadow-black/40 mb-8 transform group-hover:rotate-6 transition-transform`}>
-                  <stat.icon className="h-8 w-8" strokeWidth={2.5} />
+              <div key={stat.label} className="text-center group">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <stat.icon className="h-6 w-6" />
                 </div>
-                
-                <div className="space-y-2">
-                  <p className="text-6xl font-black text-white tracking-tighter italic drop-shadow-md">
-                    {stat.value}
-                  </p>
-                  <p className="text-sm font-black text-indigo-400 uppercase tracking-[0.3em] pl-1">
-                    {stat.label}
-                  </p>
-                </div>
-                
-                <p className="mt-6 text-slate-400 font-medium leading-relaxed">
-                  {stat.desc}
-                </p>
-
-                {/* Status Bar Indicator */}
-                <div className="mt-8 flex gap-1.5">
-                  <div className={`h-1.5 w-6 rounded-full bg-${stat.accent}-500`}></div>
-                  <div className={`h-1.5 w-3 rounded-full bg-${stat.accent}-500/30`}></div>
-                  <div className={`h-1.5 w-1.5 rounded-full bg-${stat.accent}-500/10`}></div>
-                </div>
+                <div className="text-4xl sm:text-5xl font-bold text-text-primary mb-2">{stat.value}</div>
+                <div className="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">{stat.label}</div>
+                <div className="text-xs text-text-tertiary">{stat.desc}</div>
               </div>
             ))}
           </div>

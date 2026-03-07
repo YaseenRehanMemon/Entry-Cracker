@@ -97,11 +97,11 @@ export default function DemoMcq() {
 
             if (showResult) {
               if (isOptCorrect) {
-                bgColor = "bg-emerald-500/25 border-emerald-500/60 shadow-[0_0_15px_rgba(16,185,129,0.15)]";
-                textColor = "text-emerald-600 dark:text-emerald-400 font-black";
+                bgColor = "bg-emerald-500/10 border-emerald-500/50";
+                textColor = "text-emerald-600 dark:text-emerald-400";
               } else if (isSelected) {
-                bgColor = "bg-rose-500/25 border-rose-500/60 shadow-[0_0_15px_rgba(239,68,68,0.15)]";
-                textColor = "text-rose-600 dark:text-rose-400 font-black";
+                bgColor = "bg-rose-500/10 border-rose-500/50";
+                textColor = "text-rose-600 dark:text-rose-400";
               } else {
                 bgColor = "bg-transparent border-border-default opacity-40";
                 textColor = "text-text-tertiary dark:text-slate-50";
@@ -113,24 +113,19 @@ export default function DemoMcq() {
                 key={opt.key}
                 disabled={selected !== null}
                 onClick={() => handleSelect(opt.key)}
-                className={`w-full text-left p-3.5 sm:p-4 rounded-xl border ${bgColor} transition-all duration-200 group relative flex items-start gap-3 cursor-pointer overflow-hidden`}
+                className={`w-full text-left p-3.5 sm:p-4 rounded-xl border ${bgColor} transition-all duration-200 group relative flex items-start gap-3 cursor-pointer`}
               >
-                {/* Vertical Accent for Demo */}
-                {showResult && (isOptCorrect || isSelected) && (
-                  <div className={`absolute inset-y-0 left-0 w-[10px] ${isOptCorrect ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                )}
-                
-                <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border ${isSelected ? 'border-current' : 'border-border-strong dark:border-slate-600'} flex items-center justify-center shrink-0 mt-0.5 text-[10px] sm:text-xs font-black ${textColor} ${showResult && (isOptCorrect || isSelected) ? 'ml-1.5' : ''}`}>
+                <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border ${isSelected ? 'border-current' : 'border-border-strong dark:border-slate-600'} flex items-center justify-center shrink-0 mt-0.5 text-[10px] sm:text-xs font-bold ${textColor}`}>
                   {opt.key}
                 </div>
                 <div className={`text-sm sm:text-base font-medium ${textColor}`}>
                   <MathText text={opt.text} />
                 </div>
                 {showResult && isOptCorrect && (
-                  <CheckCircle2 className="h-5 w-5 text-emerald-500 ml-auto shrink-0 animate-scale-in" strokeWidth={3} />
+                  <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-500 ml-auto shrink-0" />
                 )}
                 {showResult && isSelected && !isOptCorrect && (
-                  <XCircle className="h-5 w-5 text-rose-500 ml-auto shrink-0 animate-scale-in" strokeWidth={3} />
+                  <XCircle className="h-4 w-4 sm:h-5 sm:w-5 text-rose-500 ml-auto shrink-0" />
                 )}
               </button>
             );

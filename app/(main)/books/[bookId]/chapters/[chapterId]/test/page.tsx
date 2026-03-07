@@ -91,9 +91,15 @@ export default function TestPage() {
 
   // Body scroll lock
   useEffect(() => {
+    if (test.status === "completed") {
+      document.body.style.overflow = "";
+      return;
+    }
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, []);
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [test.status]);
 
   // Loading
   if (test.status === "loading" || test.status === "idle") {
