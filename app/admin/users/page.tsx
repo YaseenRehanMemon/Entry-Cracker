@@ -4,7 +4,8 @@ import { useEffect, useState, useCallback } from "react";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import { useToast } from "@/components/ui/Toast";
-import { Search, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { Search, Loader2, BarChart3 } from "lucide-react";
 
 interface User {
   id: string;
@@ -122,6 +123,11 @@ export default function AdminUsersPage() {
                   <td className="px-4 py-2.5 text-body-sm text-text-tertiary">{u._count.bookAccess}</td>
                   <td className="px-4 py-2.5">
                     <div className="flex gap-1.5">
+                      <Link href={`/admin/users/${u.id}`}>
+                        <Button size="sm" variant="ghost" title="View Progress">
+                          <BarChart3 className="h-4 w-4" />
+                        </Button>
+                      </Link>
                       <Button size="sm" variant="ghost" onClick={() => toggleRole(u.id, u.role)}>
                         {u.role === "ADMIN" ? "Demote" : "Promote"}
                       </Button>

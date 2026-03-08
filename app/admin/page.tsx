@@ -14,7 +14,7 @@ export default async function AdminDashboardPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
   if (session.user.role !== "ADMIN") redirect("/dashboard");
-  const [users, questions, attempts, correct, recentUsers, pendingPurchases] = await Promise.all([
+  const [users, questions, attempts, correct, recentUsers, pendingPurchases, activeSessions] = await Promise.all([
     prisma.user.count(),
     prisma.question.count(),
     prisma.userAttempt.count(),
@@ -25,6 +25,7 @@ export default async function AdminDashboardPage() {
       select: { id: true, name: true, email: true, role: true, createdAt: true },
     }),
     prisma.purchase.count({ where: { status: "PENDING" } }),
+    prisma.userSession.count(),
   ]);
 
   const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
@@ -33,9 +34,10 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       <h1 className="text-h1 text-text-primary">Admin Dashboard</h1>
 
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
         {[
           { label: "USERS", value: users },
+          { label: "ACTIVE SESSIONS", value: activeSessions },
           { label: "QUESTIONS", value: questions.toLocaleString() },
           { label: "ATTEMPTS", value: attempts.toLocaleString() },
           { label: "ACCURACY", value: `${accuracy}%` },

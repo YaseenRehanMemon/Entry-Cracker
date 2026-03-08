@@ -88,9 +88,23 @@ export async function middleware(request: NextRequest) {
   }
 
   // --- JWT authentication for API routes (skip auth routes) ---
-  if (pathname.startsWith("/api/") && !pathname.startsWith("/api/auth/")) {
-    const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
+  const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
 
+  // Redirect authenticated users away from auth pages
+  if (token && (pathname === "/login" || pathname === "/register")) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
+  // Redirect deactivated users to login
+  if (token && token.isActive === false && !pathname.startsWith("/api/auth")) {
+    const res = NextResponse.redirect(new URL("/login?error=Deactivated", request.url));
+    // Clear the session cookie (optional but recommended)
+    res.cookies.delete("next-auth.session-token");
+    res.cookies.delete("__Secure-next-auth.session-token");
+    return res;
+  }
+
+  if (pathname.startsWith("/api/") && !pathname.startsWith("/api/auth/")) {
     if (!token) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -139,5 +153,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/api/:path*",
+  matcher: ["/api/:path*", "/login", "/register"],
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -14,6 +14,17 @@ function LoginForm() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
+  
+  const authError = searchParams.get("error");
+  
+  useEffect(() => {
+    if (authError === "Deactivated") {
+      setError("Your account has been deactivated. Please contact support.");
+    } else if (authError?.includes("three devices") || authError === "Callback") {
+      // "Callback" is often the generic error NextAuth gives for signIn callback failures
+      setError("You are already logged in on 3 devices. Please log out from another device first.");
+    }
+  }, [authError]);
   const rawCallbackUrl = searchParams.get("callbackUrl") ?? "/dashboard";
   const callbackUrl = rawCallbackUrl.startsWith("/") && !rawCallbackUrl.startsWith("//")
     ? rawCallbackUrl
@@ -34,7 +45,11 @@ function LoginForm() {
     setLoading(false);
 
     if (result?.error) {
-      setError("Invalid email or password");
+      if (result.error.includes("three devices")) {
+        setError("You are already logged in on 3 devices. Please log out from another device first.");
+      } else {
+        setError("Invalid email or password");
+      }
     } else {
       window.location.href = callbackUrl;
     }

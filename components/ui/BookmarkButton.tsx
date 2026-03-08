@@ -39,7 +39,10 @@ export default function BookmarkButton({
 
   const toggleBookmark = async (e?: React.MouseEvent) => {
     e?.stopPropagation();
-    setIsLoading(true);
+    
+    // Optimistic update
+    const previousState = isBookmarked;
+    setIsBookmarked(!previousState);
 
     try {
       const res = await fetch(`/api/bookmarks/${questionId}`, {
@@ -47,14 +50,16 @@ export default function BookmarkButton({
         headers: { "Content-Type": "application/json" },
       });
 
-      if (res.ok) {
+      if (!res.ok) {
+        // Revert if failed
+        setIsBookmarked(previousState);
+      } else {
         const data = await res.json();
         setIsBookmarked(!!data.bookmark);
       }
     } catch (error) {
       console.error("Failed to toggle bookmark:", error);
-    } finally {
-      setIsLoading(false);
+      setIsBookmarked(previousState);
     }
   };
 

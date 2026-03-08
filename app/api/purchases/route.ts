@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { BUNDLE_TYPES } from "@/lib/constants";
+import { getSiteSettings } from "@/lib/settings";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -58,7 +59,8 @@ export async function POST(request: Request) {
     // Determine amount
     let amount = 0;
     if (bundleType) {
-      amount = BUNDLE_TYPES[bundleType as keyof typeof BUNDLE_TYPES].price;
+      const settings = await getSiteSettings();
+      amount = settings.bundlePrices[bundleType as keyof typeof settings.bundlePrices] ?? BUNDLE_TYPES[bundleType as keyof typeof BUNDLE_TYPES].price;
     } else if (bookId) {
       const book = await prisma.book.findUnique({
         where: { id: bookId },

@@ -3,10 +3,13 @@ import { APP_NAME } from "@/lib/constants";
 import LandingNav from "@/components/layout/LandingNav";
 import DemoMcq from "@/components/landing/DemoMcq";
 import BookMarquee from "@/components/landing/BookMarquee";
-import { Rocket, Sparkles, Users, BookOpen, Trophy } from "lucide-react";
+import { Rocket, Sparkles, Users, BookOpen, Trophy, LayoutDashboard } from "lucide-react";
 import { prisma } from "@/lib/db";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 export default async function LandingPage() {
+  const session = await getServerSession(authOptions);
   // Fetch real books for the marquee
   const books = await prisma.book.findMany({
     include: {
@@ -77,13 +80,23 @@ export default async function LandingPage() {
             Join thousands of students from KIPS, STEP, and Stars Academy who are already preparing smarter.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/register"
-              className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl hover:opacity-90 transition-all duration-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] dark:shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
-            >
-              Get Started Free
-              <Rocket className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            {session ? (
+              <Link
+                href="/dashboard"
+                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl hover:opacity-90 transition-all duration-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] dark:shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
+              >
+                Go to Dashboard
+                <LayoutDashboard className="h-5 w-5 ml-2 group-hover:scale-110 transition-transform" />
+              </Link>
+            ) : (
+              <Link
+                href="/register"
+                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl hover:opacity-90 transition-all duration-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] dark:shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
+              >
+                Get Started Free
+                <Rocket className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            )}
             <Link
               href="/library"
               className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-text-primary bg-surface-secondary border border-border-default rounded-2xl hover:bg-surface-hover hover:border-border-strong transition-all shadow-sm"
@@ -91,9 +104,11 @@ export default async function LandingPage() {
               Browse Library
             </Link>
           </div>
-          <p className="text-text-tertiary text-sm mt-6">
-            No credit card required. First 2 chapters free.
-          </p>
+          {!session && (
+            <p className="text-text-tertiary text-sm mt-6">
+              No credit card required. First 2 chapters free.
+            </p>
+          )}
         </div>
       </section>
 
@@ -183,8 +198,17 @@ export default async function LandingPage() {
               </span>
             </div>
             <div className="flex gap-6 text-sm text-text-tertiary">
-              <Link href="/login" className="hover:text-text-primary transition-colors">Sign In</Link>
-              <Link href="/register" className="hover:text-text-primary transition-colors">Create Account</Link>
+              {session ? (
+                <>
+                  <Link href="/dashboard" className="hover:text-text-primary transition-colors">Dashboard</Link>
+                  <Link href="/library" className="hover:text-text-primary transition-colors">Library</Link>
+                </>
+              ) : (
+                <>
+                  <Link href="/login" className="hover:text-text-primary transition-colors">Sign In</Link>
+                  <Link href="/register" className="hover:text-text-primary transition-colors">Create Account</Link>
+                </>
+              )}
               <a href="mailto:support@entrycracker.com" className="hover:text-text-primary transition-colors">Support</a>
             </div>
           </div>

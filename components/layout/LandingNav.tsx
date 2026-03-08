@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { GraduationCap, Sun, Moon } from "lucide-react";
+import { GraduationCap, Sun, Moon, LayoutDashboard, User } from "lucide-react";
 import { APP_NAME } from "@/lib/constants";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { useSession } from "next-auth/react";
 
 export default function LandingNav() {
   const { resolved, setTheme } = useTheme();
+  const { data: session } = useSession();
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border-default/50 bg-surface-primary/70 backdrop-blur-xl">
@@ -37,18 +39,39 @@ export default function LandingNav() {
           
           <div className="h-4 w-px bg-border-default hidden sm:block mx-1" />
 
-          <Link
-            href="/login"
-            className="text-sm font-semibold text-text-secondary hover:text-text-primary transition-colors"
-          >
-            Sign In
-          </Link>
-          <Link
-            href="/register"
-            className="hidden md:inline-flex bg-accent hover:opacity-90 text-white px-5 py-2 rounded-full text-sm font-bold shadow-[0_0_15px_rgba(99,102,241,0.3)] transition-all duration-300"
-          >
-            Create Account
-          </Link>
+          {session ? (
+            <>
+              <Link
+                href="/dashboard"
+                className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-text-secondary hover:text-text-primary transition-colors"
+              >
+                <LayoutDashboard className="h-4 w-4" />
+                Dashboard
+              </Link>
+              <Link
+                href="/settings"
+                className="flex items-center gap-2 bg-accent hover:opacity-90 text-white px-4 py-2 rounded-full text-sm font-bold shadow-md transition-all duration-300"
+              >
+                <User className="h-4 w-4" />
+                <span className="hidden sm:inline">Profile</span>
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="text-sm font-semibold text-text-secondary hover:text-text-primary transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/register"
+                className="hidden md:inline-flex bg-accent hover:opacity-90 text-white px-5 py-2 rounded-full text-sm font-bold shadow-[0_0_15px_rgba(99,102,241,0.3)] transition-all duration-300"
+              >
+                Create Account
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </nav>

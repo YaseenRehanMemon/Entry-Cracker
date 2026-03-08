@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import MathText from "@/components/ui/MathTextDynamic";
+import MCQOption from "@/components/ui/MCQOption";
 import { CheckCircle2, XCircle, Sparkles, Loader2, ArrowRight, RotateCcw } from "lucide-react";
 import Button from "@/components/ui/Button";
 
@@ -86,48 +87,28 @@ export default function DemoMcq() {
         </div>
 
         {/* Options */}
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {q.options.map((opt) => {
             const isSelected = selected === opt.key;
-            const showResult = selected !== null;
-            const isOptCorrect = opt.isCorrect;
-
-            let bgColor = "bg-transparent border-border-default hover:border-border-strong hover:bg-surface-hover";
-            let textColor = "text-text-primary dark:text-slate-300";
-
-            if (showResult) {
-              if (isOptCorrect) {
-                bgColor = "bg-emerald-500/10 border-emerald-500/50";
-                textColor = "text-emerald-600 dark:text-emerald-400";
-              } else if (isSelected) {
-                bgColor = "bg-rose-500/10 border-rose-500/50";
-                textColor = "text-rose-600 dark:text-rose-400";
-              } else {
-                bgColor = "bg-transparent border-border-default opacity-40";
-                textColor = "text-text-tertiary dark:text-slate-50";
-              }
+            
+            let state: "default" | "selected" | "correct" | "wrong" | "disabled" = "default";
+            if (selected) {
+              if (opt.isCorrect) state = "correct";
+              else if (isSelected) state = "wrong";
+              else state = "disabled";
+            } else if (isSelected) {
+              state = "selected";
             }
 
             return (
-              <button
+              <MCQOption
                 key={opt.key}
-                disabled={selected !== null}
+                optionKey={opt.key}
+                text={opt.text}
+                state={state}
                 onClick={() => handleSelect(opt.key)}
-                className={`w-full text-left p-3.5 sm:p-4 rounded-xl border ${bgColor} transition-all duration-200 group relative flex items-start gap-3 cursor-pointer`}
-              >
-                <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border ${isSelected ? 'border-current' : 'border-border-strong dark:border-slate-600'} flex items-center justify-center shrink-0 mt-0.5 text-[10px] sm:text-xs font-bold ${textColor}`}>
-                  {opt.key}
-                </div>
-                <div className={`text-sm sm:text-base font-medium ${textColor}`}>
-                  <MathText text={opt.text} />
-                </div>
-                {showResult && isOptCorrect && (
-                  <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-500 ml-auto shrink-0" />
-                )}
-                {showResult && isSelected && !isOptCorrect && (
-                  <XCircle className="h-4 w-4 sm:h-5 sm:w-5 text-rose-500 ml-auto shrink-0" />
-                )}
-              </button>
+                disabled={selected !== null}
+              />
             );
           })}
         </div>

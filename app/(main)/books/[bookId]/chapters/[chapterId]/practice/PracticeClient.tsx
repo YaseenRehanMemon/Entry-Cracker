@@ -1,0 +1,616 @@
+"use client";
+
+import { useEffect, useState, useMemo, useRef, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import usePracticeMode from "@/hooks/usePracticeMode";
+import useTimer from "@/hooks/useTimer";
+import MCQOption from "@/components/ui/MCQOption";
+import MathText from "@/components/ui/MathTextDynamic";
+import Button from "@/components/ui/Button";
+import Badge from "@/components/ui/Badge";
+import ProgressBar from "@/components/ui/ProgressBar";
+import Timer from "@/components/ui/Timer";
+import ResumePrompt from "@/components/ui/ResumePrompt";
+import { loadSession, type PersistedPracticeSession } from "@/lib/practiceSession";
+import BookmarkButton from "@/components/ui/BookmarkButton";
+import {
+  ArrowLeft,
+  ArrowRight,
+  SkipForward,
+  Loader2,
+  CheckCircle2,
+  XCircle,
+  RotateCcw,
+  AlertTriangle,
+  X,
+  Sparkles,
+  Save,
+} from "lucide-react";
+import type { QuestionWithOptions } from "@/types";
+import { pickExplanation, formatDuration } from "@/lib/utils";
+import QuestionReviewCard from "@/components/ui/QuestionReviewCard";
+
+interface PracticeClientProps {
+  bookId: string;
+  chapterId: string;
+  userId: string;
+  initialQuestions: QuestionWithOptions[];
+  initialTotalQuestions: number;
+  initialTotalPages: number;
+  initialChapterName: string;
+  initialBookName: string;
+}
+
+export default function PracticeClient({
+  bookId,
+  chapterId,
+  userId,
+  initialQuestions,
+  initialTotalQuestions,
+  initialTotalPages,
+  initialChapterName,
+  initialBookName,
+}: PracticeClientProps) {
+  const router = useRouter();
+  const PAGE_SIZE = 20;
+
+  const [questions, setQuestions] = useState<QuestionWithOptions[]>(initialQuestions);
+  const [totalQuestions] = useState(initialTotalQuestions);
+  const [totalPages] = useState(initialTotalPages);
+  const [chapterName] = useState(initialChapterName);
+  const [bookName] = useState(initialBookName);
+  
+  const prefetchedRef = useRef<Set<number>>(new Set([1]));
+  const retryCountRef = useRef<Map<number, number>>(new Map());
+  const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
+
+  // Resume flow state
+  const [resumeDecision, setResumeDecision] = useState<"pending" | "prompt" | "resume" | "fresh">("pending");
+  const [savedSession, setSavedSession] = useState<PersistedPracticeSession | null>(null);
+
+  const timer = useTimer({
+    mode: "stopwatch",
+    initialMs: 0, // Will be set after resume decision
+  });
+
+  const fetchPage = useCallback(async (pageNum: number) => {
+    const res = await fetch(
+      `/api/chapters/${chapterId}/questions?mode=practice&page=${pageNum}&pageSize=${PAGE_SIZE}`
+    );
+    if (!res.ok) throw new Error("Failed to load");
+    return res.json();
+  }, [chapterId]);
+
+  useEffect(() => {
+    // Check for saved session on mount
+    const existing = loadSession(userId, chapterId);
+    if (existing && existing.totalQuestions === initialTotalQuestions) {
+      setSavedSession(existing);
+      setResumeDecision("prompt");
+    } else {
+      setResumeDecision("fresh");
+    }
+  }, [userId, chapterId, initialTotalQuestions]);
+
+  // Start timer once decision is made (not during prompt)
+  useEffect(() => {
+    if (resumeDecision === "fresh") {
+      timer.start();
+    } else if (resumeDecision === "resume" && savedSession) {
+      timer.reset(savedSession.elapsedMs);
+      timer.start();
+    }
+  }, [resumeDecision, savedSession, timer]);
+
+  const initialSession = resumeDecision === "resume" ? savedSession : null;
+  const initialElapsedMs = resumeDecision === "resume" && savedSession ? savedSession.elapsedMs : 0;
+
+  const practice = usePracticeMode({
+    questions,
+    totalQuestions,
+    chapterId,
+    bookId,
+    chapterName,
+    bookName,
+    userId,
+    initialSession,
+    initialElapsedMs,
+  });
+
+  // Keep elapsed time synced via ref (avoids useEffect on every 100ms tick)
+  const timerMsRef = useRef(timer.timeMs);
+  timerMsRef.current = timer.timeMs;
+  practice.updateElapsedMs(timer.timeMs);
+
+  // Prefetch next page based on current question index (with retry on failure)
+  useEffect(() => {
+    const currentPage = Math.floor(practice.currentIndex / PAGE_SIZE) + 1;
+    const nextPage = currentPage + 1;
+
+    if (nextPage <= totalPages && !prefetchedRef.current.has(nextPage)) {
+      prefetchedRef.current.add(nextPage);
+      fetchPage(nextPage)
+        .then((data) => {
+          setQuestions((prev) => [...prev, ...data.questions]);
+          retryCountRef.current.delete(nextPage);
+        })
+        .catch(() => {
+          prefetchedRef.current.delete(nextPage);
+          const retries = retryCountRef.current.get(nextPage) || 0;
+          if (retries < 3) {
+            retryCountRef.current.set(nextPage, retries + 1);
+            retryTimerRef.current = setTimeout(() => {
+              setRetryTick((t) => t + 1);
+            }, 1000 * Math.pow(2, retries)); // 1s, 2s, 4s
+          }
+        });
+    }
+
+    return () => {
+      if (retryTimerRef.current) {
+        clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
+    };
+  }, [practice.currentIndex, totalPages, retryTick, fetchPage]);
+
+  // On restore from a high currentIndex, fetch all needed pages
+  const hasRestoredPages = useRef(false);
+  useEffect(() => {
+    if (resumeDecision !== "resume" || !savedSession || hasRestoredPages.current || totalPages === 0) return;
+    hasRestoredPages.current = true;
+
+    const targetPage = Math.floor(savedSession.currentIndex / PAGE_SIZE) + 1;
+    if (targetPage <= 1) return;
+
+    async function fetchNeededPages() {
+      for (let p = 2; p <= Math.min(targetPage + 1, totalPages); p++) {
+        if (prefetchedRef.current.has(p)) continue;
+        prefetchedRef.current.add(p);
+        try {
+          const data = await fetchPage(p);
+          setQuestions((prev) => [...prev, ...data.questions]);
+        } catch {
+          prefetchedRef.current.delete(p);
+        }
+      }
+    }
+    fetchNeededPages();
+  }, [resumeDecision, savedSession, totalPages, fetchPage]);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    if (practice.inReview) return;
+    function handleKey(e: KeyboardEvent) {
+      if (practice.phase === "answering") {
+        const keys = ["a", "b", "c", "d"];
+        const idx = keys.indexOf(e.key.toLowerCase());
+        if (idx !== -1 && practice.currentQuestion?.options[idx]) {
+          practice.answerQuestion(practice.currentQuestion.options[idx].key, timer.timeMs);
+        }
+      }
+      if (e.key === "ArrowRight") {
+        if (practice.phase === "revealed") practice.nextQuestion();
+      }
+      if (e.key === "ArrowLeft") {
+        practice.previousQuestion();
+      }
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [practice, timer.timeMs]);
+
+  // Body scroll lock
+  useEffect(() => {
+    if (practice.inReview) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [practice.inReview]);
+
+  const chapterDisplayName = chapterName ? chapterName.split(" - ")[0] : "Back";
+  const chapterUrl = `/books/${bookId}/chapters/${chapterId}`;
+
+  // Resume prompt
+  if (resumeDecision === "prompt" && savedSession) {
+    return (
+      <ResumePrompt
+        session={savedSession}
+        onResume={() => setResumeDecision("resume")}
+        onStartFresh={() => {
+          practice.clearSession();
+          setSavedSession(null);
+          setResumeDecision("fresh");
+        }}
+      />
+    );
+  }
+
+  // Wait for decision
+  if (resumeDecision === "pending") {
+    return (
+      <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+        <div className="flex items-center justify-center min-h-screen">
+          <Loader2 className="h-6 w-6 animate-spin text-accent" />
+        </div>
+      </div>
+    );
+  }
+
+  // ── REVIEW MODE ──
+  if (practice.inReview || practice.isComplete) {
+    return (
+      <ReviewScreen
+        questions={questions}
+        totalQuestions={totalQuestions}
+        results={practice.results}
+        reviewExplanations={practice.reviewExplanations}
+        stats={practice.stats}
+        totalTimeMs={timer.timeMs}
+        chapterDisplayName={chapterDisplayName}
+        chapterUrl={chapterUrl}
+      />
+    );
+  }
+
+  const q = practice.currentQuestion;
+  if (!q && !practice.waitingForNextPage) return null;
+
+  const getOptionState = (optKey: string) => {
+    if (practice.phase === "revealed") {
+      if (optKey === practice.correctOption) return "correct" as const;
+      if (optKey === practice.selectedOption && !practice.isCorrect) return "wrong" as const;
+      return "disabled" as const;
+    }
+    return "default" as const;
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
+      {/* Sticky header */}
+      <div className="sticky top-0 z-10 bg-surface-primary/95 backdrop-blur-sm border-b border-border-default">
+        <div className="max-w-[680px] mx-auto px-5 lg:px-8 flex items-center justify-between h-14">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => router.push(chapterUrl)}
+              className="inline-flex items-center gap-1.5 text-body-sm text-text-secondary hover:text-text-primary transition-colors cursor-pointer font-medium"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">{chapterDisplayName}</span>
+            </button>
+            <span className="text-body font-semibold text-text-primary">
+              {practice.currentIndex + 1}/{practice.totalQuestions}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Timer timeMs={timer.timeMs} />
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                timer.pause();
+                practice.saveAndQuit();
+              }}
+              className="text-text-secondary"
+            >
+              <Save className="h-4 w-4" /> <span className="hidden sm:inline">Save & Quit</span>
+            </Button>
+            <button
+              onClick={() => router.push(chapterUrl)}
+              className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer"
+              title="Exit Practice"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+        <ProgressBar
+          value={practice.currentIndex + 1}
+          max={practice.totalQuestions}
+          className="h-0.5"
+        />
+      </div>
+
+      {/* Content */}
+      <div className="max-w-[680px] mx-auto px-5 lg:px-8 py-6">
+        {practice.waitingForNextPage ? (
+          <div className="flex items-center justify-center py-20">
+            <Loader2 className="h-5 w-5 animate-spin text-accent" />
+            <span className="ml-2 text-body-sm text-text-secondary">Loading more questions...</span>
+          </div>
+        ) : q ? (
+        <>
+        <div className="animate-question-enter" key={practice.currentIndex}>
+          {/* Tags above question */}
+          {q.tags && q.tags.filter((t) => t.tag).length > 0 && (
+            <div className="mb-3 flex gap-1.5 flex-wrap">
+              {q.tags
+                .filter((t) => t.tag)
+                .map((t) => (
+                  <span
+                    key={t.tag.name}
+                    className="text-[11px] text-accent bg-accent-subtle px-2 py-0.5 rounded-md font-medium"
+                  >
+                    {t.tag.name}
+                  </span>
+                ))}
+            </div>
+          )}
+
+          {/* Difficulty + exam history */}
+          <div className="flex items-center gap-2 mb-4">
+            <Badge
+              variant={
+                q.difficulty === "EASY" ? "success" : q.difficulty === "HARD" ? "error" : "warning"
+              }
+            >
+              {q.difficulty}
+            </Badge>
+            {q.examHistory && q.examHistory.length > 0 && (
+              <span className="text-caption text-text-tertiary">
+                {q.examHistory.map((h) => `${h.examName} ${h.year}`).join(", ")}
+              </span>
+            )}
+          </div>
+
+          {/* Question */}
+          <div className="bg-surface-secondary border border-border-default rounded-lg p-5 mb-6">
+            <div className="text-body-lg text-text-primary leading-relaxed">
+              <MathText text={q.questionText} />
+            </div>
+          </div>
+
+          {/* Options */}
+          <div className="space-y-2.5">
+            {q.options.map((opt) => (
+              <MCQOption
+                key={opt.key}
+                optionKey={opt.key}
+                text={opt.text}
+                state={getOptionState(opt.key)}
+                onClick={() => practice.answerQuestion(opt.key, timer.timeMs)}
+                disabled={practice.phase === "revealed"}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Result + Explain with AI */}
+        {practice.phase === "revealed" && (
+          <div className="animate-slide-down mt-6 space-y-4">
+            <div
+              className={`relative overflow-hidden flex items-center gap-3 px-4 py-4 rounded-xl border shadow-sm ${
+                practice.isCorrect 
+                  ? "bg-white dark:bg-emerald-500/5 border-emerald-200 dark:border-emerald-500/30" 
+                  : "bg-white dark:bg-rose-500/5 border-rose-200 dark:border-rose-500/30"
+              }`}
+            >
+              {/* Accent Sidebar */}
+              <div className={`absolute inset-y-0 left-0 w-1.5 ${practice.isCorrect ? "bg-emerald-500" : "bg-rose-500"}`} />
+              
+              <div className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center border ${
+                practice.isCorrect 
+                  ? "bg-emerald-100 border-emerald-500/20 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400" 
+                  : "bg-rose-100 border-rose-500/20 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400"
+              }`}>
+                {practice.isCorrect ? (
+                  <CheckCircle2 className="h-5 w-5" strokeWidth={3} />
+                ) : (
+                  <XCircle className="h-5 w-5" strokeWidth={3} />
+                )}
+              </div>
+              
+              <div className="flex flex-col">
+                <span className={`text-sm font-black uppercase tracking-tight ${
+                  practice.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"
+                }`}>
+                  {practice.isCorrect ? "Correct! Excellent work." : "Oops! That's Incorrect."}
+                </span>
+                <span className="text-xs text-text-tertiary font-medium">
+                  {practice.isCorrect ? "You've mastered this concept." : "Review the explanation below to learn why."}
+                </span>
+              </div>
+            </div>
+
+            {practice.explanation && !practice.showExplanation && !practice.explanationLoading && (
+              <button
+                onClick={practice.showExplanationWithDelay}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border-default bg-surface-secondary hover:bg-surface-hover text-body-sm font-medium text-text-primary transition-colors duration-150 cursor-pointer w-full"
+              >
+                <Sparkles className="h-4 w-4 text-accent" />
+                Explain with AI
+              </button>
+            )}
+
+            {practice.explanationLoading && (
+              <div className="flex items-center gap-2.5 px-4 py-3 rounded-lg bg-surface-secondary border border-border-default">
+                <Loader2 className="h-4 w-4 animate-spin text-accent" />
+                <span className="text-body-sm text-text-secondary">Generating explanation...</span>
+              </div>
+            )}
+
+            {practice.showExplanation && practice.explanation && (
+              <div className="p-4 rounded-lg bg-surface-secondary border border-accent/20 animate-slide-down">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <Sparkles className="h-4 w-4 text-accent" />
+                  <span className="text-caption font-semibold text-accent">AI Explanation</span>
+                </div>
+                <div className="text-body text-text-primary leading-relaxed">
+                  <MathText text={practice.explanation} />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {practice.error && (
+          <div className="mt-4 p-3 rounded-md bg-error-bg text-error text-body-sm font-medium">
+            {practice.error}
+          </div>
+        )}
+
+        {/* Bottom actions bar */}
+        <div className="flex items-center justify-between pt-6 mt-6 border-t border-border-default">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={practice.previousQuestion}
+            disabled={practice.currentIndex === 0}
+          >
+            <ArrowLeft className="h-4 w-4" /> Prev
+          </Button>
+
+          <div className="flex items-center gap-2">
+            <BookmarkButton questionId={q.id} size="sm" showLabel />
+            <Button variant="ghost" size="sm" className="text-text-tertiary">
+              <AlertTriangle className="h-4 w-4" /> Report
+            </Button>
+          </div>
+
+          {practice.phase === "answering" ? (
+            <Button variant="ghost" size="sm" onClick={practice.skip}>
+              Skip <SkipForward className="h-4 w-4" />
+            </Button>
+          ) : (
+            <Button size="sm" onClick={practice.nextQuestion}>
+              Next <ArrowRight className="h-4 w-4" />
+            </Button>
+          )}
+        </div>
+        </>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+// ── REVIEW SCREEN ──
+
+import type { QuestionResult } from "@/hooks/usePracticeMode";
+
+function ReviewScreen({
+  questions,
+  totalQuestions,
+  results,
+  reviewExplanations,
+  stats,
+  totalTimeMs,
+  chapterDisplayName,
+  chapterUrl,
+}: {
+  questions: QuestionWithOptions[];
+  totalQuestions: number;
+  results: Map<number, QuestionResult>;
+  reviewExplanations: Map<number, string | null>;
+  stats: { correct: number; incorrect: number; skipped: number };
+  totalTimeMs: number;
+  chapterDisplayName: string;
+  chapterUrl: string;
+}) {
+  const router = useRouter();
+
+  const attempted = stats.correct + stats.incorrect;
+  const total = totalQuestions;
+  const skipped = total - attempted;
+  const accuracy = attempted > 0 ? Math.round((stats.correct / attempted) * 100) : 0;
+  const avgTimeMs = attempted > 0 ? Math.round(totalTimeMs / attempted) : 0;
+
+  // Stable explanations
+  const explanations = useMemo(() => {
+    const map = new Map<number, string | null>();
+    for (let i = 0; i < questions.length; i++) {
+      if (reviewExplanations.has(i)) {
+        map.set(i, reviewExplanations.get(i)!);
+      } else {
+        const q = questions[i];
+        map.set(i, pickExplanation(q.explanation1, q.explanation2));
+      }
+    }
+    return map;
+  }, [questions, reviewExplanations]);
+
+  return (
+    <div className="min-h-screen bg-surface-primary animate-fade-in">
+      <div className="max-w-[760px] mx-auto px-5 lg:px-8 py-8 space-y-8">
+        {/* Top actions */}
+        <div className="flex items-center justify-between">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => window.location.reload()}
+          >
+            <RotateCcw className="h-4 w-4" /> Start New Session
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => router.push(chapterUrl)}
+          >
+            Back to {chapterDisplayName}
+          </Button>
+        </div>
+
+        {/* Performance Analysis */}
+        <div>
+          <h2 className="text-h2 text-text-primary mb-4">Performance Analysis</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Overall Score</p>
+              <p className="text-h1 text-text-primary mt-1">{accuracy}%</p>
+              <p className="text-caption text-text-secondary mt-0.5">
+                {stats.correct} out of {attempted} correct
+              </p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Questions Status</p>
+              <p className="text-h1 text-text-primary mt-1">
+                {attempted}/{total}
+              </p>
+              <p className="text-caption text-text-secondary mt-0.5">
+                {skipped} skipped
+              </p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Average Time</p>
+              <p className="text-h1 text-text-primary mt-1">{formatDuration(avgTimeMs)}</p>
+              <p className="text-caption text-text-secondary mt-0.5">per attempted question</p>
+            </div>
+            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
+              <p className="text-caption text-text-tertiary">Total Time</p>
+              <p className="text-h1 text-text-primary mt-1">{formatDuration(totalTimeMs)}</p>
+              <p className="text-caption text-text-secondary mt-0.5">completion time</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Question Review */}
+        <div>
+          <h2 className="text-h2 text-text-primary mb-4">Question Review</h2>
+          {questions.length < totalQuestions && (
+            <p className="text-body-sm text-text-secondary text-center mb-4">
+              Showing {questions.length} of {totalQuestions} questions (session ended early)
+            </p>
+          )}
+          <div className="space-y-4">
+            {questions.map((q, i) => (
+              <QuestionReviewCard
+                key={q.id}
+                index={i}
+                questionText={q.questionText}
+                options={q.options.map((o) => ({ key: o.key, text: o.text, isCorrect: !!o.isCorrect }))}
+                selectedOption={results.get(i)?.selectedOption}
+                explanation={explanations.get(i)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

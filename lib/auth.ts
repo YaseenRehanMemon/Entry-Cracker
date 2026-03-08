@@ -5,6 +5,7 @@ import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "./db";
+import { headers } from "next/headers";
 import type { Role } from "@/types";
 
 export const authOptions: NextAuthOptions = {
@@ -41,11 +42,21 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Invalid email or password");
         }
 
+        // Device limit check
+        const activeSessions = await prisma.userSession.count({
+          where: { userId: user.id },
+        });
+
+        if (activeSessions >= 3) {
+          throw new Error("You are already logged in on three devices. Log out on any to continue.");
+        }
+
         return {
           id: user.id,
           email: user.email,
           name: user.name,
           role: user.role as Role,
+          isActive: user.isActive,
         };
       },
     }),
@@ -66,18 +77,56 @@ export const authOptions: NextAuthOptions = {
             name: user.name || "",
             image: user.image,
             role: "USER",
+            isActive: true,
           },
         });
+
+        // Device limit check for Google sign-in
+        const activeSessions = await prisma.userSession.count({
+          where: { userId: dbUser.id },
+        });
+
+        if (activeSessions >= 3) {
+          // This will be caught by NextAuth and redirected with error
+          throw new Error("You are already logged in on three devices. Log out on any to continue.");
+        }
+
         user.id = dbUser.id;
         user.role = dbUser.role as Role;
+        user.isActive = dbUser.isActive;
       }
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
       // Initial sign-in
       if (user) {
+        // Create a new session record
+        const sessionToken = Math.random().toString(36).substring(2) + Date.now().toString(36);
+        
+        let userAgent = null;
+        let ipAddress = null;
+
+        try {
+          const h = await headers();
+          userAgent = h.get("user-agent");
+          ipAddress = h.get("x-forwarded-for")?.split(",")[0] || null;
+        } catch (e) {
+          // ignore error if headers() is not available in some contexts
+        }
+
+        await prisma.userSession.create({
+          data: {
+            userId: user.id,
+            sessionToken,
+            userAgent,
+            ipAddress,
+          },
+        });
+
         token.id = user.id;
         token.role = user.role;
+        token.isActive = user.isActive;
+        token.sessionToken = sessionToken;
         token.refreshedAt = Date.now();
         return token;
       }
@@ -85,12 +134,26 @@ export const authOptions: NextAuthOptions = {
       // Periodic re-validation (every 5 minutes)
       const fiveMin = 5 * 60 * 1000;
       if (Date.now() - ((token.refreshedAt as number) ?? 0) > fiveMin) {
-        const dbUser = await prisma.user.findUnique({
-          where: { id: token.id as string },
-          select: { role: true, isActive: true },
-        });
-        if (!dbUser || !dbUser.isActive) return null as unknown as typeof token;
+        if (!token.sessionToken) {
+          return null as unknown as typeof token;
+        }
+
+        const [dbUser, dbSession] = await Promise.all([
+          prisma.user.findUnique({
+            where: { id: token.id as string },
+            select: { role: true, isActive: true },
+          }),
+          prisma.userSession.findUnique({
+            where: { sessionToken: token.sessionToken as string },
+          }),
+        ]);
+
+        if (!dbUser || !dbUser.isActive || !dbSession) {
+          return null as unknown as typeof token;
+        }
+
         token.role = dbUser.role as Role;
+        token.isActive = dbUser.isActive;
         token.refreshedAt = Date.now();
       }
 
@@ -102,6 +165,15 @@ export const authOptions: NextAuthOptions = {
         session.user.role = token.role;
       }
       return session;
+    },
+  },
+  events: {
+    async signOut({ token }) {
+      if (token?.sessionToken) {
+        await prisma.userSession.delete({
+          where: { sessionToken: token.sessionToken as string },
+        }).catch(() => {});
+      }
     },
   },
   pages: { signIn: "/login" },
