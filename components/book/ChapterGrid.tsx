@@ -4,7 +4,9 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import ProgressBar from "@/components/ui/ProgressBar";
-import { Lock, ArrowRight, Search, BookOpen, ChevronDown, Play } from "lucide-react";
+import { Lock, ArrowRight, Search, BookOpen, ChevronDown, Play, Book as BookIcon, Timer, CheckCircle2 } from "lucide-react";
+import Button from "@/components/ui/Button";
+import { cn } from "@/lib/utils";
 
 export interface ResumeSessionInfo {
   chapterId: string;
@@ -85,7 +87,6 @@ function buildTopicGroup(topicNum: number, chapters: ParsedChapter[], firstName:
   const totalSolved = chapters.reduce((s, c) => s + c.solved, 0);
   const totalProgress = totalQuestions > 0 ? Math.round((totalSolved / totalQuestions) * 100) : 0;
 
-  // Average accuracy across chapters that have accuracy data
   const withAcc = chapters.filter((c) => c.accuracy !== null);
   const avgAccuracy =
     withAcc.length > 0
@@ -101,6 +102,7 @@ function buildTopicGroup(topicNum: number, chapters: ParsedChapter[], firstName:
 export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
   const [query, setQuery] = useState("");
   const [expandedTopics, setExpandedTopics] = useState<Set<number>>(new Set());
+  const [mode, setMode] = useState<"practice" | "test">("practice");
 
   const parsed = useMemo(() => chapters.map(parseChapter), [chapters]);
 
@@ -136,7 +138,6 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
     return { groups, ungrouped };
   }, [parsed, isTopicWise]);
 
-  // Filter
   const filteredFlat = useMemo(() => {
     if (!query.trim()) return parsed;
     const q = query.toLowerCase();
@@ -173,17 +174,46 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
   };
 
   return (
-    <div className="space-y-4">
-      {/* Search */}
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary pointer-events-none" />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search topics..."
-          className="w-full h-10 pl-9 pr-4 rounded-md border border-border-default bg-surface-secondary text-body text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors duration-150"
-        />
+    <div className="space-y-6">
+      {/* Mode Selector & Search */}
+      <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+        <div className="flex p-1 bg-surface-tertiary rounded-lg border border-border-default w-full md:w-auto">
+          <button
+            onClick={() => setMode("practice")}
+            className={cn(
+              "flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2 rounded-md text-caption font-black uppercase tracking-wider transition-all duration-200 cursor-pointer",
+              mode === "practice" 
+                ? "bg-surface-secondary text-accent shadow-sm border border-border-default" 
+                : "text-text-tertiary hover:text-text-secondary"
+            )}
+          >
+            <BookIcon className="h-3.5 w-3.5" />
+            Practice
+          </button>
+          <button
+            onClick={() => setMode("test")}
+            className={cn(
+              "flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2 rounded-md text-caption font-black uppercase tracking-wider transition-all duration-200 cursor-pointer",
+              mode === "test" 
+                ? "bg-surface-secondary text-accent shadow-sm border border-border-default" 
+                : "text-text-tertiary hover:text-text-secondary"
+            )}
+          >
+            <Timer className="h-3.5 w-3.5" />
+            Test Mode
+          </button>
+        </div>
+
+        <div className="relative w-full md:w-64">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary pointer-events-none" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search topics..."
+            className="w-full h-10 pl-9 pr-4 rounded-md border border-border-default bg-surface-secondary text-body text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors duration-150"
+          />
+        </div>
       </div>
 
       {hasResults ? (
@@ -196,6 +226,7 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
                 bookId={bookId}
                 expanded={expandedTopics.has(group.topicNum)}
                 onToggle={() => toggleTopic(group.topicNum)}
+                mode={mode}
               />
             ))}
             {filteredGroups.ungrouped.length > 0 && (
@@ -203,7 +234,7 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
                 <p className="text-overline text-text-tertiary mb-3">Other</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {filteredGroups.ungrouped.map((ch) => (
-                    <ChapterCard key={ch.id} ch={ch} bookId={bookId} />
+                    <ChapterCard key={ch.id} ch={ch} bookId={bookId} mode={mode} />
                   ))}
                 </div>
               </div>
@@ -212,7 +243,7 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {filteredFlat.map((ch) => (
-              <ChapterCard key={ch.id} ch={ch} bookId={bookId} />
+              <ChapterCard key={ch.id} ch={ch} bookId={bookId} mode={mode} />
             ))}
           </div>
         )
@@ -227,151 +258,93 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
   );
 }
 
-// ── TOPIC CARD (for topic-wise books) ──
+// ── TOPIC CARD ──
 
 function TopicCard({
   group,
   bookId,
   expanded,
   onToggle,
+  mode,
 }: {
   group: TopicGroup;
   bookId: string;
   expanded: boolean;
   onToggle: () => void;
+  mode: "practice" | "test";
 }) {
   const hasSingleChapter = group.chapters.length === 1;
   const singleChapter = hasSingleChapter ? group.chapters[0] : null;
 
-  // If only one chapter in this topic, link directly
   if (singleChapter) {
-    const inner = (
-      <div
-        className={`bg-surface-secondary border border-border-default rounded-lg p-4 transition-all duration-150 ${
-          singleChapter.canAccess
-            ? "hover:border-border-strong hover:shadow-sm"
-            : "opacity-50"
-        }`}
-      >
-        <div className="flex items-center gap-3">
-          {/* Topic number badge */}
-          <span className="shrink-0 w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center text-body font-bold">
-            {group.topicNum}
-          </span>
-          {/* Info */}
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <h3 className="text-body font-semibold text-text-primary truncate">
-                {group.topicName}
-              </h3>
-              {singleChapter.isFreeDemo && <Badge variant="accent">FREE</Badge>}
-              {!singleChapter.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
-            </div>
-            <div className="flex items-center gap-3 mt-1">
-              <span className="text-caption text-text-tertiary">
-                {group.totalQuestions} MCQs
-              </span>
-              {group.avgAccuracy !== null && (
-                <span
-                  className={`text-caption font-medium ${
-                    group.avgAccuracy >= 70 ? "text-success" : group.avgAccuracy >= 50 ? "text-warning" : "text-error"
-                  }`}
-                >
-                  {group.avgAccuracy}% accuracy
-                </span>
-              )}
-            </div>
-          </div>
-          {singleChapter.canAccess && (
-            <ArrowRight className="h-4 w-4 text-text-tertiary shrink-0" />
-          )}
-        </div>
-
-        {/* Progress bar */}
-        {singleChapter.canAccess && group.totalSolved > 0 && (
-          <div className="mt-3 pt-3 border-t border-border-default">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-caption text-text-secondary">{group.totalProgress}% done</span>
-              <span className="text-caption text-text-secondary">{group.totalSolved}/{group.totalQuestions}</span>
-            </div>
-            <ProgressBar value={group.totalProgress} />
-          </div>
+    const targetUrl = `/books/${bookId}/chapters/${singleChapter.id}/${mode}`;
+    return (
+      <Link 
+        href={singleChapter.canAccess ? targetUrl : "#"}
+        className={cn(
+          "block bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all duration-150 hover:border-accent/40",
+          !singleChapter.canAccess && "opacity-60 cursor-not-allowed"
         )}
-      </div>
-    );
-
-    return singleChapter.canAccess ? (
-      <Link href={`/books/${bookId}/chapters/${singleChapter.id}`} className="block">
-        {inner}
+      >
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="shrink-0 w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center text-body font-bold">
+              {group.topicNum}
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="text-body font-semibold text-text-primary truncate">
+                  {group.topicName}
+                </h3>
+                {singleChapter.isFreeDemo && <Badge variant="accent">FREE</Badge>}
+                {!singleChapter.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
+              </div>
+              <div className="flex items-center gap-3 mt-1">
+                <span className="text-caption text-text-tertiary">
+                  {group.totalQuestions} MCQs
+                </span>
+                {group.avgAccuracy !== null && (
+                  <span className="text-caption font-bold text-accent">
+                    {group.avgAccuracy}% accuracy
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-3 py-1.5 rounded-full border border-accent/10">
+            {mode === "practice" ? <BookIcon className="h-3 w-3" /> : <Timer className="h-3 w-3" />}
+            {mode}
+          </div>
+        </div>
       </Link>
-    ) : (
-      <div>{inner}</div>
     );
   }
 
-  // Multiple chapters in topic — collapsible card
   return (
-    <div className="bg-surface-secondary border border-border-default rounded-lg overflow-hidden transition-all duration-150">
-      {/* Clickable header */}
+    <div className="bg-surface-secondary border border-border-default rounded-lg overflow-hidden">
       <button
         onClick={onToggle}
-        className="w-full p-4 flex items-center gap-3 text-left cursor-pointer hover:bg-surface-hover/50 transition-colors duration-150"
+        className="w-full p-4 flex items-center gap-3 text-left cursor-pointer hover:bg-surface-hover/50 transition-colors"
       >
-        {/* Topic number badge */}
         <span className="shrink-0 w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center text-body font-bold">
           {group.topicNum}
         </span>
-        {/* Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="text-body font-semibold text-text-primary truncate">
-              {group.topicName}
-            </h3>
+            <h3 className="text-body font-semibold text-text-primary truncate">{group.topicName}</h3>
             {group.hasFreeDemo && <Badge variant="accent">FREE</Badge>}
-            {!group.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
           </div>
-          <div className="flex items-center gap-3 mt-1">
-            <span className="text-caption text-text-tertiary">
-              {group.totalQuestions} MCQs
-            </span>
-            <span className="text-caption text-text-tertiary">
-              {group.chapters.length} sections
-            </span>
-            {group.avgAccuracy !== null && (
-              <span
-                className={`text-caption font-medium ${
-                  group.avgAccuracy >= 70 ? "text-success" : group.avgAccuracy >= 50 ? "text-warning" : "text-error"
-                }`}
-              >
-                {group.avgAccuracy}% accuracy
-              </span>
-            )}
+          <div className="flex items-center gap-3 mt-1 text-caption text-text-tertiary">
+            <span>{group.totalQuestions} MCQs</span>
+            <span>{group.chapters.length} sections</span>
           </div>
         </div>
-        {/* Chevron */}
-        <ChevronDown
-          className={`h-4 w-4 text-text-tertiary shrink-0 transition-transform duration-200 ${
-            expanded ? "rotate-180" : ""
-          }`}
-        />
+        <ChevronDown className={cn("h-4 w-4 text-text-tertiary transition-transform", expanded && "rotate-180")} />
       </button>
-
-      {/* Combined progress bar (always visible) */}
-      {group.canAccess && group.totalSolved > 0 && (
-        <div className="px-4 pb-3">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-caption text-text-secondary">{group.totalProgress}% done</span>
-            <span className="text-caption text-text-secondary">{group.totalSolved}/{group.totalQuestions}</span>
-          </div>
-          <ProgressBar value={group.totalProgress} />
-        </div>
-      )}
-
-      {/* Expanded sub-chapters */}
       {expanded && (
         <div className="border-t border-border-default">
           {group.chapters.map((ch) => (
-            <SubChapterRow key={ch.id} ch={ch} bookId={bookId} />
+            <SubChapterRow key={ch.id} ch={ch} bookId={bookId} mode={mode} />
           ))}
         </div>
       )}
@@ -379,107 +352,54 @@ function TopicCard({
   );
 }
 
-// ── SUB-CHAPTER ROW (inside expanded topic) ──
-
-function SubChapterRow({ ch, bookId }: { ch: ParsedChapter; bookId: string }) {
+function SubChapterRow({ ch, bookId, mode }: { ch: ParsedChapter; bookId: string; mode: "practice" | "test" }) {
   const label = ch.suffix || "MCQs";
+  const targetUrl = `/books/${bookId}/chapters/${ch.id}/${mode}`;
 
-  const inner = (
-    <div
-      className={`flex items-center gap-3 px-4 py-3 border-b border-border-default last:border-b-0 transition-colors duration-150 ${
-        ch.canAccess ? "hover:bg-surface-hover/50 cursor-pointer" : "opacity-50"
-      }`}
+  return (
+    <Link
+      href={ch.canAccess ? targetUrl : "#"}
+      className={cn(
+        "flex items-center justify-between px-4 py-3.5 border-b border-border-default last:border-b-0 hover:bg-surface-hover/50 transition-colors",
+        !ch.canAccess && "opacity-60 cursor-not-allowed"
+      )}
     >
-      {/* Left indicator */}
-      <span className="w-1.5 h-1.5 rounded-full bg-accent/50 shrink-0" />
-      {/* Info */}
-      <div className="flex-1 min-w-0">
-        <span className="text-body-sm font-medium text-text-primary">{label}</span>
-        <span className="text-caption text-text-tertiary ml-2">{ch.questionCount} MCQs</span>
+      <div className="flex items-center gap-3">
+        <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+        <span className="text-body-sm font-bold text-text-primary">{label}</span>
+        <span className="text-[10px] text-text-tertiary uppercase font-bold">{ch.questionCount} MCQs</span>
       </div>
-      {/* Progress */}
-      {ch.resumeSession && ch.canAccess && (
-        <span className="text-caption font-medium text-accent shrink-0">
-          Q {ch.resumeSession.currentIndex + 1}/{ch.resumeSession.totalQuestions}
-        </span>
-      )}
-      {ch.canAccess && ch.solved > 0 && !ch.resumeSession && (
-        <span className="text-caption text-text-secondary shrink-0">{ch.progress}%</span>
-      )}
-      {ch.isFreeDemo && <Badge variant="accent">FREE</Badge>}
-      {!ch.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
-      {ch.canAccess && <ArrowRight className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
-    </div>
-  );
-
-  return ch.canAccess ? (
-    <Link href={`/books/${bookId}/chapters/${ch.id}`}>{inner}</Link>
-  ) : (
-    <div>{inner}</div>
+      <div className="flex items-center gap-2">
+        {!ch.canAccess && <Lock className="h-3 w-3 text-text-tertiary" />}
+        <ArrowRight className="h-3.5 w-3.5 text-text-tertiary" />
+      </div>
+    </Link>
   );
 }
 
-// ── CHAPTER CARD (for flat/chapter-wise books) ──
-
-function ChapterCard({ ch, bookId }: { ch: ParsedChapter; bookId: string }) {
-  const card = (
-    <div
-      className={`relative flex flex-col h-full bg-surface-secondary border border-border-default rounded-lg p-4 transition-all duration-150 ${
-        ch.canAccess
-          ? "hover:border-border-strong hover:shadow-sm cursor-pointer"
-          : "opacity-50"
-      }`}
+function ChapterCard({ ch, bookId, mode }: { ch: ParsedChapter; bookId: string; mode: "practice" | "test" }) {
+  const targetUrl = `/books/${bookId}/chapters/${ch.id}/${mode}`;
+  return (
+    <Link
+      href={ch.canAccess ? targetUrl : "#"}
+      className={cn(
+        "relative flex flex-col h-full bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all hover:border-accent/40",
+        !ch.canAccess && "opacity-60 cursor-not-allowed"
+      )}
     >
-      <div className="flex items-center gap-2 mb-2">
-        <span className="text-caption text-text-tertiary font-medium">Ch {ch.index}</span>
-        {ch.suffix && <Badge variant="neutral">{ch.suffix}</Badge>}
-        {ch.isFreeDemo && <Badge variant="accent">FREE</Badge>}
-        {!ch.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary ml-auto" />}
-        {ch.canAccess && <ArrowRight className="h-3.5 w-3.5 text-text-tertiary ml-auto" />}
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-[10px] font-black text-text-tertiary uppercase">Ch {ch.index}</span>
+        {!ch.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary" />}
       </div>
-
-      <h3 className="text-body font-semibold text-text-primary leading-snug line-clamp-2">
-        {ch.displayName}
-      </h3>
-
-      <p className="text-caption text-text-tertiary mt-1.5">{ch.questionCount} MCQs</p>
-
-      {ch.resumeSession && ch.canAccess && (
-        <div className="flex items-center gap-1.5 mt-2">
-          <Play className="h-3 w-3 text-accent fill-accent" />
-          <span className="text-caption font-medium text-accent">
-            Q {ch.resumeSession.currentIndex + 1}/{ch.resumeSession.totalQuestions}
-          </span>
-        </div>
-      )}
-
-      <div className="flex-1" />
-
-      {ch.canAccess && ch.solved > 0 && (
-        <div className="mt-3 pt-3 border-t border-border-default">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-caption text-text-secondary">{ch.progress}% done</span>
-            {ch.accuracy !== null && (
-              <span
-                className={`text-caption font-medium ${
-                  ch.accuracy >= 70 ? "text-success" : ch.accuracy >= 50 ? "text-warning" : "text-error"
-                }`}
-              >
-                {ch.accuracy}% acc
-              </span>
-            )}
-          </div>
-          <ProgressBar value={ch.progress} />
-        </div>
-      )}
-    </div>
-  );
-
-  return ch.canAccess ? (
-    <Link href={`/books/${bookId}/chapters/${ch.id}`} className="block">
-      {card}
+      <h3 className="text-body font-bold text-text-primary leading-tight mb-2">{ch.displayName}</h3>
+      <div className="flex items-center gap-3 text-caption text-text-tertiary">
+        <span>{ch.questionCount} MCQs</span>
+        {ch.accuracy !== null && <span className="font-bold text-accent">{ch.accuracy}% accuracy</span>}
+      </div>
+      <div className="mt-4 flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-2 py-1 rounded border border-accent/10 self-start">
+        {mode === "practice" ? <BookIcon className="h-3 w-3" /> : <Timer className="h-3 w-3" />}
+        {mode}
+      </div>
     </Link>
-  ) : (
-    <div>{card}</div>
   );
 }

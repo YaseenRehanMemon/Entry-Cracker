@@ -11,7 +11,6 @@ import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
 import { getStreakData } from "@/lib/streaks";
 import { ArrowRight, BookOpen, ChevronRight, CheckCircle2, Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -117,18 +116,18 @@ export default async function DashboardPage() {
 
       {/* Upgrade Banner */}
       {!hasAccess && (
-        <div className="p-4 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-              <Sparkles className="h-5 w-5 text-white" />
+        <div className="p-5 rounded-xl bg-surface-secondary border border-accent/20 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
+              <Sparkles className="h-6 w-6 text-accent" />
             </div>
             <div>
-              <p className="font-bold">Unlock Full Prep Power</p>
-              <p className="text-sm text-indigo-100">You&apos;re currently on the free plan. Upgrade to unlock all 8,000+ MCQs and AI explanations.</p>
+              <p className="font-bold text-text-primary">Unlock Full Prep Power</p>
+              <p className="text-sm text-text-secondary">You&apos;re currently on the free plan. Upgrade to unlock all 16,000+ MCQs and AI explanations.</p>
             </div>
           </div>
           <Link href="/pricing">
-            <Button className="bg-white text-indigo-600 hover:bg-indigo-50 border-none font-bold whitespace-nowrap">
+            <Button size="sm" className="font-bold whitespace-nowrap px-6">
               Upgrade Now
             </Button>
           </Link>
@@ -138,16 +137,26 @@ export default async function DashboardPage() {
       {/* Stat bar */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
-          { label: "QUESTIONS SOLVED", value: totalAttempts.toLocaleString(), border: "border-accent" },
-          { label: "ACCURACY", value: `${accuracy}%`, border: "border-success" },
-          { label: "CORRECT", value: correctAttempts.toLocaleString(), border: "border-[#10B981]" },
-          { label: "CHAPTERS", value: uniqueChapters.toString(), border: "border-warning" },
+          { label: "QUESTIONS SOLVED", value: totalAttempts.toLocaleString() },
+          { label: "ACCURACY", value: `${accuracy}%` },
+          { label: "CORRECT", value: correctAttempts.toLocaleString() },
+          { label: "CHAPTERS", value: uniqueChapters.toString() },
         ].map((s) => (
-          <div key={s.label} className={`bg-surface-tertiary rounded-md p-3 border-l-[3px] ${s.border}`}>
-            <p className="text-overline text-text-tertiary">{s.label}</p>
-            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
+          <div key={s.label} className="bg-surface-secondary rounded-lg p-4 border border-border-default border-l-[4px] border-accent shadow-sm">
+            <p className="text-[10px] font-bold tracking-wider text-text-tertiary uppercase">{s.label}</p>
+            <p className="text-2xl font-black text-text-primary mt-1">{s.value}</p>
           </div>
         ))}
+      </div>
+
+      <div className="flex items-center justify-between pt-2">
+        <h2 className="text-h3 text-text-primary">Your Progress</h2>
+        <Link href="/library">
+          <Button variant="secondary" size="sm" className="flex items-center gap-2">
+            <BookOpen className="h-4 w-4" />
+            Browse Library
+          </Button>
+        </Link>
       </div>
 
       {/* Main grid */}
@@ -156,27 +165,27 @@ export default async function DashboardPage() {
         <div className="col-span-12 lg:col-span-8 space-y-6">
           {activeSession && (
             <div>
-              <h2 className="text-h3 text-text-primary mb-3">Continue where you left off</h2>
+              <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue where you left off</h2>
               <Link
                 href={`/books/${activeSession.chapter.bookId}/chapters/${activeSession.chapterId}/practice`}
-                className="flex items-center justify-between px-4 py-4 rounded-lg bg-accent-subtle border border-accent/20 hover:border-accent/40 transition-colors"
+                className="flex items-center justify-between px-5 py-5 rounded-xl bg-surface-secondary border border-border-default hover:border-accent/40 transition-all shadow-sm group"
               >
                 <div className="min-w-0">
-                  <p className="text-body font-semibold text-text-primary truncate">
+                  <p className="text-body font-bold text-text-primary truncate">
                     {activeSession.chapter.book.name}
                   </p>
-                  <p className="text-body-sm text-text-secondary mt-0.5">
+                  <p className="text-body-sm text-text-secondary mt-0.5 font-medium">
                     {activeSession.chapter.name.split(" - ")[0]}
                   </p>
-                  <p className="text-caption text-text-tertiary mt-1">
-                    Question {activeSession.currentIndex + 1} of {activeSession.totalQuestions}
-                    {" · "}
-                    {activeSession.correctCount} correct
-                  </p>
+                  <div className="flex items-center gap-3 mt-2">
+                    <ProgressBar value={activeSession.currentIndex + 1} max={activeSession.totalQuestions} className="w-24 h-1.5" />
+                    <p className="text-caption text-text-tertiary">
+                      Question {activeSession.currentIndex + 1} of {activeSession.totalQuestions}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 shrink-0 ml-3">
-                  <span className="text-caption font-medium text-accent">Resume</span>
-                  <ChevronRight className="h-4 w-4 text-accent" />
+                <div className="flex items-center gap-2 shrink-0 ml-3 bg-accent/10 p-2 rounded-full group-hover:bg-accent group-hover:text-white transition-colors">
+                  <ChevronRight className="h-5 w-5 text-accent group-hover:text-white" />
                 </div>
               </Link>
             </div>
@@ -184,44 +193,27 @@ export default async function DashboardPage() {
 
           {recentAttempts.length > 0 && (
             <div>
-              <h2 className="text-h3 text-text-primary mb-3">Continue Learning</h2>
-              <div className="space-y-1.5">
+              <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue Learning</h2>
+              <div className="space-y-2">
                 {recentAttempts.slice(0, 3).map((a) => (
                   <Link
                     key={a.id}
                     href={`/books/${a.question.chapter.bookId}/chapters/${a.question.chapterId}/practice`}
-                    className="flex items-center justify-between px-4 py-3 rounded-md bg-surface-secondary border border-border-default hover:bg-surface-hover hover:border-border-strong transition-colors duration-150"
+                    className="flex items-center justify-between px-4 py-3.5 rounded-lg bg-surface-secondary border border-border-default hover:bg-surface-hover transition-all shadow-sm"
                   >
                     <div className="min-w-0">
-                      <p className="text-body font-medium text-text-primary truncate">
+                      <p className="text-body-sm font-bold text-text-primary truncate">
                         {a.question.chapter.book.name}
                       </p>
-                      <p className="text-body-sm text-text-secondary">
-                        {a.question.chapter.name.split(" - ")[0]} · Practice
+                      <p className="text-caption text-text-secondary">
+                        {a.question.chapter.name.split(" - ")[0]}
                       </p>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0 ml-3" />
+                    <div className="flex items-center gap-3">
+                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-tertiary text-text-tertiary border border-border-default uppercase">Practice</span>
+                       <ChevronRight className="h-4 w-4 text-text-tertiary" />
+                    </div>
                   </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Recent Activity */}
-          {recentAttempts.length > 0 && (
-            <div>
-              <h2 className="text-h3 text-text-primary mb-3">Recent Activity</h2>
-              <div className="border border-border-default rounded-md overflow-hidden divide-y divide-border-default">
-                {recentAttempts.map((a) => (
-                  <div key={a.id} className="flex items-center gap-3 px-4 py-2.5">
-                    <span className={`w-2 h-2 rounded-full shrink-0 ${a.isCorrect ? "bg-success" : "bg-error"}`} />
-                    <p className="text-body-sm text-text-primary truncate flex-1 font-medium">
-                      {a.question.chapter.book.name} · {a.question.chapter.name.split(" - ")[0]}
-                    </p>
-                    <span className={`text-caption font-medium ${a.isCorrect ? "text-success" : "text-error"}`}>
-                      {a.isCorrect ? "Correct" : "Wrong"}
-                    </span>
-                  </div>
                 ))}
               </div>
             </div>
@@ -232,7 +224,7 @@ export default async function DashboardPage() {
         <div className="col-span-12 lg:col-span-4">
           {weakChapters.length > 0 && (
             <div>
-              <h2 className="text-h3 text-text-primary mb-3">Weak Areas</h2>
+              <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Weak Areas</h2>
               <div className="space-y-3">
                 {weakChapters.map((ch) => (
                   <div key={ch.name} className="flex items-center gap-3">
@@ -252,7 +244,7 @@ export default async function DashboardPage() {
 
           {weakChapters.length === 0 && totalAttempts > 0 && (
             <div>
-              <h2 className="text-h3 text-text-primary mb-3">Performance</h2>
+              <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Performance</h2>
               <div className="text-center py-6">
                 <CheckCircle2 className="h-8 w-8 text-success mx-auto mb-2" />
                 <p className="text-body font-medium text-text-primary">Great job!</p>

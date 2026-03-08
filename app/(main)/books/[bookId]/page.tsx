@@ -109,14 +109,14 @@ export default async function BookDetailPage({
       {/* Stat bar */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
-          { label: "TOTAL MCQs", value: totalQuestions.toLocaleString(), border: "border-accent" },
-          { label: "SOLVED", value: totalSolved.toLocaleString(), border: "border-success" },
-          { label: "ACCURACY", value: `${overallAccuracy}%`, border: "border-[#10B981]" },
-          { label: "MASTERY", value: `${mastery}%`, border: "border-warning" },
+          { label: "TOTAL MCQs", value: totalQuestions.toLocaleString() },
+          { label: "SOLVED", value: totalSolved.toLocaleString() },
+          { label: "ACCURACY", value: `${overallAccuracy}%` },
+          { label: "MASTERY", value: `${mastery}%` },
         ].map((s) => (
-          <div key={s.label} className={`bg-surface-tertiary rounded-md p-3 border-l-[3px] ${s.border}`}>
-            <p className="text-overline text-text-tertiary">{s.label}</p>
-            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
+          <div key={s.label} className="bg-surface-secondary rounded-lg p-4 border border-border-default border-l-[4px] border-accent shadow-sm">
+            <p className="text-[10px] font-bold tracking-wider text-text-tertiary uppercase">{s.label}</p>
+            <p className="text-2xl font-black text-text-primary mt-1">{s.value}</p>
           </div>
         ))}
       </div>

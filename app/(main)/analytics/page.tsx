@@ -95,8 +95,8 @@ export default async function AnalyticsPage() {
   const accuracy = Math.round((correctAttempts / totalAttempts) * 100);
   const avgTimeSec = Math.round((Number(avgTimeResult[0]?.avg_ms) || 0) / 1000);
   
-  // Projected score (MDCAT standard 200)
-  const projectedScore = Math.round((accuracy / 100) * 200);
+  // Projected score (MDCAT standard 180)
+  const projectedScore = Math.round((accuracy / 100) * 180);
 
   const subjectAccuracy = subjectStatsRaw.map((s) => ({
     name: s.subject,
@@ -131,10 +131,10 @@ export default async function AnalyticsPage() {
 
       {/* Stat bar */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div className="md:col-span-3 lg:col-span-1 bg-gradient-to-br from-accent to-accent-hover text-white rounded-md p-3 shadow-md">
-           <p className="text-overline text-white/70">PROJECTED SCORE</p>
-           <p className="text-h2 font-bold mt-0.5">{projectedScore}/200</p>
-           <p className="text-[10px] text-white/60 mt-1 uppercase tracking-wider">Estimated based on accuracy</p>
+        <div className="md:col-span-3 lg:col-span-1 bg-surface-secondary text-text-primary rounded-lg p-4 border border-border-default shadow-sm border-l-[4px] border-accent">
+           <p className="text-[10px] font-bold tracking-wider text-text-tertiary uppercase">PROJECTED SCORE</p>
+           <p className="text-2xl font-black mt-1">{projectedScore}/180</p>
+           <p className="text-[10px] text-text-tertiary mt-1 uppercase tracking-wider">Estimated based on accuracy</p>
         </div>
         {[
           { label: "SOLVED", value: totalAttempts.toLocaleString() },
@@ -142,9 +142,9 @@ export default async function AnalyticsPage() {
           { label: "AVG TIME", value: `${avgTimeSec}s` },
           { label: "SUBJECTS", value: subjectStatsRaw.length.toString() },
         ].map((s) => (
-          <div key={s.label} className="bg-surface-tertiary rounded-md p-3 border border-border-default/50">
-            <p className="text-overline text-text-tertiary">{s.label}</p>
-            <p className="text-h3 text-text-primary mt-0.5">{s.value}</p>
+          <div key={s.label} className="bg-surface-secondary rounded-lg p-4 border border-border-default shadow-sm">
+            <p className="text-[10px] font-bold tracking-wider text-text-tertiary uppercase">{s.label}</p>
+            <p className="text-2xl font-black text-text-primary mt-1">{s.value}</p>
           </div>
         ))}
       </div>
@@ -156,19 +156,23 @@ export default async function AnalyticsPage() {
           {/* Subject Performance */}
           <div>
             <h2 className="text-h3 text-text-primary mb-3">Subject Performance</h2>
-            <div className="space-y-3">
+            <div className="space-y-4">
               {subjectAccuracy.map((s) => (
-                <div key={s.name} className="flex items-center gap-3">
-                  <span
-                    className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: SUBJECT_COLORS[s.name] || "var(--color-accent)" }}
-                  />
-                  <span className="text-body font-medium text-text-primary flex-1">{s.name}</span>
-                  <span className="text-body-sm text-text-secondary">{s.accuracy}%</span>
+                <div key={s.name} className="flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between text-caption">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: SUBJECT_COLORS[s.name] || "var(--color-accent)" }}
+                      />
+                      <span className="font-semibold text-text-primary uppercase tracking-tight">{s.name}</span>
+                    </div>
+                    <span className="text-text-secondary font-medium">{s.accuracy}%</span>
+                  </div>
                   <ProgressBar
                     value={s.accuracy}
-                    color={s.accuracy >= 70 ? "success" : s.accuracy >= 50 ? "warning" : "error"}
-                    className="w-32"
+                    color="accent"
+                    className="h-1"
                   />
                 </div>
               ))}
@@ -178,20 +182,23 @@ export default async function AnalyticsPage() {
           {/* Difficulty Breakdown — stacked bar */}
           <div>
             <h2 className="text-h3 text-text-primary mb-3">Difficulty Breakdown</h2>
-            <div className="flex h-3 rounded-sm overflow-hidden">
-              {easyPct > 0 && <div className="bg-success" style={{ width: `${easyPct}%` }} />}
-              {medPct > 0 && <div className="bg-warning" style={{ width: `${medPct}%` }} />}
-              {hardPct > 0 && <div className="bg-error" style={{ width: `${hardPct}%` }} />}
+            <div className="flex h-2 rounded-full overflow-hidden bg-surface-tertiary">
+              {easyPct > 0 && <div className="bg-accent/60" style={{ width: `${easyPct}%` }} />}
+              {medPct > 0 && <div className="bg-accent/40" style={{ width: `${medPct}%` }} />}
+              {hardPct > 0 && <div className="bg-accent/20" style={{ width: `${hardPct}%` }} />}
             </div>
-            <div className="flex gap-4 mt-2">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-3">
               {[
-                { label: "Easy", count: easyD?.total || 0, acc: easyD ? Math.round((easyD.correct / easyD.total) * 100) : 0, color: "text-success" },
-                { label: "Medium", count: medD?.total || 0, acc: medD ? Math.round((medD.correct / medD.total) * 100) : 0, color: "text-warning" },
-                { label: "Hard", count: hardD?.total || 0, acc: hardD ? Math.round((hardD.correct / hardD.total) * 100) : 0, color: "text-error" },
+                { label: "Easy", count: easyD?.total || 0, acc: easyD ? Math.round((easyD.correct / easyD.total) * 100) : 0, color: "bg-accent/60" },
+                { label: "Medium", count: medD?.total || 0, acc: medD ? Math.round((medD.correct / medD.total) * 100) : 0, color: "bg-accent/40" },
+                { label: "Hard", count: hardD?.total || 0, acc: hardD ? Math.round((hardD.correct / hardD.total) * 100) : 0, color: "bg-accent/20" },
               ].map((d) => (
-                <span key={d.label} className="text-caption text-text-secondary">
-                  <span className={`font-medium ${d.color}`}>{d.label}</span> {d.count} Qs · {d.acc}%
-                </span>
+                <div key={d.label} className="flex items-center gap-2">
+                  <span className={cn("w-2 h-2 rounded-full", d.color)} />
+                  <span className="text-caption text-text-secondary">
+                    <span className="font-bold text-text-primary">{d.label}</span> {d.count} Qs · {d.acc}%
+                  </span>
+                </div>
               ))}
             </div>
           </div>

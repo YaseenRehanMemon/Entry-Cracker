@@ -76,7 +76,7 @@ export default function StreakCounter({
               size === "sm" ? "text-xs" : "text-body-sm"
             )}
           >
-            {todayCount} / {dailyGoal}
+            {todayCount} / {dailyGoal} MCQs
           </span>
           {showLabel && (
             <span className="text-xs text-text-secondary">today</span>

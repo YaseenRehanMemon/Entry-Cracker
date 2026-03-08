@@ -4,6 +4,7 @@ import { useTheme } from "@/components/providers/ThemeProvider";
 import { APP_NAME } from "@/lib/constants";
 import { Sun, Moon, Menu } from "lucide-react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 
 interface TopbarProps {
   breadcrumb?: string;
@@ -12,6 +13,7 @@ interface TopbarProps {
 
 export default function Topbar({ breadcrumb, onMenuClick }: TopbarProps) {
   const { resolved, setTheme } = useTheme();
+  const { data: session } = useSession();
 
   return (
     <header className="sticky top-0 z-20 h-14 bg-surface-primary border-b border-border-default flex items-center px-5 lg:px-8">
@@ -27,7 +29,7 @@ export default function Topbar({ breadcrumb, onMenuClick }: TopbarProps) {
         {breadcrumb ? (
           <span className="text-body-sm text-text-secondary truncate">{breadcrumb}</span>
         ) : (
-          <Link href="/" className="text-h3 font-bold text-text-primary">
+          <Link href={session ? "/dashboard" : "/"} className="text-h3 font-bold text-text-primary">
             {APP_NAME}
           </Link>
         )}

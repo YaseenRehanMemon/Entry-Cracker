@@ -42,9 +42,8 @@ export default async function LandingPage() {
 
       {/* Hero Section */}
       <section className="relative pt-20 sm:pt-28 pb-24 overflow-hidden">
-        {/* Background Effects - Adaptive */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.1),transparent)] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.15),transparent)]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/[0.03] dark:bg-indigo-600/5 rounded-full blur-[120px] pointer-events-none" />
+        {/* Background Effects - Simplified */}
+        <div className="absolute inset-0 bg-surface-primary" />
         
         {/* Grid Pattern - Adaptive */}
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23334155%22%20stroke-width%3D%220.5%22%20opacity%3D%220.1%22%3E%3Cpath%20d%3D%22M0%200h40v40H0z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-20 dark:opacity-30" />
@@ -53,9 +52,9 @@ export default async function LandingPage() {
           {/* Direct Demo Section */}
           <div className="max-w-xl mx-auto">
             <div className="flex flex-col items-center mb-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
-                <Sparkles className="h-3 w-3 text-indigo-500" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Interactive Practice Demo</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-tertiary border border-border-default mb-6">
+                <Sparkles className="h-3 w-3 text-accent" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">Interactive Practice Demo</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4 tracking-tight text-text-primary">
                 Try a Question Now
@@ -71,7 +70,6 @@ export default async function LandingPage() {
 
       {/* CTA Section */}
       <section className="py-24 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-600/5 to-transparent" />
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-text-primary">
             Ready to Start Your Journey?
@@ -83,7 +81,7 @@ export default async function LandingPage() {
             {session ? (
               <Link
                 href="/dashboard"
-                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl hover:opacity-90 transition-all duration-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] dark:shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
+                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-accent rounded-2xl hover:opacity-90 transition-all duration-300 shadow-md"
               >
                 Go to Dashboard
                 <LayoutDashboard className="h-5 w-5 ml-2 group-hover:scale-110 transition-transform" />
@@ -91,7 +89,7 @@ export default async function LandingPage() {
             ) : (
               <Link
                 href="/register"
-                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl hover:opacity-90 transition-all duration-300 shadow-[0_0_40px_rgba(99,102,241,0.2)] dark:shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
+                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-accent rounded-2xl hover:opacity-90 transition-all duration-300 shadow-md"
               >
                 Get Started Free
                 <Rocket className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -113,7 +111,7 @@ export default async function LandingPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-24 bg-surface-tertiary/50 dark:bg-slate-900/30">
+      <section className="py-24 bg-surface-tertiary/50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-text-primary">What Students Say</h2>
@@ -122,38 +120,37 @@ export default async function LandingPage() {
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                quote: "The AI explanations are incredible. It's like having a tutor available 24/7. I finally understand projectile motion!",
+                quote: "Entry Cracker is the best practicing app. It's far easier than carrying heavy books around, and the interface is so clean.",
                 name: "Ahmed Khan",
-                badge: "NUST BS CS '27",
+                badge: "NUST CS 25",
                 initial: "A",
-                color: "from-indigo-500 to-purple-500",
+                color: "bg-indigo-500",
               },
               {
-                quote: "This app helped me score 192/200 in MDCAT. The interface is exactly like the real exam. Highly recommended!",
+                quote: "The AI explanations are a game changer. I finally understand the 'why' behind complex Physics problems. Scored 172/180!",
                 name: "Fatima Ali",
-                badge: "MDCAT 192/200",
+                badge: "MDCAT 2025 Top Scorer",
                 initial: "F",
-                color: "from-pink-500 to-rose-500",
+                color: "bg-emerald-500",
               },
               {
-                quote: "The mistake book feature saved me. I could review all my wrong questions before the actual ECAT. Game changer.",
+                quote: "The mistaked book feature saved me so much time during revision. I solved 16,000+ MCQs without touching a single physical book.",
                 name: "Bilal Sheikh",
-                badge: "UET Lahore '26",
+                badge: "ECAT 2025 Aspirant",
                 initial: "B",
-                color: "from-cyan-500 to-blue-500",
+                color: "bg-blue-500",
               },
             ].map((t, i) => (
               <div key={i} className="group relative">
-                <div className="absolute -inset-px bg-gradient-to-b from-slate-200 to-transparent dark:from-slate-700 dark:to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity blur" />
-                <div className="relative p-8 rounded-2xl bg-surface-secondary border border-border-default dark:bg-slate-800/50 dark:border-slate-700/50 hover:border-border-strong dark:hover:border-slate-600 transition-all h-full flex flex-col shadow-sm">
+                <div className="relative p-8 rounded-2xl bg-surface-secondary border border-border-default hover:border-border-strong transition-all h-full flex flex-col shadow-sm">
                   <p className="text-text-secondary leading-relaxed mb-8 flex-grow">&ldquo;{t.quote}&rdquo;</p>
                   <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${t.color} flex items-center justify-center text-lg font-bold text-white shadow-lg`}>
+                    <div className={`w-12 h-12 rounded-xl ${t.color} flex items-center justify-center text-lg font-bold text-white shadow-sm`}>
                       {t.initial}
                     </div>
                     <div>
                       <div className="text-text-primary font-semibold">{t.name}</div>
-                      <div className="text-sm text-indigo-600 dark:text-indigo-400">{t.badge}</div>
+                      <div className="text-sm text-text-tertiary">{t.badge}</div>
                     </div>
                   </div>
                 </div>
@@ -166,18 +163,17 @@ export default async function LandingPage() {
       {/* Stats Section */}
       <section className="py-20 border-y border-border-default">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             {[
               { icon: BookOpen, value: "16,000+", label: "Real MCQs", desc: "From past papers & academies" },
               { icon: Users, value: "5,000+", label: "Active Students", desc: "Preparing for entry tests" },
-              { icon: Trophy, value: "98%", label: "Success Rate", desc: "Students achieved their goals" },
             ].map((stat) => (
               <div key={stat.label} className="text-center group">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg mb-4 group-hover:scale-110 transition-transform duration-300">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-surface-tertiary text-accent border border-border-default mb-4 group-hover:scale-110 transition-transform duration-300">
                   <stat.icon className="h-6 w-6" />
                 </div>
                 <div className="text-4xl sm:text-5xl font-bold text-text-primary mb-2">{stat.value}</div>
-                <div className="text-sm font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">{stat.label}</div>
+                <div className="text-sm font-bold uppercase tracking-wider text-accent mb-1">{stat.label}</div>
                 <div className="text-xs text-text-tertiary">{stat.desc}</div>
               </div>
             ))}

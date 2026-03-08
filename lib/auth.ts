@@ -42,13 +42,15 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Invalid email or password");
         }
 
-        // Device limit check
-        const activeSessions = await prisma.userSession.count({
-          where: { userId: user.id },
-        });
+        // Device limit check (skip for admins)
+        if (user.role !== "ADMIN") {
+          const activeSessions = await prisma.userSession.count({
+            where: { userId: user.id },
+          });
 
-        if (activeSessions >= 3) {
-          throw new Error("You are already logged in on three devices. Log out on any to continue.");
+          if (activeSessions >= 3) {
+            throw new Error("You are already logged in on three devices. Log out on any to continue.");
+          }
         }
 
         return {
@@ -81,14 +83,16 @@ export const authOptions: NextAuthOptions = {
           },
         });
 
-        // Device limit check for Google sign-in
-        const activeSessions = await prisma.userSession.count({
-          where: { userId: dbUser.id },
-        });
+        // Device limit check for Google sign-in (skip for admins)
+        if (dbUser.role !== "ADMIN") {
+          const activeSessions = await prisma.userSession.count({
+            where: { userId: dbUser.id },
+          });
 
-        if (activeSessions >= 3) {
-          // This will be caught by NextAuth and redirected with error
-          throw new Error("You are already logged in on three devices. Log out on any to continue.");
+          if (activeSessions >= 3) {
+            // This will be caught by NextAuth and redirected with error
+            throw new Error("You are already logged in on three devices. Log out on any to continue.");
+          }
         }
 
         user.id = dbUser.id;

@@ -129,15 +129,15 @@ export default async function LibraryPage() {
       )}
 
       {!userId && (
-        <div className="p-6 rounded-xl bg-gradient-to-r from-accent to-accent-hover text-white shadow-lg mb-8">
+        <div className="p-6 rounded-xl bg-surface-secondary border border-accent/20 text-text-primary shadow-sm mb-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold">Unlock Full Access</h2>
-              <p className="text-white/80 mt-1">Sign in to track your progress and unlock thousands of MCQs.</p>
+              <p className="text-text-secondary mt-1">Sign in to track your progress and unlock thousands of MCQs.</p>
             </div>
             <div className="flex gap-3 shrink-0">
-              <a href="/login?callback=/library" className="px-5 py-2 bg-white text-accent rounded-lg font-bold text-sm hover:bg-slate-50 transition-colors">Sign In</a>
-              <a href="/register" className="px-5 py-2 bg-accent-subtle/20 border border-white/30 text-white rounded-lg font-bold text-sm hover:bg-accent-subtle/30 transition-colors">Create Account</a>
+              <a href="/login?callback=/library" className="px-5 py-2 bg-accent text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">Sign In</a>
+              <a href="/register" className="px-5 py-2 bg-surface-tertiary border border-border-default text-text-primary rounded-lg font-bold text-sm hover:bg-surface-hover transition-colors">Create Account</a>
             </div>
           </div>
         </div>
