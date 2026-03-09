@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, useEffect } from "react";
+import { Suspense, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -16,16 +16,14 @@ function LoginForm() {
   const searchParams = useSearchParams();
   
   const authError = searchParams.get("error");
-  
-  useEffect(() => {
-    if (authError === "Deactivated") {
-      setError("Your account has been deactivated. Please contact support.");
-    } else if (authError?.includes("three devices") || authError === "Callback") {
-      // "Callback" is often the generic error NextAuth gives for signIn callback failures
-      setError("You are already logged in on 3 devices. Please log out from another device first.");
-    }
-  }, [authError]);
-  const rawCallbackUrl = searchParams.get("callbackUrl") ?? "/dashboard";
+  const authErrorMessage =
+    authError === "Deactivated"
+      ? "Your account has been deactivated. Please contact support."
+      : authError?.includes("three devices") || authError === "Callback"
+        ? "You are already logged in on 3 devices. Please log out from another device first."
+        : "";
+  const rawCallbackUrl =
+    searchParams.get("callbackUrl") ?? searchParams.get("callback") ?? "/dashboard";
   const callbackUrl = rawCallbackUrl.startsWith("/") && !rawCallbackUrl.startsWith("//")
     ? rawCallbackUrl
     : "/dashboard";
@@ -60,9 +58,9 @@ function LoginForm() {
       <h1 className="text-h1 text-text-primary text-center mb-1">Welcome back</h1>
       <p className="text-body-sm text-text-secondary text-center mb-6">Sign in to continue your preparation</p>
 
-      {error && (
+      {(error || authErrorMessage) && (
         <div className="mb-4 p-3 rounded-md bg-error-bg text-error text-body-sm text-center font-medium">
-          {error}
+          {error || authErrorMessage}
         </div>
       )}
 

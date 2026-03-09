@@ -64,6 +64,11 @@ export async function PATCH(request: Request) {
     }
     const { userId, isActive, role } = parsed.data;
 
+    // Prevent self-modification
+    if (userId === session.user.id) {
+      return NextResponse.json({ error: "Cannot modify your own account" }, { status: 403 });
+    }
+
     const updateData: { isActive?: boolean; role?: string } = {};
     if (isActive !== undefined) updateData.isActive = isActive;
     if (role !== undefined) updateData.role = role;

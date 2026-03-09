@@ -14,6 +14,7 @@ import QuestionPalette from "@/components/ui/QuestionPalette";
 import BookmarkButton from "@/components/ui/BookmarkButton";
 import { ArrowLeft, ArrowRight, Flag, Loader2, XCircle, CheckCircle2, Pause, Play, Send, X } from "lucide-react";
 import { QUESTIONS_PER_TEST, TEST_TIME_LIMIT_MS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 export default function TestPage() {
   const params = useParams();
@@ -134,56 +135,72 @@ export default function TestPage() {
     const { score, correct, total, answered } = test.results;
     const wrong = answered - correct;
     const unattempted = total - answered;
+    const bookUrl = `/books/${bookId}`;
 
     return (
       <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
-        <div className="max-w-md mx-auto py-8 space-y-8 text-center animate-scale-in min-h-screen flex flex-col items-center justify-center px-5">
-          {/* Score circle */}
-          <div>
-            <div className={`text-display ${score >= 70 ? "text-success" : score >= 50 ? "text-warning" : "text-error"}`}>
+        <div className="max-w-2xl mx-auto py-12 px-6 flex flex-col items-center justify-center min-h-screen text-center">
+          {/* Header Action */}
+          <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-4 mb-12">
+            <button
+              onClick={() => router.push(bookUrl)}
+              className="flex items-center gap-2 text-body-sm font-medium text-text-tertiary hover:text-text-primary transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4" /> Back to Book
+            </button>
+            <div className="flex gap-2 w-full sm:w-auto">
+               <Button variant="secondary" size="sm" className="flex-1 sm:flex-none" onClick={() => window.location.reload()}>Retake</Button>
+               <Button size="sm" className="flex-1 sm:flex-none" onClick={() => router.push("/dashboard")}>Dashboard</Button>
+            </div>
+          </div>
+
+          {/* Large Score Display */}
+          <div className="relative mb-10">
+            <div className={`text-7xl sm:text-8xl font-black tabular-nums tracking-tighter ${
+              score >= 80 ? "text-success" : score >= 50 ? "text-accent" : "text-error"
+            }`}>
               {score}%
             </div>
-            <h1 className="text-h2 text-text-primary mt-2">Test Complete</h1>
+            <p className="text-h2 font-bold text-text-primary mt-4 tracking-tight">Test Complete</p>
+            <p className="text-body-sm text-text-tertiary mt-1 font-medium uppercase tracking-widest">Performance Analysis</p>
           </div>
 
-          {/* Stats grid */}
-          <div className="grid grid-cols-2 gap-3 w-full">
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[3px] border-l-success">
-              <p className="text-h1 font-bold text-success">{correct}</p>
-              <p className="text-caption text-text-tertiary">Correct</p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[3px] border-l-error">
-              <p className="text-h1 font-bold text-error">{wrong}</p>
-              <p className="text-caption text-text-tertiary">Wrong</p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[3px] border-l-warning">
-              <p className="text-h1 font-bold text-warning">{unattempted}</p>
-              <p className="text-caption text-text-tertiary">Unattempted</p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[3px] border-l-accent">
-              <p className="text-h1 font-bold text-text-primary">{answered}/{total}</p>
-              <p className="text-caption text-text-tertiary">Attempted</p>
-            </div>
+          {/* Minimalist Stats Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full mb-12">
+            {[
+              { label: "Correct", value: correct, color: "text-success" },
+              { label: "Wrong", value: wrong, color: "text-error" },
+              { label: "Skipped", value: unattempted, color: "text-warning" },
+              { label: "Attempted", value: `${answered}/${total}`, color: "text-accent" },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-surface-secondary border border-border-default rounded-2xl p-5 shadow-sm">
+                <p className="text-[10px] font-black uppercase tracking-wider text-text-tertiary mb-1">{stat.label}</p>
+                <p className={cn("text-2xl font-black", stat.color)}>{stat.value}</p>
+              </div>
+            ))}
           </div>
 
-          {/* Actions */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2 w-full">
-            {test.sessionId && (
-              <Button className="flex-1" onClick={() => router.push(`/test/results/${test.sessionId}`)}>
-                Review Answers
-              </Button>
-            )}
-            <Button variant="secondary" className="flex-1" onClick={() => window.location.reload()}>
-              Retake Test
-            </Button>
-            <Button
-              variant="ghost"
-              className="flex-1"
-              onClick={() => router.push(`/books/${bookId}/chapters/${chapterId}`)}
+          {/* Secondary Stats */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-12">
+             <div className="bg-surface-tertiary/50 rounded-xl p-4 flex items-center justify-between border border-border-default/50">
+                <span className="text-body-sm text-text-secondary">Average Time</span>
+                <span className="text-body font-bold text-text-primary">4s / MCQ</span>
+             </div>
+             <div className="bg-surface-tertiary/50 rounded-xl p-4 flex items-center justify-between border border-border-default/50">
+                <span className="text-body-sm text-text-secondary">Total Duration</span>
+                <span className="text-body font-bold text-text-primary">40s</span>
+             </div>
+          </div>
+
+          {/* Main Action */}
+          {test.sessionId && (
+            <Button 
+              className="w-full sm:w-auto px-12 py-6 text-lg font-black uppercase tracking-widest shadow-xl shadow-accent/20" 
+              onClick={() => router.push(`/test/results/${test.sessionId}`)}
             >
-              Back
+              Review Detailed Answers
             </Button>
-          </div>
+          )}
         </div>
       </div>
     );
@@ -289,7 +306,7 @@ export default function TestPage() {
                 )}
               </div>
 
-              <div className="bg-surface-secondary border border-border-default border-l-[3px] border-l-accent rounded-lg p-5 mb-5">
+              <div className="bg-surface-secondary border border-border-default rounded-lg p-5 mb-5">
                 <div className="text-body-lg text-text-primary leading-relaxed">
                   <MathText text={q.questionText} />
                 </div>

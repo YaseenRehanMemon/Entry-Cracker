@@ -42,7 +42,6 @@ interface PracticeState {
   stats: { correct: number; incorrect: number; skipped: number };
   error: string | null;
   isComplete: boolean;
-  inReview: boolean;
   waitingForNextPage: boolean;
 }
 
@@ -71,7 +70,6 @@ export default function usePracticeMode({
         stats: initialSession.stats,
         error: null,
         isComplete: false,
-        inReview: false,
         waitingForNextPage: false,
       };
     }
@@ -87,7 +85,6 @@ export default function usePracticeMode({
       stats: { correct: 0, incorrect: 0, skipped: 0 },
       error: null,
       isComplete: false,
-      inReview: false,
       waitingForNextPage: false,
     };
   });
@@ -111,6 +108,7 @@ export default function usePracticeMode({
   );
   // Pre-picked explanations for review (index → explanation), computed once on save & quit
   const reviewExplanationsRef = useRef<Map<number, string | null>>(new Map());
+  const skippedIndicesRef = useRef<Set<number>>(new Set(initialSession?.skippedIndices ?? []));
 
   // Elapsed time ref for session persistence
   const elapsedMsRef = useRef(initialElapsedMs);
@@ -133,7 +131,6 @@ export default function usePracticeMode({
         stats: initialSession.stats,
         error: null,
         isComplete: false,
-        inReview: false,
         waitingForNextPage: false,
       });
       resultsRef.current = new Map(
@@ -148,6 +145,7 @@ export default function usePracticeMode({
           },
         ])
       );
+      skippedIndicesRef.current = new Set(initialSession.skippedIndices ?? []);
       elapsedMsRef.current = initialElapsedMs;
     }
   }, [initialSession, initialElapsedMs]);
@@ -167,6 +165,7 @@ export default function usePracticeMode({
         currentIndex: currentState.currentIndex,
         stats: currentState.stats,
         results: Array.from(resultsRef.current.entries()),
+        skippedIndices: Array.from(skippedIndicesRef.current),
         elapsedMs: elapsedMsRef.current,
         savedAt: Date.now(),
         isComplete: currentState.isComplete,
@@ -218,7 +217,7 @@ export default function usePracticeMode({
   useEffect(() => {
     const onUnload = () => {
       const s = stateRef.current;
-      if (s.isComplete || s.inReview) return;
+      if (s.isComplete) return;
       const session: PersistedPracticeSession = {
         version: 1,
         chapterId,
@@ -229,6 +228,7 @@ export default function usePracticeMode({
         currentIndex: s.currentIndex,
         stats: s.stats,
         results: Array.from(resultsRef.current.entries()),
+        skippedIndices: Array.from(skippedIndicesRef.current),
         elapsedMs: elapsedMsRef.current,
         savedAt: Date.now(),
         isComplete: false,
@@ -241,6 +241,7 @@ export default function usePracticeMode({
 
   const clearSession = useCallback(() => {
     clearSessionLocally(userId, chapterId);
+    skippedIndicesRef.current.clear();
     fetch("/api/practice/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -271,6 +272,10 @@ export default function usePracticeMode({
       const correctOpt = currentQuestion.options.find((o) => o.isCorrect);
       const isCorrect = correctOpt?.key === optionKey;
       const explanation = pickExplanation(currentQuestion.explanation1, currentQuestion.explanation2);
+      const wasSkipped = skippedIndicesRef.current.has(state.currentIndex);
+      if (wasSkipped) {
+        skippedIndicesRef.current.delete(state.currentIndex);
+      }
 
       // Store result
       resultsRef.current.set(state.currentIndex, {
@@ -296,6 +301,7 @@ export default function usePracticeMode({
             ...s.stats,
             correct: s.stats.correct + (isCorrect ? 1 : 0),
             incorrect: s.stats.incorrect + (isCorrect ? 0 : 1),
+            skipped: s.stats.skipped - (wasSkipped ? 1 : 0),
           },
           error: null,
         };
@@ -336,9 +342,8 @@ export default function usePracticeMode({
   }, [questions]);
 
   const saveAndQuit = useCallback(() => {
-    buildReviewExplanations();
-    setState((s) => ({ ...s, inReview: true }));
-  }, [buildReviewExplanations]);
+    saveSession(state);
+  }, [saveSession, state]);
 
   const restoreOrReset = useCallback(
     (index: number): Partial<PracticeState> => {
@@ -394,8 +399,15 @@ export default function usePracticeMode({
 
   const skip = useCallback(() => {
     setState((s) => {
+      const wasAlreadySkipped = skippedIndicesRef.current.has(s.currentIndex);
+      if (!wasAlreadySkipped) {
+        skippedIndicesRef.current.add(s.currentIndex);
+      }
       const nextIndex = s.currentIndex + 1;
-      const newStats = { ...s.stats, skipped: s.stats.skipped + 1 };
+      const newStats = {
+        ...s.stats,
+        skipped: s.stats.skipped + (wasAlreadySkipped ? 0 : 1),
+      };
       if (nextIndex >= totalQuestions) {
         buildReviewExplanations();
         return { ...s, isComplete: true, stats: newStats };

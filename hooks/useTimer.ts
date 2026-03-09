@@ -15,10 +15,16 @@ export default function useTimer({ mode, initialMs = 0, onComplete, onWarning, w
   const [isRunning, setIsRunning] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
   const onWarningRef = useRef(onWarning);
-  onWarningRef.current = onWarning;
   const firedThresholdsRef = useRef<Set<number>>(new Set());
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  useEffect(() => {
+    onWarningRef.current = onWarning;
+  }, [onWarning]);
 
   const tick = useCallback(() => {
     if (mode === "countdown") {

@@ -43,32 +43,33 @@ interface WrongQuestionsClientProps {
   };
 }
 
+function buildWrongQuestionList(initialQuestions: any[]): WrongQuestion[] {
+  const questionMap = new Map<string, WrongQuestion>();
+  initialQuestions.forEach((q) => {
+    const qid = q.questionId || q.question?.id;
+    const questionData = q.question || q;
+
+    if (!questionMap.has(qid)) {
+      questionMap.set(qid, {
+        id: q.id,
+        createdAt: q.createdAt,
+        questionId: qid,
+        wrongCount: 1,
+        question: questionData,
+      });
+    } else {
+      const existing = questionMap.get(qid)!;
+      existing.wrongCount = (existing.wrongCount || 0) + 1;
+    }
+  });
+  return Array.from(questionMap.values());
+}
+
 export default function WrongQuestionsClient({
   initialQuestions,
   stats,
 }: WrongQuestionsClientProps) {
-  // Transform questions - group by questionId and count wrong attempts
-  const questions = useMemo(() => {
-    const questionMap = new Map<string, WrongQuestion>();
-    initialQuestions.forEach((q) => {
-      const qid = q.questionId || q.question?.id;
-      const questionData = q.question || q;
-
-      if (!questionMap.has(qid)) {
-        questionMap.set(qid, {
-          id: q.id,
-          createdAt: q.createdAt,
-          questionId: qid,
-          wrongCount: 1,
-          question: questionData,
-        });
-      } else {
-        const existing = questionMap.get(qid)!;
-        existing.wrongCount = (existing.wrongCount || 0) + 1;
-      }
-    });
-    return Array.from(questionMap.values());
-  }, [initialQuestions]);
+  const [questions, setQuestions] = useState<WrongQuestion[]>(() => buildWrongQuestionList(initialQuestions));
 
   const [selectedBook, setSelectedBook] = useState<string | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
@@ -121,11 +122,7 @@ export default function WrongQuestionsClient({
       });
 
       if (res.ok) {
-        // Remove from list
-        const newQuestions = questions.filter((q) => q.questionId !== questionId);
-        // Trigger re-render by creating new array
-        questions.length = 0;
-        questions.push(...newQuestions);
+        setQuestions((prev) => prev.filter((q) => q.questionId !== questionId));
       }
     } catch (error) {
       console.error("Failed to mark as mastered:", error);
@@ -134,8 +131,10 @@ export default function WrongQuestionsClient({
     }
   };
 
+  const currentWrongAttempts = questions.reduce((sum, item) => sum + (item.wrongCount || 0), 0);
+  const resolvedQuestions = stats.uniqueWrongQuestions - questions.length;
   const accuracy = stats.totalAttempts > 0
-    ? Math.round(((stats.totalAttempts - stats.totalWrongAttempts) / stats.totalAttempts) * 100)
+    ? Math.round(((stats.totalAttempts - currentWrongAttempts) / stats.totalAttempts) * 100)
     : 0;
 
   return (
@@ -166,15 +165,15 @@ export default function WrongQuestionsClient({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <div className="bg-surface-tertiary rounded-md p-3 border-l-[3px] border-error">
           <p className="text-overline text-text-tertiary">WRONG ANSWERS</p>
-          <p className="text-h3 text-text-primary mt-0.5">{stats.uniqueWrongQuestions}</p>
+          <p className="text-h3 text-text-primary mt-0.5">{questions.length}</p>
         </div>
         <div className="bg-surface-tertiary rounded-md p-3 border-l-[3px] border-warning">
           <p className="text-overline text-text-tertiary">TOTAL ATTEMPTS</p>
-          <p className="text-h3 text-text-primary mt-0.5">{stats.totalWrongAttempts}</p>
+          <p className="text-h3 text-text-primary mt-0.5">{currentWrongAttempts}</p>
         </div>
         <div className="bg-surface-tertiary rounded-md p-3 border-l-[3px] border-success">
           <p className="text-overline text-text-tertiary">MASTERED</p>
-          <p className="text-h3 text-text-primary mt-0.5">{stats.masteredCount}</p>
+          <p className="text-h3 text-text-primary mt-0.5">{stats.masteredCount + resolvedQuestions}</p>
         </div>
         <div className="bg-surface-tertiary rounded-md p-3 border-l-[3px] border-accent">
           <p className="text-overline text-text-tertiary">ACCURACY</p>

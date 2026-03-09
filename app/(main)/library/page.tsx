@@ -136,7 +136,7 @@ export default async function LibraryPage() {
               <p className="text-text-secondary mt-1">Sign in to track your progress and unlock thousands of MCQs.</p>
             </div>
             <div className="flex gap-3 shrink-0">
-              <a href="/login?callback=/library" className="px-5 py-2 bg-accent text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">Sign In</a>
+              <a href="/login?callbackUrl=/library" className="px-5 py-2 bg-accent text-white rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">Sign In</a>
               <a href="/register" className="px-5 py-2 bg-surface-tertiary border border-border-default text-text-primary rounded-lg font-bold text-sm hover:bg-surface-hover transition-colors">Create Account</a>
             </div>
           </div>

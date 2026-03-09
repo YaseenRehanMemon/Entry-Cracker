@@ -23,6 +23,19 @@ export async function POST(request: Request) {
 
     const { questionId, selectedOption, timeTakenMs } = parsed.data;
 
+    // Fix Race Condition: Prevent duplicate submissions for the same question within a tiny window
+    const recentAttempt = await prisma.userAttempt.findFirst({
+      where: {
+        userId: session.user.id,
+        questionId,
+        createdAt: { gte: new Date(Date.now() - 2000) }, // last 2 seconds
+      },
+    });
+
+    if (recentAttempt) {
+      return NextResponse.json({ error: "Already submitted" }, { status: 409 });
+    }
+
     const question = await prisma.question.findUnique({
       where: { id: questionId },
       include: { options: true },

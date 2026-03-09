@@ -8,7 +8,7 @@ import { redirect } from "next/navigation";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import Link from "next/link";
-import { ClipboardList, ChevronRight, Timer, BookOpen } from "lucide-react";
+import { ClipboardList, ChevronRight, Timer, BookOpen, Sparkles } from "lucide-react";
 import { getCachedBooksForMockTests } from "@/lib/cached-queries";
 import { getUserAccessibleBookIds } from "@/lib/access";
 
@@ -51,28 +51,59 @@ export default async function MockTestsPage() {
       <div>
         <h2 className="text-h3 text-text-primary mb-3">Quick Start</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <Card interactive>
-            <div className="flex items-center gap-3">
-              <Timer className="h-5 w-5 text-warning shrink-0" />
-              <div className="flex-1 min-w-0">
-                <h3 className="text-body font-semibold text-text-primary">Chapter Test</h3>
-                <p className="text-caption text-text-secondary">20 questions · 30 minutes</p>
+          <Link href="/library">
+            <Card interactive>
+              <div className="flex items-center gap-3">
+                <Timer className="h-5 w-5 text-warning shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-body font-semibold text-text-primary">Chapter Test</h3>
+                  <p className="text-caption text-text-secondary">Pick any chapter and start a 20-question timed test</p>
+                </div>
+                <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0" />
               </div>
-              <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0" />
-            </div>
-          </Card>
-          <Card interactive>
+            </Card>
+          </Link>
+          <div className="rounded-lg border border-border-default bg-surface-secondary p-4">
             <div className="flex items-center gap-3">
               <BookOpen className="h-5 w-5 text-accent shrink-0" />
               <div className="flex-1 min-w-0">
-                <h3 className="text-body font-semibold text-text-primary">Subject Test</h3>
-                <p className="text-caption text-text-secondary">All chapters combined</p>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-body font-semibold text-text-primary">Subject Test</h3>
+                  <Badge variant="accent" size="sm">
+                    <Sparkles className="h-3 w-3" />
+                    Soon
+                  </Badge>
+                </div>
+                <p className="text-caption text-text-secondary">Full subject-length tests will build on your accessible chapters.</p>
               </div>
-              <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0" />
             </div>
-          </Card>
+          </div>
         </div>
       </div>
+
+      {books.length > 0 && (
+        <div>
+          <h2 className="text-h3 text-text-primary mb-3">Start A Chapter Test</h2>
+          <div className="border border-border-default rounded-md overflow-hidden divide-y divide-border-default">
+            {books.slice(0, 8).flatMap((book) =>
+              book.chapters.slice(0, 1).map((chapter) => (
+                <Link
+                  key={chapter.id}
+                  href={`/books/${book.id}/chapters/${chapter.id}/test`}
+                  className="flex items-center gap-3 px-4 py-3 hover:bg-surface-hover transition-colors duration-150"
+                >
+                  <Badge variant="neutral">{book.name}</Badge>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-body font-medium text-text-primary truncate">{chapter.name}</p>
+                    <p className="text-caption text-text-tertiary">{chapter._count.questions} questions available</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0" />
+                </Link>
+              ))
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Recent Results */}
       {recentTests.length > 0 && (

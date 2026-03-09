@@ -39,6 +39,18 @@ interface PracticeClientProps {
   initialTotalPages: number;
   initialChapterName: string;
   initialBookName: string;
+  dbSession?: {
+    id: string;
+    currentIndex: number;
+    totalQuestions: number;
+    correctCount: number;
+    incorrectCount: number;
+    skippedCount: number;
+    elapsedMs: number;
+    isComplete: boolean;
+    startedAt: string;
+    lastActiveAt: string;
+  } | null;
 }
 
 export default function PracticeClient({
@@ -50,6 +62,7 @@ export default function PracticeClient({
   initialTotalPages,
   initialChapterName,
   initialBookName,
+  dbSession,
 }: PracticeClientProps) {
   const router = useRouter();
   const PAGE_SIZE = 20;
@@ -85,13 +98,38 @@ export default function PracticeClient({
   useEffect(() => {
     // Check for saved session on mount
     const existing = loadSession(userId, chapterId);
+    
     if (existing && existing.totalQuestions === initialTotalQuestions) {
+      // Prefer localStorage (has full results map)
       setSavedSession(existing);
+      setResumeDecision("prompt");
+    } else if (dbSession && !dbSession.isComplete && dbSession.currentIndex > 0) {
+      // Fallback to DB session (cross-device sync, but no results map)
+      const dbToSession: PersistedPracticeSession = {
+        version: 1,
+        chapterId,
+        bookId,
+        chapterName: initialChapterName,
+        bookName: initialBookName,
+        totalQuestions: dbSession.totalQuestions,
+        currentIndex: dbSession.currentIndex,
+        stats: {
+          correct: dbSession.correctCount,
+          incorrect: dbSession.incorrectCount,
+          skipped: dbSession.skippedCount,
+        },
+        results: [], // Results map is lost on cross-device
+        skippedIndices: [],
+        elapsedMs: dbSession.elapsedMs,
+        savedAt: Date.now(),
+        isComplete: false,
+      };
+      setSavedSession(dbToSession);
       setResumeDecision("prompt");
     } else {
       setResumeDecision("fresh");
     }
-  }, [userId, chapterId, initialTotalQuestions]);
+  }, [userId, chapterId, initialTotalQuestions, dbSession, bookId, initialChapterName, initialBookName]);
 
   // Start timer once decision is made (not during prompt)
   useEffect(() => {
@@ -118,10 +156,9 @@ export default function PracticeClient({
     initialElapsedMs,
   });
 
-  // Keep elapsed time synced via ref (avoids useEffect on every 100ms tick)
-  const timerMsRef = useRef(timer.timeMs);
-  timerMsRef.current = timer.timeMs;
-  practice.updateElapsedMs(timer.timeMs);
+  useEffect(() => {
+    practice.updateElapsedMs(timer.timeMs);
+  }, [practice, timer.timeMs]);
 
   // Prefetch next page based on current question index (with retry on failure)
   useEffect(() => {
@@ -181,7 +218,6 @@ export default function PracticeClient({
 
   // Keyboard shortcuts
   useEffect(() => {
-    if (practice.inReview) return;
     function handleKey(e: KeyboardEvent) {
       if (practice.phase === "answering") {
         const keys = ["a", "b", "c", "d"];
@@ -203,7 +239,7 @@ export default function PracticeClient({
 
   // Body scroll lock
   useEffect(() => {
-    if (practice.inReview) {
+    if (practice.isComplete) {
       document.body.style.overflow = "";
       return;
     }
@@ -211,7 +247,7 @@ export default function PracticeClient({
     return () => {
       document.body.style.overflow = "";
     };
-  }, [practice.inReview]);
+  }, [practice.isComplete]);
 
   const chapterDisplayName = chapterName ? chapterName.split(" - ")[0] : "Back";
   const chapterUrl = `/books/${bookId}/chapters/${chapterId}`;
@@ -243,7 +279,7 @@ export default function PracticeClient({
   }
 
   // ── REVIEW MODE ──
-  if (practice.inReview || practice.isComplete) {
+  if (practice.isComplete) {
     return (
       <ReviewScreen
         questions={questions}
@@ -296,6 +332,7 @@ export default function PracticeClient({
               onClick={() => {
                 timer.pause();
                 practice.saveAndQuit();
+                router.push(chapterUrl);
               }}
               className="text-text-secondary"
             >

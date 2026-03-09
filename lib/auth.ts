@@ -8,6 +8,29 @@ import { prisma } from "./db";
 import { headers } from "next/headers";
 import type { Role } from "@/types";
 
+export const SESSION_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
+export const SESSION_STALE_MS = SESSION_MAX_AGE_SECONDS * 1000;
+export const MAX_ACTIVE_SESSIONS = 3;
+const SESSION_REFRESH_MS = 5 * 60 * 1000;
+
+async function getActiveSessionCount(userId: string) {
+  const cutoff = new Date(Date.now() - SESSION_STALE_MS);
+
+  await prisma.userSession.deleteMany({
+    where: {
+      userId,
+      lastActiveAt: { lt: cutoff },
+    },
+  });
+
+  return prisma.userSession.count({
+    where: {
+      userId,
+      lastActiveAt: { gte: cutoff },
+    },
+  });
+}
+
 export const authOptions: NextAuthOptions = {
   providers: [
     GoogleProvider({
@@ -44,11 +67,9 @@ export const authOptions: NextAuthOptions = {
 
         // Device limit check (skip for admins)
         if (user.role !== "ADMIN") {
-          const activeSessions = await prisma.userSession.count({
-            where: { userId: user.id },
-          });
+          const activeSessions = await getActiveSessionCount(user.id);
 
-          if (activeSessions >= 3) {
+          if (activeSessions >= MAX_ACTIVE_SESSIONS) {
             throw new Error("You are already logged in on three devices. Log out on any to continue.");
           }
         }
@@ -63,7 +84,14 @@ export const authOptions: NextAuthOptions = {
       },
     }),
   ],
-  session: { strategy: "jwt" },
+  session: {
+    strategy: "jwt",
+    maxAge: SESSION_MAX_AGE_SECONDS,
+    updateAge: 24 * 60 * 60,
+  },
+  jwt: {
+    maxAge: SESSION_MAX_AGE_SECONDS,
+  },
   callbacks: {
     async signIn({ user, account }) {
       if (account?.provider === "google") {
@@ -85,11 +113,9 @@ export const authOptions: NextAuthOptions = {
 
         // Device limit check for Google sign-in (skip for admins)
         if (dbUser.role !== "ADMIN") {
-          const activeSessions = await prisma.userSession.count({
-            where: { userId: dbUser.id },
-          });
+          const activeSessions = await getActiveSessionCount(dbUser.id);
 
-          if (activeSessions >= 3) {
+          if (activeSessions >= MAX_ACTIVE_SESSIONS) {
             // This will be caught by NextAuth and redirected with error
             throw new Error("You are already logged in on three devices. Log out on any to continue.");
           }
@@ -101,11 +127,11 @@ export const authOptions: NextAuthOptions = {
       }
       return true;
     },
-    async jwt({ token, user, trigger }) {
+    async jwt({ token, user }) {
       // Initial sign-in
       if (user) {
         // Create a new session record
-        const sessionToken = Math.random().toString(36).substring(2) + Date.now().toString(36);
+        const sessionToken = crypto.randomUUID();
         
         let userAgent = null;
         let ipAddress = null;
@@ -114,7 +140,7 @@ export const authOptions: NextAuthOptions = {
           const h = await headers();
           userAgent = h.get("user-agent");
           ipAddress = h.get("x-forwarded-for")?.split(",")[0] || null;
-        } catch (e) {
+        } catch {
           // ignore error if headers() is not available in some contexts
         }
 
@@ -136,8 +162,7 @@ export const authOptions: NextAuthOptions = {
       }
 
       // Periodic re-validation (every 5 minutes)
-      const fiveMin = 5 * 60 * 1000;
-      if (Date.now() - ((token.refreshedAt as number) ?? 0) > fiveMin) {
+      if (Date.now() - ((token.refreshedAt as number) ?? 0) > SESSION_REFRESH_MS) {
         if (!token.sessionToken) {
           return null as unknown as typeof token;
         }
@@ -154,6 +179,23 @@ export const authOptions: NextAuthOptions = {
 
         if (!dbUser || !dbUser.isActive || !dbSession) {
           return null as unknown as typeof token;
+        }
+
+        const staleCutoff = Date.now() - SESSION_STALE_MS;
+        const lastActiveAt = dbSession.lastActiveAt.getTime();
+
+        if (lastActiveAt < staleCutoff) {
+          await prisma.userSession.delete({
+            where: { sessionToken: token.sessionToken as string },
+          }).catch(() => {});
+          return null as unknown as typeof token;
+        }
+
+        if (Date.now() - lastActiveAt > SESSION_REFRESH_MS) {
+          await prisma.userSession.update({
+            where: { sessionToken: token.sessionToken as string },
+            data: { lastActiveAt: new Date() },
+          }).catch(() => {});
         }
 
         token.role = dbUser.role as Role;

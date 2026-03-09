@@ -30,9 +30,9 @@ export default async function PracticePage({
 
   if (!canAccess) redirect(`/books/${bookId}?error=AccessDenied`);
 
-  // 2. Fetch initial questions (Page 1)
+  // 2. Fetch initial questions (Page 1) + Session
   const PAGE_SIZE = 20;
-  const [totalQuestions, questions] = await Promise.all([
+  const [totalQuestions, questions, dbSession] = await Promise.all([
     prisma.question.count({ where: { chapterId } }),
     prisma.question.findMany({
       where: { chapterId },
@@ -45,6 +45,9 @@ export default async function PracticePage({
       },
       orderBy: { sourceId: "asc" },
       take: PAGE_SIZE,
+    }),
+    prisma.practiceSession.findUnique({
+      where: { userId_chapterId: { userId, chapterId } },
     }),
   ]);
 
@@ -60,6 +63,11 @@ export default async function PracticePage({
       initialTotalPages={totalPages}
       initialChapterName={chapter.name}
       initialBookName={chapter.book.name}
+      dbSession={dbSession ? {
+        ...dbSession,
+        startedAt: dbSession.startedAt.toISOString(),
+        lastActiveAt: dbSession.lastActiveAt.toISOString(),
+      } : null}
     />
   );
 }

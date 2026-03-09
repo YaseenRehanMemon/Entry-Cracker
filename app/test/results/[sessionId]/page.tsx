@@ -68,7 +68,7 @@ export default function TestResultsPage() {
 
   if (loading) {
     return (
-      <div className="dark min-h-screen bg-surface-primary">
+        <div className="min-h-screen bg-surface-primary">
         <div className="flex items-center justify-center min-h-screen">
           <Loader2 className="h-6 w-6 animate-spin text-accent" />
         </div>
@@ -78,7 +78,7 @@ export default function TestResultsPage() {
 
   if (!session) {
     return (
-      <div className="dark min-h-screen bg-surface-primary">
+        <div className="min-h-screen bg-surface-primary">
         <div className="text-center py-20">
           <h2 className="text-h2 text-text-primary">Test not found</h2>
           <Button variant="secondary" onClick={() => router.push("/dashboard")} className="mt-4">
@@ -109,7 +109,7 @@ export default function TestResultsPage() {
   const bookId = session.chapter.book.id;
 
   return (
-    <div className="dark min-h-screen bg-surface-primary animate-fade-in">
+    <div className="min-h-screen bg-surface-primary animate-fade-in">
       <div className="max-w-[760px] mx-auto px-5 lg:px-8 py-8 space-y-8">
         {/* Top actions */}
         <div className="flex items-center justify-between">

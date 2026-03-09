@@ -16,6 +16,7 @@ export interface PersistedPracticeSession {
   currentIndex: number;
   stats: { correct: number; incorrect: number; skipped: number };
   results: [number, PersistedQuestionResult][];
+  skippedIndices?: number[];
   elapsedMs: number;
   savedAt: number;
   isComplete: boolean;

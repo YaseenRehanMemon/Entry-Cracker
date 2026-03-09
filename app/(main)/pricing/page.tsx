@@ -146,7 +146,7 @@ export default function PricingPage() {
                         </div>
                       ) : !session ? (
                         <Button
-                          onClick={() => router.push("/login?callback=/pricing")}
+                          onClick={() => router.push("/login?callbackUrl=/pricing")}
                           className="w-full"
                           variant={isBestValue ? "primary" : "secondary"}
                         >
@@ -214,7 +214,7 @@ export default function PricingPage() {
                     </div>
                   ) : !session ? (
                     <Button
-                      onClick={() => router.push("/login?callback=/pricing")}
+                      onClick={() => router.push("/login?callbackUrl=/pricing")}
                       variant="secondary"
                       size="sm"
                       className="w-full"

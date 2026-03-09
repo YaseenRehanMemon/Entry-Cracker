@@ -23,7 +23,7 @@ interface ResumePromptProps {
 
 export default function ResumePrompt({ session, onResume, onStartFresh }: ResumePromptProps) {
   return (
-    <div className="dark fixed inset-0 z-50 bg-surface-primary flex items-center justify-center px-5">
+    <div className="fixed inset-0 z-50 bg-surface-primary flex items-center justify-center px-5">
       <div className="bg-surface-secondary border border-border-default rounded-xl p-8 max-w-sm w-full text-center space-y-5">
         <div className="w-12 h-12 rounded-full bg-accent-subtle flex items-center justify-center mx-auto">
           <RotateCcw className="h-6 w-6 text-accent" />

@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { authOptions, MAX_ACTIVE_SESSIONS, SESSION_STALE_MS } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect, notFound } from "next/navigation";
 import Badge from "@/components/ui/Badge";
@@ -16,6 +16,7 @@ export default async function UserProgressPage({
   if (session?.user?.role !== "ADMIN") redirect("/dashboard");
 
   const { userId } = await params;
+  const activeCutoff = new Date(Date.now() - SESSION_STALE_MS);
 
   const [user, purchases, access, stats, activeSessions] = await Promise.all([
     prisma.user.findUnique({
@@ -47,8 +48,8 @@ export default async function UserProgressPage({
       GROUP BY ch."bookId", b.name
     `,
     prisma.userSession.findMany({
-      where: { userId },
-      orderBy: { createdAt: "desc" },
+      where: { userId, lastActiveAt: { gte: activeCutoff } },
+      orderBy: [{ lastActiveAt: "desc" }, { createdAt: "desc" }],
     }),
   ]);
 
@@ -166,7 +167,7 @@ export default async function UserProgressPage({
         <div className="md:col-span-3 bg-surface-secondary border border-border-default rounded-lg p-5">
           <div className="flex items-center gap-2 mb-4">
             <Smartphone className="h-5 w-5 text-accent" />
-            <h2 className="text-h3 text-text-primary font-bold">Logged In Devices ({activeSessions.length}/3)</h2>
+            <h2 className="text-h3 text-text-primary font-bold">Logged In Devices ({activeSessions.length}/{MAX_ACTIVE_SESSIONS})</h2>
           </div>
           <UserSessionList sessions={activeSessions.map((s: any) => ({
             id: s.id,

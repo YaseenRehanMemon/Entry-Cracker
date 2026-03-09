@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import { useSession } from "next-auth/react";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import { useToast } from "@/components/ui/Toast";
@@ -18,6 +19,8 @@ interface User {
 }
 
 export default function AdminUsersPage() {
+  const { data: session } = useSession();
+  const currentUserId = session?.user?.id;
   const [users, setUsers] = useState<User[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -44,6 +47,10 @@ export default function AdminUsersPage() {
   };
 
   const toggleRole = async (userId: string, currentRole: string) => {
+    if (userId === currentUserId) {
+      toast("You cannot change your own role", "error");
+      return;
+    }
     const newRole = currentRole === "ADMIN" ? "USER" : "ADMIN";
     try {
       await fetch("/api/admin/users", {
@@ -59,6 +66,10 @@ export default function AdminUsersPage() {
   };
 
   const toggleActive = async (userId: string, isActive: boolean) => {
+    if (userId === currentUserId) {
+      toast("You cannot deactivate your own account", "error");
+      return;
+    }
     try {
       await fetch("/api/admin/users", {
         method: "PATCH",

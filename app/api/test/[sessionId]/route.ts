@@ -83,7 +83,25 @@ export async function GET(
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ session: testSession });
+    const shouldHideAnswers = testSession.status === "IN_PROGRESS";
+
+    return NextResponse.json({
+      session: {
+        ...testSession,
+        answers: testSession.answers.map((answer) => ({
+          ...answer,
+          question: {
+            ...answer.question,
+            options: answer.question.options.map((option) => ({
+              id: option.id,
+              key: option.key,
+              text: option.text,
+              ...(shouldHideAnswers ? {} : { isCorrect: option.isCorrect }),
+            })),
+          },
+        })),
+      },
+    });
   } catch {
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }

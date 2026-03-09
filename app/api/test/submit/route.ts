@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
+import type { Prisma } from "@prisma/client";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     }
 
     let correctCount = 0;
-    const attemptData = [];
+    const attemptData: Prisma.UserAttemptCreateManyInput[] = [];
 
     for (const answer of testSession.answers) {
       if (!answer.selectedOption) continue;
@@ -56,16 +57,24 @@ export async function POST(request: Request) {
         ? Math.round((correctCount / testSession.totalQuestions) * 100)
         : 0;
 
-    // Atomic update with race condition protection
-    const [updated] = await prisma.$transaction([
-      prisma.testSession.updateMany({
+    const submitted = await prisma.$transaction(async (tx) => {
+      const updated = await tx.testSession.updateMany({
         where: { id: sessionId, userId: session.user.id, status: "IN_PROGRESS" },
         data: { status: "COMPLETED", submittedAt: new Date(), score },
-      }),
-      prisma.userAttempt.createMany({ data: attemptData }),
-    ]);
+      });
 
-    if (updated.count === 0) {
+      if (updated.count === 0) {
+        return false;
+      }
+
+      if (attemptData.length > 0) {
+        await tx.userAttempt.createMany({ data: attemptData });
+      }
+
+      return true;
+    });
+
+    if (!submitted) {
       return NextResponse.json({ error: "Test already submitted" }, { status: 400 });
     }
 

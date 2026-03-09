@@ -36,7 +36,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>
+      <body className="min-h-screen bg-surface-primary text-text-primary antialiased">
         <SessionProvider>
           <ThemeProvider>
             <ToastProvider>{children}</ToastProvider>
