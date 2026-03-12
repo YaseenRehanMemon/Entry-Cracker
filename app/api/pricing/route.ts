@@ -16,7 +16,6 @@ export async function GET() {
 
     const [books, accessibleIds, pendingPurchases] = await Promise.all([
       prisma.book.findMany({
-        where: { price: { gt: 0 } },
         include: {
           subject: { include: { exam: true } },
         },

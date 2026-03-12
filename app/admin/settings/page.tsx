@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
-import { Loader2, Save } from "lucide-react";
+import { useToast } from "@/components/ui/Toast";
+import { Loader2, Save, CheckCircle2 } from "lucide-react";
 
 interface BookPrice {
   id: string;
@@ -15,8 +16,10 @@ interface BookPrice {
 export default function AdminSettingsPage() {
   const { data: session } = useSession();
   const router = useRouter();
+  const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
 
   // Bank details
   const [bankName, setBankName] = useState("");
@@ -57,16 +60,32 @@ export default function AdminSettingsPage() {
 
   const saveSection = async (section: string, payload: Record<string, string | number> | null, bookPrices?: BookPrice[]) => {
     setSaving(section);
+    setSaved(null);
+    
+    const body: Record<string, any> = {};
+    if (payload) body.settings = payload;
+    if (bookPrices) body.bookPrices = bookPrices.map((b) => ({ id: b.id, price: b.price }));
+    
     try {
-      await fetch("/api/admin/settings", {
+      const res = await fetch("/api/admin/settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          settings: payload,
-          bookPrices: bookPrices?.map((b) => ({ id: b.id, price: b.price })),
-        }),
+        body: JSON.stringify(body),
       });
-    } catch {}
+
+      const data = await res.json();
+
+      if (res.ok) {
+        setSaved(section);
+        toast("Settings saved successfully!", "success");
+        setTimeout(() => setSaved(null), 3000);
+      } else {
+        toast(data.error || "Failed to save settings", "error");
+      }
+    } catch (err) {
+      console.error("[AdminSettings] Save error:", err);
+      toast("Network error. Please try again.", "error");
+    }
     setSaving(null);
   };
 
@@ -107,6 +126,7 @@ export default function AdminSettingsPage() {
         <Button
           size="sm"
           loading={saving === "bank"}
+          variant={saved === "bank" ? "primary" : "secondary"}
           onClick={() =>
             saveSection("bank", {
               bank_name: bankName,
@@ -115,7 +135,8 @@ export default function AdminSettingsPage() {
             })
           }
         >
-          <Save className="h-3.5 w-3.5 mr-1.5" /> Save Bank Details
+          {saved === "bank" ? <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
+          {saved === "bank" ? "Saved!" : "Save Bank Details"}
         </Button>
       </section>
 
@@ -148,6 +169,7 @@ export default function AdminSettingsPage() {
         <Button
           size="sm"
           loading={saving === "bundles"}
+          variant={saved === "bundles" ? "primary" : "secondary"}
           onClick={() =>
             saveSection("bundles", {
               mdcat_bundle_price: mdcatPrice,
@@ -155,7 +177,8 @@ export default function AdminSettingsPage() {
             })
           }
         >
-          <Save className="h-3.5 w-3.5 mr-1.5" /> Save Bundle Prices
+          {saved === "bundles" ? <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
+          {saved === "bundles" ? "Saved!" : "Save Bundle Prices"}
         </Button>
       </section>
 
@@ -176,13 +199,15 @@ export default function AdminSettingsPage() {
         <Button
           size="sm"
           loading={saving === "duration"}
+          variant={saved === "duration" ? "primary" : "secondary"}
           onClick={() =>
             saveSection("duration", {
               default_access_duration_days: defaultDuration,
             })
           }
         >
-          <Save className="h-3.5 w-3.5 mr-1.5" /> Save Duration
+          {saved === "duration" ? <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
+          {saved === "duration" ? "Saved!" : "Save Duration"}
         </Button>
       </section>
 
@@ -223,9 +248,11 @@ export default function AdminSettingsPage() {
         <Button
           size="sm"
           loading={saving === "books"}
+          variant={saved === "books" ? "primary" : "secondary"}
           onClick={() => saveSection("books", null, books)}
         >
-          <Save className="h-3.5 w-3.5 mr-1.5" /> Save Book Prices
+          {saved === "books" ? <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
+          {saved === "books" ? "Saved!" : "Save Book Prices"}
         </Button>
       </section>
     </div>

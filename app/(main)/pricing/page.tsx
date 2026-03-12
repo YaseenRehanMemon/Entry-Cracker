@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import PurchaseModal from "@/components/purchase/PurchaseModal";
-import { Loader2, Crown, BookOpen, Check, Clock, Sparkles } from "lucide-react";
+import { Loader2, Crown, BookOpen, Check, Clock, Sparkles, ArrowUpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useSearchParams } from "next/navigation";
 
 interface BookPricing {
   id: string;
@@ -39,6 +40,9 @@ interface PricingData {
 export default function PricingPage() {
   const { data: session } = useSession();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const targetBookId = searchParams.get("bookId");
+
   const [data, setData] = useState<PricingData | null>(null);
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState<{
@@ -69,6 +73,18 @@ export default function PricingPage() {
     }
     return null;
   }, [data]);
+
+  // Sort books to put target book at top
+  const sortedBooks = useMemo(() => {
+    if (!data) return [];
+    if (!targetBookId) return data.books;
+    
+    return [...data.books].sort((a, b) => {
+      if (a.id === targetBookId) return -1;
+      if (b.id === targetBookId) return 1;
+      return 0;
+    });
+  }, [data, targetBookId]);
 
   if (loading) {
     return (
@@ -181,60 +197,76 @@ export default function PricingPage() {
       )}
 
       {/* Individual Books */}
-      {data.books.length > 0 && (
+      {sortedBooks.length > 0 && (
         <div>
           <h2 className="text-h3 text-text-primary mb-4">Individual Books</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {data.books.map((book) => (
-              <div
-                key={book.id}
-                className="flex flex-col p-4 rounded-lg border border-border-default bg-surface-secondary"
-              >
-                <div className="flex items-center gap-1.5 mb-2">
-                  <Badge variant="neutral">{book.exam}</Badge>
-                  <Badge variant="neutral">{book.subject}</Badge>
-                </div>
-
-                <h3 className="text-body font-semibold text-text-primary line-clamp-2 mb-2">
-                  {book.name}
-                </h3>
-
-                <div className="mt-auto">
-                  <p className="text-h3 font-bold text-text-primary mb-3">
-                    Rs. {book.price.toLocaleString()}
-                  </p>
-
-                  {book.owned ? (
-                    <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
-                      <Check className="h-4 w-4" /> Owned
-                    </div>
-                  ) : book.pending ? (
-                    <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
-                      <Clock className="h-4 w-4" /> Pending Review
-                    </div>
-                  ) : !session ? (
-                    <Button
-                      onClick={() => router.push("/login?callbackUrl=/pricing")}
-                      variant="secondary"
-                      size="sm"
-                      className="w-full"
-                    >
-                      Sign In to Buy
-                    </Button>
-                  ) : (
-                    <Button
-                      onClick={() => openModal(book.name, book.price, book.id)}
-                      variant="secondary"
-                      size="sm"
-                      className="w-full"
-                    >
-                      <BookOpen className="h-4 w-4" />
-                      Buy Book
-                    </Button>
+            {sortedBooks.map((book) => {
+              const isTarget = book.id === targetBookId;
+              return (
+                <div
+                  key={book.id}
+                  className={cn(
+                    "flex flex-col p-4 rounded-lg border transition-all",
+                    isTarget 
+                      ? "border-accent ring-1 ring-accent bg-accent-subtle/10" 
+                      : "border-border-default bg-surface-secondary"
                   )}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-1.5">
+                      <Badge variant="neutral">{book.exam}</Badge>
+                      <Badge variant="neutral">{book.subject}</Badge>
+                    </div>
+                    {isTarget && (
+                      <div className="flex items-center gap-1 text-[10px] font-bold text-accent uppercase tracking-wider">
+                        <ArrowUpCircle className="h-3 w-3" />
+                        Selected
+                      </div>
+                    )}
+                  </div>
+
+                  <h3 className="text-body font-semibold text-text-primary line-clamp-2 mb-2">
+                    {book.name}
+                  </h3>
+
+                  <div className="mt-auto">
+                    <p className="text-h3 font-bold text-text-primary mb-3">
+                      Rs. {book.price.toLocaleString()}
+                    </p>
+
+                    {book.owned ? (
+                      <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
+                        <Check className="h-4 w-4" /> Owned
+                      </div>
+                    ) : book.pending ? (
+                      <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
+                        <Clock className="h-4 w-4" /> Pending Review
+                      </div>
+                    ) : !session ? (
+                      <Button
+                        onClick={() => router.push(`/login?callbackUrl=/pricing?bookId=${book.id}`)}
+                        variant="secondary"
+                        size="sm"
+                        className="w-full"
+                      >
+                        Sign In to Buy
+                      </Button>
+                    ) : (
+                      <Button
+                        onClick={() => openModal(book.name, book.price, book.id)}
+                        variant={isTarget ? "primary" : "secondary"}
+                        size="sm"
+                        className="w-full"
+                      >
+                        <BookOpen className="h-4 w-4" />
+                        Buy Book
+                      </Button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}

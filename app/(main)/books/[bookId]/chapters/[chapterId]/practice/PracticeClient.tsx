@@ -13,6 +13,7 @@ import Timer from "@/components/ui/Timer";
 import ResumePrompt from "@/components/ui/ResumePrompt";
 import { loadSession, type PersistedPracticeSession } from "@/lib/practiceSession";
 import BookmarkButton from "@/components/ui/BookmarkButton";
+import ReportModal from "@/components/ui/ReportModal";
 import {
   ArrowLeft,
   ArrowRight,
@@ -81,6 +82,7 @@ export default function PracticeClient({
   // Resume flow state
   const [resumeDecision, setResumeDecision] = useState<"pending" | "prompt" | "resume" | "fresh">("pending");
   const [savedSession, setSavedSession] = useState<PersistedPracticeSession | null>(null);
+  const [showReportModal, setShowReportModal] = useState(false);
 
   const timer = useTimer({
     mode: "stopwatch",
@@ -505,7 +507,7 @@ export default function PracticeClient({
 
           <div className="flex items-center gap-2">
             <BookmarkButton questionId={q.id} size="sm" showLabel />
-            <Button variant="ghost" size="sm" className="text-text-tertiary">
+            <Button variant="ghost" size="sm" className="text-text-tertiary" onClick={() => setShowReportModal(true)}>
               <AlertTriangle className="h-4 w-4" /> Report
             </Button>
           </div>
@@ -523,6 +525,13 @@ export default function PracticeClient({
         </>
         ) : null}
       </div>
+
+      {showReportModal && q && (
+        <ReportModal 
+          questionId={q.id} 
+          onClose={() => setShowReportModal(false)} 
+        />
+      )}
     </div>
   );
 }

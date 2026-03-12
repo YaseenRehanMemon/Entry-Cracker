@@ -124,7 +124,7 @@ export default async function BookDetailPage({
       {/* Upsell banner for locked books */}
       {!hasBookAccessResult && (
         <Link
-          href={userId ? "/pricing" : `/login?callbackUrl=/books/${bookId}`}
+          href={userId ? `/pricing?bookId=${bookId}` : `/login?callbackUrl=/books/${bookId}`}
           className="block p-4 rounded-lg bg-accent-subtle border border-accent/20 hover:bg-accent-subtle/80 transition-colors group"
         >
           <div className="flex items-center justify-between">

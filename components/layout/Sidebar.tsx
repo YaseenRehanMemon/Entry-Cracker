@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { NAV_LINKS, APP_NAME } from "@/lib/constants";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import useFocusTrap from "@/hooks/useFocusTrap";
-import { LogOut, Sun, Moon, Shield, X } from "lucide-react";
+import { LogOut, Sun, Moon, Shield, X, AlertTriangle } from "lucide-react";
 
 interface SidebarProps {
   open: boolean;
@@ -106,6 +106,19 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
               >
                 <Shield className="h-[18px] w-[18px] shrink-0" />
                 Admin Panel
+              </Link>
+              <Link
+                href="/admin/reports"
+                onClick={onClose}
+                className={cn(
+                  "flex items-center gap-2.5 h-9 px-3 rounded-md text-body font-medium transition-colors duration-150",
+                  pathname.startsWith("/admin/reports")
+                    ? "bg-surface-tertiary text-text-primary font-semibold"
+                    : "text-text-secondary hover:bg-surface-hover hover:text-text-primary"
+                )}
+              >
+                <AlertTriangle className="h-[18px] w-[18px] shrink-0" />
+                Reports
               </Link>
             </>
           )}

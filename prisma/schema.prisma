@@ -32,6 +32,24 @@ model User {
   attempts          UserAttempt[]
   bookAccess        UserBookAccess[]
   sessions          UserSession[]
+  reports           QuestionReport[]
+}
+
+model QuestionReport {
+  id           String   @id @default(cuid())
+  userId       String
+  questionId   String
+  issueType    String   // e.g., "Wrong Answer", "Typo", "Broken Math", "Other"
+  description  String?
+  status       String   @default("PENDING") // PENDING, RESOLVED, IGNORED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question     Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@index([status])
 }
 
 model UserSession {
@@ -110,6 +128,7 @@ model Question {
   tags         QuestionTag[]
   testAnswers  TestAnswer[]
   attempts     UserAttempt[]
+  reports      QuestionReport[]
 
   @@index([chapterId])
 }

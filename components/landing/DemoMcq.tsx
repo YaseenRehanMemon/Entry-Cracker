@@ -10,28 +10,72 @@ const SHOWCASE_QUESTIONS = [
   {
     id: "demo-1",
     subject: "Physics",
-    topic: "Projectile Motion",
-    question: "A projectile is thrown at an angle of $30^\\circ$ with the horizontal having kinetic energy $K$. What is its kinetic energy at the highest point?",
+    topic: "Alternating Current",
+    difficulty: "MDCAT 2023",
+    question: "An AC source of $V = 220\\sin(314t)$ volts is connected across a pure resistor of $50\\Omega$. What is the peak current?",
     options: [
-      { key: "A", text: "$K/2$", isCorrect: false },
-      { key: "B", text: "$K/4$", isCorrect: false },
-      { key: "C", text: "$3K/4$", isCorrect: true },
-      { key: "D", text: "$Zero$", isCorrect: false },
+      { key: "A", text: "$2.2$ A", isCorrect: false },
+      { key: "B", text: "$4.4$ A", isCorrect: true },
+      { key: "C", text: "$3.1$ A", isCorrect: false },
+      { key: "D", text: "$6.2$ A", isCorrect: false },
     ],
-    explanation: "At the highest point, the vertical component of velocity $v_y = 0$. Only the horizontal component $v_x = v \\cos \\theta$ remains. \n\n Since $KE = \\frac{1}{2} m v^2$, at the highest point: \n $KE_{top} = \\frac{1}{2} m (v \\cos 30^\\circ)^2 = \\frac{1}{2} m v^2 \\cos^2 30^\\circ$ \n Since $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$, then $\\cos^2 30^\\circ = \\frac{3}{4}$. \n Therefore, $KE_{top} = K \\cdot \\frac{3}{4} = \\frac{3K}{4}$."
+    explanation: "Given: $V = 220\\sin(314t)$ \n\n Comparing with $V = V_0\\sin(\\omega t)$, the **peak voltage** $V_0 = 220$ V \n\n For a pure resistor: $I_0 = \\frac{V_0}{R}$ \n\n $I_0 = \\frac{220}{50} = \\boxed{4.4\\text{ A}}$"
   },
   {
     id: "demo-2",
-    subject: "Biology",
-    topic: "Genetics",
-    question: "In a dihybrid cross ($AaBb \\times AaBb$), what is the probability of getting an offspring with the genotype $aabb$?",
+    subject: "Chemistry",
+    topic: "Electrochemistry",
+    difficulty: "MDCAT 2022",
+    question: "How much charge is required to deposit $108$ g of silver at cathode from $AgNO_3$ solution? (Molar mass of Ag = $108$ g/mol, $F = 96500$ C)",
     options: [
-      { key: "A", text: "1/4", isCorrect: false },
-      { key: "B", text: "1/16", isCorrect: true },
-      { key: "C", text: "9/16", isCorrect: false },
-      { key: "D", text: "3/16", isCorrect: false },
+      { key: "A", text: "$96500$ C", isCorrect: true },
+      { key: "B", text: "$48250$ C", isCorrect: false },
+      { key: "C", text: "$193000$ C", isCorrect: false },
+      { key: "D", text: "$289500$ C", isCorrect: false },
     ],
-    explanation: "According to Mendel's Law of Independent Assortment, the probability of homozygous recessive for each trait is $1/4$. \n\n For trait A ($aa$): $1/4$ \n For trait B ($bb$): $1/4$ \n\n Since they assort independently, we multiply their probabilities: \n $1/4 \\times 1/4 = 1/16$."
+    explanation: "**Reaction at cathode:** $Ag^+ + e^- \\rightarrow Ag$ \n\n $\\bullet$ 1 mol of $e^-$ deposits 1 mol of Ag \n\n $\\bullet$ Moles of Ag: $n = \\frac{108}{108} = 1$ mol \n\n $\\bullet$ Charge needed: $Q = nF = 1 \\times 96500 = \\boxed{96500\\text{ C}}$"
+  },
+  {
+    id: "demo-3",
+    subject: "Mathematics",
+    topic: "Integration",
+    difficulty: "ECAT 2023",
+    question: "Evaluate: $\\displaystyle\\int_0^{\\pi/2} \\sin^3 x \\cos^2 x \\, dx$",
+    options: [
+      { key: "A", text: "$\\frac{2}{15}$", isCorrect: true },
+      { key: "B", text: "$\\frac{1}{5}$", isCorrect: false },
+      { key: "C", text: "$\\frac{4}{15}$", isCorrect: false },
+      { key: "D", text: "$\\frac{1}{15}$", isCorrect: false },
+    ],
+    explanation: "Let $u = \\cos x$, then $du = -\\sin x \\, dx$ \n\n $I = \\int_0^{\\pi/2} \\sin^2 x \\cos^2 x \\cdot \\sin x \\, dx$ \n\n $= \\int_0^{\\pi/2} (1-\\cos^2 x)\\cos^2 x \\cdot \\sin x \\, dx$ \n\n $= \\int_1^0 (1-u^2)u^2(-du) = \\int_0^1 (u^2 - u^4)\\, du$ \n\n $= \\left[\\frac{u^3}{3} - \\frac{u^5}{5}\\right]_0^1 = \\frac{1}{3} - \\frac{1}{5} = \\boxed{\\frac{2}{15}}$"
+  },
+  {
+    id: "demo-4",
+    subject: "Biology",
+    topic: "Human Physiology",
+    difficulty: "MDCAT 2021",
+    question: "During inspiration, the diaphragm becomes:",
+    options: [
+      { key: "A", text: "Flattened", isCorrect: true },
+      { key: "B", text: "Dome-shaped", isCorrect: false },
+      { key: "C", text: "Relaxed", isCorrect: false },
+      { key: "D", text: "Stationary", isCorrect: false },
+    ],
+    explanation: "**During Inspiration (Breathing In):** \n\n $\\checkmark$ Diaphragm **contracts** and becomes **flattened** \n\n $\\checkmark$ Intercostal muscles contract, ribs move up & out \n\n $\\checkmark$ Thoracic volume $\\uparrow$, pressure $\\downarrow$ \n\n $\\checkmark$ Air rushes into lungs \n\n **During Expiration:** Diaphragm relaxes & becomes dome-shaped"
+  },
+  {
+    id: "demo-5",
+    subject: "Physics",
+    topic: "Modern Physics",
+    difficulty: "MDCAT 2023",
+    question: "If the kinetic energy of an electron is doubled, the de Broglie wavelength becomes:",
+    options: [
+      { key: "A", text: "$\\sqrt{2}$ times", isCorrect: false },
+      { key: "B", text: "$\\frac{1}{\\sqrt{2}}$ times", isCorrect: true },
+      { key: "C", text: "2 times", isCorrect: false },
+      { key: "D", text: "$\\frac{1}{2}$ times", isCorrect: false },
+    ],
+    explanation: "**de Broglie wavelength:** $\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2mK}}$ \n\n For initial KE $K_1 = K$: $\\lambda_1 = \\frac{h}{\\sqrt{2mK}}$ \n\n For KE $K_2 = 2K$: $\\lambda_2 = \\frac{h}{\\sqrt{2m(2K)}} = \\frac{h}{\\sqrt{4mK}} = \\frac{\\lambda_1}{\\sqrt{2}}$ \n\n $\\therefore \\lambda_2 = \\boxed{\\frac{\\lambda_1}{\\sqrt{2}}}$"
   }
 ];
 
