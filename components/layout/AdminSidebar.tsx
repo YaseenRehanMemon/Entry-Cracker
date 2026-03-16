@@ -4,9 +4,10 @@ import { useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { ADMIN_NAV_LINKS, APP_NAME } from "@/lib/constants";
+import { ADMIN_NAV_LINKS } from "@/lib/constants";
 import { ArrowLeft, X } from "lucide-react";
 import useFocusTrap from "@/hooks/useFocusTrap";
+import Logo from "@/components/ui/Logo";
 
 interface AdminSidebarProps {
   open?: boolean;
@@ -22,7 +23,7 @@ export default function AdminSidebar({ open = false, onClose }: AdminSidebarProp
     <>
       <div className="h-14 px-4 flex items-center justify-between border-b border-border-default">
         <div className="flex items-center gap-2">
-          <span className="text-h3 text-text-primary font-bold">{APP_NAME}</span>
+          <Logo size="sm" />
           <span className="text-[11px] font-medium text-accent bg-accent-subtle px-1.5 py-0.5 rounded-md">
             Admin
           </span>

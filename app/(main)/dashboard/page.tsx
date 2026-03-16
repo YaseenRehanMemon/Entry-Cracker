@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 
-export const metadata: Metadata = { title: "Dashboard | EntryCracker" };
+export const metadata: Metadata = { title: "Dashboard | MCQ360" };
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
@@ -260,7 +260,7 @@ export default async function DashboardPage() {
           <div className="w-16 h-16 rounded-md bg-surface-tertiary flex items-center justify-center mx-auto mb-4">
             <BookOpen className="h-8 w-8 text-text-tertiary" strokeWidth={1.5} />
           </div>
-          <h3 className="text-h2 text-text-primary mb-1.5">Welcome to EntryCracker</h3>
+          <h3 className="text-h2 text-text-primary mb-1.5">Welcome to MCQ360</h3>
           <p className="text-body text-text-secondary mb-5">
             Start by picking a book from the Library.
           </p>

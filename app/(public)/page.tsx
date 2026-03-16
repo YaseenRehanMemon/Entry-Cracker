@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { APP_NAME } from "@/lib/constants";
 import LandingNav from "@/components/layout/LandingNav";
 import DemoMcq from "@/components/landing/DemoMcq";
 import BookMarquee from "@/components/landing/BookMarquee";
@@ -7,6 +6,7 @@ import { Rocket, Sparkles, Users, BookOpen, Trophy, LayoutDashboard } from "luci
 import { prisma } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import Logo from "@/components/ui/Logo";
 
 export default async function LandingPage() {
   const session = await getServerSession(authOptions);
@@ -120,7 +120,7 @@ export default async function LandingPage() {
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                quote: "Entry Cracker is the best practicing app. It's far easier than carrying heavy books around, and the interface is so clean.",
+                quote: "MCQ360 is the best practicing app. It's far easier than carrying heavy books around, and the interface is so clean.",
                 name: "Ahmed Khan",
                 badge: "NUST CS 25",
                 initial: "A",
@@ -186,11 +186,9 @@ export default async function LandingPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600/20 flex items-center justify-center">
-                <span className="text-indigo-600 dark:text-indigo-400 font-bold text-sm">EC</span>
-              </div>
+              <Logo variant="icon" size="sm" />
               <span className="text-text-tertiary text-sm">
-                &copy; {new Date().getFullYear()} {APP_NAME}
+                &copy; {new Date().getFullYear()} MCQ360
               </span>
             </div>
             <div className="flex gap-6 text-sm text-text-tertiary">
@@ -205,7 +203,7 @@ export default async function LandingPage() {
                   <Link href="/register" className="hover:text-text-primary transition-colors">Create Account</Link>
                 </>
               )}
-              <a href="mailto:support@entrycracker.com" className="hover:text-text-primary transition-colors">Support</a>
+              <a href="mailto:support@mcq360.com" className="hover:text-text-primary transition-colors">Support</a>
             </div>
           </div>
         </div>

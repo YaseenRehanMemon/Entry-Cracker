@@ -5,9 +5,16 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
 
 export const metadata: Metadata = {
-  title: "EntryCracker — Crack Every Entry Test",
+  title: "MCQ360 — Har Angle Se Tayyar",
   description:
-    "Practice 8,000+ MCQs from top entry test books with instant feedback, detailed explanations, and real exam simulation.",
+    "Practice 16,000+ MCQs from top entry test books with instant feedback, detailed explanations, and real exam simulation. Prepare for MDCAT, ECAT, NUST, NUMS.",
+  icons: {
+    icon: [
+      { url: "/favicon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: "/favicon-dark.svg",
+  },
 };
 
 export const viewport: Viewport = {

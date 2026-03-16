@@ -20,7 +20,7 @@ const STEPS: Step[] = [
     color: "bg-accent",
   },
   {
-    title: "Welcome to EntryCracker",
+    title: "Welcome to MCQ360",
     description: "Your one-stop platform for MDCAT and ECAT preparation. Practice thousands of MCQs with detailed explanations.",
     icon: BookOpen,
     color: "bg-accent",

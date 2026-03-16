@@ -1,5 +1,5 @@
-import { APP_NAME } from "@/lib/constants";
 import { BookOpen, Target, BarChart3 } from "lucide-react";
+import Logo from "@/components/ui/Logo";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,14 +7,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* Left panel — flat surface (desktop only) */}
       <div className="hidden lg:flex lg:w-[45%] bg-surface-tertiary border-r border-border-default flex-col justify-center px-12">
         <div>
-          <h1 className="text-h1 text-text-primary tracking-tight mb-2">{APP_NAME}</h1>
+          <Logo size="lg" className="mb-4" />
           <p className="text-body text-text-secondary mb-10">
             Master your entry test preparation with smart practice and real exam simulation.
           </p>
 
           <div className="space-y-3">
             {[
-              { icon: BookOpen, label: "8,000+ MCQs", desc: "From top books" },
+              { icon: BookOpen, label: "16,000+ MCQs", desc: "From top books" },
               { icon: Target, label: "Real Exam Feel", desc: "Timed test mode" },
               { icon: BarChart3, label: "Smart Analytics", desc: "Track your progress" },
             ].map((item) => (
@@ -39,7 +39,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
         {/* Mobile logo */}
         <div className="lg:hidden mb-8 text-center">
-          <span className="text-h1 font-semibold text-text-primary block">{APP_NAME}</span>
+          <Logo size="md" />
         </div>
 
         <div className="w-full max-w-[400px]">

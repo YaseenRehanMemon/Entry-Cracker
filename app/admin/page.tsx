@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 
-export const metadata: Metadata = { title: "Admin | EntryCracker" };
+export const metadata: Metadata = { title: "Admin | MCQ360" };
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";

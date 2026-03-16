@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 
-export const metadata: Metadata = { title: "Mock Tests | EntryCracker" };
+export const metadata: Metadata = { title: "Mock Tests | MCQ360" };
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";

@@ -12,8 +12,8 @@ import {
   CreditCard,
 } from "lucide-react";
 
-export const APP_NAME = "EntryCracker";
-export const APP_TAGLINE = "Crack Every Entry Test";
+export const APP_NAME = "MCQ360";
+export const APP_TAGLINE = "Har Angle Se Tayyar";
 
 export const NAV_LINKS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -56,7 +56,7 @@ export const BUNDLE_TYPES = {
 
 export const BANK_DETAILS = {
   bankName: "JazzCash / EasyPaisa",
-  accountTitle: "EntryCracker",
+  accountTitle: "MCQ360",
   accountNumber: "03001234567",
 };
 

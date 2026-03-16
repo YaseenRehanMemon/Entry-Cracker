@@ -5,10 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
-import { NAV_LINKS, APP_NAME } from "@/lib/constants";
+import { NAV_LINKS } from "@/lib/constants";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import useFocusTrap from "@/hooks/useFocusTrap";
 import { LogOut, Sun, Moon, Shield, X, AlertTriangle } from "lucide-react";
+import Logo from "@/components/ui/Logo";
 
 interface SidebarProps {
   open: boolean;
@@ -56,8 +57,8 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
       >
         {/* Header */}
         <div className="h-14 px-4 flex items-center justify-between border-b border-border-default">
-          <Link href={session ? "/dashboard" : "/"} onClick={onClose} className="text-h3 font-bold tracking-tight text-text-primary">
-            {APP_NAME}
+          <Link href={session ? "/dashboard" : "/"} onClick={onClose}>
+            <Logo size="sm" />
           </Link>
           <button
             onClick={onClose}

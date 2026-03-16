@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { GraduationCap, Sun, Moon, LayoutDashboard, User } from "lucide-react";
-import { APP_NAME } from "@/lib/constants";
+import { Sun, Moon, LayoutDashboard, User } from "lucide-react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useSession } from "next-auth/react";
+import Logo from "@/components/ui/Logo";
 
 export default function LandingNav() {
   const { resolved, setTheme } = useTheme();
@@ -15,10 +15,7 @@ export default function LandingNav() {
       <div className="max-w-7xl mx-auto px-6 h-16 grid grid-cols-2 md:grid-cols-3 items-center">
         {/* Left: Logo */}
         <Link href={session ? "/dashboard" : "/"} className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
-            <GraduationCap className="h-5 w-5" />
-          </div>
-          <span className="text-text-primary font-bold text-xl tracking-tight">{APP_NAME}</span>
+          <Logo size="md" />
         </Link>
 
         {/* Center: Links (Desktop only) */}
