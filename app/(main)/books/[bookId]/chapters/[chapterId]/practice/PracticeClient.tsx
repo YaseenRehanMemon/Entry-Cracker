@@ -13,7 +13,7 @@ import Timer from "@/components/ui/Timer";
 import ResumePrompt from "@/components/ui/ResumePrompt";
 import { loadSession, type PersistedPracticeSession } from "@/lib/practiceSession";
 import BookmarkButton from "@/components/ui/BookmarkButton";
-import ReportModal from "@/components/ui/ReportModal";
+import { QuestionReportModal } from "@/components/ui/modals";
 import {
   ArrowLeft,
   ArrowRight,
@@ -527,9 +527,9 @@ export default function PracticeClient({
       </div>
 
       {showReportModal && q && (
-        <ReportModal 
-          questionId={q.id} 
-          onClose={() => setShowReportModal(false)} 
+        <QuestionReportModal
+          questionId={q.id}
+          onClose={() => setShowReportModal(false)}
         />
       )}
     </div>

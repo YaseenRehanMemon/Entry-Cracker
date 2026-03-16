@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import type { Prisma } from "@prisma/client";
 
 // GET wrong questions for user
 export async function GET(request: Request) {
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
     const mastered = searchParams.get("mastered") === "true";
 
     // Build where clause for wrong attempts
-    const where: any = {
+    const where: Prisma.UserAttemptWhereInput = {
       userId: session.user.id,
       isCorrect: false,
     };
@@ -65,7 +66,8 @@ export async function GET(request: Request) {
     });
 
     // Group by question (in case of multiple attempts on same question)
-    const questionMap = new Map<string, { attempt: any; wrongCount: number; lastAttempt: Date }>();
+    type WrongAttempt = typeof wrongAttempts[number];
+    const questionMap = new Map<string, { attempt: WrongAttempt; wrongCount: number; lastAttempt: Date }>();
     wrongAttempts.forEach((attempt) => {
       if (!questionMap.has(attempt.questionId)) {
         questionMap.set(attempt.questionId, {

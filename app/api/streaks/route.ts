@@ -30,9 +30,9 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { dailyGoal } = body;
 
-    if (!dailyGoal || typeof dailyGoal !== "number" || dailyGoal < 1) {
+    if (!dailyGoal || typeof dailyGoal !== "number" || dailyGoal < 1 || dailyGoal > 1000) {
       return NextResponse.json(
-        { error: "Invalid daily goal" },
+        { error: "Daily goal must be between 1 and 1000" },
         { status: 400 }
       );
     }

@@ -2,41 +2,48 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
-const API_KEYS = process.env.GEMINI_API_KEYS 
-  ? JSON.parse(process.env.GEMINI_API_KEYS) 
-  : [
-    "AIzaSyDH8ockY2ggihExybLGmpyUGzxySeTU6AU",
-    "AIzaSyAV4dk-jwsVEYNuMRm2FuBwGDUxRFViQqg",
-    "AIzaSyBJeCg1Qeuxsq_BvYhkg-2jSfqv9r1VLnw",
-    "AIzaSyBPwzHyxg122kfqkVkzE0QF6c34a4hTehM",
-    "AIzaSyAyDAgWwLFtfCDu3lzbazHE4T-QttyaNa0",
-    "AIzaSyCj5TlEJLkv9Y0jGXDmDk5Jx7D-TBmPKlc",
-    "AIzaSyBNH6nXCakzD-y-6LqDLna9JjwJy96l_7U",
-    "AIzaSyDpOdLSGMW6Nenw-ZOxF7i-H85PFsOkq40",
-    "AIzaSyCl3BPNomaPvh-lJZYkzeDQJa9XcCDFjOA",
-    "AIzaSyC23oBHxE-PFkvPGol4qSjdiSib8yXReBE",
-    "AIzaSyDMI-AwdZQVRIprtlC57w6Ph_PZF9tqG3E",
-    "AIzaSyDZBgC_LAeRwT9Ar8deZOgTXbWFGxzAKQU",
-    "AIzaSyDwsH2rUig_KeFHqvycRH_hFUChX453RJk",
-    "AIzaSyAqAssqpo9RaBmf_HB0rA1hNtmX3Owv0sE",
-    "AIzaSyDexcyAUSropwdksRjxZJEWSWo-5uehnoc",
-    "AIzaSyATMv5Hjln4OYk_4-rQk1jHuXtuO0y1J8c"
-  ];
+// API keys must be configured via environment variable
+// GEMINI_API_KEYS should be a JSON array of API key strings
+function getApiKeys(): string[] {
+  if (!process.env.GEMINI_API_KEYS) {
+    throw new Error("GEMINI_API_KEYS environment variable is not configured");
+  }
+  try {
+    const keys = JSON.parse(process.env.GEMINI_API_KEYS);
+    if (!Array.isArray(keys) || keys.length === 0) {
+      throw new Error("GEMINI_API_KEYS must be a non-empty JSON array");
+    }
+    return keys;
+  } catch (e) {
+    throw new Error("GEMINI_API_KEYS must be a valid JSON array of API keys");
+  }
+}
+
+// Cache keys at module level to avoid re-parsing
+let cachedKeys: string[] | null = null;
+function getApiKeysCached(): string[] {
+  if (!cachedKeys) {
+    cachedKeys = getApiKeys();
+  }
+  return cachedKeys;
+}
 
 const MODEL = "gemini-2.5-flash"; // Stable model (gemini-3-flash-preview has high demand)
 const BASE_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
 // Simple key rotation
 let currentKeyIndex = 0;
-function getNextKey() {
-  const key = API_KEYS[currentKeyIndex];
-  currentKeyIndex = (currentKeyIndex + 1) % API_KEYS.length;
+function getNextKey(): string {
+  const keys = getApiKeysCached();
+  const key = keys[currentKeyIndex];
+  currentKeyIndex = (currentKeyIndex + 1) % keys.length;
   return key;
 }
 
-async function callGemini(prompt: string): Promise<any> {
+async function callGemini(prompt: string): Promise<unknown> {
+  const keys = getApiKeysCached();
   // Try up to 3 different keys
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < Math.min(3, keys.length); attempt++) {
     const key = getNextKey();
     try {
       const response = await fetch(`${BASE_URL}?key=${key}`, {
@@ -58,13 +65,15 @@ async function callGemini(prompt: string): Promise<any> {
       
       // If quota exceeded or high demand, try next key
       if (data.error?.message?.includes("quota") || data.error?.message?.includes("high demand")) {
-        console.log(`Key ${key.substring(0, 10)}... quota/busy, trying next...`);
+        // Log without exposing the full key
+        console.log(`[AISolve] API key quota/busy, trying next key...`);
         continue;
       }
       
       throw new Error(data.error?.message || "Gemini API error");
     } catch (e) {
-      console.error(`Key ${key.substring(0, 10)}... failed:`, e);
+      // Log error without exposing sensitive data
+      console.error(`[AISolve] API call failed:`, e instanceof Error ? e.message : 'Unknown error');
     }
   }
   throw new Error("All API keys failed");

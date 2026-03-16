@@ -22,21 +22,25 @@ export async function POST(request: Request) {
     });
 
     if (existingUser) {
+      // Return the same message to prevent user enumeration
+      // Do not reveal whether the email exists or not
       return NextResponse.json(
-        { message: "Registration request received." },
+        { message: "If the email is available, your account has been created." },
         { status: 200 }
       );
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await prisma.user.create({
+    await prisma.user.create({
       data: { name, email, hashedPassword },
     });
 
+    // Return the same message to prevent user enumeration
+    // Do not expose userId in response
     return NextResponse.json(
-      { message: "Account created successfully", userId: user.id },
-      { status: 201 }
+      { message: "If the email is available, your account has been created." },
+      { status: 200 }
     );
   } catch {
     return NextResponse.json(

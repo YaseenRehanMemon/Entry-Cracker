@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { hasBookAccess } from "@/lib/access";
 
 export async function GET(
   request: Request,
@@ -25,6 +26,18 @@ export async function GET(
 
     if (!chapter) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
+    // Access control: Check if user has access to the book
+    // Free demo chapters are accessible to all authenticated users
+    const canAccess = chapter.isFreeDemo || await hasBookAccess(
+      session.user.id,
+      session.user.role || "USER",
+      chapter.bookId
+    );
+
+    if (!canAccess) {
+      return NextResponse.json({ error: "Access denied" }, { status: 403 });
     }
 
     return NextResponse.json({ chapter });

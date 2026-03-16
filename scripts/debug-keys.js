@@ -1,18 +1,30 @@
-const keys = [
-    "AIzaSyDH8ockY2ggihExybLGmpyUGzxySeTU6AU",
-    "AIzaSyAV4dk-jwsVEYNuMRm2FuBwGDUxRFViQqg",
-    "AIzaSyBJeCg1Qeuxsq_BvYhkg-2jSfqv9r1VLnw",
-    "AIzaSyBPwzHyxg122kfqkVkzE0QF6c34a4hTehM",
-    "AIzaSyAyDAgWwLFtfCDu3lzbazHE4T-QttyaNa0",
-    "AIzaSyCj5TlEJLkv9Y0jGXDmDk5Jx7D-TBmPKlc",
-    "AIzaSyBNH6nXCakzD-y-6LqDLna9JjwJy96l_7U",
-    "AIzaSyDpOdLSGMW6Nenw-ZOxF7i-H85PFsOkq40",
-    "AIzaSyCl3BPNomaPvh-lJZYkzeDQJa9XcCDFjOA",
-    "AIzaSyC23oBHxE-PFkvPGol4qSjdiSib8yXReBE",
-    "AIzaSyDMI-AwdZQVRIprtlC57w6Ph_PZF9tqG3E"
-];
+/**
+ * Debug Gemini API keys from environment configuration.
+ * Usage: node scripts/debug-keys.js
+ * 
+ * Requires GEMINI_API_KEYS environment variable to be set as a JSON array.
+ */
 
 const MODEL = "gemini-2.5-flash";
+
+function getApiKeys() {
+  if (!process.env.GEMINI_API_KEYS) {
+    console.error("Error: GEMINI_API_KEYS environment variable is not set.");
+    console.error("Set it as a JSON array: GEMINI_API_KEYS='[\"key1\", \"key2\"]'");
+    process.exit(1);
+  }
+  try {
+    const keys = JSON.parse(process.env.GEMINI_API_KEYS);
+    if (!Array.isArray(keys) || keys.length === 0) {
+      console.error("Error: GEMINI_API_KEYS must be a non-empty JSON array.");
+      process.exit(1);
+    }
+    return keys;
+  } catch (e) {
+    console.error("Error: GEMINI_API_KEYS must be a valid JSON array.");
+    process.exit(1);
+  }
+}
 
 async function testKey(key) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`;
@@ -37,19 +49,20 @@ async function testKey(key) {
 }
 
 async function run() {
+    const keys = getApiKeys();
     console.log(`\n🧪 Testing ${keys.length} API keys with ${MODEL}...\n`);
     
     const workingKeys = [];
     
     for (let i = 0; i < keys.length; i++) {
         const key = keys[i];
-        process.stdout.write(`  [${i+1}/${keys.length}] ${key.substring(0, 12)}... `);
+        process.stdout.write(`  [${i+1}/${keys.length}] ${key.substring(0, 8)}... `);
         
         const result = await testKey(key);
         
         if (result.valid) {
             console.log("✅ WORKING");
-            workingKeys.push(key);
+            workingKeys.push(i);
         } else {
             console.log(`❌ ${result.error}`);
         }
@@ -58,8 +71,7 @@ async function run() {
     console.log(`\n📊 Results: ${workingKeys.length}/${keys.length} keys working`);
     
     if (workingKeys.length > 0) {
-        console.log("\n✅ Working Keys:");
-        workingKeys.forEach(k => console.log(`  ${k}`));
+        console.log("\n✅ Working Key Indices:", workingKeys.join(", "));
     } else {
         console.log("\n⚠️  No working keys found. All keys may have exceeded quota or are invalid.");
     }

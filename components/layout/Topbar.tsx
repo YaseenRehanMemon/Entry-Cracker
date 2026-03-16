@@ -1,10 +1,10 @@
 "use client";
 
-import { useTheme } from "@/components/providers/ThemeProvider";
 import { APP_NAME } from "@/lib/constants";
-import { Sun, Moon, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 interface TopbarProps {
   breadcrumb?: string;
@@ -12,7 +12,6 @@ interface TopbarProps {
 }
 
 export default function Topbar({ breadcrumb, onMenuClick }: TopbarProps) {
-  const { resolved, setTheme } = useTheme();
   const { data: session } = useSession();
 
   return (
@@ -35,13 +34,7 @@ export default function Topbar({ breadcrumb, onMenuClick }: TopbarProps) {
         )}
       </div>
 
-      <button
-        onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
-        aria-label={resolved === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-        className="h-9 w-9 flex items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover transition-colors duration-150 cursor-pointer"
-      >
-        {resolved === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-      </button>
+      <ThemeToggle />
     </header>
   );
 }

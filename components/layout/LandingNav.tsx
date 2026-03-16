@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Sun, Moon, LayoutDashboard, User } from "lucide-react";
-import { useTheme } from "@/components/providers/ThemeProvider";
+import { LayoutDashboard, User } from "lucide-react";
 import { useSession } from "next-auth/react";
 import Logo from "@/components/ui/Logo";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function LandingNav() {
-  const { resolved, setTheme } = useTheme();
   const { data: session } = useSession();
 
   return (
@@ -26,13 +25,7 @@ export default function LandingNav() {
 
         {/* Right: Actions */}
         <div className="flex items-center justify-end gap-3 sm:gap-5">
-          <button
-            onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
-            className="p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors"
-            aria-label="Toggle theme"
-          >
-            {resolved === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </button>
+          <ThemeToggle className="p-2 rounded-lg" />
           
           <div className="h-4 w-px bg-border-default hidden sm:block mx-1" />
 

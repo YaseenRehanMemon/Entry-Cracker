@@ -5,9 +5,9 @@ import { prisma } from "@/lib/db";
 import { z } from "zod";
 
 const reportSchema = z.object({
-  chapterId: z.string(),
-  issueType: z.string(),
-  description: z.string().optional(),
+  chapterId: z.string().min(1),
+  issueType: z.string().min(1).max(50),
+  description: z.string().max(2000).optional(),
 });
 
 export async function POST(request: Request) {
@@ -24,15 +24,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid data" }, { status: 400 });
     }
 
-    const db = prisma as any;
-    const modelName = Object.keys(db).find(k => k.toLowerCase() === "chapterreport");
-    
-    if (!modelName) {
-      console.error("[ChapterReport] Model not found in Prisma. Available:", Object.keys(db).filter(k => !k.startsWith("$")));
-      return NextResponse.json({ error: "Database model not initialized. Please restart the server." }, { status: 500 });
-    }
-
-    const report = await db[modelName].create({
+    const report = await prisma.chapterReport.create({
       data: {
         userId: session.user.id,
         chapterId: parsed.data.chapterId,

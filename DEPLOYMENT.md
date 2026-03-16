@@ -1,18 +1,60 @@
-# EntryCracker — Deployment Guide
+# MCQ360 — Deployment Guide
 
-Production stack: **Oracle Cloud (free)** + **PostgreSQL** + **Caddy** + **Cloudflare CDN**
+Production stack: **Oracle Cloud (Free Tier)** + **PostgreSQL 16** + **Caddy** + **Cloudflare CDN**
+
+---
+
+## Quick Reference
+
+| Component | Technology | Purpose |
+|-----------|------------|---------|
+| **Compute** | Oracle Cloud A1 (4 OCPU, 24GB RAM) | Application server |
+| **Database** | PostgreSQL 16 | Primary data store |
+| **Process Manager** | PM2 | Node.js process management |
+| **Reverse Proxy** | Caddy | HTTPS, compression, headers |
+| **CDN** | Cloudflare | DDoS protection, caching, SSL |
+| **OS** | Ubuntu 22.04 LTS | Server operating system |
+
+---
+
+## Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                              Cloudflare CDN                              │
+│                    (DDoS Protection, SSL, Caching)                       │
+└─────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                              Caddy (:443)                                │
+│                    (Reverse Proxy, Auto-HTTPS, Gzip)                    │
+└─────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           PM2 + Next.js (:3000)                          │
+│                    (Standalone Build, Clustering)                        │
+└─────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           PostgreSQL 16 (:5432)                          │
+│                    (Local Only, Connection Pool: 20)                     │
+└─────────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
 ## Prerequisites
 
-- Oracle Cloud instance running Ubuntu (SSH access working)
+- Oracle Cloud instance running Ubuntu 22.04 (SSH access working)
 - Git repository with the app code pushed
 - (Optional) A domain name
 
 ---
 
-## Step 1: Install Terraform + OCI CLI (your local machine)
+## Step 1: Install Terraform + OCI CLI (Local Machine)
 
 ### 1.1 Install Terraform
 
@@ -51,9 +93,9 @@ chmod 600 ~/.oci/oci_api_key.pem
 
 ### 1.3 Find Your OCI Resource IDs
 
-You need 4 OCIDs. Here's where to find each:
+You need these OCIDs for Terraform configuration:
 
-| ID | Where to find it |
+| ID | Where to Find It |
 |---|---|
 | `tenancy_ocid` | Profile → Tenancy → copy OCID |
 | `compartment_ocid` | Identity → Compartments → your compartment (or use tenancy OCID for root) |
@@ -63,7 +105,7 @@ You need 4 OCIDs. Here's where to find each:
 
 ---
 
-## Step 2: Run Terraform (your local machine)
+## Step 2: Configure Security with Terraform (Local Machine)
 
 ```bash
 cd infra/terraform
@@ -91,7 +133,7 @@ Terraform will output your instance's public IP and confirm the security rules.
 
 ---
 
-## Step 3: Set Up the Server (SSH into Oracle instance)
+## Step 3: Set Up the Server (SSH into Oracle Instance)
 
 ```bash
 # SSH into your instance (use the IP from terraform output)
@@ -108,20 +150,48 @@ chmod +x ~/entrycracker/infra/deploy.sh
 sudo ~/entrycracker/infra/setup.sh
 ```
 
+### What the Setup Script Installs
+
+| Component | Version | Purpose |
+|-----------|---------|---------|
+| Node.js | 20.x | JavaScript runtime |
+| PostgreSQL | 16 | Database server |
+| PM2 | Latest | Process manager |
+| Caddy | Latest | Reverse proxy with auto-HTTPS |
+| fail2ban | Latest | Intrusion prevention |
+
 **IMPORTANT:** The setup script will print your PostgreSQL password. Save it!
 
 The script automatically creates the `.env` file at `~/entrycracker/.env` with:
 - Database connection string
-- A generated NEXTAUTH_SECRET
-- A placeholder NEXTAUTH_URL
+- A generated `NEXTAUTH_SECRET`
+- A placeholder `NEXTAUTH_URL`
 
-**IMPORTANT:** After setup, edit `~/entrycracker/.env` and set:
-- `NEXTAUTH_URL` to your HTTPS domain (e.g. `https://yourdomain.com`)
-- Do NOT leave it as `https://REPLACE_WITH_YOUR_DOMAIN`
+### Post-Setup Configuration
+
+Edit `~/entrycracker/.env`:
+
+```bash
+nano ~/entrycracker/.env
+```
+
+Required changes:
+
+```env
+# Set to your HTTPS domain
+NEXTAUTH_URL="https://yourdomain.com"
+
+# Add Google OAuth credentials
+GOOGLE_CLIENT_ID="your-google-client-id"
+GOOGLE_CLIENT_SECRET="your-google-client-secret"
+
+# Add Gemini API keys (optional, for AI features)
+GEMINI_API_KEYS='["key1", "key2"]'
+```
 
 ---
 
-## Step 4: Deploy the App (SSH, still on Oracle)
+## Step 4: Deploy the App
 
 ```bash
 cd ~/entrycracker
@@ -132,16 +202,27 @@ cd ~/entrycracker
 
 Your app should now be running at `http://YOUR_INSTANCE_IP`
 
-### Seed the database (first time only)
+### What the Deploy Script Does
+
+1. **Pulls latest code** from Git
+2. **Installs dependencies** with `npm ci`
+3. **Generates Prisma Client** with `npx prisma generate`
+4. **Runs database migrations** with `npx prisma migrate deploy`
+5. **Builds the application** with `npm run build`
+6. **Restarts PM2** process
+
+### Seed the Database (First Time Only)
 
 ```bash
 cd ~/entrycracker
+
+# Ensure SEED_DATA_DIR is set in .env
 npm run seed
 ```
 
 ---
 
-## Step 5: Set Up Cloudflare CDN (optional but recommended)
+## Step 5: Set Up Cloudflare CDN (Recommended)
 
 ### 5.1 Add Your Domain to Cloudflare
 
@@ -153,13 +234,23 @@ npm run seed
 
 ### 5.2 Configure Cloudflare Settings
 
-- **SSL/TLS** → Full (strict)
-- **Speed** → Auto Minify → enable JS, CSS, HTML
-- **Caching** → Browser Cache TTL → 1 month
-- **Page Rules** (optional):
-  - `yourdomain.com/_next/static/*` → Cache Level: Cache Everything, Edge TTL: 1 month
+| Setting | Value | Location |
+|---------|-------|----------|
+| SSL/TLS | Full (strict) | SSL/TLS → Overview |
+| Auto Minify | JS, CSS, HTML | Speed → Optimization |
+| Browser Cache TTL | 1 month | Caching → Configuration |
+| Always Use HTTPS | On | SSL/TLS → Edge Certificates |
 
-### 5.3 Update Caddy for Your Domain
+### 5.3 Page Rules (Optional)
+
+Create page rules for better caching:
+
+| Pattern | Settings |
+|---------|----------|
+| `yourdomain.com/_next/static/*` | Cache Level: Cache Everything, Edge TTL: 1 month |
+| `yourdomain.com/images/*` | Cache Level: Cache Everything |
+
+### 5.4 Update Caddy for Your Domain
 
 SSH into your instance:
 
@@ -187,11 +278,13 @@ yourdomain.com {
 }
 ```
 
+Apply changes:
+
 ```bash
 sudo systemctl restart caddy
 ```
 
-### 5.4 Update NEXTAUTH_URL
+### 5.5 Update NEXTAUTH_URL
 
 ```bash
 nano ~/entrycracker/.env
@@ -203,9 +296,25 @@ cd ~/entrycracker && ./infra/deploy.sh
 
 ---
 
+## Environment Variables (Production)
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://user:pass@localhost:5432/db` |
+| `NEXTAUTH_URL` | Public URL of your app | `https://yourdomain.com` |
+| `NEXTAUTH_SECRET` | JWT signing secret | (generated) |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID | `xxx.apps.googleusercontent.com` |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth secret | `GOCSPX-xxx` |
+| `NODE_ENV` | Environment | `production` |
+| `UPLOADS_DIR` | Upload storage path | `/var/data/uploads` |
+| `DB_POOL_MAX` | DB connection pool size | `20` |
+| `GEMINI_API_KEYS` | Gemini API keys (JSON array) | `["key1", "key2"]` |
+
+---
+
 ## Day-to-Day Operations
 
-### Deploy new code
+### Deploy New Code
 
 ```bash
 ssh ubuntu@YOUR_IP
@@ -213,56 +322,255 @@ cd ~/entrycracker
 ./infra/deploy.sh
 ```
 
-### View logs
+### View Logs
 
 ```bash
-pm2 logs entrycracker        # App logs
-pm2 monit                    # Real-time monitoring
-sudo journalctl -u caddy     # Caddy logs
-sudo journalctl -u postgresql # DB logs
+pm2 logs entrycracker           # App logs (real-time)
+pm2 logs entrycracker --lines 100  # Last 100 lines
+pm2 monit                       # Real-time monitoring
+sudo journalctl -u caddy        # Caddy logs
+sudo journalctl -u postgresql   # DB logs
 ```
 
-### Restart services
+### Restart Services
 
 ```bash
-pm2 restart entrycracker     # Restart app
-sudo systemctl restart caddy  # Restart Caddy
+pm2 restart entrycracker        # Restart app
+pm2 reload entrycracker         # Graceful reload (zero downtime)
+sudo systemctl restart caddy    # Restart Caddy
 sudo systemctl restart postgresql  # Restart DB
 ```
 
-### Database access
+### Database Operations
 
 ```bash
-psql -U entrycracker -d entrycracker    # Connect to DB
-pg_dump -U entrycracker entrycracker > backup.sql  # Manual backup
+# Connect to database
+psql -U entrycracker -d entrycracker
+
+# Manual backup
+pg_dump -U entrycracker entrycracker > backup_$(date +%Y%m%d).sql
+
+# Restore from backup
+psql -U entrycracker entrycracker < backup.sql
+
+# Check database size
+psql -U entrycracker -d entrycracker -c "SELECT pg_size_pretty(pg_database_size('entrycracker'));"
 ```
 
-### Check backups
+### Check Backups
 
 ```bash
-ls -la ~/backups/              # DB backup files (.sql.gz)
-ls -la ~/backups/uploads/      # Uploads mirror (rsync'd daily)
+ls -la ~/backups/               # DB backup files (.sql.gz)
+ls -la ~/backups/uploads/       # Uploads mirror (rsync'd daily)
 ```
 
 ---
 
-## Important Security Notes
+## Monitoring & Alerts
 
-1. **Upgrade Oracle to Pay-As-You-Go** (still free within limits) to prevent idle instance reclamation
-2. **Keep your SSH key secure** — it's the only way to access the server
-3. **The `.env` file contains secrets** — never commit it to git
-4. **Restrict SSH access** — update `allowed_ssh_cidrs` in terraform.tfvars to your IP only
-5. **fail2ban is active** — it will ban IPs after 5 failed SSH attempts
+### Health Check Endpoint
+
+```bash
+# Check app health
+curl https://yourdomain.com/api/health
+```
+
+### Recommended Monitoring Setup
+
+1. **Uptime Monitoring**
+   - Use UptimeRobot, Pingdom, or similar
+   - Monitor `https://yourdomain.com/api/health`
+   - Set up alerts for downtime
+
+2. **Log Monitoring**
+   - Centralize logs with Logtail, Papertrail, or Loki
+   - Alert on error spikes
+
+3. **Performance Monitoring**
+   - Use New Relic, Datadog, or OpenTelemetry
+   - Monitor response times and error rates
+
+4. **Database Monitoring**
+   - Enable PostgreSQL slow query log
+   - Monitor connection pool usage
+
+---
+
+## Backup Strategy
+
+### Automated Backups
+
+The setup script creates daily backups:
+
+| What | Location | Retention |
+|------|----------|-----------|
+| Database | `~/backups/` | 7 days |
+| Uploads | `~/backups/uploads/` | Mirrored daily |
+
+### Manual Backup
+
+```bash
+# Full backup script
+cd ~/entrycracker
+./scripts/backup.sh  # If exists, or create:
+
+# Manual database backup
+pg_dump -U entrycracker entrycracker | gzip > ~/backups/manual_$(date +%Y%m%d_%H%M).sql.gz
+```
+
+### Restore Procedure
+
+```bash
+# Stop the app
+pm2 stop entrycracker
+
+# Restore database
+gunzip -c ~/backups/backup_file.sql.gz | psql -U entrycracker entrycracker
+
+# Restart the app
+pm2 start entrycracker
+```
+
+---
+
+## Security Checklist
+
+### Server Security
+
+- [ ] Upgrade Oracle to Pay-As-You-Go (prevents idle instance reclamation)
+- [ ] SSH key stored securely (only access method)
+- [ ] `.env` file never committed to git
+- [ ] SSH access restricted to your IP in Terraform
+- [ ] fail2ban active (bans after 5 failed attempts)
+- [ ] UFW firewall configured
+
+### Application Security
+
+- [ ] `NEXTAUTH_URL` uses HTTPS
+- [ ] Google OAuth redirect URIs match production URL
+- [ ] Database only accessible locally (no external connections)
+- [ ] File uploads restricted to allowed types/sizes
+- [ ] All API routes have proper authentication checks
+
+### SSL/TLS
+
+- [ ] Cloudflare SSL set to "Full (strict)"
+- [ ] Caddy auto-renews certificates
+- [ ] HSTS enabled (Cloudflare)
 
 ---
 
 ## Troubleshooting
 
+### Common Issues
+
 | Problem | Solution |
-|---|---|
+|---------|----------|
 | App not loading | `pm2 logs entrycracker` — check for errors |
 | Port not accessible | Check OCI Security List AND `sudo ufw status` |
 | Database connection failed | `sudo systemctl status postgresql` |
 | Build fails (OOM) | Swap should handle this; check `free -h` |
 | Caddy not serving | `sudo systemctl status caddy` and `sudo journalctl -u caddy` |
 | PM2 not starting on boot | Run `pm2 save` then `pm2 startup` |
+| SSL certificate issues | Check Cloudflare SSL mode (should be Full strict) |
+| Google OAuth failing | Verify redirect URIs in Google Console |
+
+### Debug Commands
+
+```bash
+# Check system resources
+free -h
+df -h
+top
+
+# Check running processes
+pm2 status
+sudo systemctl status caddy
+sudo systemctl status postgresql
+
+# Check network
+sudo netstat -tlnp
+sudo ufw status
+
+# Check logs
+pm2 logs entrycracker --lines 200
+sudo journalctl -u caddy --since "1 hour ago"
+sudo journalctl -u postgresql --since "1 hour ago"
+```
+
+### Recovery Procedures
+
+**App Crashes Repeatedly:**
+```bash
+pm2 logs entrycracker --lines 100  # Find error
+pm2 restart entrycracker            # Try restart
+# If persists, check for DB issues or code problems
+```
+
+**Database Issues:**
+```bash
+sudo systemctl restart postgresql
+psql -U entrycracker -d entrycracker -c "SELECT 1;"  # Test connection
+```
+
+**Full Server Recovery:**
+```bash
+# From your local machine
+ssh ubuntu@YOUR_IP
+cd ~/entrycracker
+./infra/deploy.sh  # Rebuild and restart
+```
+
+---
+
+## Scaling Considerations
+
+### Current Limits
+
+- Single server instance
+- PostgreSQL connection pool: 20
+- PM2 instances: 1 (can increase)
+
+### Scaling Options
+
+1. **Vertical Scaling**
+   - Increase Oracle instance size
+   - Increase connection pool size
+
+2. **Horizontal Scaling**
+   - Multiple Next.js instances behind load balancer
+   - Session affinity not required (JWT)
+   - Use external PostgreSQL or managed service
+
+3. **Database Scaling**
+   - Read replicas for heavy read workloads
+   - Connection pooling with PgBouncer
+   - Consider managed PostgreSQL (Supabase, Neon)
+
+---
+
+## Rollback Procedure
+
+```bash
+# SSH into server
+ssh ubuntu@YOUR_IP
+cd ~/entrycracker
+
+# Roll back to previous Git commit
+git log --oneline -5  # Find previous commit
+git checkout <previous-commit-hash>
+
+# Rebuild and restart
+./infra/deploy.sh
+
+# Or restore from database backup
+gunzip -c ~/backups/previous_backup.sql.gz | psql -U entrycracker entrycracker
+```
+
+---
+
+## Support
+
+- **Documentation:** [README.md](./README.md), [API.md](./API.md), [ARCHITECTURE.md](./ARCHITECTURE.md)
+- **Issues:** [GitHub Issues](https://github.com/YaseenRehanMemon/Entry-Cracker/issues)
+- **Email:** support@mcq360.com

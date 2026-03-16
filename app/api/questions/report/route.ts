@@ -5,9 +5,9 @@ import { prisma } from "@/lib/db";
 import { z } from "zod";
 
 const reportSchema = z.object({
-  questionId: z.string(),
-  issueType: z.string(),
-  description: z.string().optional(),
+  questionId: z.string().min(1),
+  issueType: z.string().min(1).max(50),
+  description: z.string().max(2000).optional(),
 });
 
 export async function POST(request: Request) {

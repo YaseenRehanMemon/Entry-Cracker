@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/constants";
-import { useTheme } from "@/components/providers/ThemeProvider";
 import useFocusTrap from "@/hooks/useFocusTrap";
-import { LogOut, Sun, Moon, Shield, X, AlertTriangle } from "lucide-react";
+import { LogOut, Shield, X, AlertTriangle } from "lucide-react";
 import Logo from "@/components/ui/Logo";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 interface SidebarProps {
   open: boolean;
@@ -21,7 +21,6 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
   useFocusTrap(panelRef, open);
   const pathname = usePathname();
   const { data: session } = useSession();
-  const { resolved, setTheme } = useTheme();
   const isAdmin = session?.user?.role === "ADMIN";
 
   useEffect(() => {
@@ -127,13 +126,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
 
         {/* Footer */}
         <div className="px-3 py-3 border-t border-border-default space-y-1">
-          <button
-            onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
-            className="flex items-center gap-2.5 w-full h-9 px-3 rounded-md text-body font-medium text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors duration-150 cursor-pointer"
-          >
-            {resolved === "dark" ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
-            {resolved === "dark" ? "Light Mode" : "Dark Mode"}
-          </button>
+          <ThemeToggle variant="button" />
 
           <div className="flex items-center gap-2.5 px-3 py-2">
             <div className="w-8 h-8 rounded-md bg-accent text-white flex items-center justify-center text-caption font-semibold">

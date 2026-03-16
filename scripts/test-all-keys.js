@@ -1,33 +1,31 @@
-const keys = [
-    "AIzaSyDH8ockY2ggihExybLGmpyUGzxySeTU6AU",
-    "AIzaSyAV4dk-jwsVEYNuMRm2FuBwGDUxRFViQqg",
-    "AIzaSyBJeCg1Qeuxsq_BvYhkg-2jSfqv9r1VLnw",
-    "AIzaSyBPwzHyxg122kfqkVkzE0QF6c34a4hTehM",
-    "AIzaSyAyDAgWwLFtfCDu3lzbazHE4T-QttyaNa0",
-    "AIzaSyCj5TlEJLkv9Y0jGXDmDk5Jx7D-TBmPKlc",
-    "AIzaSyBNH6nXCakzD-y-6LqDLna9JjwJy96l_7U",
-    "AIzaSyDpOdLSGMW6Nenw-ZOxF7i-H85PFsOkq40",
-    "AIzaSyCl3BPNomaPvh-lJZYkzeDQJa9XcCDFjOA",
-    "AIzaSyC23oBHxE-PFkvPGol4qSjdiSib8yXReBE",
-    "AIzaSyDMI-AwdZQVRIprtlC57w6Ph_PZF9tqG3E",
-    "AIzaSyDZBgC_LAeRwT9Ar8deZOgTXbWFGxzAKQU",
-    "AIzaSyDnfHlfwEFJ65zc2-7YAdidj3sOPRqQD3w",
-    "AIzaSyDwsH2rUig_KeFHqvycRH_hFUChX453RJk",
-    "AIzaSyAqAssqpo9RaBmf_HB0rA1hNtmX3Owv0sE",
-    "AIzaSyDexcyAUSropwdksRjxZJEWSWo-5uehnoc",
-    "AIzaSyB-iBpu4u_9FgC7q1ysn4Jcqs7ONjleyo",
-    "AIzaSyBaJWfsgTaXwkNy711OXHIcBNe8dV7fF_8",
-    "AIzaSyCJAus6nrOanNRhWu0rkJJ6Z4CecouJE1E",
-    "AIzaSyCXgyhhuF5oK2PhNkD1jmvgyOzdPO0roKE",
-    "AIzaSyAf-G9zc9NZfvb4dSD3eLNbgawrI-XV2tc",
-    "AIzaSyDN9IRDl26uaWqZXyQ1T8NE02b3zrUG67s",
-    "AIzaSyD1QQI-cNFcX-FMr9GRpeZVUrR7q3Q9h7o",
-    "AIzaSyBmiWMG68oSHY4PbilS44YMTITJywAbnoY",
-    "AIzaSyDeYREunDLrYlBrb1xbAVaNi4xIIFnJk6w",
-    "AIzaSyATMv5Hjln4OYk_4-rQk1jHuXtuO0y1J8c"
-];
+/**
+ * Test all Gemini API keys from environment configuration.
+ * Usage: node scripts/test-all-keys.js
+ * 
+ * Requires GEMINI_API_KEYS environment variable to be set as a JSON array.
+ * Example: GEMINI_API_KEYS='["key1", "key2"]' node scripts/test-all-keys.js
+ */
 
 const MODEL = "gemini-2.5-flash";
+
+function getApiKeys() {
+  if (!process.env.GEMINI_API_KEYS) {
+    console.error("Error: GEMINI_API_KEYS environment variable is not set.");
+    console.error("Set it as a JSON array: GEMINI_API_KEYS='[\"key1\", \"key2\"]'");
+    process.exit(1);
+  }
+  try {
+    const keys = JSON.parse(process.env.GEMINI_API_KEYS);
+    if (!Array.isArray(keys) || keys.length === 0) {
+      console.error("Error: GEMINI_API_KEYS must be a non-empty JSON array.");
+      process.exit(1);
+    }
+    return keys;
+  } catch (e) {
+    console.error("Error: GEMINI_API_KEYS must be a valid JSON array.");
+    process.exit(1);
+  }
+}
 
 async function testKey(key) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`;
@@ -52,6 +50,7 @@ async function testKey(key) {
 }
 
 async function run() {
+    const keys = getApiKeys();
     console.log(`\n🧪 Testing ${keys.length} API keys with ${MODEL}...\n`);
     
     const workingKeys = [];
@@ -59,7 +58,7 @@ async function run() {
     
     for (let i = 0; i < keys.length; i++) {
         const key = keys[i];
-        process.stdout.write(`  [${String(i+1).padStart(2)}] ${key.substring(0, 12)}... `);
+        process.stdout.write(`  [${String(i+1).padStart(2)}] ${key.substring(0, 8)}...${key.substring(key.length - 4)} `);
         
         const result = await testKey(key);
         
@@ -68,7 +67,7 @@ async function run() {
             workingKeys.push(key);
         } else {
             console.log(`❌ ${result.error}`);
-            failedKeys.push({ key, error: result.error });
+            failedKeys.push({ error: result.error });
         }
     }
     
@@ -76,16 +75,8 @@ async function run() {
     console.log(`📊 Results: ${workingKeys.length}/${keys.length} keys working`);
     console.log(`${'='.repeat(50)}`);
     
-    if (workingKeys.length > 0) {
-        console.log("\n✅ WORKING KEYS (add these to .env):");
-        console.log("GEMINI_API_KEYS=" + JSON.stringify(workingKeys, null, 2));
-    }
-    
     if (failedKeys.length > 0) {
-        console.log(`\n❌ FAILED KEYS (${failedKeys.length}):`);
-        failedKeys.forEach(f => {
-            console.log(`  ${f.key.substring(0, 15)}... - ${f.error}`);
-        });
+        console.log(`\n❌ FAILED: ${failedKeys.length} keys did not work`);
     }
 }
 

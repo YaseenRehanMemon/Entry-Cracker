@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { hasBookAccess } from "@/lib/access";
 import { z } from "zod";
 
 const syncSchema = z.object({
@@ -29,6 +30,27 @@ export async function POST(request: Request) {
     }
 
     const { chapterId, ...data } = parsed.data;
+
+    // Verify user has access to the chapter's book
+    const chapter = await prisma.chapter.findUnique({
+      where: { id: chapterId },
+      select: { bookId: true, isFreeDemo: true },
+    });
+
+    if (!chapter) {
+      return NextResponse.json({ error: "Chapter not found" }, { status: 404 });
+    }
+
+    // Access control: Check if user has access to the book
+    const canAccess = chapter.isFreeDemo || await hasBookAccess(
+      session.user.id,
+      session.user.role || "USER",
+      chapter.bookId
+    );
+
+    if (!canAccess) {
+      return NextResponse.json({ error: "Access denied" }, { status: 403 });
+    }
 
     await prisma.practiceSession.upsert({
       where: {

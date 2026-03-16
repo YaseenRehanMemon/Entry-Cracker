@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { passwordSchema } from "@/lib/validations";
 import bcrypt from "bcryptjs";
 
 // GET /api/settings — load user profile + preferences
@@ -87,8 +88,13 @@ export async function PATCH(request: Request) {
         return NextResponse.json({ error: "Both passwords are required" }, { status: 400 });
       }
 
-      if (newPassword.length < 8) {
-        return NextResponse.json({ error: "New password must be at least 8 characters" }, { status: 400 });
+      // Validate new password using shared schema
+      const passwordValidation = passwordSchema.safeParse(newPassword);
+      if (!passwordValidation.success) {
+        return NextResponse.json(
+          { error: passwordValidation.error.issues[0].message },
+          { status: 400 }
+        );
       }
 
       const user = await prisma.user.findUnique({

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import type { Prisma } from "@prisma/client";
 
 // GET all bookmarks for the user
 export async function GET(request: Request) {
@@ -17,7 +18,7 @@ export async function GET(request: Request) {
     const subjectId = searchParams.get("subjectId");
 
     // Build where clause
-    const where: any = { userId: session.user.id };
+    const where: Prisma.BookmarkWhereInput = { userId: session.user.id };
 
     // Filter by book/chapter/subject if provided
     if (bookId || chapterId || subjectId) {
