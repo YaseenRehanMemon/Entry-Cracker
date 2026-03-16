@@ -1,6 +1,6 @@
 #!/bin/bash
 # ═══════════════════════════════════════════════════════════
-# EntryCracker — App Deployment Script
+# MCQ360 — App Deployment Script
 # Run this each time you want to deploy a new version
 # Usage: cd ~/entrycracker && ./infra/deploy.sh
 # ═══════════════════════════════════════════════════════════
@@ -21,7 +21,7 @@ cd "${APP_DIR}"
 
 echo ""
 echo "═══════════════════════════════════════════════"
-echo "  Deploying EntryCracker"
+echo "  Deploying MCQ360"
 echo "  Directory: ${APP_DIR}"
 echo "═══════════════════════════════════════════════"
 echo ""
@@ -65,19 +65,28 @@ else
 fi
 
 # ──────────────────────────────────────────────
-# 6. Copy static files to standalone build
+# 6. Verify standalone build exists
+# ──────────────────────────────────────────────
+if [ ! -f ".next/standalone/server.js" ]; then
+  err "Standalone build failed - .next/standalone/server.js not found!\n      Check build logs above for errors."
+fi
+
+log "Standalone build verified"
+
+# ──────────────────────────────────────────────
+# 7. Copy static files to standalone build
 # ──────────────────────────────────────────────
 log "Copying static assets to standalone..."
 cp -r .next/static .next/standalone/.next/static 2>/dev/null || true
 cp -r public .next/standalone/public 2>/dev/null || true
 
 # ──────────────────────────────────────────────
-# 7. Copy .env to standalone
+# 8. Copy .env to standalone
 # ──────────────────────────────────────────────
 cp .env .next/standalone/.env 2>/dev/null || true
 
 # ──────────────────────────────────────────────
-# 8. Restart with PM2
+# 9. Restart with PM2
 # ──────────────────────────────────────────────
 log "Restarting app with PM2..."
 
