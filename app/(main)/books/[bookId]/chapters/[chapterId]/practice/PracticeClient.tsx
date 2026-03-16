@@ -252,7 +252,7 @@ export default function PracticeClient({
   }, [practice.isComplete]);
 
   const chapterDisplayName = chapterName ? chapterName.split(" - ")[0] : "Back";
-  const chapterUrl = `/books/${bookId}/chapters/${chapterId}`;
+  const chapterListUrl = `/books/${bookId}`;
 
   // Resume prompt
   if (resumeDecision === "prompt" && savedSession) {
@@ -291,7 +291,7 @@ export default function PracticeClient({
         stats={practice.stats}
         totalTimeMs={timer.timeMs}
         chapterDisplayName={chapterDisplayName}
-        chapterUrl={chapterUrl}
+        chapterListUrl={chapterListUrl}
       />
     );
   }
@@ -315,7 +315,7 @@ export default function PracticeClient({
         <div className="max-w-[680px] mx-auto px-5 lg:px-8 flex items-center justify-between h-14">
           <div className="flex items-center gap-3">
             <button
-              onClick={() => router.push(chapterUrl)}
+              onClick={() => router.push(chapterListUrl)}
               className="inline-flex items-center gap-1.5 text-body-sm text-text-secondary hover:text-text-primary transition-colors cursor-pointer font-medium"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -334,14 +334,14 @@ export default function PracticeClient({
               onClick={() => {
                 timer.pause();
                 practice.saveAndQuit();
-                router.push(chapterUrl);
+                router.push(chapterListUrl);
               }}
               className="text-text-secondary"
             >
               <Save className="h-4 w-4" /> <span className="hidden sm:inline">Save & Quit</span>
             </Button>
             <button
-              onClick={() => router.push(chapterUrl)}
+              onClick={() => router.push(chapterListUrl)}
               className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer"
               title="Exit Practice"
             >
@@ -548,7 +548,7 @@ function ReviewScreen({
   stats,
   totalTimeMs,
   chapterDisplayName,
-  chapterUrl,
+  chapterListUrl,
 }: {
   questions: QuestionWithOptions[];
   totalQuestions: number;
@@ -557,7 +557,7 @@ function ReviewScreen({
   stats: { correct: number; incorrect: number; skipped: number };
   totalTimeMs: number;
   chapterDisplayName: string;
-  chapterUrl: string;
+  chapterListUrl: string;
 }) {
   const router = useRouter();
 
@@ -596,9 +596,9 @@ function ReviewScreen({
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => router.push(chapterUrl)}
+            onClick={() => router.push(chapterListUrl)}
           >
-            Back to {chapterDisplayName}
+            Back to Chapters
           </Button>
         </div>
 
