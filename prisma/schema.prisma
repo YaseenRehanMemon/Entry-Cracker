@@ -1,6 +1,5 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../node_modules/.prisma/client"
 }
 
 datasource db {
@@ -33,6 +32,24 @@ model User {
   bookAccess        UserBookAccess[]
   sessions          UserSession[]
   reports           QuestionReport[]
+  chapterReports    ChapterReport[]
+}
+
+model ChapterReport {
+  id           String   @id @default(cuid())
+  userId       String
+  chapterId    String
+  issueType    String   // e.g., "Latex Audit", "Bulk Answer Fix", "General Quality"
+  description  String?
+  status       String   @default("PENDING")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapter      Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@index([chapterId])
+  @@index([status])
 }
 
 model QuestionReport {
@@ -108,6 +125,7 @@ model Chapter {
   practiceSessions PracticeSession[]
   questions        Question[]
   testSessions     TestSession[]
+  reports          ChapterReport[]
 
   @@unique([slug, bookId])
   @@index([bookId])

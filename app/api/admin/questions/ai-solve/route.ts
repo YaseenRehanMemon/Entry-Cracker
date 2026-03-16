@@ -87,8 +87,8 @@ export async function POST(request: Request) {
     const batchReports = reports.slice(0, 50);
 
     const prompt = `
-You are an expert MCQ quality assurance bot for MDCAT/ECAT entry tests.
-Analyze ${batchReports.length} reports and return corrected JSON.
+You are an expert MCQ Quality Assurance Bot for entry tests. 
+Your task is to fix reported issues AND perform an automatic quality check on LaTeX formatting.
 
 ${batchReports.map((r, i) => `
 Report ${i + 1}:
@@ -96,16 +96,19 @@ ID: ${r.question.id}
 Q: ${r.question.questionText}
 Options: ${r.question.options.map((o: any) => `${o.key}:${o.text}${o.isCorrect ? '(CORRECT)' : ''}`).join('; ')}
 Explanation: ${r.question.explanation1 || 'None'}
-Issue: ${r.report.issueType} - ${r.report.description || 'No details'}
+User Issue: ${r.report.issueType} - ${r.report.description || 'No details'}
 `).join('\n---\n')}
 
-Rules:
-- Fix typos and correct answers (exactly ONE isCorrect per question)
-- Use LaTeX for math formulas
-- Keep original if correct, explain in aiAnalysis
+STRICT INSTRUCTIONS:
+1. SOLVE USER ISSUE: Address the specific problem reported by the user.
+2. AUTO-FIX LATEX: Even if the user didn't mention it, you MUST ensure all mathematical symbols, units, and formulas are wrapped in LaTeX ($...$).
+   - BAD: "20 m/s", "x^2", "alpha", "H2SO4"
+   - GOOD: "$20\\text{ m/s}$", "$x^2$", "$\\alpha$", "$H_2SO_4$"
+3. VERIFY CORRECTNESS: Ensure exactly ONE option is "isCorrect: true" and it matches the correct scientific answer.
+4. IMPROVE EXPLANATION: Write a professional explanation using step-by-step logic and clear LaTeX.
 
-Return ONLY this JSON structure:
-{"results":[{"questionId":"id","questionText":"text","explanation1":"explanation","options":[{"key":"A","text":"text","isCorrect":true}],"aiAnalysis":"summary"}]}
+Return ONLY this JSON:
+{"results":[{"questionId":"id","questionText":"text","explanation1":"explanation","options":[{"key":"A","text":"text","isCorrect":true}],"aiAnalysis":"summary of user issue fix + latex audit result"}]}
 `;
 
     const result = await callGemini(prompt);

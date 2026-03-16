@@ -4,9 +4,11 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import ProgressBar from "@/components/ui/ProgressBar";
-import { Lock, ArrowRight, Search, BookOpen, ChevronDown, Play, Book as BookIcon, Timer, CheckCircle2 } from "lucide-react";
+import { Lock, ArrowRight, Search, BookOpen, ChevronDown, Play, Book as BookIcon, Timer, CheckCircle2, AlertTriangle } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { useSession } from "next-auth/react";
+import ChapterReportModal from "@/components/ui/ChapterReportModal";
 
 export interface ResumeSessionInfo {
   chapterId: string;
@@ -100,9 +102,12 @@ function buildTopicGroup(topicNum: number, chapters: ParsedChapter[], firstName:
 }
 
 export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
+  const { data: session } = useSession();
+  const isAdmin = session?.user?.role === "ADMIN";
   const [query, setQuery] = useState("");
   const [expandedTopics, setExpandedTopics] = useState<Set<number>>(new Set());
   const [mode, setMode] = useState<"practice" | "test">("practice");
+  const [reportChapter, setReportChapter] = useState<{ id: string; name: string } | null>(null);
 
   const parsed = useMemo(() => chapters.map(parseChapter), [chapters]);
 
@@ -227,6 +232,8 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
                 expanded={expandedTopics.has(group.topicNum)}
                 onToggle={() => toggleTopic(group.topicNum)}
                 mode={mode}
+                isAdmin={isAdmin}
+                onReport={(id, name) => setReportChapter({ id, name })}
               />
             ))}
             {filteredGroups.ungrouped.length > 0 && (
@@ -234,7 +241,7 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
                 <p className="text-overline text-text-tertiary mb-3">Other</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {filteredGroups.ungrouped.map((ch) => (
-                    <ChapterCard key={ch.id} ch={ch} bookId={bookId} mode={mode} />
+                    <ChapterCard key={ch.id} ch={ch} bookId={bookId} mode={mode} isAdmin={isAdmin} onReport={(id, name) => setReportChapter({ id, name })} />
                   ))}
                 </div>
               </div>
@@ -243,7 +250,7 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {filteredFlat.map((ch) => (
-              <ChapterCard key={ch.id} ch={ch} bookId={bookId} mode={mode} />
+              <ChapterCard key={ch.id} ch={ch} bookId={bookId} mode={mode} isAdmin={isAdmin} onReport={(id, name) => setReportChapter({ id, name })} />
             ))}
           </div>
         )
@@ -253,6 +260,14 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
           <p className="text-body font-medium text-text-primary">No chapters found</p>
           <p className="text-body-sm text-text-secondary mt-1">Try a different search term</p>
         </div>
+      )}
+
+      {reportChapter && (
+        <ChapterReportModal 
+          chapterId={reportChapter.id} 
+          chapterName={reportChapter.name}
+          onClose={() => setReportChapter(null)} 
+        />
       )}
     </div>
   );
@@ -266,12 +281,16 @@ function TopicCard({
   expanded,
   onToggle,
   mode,
+  isAdmin,
+  onReport,
 }: {
   group: TopicGroup;
   bookId: string;
   expanded: boolean;
   onToggle: () => void;
   mode: "practice" | "test";
+  isAdmin?: boolean;
+  onReport?: (id: string, name: string) => void;
 }) {
   const hasSingleChapter = group.chapters.length === 1;
   const singleChapter = hasSingleChapter ? group.chapters[0] : null;
@@ -279,44 +298,55 @@ function TopicCard({
   if (singleChapter) {
     const targetUrl = `/books/${bookId}/chapters/${singleChapter.id}/${mode}`;
     return (
-      <Link 
-        href={singleChapter.canAccess ? targetUrl : "#"}
-        className={cn(
-          "block bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all duration-150 hover:border-accent/40",
-          !singleChapter.canAccess && "opacity-60 cursor-not-allowed"
-        )}
-      >
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="shrink-0 w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center text-body font-bold">
-              {group.topicNum}
-            </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h3 className="text-body font-semibold text-text-primary truncate">
-                  {group.topicName}
-                </h3>
-                {singleChapter.isFreeDemo && <Badge variant="accent">FREE</Badge>}
-                {!singleChapter.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
-              </div>
-              <div className="flex items-center gap-3 mt-1">
-                <span className="text-caption text-text-tertiary">
-                  {group.totalQuestions} MCQs
-                </span>
-                {group.avgAccuracy !== null && (
-                  <span className="text-caption font-bold text-accent">
-                    {group.avgAccuracy}% accuracy
+      <div className="group relative">
+        <Link 
+          href={singleChapter.canAccess ? targetUrl : "#"}
+          className={cn(
+            "block bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all duration-150 hover:border-accent/40",
+            !singleChapter.canAccess && "opacity-60 cursor-not-allowed"
+          )}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="shrink-0 w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center text-body font-bold">
+                {group.topicNum}
+              </span>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-body font-semibold text-text-primary truncate">
+                    {group.topicName}
+                  </h3>
+                  {singleChapter.isFreeDemo && <Badge variant="accent">FREE</Badge>}
+                  {!singleChapter.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
+                </div>
+                <div className="flex items-center gap-3 mt-1">
+                  <span className="text-caption text-text-tertiary">
+                    {group.totalQuestions} MCQs
                   </span>
-                )}
+                  {group.avgAccuracy !== null && (
+                    <span className="text-caption font-bold text-accent">
+                      {group.avgAccuracy}% accuracy
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
+            <div className="flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-3 py-1.5 rounded-full border border-accent/10">
+              {mode === "practice" ? <BookIcon className="h-3 w-3" /> : <Timer className="h-3 w-3" />}
+              {mode}
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-3 py-1.5 rounded-full border border-accent/10">
-            {mode === "practice" ? <BookIcon className="h-3 w-3" /> : <Timer className="h-3 w-3" />}
-            {mode}
-          </div>
-        </div>
-      </Link>
+        </Link>
+        {isAdmin && onReport && (
+          <button
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); onReport(singleChapter.id, singleChapter.name); }}
+            className="absolute -top-2 -right-2 p-1.5 bg-error text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+            title="Admin: Report Chapter"
+          >
+            <AlertTriangle className="h-3 w-3" />
+          </button>
+        )}
+      </div>
     );
   }
 
@@ -344,7 +374,7 @@ function TopicCard({
       {expanded && (
         <div className="border-t border-border-default">
           {group.chapters.map((ch) => (
-            <SubChapterRow key={ch.id} ch={ch} bookId={bookId} mode={mode} />
+            <SubChapterRow key={ch.id} ch={ch} bookId={bookId} mode={mode} isAdmin={isAdmin} onReport={onReport} />
           ))}
         </div>
       )}
@@ -352,54 +382,76 @@ function TopicCard({
   );
 }
 
-function SubChapterRow({ ch, bookId, mode }: { ch: ParsedChapter; bookId: string; mode: "practice" | "test" }) {
+function SubChapterRow({ ch, bookId, mode, isAdmin, onReport }: { ch: ParsedChapter; bookId: string; mode: "practice" | "test"; isAdmin?: boolean; onReport?: (id: string, name: string) => void; }) {
   const label = ch.suffix || "MCQs";
   const targetUrl = `/books/${bookId}/chapters/${ch.id}/${mode}`;
 
   return (
-    <Link
-      href={ch.canAccess ? targetUrl : "#"}
-      className={cn(
-        "flex items-center justify-between px-4 py-3.5 border-b border-border-default last:border-b-0 hover:bg-surface-hover/50 transition-colors",
-        !ch.canAccess && "opacity-60 cursor-not-allowed"
+    <div className="group relative">
+      <Link
+        href={ch.canAccess ? targetUrl : "#"}
+        className={cn(
+          "flex items-center justify-between px-4 py-3.5 border-b border-border-default last:border-b-0 hover:bg-surface-hover/50 transition-colors",
+          !ch.canAccess && "opacity-60 cursor-not-allowed"
+        )}
+      >
+        <div className="flex items-center gap-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+          <span className="text-body-sm font-bold text-text-primary">{label}</span>
+          <span className="text-[10px] text-text-tertiary uppercase font-bold">{ch.questionCount} MCQs</span>
+        </div>
+        <div className="flex items-center gap-2">
+          {!ch.canAccess && <Lock className="h-3 w-3 text-text-tertiary" />}
+          <ArrowRight className="h-3.5 w-3.5 text-text-tertiary" />
+        </div>
+      </Link>
+      {isAdmin && onReport && (
+        <button
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); onReport(ch.id, ch.name); }}
+          className="absolute right-10 top-1/2 -translate-y-1/2 p-1 bg-error text-white rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
+          title="Admin: Report Section"
+        >
+          <AlertTriangle className="h-3 w-3" />
+        </button>
       )}
-    >
-      <div className="flex items-center gap-3">
-        <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-        <span className="text-body-sm font-bold text-text-primary">{label}</span>
-        <span className="text-[10px] text-text-tertiary uppercase font-bold">{ch.questionCount} MCQs</span>
-      </div>
-      <div className="flex items-center gap-2">
-        {!ch.canAccess && <Lock className="h-3 w-3 text-text-tertiary" />}
-        <ArrowRight className="h-3.5 w-3.5 text-text-tertiary" />
-      </div>
-    </Link>
+    </div>
   );
 }
 
-function ChapterCard({ ch, bookId, mode }: { ch: ParsedChapter; bookId: string; mode: "practice" | "test" }) {
+function ChapterCard({ ch, bookId, mode, isAdmin, onReport }: { ch: ParsedChapter; bookId: string; mode: "practice" | "test"; isAdmin?: boolean; onReport?: (id: string, name: string) => void; }) {
   const targetUrl = `/books/${bookId}/chapters/${ch.id}/${mode}`;
   return (
-    <Link
-      href={ch.canAccess ? targetUrl : "#"}
-      className={cn(
-        "relative flex flex-col h-full bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all hover:border-accent/40",
-        !ch.canAccess && "opacity-60 cursor-not-allowed"
+    <div className="group relative h-full">
+      <Link
+        href={ch.canAccess ? targetUrl : "#"}
+        className={cn(
+          "relative flex flex-col h-full bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all hover:border-accent/40",
+          !ch.canAccess && "opacity-60 cursor-not-allowed"
+        )}
+      >
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[10px] font-black text-text-tertiary uppercase">Ch {ch.index}</span>
+          {!ch.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary" />}
+        </div>
+        <h3 className="text-body font-bold text-text-primary leading-tight mb-2">{ch.displayName}</h3>
+        <div className="flex items-center gap-3 text-caption text-text-tertiary">
+          <span>{ch.questionCount} MCQs</span>
+          {ch.accuracy !== null && <span className="font-bold text-accent">{ch.accuracy}% accuracy</span>}
+        </div>
+        <div className="mt-4 flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-2 py-1 rounded border border-accent/10 self-start">
+          {mode === "practice" ? <BookIcon className="h-3 w-3" /> : <Timer className="h-3 w-3" />}
+          {mode}
+        </div>
+      </Link>
+      {isAdmin && onReport && (
+        <button
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); onReport(ch.id, ch.name); }}
+          className="absolute -top-2 -right-2 p-1.5 bg-error text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+          title="Admin: Report Chapter"
+        >
+          <AlertTriangle className="h-3 w-3" />
+        </button>
       )}
-    >
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-[10px] font-black text-text-tertiary uppercase">Ch {ch.index}</span>
-        {!ch.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary" />}
-      </div>
-      <h3 className="text-body font-bold text-text-primary leading-tight mb-2">{ch.displayName}</h3>
-      <div className="flex items-center gap-3 text-caption text-text-tertiary">
-        <span>{ch.questionCount} MCQs</span>
-        {ch.accuracy !== null && <span className="font-bold text-accent">{ch.accuracy}% accuracy</span>}
-      </div>
-      <div className="mt-4 flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-2 py-1 rounded border border-accent/10 self-start">
-        {mode === "practice" ? <BookIcon className="h-3 w-3" /> : <Timer className="h-3 w-3" />}
-        {mode}
-      </div>
-    </Link>
+    </div>
   );
 }

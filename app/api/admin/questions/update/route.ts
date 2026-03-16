@@ -64,7 +64,8 @@ export async function POST(request: Request) {
 
       // 4. If a report ID was provided, mark it as resolved
       if (reportId) {
-        await (tx as any).questionReport.update({
+        const dbTx = tx as any;
+        await (dbTx.questionReport || dbTx.QuestionReport).update({
           where: { id: reportId },
           data: { status: "RESOLVED" },
         });
