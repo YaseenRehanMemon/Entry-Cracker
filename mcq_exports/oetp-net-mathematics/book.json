@@ -1726,7 +1726,7 @@
         {
           "sourceId": "OETP_MATH_1_012_1y-ch03-matrices-determinants",
           "questionText": "Find the inverse of the following matrix: $\\begin{bmatrix} -3 & 0 & 0 \\\\ 0 & 9 & 0 \\\\ 0 & 0 & 5 \\end{bmatrix}$",
-          "explanation1": "The correct answer is B. The given matrix is a diagonal matrix. A property of diagonal matrices is that their inverse is also a diagonal matrix where each diagonal element is the reciprocal of the corresponding element in the original matrix, provided no diagonal element is zero. Thus, the inverse is $\text{diag}(-1/3, 1/9, 1/5)$. This follows directly from the definition of the inverse where $A \\cdot A^{-1} = I$.",
+          "explanation1": "The correct answer is B. The given matrix is a diagonal matrix. A property of diagonal matrices is that their inverse is also a diagonal matrix where each diagonal element is the reciprocal of the corresponding element in the original matrix, provided no diagonal element is zero. Thus, the inverse is $\\text{diag}(-1/3, 1/9, 1/5)$. This follows directly from the definition of the inverse where $A \\cdot A^{-1} = I$.",
           "explanation2": "Option A is incorrect as it simply replaces entries with $\\pm 1$ without regard for the reciprocal rule. Option C is incorrect because it merely rearranges the diagonal elements rather than taking their inverses. Option D is incorrect because all diagonal elements are non-zero, meaning the determinant is non-zero ($|A| = -135$) and a unique inverse must exist.",
           "difficulty": "MEDIUM",
           "options": [
@@ -1762,8 +1762,8 @@
         {
           "sourceId": "OETP_MATH_1_013_1y-ch03-matrices-determinants",
           "questionText": "If A and B are two matrices, then $\\text{adjoint}(AB)$ is equal to:",
-          "explanation1": "The correct answer is B. This is a standard property of the adjoint of a product of matrices, often referred to as the Reversal Law. For any two square matrices $A$ and $B$ of the same order, the adjoint of their product is the product of their adjoints in reverse order: $\text{adj}(AB) = \text{adj}(B) \\cdot \text{adj}(A)$. This mirrors the reversal property of matrix inverses.",
-          "explanation2": "Option A is incorrect because it fails to reverse the order of multiplication, which is critical in matrix algebra due to non-commutativity. Option C is incorrect because $\text{adj}(BA)$ would be equal to $\text{adj}(A) \\cdot \text{adj}(B)$, which is generally different from $\text{adj}(AB)$. The reversal rule is a mandatory feature of these algebraic operations.",
+          "explanation1": "The correct answer is B. This is a standard property of the adjoint of a product of matrices, often referred to as the Reversal Law. For any two square matrices $A$ and $B$ of the same order, the adjoint of their product is the product of their adjoints in reverse order: $\\text{adj}(AB) = \\text{adj}(B) \\cdot \\text{adj}(A)$. This mirrors the reversal property of matrix inverses.",
+          "explanation2": "Option A is incorrect because it fails to reverse the order of multiplication, which is critical in matrix algebra due to non-commutativity. Option C is incorrect because $\\text{adj}(BA)$ would be equal to $\\text{adj}(A) \\cdot \\text{adj}(B)$, which is generally different from $\\text{adj}(AB)$. The reversal rule is a mandatory feature of these algebraic operations.",
           "difficulty": "MEDIUM",
           "options": [
             {
@@ -4916,7 +4916,7 @@
         {
           "sourceId": "OETP_MATH_1_016_1y-ch07-permutations-comb-prob",
           "questionText": "If a coin is tossed 4 times in a row, what is the probability that no tail shows up?",
-          "explanation1": "The correct answer is A. When a coin is tossed 4 times, the total number of possible outcomes is $2^4 = 16$. The event 'no tail shows up' is equivalent to the outcome where all four tosses result in heads (H, H, H, H). There is exactly 1 such outcome in the sample space. Therefore, the probability is calculated as $P(\text{No Tail}) = \\frac{1}{16}$. This can also be viewed as $(1/2)^4$ due to the independence of each toss.",
+          "explanation1": "The correct answer is A. When a coin is tossed 4 times, the total number of possible outcomes is $2^4 = 16$. The event 'no tail shows up' is equivalent to the outcome where all four tosses result in heads (H, H, H, H). There is exactly 1 such outcome in the sample space. Therefore, the probability is calculated as $P(\\text{No Tail}) = \\frac{1}{16}$. This can also be viewed as $(1/2)^4$ due to the independence of each toss.",
           "explanation2": "Options B, C, and D are incorrect. Option B ($5/16$) and C ($3/16$) suggest multiple favorable outcomes, but only one sequence (HHHH) contains no tails. Option D (0) would imply that getting no tails is an impossible event, which is incorrect. Each specific sequence of 4 tosses has an equal probability of $1/16$, and since 'no tails' defines a single specific sequence, its probability must be $1/16$.",
           "difficulty": "EASY",
           "options": [
@@ -4951,7 +4951,7 @@
         {
           "sourceId": "OETP_MATH_1_017_1y-ch07-permutations-comb-prob",
           "questionText": "If a coin is tossed 4 times in a row, what is the probability that at least one tail shows up?",
-          "explanation1": "The correct answer is D. The probability of an event 'at least once' is most efficiently calculated using the complement rule: $P(\text{at least one tail}) = 1 - P(\text{no tails})$. From the previous analysis, we know the probability of getting no tails in 4 tosses (i.e., getting all heads) is $1/16$. Subtracting this from 1 gives $1 - 1/16 = 15/16$. This accounts for all 15 sequences that contain 1, 2, 3, or 4 tails.",
+          "explanation1": "The correct answer is D. The probability of an event 'at least once' is most efficiently calculated using the complement rule: $P(\\text{at least one tail}) = 1 - P(\\text{no tails})$. From the previous analysis, we know the probability of getting no tails in 4 tosses (i.e., getting all heads) is $1/16$. Subtracting this from 1 gives $1 - 1/16 = 15/16$. This accounts for all 15 sequences that contain 1, 2, 3, or 4 tails.",
           "explanation2": "Options A, B, and C are incorrect as they do not reach the required probability for the complement of a single event in a 16-outcome sample space. Option A ($9/16$), Option B ($11/16$), and Option C ($13/16$) represent intermediate values that might arise from miscounting the number of favorable outcomes or using an incorrect total sample size. Only $15/16$ accurately represents the exclusion of the 'all heads' case from the total probability of 1.",
           "difficulty": "EASY",
           "options": [
@@ -6682,7 +6682,7 @@
         {
           "sourceId": "OETP_MATH_1_038_1y-ch09-trigonometry",
           "questionText": "$\\cos^{-1}(-1/2)$",
-          "explanation1": "The correct answer is A. The principal range of the inverse cosine function is $[0^\\circ, 180^\\circ]$. We seek an angle $\theta$ in this range such that $\\cos \theta = -0.5$. Since cosine is negative in the second quadrant, we use the reference angle $\\cos^{-1}(0.5) = 60^\\circ$. The angle in the second quadrant is $180^\\circ - 60^\\circ = 120^\\circ$.",
+          "explanation1": "The correct answer is A. The principal range of the inverse cosine function is $[0^\\circ, 180^\\circ]$. We seek an angle $\\theta$ in this range such that $\\cos \\theta = -0.5$. Since cosine is negative in the second quadrant, we use the reference angle $\\cos^{-1}(0.5) = 60^\\circ$. The angle in the second quadrant is $180^\\circ - 60^\\circ = 120^\\circ$.",
           "explanation2": "Option B ($180^\\circ$) is incorrect because $\\cos 180^\\circ = -1$. Option C ($90^\\circ$) is incorrect because $\\cos 90^\\circ = 0$. Option D ($270^\\circ$) is outside the principal range of the inverse cosine function and its cosine is $0$.",
           "difficulty": "EASY",
           "options": [
@@ -6963,7 +6963,7 @@
           "sourceId": "OETP_MATH_1_047",
           "questionText": "$\\cot^2 x + 1 =$",
           "explanation1": "The correct answer is C. This is one of the three fundamental Pythagorean identities in trigonometry. It is derived from $\\sin^2 x + \\cos^2 x = 1$ by dividing every term by $\\sin^2 x$, which yields $1 + \\cot^2 x = \\csc^2 x$. This identity is essential for simplifying expressions involving cotangent and cosecant functions.",
-          "explanation2": "Option A and B are incorrect as they correspond to different identities; $1 + \tan^2 x = \\sec^2 x$ is the related identity for tangent. Option D is incorrect as the squared trigonometric terms in Pythagorean identities are always related by addition with positive coefficients in their standard forms.",
+          "explanation2": "Option A and B are incorrect as they correspond to different identities; $1 + \\tan^2 x = \\sec^2 x$ is the related identity for tangent. Option D is incorrect as the squared trigonometric terms in Pythagorean identities are always related by addition with positive coefficients in their standard forms.",
           "difficulty": "EASY",
           "options": [
             {
@@ -9684,7 +9684,7 @@
         {
           "sourceId": "OETP_MATH_2_002_2y-ch03-integration",
           "questionText": "$\\int (x^2 + x - 2) \\, dx =$",
-          "explanation1": "The correct answer is B because the integral follows the power rule of integration, which states that $\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C$ for $n \neq -1$. Applying this rule term-by-term to the polynomial $x^2 + x - 2$, we obtain $\\frac{x^3}{3}$ for the first term, $\\frac{x^2}{2}$ for the second term, and $-2x$ for the constant term, followed by the integration constant $C$.",
+          "explanation1": "The correct answer is B because the integral follows the power rule of integration, which states that $\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C$ for $n \\neq -1$. Applying this rule term-by-term to the polynomial $x^2 + x - 2$, we obtain $\\frac{x^3}{3}$ for the first term, $\\frac{x^2}{2}$ for the second term, and $-2x$ for the constant term, followed by the integration constant $C$.",
           "explanation2": "Option A is incorrect because it appears to be a polynomial of the same degree but with incorrect coefficients and signs, failing to follow the power rule. Option C is incorrect because $3x + 1$ is more closely related to the derivative of a quadratic, but even then, it does not correctly represent the derivative of the given integrand. These options ignore the fundamental power rule for integration.",
           "difficulty": "EASY",
           "options": [
