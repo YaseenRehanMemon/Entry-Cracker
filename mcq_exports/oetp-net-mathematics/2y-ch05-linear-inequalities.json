@@ -1,0 +1,120 @@
+{
+  "name": "Linear Inequalities and Linear Programming",
+  "slug": "2y-ch05-linear-inequalities",
+  "sortOrder": 14,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_2_001_2y-ch05-linear-inequalities",
+      "questionText": "The feasible solution which maximizes or minimizes the objective function is called:",
+      "explanation1": "The correct answer is A because, in the context of linear programming, the optimal solution is defined as the point within the feasible region that yields the extremum (maximum or minimum) value of the objective function. The feasible region consists of all points that satisfy the given system of linear inequalities, and the Fundamental Theorem of Linear Programming guarantees that the optimal solution occurs at one of the corner points (vertices) of this region.",
+      "explanation2": "Option B is incorrect because a 'feasible solution' refers to any point that satisfies the constraints, but it does not necessarily maximize or minimize the objective function. Option C is incorrect as 'linear solution' is a general term and not a standard technical designation for an optimized value. Option D is incorrect because 'quintic' refers to a fifth-degree polynomial, which is irrelevant to linear programming where all functions and constraints are of the first degree.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Optimal solution",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Feasible solution",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Linear solution",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Quintic solution",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "objective_function",
+        "optimal_solution",
+        "optimization_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_002_2y-ch05-linear-inequalities",
+      "questionText": "Feasible solution for a system of inequalities is restricted to $1^{st}$ quadrant. Determine if this statement is True or False",
+      "explanation1": "The feasible region is restricted to the first quadrant only when non-negativity constraints ($x \\geq 0$, $y \\geq 0$) are explicitly included in the problem. Without such constraints, feasible solutions can exist in any quadrant depending on the inequality system. For example, $x + y \\leq -1$ has feasible solutions in the third quadrant. Option A is incorrect as this is not universally true. Option B is incorrect since first-quadrant restriction does occur with non-negativity constraints. Option C correctly identifies that the restriction depends on the specific problem formulation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Depends on problem constraints",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "linear_programming",
+        "feasible_region",
+        "non_negativity_constraints"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_003_2y-ch05-linear-inequalities",
+      "questionText": "Find the solution set of $|3 - 2x| \\leq 5$",
+      "explanation1": "Using $|u| \\leq a \\iff -a \\leq u \\leq a$: $-5 \\leq 3 - 2x \\leq 5$. Subtracting 3: $-8 \\leq -2x \\leq 2$. Dividing by $-2$ (reversing inequalities): $4 \\geq x \\geq -1$, or $-1 \\leq x \\leq 4$. Verification: at $x = 0$, $|3 - 0| = 3 \\leq 5$ ✓; at $x = -1$, $|3 + 2| = 5 \\leq 5$ ✓; at $x = 4$, $|3 - 8| = 5 \\leq 5$ ✓. Option A includes invalid values like $x = -10$. Option B covers only negative values, missing positive solutions. Option C misses valid solutions like $x = 0$. None match the correct interval $[-1, 4]$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x \\leq 4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-4 \\leq x \\leq -1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1 \\leq x \\leq 4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "interval_notation",
+        "absolute_value_inequalities",
+        "algebraic_solutions"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 3
+  }
+}

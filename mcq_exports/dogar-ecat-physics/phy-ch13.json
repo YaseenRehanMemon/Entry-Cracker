@@ -1,0 +1,1824 @@
+{
+  "name": "Electromagnetism",
+  "slug": "phy-ch13",
+  "sortOrder": 13,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_001",
+      "questionText": "Magnetic force acting on a unit positive charge moving perpendicular to the magnetic field with unit velocity is called",
+      "explanation1": "The magnetic force on a moving charge is given by $F = qvB\\sin\\theta$. When $q = 1$ (unit charge), $v = 1$ (unit velocity), and $\\theta = 90°$ (perpendicular, so $\\sin 90° = 1$), the equation becomes $F = B$. Thus, magnetic field intensity (B) is defined as the force experienced by a unit positive charge moving perpendicular to the field with unit velocity. Option A is incorrect as magnetic flux is $\\Phi = B \\cdot A$. Option C refers to the same quantity B but the term 'magnetic field intensity' is the standard definition. Option D relates to induced EMF in coils.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "magnetic flux",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "magnetic field intensity",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "flux density = magnetic induction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "self inductance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_field_lines",
+        "field_mapping",
+        "magnetic_poles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_002",
+      "questionText": "A magnetic field",
+      "explanation1": "The magnetic force on a charged particle is $F = qvB\\sin\\theta$, where $\\theta$ is the angle between velocity and magnetic field. Force is zero when $\\theta = 0°$ or $180°$ (parallel motion). Force is maximum when $\\theta = 90°$ (perpendicular motion). For any angle between 0° and 180° (excluding 0° and 180°), the particle moves 'across' field lines and experiences force. Option C is more general and correct. Option A is incorrect because stationary or parallel-moving particles feel no force. Option B is incorrect as moving charges do experience force. Option D is too restrictive (only perpendicular, not 'across').",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "always exerts a force on a charged particle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "never exerts a force on a charged particle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "exerts a force if the charged particle is moving across the magnetic field lines",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "exerts a force if the charged particle is moving perpendicular to the magnetic field lines",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "tesla",
+        "weber",
+        "magnetic_field_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_003",
+      "questionText": "Which one of the following material is most suitable for making core of an electromagnet?",
+      "explanation1": "Soft iron is the most suitable material for electromagnet cores because it has: (1) High magnetic permeability - easily magnetized by small magnetic fields, (2) Low retentivity - loses magnetism quickly when current is switched off, (3) Low coercivity - requires minimal energy to demagnetize, (4) Low hysteresis loss - efficient for AC applications. Steel has high retentivity (becomes permanent magnet). Al-Ni-Co alloys are used for permanent magnets, not electromagnets. Cu-Ni alloy has poor magnetic properties. Soft iron's ability to rapidly magnetize and demagnetize makes it ideal for electromagnets.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cu-Ni alloy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "steel",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Al-Ni-Co alloy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "soft iron",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electromagnetism",
+        "tesla",
+        "magnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_004",
+      "questionText": "Magnetic flux and flux density are related as:",
+      "explanation1": "Magnetic flux ($\\Phi$) is the total magnetic field passing through a surface. Magnetic flux density (B) is the magnetic flux per unit area. The relationship is: $\\Phi = B \\times A$ (for uniform field perpendicular to area), or more generally $\\Phi = B \\cdot A \\cdot \\cos\\theta$. Therefore, magnetic flux equals flux density multiplied by area. Option A is incorrect (inverse relationship). Option C is incorrect (would give wrong units). Option D expresses B in terms of $\\Phi$, which is true ($B = \\Phi/A$) but the question asks for flux in terms of flux density.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "magnetic flux = flux density / area",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "magnetic flux = flux density x area",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "flux density = magnetic flux x area",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "flux density = magnetic flux / area",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "lorentz_force",
+        "tesla",
+        "unit_derivation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_005",
+      "questionText": "Galvanometer is a very sensitive device with",
+      "explanation1": "A galvanometer is designed to detect very small currents, requiring high sensitivity. Low damping allows the coil to oscillate freely and produce larger deflections for small currents, maximizing sensitivity. High damping would reduce oscillations and decrease sensitivity. However, some damping is necessary to prevent excessive oscillation time (critical damping is ideal for quick, stable readings). Option B is incorrect as high damping reduces sensitivity. Option C is incorrect because zero damping causes prolonged oscillations. Option D is nonsensical terminology.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "very low damping",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "very high damping",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "no damping at all",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "radial field disintegration",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_field_lines",
+        "field_mapping",
+        "magnetic_poles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_006",
+      "questionText": "Which one of the following methods would be able to increase the sensitivity of a moving coil galvanometer?",
+      "explanation1": "The sensitivity of a moving coil galvanometer is given by: $\\frac{\\theta}{I} = \\frac{NBA}{k}$, where N = number of turns, B = magnetic field, A = coil area, k = torsion constant of springs. To increase sensitivity: increase N, B, or A; decrease k. Option D is correct because smaller torsion constant (k) means less restoring torque per unit twist, producing larger deflection for the same current. Option A decreases sensitivity (shunt diverts current). Option B decreases sensitivity (smaller A). Option C decreases sensitivity (fewer turns N).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "connect a shunt across the coil",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "use a coil of smaller cross sectional area",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "use a coil having less number of turns",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "use spiral springs whose torsion constant is small",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "tesla",
+        "weber",
+        "magnetic_field_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_007",
+      "questionText": "An instrument which can measure potential without drawing any current is",
+      "explanation1": "The correct answer is C. A cathode ray oscilloscope (CRO) measures potential difference without drawing any current from the circuit because it uses an electron beam deflected by electric fields, not a current-carrying coil. This makes it an ideal voltmeter with infinite input impedance. In contrast, a voltmeter (A) draws a small current through its internal resistance, a galvanometer (B) requires current flow for deflection, and an ammeter (D) is designed to measure current, not voltage, and must be connected in series.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "voltmeter",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "galvanometer",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "cathode ray oscilloscope (CRO)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "ammeter",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electromagnetism",
+        "tesla",
+        "magnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_008",
+      "questionText": "When the coil of the galvanometer is in equilibrium then the deflecting couple is",
+      "explanation1": "The correct answer is B. In a galvanometer, equilibrium is achieved when the deflecting couple (torque) produced by the current-carrying coil in the magnetic field equals the restoring couple provided by the suspension fiber or spring. Mathematically, at equilibrium: $NIAB = c\\theta$, where $NIAB$ is the deflecting torque and $c\\theta$ is the restoring torque. This balance ensures the coil comes to rest at a definite angular position proportional to the current. If the deflecting couple were greater, the coil would continue rotating; if smaller, it would return toward zero.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "equal to the restoring couple",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "greater than the restoring couple",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "smaller than the restoring couple",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "lorentz_force",
+        "tesla",
+        "unit_derivation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_009",
+      "questionText": "Which one of the following is not an electromechanical instrument?",
+      "explanation1": "The correct answer is D. An AC transformer and DC generator are not single electromechanical measuring instruments; they are electrical machines/devices for energy conversion. A transformer changes AC voltage levels, and a DC generator converts mechanical energy to electrical energy. In contrast, galvanometers (A), voltmeters (B), and ammeters (C) are all electromechanical instruments that use the mechanical deflection of a current-carrying coil in a magnetic field to measure electrical quantities, making them true electromechanical measuring devices.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "galvanometer",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "voltmeter",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "ammeter",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "AC transformer and DC generator",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "maxwells_equations",
+        "electromagnetism",
+        "amperes_law",
+        "gausss_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_010",
+      "questionText": "In a multi-range ammeter as the range increases:",
+      "explanation1": "The correct answer is A. In a multi-range ammeter, the shunt resistance is connected in parallel with the galvanometer to divert excess current. The shunt resistance is given by $R_s = \\frac{I_g R_g}{I - I_g}$, where $I$ is the total current (range), $I_g$ is the galvanometer full-scale current, and $R_g$ is the galvanometer resistance. As the range $I$ increases, the denominator increases, causing the shunt resistance $R_s$ to decrease. Lower shunt resistance allows more current to bypass the galvanometer, enabling measurement of higher currents.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "shunt value decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "shunt value increases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "shunt value remains the same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "faradays_law",
+        "electromagnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_011",
+      "questionText": "An ammeter measures the total current flowing through a circuit when it is connected:",
+      "explanation1": "The correct answer is A. An ammeter must be connected in series with the circuit to measure the total current flowing through it. In a series connection, the same current passes through all components, so the ammeter measures the exact current in the circuit. Ammeters have very low internal resistance to minimize voltage drop. Connecting in parallel (B, D) would create a short circuit and potentially damage the ammeter. Option C would only measure the current through that specific branch, not the total circuit current.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "in series with the circuit",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "in parallel with circuit",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "in series with any of the parallel resistances in the circuit",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "in parallel with any of the series resistances in the circuit",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "lorentz_force",
+        "proton_deflection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_012",
+      "questionText": "The path along which an isolated north-pole of a magnet moves in the magnetic field is called",
+      "explanation1": "The correct answer is B. Magnetic field lines are imaginary paths defined as the trajectory that an isolated north pole would follow if placed in a magnetic field. By convention, these lines emerge from the north pole and enter the south pole of a magnet. They provide a visual representation of both the direction and the strength of the magnetic field; the density of the lines indicates the magnitude of the magnetic induction in that region.",
+      "explanation2": "Option A is incorrect because the 'Magnetic Field' refers to the region of space where magnetic effects are felt, not the specific path of a test pole. Option C is incorrect as a 'Loop' is a specific geometry of a conductor or a path, but not the general definition of a field line. Option D is incorrect because electric lines of force represent the path of a positive test *charge* in an electric field, not a magnetic pole.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnetic Field",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnetic Field Lines",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Loop",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electric Lines of Force",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_field_lines",
+        "field_mapping",
+        "magnetic_poles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_013",
+      "questionText": "The SI units of magnetic field is:",
+      "explanation1": "The correct answer is C. The SI unit of magnetic field (magnetic flux density $B$) is the Tesla ($T$), which is equivalent to $Wb \\cdot m^{-2}$ (Weber per square meter). This represents magnetic flux per unit area. The relationship is $B = \\frac{\\Phi}{A}$, where $\\Phi$ is magnetic flux in Weber and $A$ is area in $m^2$. Option A is incorrect because Weber is the unit of magnetic flux, not field strength. Option B is incorrect as $Wb \\cdot m^{-1}$ is not a standard magnetic unit.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Wb$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$Wb \\cdot m^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$Wb \\cdot m^{-2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "tesla",
+        "weber",
+        "magnetic_field_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_014",
+      "questionText": "The SI unit of magnetic induction is:",
+      "explanation1": "The correct answer is A. The SI unit of magnetic induction (magnetic flux density $B$) is the Tesla ($T$), named after Nikola Tesla. One Tesla equals $1 N \\cdot A^{-1} \\cdot m^{-1}$ or $1 Wb \\cdot m^{-2}$. Option B is incorrect because Weber is the unit of magnetic flux ($\\Phi$), not magnetic induction. Option C is incorrect as Gauss is the CGS unit (1 Tesla = 10,000 Gauss), not the SI unit. Option D is incorrect because Ampere is the SI unit of electric current.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tesla",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Weber",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Gauss",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ampere",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electromagnetism",
+        "tesla",
+        "magnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_015",
+      "questionText": "One tesla is equal to:",
+      "explanation1": "The correct answer is A. One Tesla is derived from the magnetic force equation $F = ILB\\sin\\theta$. Rearranging for $B$: $B = \\frac{F}{IL\\sin\\theta}$. For perpendicular orientation ($\\sin\\theta = 1$), the units are $\\frac{N}{A \\cdot m} = N \\cdot m^{-1} \\cdot A^{-1}$. This represents the magnetic field strength that exerts 1 Newton of force on a 1-meter wire carrying 1 Ampere of current perpendicular to the field. Options B and C have incorrect unit arrangements that don't satisfy the dimensional analysis of the force equation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1 N \\cdot m^{-1} \\cdot A^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1 N \\cdot A^{-1} \\cdot m^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1 N \\cdot m \\cdot A^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "lorentz_force",
+        "tesla",
+        "unit_derivation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_016",
+      "questionText": "Ampere's law is analogous to:",
+      "explanation1": "The correct answer is B. Ampere's Law is the magnetostatic analog of Gauss's Law in electrostatics. Gauss's Law states $\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\epsilon_0}$, relating electric flux through a closed surface to enclosed charge. Ampere's Law states $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{enc}$, relating the line integral of magnetic field around a closed loop to enclosed current. Both provide symmetry-based methods for calculating fields in highly symmetric configurations and are fundamental source-to-field relationships in Maxwell's equations.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Faraday's law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Gauss's law",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Lenz's law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "maxwells_equations",
+        "electromagnetism",
+        "amperes_law",
+        "gausss_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_017",
+      "questionText": "When the magnetic flux changes through a loop as a coil, an induced emf is produced in it. This is called:",
+      "explanation1": "The correct answer is B. Faraday's Law of Electromagnetic Induction states that a changing magnetic flux through a conducting loop induces an electromotive force (EMF) in the conductor. Mathematically, $\\epsilon = -N\\frac{d\\Phi}{dt}$, where the induced EMF is proportional to the rate of change of magnetic flux. This principle is fundamental to generators, transformers, and inductors. Ampere's Law (A) describes how current creates magnetic fields. Lenz's Law (C) specifies the direction of induced current (given by the negative sign). Gauss's Law (D) relates to electric flux and charge.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ampere's law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Faraday's law",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Lenz's law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Gauss's law",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "faradays_law",
+        "electromagnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_018",
+      "questionText": "When a proton enters into a magnetic field perpendicularly, the proton will experience a force along the:",
+      "explanation1": "The correct answer is D. When a proton enters a magnetic field perpendicularly, it experiences a force given by $\\vec{F} = q(\\vec{v} \\times \\vec{B})$ (Lorentz force). The direction depends on the relative orientation of velocity and magnetic field vectors, determined by the right-hand rule. Without specifying the directions of $\\vec{v}$ and $\\vec{B}$, we cannot definitively say 'upward' or 'downward.' The proton will follow a circular path perpendicular to both $\\vec{v}$ and $\\vec{B}$, but the specific direction requires complete geometric information about the field and velocity orientations.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Upward direction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Downward direction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Undeflected",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "lorentz_force",
+        "proton_deflection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_019",
+      "questionText": "A device which produces a voltage difference between two terminals by changing flux through the coil is called:",
+      "explanation1": "The correct answer is D. A transformer is a static device that transfers electrical energy from one circuit to another through the principle of mutual induction. It consists of primary and secondary coils; an alternating current in the primary creates a continuously changing magnetic flux in the core. This changing flux passes through the secondary coil, inducing a voltage difference across its terminals. This process allows for the stepping up or stepping down of AC voltages.",
+      "explanation2": "Option A is incorrect as a resistance box is used to provide specific resistance values and does not involve flux change. Option B is incorrect because an electric motor converts electrical energy into mechanical work. Option C is incorrect because while a generator also uses flux change to produce voltage, it involves mechanical rotation, whereas the transformer is a stationary device specifically designed for voltage transformation through flux variation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resistance box",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electric motor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electric generator",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Transformer",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "mutual_induction",
+        "transformer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_020",
+      "questionText": "Electric force is the force which is experienced by a positive charge to produce:",
+      "explanation1": "The correct answer is B. When an electric force ($F = qE$) acts on a positive charge and causes it to move through a displacement ($d$), work is performed on the charge. This work is given by $W = \\vec{F} \\cdot \\vec{d}$. In the context of physics problems, the experience of a force is fundamentally associated with the transfer of energy or the performance of work, especially when describing the movement of charges within an electric field or between terminals.",
+      "explanation2": "Option A is incorrect because displacement is a vector quantity resulting from motion, but the *purpose* or effect of the force in this context is the energy transfer (work). Option C is incorrect because 'attraction' is a description of the force's nature, not its product. Option D is incorrect as 'Work' is the most physically significant outcome of a force acting through a distance.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Displacement",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Work",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Attraction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "work_done",
+        "electrostatics",
+        "electromagnetism",
+        "electric_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_021",
+      "questionText": "Choose the correct statement:",
+      "explanation1": "The correct answer is D. An ammeter must have a very small resistance because it is connected in series; a high resistance would reduce the total current it is trying to measure, leading to an inaccurate reading. Conversely, a voltmeter must have a very large resistance because it is connected in parallel; a low resistance would draw significant current from the circuit, thereby changing the potential difference across the component being measured.",
+      "explanation2": "Option A, B, and C are incorrect because they fail to satisfy the loading requirements of the circuit. A high-resistance ammeter would 'choke' the current, while a low-resistance voltmeter would 'load' the potential source. For ideal measurements, an ammeter should have zero resistance and a voltmeter should have infinite resistance; practical instruments aim to approach these limits.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both an ammeter and voltmeter should have small resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Both an ammeter and voltmeter should have large resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "An ammeter should have large resistance and a voltmeter should have small resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "An ammeter should have small resistance and a voltmeter should have large resistance",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "internal_resistance",
+        "ammeter",
+        "voltmeter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_022",
+      "questionText": "The torque \"T\" produced by the coil of the galvanometer is:",
+      "explanation1": "The correct answer is C. The torque on a current-carrying coil in a uniform magnetic field is $\\tau = NIAB\\cos\\theta$, where $N$ is the number of turns, $I$ is current, $A$ is coil area, $B$ is magnetic field strength, and $\\theta$ is the angle between the magnetic field and the plane of the coil. Torque is maximum when the coil plane is parallel to the field ($\\theta = 0°, \\cos\\theta = 1$) and zero when perpendicular ($\\theta = 90°, \\cos\\theta = 0$). If the angle were measured from the normal to the coil, the formula would use sine instead of cosine.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$NIBA \\cos \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$NIBA \\sin \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$NIAB \\cos \\theta$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_moment",
+        "galvanometer",
+        "torque_on_coil"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_023",
+      "questionText": "An electron is projected along the axis of a circular conductor carrying some current. Electron will experience force:",
+      "explanation1": "The correct answer is D. The magnetic field produced by a circular conductor at any point on its axis is directed strictly along the axis. If an electron is projected along this same axis, its velocity vector ($\\vec{v}$) is parallel to the magnetic field vector ($\\vec{B}$). The magnetic force is given by $F = qvB\\sin\\theta$. Since the angle $\\theta$ between the velocity and the field is $0^\\circ$ (or $180^\\circ$), $\\sin\\theta = 0$, and the resulting force is zero. The electron continues undeflected.",
+      "explanation2": "Option A, B, and C are incorrect because they suggest the presence of a force in various directions. However, the Lorentz force requires a non-zero cross product between velocity and magnetic field. When these vectors are collinear, the cross product vanishes. Therefore, no magnetic force can be exerted on the electron, regardless of the strength of the current or the velocity of the particle.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Along the axis",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Perpendicular to the axis",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "At an angle of 45° with axis",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "No force experienced",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "lorentz_force",
+        "magnetic_field_on_axis",
+        "vector_cross_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_024",
+      "questionText": "The current passing through the coil of moving coil galvanometer is directly proportional to:",
+      "explanation1": "The correct answer is D. In a moving coil galvanometer, at equilibrium: deflecting torque = restoring torque, giving $NIAB = c\\theta$. Rearranging: $I = \\frac{c}{NAB}\\theta$. This shows current $I$ is directly proportional to the angle of deflection $\\theta$. Since options A ($\\theta$) and B (Angle of deflection) represent the same physical quantity, both are correct, making D the comprehensive answer. This linear relationship ($I \\propto \\theta$) enables the galvanometer to have a uniform scale. The magnetic field (C) is constant for a given instrument and does not vary with current.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Angle of deflection",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both A and B",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "proportionality",
+        "electromagnetism",
+        "galvanometer",
+        "current_deflection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_025",
+      "questionText": "In order to convert galvanometer into voltmeter, a resistor is connected in series with the galvanometer:",
+      "explanation1": "The correct answer is D. To convert a galvanometer into a voltmeter, a very high resistance ($R_h$) must be connected in series with the galvanometer coil. This high resistance serves two purposes: first, it limits the current through the sensitive galvanometer to its full-scale deflection value ($I_g$); second, it ensures that the instrument has a very high input impedance, preventing it from drawing significant current from the circuit under test. The value is calculated as $R_h = \\frac{V}{I_g} - R_g$.",
+      "explanation2": "Option A is incorrect because a low resistance connected in series would not provide enough protection or impedance, potentially burning out the coil. Option B is incorrect as capacitors do not allow DC current to flow, making them unsuitable for standard voltage measurements. Option C is incorrect because semiconductors do not have the stable, high resistance required for this linear conversion. Series high resistance is the fundamental requirement for voltmeter design.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low resistor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Capacitor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Semi conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A very high resistor",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "series_resistance",
+        "galvanometer",
+        "voltmeter_conversion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_026",
+      "questionText": "In case of a suspended coil galvanometer the restoring torque is:",
+      "explanation1": "The correct answer is B. In a suspended coil galvanometer, the restoring torque is provided by the torsion of the suspension fiber. According to Hooke's Law for torsion, the restoring torque $\\tau_r = c\\theta$, where $c$ is the torsion constant (torque per unit twist) of the fiber and $\\theta$ is the angle of twist. This restoring torque opposes the electromagnetic deflecting torque ($NIAB$) and brings the coil to equilibrium. Options A and C incorrectly represent the deflecting torque, not the restoring torque. The linear relationship $\\tau_r \\propto \\theta$ ensures the galvanometer has a linear scale.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$BAN$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$c\\theta$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$NIAB$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "galvanometer",
+        "restoring_torque",
+        "torsion_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_027",
+      "questionText": "The resistance of voltmeter must have very high resistance because:",
+      "explanation1": "The correct answer is C. A voltmeter is connected in parallel with the component whose potential difference is to be measured. If the voltmeter had low resistance, it would draw a significant portion of the circuit current, thereby reducing the potential difference it is trying to measure (the 'loading effect'). By having a very high resistance, the voltmeter ensures that it draws negligible current, preserving the original circuit conditions and thus providing an accurate measurement of the true potential difference.",
+      "explanation2": "Option A and B are partially correct descriptions of the behavior (it doesn't draw much current), but they are not the primary reason for the design. The *goal* of drawing little current is to ensure the 'accuracy' of the reading, which is choice C. Accuracy in measurement is paramount, and high resistance is the technical means by which a voltmeter avoids disturbing the circuit's existing state.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "It does not draw any current",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "It draws very little current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "It is very accurate",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "voltmeter",
+        "measurement_accuracy",
+        "loading_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_028",
+      "questionText": "According to Ampere Circuital law, the sum of the quantities B.ΔL for all path elements into which the complete loop has been divided is:",
+      "explanation1": "According to Ampere's Circuital Law, the line integral of the magnetic field $\\mathbf{B}$ around any closed loop is equal to $\\mu_0$ times the total current $I$ passing through the surface enclosed by the loop. Mathematically, this is expressed as $\\sum \\mathbf{B} \\cdot \\Delta \\mathbf{L} = \\mu_0 I$. This law is fundamental in calculating magnetic fields for highly symmetric current distributions, similar to how Gauss's Law is used in electrostatics.",
+      "explanation2": "Option B is incorrect because $\\epsilon_0$ is the permittivity of free space used in electrostatics, not magnetostatics. Option C is incorrect as the ratio $B/\\mu_0$ relates to the magnetic field intensity $H$, not the summation of $B \\cdot \\Delta L$. The provided key 'D' is erroneous as option A accurately represents the mathematical statement of the law.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "μ_0 I",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ε_0 I",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "B/μ_0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_field",
+        "amperes_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_029",
+      "questionText": "Velocity (V), Magnetic force (F), and magnetic field (B) are:",
+      "explanation1": "The magnetic force exerted on a moving charge is given by the Lorentz force equation $\\mathbf{F} = q(\\mathbf{v} \\times \\mathbf{B})$. By the properties of the vector cross product, the resulting force vector $\\mathbf{F}$ must be perpendicular to both the velocity vector $\\mathbf{v}$ and the magnetic field vector $\\mathbf{B}$. Therefore, $\\mathbf{F} \\perp \\mathbf{B}$ is a universal requirement of this interaction.",
+      "explanation2": "Option A is only true in the specific case where the charge is projected perpendicularly to the field; it is not a general rule for all three vectors. Option B is physically impossible as the cross product cannot yield a parallel vector. Option C is incorrect because the velocity and field can exist at any angle $\\theta$, provided it is not zero or 180 degrees for a force to exist.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "mutually perpendicular",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parallel",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "V and B are perpendicular",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "F and B are Perpendicular",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "magnetic_force",
+        "lorentz_force",
+        "vector_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_030",
+      "questionText": "Magnetic flux passing normally through a unit area is called:",
+      "explanation1": "Magnetic flux $\\Phi$ is defined as the total number of magnetic field lines passing through a given area. When we consider this flux passing normally (perpendicularly) through a unit area, we are calculating the flux density, which is also known as the magnetic field intensity or magnetic induction $\\mathbf{B}$. Mathematically, $B = \\frac{\\Phi}{A}$ when the field is uniform and normal to the surface.",
+      "explanation2": "Option A is incorrect because magnetization refers to the density of permanent or induced magnetic dipole moments in a magnetic material. Options B and D are incorrect as they describe geometric shapes (trajectories) that a particle might follow in a field, rather than a physical quantity related to flux per unit area.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnetization",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Magnetic field intensity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Helix",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "magnetic_induction",
+        "flux_density"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_031",
+      "questionText": "When a charged particle is projected perpendicularly in a magnetic field, its trajectory is:",
+      "explanation1": "When a charged particle enters a uniform magnetic field perpendicularly ($\\theta = 90^\\circ$), the magnetic force $F = qvB$ acts as a centripetal force. Since this force is always perpendicular to the velocity, it changes only the direction of motion and not the speed. This constant-magnitude force directed toward a central point results in a uniform circular trajectory.",
+      "explanation2": "Option B is incorrect because a parabolic trajectory occurs when a particle enters a uniform electric field perpendicularly, where the force is constant in direction. Option D is incorrect as a helical path occurs only when the particle enters the field at an angle other than $0^\\circ, 90^\\circ, \\text{ or } 180^\\circ$. Option A describes the path of a point on a rolling wheel, which is unrelated here.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cycloid",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Circular",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Helix",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "magnetic_field",
+        "charged_particle_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_032",
+      "questionText": "When a charged particle q is moving with velocity v in region where there is an electric field E and magnetic field B, the total force F is given as:",
+      "explanation1": "The total Lorentz force experienced by a charge $q$ moving through a region containing both an electric field $\\mathbf{E}$ and a magnetic field $\\mathbf{B}$ is the vector sum of the electric force and the magnetic force. The electric force is $q\\mathbf{E}$ and the magnetic force is $q(\\mathbf{v} \\times \\mathbf{B})$. Thus, the complete expression is $\\mathbf{F} = q\\mathbf{E} + q(\\mathbf{v} \\times \\mathbf{B})$.",
+      "explanation2": "Option B is incorrect as it lacks the charge $q$ and the velocity component, representing a simple addition of field magnitudes which is physically meaningless. Option C represents only the magnetic component of the force. Option D is incorrect because the magnetic force depends on the velocity of the charge, which is omitted in that expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "F = qE + q(v x B)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "F = E + B",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "F = qvB",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "F = qE + qB",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "magnetic_field",
+        "lorentz_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_033",
+      "questionText": "Working of a galvanometer depends on:",
+      "explanation1": "A moving coil galvanometer operates on the principle that a current-carrying loop placed in a magnetic field experiences a magnetic torque. This torque is given by $\\tau = NIAB \\cos \\alpha$, where $\\alpha$ is the angle between the plane of the coil and the magnetic field. In a radial field, this simplifies to $\\tau = NIAB$, causing the coil to rotate against a restoring spring until equilibrium is reached.",
+      "explanation2": "Option A is incomplete; while force is exerted on the individual segments of the wire, it is the net torque (turning effect) that causes the rotational deflection measured by the instrument. Option C is incorrect as induced emf refers to Faraday's law of induction, which describes the generation of current, whereas a galvanometer is used to detect existing current.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Force exerted on a coil",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Torque on a coil",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Induced emf",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "current_measurement",
+        "galvanometer",
+        "magnetic_torque"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_034",
+      "questionText": "The direction of Lorentz force depends on the sign of charge:",
+      "explanation1": "The Lorentz force is defined as $\\mathbf{F} = q(\\mathbf{v} \\times \\mathbf{B})$. The direction of this force is determined by the cross product $\\mathbf{v} \\times \\mathbf{B}$ and is ultimately sensitive to the sign of the charge $q$. If a positive charge experiences a force in one direction, a negative charge moving in the same direction through the same field will experience a force in the exactly opposite direction. Thus, the direction depends on the sign of the charge.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No change",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both positive and negative",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_direction",
+        "lorentz_force",
+        "charge_sign"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_035",
+      "questionText": "DMM is:",
+      "explanation1": "A Digital Multimeter (DMM) is an electronic measuring instrument that combines several measurement functions in one unit. It is essentially the digital version of the analog AVO meter (Ampere-Voltmeter-Ohmmeter). It uses an analog-to-digital converter to provide a numerical display, which reduces human error associated with reading analog scales and parallax.",
+      "explanation2": "Option A is incorrect because a CRO (Cathode Ray Oscilloscope) is used to visualize waveforms and signal variations over time, which is fundamentally different from a static numerical readout of a DMM. Options C and D are incorrect because they only specify a single function (Ohm meter or Ammeter), whereas a DMM is multi-functional by definition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Like CRO",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Digital version of AVO meter",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Digital version of Ohm meter",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Digital version of Ammeter",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "measuring_instruments",
+        "digital_multimeter",
+        "avo_meter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_036",
+      "questionText": "A digital multimeter is preferred over ordinary AVO meter because:",
+      "explanation1": "Digital multimeters are preferred in modern laboratories because they provide high input impedance and a direct numerical readout. This eliminates 'reading errors' such as parallax error or the difficulty of interpolating between scale divisions on an analog meter. Furthermore, they often include auto-ranging and polarity detection, making them more user-friendly and accurate for precise electronics work.",
+      "explanation2": "Option A is the opposite of the truth, as DMMs are designed specifically to reduce errors. Option C is incorrect because DMMs require a battery to power their internal electronic circuitry, LCD display, and analog-to-digital converters. Option D is irrelevant given that B is a well-established advantage of digital instrumentation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "No error free reading",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Error free reading",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "No battery is used",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "instrumentation",
+        "digital_multimeter",
+        "measurement_error"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_037",
+      "questionText": "The SI unit of magnetic induction is:",
+      "explanation1": "The SI unit of magnetic induction (also called magnetic flux density) $\\mathbf{B}$ is the Tesla (T). One Tesla is defined as the magnetic field that exerts a force of 1 Newton on a 1-meter wire carrying a current of 1 Ampere placed perpendicular to the field ($1 T = 1 N \\cdot A^{-1} \\cdot m^{-1}$). It is also equivalent to 1 Weber per square meter ($Wb/m^2$).",
+      "explanation2": "Option A is incorrect because the Weber ($Wb$) is the SI unit of magnetic flux, not induction. Option B ($Wb/m^2$) is technically equivalent to a Tesla, but Tesla is the specific named SI unit usually sought in this context. Option D is incorrect because the Gauss is a CGS unit, where $1 Tesla = 10,000 Gauss$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Weber",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Weber m^-2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Tesla",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Gauss",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "tesla",
+        "magnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_038",
+      "questionText": "If a diamagnetic substance is brought near north or south pole of a bar magnet it is:",
+      "explanation1": "Diamagnetism is a property of materials that creates an induced magnetic field in a direction opposite to an externally applied magnetic field. This results in a weak repulsive force. Unlike ferromagnets which are strongly attracted, a diamagnetic substance will be repelled by both the North and South poles of a magnet, as the induced dipoles always oppose the local field gradient.",
+      "explanation2": "Option A is incorrect as attraction is a characteristic of paramagnetic and ferromagnetic materials. Options C and D are incorrect because they suggest a pole-dependent behavior (attraction to one, repulsion to the other), which describes a permanent magnet or a magnetic dipole, not the bulk property of a diamagnetic material.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Attracted by the poles",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Repelled by the poles",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Repelled by north pole and attracted by south pole",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Attracted by north pole and repelled by south pole",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_properties",
+        "diamagnetism",
+        "magnetism_in_matter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_039",
+      "questionText": "A moving charge will gain energy due to the application of:",
+      "explanation1": "A moving charge gains kinetic energy only when work is done on it. The magnetic force $\\mathbf{F}_m = q(\\mathbf{v} \\times \\mathbf{B})$ is always perpendicular to the velocity $\\mathbf{v}$, meaning the work done by the magnetic field is always zero ($W = \\int \\mathbf{F} \\cdot d\\mathbf{s} = 0$). In contrast, an electric field exerts a force $\\mathbf{F}_e = q\\mathbf{E}$ that can be parallel to motion, thus doing work and changing the particle's energy.",
+      "explanation2": "Option B is incorrect because a magnetic field can only change the direction of a charge's velocity, not its magnitude (speed); hence, it cannot change kinetic energy. Option C is incorrect for the same reason—only the electric field component contributes to energy gain. The provided key 'B' is a common misconception in introductory texts.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric field",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both of these",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "work_energy_theorem",
+        "electric_field",
+        "magnetic_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_040",
+      "questionText": "The incorrect statement regarding the lines of force of the magnetic field B is:",
+      "explanation1": "Magnetic field lines are continuous loops. By convention, they are directed from the North pole to the South pole outside the magnet. However, to form a complete closed curve, they must travel from the South pole to the North pole inside the material of the magnet. Statement C is incorrect because it claims the internal direction is North to South.",
+      "explanation2": "Option A is a correct definition of magnetic intensity ($B$). Option B is a correct statement describing the non-existence of magnetic monopoles (Gauss's Law for Magnetism). Option D is a correct principle of field theory; field lines represent the unique direction of the net field at any point, so they can never intersect.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnetic intensity is a measure of lines of force passing through unit area held normal to it",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnetic lines of force form a close curve",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Inside a magnet, its magnetic lines of force move from north pole of a magnet towards its south pole.",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Due to a magnet magnetic lines of force never cut each other.",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_field_lines",
+        "properties_of_magnetism",
+        "magnet_internals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_041",
+      "questionText": "If in a moving coil galvanometer a current I produces a deflection θ, then:",
+      "explanation1": "In a standard moving coil galvanometer, a radial magnetic field is employed to ensure that the plane of the coil is always parallel to the magnetic field lines. This makes the magnetic torque $\\tau_m = NIAB$ independent of the angle. When balanced by the restoring torque of the spring $\\tau_s = c\\theta$, we get $I = (\\frac{c}{NAB})\\theta$. Thus, current is directly proportional to the deflection angle ($I \\propto \\theta$).",
+      "explanation2": "Option B is incorrect as it would imply a non-linear scale which is not found in standard galvanometers. Option C is incorrect; square root dependence is characteristic of certain types of hot-wire instruments or moving-iron meters, not moving-coil ones. Option D is incorrect as it suggests current decreases as deflection increases, which is physically illogical.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "I ∝ θ",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "I ∝ θ^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "I ∝ √θ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "I ∝ 1/√θ",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "galvanometer",
+        "torque_balance",
+        "linear_scale"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_042",
+      "questionText": "The sensitivity of galvanometer depends on:",
+      "explanation1": "The current sensitivity of a galvanometer is defined as the deflection per unit current, given by $S = \\frac{\\theta}{I} = \\frac{NAB}{c}$. It depends on the number of turns $N$, the area of the coil $A$, the magnetic flux density $B$, and the torsional constant of the suspension wire $c$. Since none of these primary factors are listed in the other options, 'None of these' is the correct choice.",
+      "explanation2": "Option A is incorrect because the internal permanent magnetic field $B$ is much stronger than Earth's field, making the latter negligible. Option B is incorrect as the angle of deflection is the result of sensitivity, not a factor that determines it. Option C is incorrect because moment of inertia affects the oscillation period and damping, not the static sensitivity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Earth's magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Angle of deflection",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Moment of inertia of coil",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "galvanometer_sensitivity",
+        "torsional_constant",
+        "magnetic_design"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_043",
+      "questionText": "A charge of 1 C is moving in a magnetic field of 0.5 tesla with velocity of 10 m/s. Force experienced is:",
+      "explanation1": "Applying the magnetic force formula $F = qvB \\sin \\theta$, we substitute the given values: $q = 1 C$, $v = 10 m/s$, and $B = 0.5 T$. Assuming the standard maximum force case where the charge moves perpendicularly to the field ($\\sin 90^\\circ = 1$), the force is $F = (1)(10)(0.5)(1) = 5 N$. This represents the force exerted by the field on the moving charge.",
+      "explanation2": "Option B is incorrect; it would require a magnetic field of $1.0 T$ or a charge of $2 C$. Option C is incorrect as it likely results from a decimal error in calculation. Option D is only correct if the charge moves parallel to the magnetic field, which is not stated and typically not the intended case in such problems.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 N",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10 N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.5 N",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0 N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "lorentz_force",
+        "magnetic_force_calculation",
+        "physics_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_044",
+      "questionText": "A current carrying coil when freely suspended will align itself:",
+      "explanation1": "A current-carrying coil creates its own magnetic field and behaves like a magnetic dipole (a bar magnet). When freely suspended, it will interact with the Earth's magnetic field. It will rotate until its internal magnetic moment vector aligns with the external field lines of the Earth. Consequently, the coil will align itself parallel to the magnetic meridian (North-South direction).",
+      "explanation2": "Option B is incorrect because the stable equilibrium position for a dipole in a field is parallel alignment, not perpendicular. Option C is incorrect as there is no physical basis for a $45^\\circ$ alignment in a uniform field. Option D is incorrect because the suspension allows the coil to find its minimum energy state, which is a unique orientation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parallel to the magnetic meridian",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Perpendicular to the magnetic meridian",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "At an angle of 45° to the magnetic meridian",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Any of the above positions",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium",
+        "magnetic_dipole",
+        "earths_magnetic_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_045",
+      "questionText": "Identify the paramagnetic substance:",
+      "explanation1": "Paramagnetic substances are those that are weakly attracted by a magnetic field due to the presence of unpaired electrons. Aluminium is a classic example of a paramagnetic material. When placed in a magnetic field, it develops a weak internal magnetization in the same direction as the external field, but this effect disappears once the field is removed.",
+      "explanation2": "Options A and C (Iron and Nickel) are incorrect because they are ferromagnetic, exhibiting strong and permanent magnetic alignment. Option D (Hydrogen) is typically classified as diamagnetic in its molecular form. The provided key 'C' is incorrect as Nickel's magnetic response is orders of magnitude stronger than paramagnetism.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Iron",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Aluminium",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Nickel",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hydrogen",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "paramagnetism",
+        "ferromagnetism",
+        "magnetic_materials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_046",
+      "questionText": "If an ammeter is to be used in place of a voltmeter, then we must connect with the ammeter:",
+      "explanation1": "An ammeter is designed to have very low resistance to avoid affecting the circuit it measures. A voltmeter, however, must have very high resistance to minimize current draw from the circuit. To convert an ammeter into a voltmeter, we must connect a high resistance (known as a multiplier) in series. This ensures that the total resistance is high enough to handle the voltage drop without damaging the meter.",
+      "explanation2": "Option A and B are incorrect because parallel connections always result in a total resistance lower than the smallest individual resistor, which would make the device a shunt (extending ammeter range), not a voltmeter. Option D is incorrect as low resistance in series would not provide the necessary voltage protection for the galvanometer movement.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low resistance in parallel",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "High resistance in parallel",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "High resistance in series",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Low resistance in series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "voltmeter",
+        "meter_conversion",
+        "multiplier_resistance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_047",
+      "questionText": "If an electron and a proton having same momenta enter perpendicular to a magnetic field, then:",
+      "explanation1": "The radius of the curved path for a charge in a magnetic field is given by $r = \\frac{mv}{qB} = \\frac{p}{qB}$, where $p$ is the momentum. Since both the electron and proton are given to have the same momentum $p$, and they both carry the same magnitude of elementary charge $e$, and they enter the same field $B$, their radii $r$ must be identical. Thus, their paths will have the same curvature.",
+      "explanation2": "Option B is incorrect because charged particles always experience a force when moving perpendicularly to a magnetic field. Options C and D are incorrect as they ignore the fact that momentum is the product of mass and velocity; while the electron is faster, its lower mass compensates exactly to keep the momentum-dependent radius the same as the proton's.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Curved path of electron and proton will be same (ignoring the sense of revolution)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "They will move un-deflected",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Curved path of electron is more curved than that of the proton",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Path of proton is more curved",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "momentum",
+        "charged_particle_motion",
+        "cyclotron_radius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_048",
+      "questionText": "The Weber ampere per metre is equal to:",
+      "explanation1": "We can derive the unit by breaking it down into base units. A Weber ($Wb$) is a Tesla-meter squared ($T \\cdot m^2$). Since $B = F / (I \\cdot L)$, $T = N / (A \\cdot m)$. Thus, $Wb = (N / (A \\cdot m)) \\cdot m^2 = (N \\cdot m) / A$. Multiplying this by Ampere per meter ($A / m$), we get $((N \\cdot m) / A) \\cdot (A / m) = N$. Therefore, the resulting unit is the Newton.",
+      "explanation2": "Option A (Joule) is incorrect as it is $N \\cdot m$. Option B (Henry) is $Wb/A$. Option D (Watt) is incorrect because it represents power ($J/s$ or $V \\cdot A$). The unit analysis clearly simplifies to a unit of force, which is the Newton. The provided key 'D' is a result of incorrect dimensional analysis.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Joule",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Henry",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Newton",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Watt",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "weber",
+        "magnetic_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_049",
+      "questionText": "When a charged particle enters in a uniform magnetic field, its kinetic energy:",
+      "explanation1": "The magnetic force is a 'deflecting force' rather than an 'accelerating force' in terms of energy. Because the force $\\mathbf{F} = q(\\mathbf{v} \\times \\mathbf{B})$ is always perpendicular to the velocity $\\mathbf{v}$, the work done on the particle is zero ($W = \\Delta K = 0$). Consequently, the speed and kinetic energy of the charged particle remain constant while it moves through a uniform magnetic field.",
+      "explanation2": "Option B is incorrect because an increase in kinetic energy requires work to be done by a force component parallel to motion, which is impossible for a magnetic force. Option C is incorrect for the same reason—no energy is removed. The provided key 'B' is physically incorrect as it violates the work-energy theorem for magnetic forces.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remains constant",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Becomes zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "work_done",
+        "magnetic_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_050",
+      "questionText": "If the current is doubled, the deflection is also doubled in:",
+      "explanation1": "In a moving coil galvanometer, the use of a radial magnetic field and a cylindrical soft iron core ensures that the torque is always $\\tau = NIAB$. This torque is balanced by the linear restoring torque of the spring $\\tau = c\\theta$. This leads to the relationship $I = (\\frac{c}{NAB})\\theta$, meaning $I \\propto \\theta$. Thus, doubling the current results in exactly double the deflection.",
+      "explanation2": "Option A is incorrect because a tangent galvanometer follows the relation $I = K \\tan \\theta$. Because the tangent function is non-linear, doubling the current does not double the angle (except for very small values of $\\theta$). Option C is incorrect because it includes the tangent galvanometer, which does not satisfy the linear proportionality required by the question.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A tangent galvanometer",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A moving coil galvanometer",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both (A) and (B)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "galvanometer",
+        "tangent_law",
+        "linearity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_13_051",
+      "questionText": "Which of the following statements is incorrect about hysteresis?",
+      "explanation1": "Hysteresis refers to the lagging of magnetization behind the magnetizing field in ferromagnetic materials. The area enclosed by the hysteresis loop represents the energy lost as heat per unit volume during one complete cycle of magnetization. This is known as hysteresis loss. Therefore, claiming the area is independent of thermal energy development is factually incorrect.",
+      "explanation2": "Option A is correct; hysteresis is a defining characteristic of ferromagnets. Option B is a correct statement of the physical meaning of the loop area. Option D is correct because the specific shape (e.g., 'fat' vs 'thin' loops) identifies whether a material is a soft or hard magnetic material, such as soft iron versus steel.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "This effect is common to all ferromagnetic substances",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The hysteresis loop area is proportional to the thermal energy developed per unit volume of the material",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The hysteresis loop area is independent of the thermal energy developed per unit volume of the material",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The shape of the hysteresis loop is characteristic of the material",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ferromagnetism",
+        "energy_loss",
+        "hysteresis"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:42:15.523Z",
+    "totalQuestions": 51
+  }
+}

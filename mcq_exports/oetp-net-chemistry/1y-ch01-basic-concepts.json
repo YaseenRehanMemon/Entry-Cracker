@@ -1,0 +1,782 @@
+{
+  "name": "Basic Concepts",
+  "slug": "1y-ch01-basic-concepts",
+  "sortOrder": 1,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_CHEM_1_001",
+      "questionText": "To find the number of molecules in a given compound which of the following is employed?",
+      "explanation1": "The correct answer is D because the number of molecules in a given compound is determined using the mole concept and Avogadro's constant ($N_A = 6.022 \times 10^{23}$ molecules/mol). By calculating the number of moles ($n = \text{mass} / \text{molar mass}$) and multiplying by $N_A$, the total count of molecules is obtained. None of the techniques listed in options A, B, or C are used for this quantitative determination.",
+      "explanation2": "Option A is incorrect as chromatography is a technique for separating mixtures based on differential distribution between phases. Option B, Le-Chatelier's principle, describes the response of a system at equilibrium to external stresses. Option C refers to the equilibrium constant $K_c$, which relates concentrations of reactants and products at equilibrium. None of these provide a mechanism for counting individual molecules.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chromatography",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Le-Chatelier's principle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$K_c$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "mole_concept",
+        "avogadros_number"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_002",
+      "questionText": "What is the percentage by mass of Nitrogen in $NH_4(NO_3)$?",
+      "explanation1": "The correct answer is C because the percentage by mass of an element is calculated as the ratio of the total mass of that element in one mole of the compound to the molar mass of the compound. For $NH_4NO_3$, the molar mass is $14 \times 2 + 1 \times 4 + 16 \times 3 = 80$ g/mol. Since there are two nitrogen atoms, the total mass of nitrogen is 28 g. Applying the formula $(28/80) \times 100$, we obtain 35%.",
+      "explanation2": "Options A, B, and D are incorrect as they result from mathematical errors or incorrect molar mass calculations. For instance, assuming only one nitrogen atom would give $14/80 = 17.5\\%$. Calculating based on $NO_3$ alone or misidentifying the chemical formula would yield different ratios. The value 35% is the unique result derived from the correct stoichiometric composition of ammonium nitrate.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "40%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "50%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "35%",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "30%",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "molar_mass",
+        "percentage_composition",
+        "nitrogen_compounds"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_003",
+      "questionText": "Mass spectrometer can be used to find:",
+      "explanation1": "The correct answer is D because a mass spectrometer operates by ionizing atoms or molecules and then accelerating them through magnetic and electric fields. The deflection of these ions depends specifically on their charge-to-mass ($m/z$) ratio. By measuring the degree of deflection, the instrument identifies the relative abundance and exact mass of isotopes present in the sample.",
+      "explanation2": "Options A and B are incorrect because the instrument does not measure mass directly as a weight; it measures the behavior of moving charges. Option C is incorrect because a mass spectrometer cannot analyze neutral atoms; they must be converted into ions (usually cations) via electron impact or other ionization methods before they can be manipulated and detected by electromagnetic fields.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mass of atom",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mass of ion",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Charge to mass ratio of atom",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Charge to mass ratio of ion",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "isotopes",
+        "mass_spectrometry",
+        "analytical_chemistry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_004",
+      "questionText": "4 gram atoms of carbon has a mass of:",
+      "explanation1": "The correct answer is C because \"gram atom\" is a traditional term used to represent one mole of an element. Therefore, 4 gram atoms of carbon is equivalent to 4 moles of carbon atoms. Since the atomic mass of carbon is 12 g/mol, the total mass is calculated as $4 \text{ moles} \times 12 \text{ g/mol} = 48$ grams.",
+      "explanation2": "Option A represents the mass of only 1 gram atom (1 mole) of carbon. Option B corresponds to 2 gram atoms. Option D is incorrect as it does not relate to any simple multiple of carbon's atomic mass. The term \"gram atom\" must not be confused with the mass of a single atom, which would be an extremely small value in the order of $10^{-23}$ grams.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "12",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "24",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "48",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "56",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "mole_concept",
+        "gram_atom"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_005",
+      "questionText": "0.5 mole of $SO_2$ contains _____ gram of oxygen?",
+      "explanation1": "The correct answer is C because each molecule of $SO_2$ contains two oxygen atoms. Consequently, one mole of $SO_2$ contains two moles of oxygen atoms. In 0.5 mole of $SO_2$, there is $0.5 \times 2 = 1.0$ mole of oxygen atoms. Since the mass of one mole of oxygen atoms is 16 grams, the final mass is exactly 16 grams.",
+      "explanation2": "Option A is incorrect because it represents the mass of oxygen in a full mole of $SO_2$. Option B is incorrect as it does not align with any stoichiometric ratio of sulfur or oxygen in the compound. Using the molecular mass of $O_2$ (32 g/mol) instead of the atomic mass for 1 mole of atoms would also lead to an incorrect conclusion regarding the gram count.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "32",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "12",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "16",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "mole_concept",
+        "chemical_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_006",
+      "questionText": "In combustion analysis method $CO_2$ is absorbed by?",
+      "explanation1": "The correct answer is B because in combustion analysis, the gaseous products are passed through specific absorbers. A 50% solution of Potassium Hydroxide (KOH) is standardly employed to absorb carbon dioxide ($CO_2$) by forming potassium carbonate. This allows the mass of $CO_2$ produced to be determined by the increase in the weight of the KOH absorption tube.",
+      "explanation2": "Option A, $Mg(OH)_2$, is not typically used in this quantitative method due to lower efficiency and solubility compared to KOH. Option C, $Mg(ClO_4)_2$, is incorrect because it is specifically used as a desiccant to absorb water vapor ($H_2O$) produced during the combustion of the organic sample. Option D is incorrect as KOH is a well-established reagent for this purpose.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Mg(OH)_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "KOH",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$Mg(ClO_4)_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_chemistry",
+        "combustion_analysis",
+        "empirical_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_007",
+      "questionText": "1 amu is?",
+      "explanation1": "The correct answer is A because the atomic mass unit (amu) is defined as one-twelfth of the mass of a Carbon-12 atom. Experimentally, 1 amu is equivalent to approximately $1.6605 \times 10^{-24}$ grams. Converting this value to kilograms by dividing by 1000 yields $1.66 \times 10^{-27}$ kg, which is the standard conversion factor used in stoichiometry and nuclear physics calculations.",
+      "explanation2": "Option B is incorrect as it confuses the value with the elementary charge of an electron or proton ($1.602 \times 10^{-19}$ C). Option C is incorrect because the exponent $-31$ refers to the order of magnitude for the mass of an electron in kilograms ($9.1 \times 10^{-31}$ kg). Precision in powers of ten is critical in these fundamental unit measurements.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.66 \\times 10^{-27}$ kg",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1.602 \\times 10^{-27}$ kg",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1.66 \\times 10^{-31}$ kg",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_mass_unit",
+        "physical_constants",
+        "mass_conversion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_008",
+      "questionText": "Mass of a neutron in amu is?",
+      "explanation1": "The correct answer is A because the mass of a neutron is slightly greater than that of a proton. The precise mass of a neutron is approximately 1.008665 amu. Among the given options, 1.008386 is the closest representation of this value. This minute difference from the mass of a proton is significant in calculating nuclear binding energies and mass defects.",
+      "explanation2": "Option B is incorrect because 1.007376 amu refers to the mass of a proton. Option C is incorrect because 0.000548 amu is the approximate mass of an electron, which is nearly 1836 times lighter than a nucleon. Option D is incorrect because a specific, accurate value for the neutron mass exists within the provided options that students are expected to recognize.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.008386",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1.007376",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.0005",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_mass_unit",
+        "subatomic_particles",
+        "neutron_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_009",
+      "questionText": "Mass spectrometer is used to determine which of the following quantity?",
+      "explanation1": "The correct answer is A because the fundamental purpose of mass spectrometry is to determine the exact isotopic masses and their relative abundances. By measuring the mass-to-charge ratio of ionized particles, the instrument allows for the calculation of the average atomic mass of an element. It is the primary tool for investigating isotopic composition and molecular structure.",
+      "explanation2": "Option B is incorrect because the atomic number (number of protons) is determined by X-ray spectroscopy (Moseley's Law) or chemical identity, not directly by mass-to-charge deflection. Since the mass spectrometer identifies isotopes of the same element, it distinguishes between atoms with the same atomic number but different masses. Consequently, options C and D are also incorrect.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atomic masses",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Atomic number",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "isotopes",
+        "mass_spectrometry",
+        "atomic_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_010",
+      "questionText": "Chemical properties of an atom depends upon number of",
+      "explanation1": "The correct answer is A because the chemical behavior of an atom is dictated by its electronic configuration, specifically the number and arrangement of electrons in the outermost shell. Chemical reactions involve the gain, loss, or sharing of these valence electrons to achieve stability. Therefore, atoms with the same number of valence electrons exhibit similar chemical properties.",
+      "explanation2": "Option B is incorrect as neutrons primarily affect the stability and mass of the nucleus (isotopes) but do not participate in chemical bonding. Option C is incorrect; while protons define the element's identity, it is the electrons that mediate interactions between atoms. Option D is incorrect as nucleons (protons and neutrons) determine physical and nuclear properties rather than chemical reactivity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electrons",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Neutrons",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Protons",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Nucleons",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "chemical_properties",
+        "valence_electrons"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_011",
+      "questionText": "One mole of Oxygen has _______ number of atoms as compared to one mole of Nitrogen.",
+      "explanation1": "The correct answer is A because both oxygen ($O_2$) and nitrogen ($N_2$) are diatomic molecules under standard conditions. One mole of any diatomic gas contains $N_A$ molecules and thus $2 \times N_A$ atoms. Since both samples consist of one mole of diatomic molecules, the total number of atoms in each is identical, following the principle that equal moles of similar molecular structures contain equal numbers of atoms.",
+      "explanation2": "Option B, C, and D are incorrect because they suggest a disparity in the atom count that does not exist for these diatomic species. If one compares one mole of atomic oxygen to one mole of atomic nitrogen, the count remains equal ($N_A$). There is no stoichiometric basis to conclude that oxygen contains half or double the number of atoms compared to nitrogen when molar quantities are equal.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equal",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Half",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Double",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Quarter",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mole_concept",
+        "avogadros_number",
+        "diatomic_molecules"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_012",
+      "questionText": "In mass spectrometry, ionization occurs in _______ form.",
+      "explanation1": "The correct answer is C because for ionization to occur in a mass spectrometer, the sample must be in the gas phase. Solid or liquid samples must be vaporized before being subjected to an electron beam. In the ionization chamber, high-energy electrons collide with these vapor molecules, knocking off electrons to produce positive ions that can then be accelerated and deflected.",
+      "explanation2": "Option A and B are incorrect because solids and liquids cannot be effectively ionized or accelerated through the vacuum of the spectrometer without first being converted to individual gaseous particles. Option D is incorrect because ionization is the critical first step in mass spectrometry; without the creation of ions, the electromagnetic fields would have no effect on the sample particles.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Solid",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Liquid",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Vapor",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "No ionization occurs during the process",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_spectrometry",
+        "ionization",
+        "vapor_state"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_013",
+      "questionText": "Physical and chemical properties of an element depend upon",
+      "explanation1": "The correct answer is C because physical properties, such as density and boiling points, often exhibit trends that correlate with the atomic mass and size of an element. Conversely, chemical properties are a direct function of the atomic number, as the number of protons determines the electronic structure and valence shell configuration, which in turn governs chemical reactivity and bonding behavior.",
+      "explanation2": "Option A and B are incorrect because they provide an incomplete view; an element's nature is defined by both its mass and its electronic structure. Option D is incorrect because it reverses the relationship, incorrectly attributing physical properties to the atomic number and chemical properties to the atomic mass. The \"respectively\" qualifier requires the correct pairing of property and causative factor.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atomic mass only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Atomic number only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Atomic mass and atomic number respectively",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Atomic number and atomic mass respectively",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chemical_properties",
+        "physical_properties",
+        "periodic_trends"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_014",
+      "questionText": "Which one of the following has no isotope?",
+      "explanation1": "The correct answer is D because all the elements listed in the options possess isotopes. Hydrogen has three ($^1H$, $^2H$, $^3H$), Helium has two stable isotopes ($^3He$, $^4He$), and Nitrogen has two ($^{14}N$, $^{15}N$). While some elements in the periodic table are monoisotopic (like Fluorine or Sodium), none of them are present in the provided list.",
+      "explanation2": "Option A is incorrect as Hydrogen's isotopes (deuterium and tritium) are well-known in chemistry. Option B is incorrect because Helium-3 and Helium-4 are both naturally occurring stable isotopes. Option C is incorrect since Nitrogen-15 is commonly used in isotopic labeling experiments. Since all listed elements have at least two isotopes, the only logically sound choice is \"None of these.\"",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hydrogen",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Helium",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Nitrogen",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "isotopes",
+        "atomic_structure",
+        "monoisotopic_elements"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_015",
+      "questionText": "Molecular formula = n (Empirical formula). What does \"n\" represents in this formula?",
+      "explanation1": "The correct answer is B because \"n\" represents a simple whole number or integer that relates the empirical formula to the molecular formula. It is calculated by dividing the molar mass of the compound by the empirical formula mass. Multiplying the subscripts in the empirical formula by this integer $n$ yields the actual number of atoms of each element in a molecule.",
+      "explanation2": "Option A is incorrect because \"molecular number\" is not a standard chemical term in this context. Option C is incorrect because $n$ can be either even or odd (e.g., $n=2$ for $C_2H_4$ or $n=1$ for $H_2O$). Option D is incorrect as $n$ is a single multiplier derived from the ratio of masses, not a sum of two distinct numbers. It must be a positive integer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Molecular number",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Integer",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Odd number",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Sum of 2 numbers",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "empirical_formula",
+        "molecular_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_016",
+      "questionText": "If you need to produce carbon dioxide from 12 grams of carbon, how many grams of oxygen would you need?",
+      "explanation1": "The correct answer is A because the combustion of carbon is represented by the balanced equation $C + O_2 \to CO_2$. According to this stoichiometry, one mole of carbon (12 grams) reacts with exactly one mole of molecular oxygen ($O_2$). Since the molar mass of $O_2$ is 32 g/mol, 32 grams of oxygen are required to completely convert 12 grams of carbon into carbon dioxide.",
+      "explanation2": "Option B and D are incorrect as they provide insufficient mass to react with one mole of carbon. Option C is incorrect because 16 grams of oxygen corresponds to only 0.5 moles of $O_2$, which would result in incomplete combustion or the formation of carbon monoxide ($CO$) instead of carbon dioxide ($CO_2$). Accurate stoichiometric calculation requires the use of the molecular mass of the diatomic reactant.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "32",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "8",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "chemical_equations",
+        "combustion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_017",
+      "questionText": "What will be the mass in grams of 12 gram atom of carbon atoms?",
+      "explanation1": "The correct answer is C. Although the term \"12 gram atom\" technically refers to 12 moles (144g), the context and options indicate the question asks for the mass of a single Carbon-12 atom. One $^{12}C$ atom has a mass of 12 amu. Converting this to grams using the atomic mass constant ($12 \times 1.66 \times 10^{-24}$ g), we obtain $1.992 \times 10^{-23}$ grams.",
+      "explanation2": "Option A and B are incorrect because they represent the mass of approximately 1 amu or values unrelated to the Carbon-12 isotope. Option D is incorrect as it does not correspond to the product of 12 and the atomic mass constant. The discrepancy in the question's wording (\"12 gram atom\") is a common typographical error where \"a $^{12}C$ atom\" was intended.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$12.66 \\times 10^{-24}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1.66 \\times 10^{-24}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1.992 \\times 10^{-23}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2.660 \\times 10^{-23}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_conversion",
+        "atomic_mass",
+        "carbon_12"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_018",
+      "questionText": "Which of the following molecule is expressed in empirical formula:",
+      "explanation1": "The correct answer is D because an empirical formula represents the simplest whole-number ratio of atoms in a compound. $C_2H_5$ cannot be simplified further as the ratio 2:5 consists of prime numbers relative to each other. This formula describes the ethyl group or the empirical unit of butane ($C_4H_{10}$). The other options contain ratios that can be reduced further.",
+      "explanation2": "Option A is incorrect because $C_6H_{12}O_6$ can be simplified to $CH_2O$ (ratio 1:2:1). Option B is incorrect as $C_6H_6$ simplifies to $CH$. Option C is incorrect because $Na_2S_4O_6$ simplifies to $NaS_2O_3$ (ratio 1:2:3). Since these three have simpler ratios available, they are represented by molecular formulas rather than empirical ones in the given list.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$C_6H_{12}O_6$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$C_6H_6$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$Na_2S_4O_6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$C_2H_5$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "empirical_formula",
+        "molecular_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_019",
+      "questionText": "How many moles of $SO_2$ contain 16 grams of oxygen?",
+      "explanation1": "The correct answer is A because 16 grams of oxygen is equivalent to exactly one mole of oxygen atoms ($16 \text{ g} / 16 \text{ g/mol}$). Each mole of $SO_2$ contains two moles of oxygen atoms. To obtain one mole of oxygen atoms, we require $1 / 2 = 0.5$ moles of $SO_2$. This stoichiometric relationship follows directly from the subscripts in the chemical formula.",
+      "explanation2": "Option B is incorrect as one mole of $SO_2$ would contain 32 grams of oxygen. Option C is incorrect because two moles of $SO_2$ would contain 64 grams of oxygen. Option D is a random value with no stoichiometric relevance to the calculation. The result 0.5 is the only one consistent with the molar mass and atomic composition of sulfur dioxide.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2.4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "mole_concept",
+        "molar_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_020",
+      "questionText": "Which of the following represents Empirical Formula of Glucose?",
+      "explanation1": "The correct answer is A because the molecular formula of glucose is $C_6H_{12}O_6$. To find the empirical formula, one must determine the simplest whole-number ratio of the atoms. Dividing the subscripts (6, 12, and 6) by their greatest common divisor (6) results in the ratio 1:2:1. Therefore, the empirical formula is $CH_2O$, representing the fundamental building block of the carbohydrate.",
+      "explanation2": "Options B, C, and D are incorrect because they represent incorrect atomic ratios. Option B ($CHO$) suggests a 1:1:1 ratio, which does not match the hydrogen-heavy composition of glucose. Options C and D are stoichiometric impossibilities for a simple hexose sugar. The empirical formula must accurately reflect the proportions found in the actual molecule, which is only achieved by $CH_2O$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$CH_2O$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "CHO",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$C_2HO$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$CHO_2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "empirical_formula",
+        "glucose"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_021",
+      "questionText": "Actual yield is always _______ experimental yield.",
+      "explanation1": "The correct answer is A because the actual yield obtained in a laboratory setting is virtually always less than the theoretical yield calculated from stoichiometry. This discrepancy arises from various factors such as side reactions, incomplete reactions, mechanical loss of product during filtration or transfer, and the presence of impurities. In a real-world chemical process, 100% efficiency is rarely achieved.",
+      "explanation2": "Option B is incorrect because the actual yield cannot exceed the theoretical yield, as this would violate the Law of Conservation of Mass (unless the product is impure). Option C is incorrect as \"same as\" represents an ideal case that is almost never realized in practice. The term \"experimental yield\" in the question is used as a synonym for theoretical expectations in this context.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Less than",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "More than",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Same as",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "theoretical_yield",
+        "actual_yield"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_022",
+      "questionText": "What is the mass of $10^{-3}$ moles of $MgSO_4$?",
+      "explanation1": "The correct answer is D because the molar mass of $MgSO_4$ is $24 (Mg) + 32 (S) + 4 \times 16 (O) = 120$ g/mol. Applying the formula $\text{mass} = \text{moles} \times \text{molar mass}$, we calculate $10^{-3} \text{ mol} \times 120 \text{ g/mol}$. This multiplication yields 0.12 grams. Precise calculation of the molar mass is essential for obtaining the correct magnitude in decimal form.",
+      "explanation2": "Option A and B are incorrect because they represent $1$ mole and $0.1$ moles respectively, which are orders of magnitude larger than the requested amount. Option C is incorrect as it represents $10^{-2}$ moles (0.01 moles). The value 0.12 gram correctly reflects the millimolar ($10^{-3}$) quantity of the substance based on its formula weight.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "120 grams",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "12 grams",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1.2 grams",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.12 gram",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "mole_concept",
+        "molar_mass"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:36:45.273Z",
+    "totalQuestions": 22
+  }
+}

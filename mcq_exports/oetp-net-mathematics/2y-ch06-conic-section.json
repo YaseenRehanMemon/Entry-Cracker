@@ -1,0 +1,1237 @@
+{
+  "name": "Conic Section",
+  "slug": "2y-ch06-conic-section",
+  "sortOrder": 15,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_2_001_2y-ch06-conic-section",
+      "questionText": "Equation of tangent to hyperbola $x^2 - y^2 = 3$ at point $(2, 1)$ is:",
+      "explanation1": "For hyperbola $x^2 - y^2 = a^2$, the tangent at $(x_1, y_1)$ is $xx_1 - yy_1 = a^2$. Verifying $(2, 1)$ lies on $x^2 - y^2 = 3$: $4 - 1 = 3$ ✓. Substituting: $x(2) - y(1) = 3$, giving $2x - y = 3$ or $2x - y - 3 = 0$. Alternative verification: implicit differentiation gives $\\frac{dy}{dx} = \\frac{x}{y}$, so slope at $(2, 1)$ is $2$. Point-slope form: $y - 1 = 2(x - 2)$ yields $2x - y - 3 = 0$. Option A has incorrect slope $-\\frac{1}{2}$. Options B and C do not pass through $(2, 1)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2y + x - 3 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2y - x + 3 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2x + y + 3 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2x - y - 3 = 0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "hyperbola_tangent",
+        "point_of_contact",
+        "conic_tangent_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_002_2y-ch06-conic-section",
+      "questionText": "Which of the following equation represents a hyperbola?",
+      "explanation1": "The standard equation of a hyperbola centered at the origin with its transverse axis along the $x$-axis is defined as $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$. This equation represents the locus of points where the absolute difference of distances from two fixed foci is constant. The negative sign between the $x^2$ and $y^2$ terms is the distinguishing feature of a hyperbola compared to an ellipse.",
+      "explanation2": "Option A represents a circle, where the coefficients of $x^2$ and $y^2$ are equal and positive. Option B represents an ellipse, characterized by a plus sign between the two squared terms and unequal denominators. Option D represents a parabola, which is defined by a single squared variable, indicating that one coordinate is a quadratic function of the other.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x^2 + y^2 = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$y^2 = 4ax$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometric_definitions",
+        "hyperbola_standard_form",
+        "conic_classification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_003_2y-ch06-conic-section",
+      "questionText": "A tangent is drawn at any point of hyperbola. What will be the product of distances of it from the foci?",
+      "explanation1": "By a well-established geometric property of central conics, the product of the perpendicular distances from the two foci to any tangent line drawn to a hyperbola (or an ellipse) is constant and equal to the square of the semi-minor axis, denoted as $b^2$. This property remains invariant regardless of the position of the point of tangency on the curve, serving as a fundamental characteristic used in the derivation of various reflective properties.",
+      "explanation2": "Option A is incorrect because $a^2$ represents the square of the semi-major (transverse) axis, which does not define the product of focal distances to a tangent. Option C is incorrect as $c^2$ represents the square of the distance from the center to the foci, related to $a^2$ and $b^2$ via $c^2 = a^2 + b^2$. Option D is an arbitrary variable 'm' usually associated with slope, having no relevance to the geometric distances between foci and tangents.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$b^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$c^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$m^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometric_invariants",
+        "focal_properties",
+        "hyperbola_tangents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_004_2y-ch06-conic-section",
+      "questionText": "Hyperbola is symmetric w.r.t",
+      "explanation1": "A hyperbola is symmetric with respect to both its transverse axis (the line passing through the foci) and its conjugate axis (the line perpendicular to the transverse axis at the center). Replacing $x$ with $-x$ or $y$ with $-y$ in the standard equation $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ leaves the equation unchanged, proving symmetry about both the $y$-axis and $x$-axis respectively. Consequently, it is also symmetric about the origin.",
+      "explanation2": "Option A and B are incomplete on their own. While the hyperbola is indeed symmetric with respect to the transverse axis (Option A) and the conjugate axis (Option B), selecting either one individually ignores the existence of the other symmetry. Standard mathematical analysis confirms that all central conics possess at least two axes of symmetry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transverse axis",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Conjugate axis",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometric_properties",
+        "symmetry_of_conics",
+        "hyperbola_axes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_005_2y-ch06-conic-section",
+      "questionText": "In an ellipse, the line through the focus and perpendicular to the major axis ending at the ellipse is called?",
+      "explanation1": "The latus rectum of an ellipse is defined as the chord that passes through one of the foci, is perpendicular to the major axis, and has its endpoints lying on the ellipse. In a standard ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$, the length of the latus rectum is calculated using the formula $L = \\frac{2b^2}{a}$. It is a specific type of focal chord that characterizes the 'width' of the conic at the focus.",
+      "explanation2": "Option B is incorrect because a focal chord is any line segment passing through a focus; it does not necessarily have to be perpendicular to the major axis. Option C is incorrect as the directrix is a fixed line outside the ellipse used to define the conic via eccentricity. Option D is incorrect because a normal is a line perpendicular to the tangent at a specific point on the curve, not a chord through the focus.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Latus rectum",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Focal cord",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Directrix",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Normal",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "latus_rectum",
+        "ellipse_definitions",
+        "conic_sections_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_006_2y-ch06-conic-section",
+      "questionText": "A hyperbola has:",
+      "explanation1": "A hyperbola, as a central conic, possesses two branches and is defined by two foci. Corresponding to these two foci, there are two fixed lines known as directrices. The relationship between any point on the hyperbola, a focus, and its corresponding directrix is governed by the eccentricity $e$, where $e > 1$. This duality is a direct consequence of the symmetry of the hyperbola about its center.",
+      "explanation2": "Options A, C, and D are incorrect because they suggest an asymmetrical configuration of focus and directrix. A parabola is the only conic that possesses exactly one focus and one directrix. Ellipses and hyperbolas, being central conics, always exhibit a pair of each, located symmetrically relative to the center and axes of the figure.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "One focus, Two Directrices",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Two foci, Two Directrices",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Two focus, One Directrix",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "One focus, One Directrix",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_classification",
+        "hyperbola_structure",
+        "foci_and_directrices"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_007_2y-ch06-conic-section",
+      "questionText": "If a plane intersecting the cone is parallel to the base circles, the resulting conic is:",
+      "explanation1": "When a plane intersects a double-napped right circular cone such that the plane is perpendicular to the axis of the cone (and thus parallel to the base circles), the resulting cross-section is a circle. This occurs because every point on the intersection is at an equal distance from the central axis. If the plane were tilted relative to the base, the resulting curve would transition into an ellipse.",
+      "explanation2": "Option B is incorrect because an ellipse is formed when the plane is tilted at an angle to the base but does not intersect the base. Option C is incorrect because a parabola is formed when the plane is parallel to a generator of the cone. Option D is incorrect because a hyperbola is formed when the plane intersects both nappes of the cone.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circle",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hyperbola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_sections_derivation",
+        "circle_formation",
+        "geometric_intersections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_008_2y-ch06-conic-section",
+      "questionText": "Which of the following are the parametric equations of a hyperbola:",
+      "explanation1": "The parametric equations for a hyperbola in standard form $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ are $x = a \\sec \\theta$ and $y = b \\tan \\theta$. Substituting these into the standard equation yields $\\frac{a^2 \\sec^2 \\theta}{a^2} - \\frac{b^2 \\tan^2 \\theta}{b^2} = \\sec^2 \\theta - \\tan^2 \\theta$. By the fundamental trigonometric identity $1 + \\tan^2 \\theta = \\sec^2 \\theta$, this expression reduces to 1, confirming the validity of these equations for all real values of $\\theta$.",
+      "explanation2": "Option A and B are incorrect as they utilize trigonometric functions that do not satisfy the hyperbolic identity $\\sec^2 \\theta - \\tan^2 \\theta = 1$. Option C represents the parametric equations for an ellipse ($x = a \\sin \\theta, y = b \\cos \\theta$), which satisfy the identity $\\sin^2 \\theta + \\cos^2 \\theta = 1$. Using sine and cosine for a hyperbola would result in a sum of squares, not a difference.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = a\\tan\\theta, y = b\\cos\\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x = a\\csc\\theta, y = b\\tan\\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x = a\\sin\\theta, y = b\\cos\\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x = a\\sec\\theta, y = b\\tan\\theta$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "hyperbola_parametric_equations",
+        "conic_representations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_009_2y-ch06-conic-section",
+      "questionText": "The point $(5, 5)$ lies ___ the circle $x^2 + y^2 = 25$",
+      "explanation1": "To determine the position of a point $(x_1, y_1)$ relative to a circle $x^2 + y^2 = r^2$, we evaluate the expression $x_1^2 + y_1^2$. Substituting $(5, 5)$ into the equation of the circle $x^2 + y^2 = 25$, we obtain $5^2 + 5^2 = 25 + 25 = 50$. Since $50 > 25$, the distance from the origin to the point $(5, 5)$ is greater than the radius of the circle ($r=5$). Therefore, the point lies outside the circle.",
+      "explanation2": "Option A is incorrect because for a point to lie on the circle, the sum of the squares of its coordinates must exactly equal 25. Option B is incorrect because for a point to lie inside, the sum must be less than 25. Since the value 50 exceeds the constant 25, the point is geometrically located in the exterior region of the circular boundary.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "On the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Inside",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Outside",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "position_of_point",
+        "circle_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_010_2y-ch06-conic-section",
+      "questionText": "Which of the following is the equation of parabola which is symmetric about y-axis:",
+      "explanation1": "A parabola is symmetric about the $y$-axis if its equation is of the form $x^2 = 4ay$. In this configuration, replacing $x$ with $-x$ does not change the equation, which is the algebraic definition of symmetry with respect to the vertical axis. This type of parabola opens either upwards (if $a > 0$) or downwards (if $a < 0$), with its vertex at the origin.",
+      "explanation2": "Option B represents a parabola $y^2 = 4ax$, which is symmetric about the $x$-axis. Option C represents a translated parabola with a horizontal axis of symmetry ($y = 2$), not the $y$-axis. Option D is incorrect as it includes these non-vertical symmetric cases, failing to satisfy the specific requirement of the question.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x^2 = 4ay$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$y^2 = 4ax$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(y - 2)^2 = 4a(x + 3)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both b and c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parabola_symmetry",
+        "standard_conics",
+        "geometric_transformations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_011_2y-ch06-conic-section",
+      "questionText": "If the plane passes through the vertex of a cone, the intersection results in:",
+      "explanation1": "If a plane intersects a double-napped cone specifically at the vertex, the resulting intersection is a single point. Geometrically, this is considered a 'point circle' or a degenerate conic. This occurs when the distance from the intersecting plane to the vertex is zero, causing the radius of the intersection circle to vanish. It represents the limiting case of a circular cross-section.",
+      "explanation2": "Options A, B, and D describe non-degenerate conics that occur only when the intersecting plane does not pass through the vertex. An ellipse, hyperbola, or parabola requires the plane to cut the nappes of the cone away from the apex. When the vertex is included, the resulting geometric figure collapses into a point or a pair of intersecting lines.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "An ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A point circle",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "A parabola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "degenerate_conics",
+        "cone_sections",
+        "geometric_limits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_012_2y-ch06-conic-section",
+      "questionText": "___ is a special form of an ellipse when minor and major axes are equal.",
+      "explanation1": "A circle is mathematically defined as a special case of an ellipse where the lengths of the major and minor axes are equal ($a = b$). In the standard ellipse equation $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$, setting $b = a$ yields $\\frac{x^2}{a^2} + \\frac{y^2}{a^2} = 1$, which simplifies to $x^2 + y^2 = a^2$. This transition reflects the geometric reality that a circle has a constant radius and an eccentricity of zero.",
+      "explanation2": "Option A is incorrect because a parabola is an open curve with an eccentricity of 1, not a closed curve like an ellipse. Option C is incorrect as a hyperbola is an open curve with eccentricity greater than 1, where the axes are fundamentally different (transverse and conjugate). None of these share the equal-axis property that transforms an ellipse into a circle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Circle",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometric_definitions",
+        "ellipse_to_circle",
+        "conic_special_cases"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_013_2y-ch06-conic-section",
+      "questionText": "Find the vertex of the parabola $(x - 2)^2 = 4(y + 2)$",
+      "explanation1": "The given parabola equation is $(x - 2)^2 = 4(y + 2)$. Comparing this to the standard form $(x - h)^2 = 4a(y - k)$, we can directly identify the coordinates of the vertex $(h, k)$. Here, $h = 2$ and $k = -2$. The vertex represents the point where the parabola's axis of symmetry intersects the curve itself, and for this specific translation, it is located at $(2, -2)$. ",
+      "explanation2": "Option A is incorrect because it incorrectly assumes the sign of $k$. Option B is incorrect as it flips the sign of $h$. Option C is incorrect because it reverses the signs of both $h$ and $k$ from the standard mapping. It is crucial to remember that in the expression $(y - k)$, a value of $(y + 2)$ implies that $k = -2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(2, 2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(-2, -2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(-2, 2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(2, -2)$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "parabola_vertex",
+        "conic_translations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_014_2y-ch06-conic-section",
+      "questionText": "Find the eccentricity of the hyperbola $\\frac{x^2}{4} - \\frac{y^2}{9} = 1$",
+      "explanation1": "For the hyperbola $\\frac{x^2}{4} - \\frac{y^2}{9} = 1$, we identify $a^2 = 4$ and $b^2 = 9$. The relationship between the semi-axes and the distance to the focus $c$ is given by $c^2 = a^2 + b^2$. Substituting the values, we get $c^2 = 4 + 9 = 13$, hence $c = \\sqrt{13}$. The eccentricity $e$ is defined as $e = \\frac{c}{a} = \\frac{\\sqrt{13}}{\\sqrt{4}} = \\frac{\\sqrt{13}}{2}$. Since $\\sqrt{13} > 2$, $e > 1$, which is characteristic of a hyperbola.",
+      "explanation2": "Option A is incorrect as it might result from confusing the formula for eccentricity of an ellipse or simply miscalculating the ratio. Option B is incorrect as it gives the value of $c$, not the ratio $c/a$. Option D is incorrect as it represents the ratio of $a^2$ to $b^2$, which does not directly determine eccentricity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{3}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{13}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\sqrt{13}}{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{4}{9}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_parameters",
+        "hyperbola_eccentricity",
+        "focal_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_015_2y-ch06-conic-section",
+      "questionText": "Find the equation of asymptotes of the hyperbola: $\\frac{(y+2)^2}{16} - \\frac{(x-2)^2}{9} = 1$",
+      "explanation1": "The hyperbola is given by $\\frac{(y+2)^2}{16} - \\frac{(x-2)^2}{9} = 1$. This is a vertical hyperbola centered at $(2, -2)$ with $a^2 = 16$ ($a=4$) and $b^2 = 9$ ($b=3$). The equations of the asymptotes for a hyperbola centered at $(h, k)$ are $\\frac{y-k}{a} = \\pm \\frac{x-h}{b}$. Substituting the values, we obtain $\\frac{y+2}{4} = \\pm \\frac{x-2}{3}$, which simplifies to $y+2 = \\pm \\frac{4}{3}(x-2)$, or $y = \\pm \\frac{4}{3}(x-2) - 2$.",
+      "explanation2": "Option A is incorrect because the slope is given as $\\pm 1$, ignoring the ratio $a/b$. Option B is incorrect as it uses incorrect constants for the center and slope. Option C is incorrect because it fails to account for the vertical translation and the correct slope ratio of $4/3$. Asymptotes must pass through the center $(2, -2)$. ",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$y = \\pm(x - 2) - 2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$y = \\pm\\frac{1}{2}(x - 4) + 3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$y = \\pm\\left(x - \\frac{2}{3}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$y = \\pm\\frac{4}{3}(x - 2) - 2$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "conic_sections_geometry",
+        "hyperbola_asymptotes",
+        "asymptotic_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_016_2y-ch06-conic-section",
+      "questionText": "When both nappes of a double-napped cone are intersected by a plane (not passing through the vertex), the cross section produces a/an:",
+      "explanation1": "A hyperbola is formed when a plane intersects both nappes (the upper and lower portions) of a double-napped cone. This occurs when the angle between the plane and the axis of the cone is smaller than the angle between the generator and the axis. The resulting intersection consists of two separate, symmetric open curves, which together comprise the hyperbola.",
+      "explanation2": "Option B is incorrect as a circle is formed by a plane parallel to the base. Option C is incorrect because an ellipse is formed by a plane intersecting only one nappe completely. Option D is incorrect as a parabola is formed when the plane is parallel to a generator, thus intersecting only one nappe.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hyperbola",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Parabola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cone_sections",
+        "hyperbola_formation",
+        "conic_definitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_017_2y-ch06-conic-section",
+      "questionText": "Find the focus of the parabola $y^2 = 4x$",
+      "explanation1": "For a parabola in the standard form $y^2 = 4ax$, the focus is located at the point $(a, 0)$. Comparing the given equation $y^2 = 4x$ with the standard form, we find $4a = 4$, which implies $a = 1$. Therefore, the focus of the parabola is $(1, 0)$. This point lies on the axis of symmetry (the $x$-axis) at a distance of $a$ units from the vertex.",
+      "explanation2": "Option B is incorrect as it places the focus on the $y$-axis, which would correspond to the equation $x^2 = 4ay$. Option C and D are incorrect because they use the value of $4a$ as the coordinate instead of $a$. The focus must be calculated by solving for the parameter $a$ which defines the geometry of the curve.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(1, 0)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$(0, 1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(4, 0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(0, 4)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "standard_conics",
+        "parabola_focus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_018_2y-ch06-conic-section",
+      "questionText": "Two different conics can intersect at maximum ___ points:",
+      "explanation1": "According to Bézout's Theorem, the maximum number of intersection points between two algebraic curves of degrees $m$ and $n$ is $m \\times n$. Since all conics (circle, ellipse, parabola, hyperbola) are described by second-degree equations ($m=2, n=2$), the maximum number of points at which two distinct conics can intersect is $2 \\times 2 = 4$. Geometrically, this corresponds to the four points where, for example, an ellipse and a hyperbola might cross each other.",
+      "explanation2": "Option A and B are incorrect as they underestimate the potential number of intersections; for instance, two ellipses can easily intersect at four distinct points. Option D is incorrect because infinite intersections only occur if the conics are identical or degenerate into the same line, which contradicts the premise of 'two different' conics.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Infinite points",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "conic_intersections",
+        "bezouts_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_019_2y-ch06-conic-section",
+      "questionText": "Which of the following conic has an eccentricity equal to 1:",
+      "explanation1": "The eccentricity $e$ is a parameter that determines the shape of a conic section. A parabola is uniquely defined as the locus of points whose distance from a fixed focus is exactly equal to its distance from a fixed directrix. Consequently, the ratio of these distances, which is the eccentricity, is always equal to 1. This distinguishes the parabola from other conics.",
+      "explanation2": "Option B is incorrect because a hyperbola has $e > 1$. Option C is incorrect because an ellipse has $0 < e < 1$. Option D is incorrect because a circle, which can be viewed as a limiting case of an ellipse, has an eccentricity of 0. Each conic type is categorized by a specific range or value of eccentricity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parabola",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Circle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_classification",
+        "eccentricity",
+        "parabola_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_020_2y-ch06-conic-section",
+      "questionText": "Eccentricity of earth is",
+      "explanation1": "According to Kepler's First Law of Planetary Motion, the orbit of every planet is an ellipse with the Sun at one of the two foci. The eccentricity of Earth's orbit is approximately 0.0167. Since this value is between 0 and 1, it follows that the eccentricity of Earth is less than 1. While the orbit is very nearly circular, it remains strictly elliptical in nature.",
+      "explanation2": "Option B is incorrect as an eccentricity of 1 would mean Earth follows a parabolic path, eventually leaving the solar system. Option C is incorrect because an eccentricity greater than 1 describes a hyperbolic trajectory. Option D is incorrect because an eccentricity of exactly 0 would imply a perfect circle, which does not account for the observed perihelion and aphelion distances.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Less than 1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Equal to 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Greater than 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Equal to 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "planetary_motion",
+        "keplers_laws",
+        "ellipse_eccentricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_021_2y-ch06-conic-section",
+      "questionText": "Which of the following conic has eccentricity $0 < e < 1$?",
+      "explanation1": "An ellipse is defined as the set of points such that the ratio of the distance from a focus to the distance from a corresponding directrix is a constant $e$, where $0 < e < 1$. This value ensures that the curve is closed. As $e$ approaches 0, the ellipse becomes more circular; as it approaches 1, the ellipse becomes more elongated, eventually 'opening' into a parabola at $e=1$.",
+      "explanation2": "Option A is incorrect because a parabola has $e = 1$. Option B is incorrect because a hyperbola has $e > 1$. Option D is incorrect because a circle has $e = 0$. The range $0 < e < 1$ is the specific mathematical criteria that identifies a non-circular ellipse.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ellipse",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Circle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometric_definitions",
+        "conic_classification",
+        "ellipse_eccentricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_022_2y-ch06-conic-section",
+      "questionText": "Find the focus of conic: $x^2 = 4ay$",
+      "explanation1": "The equation $x^2 = 4ay$ represents a parabola with its vertex at the origin and its axis of symmetry along the $y$-axis. Since the squared term is $x$, the parabola opens vertically. For such a configuration, the focus is located on the axis of symmetry at a distance $a$ from the vertex in the direction the parabola opens. Therefore, the coordinates of the focus are $(0, a)$.",
+      "explanation2": "Option A is incorrect because $(0, -a)$ is the focus of $x^2 = -4ay$. Option B and D are incorrect as they place the focus on the $x$-axis, which would correspond to a horizontal parabola of the form $y^2 = 4ax$ or $y^2 = -4ax$ respectively. The placement of the focus depends strictly on which variable is squared.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(0, -a)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(a, 0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(0, a)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$(-a, 0)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "standard_conics",
+        "parabola_focus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_023_2y-ch06-conic-section",
+      "questionText": "Find the equation of tangent from $(2, 3)$ to the circle $x^2 + y^2 = 4$",
+      "explanation1": "To find the tangent from $(2, 3)$ to the circle $x^2 + y^2 = 4$, we use the condition of tangency $y = mx \\pm r\\sqrt{1+m^2}$. Here $r=2$, so $3 = 2m \\pm 2\\sqrt{1+m^2}$. Rearranging and squaring: $(3-2m)^2 = 4(1+m^2) \\implies 9 + 4m^2 - 12m = 4 + 4m^2$. This yields $12m = 5$, or $m = 5/12$. The equation is $y - 3 = \\frac{5}{12}(x - 2)$, which simplifies to $12y - 36 = 5x - 10$, or $5x - 12y + 26 = 0$, which is $5x - 12y = -26$. Note that the other tangent is the vertical line $x=2$ because the point's $x$-coordinate equals the radius.",
+      "explanation2": "Option A is incorrect as it represents a line that does not pass through the point $(2, 3)$ and would result from a sign error in the constant term. Option C is incorrect because only one of the provided equations is a valid tangent; the other line mentioned in Option A is not. Verification by substituting $(2, 3)$ into $5x - 12y = 26$ yields $10 - 36 = -26 \\neq 26$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5x - 12y = 26$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5x - 12y = -26$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "circle_tangents",
+        "external_point_tangents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_024_2y-ch06-conic-section",
+      "questionText": "Write equations of tangent to the circle $x^2 + y^2 - 4x + 6y + 9 = 0$, at the points on the circle whose ordinate is $-2$.",
+      "explanation1": "The circle is $(x-2)^2 + (y+3)^2 = 4$. For ordinate $y=-2$, we have $(x-2)^2 + (-2+3)^2 = 4$, yielding $(x-2)^2 = 3$, so $x = 2 \\pm \\sqrt{3}$. The points are $P_1(2+\\sqrt{3}, -2)$ and $P_2(2-\\sqrt{3}, -2)$. The tangent at $(x_1, y_1)$ is $(x_1-2)(x-2) + (y_1+3)(y+3) = 4$. For $P_1$, $\\sqrt{3}(x-2) + 1(y+3) = 4 \\implies \\sqrt{3}x + y - 1 - 2\\sqrt{3} = 0$. For $P_2$, $-\\sqrt{3}(x-2) + 1(y+3) = 4 \\implies -\\sqrt{3}x + y - 1 + 2\\sqrt{3} = 0$.",
+      "explanation2": "Option A, B, and D are incorrect because they fail to incorporate the irrational $\\sqrt{3}$ terms that arise from the intersection of the horizontal line $y=-2$ with the circle. These options provide linear equations with integer or different radical coefficients that do not satisfy the condition of tangency at the specific points derived from the ordinate condition.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3x + y - 1 = 0$ and $-3x + y - 1 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4x + 7y = 0$ and $4x - 7y = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{3}x + y - 1 - 2\\sqrt{3} = 0$ and $-\\sqrt{3}x + y - 1 + 2\\sqrt{3} = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2x + \\sqrt{3}y - 8 = 0$ and $2x - \\sqrt{3}y - 8 = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "circle_tangents",
+        "ordinate_tangents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_025_2y-ch06-conic-section",
+      "questionText": "What are the vertices of the following conic? $9x^2 + 16y^2 = 144$",
+      "explanation1": "Dividing the equation $9x^2 + 16y^2 = 144$ by 144, we obtain the standard form $\\frac{x^2}{16} + \\frac{y^2}{9} = 1$. This is an ellipse with its major axis along the $x$-axis since the denominator under $x^2$ is larger ($a^2 = 16$). The semi-major axis is $a = 4$. The vertices of a horizontal ellipse are located at $(\\pm a, 0)$, which in this case are $(\\pm 4, 0)$. ",
+      "explanation2": "Option A and D are incorrect because they place the vertices on the $y$-axis, which would only be true if the ellipse were vertical (i.e., if the coefficient of $y^2$ were smaller than $x^2$). Option C is incorrect as it uses the semi-minor axis $b=3$ to define the vertices, which contradicts the definition of vertices as the endpoints of the major axis.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(0, \\pm 4)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(\\pm 4, 0)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$(\\pm 3, 0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(0, \\pm 3)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "standard_conics",
+        "ellipse_vertices"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_026_2y-ch06-conic-section",
+      "questionText": "If $h^2 = ab$, then the following equation represents: $ax^2 + 2hxy + by^2$",
+      "explanation1": "The general second-degree equation $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$ represents a parabola when the discriminant of the quadratic part, $h^2 - ab$, is equal to zero. This condition ($h^2 = ab$) implies that the second-degree terms form a perfect square, which geometrically corresponds to an open curve with a single axis of symmetry. In the context of the homogeneous part $ax^2 + 2hxy + by^2$, it represents a pair of coincident or parallel lines, which is the degenerate case of a parabola.",
+      "explanation2": "Option A is incorrect because a circle requires $h = 0$ and $a = b$. Option C is incorrect as an ellipse requires $h^2 < ab$ (or $h^2 - ab < 0$). Option D is incorrect because a hyperbola requires $h^2 > ab$ (or $h^2 - ab > 0$). These inequalities determine the nature of the conic's eccentricity and its closure.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parabola",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hyperbola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_classification",
+        "quadratic_discriminant",
+        "parabola_condition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_027_2y-ch06-conic-section",
+      "questionText": "If $A \\neq B$, and are of opposite signs, then the conic is:",
+      "explanation1": "In the equation of a conic $Ax^2 + By^2 + \\dots = 0$, if the coefficients $A$ and $B$ of the squared terms have opposite signs (i.e., $AB < 0$), the equation represents a hyperbola. This mathematical structure ensures that the difference of two squared terms is constant, which is the fundamental definition of a hyperbola. The condition $A \\neq B$ is inherently satisfied if they have opposite signs, but even if $|A| = |B|$, it remains a rectangular hyperbola.",
+      "explanation2": "Option A is incorrect as a parabola requires one coefficient to be zero. Option B is incorrect because an ellipse requires $A$ and $B$ to have the same sign ($AB > 0$). Option D is incorrect because a circle requires $A$ and $B$ to be exactly equal and of the same sign ($A = B$). The sign difference is the primary algebraic indicator of hyperbolic geometry.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Hyperbola",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Circle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_classification",
+        "hyperbola_properties",
+        "algebraic_conics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_028_2y-ch06-conic-section",
+      "questionText": "$2x^2 + 2y^2 + 4x - 6y - 15 = 0$, represents a:",
+      "explanation1": "The equation $2x^2 + 2y^2 + 4x - 6y - 15 = 0$ represents a circle because the coefficients of the $x^2$ and $y^2$ terms are equal ($A = B = 2$) and there is no $xy$ term ($h = 0$). Dividing the entire equation by 2, we get $x^2 + y^2 + 2x - 3y - 7.5 = 0$. This fits the general form of a circle $x^2 + y^2 + 2gx + 2fy + c = 0$, where the locus of points is equidistant from a central point.",
+      "explanation2": "Option B is incorrect as a parabola requires one of the squared terms to be absent. Option C and D are incorrect because for an ellipse or hyperbola, the coefficients of $x^2$ and $y^2$ would either have different magnitudes (ellipse) or opposite signs (hyperbola). The equality of coefficients in this equation uniquely identifies it as circular.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circle",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hyperbola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_classification",
+        "circle_recognition",
+        "general_conic_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_029",
+      "questionText": "If a tangent is drawn on the circle, then the point where the circle touches the tangent is called?",
+      "explanation1": "By definition, a tangent is a line that touches a curve at exactly one point. The specific point where the tangent and the circle (or any other curve) coincide is known as the 'Point of Contact'. At this point, the radius of the circle is perpendicular to the tangent line, and the point satisfies the equations of both the circle and the tangent line simultaneously.",
+      "explanation2": "Option A is incorrect because a chord is a line segment connecting two points on a circle. Option B is incorrect as a secant is a line that intersects a circle at two distinct points. Option C is incorrect because the center is the fixed point from which all points on the circle are equidistant and is not located on the boundary where the tangent touches.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chord",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Secant",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Center",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Point of Contact",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "point_of_contact",
+        "circle_definitions",
+        "tangent_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_030",
+      "questionText": "Find the distance between the directrices of the following ellipse: $4x^2 + 7y^2 = 28$",
+      "explanation1": "For the ellipse $4x^2 + 7y^2 = 28$, dividing by 28 gives $\\frac{x^2}{7} + \\frac{y^2}{4} = 1$. Here $a^2 = 7$ and $b^2 = 4$. The eccentricity is $e = \\sqrt{1 - \\frac{b^2}{a^2}} = \\sqrt{1 - \\frac{4}{7}} = \\sqrt{\\frac{3}{7}}$. The equations of the directrices are $x = \\pm \\frac{a}{e} = \\pm \\frac{\\sqrt{7}}{\\sqrt{3/7}} = \\pm \\frac{7}{\\sqrt{3}}$. The distance between them is $2 \\times \\frac{7}{\\sqrt{3}} = \\frac{14}{\\sqrt{3}}$. Rationalizing the denominator, we get $\\frac{14\\sqrt{3}}{3}$.",
+      "explanation2": "Option A is incorrect as it lacks the divisor 3. Option C and D are incorrect because they likely result from using the incorrect value for eccentricity or confusing the focal distance formula. Specifically, using $c^2 = a^2 + b^2$ (hyperbola) instead of $c^2 = a^2 - b^2$ (ellipse) would lead to incorrect radical terms involving $\\sqrt{11}$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$14\\sqrt{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{14}{3}\\sqrt{3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$14\\sqrt{5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{14}{9}\\sqrt{5}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "conic_parameters",
+        "ellipse_directrix"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_031",
+      "questionText": "Find the eccentricity of the following conic: $\\frac{x^2}{4} - \\frac{y^2}{9} = 1$",
+      "explanation1": "The hyperbola is $\\frac{x^2}{4} - \\frac{y^2}{9} = 1$, where $a^2 = 4$ and $b^2 = 9$. For a hyperbola, $c^2 = a^2 + b^2 = 4 + 9 = 13$, which means $c = \\sqrt{13}$. The eccentricity $e$ is the ratio of focal distance to semi-major axis, $e = \\frac{c}{a} = \\frac{\\sqrt{13}}{2}$. This value confirms the curve is a hyperbola as $e = \\frac{\\sqrt{13}}{2} \\approx 1.8 > 1$.",
+      "explanation2": "Option A is incorrect as it uses a ratio of squared terms. Option B is incorrect as it likely stems from a calculation error in the focal distance. Option D is incorrect as it uses an incorrect relationship between $a$ and $b$. Standard conic theory requires the use of the pythagorean relationship $c^2 = a^2 + b^2$ for hyperbolas.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$9/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{15}/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{13}/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\sqrt{9/5}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "conic_parameters",
+        "hyperbola_eccentricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_032",
+      "questionText": "Which of the following elements belong to a Parabola?",
+      "explanation1": "A parabola is defined geometrically as the set of all points that are equidistant from a fixed point (the focus) and a fixed line (the directrix). Unlike the central conics (ellipse and hyperbola), a parabola has only one focus and one directrix. This unique structure is a consequence of its eccentricity being exactly equal to 1, representing a transition between closed and open-two-branched curves.",
+      "explanation2": "Options A, B, and D are incorrect because they describe properties of central conics. An ellipse and a hyperbola both possess two foci and two directrices. No conic section in standard Euclidean geometry is defined by a single focus and two directrices or vice versa, as these elements must appear in symmetrical pairs for central conics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 foci, 2 directrices",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 focus, 2 directrices",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 focus, 1 directrix",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2 foci, 1 directrix",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_classification",
+        "foci_and_directrices",
+        "parabola_structure"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_033",
+      "questionText": "$e = \\frac{\\sqrt{3}}{2}$ defines which of the following conic:",
+      "explanation1": "The value $e = \\frac{\\sqrt{3}}{2}$ is approximately $0.866$. Since $0 < 0.866 < 1$, the eccentricity falls within the range specifically defined for an ellipse. Any conic section with an eccentricity strictly between 0 and 1 is an ellipse, representing a closed curve that is more elongated than a circle but not 'open' like a parabola.",
+      "explanation2": "Option A is incorrect because a circle has $e = 0$. Option C is incorrect because a parabola has $e = 1$. Option D is incorrect because a hyperbola has $e > 1$. The classification of conics is based entirely on these numerical boundaries of the eccentricity parameter.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ellipse",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hyperbola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_classification",
+        "eccentricity_values",
+        "ellipse_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_034",
+      "questionText": "Find the center of the circle represented by following equation: $3x^2 + 3y^2 + 6x - 3y - 2 = 0$",
+      "explanation1": "To find the center of the circle $3x^2 + 3y^2 + 6x - 3y - 2 = 0$, we first divide the entire equation by 3 to normalize the coefficients of $x^2$ and $y^2$: $x^2 + y^2 + 2x - y - \\frac{2}{3} = 0$. Comparing this to the general form $x^2 + y^2 + 2gx + 2fy + c = 0$, we find $2g = 2$ ($g = 1$) and $2f = -1$ ($f = -1/2$). The center is $(-g, -f)$, which is $(-1, 1/2)$.",
+      "explanation2": "Options A, B, and C are incorrect because they involve sign errors or incorrect mapping of the $g$ and $f$ parameters to the center coordinates. It is vital to remember that the center is the negative of half the coefficients of $x$ and $y$ after the equation has been normalized (coefficients of $x^2$ and $y^2$ are 1).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(1, 1/2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(1/2, 1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(-1/2, -1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(-1, 1/2)$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "general_conic_equation",
+        "circle_center"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_035",
+      "questionText": "Which transformation would remove the terms of first degree from the equation: $x^2 + 2y^2 + 2x - 4y = 0$",
+      "explanation1": "To remove the first-degree terms from $x^2 + 2y^2 + 2x - 4y = 0$, we must translate the origin to the center of the conic. Completing the square: $(x^2 + 2x + 1) + 2(y^2 - 2y + 1) = 1 + 2$, which is $(x+1)^2 + 2(y-1)^2 = 3$. Letting $X = x+1$ and $Y = y-1$, we get $x = X-1$ and $y = Y+1$. Substituting these into the original equation removes the $x$ and $y$ terms, leaving only squared terms and a constant.",
+      "explanation2": "Option A, C, and D are incorrect because they use translations that do not align with the coordinates of the conic's center $(-1, 1)$. For instance, using $X+1$ would shift the origin to $(1, \\dots)$, failing to cancel the linear term $2x$. The required shift must always be equal to the coordinates of the vertex or center to eliminate first-degree terms.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$X + 1/2, Y - 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$X - 1, Y + 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$X - 1/2, Y + 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$X + 1, Y - 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "translation_of_axes",
+        "conic_simplification",
+        "coordinate_transformations"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 35
+  }
+}

@@ -1,0 +1,2403 @@
+{
+  "name": "Vectors and Scalars",
+  "slug": "phy-ch02",
+  "sortOrder": 2,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_007",
+      "questionText": "Which of the following is a scalar?",
+      "explanation1": "A scalar quantity has only magnitude without direction. Kinetic energy ($KE = \\frac{1}{2}mv^2$) is a scalar because it depends on mass (scalar) and the square of velocity magnitude (scalar). Force, Torque, and Weight are all vector quantities as they require both magnitude and direction for complete specification. Weight is the gravitational force acting downward on a body.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Force",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Torque",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Kinetic energy",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Weight of a body",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_properties",
+        "vector_addition",
+        "negative_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_008",
+      "questionText": "Which of the following is a scalar?",
+      "explanation1": "Electrostatic Potential (electric potential) is a scalar quantity representing electric potential energy per unit charge ($V = \\frac{U}{q}$). It has magnitude but no direction. Electric field ($\\vec{E}$), Magnetic Moment ($\\vec{m}$), and Acceleration ($\\vec{a}$) are all vector quantities requiring both magnitude and direction for complete description.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric field",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnetic Moment",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Acceleration",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electrostatic Potential",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "scalar_product",
+        "parallel_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_009",
+      "questionText": "Pressure is a:",
+      "explanation1": "Pressure is a scalar quantity defined as force per unit area ($P = \\frac{F}{A}$). Although force is a vector, pressure acts equally in all directions at a point in a fluid and has no specific direction of its own. The magnitude of pressure is the same regardless of the orientation of the surface on which it acts, making it a scalar quantity.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A scalar",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Axial vector",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Polar vector",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "neither scalar nor vector",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "scalar_multiplication",
+        "vector_properties",
+        "vector_algebra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_010",
+      "questionText": "For the resultant of two vectors to be maximum the angle between them should be:",
+      "explanation1": "The magnitude of resultant of two vectors is given by $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$. For maximum resultant, $\\cos\\theta$ must be maximum (= 1), which occurs when $\\theta = 0°$. At zero degrees, vectors act in the same direction and $R = A + B$ (maximum). At 180°, $R = |A - B|$ (minimum). At 90°, $R = \\sqrt{A^2 + B^2}$ (intermediate value).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "zero degree",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "60 degree",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "90 degree",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "180 degree",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "parallel_vectors",
+        "vector_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_011",
+      "questionText": "The magnitudes of three vectors of same type are given below. The resultant of which set cannot be zero?",
+      "explanation1": "For three vectors to have zero resultant, they must form a closed triangle. By triangle inequality, the sum of any two sides must be greater than or equal to the third side. For option D: $10 + 20 = 30 < 40$, violating the triangle inequality. Options A, B, and C can form triangles: A (equilateral), B and C ($10 + 10 = 20$, degenerate triangle possible). Thus, D cannot produce zero resultant.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10, 10, 10",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10, 10, 20",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10, 20, 10",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10, 20, 40",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "cross_product",
+        "null_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_006",
+      "questionText": "Which of the following is a vector?",
+      "explanation1": "Momentum ($\\vec{p} = m\\vec{v}$) is a vector quantity because it is the product of mass (scalar) and velocity (vector), inheriting the direction from velocity. Time, Work, and Heat are all scalar quantities. Work is the dot product of force and displacement ($W = \\vec{F} \\cdot \\vec{d}$), which yields a scalar. Heat is energy transfer, also a scalar.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Time",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Work",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Heat",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Momentum",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "vector_addition",
+        "parallel_vectors",
+        "resultant_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_001",
+      "questionText": "Rectangular coordinate system is also called",
+      "explanation1": "The rectangular coordinate system is named after René Descartes and is called the Cartesian coordinate system. It uses perpendicular axes (x, y in 2D; x, y, z in 3D) to locate points using ordered pairs or triples. Polar coordinates use $(r, \\theta)$, cylindrical use $(r, \\theta, z)$, and spherical use $(r, \\theta, \\phi)$ - all different from rectangular/Cartesian systems.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "polar coordinate system",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Cartesian coordinate system",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "cylindrical coordinate system",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "spherical coordinate system",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "physical_quantities",
+        "scalar_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_002",
+      "questionText": "Addition of vectors obeys",
+      "explanation1": "Vector addition obeys multiple laws: (1) Commutative law: $\\vec{A} + \\vec{B} = \\vec{B} + \\vec{A}$, (2) Associative law: $(\\vec{A} + \\vec{B}) + \\vec{C} = \\vec{A} + (\\vec{B} + \\vec{C})$, (3) Distributive law: $k(\\vec{A} + \\vec{B}) = k\\vec{A} + k\\vec{B}$ where $k$ is a scalar. All three laws are valid for vector operations, making D the correct answer.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "commutative law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "distributive law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "associative law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "all given laws in a, b and c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "definitions",
+        "vector_properties",
+        "vector_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_003",
+      "questionText": "A vector can be multiplied by a number. The number may be",
+      "explanation1": "A vector can be multiplied by any scalar quantity: (1) Dimensionless scalars like pure numbers (e.g., 2, 0.5), (2) Dimensional scalars like mass or time (e.g., $\\vec{p} = m\\vec{v}$ where mass has dimensions), (3) Negative scalars which reverse the vector direction (e.g., $-\\vec{A}$ has same magnitude but opposite direction). All options are valid, so D is correct.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "dimensionless",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "dimensional scalar",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "negative",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "all a, b and c are correct",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "density",
+        "vector_vs_scalar",
+        "scalar_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_004",
+      "questionText": "Null vector is a vector which has",
+      "explanation1": "A null vector (zero vector) $\\vec{0}$ has two defining properties: (1) Zero magnitude ($|\\vec{0}| = 0$), and (2) Arbitrary or undefined direction (since with zero magnitude, direction is meaningless). It results when equal and opposite vectors cancel or when a vector is multiplied by zero. Both properties A and B are correct characteristics of a null vector.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "zero magnitude",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "no specific direction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "both a and b are correct",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "both a and b are not correct",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "cartesian_coordinates",
+        "coordinate_system"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_005",
+      "questionText": "Which of the following is a Vector?",
+      "explanation1": "Force ($\\vec{F}$) is a vector quantity as it has both magnitude (strength of push/pull) and direction (line of action). It follows vector addition laws (parallelogram law). Energy, Power, and Mass are all scalar quantities - they have magnitude only. Energy is the capacity to do work, Power is rate of energy transfer, and Mass is the amount of matter - none require direction.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Power",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Force",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Mass",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "3d_coordinates",
+        "z_axis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_012",
+      "questionText": "Two forces of 6N and 8N can be applied to produce an effect of a single force of:",
+      "explanation1": "The resultant of two forces ranges from $|F_1 - F_2|$ (minimum, when opposite) to $F_1 + F_2$ (maximum, when same direction). For 6N and 8N: Minimum = $8 - 6 = 2$ N, Maximum = $8 + 6 = 14$ N. The resultant must lie between 2N and 14N. Only 11N falls in this range. Options A (1N), B (15N), and D (20N) are all outside the possible range.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "15 N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "11 N",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "20 N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "rectangular_components",
+        "vector_resolution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_013",
+      "questionText": "A force has magnitude 20N. It's one rectangular component is 12N, the other rectangular component must be:",
+      "explanation1": "For rectangular (perpendicular) components, use Pythagorean theorem: $F^2 = F_x^2 + F_y^2$. Given $F = 20$ N and $F_x = 12$ N: $(20)^2 = (12)^2 + F_y^2$, so $400 = 144 + F_y^2$, giving $F_y^2 = 256$, thus $F_y = 16$ N. The components 12N and 16N combine to give resultant 20N (a 3-4-5 triangle scaled by 4).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "14 N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "16 N",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "32 N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "position_vector",
+        "coordinate_system"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_014",
+      "questionText": "The dimension of torque is",
+      "explanation1": "Torque ($\\tau$) = Force × Perpendicular distance = $\\vec{r} \\times \\vec{F}$. Dimension of force = $[MLT^{-2}]$, dimension of distance = $[L]$. Therefore, dimension of torque = $[MLT^{-2}] × [L] = [ML^2T^{-2}]$. This is the same dimension as work and energy, though torque is a vector while work is a scalar.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[ML^2T^-2]",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "[MLT^-2]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[ML^2T]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "[MLT^2]",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pythagorean_theorem",
+        "vector_magnitude",
+        "resultant_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_015",
+      "questionText": "Torque acting on a body determines:",
+      "explanation1": "Torque ($\\tau$) is the rotational analog of force. Just as force produces linear acceleration ($F = ma$), torque produces angular acceleration ($\\tau = I\\alpha$, where $I$ is moment of inertia and $\\alpha$ is angular acceleration). Torque causes change in rotational motion, not linear motion. Linear acceleration is determined by net force, not torque.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "acceleration",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "linear acceleration",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "angular acceleration",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "direction of motion of the body",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_vectors",
+        "position_vector",
+        "2d_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_016",
+      "questionText": "A body in equilibrium:",
+      "explanation1": "A body in equilibrium has zero net force acting on it ($\\sum\\vec{F} = 0$). By Newton's first law, such a body either remains at rest (static equilibrium) or continues in uniform motion in a straight line (dynamic equilibrium). Both states satisfy equilibrium conditions. Option D is incorrect because 'motion' includes accelerated motion, which is not equilibrium.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "always at rest",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "always in uniform motion",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "may be at rest or in uniform motion",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "may be at rest or in motion",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "dot_product",
+        "scalar_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_017",
+      "questionText": "A body will be in complete equilibrium when it is satisfying:",
+      "explanation1": "Complete equilibrium requires two conditions: (1) First condition: $\\sum\\vec{F} = 0$ (no net force, no linear acceleration), and (2) Second condition: $\\sum\\vec{\\tau} = 0$ (no net torque, no angular acceleration). Satisfying only one condition gives partial equilibrium. For example, a couple has $\\sum\\vec{F} = 0$ but $\\sum\\vec{\\tau} \\neq 0$. Both conditions must be satisfied for complete equilibrium.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1st condition of equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2nd condition of equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "both 1st and 2nd condition of equilibrium",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "impossible",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectangular_components",
+        "vector_resolution",
+        "force_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_018",
+      "questionText": "Which one is not a type of dynamic equilibrium?",
+      "explanation1": "Dynamic equilibrium occurs when a body is in uniform motion (translational or rotational) with zero net force/torque. Static equilibrium is when a body is at rest with zero net force/torque. Since static equilibrium specifically means the body is stationary (not moving), it is NOT a type of dynamic equilibrium. Rotational and translational equilibrium can be dynamic if the body is in uniform motion.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "rotational equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "translational equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "static equilibrium",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "both a and c are correct answer.",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "scalar_product",
+        "parallel_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_019",
+      "questionText": "Which of the following pairs does not have identical dimensions?",
+      "explanation1": "Checking dimensions: (A) Torque and Work both have $[ML^2T^{-2}]$, (B) Momentum ($mv$) and Impulse ($F\\Delta t$) both have $[MLT^{-1}]$, (C) Energy and Work both have $[ML^2T^{-2}]$. However, (D) Mass has dimension $[M]$ while Moment of Inertia ($I = mr^2$) has dimension $[ML^2]$. These are different, making D the correct answer.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "torque and work",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "momentum and impulse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "energy and work",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "mass and moment of inertia",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "position_vector",
+        "coordinate_planes",
+        "3d_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_020",
+      "questionText": "A central force is that which",
+      "explanation1": "A central force acts along the line joining the particle to a fixed point (the center). Since torque is given by $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$, and for a central force $\\vec{F}$ is parallel or antiparallel to $\\vec{r}$, the cross product is zero ($\\vec{r} \\times \\vec{F} = 0$). Therefore, a central force cannot produce torque about the center. This is why angular momentum is conserved in central force fields.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "can produce torque",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "cannot produce torque",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "sometimes can produce torque some time cannot",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "has no relation with torque",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "vector_direction",
+        "right_hand_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_021",
+      "questionText": "It is easier to turn a steering wheel with both hands than with a single hand because",
+      "explanation1": "When both hands apply equal and opposite forces on opposite sides of the steering wheel, they form a couple. A couple consists of two parallel forces equal in magnitude but opposite in direction, separated by a perpendicular distance. The torque produced by a couple is $\\tau = F \\times d$, where $d$ is the diameter of the wheel. This produces pure rotation without translation, making it more effective than a single hand applying force.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "accelerating force increases on the wheel",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "two forces act on the wheel",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "two hands provide firm grip",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "couple acts on the wheel",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "orthogonality",
+        "rectangular_components",
+        "vector_resolution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_022",
+      "questionText": "A scalar is a physical quantity which is completely specified by",
+      "explanation1": "By definition, a scalar quantity is one that can be fully described by a single numerical value (magnitude) and an appropriate unit. It does not possess any directional properties. Common examples include mass, temperature, and time. The value of a scalar remains invariant under rotation of the coordinate system.",
+      "explanation2": "Options A and C are incorrect because they describe properties of vector quantities. Direction is irrelevant for scalars. For instance, stating that a temperature is $25^\\circ\\text{C}$ 'to the north' is physically meaningless. Magnitude alone is the sufficient and necessary condition for specifying a scalar.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Direction only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnitude only",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both magnitude and direction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "physical_quantities",
+        "scalar_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_023",
+      "questionText": "Vectors are those physical quantities which require",
+      "explanation1": "Vector quantities are those that possess both a numerical size (magnitude) and a specific orientation in space (direction). Furthermore, they must obey the laws of vector addition, such as the parallelogram law. Examples include velocity, force, and magnetic field.",
+      "explanation2": "Option A is incomplete because it only describes scalars. Option C is incomplete because a direction without a magnitude does not represent a physical quantity. A vector must have both components to be meaningfully defined and used in physical equations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnitude",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnitude and directions",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Direction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "vector_properties",
+        "vector_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_024",
+      "questionText": "Which of the following is a scalar quantity?",
+      "explanation1": "Density is defined as mass per unit volume. Since mass and volume are both scalar quantities, their ratio, density, is also a scalar. It remains constant regardless of the orientation of the object and does not possess directional characteristics.",
+      "explanation2": "Options B, C, and D are vector quantities. Displacement ($\\vec{d}$) is a change in position with a specific direction. Torque ($\\vec{\\tau}$) involves rotation about an axis. Weight ($\\vec{W}$) is the force of gravity acting downwards, thus having both magnitude and direction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Density",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Displacement",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Torque",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Weight",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "density",
+        "vector_vs_scalar",
+        "scalar_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_025",
+      "questionText": "In accordance with axes system, x and y axes are drawn by two lines that are",
+      "explanation1": "The standard Cartesian coordinate system utilizes orthogonal axes. By convention, the x-axis and y-axis are drawn perpendicular to each other ($90^\\circ$ angle) to ensure that the coordinates are independent. This orthogonality allows any point in a plane to be uniquely represented as an ordered pair $(x, y)$.",
+      "explanation2": "Options A and D describe lines that are parallel or collinear, which cannot form a coordinate system. Option C describes a non-orthogonal system, which is not the standard axes system used in elementary physics. Perpendicularity is the defining feature of rectangular coordinates.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parallel to each other",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Perpendicular to each other",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "at 45° with each other",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "at 0° with each other",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "cartesian_coordinates",
+        "coordinate_system"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_026",
+      "questionText": "An axis which is at right angle to both X and Y axes and points in space is called",
+      "explanation1": "In a three-dimensional rectangular coordinate system, the third dimension is represented by the Z-axis. This axis is mutually perpendicular to both the X and Y axes. According to the right-hand rule, if X is to the right and Y is up, Z points out of the plane toward the observer.",
+      "explanation2": "Option A refers to a vector of magnitude one, not an axis itself. Option B is not a standard term in coordinate geometry. The Z-axis is the conventional terminology for the third orthogonal direction in 3D Euclidean space.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Unit vector axis",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Zero vector axis",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Z-axis",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "3d_coordinates",
+        "z_axis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_027",
+      "questionText": "Two forces of 10N and 15N are acting simultaneously on an object in the same direction. Their resultant is",
+      "explanation1": "When two vectors act in the same direction, the angle between them is $0^\\circ$. The magnitude of the resultant is simply the algebraic sum of their individual magnitudes: $R = 10\\text{N} + 15\\text{N} = 25\\text{N}$. This follows from the law of cosines where $\\cos(0^\\circ) = 1$.",
+      "explanation2": "Option A would require opposite directions and equal magnitudes. Option B would be the resultant if the forces were in opposite directions ($15 - 10 = 5\\text{N}$). Option D represents the product of the magnitudes, which is not applicable to vector addition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "25N",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "150N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_addition",
+        "parallel_vectors",
+        "resultant_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_028",
+      "questionText": "Negative of vector can be made when",
+      "explanation1": "The negative of a vector $\\vec{A}$ is defined as a vector $-\\vec{A}$ that has the same magnitude as $\\vec{A}$ but points in the exactly opposite direction ($180^\\circ$ difference). Mathematically, adding a vector to its negative results in a null vector.",
+      "explanation2": "Option A describes a magnitude, which is always scalar and non-negative. Option C describes a perpendicular vector, which is not the same as a negative vector. The primary requirement for a negative vector is the complete reversal of direction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnitude is zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Directions is reversed with negative sign",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Only direction is changed to right angle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_properties",
+        "vector_addition",
+        "negative_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_029",
+      "questionText": "If two non-zero vectors A and B are parallel to each other, then A . B is equal to",
+      "explanation1": "The dot product (scalar product) is defined as $\\vec{A} \\cdot \\vec{B} = AB\\cos\\theta$. For parallel vectors, the angle $\\theta$ is $0^\\circ$. Since $\\cos(0^\\circ) = 1$, the expression simplifies to $AB(1) = AB$. Thus, the dot product of parallel vectors equals the product of their magnitudes.",
+      "explanation2": "Option A is the result for perpendicular vectors where $\\cos 90^\\circ = 0$. Options C and D confuse vector operations with simple algebraic addition or subtraction of magnitudes, which does not represent the scalar product.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "AB",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "A + B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A - B",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "scalar_product",
+        "parallel_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_030",
+      "questionText": "When a vector is multiplied by a scalar, the product of the quantity will be",
+      "explanation1": "Multiplying a vector $\\vec{A}$ by a positive scalar $k$ results in a new vector $k\\vec{A}$ whose magnitude is scaled by $k$ while its direction remains the same. Since the product is a vector and the direction is preserved (for $k > 0$), both A and C are technically correct, making D the best choice.",
+      "explanation2": "Option B is incorrect because the direction does not change to a random new orientation; it remains along the same line of action. Scalar multiplication scales the magnitude and may flip the direction (if $k < 0$), but it does not create a new arbitrary direction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A new vector quantity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "New direction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Same direction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A and C",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "scalar_multiplication",
+        "vector_properties",
+        "vector_algebra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_031",
+      "questionText": "The vector product of two vectors is zero, when",
+      "explanation1": "The magnitude of the vector product (cross product) is $|\\vec{A} \\times \\vec{B}| = AB\\sin\\theta$. For parallel vectors, the angle $\\theta$ is $0^\\circ$. Since $\\sin(0^\\circ) = 0$, the cross product vanishes, resulting in a null vector.",
+      "explanation2": "Option B is a specific case of parallel vectors. Option C gives the maximum magnitude as $\\sin 90^\\circ = 1$. Option D results in a non-zero magnitude of $AB\\sin 60^\\circ \\approx 0.866AB$. Only the parallel condition ensures a zero cross product.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are parallel to each other",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "They are equal vectors",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "They are perpendicular to each other",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "They are inclined at angle of 60°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "parallel_vectors",
+        "vector_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_032",
+      "questionText": "If A . B = 0 and also A x B = 0, then",
+      "explanation1": "The condition $\\vec{A} \\cdot \\vec{B} = 0$ implies the vectors are perpendicular or one is null. The condition $\\vec{A} \\times \\vec{B} = 0$ implies they are parallel or one is null. Since two non-zero vectors cannot be simultaneously parallel and perpendicular, at least one of the vectors must be a null vector.",
+      "explanation2": "Options A, B, and C only satisfy one of the two conditions given. If they are perpendicular, the cross product is non-zero. If they are parallel, the dot product is non-zero (for non-zero vectors). Thus, D is the only logical conclusion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A and B are perpendicular to each other",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A and B are anti-parallel to each other",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A and B are parallel to each other",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Either A or B is a null vector",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "cross_product",
+        "null_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_033",
+      "questionText": "X and Y components of vector A are",
+      "explanation1": "By standard convention in trigonometry, when a vector $\\vec{A}$ makes an angle $\\theta$ with the positive x-axis, its horizontal component is $A\\cos\\theta$ and its vertical component is $A\\sin\\theta$. This follows from the definitions of sine and cosine in a right-angled triangle.",
+      "explanation2": "Option A reverses the trigonometric functions, which would only be correct if the angle was measured from the y-axis. Option C is mathematically incorrect as $\\tan\\theta$ does not represent a component magnitude directly. Standard resolution always employs sine and cosine functions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ax = A sin θ; Ay = A cos θ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ax = A cos θ; Ay = A sin θ",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Ax = A cos θ; Ay = A tan θ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "rectangular_components",
+        "vector_resolution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_034",
+      "questionText": "Position vector is a vector, which describes the",
+      "explanation1": "A position vector ($\\vec{r}$) is specifically used to designate the location of a point in space relative to a fixed reference point, usually the origin $(0,0,0)$ of the coordinate system. Its tail is at the origin and its head is at the coordinates of the point.",
+      "explanation2": "Options B and C describe relative position or displacement vectors. While location can be described relative to any point, the formal definition of the 'position vector' in physics specifically identifies the origin as the reference starting point.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Location of a point with respect to origin",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Location of a point with respect to any point",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Location of a point with respect to some related point",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "position_vector",
+        "coordinate_system"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_035",
+      "questionText": "Two vectors AB and BC act on point B at right angle to each other. The magnitude of their resultant is 13 and the magnitude of BC is 12, then the magnitude of AB is",
+      "explanation1": "Since the vectors are at a right angle, their resultant $R$ follows the Pythagorean theorem: $R^2 = |AB|^2 + |BC|^2$. Given $R = 13$ and $|BC| = 12$, we have $13^2 = |AB|^2 + 12^2$. This simplifies to $169 = |AB|^2 + 144$, which yields $|AB|^2 = 25$ and thus $|AB| = 5$.",
+      "explanation2": "Option A is the sum of the magnitudes ($12+13$), which is incorrect for perpendicular vectors. Options B and D do not satisfy the Pythagorean identity. The integers 5, 12, and 13 form a standard Pythagorean triple, confirming the result.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "25",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pythagorean_theorem",
+        "vector_magnitude",
+        "resultant_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_036",
+      "questionText": "The position vector in two dimensions is represented as:",
+      "explanation1": "In a 2D Cartesian plane, the position of a point $(x, y)$ is represented by the vector $\\vec{r} = x\\hat{i} + y\\hat{j}$, where $\\hat{i}$ and $\\hat{j}$ are the unit vectors along the x and y axes respectively. This vector describes the displacement from the origin to the point.",
+      "explanation2": "Option B uses unit vectors $\\hat{j}$ and $\\hat{k}$, which typically represent the y-z plane in 3D. Option C is notationally inconsistent and represents a 3D vector. Option A is the unique and correct standard form for a 2D position vector.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "r = xi + yj",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "r = aj + bk",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "r = xz + yi + zk",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A and C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_vectors",
+        "position_vector",
+        "2d_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_037",
+      "questionText": "The magnitude of the scalar product is",
+      "explanation1": "The scalar product, or dot product, of two vectors $\\vec{A}$ and $\\vec{B}$ is defined as the product of the magnitude of the first vector and the projection of the second vector onto the first. Mathematically, this is expressed as $\\vec{A} \\cdot \\vec{B} = AB\\cos\\theta$.",
+      "explanation2": "Option A represents the magnitude of the vector (cross) product. Option C is only true if the vectors are parallel ($\\theta = 0^\\circ$). The definition of the scalar product fundamentally depends on the cosine of the angle between the vectors.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "AB sin θ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "AB cos θ",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "AB",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "dot_product",
+        "scalar_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_038",
+      "questionText": "Which of the following may be the rectangular components of force 10 Newton?",
+      "explanation1": "Rectangular components $F_x$ and $F_y$ must satisfy the relation $F^2 = F_x^2 + F_y^2$. For a force of $10\\text{N}$, the sum of the squares must be 100. Checking option A: $6^2 + 8^2 = 36 + 64 = 100$. This perfectly satisfies the requirement for a $10\\text{N}$ force.",
+      "explanation2": "Options B, C, and D do not satisfy the Pythagorean identity for a magnitude of 10. For instance, in B, $2.5^2 + 7.5^2 = 62.5 \\neq 100$. In D, $3^2 + 5^2 = 34 \\neq 100$. Only A provides components that correctly reconstruct the original vector magnitude.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 and 8 Newtons",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2.5 and 7.5 Newtons",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 and 5 Newtons",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3 and 5 Newtons",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectangular_components",
+        "vector_resolution",
+        "force_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_039",
+      "questionText": "When the scalar product of two vectors are parallel to each other then A . B is of",
+      "explanation1": "The dot product is defined as $\\vec{A} \\cdot \\vec{B} = AB\\cos\\theta$. For parallel vectors, $\\theta = 0^\\circ$ and $\\cos\\theta$ is at its maximum value of 1. Consequently, the dot product reaches its maximum possible value of $AB$.",
+      "explanation2": "Option B is incorrect because the minimum value (most negative) occurs at $180^\\circ$ where $\\cos 180^\\circ = -1$. Option C occurs when the vectors are perpendicular ($90^\\circ$). Since 1 is the upper bound for the cosine function, the parallel case yields the maximum product.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maximum value",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Minimum value",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "scalar_product",
+        "parallel_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_040",
+      "questionText": "The position vector of a point in xz-plane is given by:",
+      "explanation1": "A point in the xz-plane has a y-coordinate of zero. Therefore, its position vector will only have components along the x-axis (unit vector $\\hat{i}$) and the z-axis (unit vector $\\hat{k}$). This is represented as $\\vec{r} = x\\hat{i} + z\\hat{k}$.",
+      "explanation2": "Option A represents the xy-plane. Option B represents the yz-plane. Option C represents a general point in 3D space. Since the question specifies the xz-plane, the component associated with the y-axis must be zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "r = xi + yj",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "r = yi + zk",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "r = xi + yj + zk",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "r = xi + zk",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "position_vector",
+        "coordinate_planes",
+        "3d_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_041",
+      "questionText": "In right hand rule, the direction of the product vector will be",
+      "explanation1": "The right-hand rule for the cross product $\\vec{C} = \\vec{A} \\times \\vec{B}$ involves curling the fingers of the right hand from $\\vec{A}$ toward $\\vec{B}$. The outstretched thumb then points in the direction of the resultant vector $\\vec{C}$, which is perpendicular to both $\\vec{A}$ and $\\vec{B}$.",
+      "explanation2": "Option B is incorrect as the product vector is represented by the thumb itself, not perpendicular to it. Option C describes the input vectors' orientation or the 'sweep' of the operation, but not the final direction of the cross product vector.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Along the thumb erect",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Perpendicular to the erect thumb",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Along the rotation of fingers",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "vector_direction",
+        "right_hand_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_042",
+      "questionText": "The rectangular components of a vector have angle between them",
+      "explanation1": "Rectangular components are obtained by projecting a vector onto mutually perpendicular axes. In a standard Cartesian system, these are the $x, y,$ and $z$ axes. By definition, the angle between any pair of rectangular components is exactly $90^\\circ$.",
+      "explanation2": "Any other angle would mean the components are not rectangular but rather oblique. The terminology 'rectangular' is synonymous with orthogonality in the context of vector resolution and coordinate systems.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "90°",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "120°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "60°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "orthogonality",
+        "rectangular_components",
+        "vector_resolution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_043",
+      "questionText": "The cross product of j x k is given by",
+      "explanation1": "The unit vectors $\\hat{i}, \\hat{j}, \\hat{k}$ follow a cyclic order in cross products. According to the right-hand rule, $\\hat{i} \\times \\hat{j} = \\hat{k}$, $\\hat{j} \\times \\hat{k} = \\hat{i}$, and $\\hat{k} \\times \\hat{i} = \\hat{j}$. Since the sequence $\\hat{j} \\rightarrow \\hat{k}$ follows the positive cyclic order, the result is $\\hat{i}$.",
+      "explanation2": "Option D would be the result for the reverse product $\\hat{k} \\times \\hat{j}$, as the cross product is anti-commutative. Options B and C are impossible because the cross product of two orthogonal vectors must be perpendicular to both.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "i",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "j",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "k",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-i",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "unit_vectors",
+        "vector_algebra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_044",
+      "questionText": "The dot product of two vectors is negative when",
+      "explanation1": "The dot product is given by $\\vec{A} \\cdot \\vec{B} = AB\\cos\\theta$. For the product to be negative, $\\cos\\theta$ must be negative, which occurs when the angle $\\theta$ is between $90^\\circ$ and $180^\\circ$. For anti-parallel vectors, $\\theta = 180^\\circ$ and $\\cos 180^\\circ = -1$, resulting in a negative value.",
+      "explanation2": "Option A results in a positive value ($AB$). Option B results in zero as $\\cos 90^\\circ = 0$. Only an obtuse angle or the anti-parallel case provides a negative scalar product.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are parallel vectors",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "They are perpendicular vectors",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "They are anti-parallel vectors",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above is correct",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "scalar_product",
+        "vector_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_045",
+      "questionText": "The self-product of two vectors in cross product is",
+      "explanation1": "The self-product of a vector $\\vec{A}$ with itself ($\\vec{A} \\times \\vec{A}$) involves an angle of $0^\\circ$. Since $\\sin 0^\\circ = 0$, the magnitude of the cross product $A \\cdot A \\sin 0^\\circ$ is zero, resulting in a null vector.",
+      "explanation2": "Option B describes the result of a dot product ($\\vec{A} \\cdot \\vec{A} = A^2$), not a cross product. Option C is mathematically impossible as the cross product must be perpendicular to the original vector, and a vector cannot be perpendicular to itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Square of vector",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Only same vector",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "vector_properties",
+        "self_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_046",
+      "questionText": "Can the magnitude of a vector have a negative value?",
+      "explanation1": "Magnitude is defined as the absolute size or length of a vector, calculated as the principal square root of the sum of the squares of its components. Since square roots of positive sums are always non-negative, the magnitude of a vector cannot be negative.",
+      "explanation2": "While vector components or dot products can be negative, the magnitude itself represents a distance in vector space. A negative sign preceding a vector indicates a reversal of direction, not a negative magnitude.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "No",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Yes",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Yes in some cases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "vector_properties",
+        "vector_magnitude"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_047",
+      "questionText": "Two forces are acting together on an object. The magnitude of their resultant is of minimum value when the angle between the forces is",
+      "explanation1": "The resultant magnitude is $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$. This value is minimized when $\\cos\\theta$ is at its minimum of -1, which occurs at $\\theta = 180^\\circ$. In this anti-parallel configuration, the resultant is $R = |A - B|$.",
+      "explanation2": "Option A gives the maximum value ($R = A + B$). Options B and C result in intermediate values because $\\cos 90^\\circ = 0$ and $\\cos 120^\\circ = -0.5$. The angle of $180^\\circ$ always yields the smallest possible resultant magnitude.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "90°",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "120°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "180°",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "vector_addition",
+        "resultant_vector",
+        "vector_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_048",
+      "questionText": "Negative of vector can be made by",
+      "explanation1": "To obtain the negative of a vector, its magnitude must remain unchanged while its direction is rotated by $180^\\circ$. This transformation effectively reflects the vector through the origin, satisfying the condition $\\vec{A} + (-\\vec{A}) = 0$.",
+      "explanation2": "Option A is incorrect as the absolute value refers to magnitude, which is a scalar. Option B is poorly defined; reversing an axis is not the same as reversing a vector. Reversing the vector's own direction is the standard definition of negation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "taking absolute value",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "making the direction reverses of axis",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "reversing the direction",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_properties",
+        "vector_algebra",
+        "negative_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_049",
+      "questionText": "When a vector is multiplied by a scalar of positive value, the product of the quantity will be",
+      "explanation1": "Multiplication of a vector $\\vec{A}$ by a positive scalar $n$ changes the magnitude to $n|\\vec{A}|$ but preserves the direction. This operation is a linear scaling that stretches or compresses the vector along its original line of action.",
+      "explanation2": "Option B would only be true if the scalar were negative. Option C would require a cross product with a different vector, as scalar multiplication cannot rotate a vector. For a positive scalar, the direction remains invariant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "multiple of the vector quantity in the same direction",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "multiple of the vector quantity in the opposite direction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "multiple of the vector quantity perpendicular to the original vector",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "scalar_multiplication",
+        "vector_properties",
+        "vector_algebra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_050",
+      "questionText": "Null vector may have",
+      "explanation1": "A null vector has a magnitude of zero. Because it has no length, it does not point in any unique direction. Mathematically, it is assigned an indeterminate direction, meaning it can be considered to point in any direction to satisfy vector equations.",
+      "explanation2": "Option A is incorrect because a specific direction would imply a non-zero displacement along an axis. Since the start and end points of a null vector coincide, there is no line of action to define a specific orientation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Specific direction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Any direction",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Not A and B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_properties",
+        "null_vector",
+        "zero_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_051",
+      "questionText": "If A = Ai + Aj and B = Bi + Bj are non-parallel vectors, then the direction of A x B is",
+      "explanation1": "The vectors $\\vec{A}$ and $\\vec{B}$ lie in the $xy$-plane, as they only have components along $\\hat{i}$ and $\\hat{j}$. The cross product $\\vec{A} \\times \\vec{B}$ is always perpendicular to the plane containing the vectors, which corresponds to the $z$-axis ($\\hat{k}$ direction).",
+      "explanation2": "Options A and B are incorrect because the cross product must be perpendicular to both input vectors. Since the input vectors are restricted to the $x$ and $y$ dimensions, the output cannot lie within that same plane.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Along x-axis",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Along y-axis",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Along z-axis",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "unit_vectors",
+        "3d_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_052",
+      "questionText": "Which of the following is the only vector quantity?",
+      "explanation1": "Momentum ($\\vec{p} = m\\vec{v}$) is the product of mass and velocity. Since velocity is a vector, momentum possesses both magnitude and the direction of the velocity vector. It is a fundamental vector quantity in Newtonian mechanics.",
+      "explanation2": "Options A, B, and C are all scalar quantities. Temperature is a measure of average kinetic energy and has no direction. Energy and power represent work and the rate of doing work, both of which are scalars defined without directional dependence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Power",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Momentum",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "momentum",
+        "vector_quantities",
+        "scalar_vs_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_053",
+      "questionText": "Which of the following lists of physical quantities consists only of vectors?",
+      "explanation1": "Force ($\\vec{F}$), acceleration ($\\vec{a}$), and velocity ($\\vec{v}$) are all physical quantities that require both magnitude and direction for their complete specification. They all obey the laws of vector addition, forming a consistent list of vectors.",
+      "explanation2": "In Option A, time and temperature are scalars. In Option B, volume is a scalar. In Option C, mass is a scalar. A list consisting strictly of vectors must exclude any quantity that can be described solely by a magnitude.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Time, temperature, velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Force, volume, momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Velocity, acceleration, mass",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Force, acceleration, velocity",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "physical_quantities",
+        "vector_quantities",
+        "vector_lists"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_054",
+      "questionText": "The angle between rectangular components of a vector is",
+      "explanation1": "Rectangular components are obtained by projecting a vector onto axes that are at right angles to each other. In a standard Cartesian system, these are the $x, y,$ and $z$ axes. Consequently, the angle between any pair of rectangular components is exactly $90^\\circ$.",
+      "explanation2": "Any angle other than $90^\\circ$ would imply that the components are oblique rather than rectangular. The term 'rectangular' itself denotes the orthogonality of the axes onto which the vector is resolved.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "90",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "60",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "45",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "120",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "orthogonality",
+        "rectangular_components",
+        "vector_resolution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_055",
+      "questionText": "A force of 10N is acting along y-axis. Its component along x-axis is",
+      "explanation1": "The x-axis and y-axis are perpendicular ($90^\\circ$). The component of a vector along a direction at an angle $\\theta$ is $F\\cos\\theta$. For a force acting strictly along the y-axis, the angle with the x-axis is $90^\\circ$. Since $\\cos 90^\\circ = 0$, the horizontal component is zero.",
+      "explanation2": "A vector has no magnitude in a direction perpendicular to its own line of action. Since the force is purely vertical, it has zero horizontal effect. This is a fundamental property of orthogonal vector components.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "10N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "20N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "100N",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "rectangular_components",
+        "vector_resolution",
+        "force_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_056",
+      "questionText": "Two forces of 10N and 15N are acting simultaneously on an object in the same direction. Their resultant is",
+      "explanation1": "When two forces act in the same direction, the angle between them is $0^\\circ$. The magnitude of the resultant is the arithmetic sum of the individual magnitudes: $10\\text{N} + 15\\text{N} = 25\\text{N}$. This represents the maximum possible resultant for these two forces.",
+      "explanation2": "Option A would require the forces to be equal and opposite. Option B would be the resultant if the forces were in opposite directions ($15 - 10 = 5\\text{N}$). Addition is the correct rule for parallel vectors acting in the same sense.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "25N",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "150N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_addition",
+        "parallel_vectors",
+        "resultant_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_057",
+      "questionText": "If the dot product of two non-zero vectors vanishes, the vectors will be",
+      "explanation1": "The dot product is defined as $\\vec{A} \\cdot \\vec{B} = AB\\cos\\theta$. For non-zero vectors, the product can only be zero if $\\cos\\theta = 0$. This occurs when the angle $\\theta$ between the vectors is $90^\\circ$, meaning they are perpendicular or orthogonal.",
+      "explanation2": "Option A corresponds to parallel vectors ($\\theta = 0^\\circ$). Option B corresponds to anti-parallel vectors ($\\theta = 180^\\circ$). Option D is excluded by the problem statement which specifies that the vectors are non-zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "in the same direction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "opposite to each other",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Perpendicular to each other",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "orthogonality",
+        "scalar_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_058",
+      "questionText": "If two non-zero vector A and B are parallel to each other, then A . B is equal to",
+      "explanation1": "The correct answer is B because the scalar (dot) product of two vectors $\\vec{A}$ and $\\vec{B}$ is defined by the expression $\\vec{A} \\cdot \\vec{B} = AB \\cos\\theta$. For two parallel vectors, the angle $\\theta$ between them is $0^\\circ$. Since $\\cos(0^\\circ) = 1$, the expression simplifies to $\\vec{A} \\cdot \\vec{B} = AB(1) = AB$. This result represents the maximum possible value for the dot product of two vectors with given magnitudes $A$ and $B$.",
+      "explanation2": "Option A is incorrect because a zero dot product occurs only when the vectors are perpendicular ($\\theta = 90^\\circ$). Options C and D are incorrect because they represent the magnitudes of the vector sum or difference, which are not equivalent to the scalar product. The dot product is a scalar quantity resulting from multiplication, whereas $A+B$ and $A-B$ are algebraic operations on magnitudes or vector components that do not define the dot product relationship.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "AB",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "A + B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A - B",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "scalar_product",
+        "vector_algebra",
+        "parallel_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_059",
+      "questionText": "The dot product of two vectors is negative when",
+      "explanation1": "The correct answer is B because the dot product is defined as $\\vec{A} \\cdot \\vec{B} = AB \\cos\\theta$. For anti-parallel vectors, the angle $\\theta$ is $180^\\circ$. Substituting this into the formula yields $AB \\cos(180^\\circ) = AB(-1) = -AB$. Since magnitudes $A$ and $B$ are non-zero and positive, the resulting product is a negative scalar. This indicates that one vector has a component in the opposite direction of the other.",
+      "explanation2": "Option A is incorrect because parallel vectors have an angle of $0^\\circ$, resulting in a positive maximum dot product of $+AB$. Option C is incorrect because perpendicular vectors have an angle of $90^\\circ$, and since $\\cos(90^\\circ) = 0$, their dot product is always zero. The sign of the dot product is entirely dependent on the cosine of the angle between the vectors in a Euclidean space.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are parallel vectors",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "They are anti-parallel vectors",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "They are perpendicular vectors",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above is correct",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "scalar_multiplication",
+        "dot_product",
+        "vector_angles",
+        "anti_parallel_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_060",
+      "questionText": "The vector product of two non-zero vectors is zero, when",
+      "explanation1": "The correct answer is A because the magnitude of the vector (cross) product is given by $|\\vec{A} \\times \\vec{B}| = AB \\sin\\theta$. For parallel vectors, the angle $\\theta$ is $0^\\circ$ (or $180^\\circ$ for anti-parallel). In both cases, $\\sin(0^\\circ) = 0$ and $\\sin(180^\\circ) = 0$, leading to a zero vector product. This physical interpretation signifies that the two vectors do not span any area, which is consistent with the definition of the cross product magnitude.",
+      "explanation2": "Option B is incorrect because perpendicular vectors ($\\theta = 90^\\circ$) result in a maximum cross product magnitude of $AB$, as $\\sin(90^\\circ) = 1$. Option C is incorrect because equal vectors are by definition parallel to each other, so while they do have a zero cross product, Option A is the more general and correct physical condition. Option D is incorrect because at $60^\\circ$, the magnitude is $\\frac{\\sqrt{3}}{2}AB$, which is non-zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are parallel to each other",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "They are perpendicular to each other",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "They are equal vectors",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "They are inclined at angle of 60°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "vector_multiplication",
+        "parallel_vectors",
+        "sin_theta"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_061",
+      "questionText": "If the cross product of two vectors points along the positive z-axis, then the two vectors must lie in",
+      "explanation1": "The cross product $\\vec{C} = \\vec{A} \\times \\vec{B}$ produces a vector perpendicular to the plane containing $\\vec{A}$ and $\\vec{B}$. If the resultant vector points along the z-axis ($\\hat{k}$), then by the right-hand rule, both operand vectors must lie in a plane perpendicular to the z-axis. In a standard Cartesian coordinate system, this plane is the xy-plane. Vectors in the yz-plane would produce a cross product along the x-axis, and vectors in the zx-plane would produce a cross product along the y-axis.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "yz-plane",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "zx-plane",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "xy-plane",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cartesian_coordinates",
+        "cross_product",
+        "right_hand_rule",
+        "vector_planes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_062",
+      "questionText": "Identify the vector quantity:",
+      "explanation1": "The correct answer is B because angular momentum is defined as the cross product of position and linear momentum, $\\vec{L} = \\vec{r} \\times \\vec{p}$. Since it is the result of a vector product, it possesses both magnitude and a specific direction determined by the right-hand rule. Angular momentum describes the rotational motion of an object and is a fundamental vector quantity in classical mechanics.",
+      "explanation2": "Options A, C, and D are incorrect because heat, time, and work are all scalar quantities. Heat is a form of energy transfer and does not have a spatial direction. Time is a fundamental scalar dimension. Work is defined as the dot product of force and displacement ($\\vec{F} \\cdot \\vec{d}$), and by the properties of the dot product, the resulting quantity is a scalar that represents energy change without directional dependence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heat",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Angular momentum",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Time",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Work",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "physical_units",
+        "vector_quantities",
+        "angular_momentum",
+        "scalar_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_063",
+      "questionText": "Which of the following quantities is a scalar?",
+      "explanation1": "The correct answer is D because electrostatic potential is defined as the electric potential energy per unit charge. It is a scalar field that describes the potential at a point in space regardless of direction. Potential is calculated as the negative line integral of the electric field, and since it results from a dot product operation or energy consideration, it lacks directional properties.",
+      "explanation2": "Options A, B, and C are incorrect because they represent vector quantities. Magnetic moment ($\\vec{\\mu}$) has a direction perpendicular to the current loop. Acceleration due to gravity ($\\vec{g}$) is a vector pointing toward the center of the Earth. Electric field ($\\vec{E}$) is a vector defined as force per unit charge and points in the direction that a positive test charge would move.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnetic moment",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Acceleration due to gravity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electric field",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electrostatic potential",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrostatic_potential",
+        "electric_field",
+        "scalar_quantities",
+        "physics_fundamentals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_064",
+      "questionText": "A boat which has a speed of 5 km/h in still water crosses a river of width 1 km along the shortest path in 15 minutes. The velocity of the river in km/h is:",
+      "explanation1": "The correct answer is B because the boat must travel along the shortest path (perpendicular to the banks). Let the boat's speed in still water be $v_b = 5$ km/h and the river velocity be $v_w$. The resultant velocity $v$ must be directed straight across: $v = \\text{width}/\\text{time} = 1 \\text{ km} / 0.25 \\text{ h} = 4$ km/h. Using the Pythagorean relation for the velocity triangle, $v_b^2 = v^2 + v_w^2$. Thus, $v_w = \\sqrt{5^2 - 4^2} = 3$ km/h.",
+      "explanation2": "Option A is incorrect because a river velocity of $1$ km/h would result in a crossing time different from $15$ minutes if the shortest path is maintained. Option C is incorrect because if $v_w = 4$ km/h, the boat's speed $v_b$ would need to be $\\sqrt{4^2 + 4^2} \\approx 5.6$ km/h. Option D is incorrect as it results from a misapplication of the Pythagorean theorem, likely adding the squares instead of subtracting them to find the river speed.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sqrt(41)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinematics",
+        "vector_addition",
+        "relative_velocity",
+        "river_problem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_065",
+      "questionText": "The magnitudes of vectors A, B and C are 3, 4 and 5 units respectively. If A + B = C, the angle between A and B is:",
+      "explanation1": "The correct answer is A because the magnitudes of the vectors satisfy the Pythagorean theorem. Given $A=3, B=4,$ and $C=5$, the relationship $3^2 + 4^2 = 9 + 16 = 25$ matches $5^2$. For the vector equation $\\vec{A} + \\vec{B} = \\vec{C}$ to hold while the magnitudes satisfy $A^2 + B^2 = C^2$, the vectors $\\vec{A}$ and $\\vec{B}$ must be perpendicular to each other. Therefore, the angle between them is $90^\\circ$ or $\\pi/2$ radians.",
+      "explanation2": "Options B and C are incorrect because they suggest angles derived from non-right triangles where the Law of Cosines would apply with a non-zero cosine term. If the angle were not $90^\\circ$, the magnitude $C$ would be $\\sqrt{A^2 + B^2 + 2AB \\cos\\theta}$. Since $C=5$ exactly matches the right-triangle condition, any other angle would result in a magnitude different from $5$. Option D is incorrect because $45^\\circ$ does not satisfy the Pythagorean relation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "π/2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "cos^-1 0.6",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan^-1 7/5",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "π/4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pythagorean_theorem",
+        "vector_magnitudes",
+        "vector_addition",
+        "triangle_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_066",
+      "questionText": "The angle between two vectors -2i + 3j + k and i + 2j - 4k is:",
+      "explanation1": "The correct answer is B because the dot product of the two vectors is zero. Let $\\vec{A} = -2\\hat{i} + 3\\hat{j} + \\hat{k}$ and $\\vec{B} = \\hat{i} + 2\\hat{j} - 4\\hat{k}$. The dot product calculation $\\vec{A} \\cdot \\vec{B} = (-2)(1) + (3)(2) + (1)(-4) = -2 + 6 - 4 = 0$ confirms orthogonality. Since $\\vec{A} \\cdot \\vec{B} = AB \\cos\\theta = 0$ and the magnitudes are non-zero, $\\cos\\theta$ must be zero, which implies $\\theta = 90^\\circ$.",
+      "explanation2": "Option A is incorrect because an angle of $0^\\circ$ would require the vectors to be parallel multiples of each other. Option C is incorrect because $180^\\circ$ would require the vectors to be anti-parallel (negative multiples). Since the scalar product vanishes, the vectors are strictly orthogonal. Option D is incorrect because $90^\\circ$ is the precise mathematical result derived from the zero dot product condition.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "90°",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "180°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "orthogonality",
+        "vector_angles",
+        "component_method"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_067",
+      "questionText": "The angle between A and B is θ. The value of the triple product A . (B x A) is:",
+      "explanation1": "The correct answer is B because the scalar triple product involves a dot product with a vector that is perpendicular to the first vector. The term $(\\vec{B} \\times \\vec{A})$ produces a vector that is perpendicular to both $\\vec{B}$ and $\\vec{A}$. Therefore, the dot product of $\\vec{A}$ with a vector perpendicular to it is always zero. This is a fundamental property of the scalar triple product when any two vectors in the product are identical.",
+      "explanation2": "Options A, C, and D are incorrect because they suggest non-zero values for the expression. $A^2 B \\sin\\theta$ and $A^2 B \\cos\\theta$ are related to individual product magnitudes but do not account for the orthogonality inherent in $\\vec{A} \\cdot (\\vec{B} \\times \\vec{A})$. Geometrically, this product represents the volume of a parallelepiped with two identical sides, which is zero as the shape lacks a third dimension.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A^2B",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "A^2B sin θ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A^2B cos θ",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "scalar_triple_product",
+        "cross_product",
+        "orthogonality",
+        "vector_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_2_068",
+      "questionText": "If two non-zero vectors A and B obey the relation |A + B| = |A - B| then the angle between them is:",
+      "explanation1": "The correct answer is B because the relation $|\\vec{A} + \\vec{B}| = |\\vec{A} - \\vec{B}|$ implies that the diagonals of a parallelogram formed by vectors $\\vec{A}$ and $\\vec{B}$ are equal. Squaring both sides yields $A^2 + B^2 + 2\\vec{A} \\cdot \\vec{B} = A^2 + B^2 - 2\\vec{A} \\cdot \\vec{B}$, which simplifies to $4\\vec{A} \\cdot \\vec{B} = 0$. This necessitates that the dot product $\\vec{A} \\cdot \\vec{B} = 0$, meaning the vectors must be perpendicular ($\\theta = 90^\\circ$).",
+      "explanation2": "Option A is incorrect because for parallel vectors, the magnitudes of the sum and difference are only equal if one vector is zero. Option C is incorrect because anti-parallel vectors also yield different magnitudes for the sum and difference. Option D is incorrect because at $45^\\circ$, the cosine term in the expansion would not cancel out, resulting in different magnitudes for the sum and difference vectors.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "90°",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "180°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "45°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "vector_addition",
+        "vector_subtraction",
+        "geometric_vectors"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:42:15.523Z",
+    "totalQuestions": 68
+  }
+}

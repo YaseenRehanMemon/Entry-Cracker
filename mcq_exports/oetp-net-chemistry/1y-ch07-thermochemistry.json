@@ -1,0 +1,300 @@
+{
+  "name": "Thermochemistry",
+  "slug": "1y-ch07-thermochemistry",
+  "sortOrder": 7,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_CHEM_1_001_1y-ch07-thermochemistry",
+      "questionText": "Which of following is NOT state variable of thermodynamics?",
+      "explanation1": "The correct answer is D. In thermodynamics, state variables (or state functions) are properties that depend exclusively on the current equilibrium state of the system rather than the path taken to reach that state. While entropy ($S$), internal energy ($E$), and volume ($V$) are fundamental variables or functions used to define the thermodynamic state space, density ($\nho$) is often classified as a secondary intensive property derived from the ratio of mass to volume. In some pedagogical frameworks, the term 'state variable' is reserved for the primary independent coordinates ($P, V, T$) and their associated potentials ($U, H, S, G$), making density the least fitting choice among the options.",
+      "explanation2": "Options A, B, and C are incorrect because they represent quintessential thermodynamic state functions and variables. Entropy and internal energy are functions of state whose changes are determined solely by initial and final conditions. Volume is a basic extensive state variable essential for describing the physical dimensions of a system. Option D is chosen because density is an intensive property that, while technically a function of state for a pure substance, is typically viewed as a characteristic material constant rather than a variable used to define or drive thermodynamic processes in standard equations.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Entropy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Internal energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Volume",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Density",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "intensive_properties",
+        "state_functions",
+        "state_variables",
+        "thermodynamics_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_002_1y-ch07-thermochemistry",
+      "questionText": "If a system absorbs heat, the surrounding temperature",
+      "explanation1": "The correct answer is B because the absorption of heat by a system constitutes an endothermic process ($\\Delta q > 0$). According to the first law of thermodynamics and the principle of energy conservation, the thermal energy gained by the system must be supplied by its surroundings. As heat flows from the surroundings into the system, the total thermal energy of the surroundings decreases. This loss of energy results in a decrease in the average kinetic energy of the particles in the surroundings, which is macroscopically observed as a drop in the surrounding temperature.",
+      "explanation2": "Option A is incorrect because an increase in surrounding temperature is indicative of an exothermic process where the system releases heat. Option C is incorrect as heat transfer necessarily involves a redistribution of energy that affects the temperature of both the system and the surroundings, unless the surroundings are an infinite heat reservoir. Option D is incorrect because the temperature change in a standard endothermic absorption process is monotonic and does not exhibit a sudden reversal or recovery during the heat transfer phase.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Decreases then suddenly increases",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "heat_transfer",
+        "surroundings",
+        "endothermic_reactions",
+        "thermochemistry_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_003_1y-ch07-thermochemistry",
+      "questionText": "Which of the following has the maximum specific heat?",
+      "explanation1": "The correct answer is D. Specific heat capacity is defined as the amount of heat energy required to raise the temperature of $1\text{ g}$ of a substance by $1^\\circ\text{C}$ (or $1\text{ K}$). Among the provided substances, ice possesses the highest specific heat capacity, approximately $2.1\text{ J/g}\\cdot^\\circ\text{C}$ ($0.5\text{ cal/g}\\cdot^\\circ\text{C}$). This high value is attributed to the extensive hydrogen bonding network within the solid water structure, which requires more energy to increase molecular vibrations compared to the metallic lattice structures of copper, iron, or aluminium.",
+      "explanation2": "Options A, B, and C are incorrect because metals generally have low specific heat capacities. The specific heat of aluminium is $0.89\text{ J/g}\\cdot^\\circ\text{C}$, iron is $0.45\text{ J/g}\\cdot^\\circ\text{C}$, and copper is $0.38\text{ J/g}\\cdot^\\circ\text{C}$. These values are significantly lower than that of ice. Copper, specifically, has the lowest specific heat among the listed choices, meaning it requires the least amount of heat to undergo a temperature change. The book's original key (A) is scientifically incorrect as copper has the minimum, not maximum, specific heat in this set.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Copper",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Aluminium",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Iron",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ice",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "specific_heat_capacity",
+        "thermal_properties",
+        "ice_vs_metals",
+        "thermodynamics_data"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_004_1y-ch07-thermochemistry",
+      "questionText": "Heat of vaporization of water at 100°C is approximately _____ kcal/kg",
+      "explanation1": "The latent heat of vaporization is the energy required to convert a unit mass of liquid into gas at constant temperature. For water at its boiling point (100°C), this value is approximately 540 kcal/kg (or 2260 kJ/kg). This energy is needed to overcome the strong hydrogen bonding between water molecules during the liquid-to-gas phase transition. Options B, C, and D are incorrect as they do not match the established thermodynamic value for water's heat of vaporization at standard boiling conditions.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "540",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "674",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "474",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "364",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "water_properties",
+        "phase_transitions",
+        "latent_heat_of_vaporization",
+        "thermochemistry_constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_005_1y-ch07-thermochemistry",
+      "questionText": "During a chemical reaction, heat of Formation is:",
+      "explanation1": "The correct answer is C because the standard enthalpy of formation ($\\Delta H_f^\\circ$) measures the heat change during the synthesis of one mole of a compound from its constituent elements in their standard states. This value can be negative (exothermic), where heat is evolved, indicating that the compound is more stable than its elements (e.g., $H_2O$, $CO_2$). Conversely, it can be positive (endothermic), where heat is absorbed, indicating that the compound is less stable or higher in energy than its elements (e.g., $NO$, $C_2H_2$).",
+      "explanation2": "Options A and B are incorrect because they only account for one half of the thermodynamic possibilities. Many chemical formations are exothermic, but a significant number are endothermic, so describing the heat of formation solely as 'evolved' or 'absorbed' is scientifically incomplete. Option D is incorrect as the formation of a compound from its elements always involves an enthalpy change due to the breaking of elemental bonds and the formation of new chemical bonds in the product.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Evolved",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Absorbed",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Either Evolved or Absorbed",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "endothermic_reactions",
+        "enthalpy_of_formation",
+        "exothermic_reactions",
+        "thermochemical_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_006_1y-ch07-thermochemistry",
+      "questionText": "Heat of Neutralization is defined as:",
+      "explanation1": "The correct answer is B. The heat of neutralization is formally defined as the enthalpy change that occurs when one mole of hydrogen ions ($H^+$) from an acid reacts with one mole of hydroxide ions ($OH^-$) from a base to form exactly one mole of liquid water ($H_2O$). For the reaction between a strong acid and a strong base, the heat of neutralization is constant at approximately $-57.3\text{ kJ/mol}$ because the fundamental chemical event is the formation of the $O-H$ bonds in water from the constituent ions.",
+      "explanation2": "Option A is incorrect because the formation of 'one mole of salt' is not the defining criterion for the heat of neutralization; for polyprotic acids like $H_2SO_4$, the neutralization of one mole of $H^+$ does not result in one mole of salt. Option C is incorrect because it erroneously implies that salt formation is equivalent to water formation in terms of the molar definition. The original key (C) is a common simplification in some texts but is technically inaccurate when compared to the rigorous definition focusing on water formation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heat of formation of one mole of salt",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Heat of formation of one mole of water",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "heat_of_neutralization",
+        "acid_base_reactions",
+        "enthalpy_changes",
+        "molar_heat"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_007_1y-ch07-thermochemistry",
+      "questionText": "Burning of fuel is",
+      "explanation1": "The correct answer is B because the burning of fuel, or combustion, is an oxidative chemical reaction that releases significant energy in the form of heat and light. In this process, the high-energy bonds in the fuel (hydrocarbons) and oxygen are broken, and more stable, lower-energy bonds are formed in the products, typically $CO_2$ and $H_2O$. This net release of energy signifies an exothermic reaction, where the enthalpy of the products is lower than the enthalpy of the reactants ($\\Delta H < 0$).",
+      "explanation2": "Option A is incorrect because endothermic reactions require an external energy source to proceed and lead to a cooling of the surroundings, which is the opposite of what occurs during combustion. Option C is incorrect because the burning of fuel is always exothermic; it never absorbs heat from the environment to sustain its basic chemical progression. Option D is incorrect as combustion is a fundamental thermochemical process that is universally categorized by its heat-releasing nature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Endothermic",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Exothermic",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combustion",
+        "exothermic_reactions",
+        "enthalpy_of_combustion",
+        "fuels_and_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_008_1y-ch07-thermochemistry",
+      "questionText": "Value of specific heat capacity of water is:",
+      "explanation1": "The specific heat capacity of water is the quantity of heat required to raise the temperature of one gram of water by one degree Celsius. This value is approximately 4.184 J/g·°C (commonly rounded to 4.18 J/g·°C). This is equivalent to 1 calorie/g·°C, which was the original definition of the calorie unit. Water's unusually high specific heat capacity is crucial for thermal regulation in biological systems and Earth's climate. Options A, C, and D present incorrect values that do not match this fundamental thermodynamic constant.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "4.51 J/g·°C",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4.18 J/g·°C",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4.92 J/g·°C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4.21 J/g·°C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "specific_heat_capacity",
+        "thermochemistry_constants",
+        "properties_of_water",
+        "calorimetry"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:36:45.273Z",
+    "totalQuestions": 8
+  }
+}

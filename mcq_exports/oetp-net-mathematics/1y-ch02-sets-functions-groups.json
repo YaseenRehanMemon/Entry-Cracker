@@ -1,0 +1,504 @@
+{
+  "name": "Sets, Functions and Groups",
+  "slug": "1y-ch02-sets-functions-groups",
+  "sortOrder": 2,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_1_001_1y-ch02-sets-functions-groups",
+      "questionText": "Which of the following is the associative law for the sets",
+      "explanation1": "The correct answer is C because it represents the associative law for the union of sets. This law states that the grouping of sets in a union operation does not change the resulting set. Mathematically, for any three sets $A$, $B$, and $C$, the property is expressed as $A \\cup (B \\cup C) = (A \\cup B) \\cup C$. This indicates that the union operation is binary and associative, allowing for the evaluation of multiple unions in any order without affecting the final set composition.",
+      "explanation2": "Options A and B are incorrect because they incorrectly combine union ($\\cup$) and intersection ($\\cap$) operations without following the distributive laws. Option A, $A \\cup (B \\cup C) = (A \\cup B) \\cap C$, is not a valid set identity. Option B, $A \\cup (B \\cup C) = A \\cap (B \\cup C)$, incorrectly equates a union with an intersection. These options fail to maintain the consistency of the operation required by the associative law, which must involve the same operator throughout the expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A \\cup (B \\cup C) = (A \\cup B) \\cap C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$A \\cup (B \\cup C) = A \\cap (B \\cup C)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$A \\cup (B \\cup C) = (A \\cup B) \\cup C$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "set_operations",
+        "associative_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_002_1y-ch02-sets-functions-groups",
+      "questionText": "If A and B, B and C are overlapping sets while A and C are disjoint sets. Which of the following can represent the sets A, B and C:",
+      "explanation1": "The correct answer is C. By definition, rational numbers ($\\mathbb{Q}$) and irrational numbers ($\\mathbb{Q}'$) are disjoint sets, meaning $A \\cap C = \\emptyset$. Both rational and irrational numbers are subsets of real numbers ($\\mathbb{R}$), so $A \\cap B = \\mathbb{Q} \\neq \\emptyset$ and $C \\cap B = \\mathbb{Q}' \\neq \\emptyset$. In the context of Pakistani entry tests, 'overlapping' often refers to sets that have at least one common element. Since $A \\cap B$ and $B \\cap C$ are non-empty while $A \\cap C$ is empty, this option satisfies the given conditions. Option A is incorrect because the set of even integers and the set of odd integers are disjoint; however, the question requires sets $B$ and $C$ to be overlapping. Option B is incorrect because squares of natural numbers ($A$) are themselves rational numbers, making $A$ a subset of $C$ ($\\mathbb{Q}$). This results in $A \\cap C = A \\neq \\emptyset$, which contradicts the requirement that $A$ and $C$ must be disjoint sets. Therefore, only option C satisfies all intersection and disjointness requirements.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A = Set of Natural Numbers, B = Set of Even Integers, C = Set of Odd Integers",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A = Set of squares of natural number, B = Set of Even Natural Numbers, C = Set of Rational Numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A = Set of Rational Numbers, B = Set of Real Numbers, C = Set of Irrational Numbers",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_numbers",
+        "set_types",
+        "overlapping_sets",
+        "disjoint_sets"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_003_1y-ch02-sets-functions-groups",
+      "questionText": "If $A \\cap B = A \\cup B$, what you can say about sets A and B?",
+      "explanation1": "The correct answer is D. For any two sets $A$ and $B$, the intersection $A \\cap B$ consists of elements common to both, while the union $A \\cup B$ consists of all elements in either $A$ or $B$. The condition $A \\cap B = A \\cup B$ implies that every element in the union must also be in the intersection. This can only happen if there are no elements in $A$ that are not in $B$, and no elements in $B$ that are not in $A$. Thus, $A \\subseteq B$ and $B \\subseteq A$, which implies $A = B$.",
+      "explanation2": "Option A is incorrect because for disjoint sets, $A \\cap B = \\emptyset$, while $A \\cup B$ contains all elements of both sets; these are unequal unless both sets are empty. Option B is incorrect because overlapping sets have some common elements but also unique elements, which would make the union larger than the intersection. Option C is incorrect because if $A \\subset B$, then $A \\cap B = A$ and $A \\cup B = B$; if $A$ is a proper subset of $B$, the union and intersection remain unequal.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A and B are disjoint sets",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A and B are overlapping sets",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A is subset of B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A and B are equal sets",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "set_operations",
+        "set_equality",
+        "union_intersection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_004_1y-ch02-sets-functions-groups",
+      "questionText": "Which of the following shows that $\\{A\\}$ is a subset of the other set?",
+      "explanation1": "For $\\{A\\} \\subseteq S$, element $A$ must satisfy $A \\in S$. By the Axiom of Regularity in ZFC set theory, no set can contain itself: $A \\notin A$. Options A and C imply $A \\in A$ (self-membership), violating well-foundedness. Option B has $A = \\{0, B\\}$, where $A \\notin \\{0, B\\}$ unless $A = 0$ or $A = B$, neither established. None of the options demonstrate a valid $\\{A\\} \\subseteq S$ relationship without violating foundational set theory principles.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A = \\{0, A, B\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$A = \\{0, B\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$A = \\{A, B\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "set_notation",
+        "subset_relation",
+        "axiom_of_regularity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_005_1y-ch02-sets-functions-groups",
+      "questionText": "If A is subset of B then B is superset of A, this condition holds true for which option?",
+      "explanation1": "By definition, $A \\subseteq B$ means every element of $A$ is in $B$. The statement 'B is a superset of A' ($B \\supseteq A$) is logically equivalent to $A \\subseteq B$—they express the same relationship from opposite perspectives. Option A ($A = B$) is a special case where both $A \\subseteq B$ and $B \\subseteq A$, but not the general condition. Option C ($B \\subseteq A$) reverses the relationship, making A the superset. Option B directly represents the subset-superset duality stated in the question.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A = B$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$A \\subseteq B$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$B \\subseteq A$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "subset_definition",
+        "superset"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_006_1y-ch02-sets-functions-groups",
+      "questionText": "Which one of the following properties of sets is said to be the commutative property?",
+      "explanation1": "The correct answer is A. The commutative property of set operations states that the order of the sets does not affect the outcome of the operation. For the union operation, this is expressed as $A \\cup B = B \\cup A$. Similarly, for intersection, it is $A \\cap B = B \\cap A$. This property ensures that the union of two sets contains the same elements regardless of which set is listed first, reflecting the symmetric nature of the union operation in set theory.",
+      "explanation2": "Option B is incorrect because $A = B$ defines set equality, not an operational property. Option C is incorrect because $A \\cup (B \\cup C) = (A \\cup B) \\cup C$ represents the associative property, which concerns the grouping of three sets rather than the order of two. Option D is incorrect because $A' = U - A$ is the definition of the complement of a set, which is a unary operation and does not involve the concept of commutativity between two sets.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A \\cup B = B \\cup A$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$A = B$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$A \\cup (B \\cup C) = (A \\cup B) \\cup C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$A' = U - A$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "set_operations",
+        "commutative_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_007_1y-ch02-sets-functions-groups",
+      "questionText": "If set $A = \\{a, b, c\\}$, how many subsets does it have?",
+      "explanation1": "The number of subsets for any finite set is given by the formula $2^n$, where $n$ is the number of elements in the set. For set $A = \\{a, b, c\\}$, there are $n=3$ elements. Calculating $2^3$ gives $8$. The subsets are $\\emptyset, \\{a\\}, \\{b\\}, \\{c\\}, \\{a, b\\}, \\{a, c\\}, \\{b, c\\},$ and $\\{a, b, c\\}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$8$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$12$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "subsets",
+        "power_set"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_008_1y-ch02-sets-functions-groups",
+      "questionText": "If $A = \\{1, 2, 3\\}$, $B = \\{0, 4, 5\\}$, find the number of subsets of $A \\cup B$.",
+      "explanation1": "First find $A \\cup B = \\{1, 2, 3\\} \\cup \\{0, 4, 5\\} = \\{0, 1, 2, 3, 4, 5\\}$ since $A \\cap B = \\emptyset$. The union has $n = 6$ elements. The number of subsets of a set with $n$ elements is $2^n = 2^6 = 64$. Option B ($8 = 2^3$) gives subsets of A or B individually. Option C ($6$) is the cardinality, not the number of subsets. Option D ($32 = 2^5$) would apply to a 5-element set.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$64$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$8$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$32$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "power_set",
+        "union_of_sets"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_009_1y-ch02-sets-functions-groups",
+      "questionText": "A statement which is always false is termed as",
+      "explanation1": "The correct answer is C. In mathematical logic, a compound statement or proposition that is false for all possible truth values of its component parts is called a contradiction or an absurdity. This is the logical opposite of a tautology. When constructing a truth table, an absurdity will have only 'False' ($F$) results in its final column. The term 'absurdity' is traditionally used in various logic texts to denote such logically impossible or always-false statements.",
+      "explanation2": "Option A is incorrect because a contingency is a statement that can be either true or false depending on the truth values of its components. Option B is incorrect because a tautology is a statement that is always true regardless of the input values. Option D is incorrect because negation is a logical operator that reverses the truth value of a single statement, rather than a classification of a statement's truth value across all possible cases.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Contingency",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Tautology",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Absurdity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Negation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mathematical_logic",
+        "truth_values",
+        "tautology_contradiction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_010_1y-ch02-sets-functions-groups",
+      "questionText": "$A \\cap B = A \\cap C$, will always be true if:",
+      "explanation1": "The correct answer is A. If $B = C$, then $A \\cap B$ is identical to $A \\cap C$ for any set $A$ because the sets being intersected with $A$ are exactly the same. This follows from the principle of substitution in set theory. While the equality $A \\cap B = A \\cap C$ can happen in other specific cases (for instance, if $A = \\emptyset$), the only condition among the choices that guarantees it will always be true for any arbitrary set $A$ is $B = C$.",
+      "explanation2": "Options B and C are incorrect because the subset relations $B \\subset C$ or $C \\subset B$ do not guarantee that the intersections with $A$ will be equal for all $A$. For example, if $B = \\{1\\}$, $C = \\{1, 2\\}$, and $A = \\{2\\}$, then $A \\cap B = \\emptyset$ while $A \\cap C = \\{2\\}$, making the intersections unequal. Since the question asks for a condition that makes the statement always true, only strict equality $B = C$ suffices.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$B = C$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$B \\subset C$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$C \\subset B$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "set_equality",
+        "intersection_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_011_1y-ch02-sets-functions-groups",
+      "questionText": "If A and B are non-empty sets, then which of the following must be incorrect",
+      "explanation1": "Since $A \\neq \\emptyset$ and $B \\neq \\emptyset$, each contains at least one element. The union $A \\cup B$ contains all elements from both sets, so $|A \\cup B| \\geq \\max(|A|, |B|) \\geq 1$, making $A \\cup B \\neq \\emptyset$. Thus $A \\cup B = \\emptyset$ is necessarily false. Option A is valid when $A \\subseteq B$. Options C and D describe possible subset relationships between non-empty sets. Only option B contradicts the definition of union for non-empty sets.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A \\cap B = A$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$A \\cup B = \\emptyset$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$A \\subset B$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$B \\subset A$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "non_empty_sets",
+        "union_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_012_1y-ch02-sets-functions-groups",
+      "questionText": "If $x = \\{1, 2, 3, 4\\}$ and $y = \\{a, b, c, d\\}$ and $f(x, y) = \\{(1, a), (2, b), (3, c), (4, d)\\}$. The relation between x and y is:",
+      "explanation1": "The correct answer is D. The given function $f = \\{(1, a), (2, b), (3, c), (4, d)\\}$ maps each element of the domain $x = \\{1, 2, 3, 4\\}$ to a unique element in the codomain $y = \\{a, b, c, d\\}$. Since no two distinct elements in $x$ map to the same element in $y$, the function is injective (1-1). Furthermore, the range of the function is exactly equal to the codomain $y$, making it surjective (onto). A function that is both 1-1 and onto is bijective.",
+      "explanation2": "Option A and B are incomplete descriptors. While the function is 'onto', it is also '1-1', and option D provides the more comprehensive and correct classification. Option C is incorrect because 'Into' implies that the range is a proper subset of the codomain ($Range \\subset y$), but here the range equals $y$. Therefore, the mapping is specifically '1-1 and Onto', also known as a bijection.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Onto",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Into",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(1 - 1)$ and Into",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(1 - 1)$ and Onto",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "functions",
+        "bijective_functions",
+        "mapping",
+        "injective_surjective"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_013_1y-ch02-sets-functions-groups",
+      "questionText": "Which of the following is equal to universal set?",
+      "explanation1": "The correct answer is C. The universal set $U$ is the set that contains all objects under consideration, including all elements of any set $A$ being discussed. By the identity laws of set theory, the union of any set $A$ with the universal set $U$ results in the universal set itself ($A \\cup U = U$). This is because $U$ already contains all elements of $A$ by definition, so the union operation does not introduce any elements that are not already present in $U$.",
+      "explanation2": "Option A is incorrect because $A \\cup A = A$, which only equals $U$ if $A$ itself is the universal set. Option B is incorrect because $A \\cap U = A$, which is the intersection identity law; it only equals $U$ if $A = U$. Option D is incorrect because a correct solution is present in option C, which represents a fundamental law of set operations involving the universal set. The union of any set with the universe always yields the universe.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A \\cup A$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$A \\cap U$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$A \\cup U$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "universal_set",
+        "set_identity_laws"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_014_1y-ch02-sets-functions-groups",
+      "questionText": "If $A = \\{1, 3, 9, 2\\}$, $B = \\{2, 8, 5\\}$, then $A \\cap B = ?$",
+      "explanation1": "The correct answer is A. The intersection of two sets $A$ and $B$, denoted $A \\cap B$, is the set containing only the elements that are present in both sets. Comparing $A = \\{1, 3, 9, 2\\}$ and $B = \\{2, 8, 5\\}$, the only element common to both is the number $2$. Therefore, $A \\cap B = \\{2\\}$. Note that the result of an intersection between two sets must itself be a set, which is correctly represented by the notation $\\{2\\}$ in option A.",
+      "explanation2": "Option B is incorrect because $2$ is an individual element (an integer), not a set. In set theory, the intersection of two sets is always defined as a set. Option C is incorrect because the elements $1$ and $5$ are not common to both sets; $1$ is only in $A$ and $5$ is only in $B$. Option D is incorrect because option A provides the correct mathematical set containing the common element identified by inspection.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{2\\}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\{1, 5\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "set_notation",
+        "intersection_of_sets"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 14
+  }
+}

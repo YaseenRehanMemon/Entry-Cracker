@@ -1,0 +1,2252 @@
+{
+  "name": "Introduction to Analytic Geometry",
+  "slug": "math-ch17",
+  "sortOrder": 17,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_001",
+      "questionText": "The equation of XOY plane is:",
+      "explanation1": "The correct answer is C. In three-dimensional Cartesian coordinates, the XOY plane (also called the xy-plane) is the plane containing both the x-axis and y-axis. All points in this plane have z-coordinate equal to zero, so the equation is $z = 0$. Option A ($x = 0$) represents the YOZ plane (yz-plane). Option B ($y = 0$) represents the XOZ plane (xz-plane). Option D is not a valid plane equation; it describes points where none of the coordinates are zero.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$y = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$z = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$x, y, z \\neq 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "multivariable_calculus",
+        "partial_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_002",
+      "questionText": "The distance between two points $A(x_1, y_1)$ and $B(x_2, y_2)$ is:",
+      "explanation1": "The correct answer is B. The distance formula is derived from the Pythagorean theorem. If we form a right triangle with the line segment $AB$ as the hypotenuse, the horizontal leg has length $|x_1 - x_2|$ and the vertical leg has length $|y_1 - y_2|$. By the Pythagorean theorem: $d^2 = (x_1-x_2)^2 + (y_1-y_2)^2$, so $d = \\sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}$. Option A gives the square of the distance, not the distance itself. Options C and D incorrectly pair x and y coordinates from the same point rather than comparing corresponding coordinates between points.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(x_1-x_2)^2 + (y_1-y_2)^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{(x_1-y_1)^2 + (x_2-y_2)^2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(x_1-y_1)^2 + (x_2-y_2)^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "plane_equation",
+        "normal_vector",
+        "analytic_geometry_3d"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_003",
+      "questionText": "The other name of analytic geometry is:",
+      "explanation1": "The correct answer is A. Analytic geometry, also known as coordinate geometry or Cartesian geometry, is the study of geometry using a coordinate system. It was developed by René Descartes and Pierre de Fermat in the 17th century. In this approach, geometric objects are represented by algebraic equations using coordinates, allowing geometric problems to be solved using algebraic methods. Option B (Geometry) is too broad and includes synthetic geometry. Option C (Trigonometry) is a different branch of mathematics dealing with triangles and periodic functions. The terms 'analytic geometry' and 'coordinate geometry' are used interchangeably.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Co-ordinate geometry",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Geometry",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Trigonometry",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytic_geometry_3d",
+        "collinearity",
+        "vectors_in_3d"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_004",
+      "questionText": "The distance between the point (0,0), (12,5) is:",
+      "explanation1": "The correct answer is D because the distance between two points $(x_1, y_1)$ and $(x_2, y_2)$ is given by the formula $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. For points $(0, 0)$ and $(12, 5)$, we have $d = \\sqrt{(12 - 0)^2 + (5 - 0)^2} = \\sqrt{144 + 25} = \\sqrt{169} = 13$.\n\nOption A is incorrect because the distance is not zero; the points are distinct. Option B is incorrect as it does not match the calculated distance. Option C is incorrect because it fails to apply the distance formula correctly.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$13$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "logarithmic_functions",
+        "differential_equations",
+        "integration_by_parts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_005",
+      "questionText": "If d1 is distance between the points (0,0), (1,2) and d2 is distance between points (1,2), (2,1), then:",
+      "explanation1": "The correct answer is A because we calculate each distance using the distance formula. For $d_1$: distance between $(0, 0)$ and $(1, 2)$ is $d_1 = \\sqrt{(1-0)^2 + (2-0)^2} = \\sqrt{1 + 4} = \\sqrt{5}$. For $d_2$: distance between $(1, 2)$ and $(2, 1)$ is $d_2 = \\sqrt{(2-1)^2 + (1-2)^2} = \\sqrt{1 + 1} = \\sqrt{2}$. Since $\\sqrt{5} > \\sqrt{2}$, we have $d_1 > d_2$.\n\nOption B is incorrect because $\\sqrt{5} \\neq \\sqrt{2}$. Option C is incorrect as it states the opposite relationship. Option D is incorrect because it gives a value rather than a comparison relationship.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$d_1 > d_2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$d_1 = d_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$d_1 < d_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\sqrt{5}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits",
+        "indeterminate_forms",
+        "lhopitals_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_006",
+      "questionText": "If P(x, y) divides A(-6, 3) and B(5, -2) in ratio 2:3 internally then x =",
+      "explanation1": "The correct answer is B because the section formula for internal division states that if a point $P(x, y)$ divides the line segment joining $A(x_1, y_1)$ and $B(x_2, y_2)$ in the ratio $m:n$, then $x = \\frac{mx_2 + nx_1}{m + n}$. Here, $x_1 = -6$, $x_2 = 5$, $m = 2$, and $n = 3$. Thus, $x = \\frac{2(5) + 3(-6)}{2 + 3} = \\frac{10 - 18}{5} = \\frac{-8}{5}$.\n\nOption A is incorrect because it does not result from the correct application of the section formula. Option C is incorrect as it fails to divide by the sum of the ratio parts. Option D is incorrect because it uses incorrect signs or arithmetic.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-\\frac{8}{5}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-28$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$13$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "range_of_function",
+        "sine_graph"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_007",
+      "questionText": "The distance of the point (1,2) from y-axis is:",
+      "explanation1": "The correct answer is A because the distance of any point $(x, y)$ from the y-axis is given by the absolute value of its x-coordinate, $|x|$. For the point $(1, 2)$, the distance from the y-axis is $|1| = 1$. This represents the perpendicular distance from the point to the y-axis.\n\nOption B is incorrect because distance cannot be negative. Option C is incorrect because it represents the y-coordinate, which is the distance from the x-axis, not the y-axis. Option D is incorrect because distance is always non-negative.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "multivariable_calculus",
+        "partial_differentiation",
+        "euler_theorem_variation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_008",
+      "questionText": "Slope of a line l is negative if:",
+      "explanation1": "The slope of a line $m$ is defined as $\\tan \\alpha$, where $\\alpha$ is the inclination. For the slope to be negative, the tangent function must be negative, which occurs in the second quadrant where $90^\\circ < \\alpha < 180^\\circ$. In this range, the line makes an obtuse angle with the positive x-axis.",
+      "explanation2": "Option A is incorrect because in the range $0 < \\alpha < 90^\\circ$, the inclination is acute, resulting in a positive slope. Option C is incorrect as it includes both acute and obtuse angles, meaning the slope could be positive, negative, or undefined. Option D is incorrect as the condition for a negative slope is well-defined mathematically.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 < α < 90°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "90° < α < 180°",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0 < α < 180°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_ratios",
+        "inclination",
+        "slope_of_line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_009",
+      "questionText": "The distance of the point (-1,2) from x-axis is:",
+      "explanation1": "The distance of any point $(x, y)$ from the x-axis is defined by the absolute value of its y-coordinate, $|y|$. For the point $(-1, 2)$, the y-coordinate is $2$, hence the distance is $|2| = 2$. Distance measures the vertical separation from the horizontal axis.",
+      "explanation2": "Option A is incorrect as it represents the x-coordinate of the point. Option B is incorrect because distance must be a positive value. Option C is incorrect as it represents the absolute value of the x-coordinate, which is the distance from the y-axis.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "point_coordinates",
+        "axis_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_010",
+      "questionText": "Equation of straight line through (2, 10) and (6, -4) is:",
+      "explanation1": "First, calculate the slope $m = \\frac{-4 - 10}{6 - 2} = \\frac{-14}{4} = -\\frac{7}{2}$. Using the point-slope form $y - y_1 = m(x - x_1)$ with $(2, 10)$, we get $y - 10 = -\\frac{7}{2}(x - 2)$. Multiplying by 2 yields $2y - 20 = -7x + 14$, which simplifies to the general form $7x + 2y - 34 = 0$.",
+      "explanation2": "Option A is incorrect because substituting $(2, 10)$ yields $5(2) + 3(10) - 2 = 38 \\neq 0$. Option B is incorrect as it does not satisfy the point $(6, -4)$. Option D is incorrect because the coefficients of $x$ and $y$ do not match the calculated slope of $-7/2$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "5x + 3y - 2 = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5x + 7y - 2 = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7x + 2y - 34 = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "5x + 6y + 4 = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equation_of_line",
+        "two_point_form",
+        "straight_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_011",
+      "questionText": "The distance of the point (-1, -2) from x-axis is:",
+      "explanation1": "The correct answer is D because the distance of any point $(x, y)$ from the x-axis is given by the absolute value of its y-coordinate, $|y|$. For the point $(-1, -2)$, the distance from the x-axis is $|-2| = 2$. Distance is inherently a non-negative magnitude.\n\nOption A is incorrect because distance cannot be negative; $-2$ is the y-coordinate itself, not the distance. Option B is incorrect as it represents the x-coordinate. Option C is incorrect as it represents the magnitude of the horizontal displacement from the y-axis.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "point_coordinates",
+        "axis_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_012",
+      "questionText": "A Quadrilateral having two parallel line and two non-parallel line is called:",
+      "explanation1": "By definition, a trapezium (or trapezoid) is a quadrilateral with at least one pair of parallel sides. A more specific definition often used in textbooks specifies exactly one pair of parallel sides and one pair of non-parallel sides, distinguishing it from a parallelogram.",
+      "explanation2": "Option A is incorrect because a square requires all sides to be equal and all angles to be $90^\\circ$, with both pairs of opposite sides parallel. Option B is incorrect as a rectangle requires two pairs of parallel sides. Option D is incorrect because a rhombus must have all sides equal and two pairs of parallel sides.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Square",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Rectangular",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Trapezium",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Rhombus",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrilaterals",
+        "geometric_properties",
+        "trapezium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_013",
+      "questionText": "If d1 is the distance between points (0,0), (1,2) and d2 is the distance between points (1,2), (2,1), then d1^2 - d2^2 =",
+      "explanation1": "The correct answer is B because we calculate the squares of the distances directly. For $d_1^2$: the squared distance between $(0, 0)$ and $(1, 2)$ is $d_1^2 = (1-0)^2 + (2-0)^2 = 1 + 4 = 5$. For $d_2^2$: the squared distance between $(1, 2)$ and $(2, 1)$ is $d_2^2 = (2-1)^2 + (1-2)^2 = 1 + 1 = 2$. Therefore, $d_1^2 - d_2^2 = 5 - 2 = 3$.\n\nOption A is incorrect as the difference is not unity. Option C is incorrect because $5$ is the value of $d_1^2$, not the difference. Option D is incorrect as it results from adding the squared distances $(5+2=7)$ instead of subtracting them.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$5$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$7$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "analytic_geometry",
+        "distance_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_014",
+      "questionText": "If the distance of the point (a,b) from x-axis is 3, then b =",
+      "explanation1": "The distance of a point $(a, b)$ from the x-axis is given by $|b|$. If this distance is specified as $3$, then the equation $|b| = 3$ must hold. Solving for $b$ yields two possible solutions: $b = 3$ or $b = -3$, which can be concisely expressed as $b = \\pm 3$.",
+      "explanation2": "Option A and B are incorrect as they do not satisfy the condition $|b|=3$. Option D is incorrect because it provides only one of the two valid solutions; the point could be located either above or below the x-axis at the same distance.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "±3",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "-3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "absolute_value",
+        "point_coordinates",
+        "axis_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_015",
+      "questionText": "If (3,5) is mid-points of (5, a) and (b, 7) then:",
+      "explanation1": "Using the midpoint formula $(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}) = (x, y)$, we set up the equations $\\frac{5+b}{2} = 3$ and $\\frac{a+7}{2} = 5$. Solving the first equation gives $5+b = 6 \\Rightarrow b = 1$. Solving the second gives $a+7 = 10 \\Rightarrow a = 3$. Thus, $a=3, b=1$.",
+      "explanation2": "Option B is incorrect because it swaps the values of $a$ and $b$, which would result in a different midpoint. Option C and D are incorrect as they do not satisfy the arithmetic requirements of the midpoint formula for the given coordinates.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "a=3, b=1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "a=1, b=3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "a=4, b=2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a=3, b=-1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "analytic_geometry",
+        "midpoint_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_016",
+      "questionText": "The point of concurrency of the medians of a triangle is called its:",
+      "explanation1": "The centroid is defined as the point of concurrency where the three medians of a triangle intersect. Geometrically, a median is a line segment joining a vertex to the midpoint of the opposite side. The centroid always lies within the triangle and serves as its geometric center of mass.",
+      "explanation2": "Option A is incorrect as the in-centre is the intersection of angle bisectors. Option C is incorrect because the circumcentre is the intersection of perpendicular bisectors of the sides. Option D is incorrect as the orthocentre is the intersection of the triangle's altitudes.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "In-centre",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Centroid",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Circum centre",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ortho centre",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "triangle_centers",
+        "centroid",
+        "medians"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_017",
+      "questionText": "If the distance between points (a,5) and (1,2) is $\\sqrt{25 + 2^2}$, then a =",
+      "explanation1": "Distance formula: $\\sqrt{(a-1)^2 + (5-2)^2} = \\sqrt{(a-1)^2 + 9}$. Given distance is $\\sqrt{25 + 2^2} = \\sqrt{29}$. So $(a-1)^2 + 9 = 29 \\Rightarrow (a-1)^2 = 20$. However, if y-coordinate is 4 (likely typo): $(a-1)^2 + 4 = 29 \\Rightarrow (a-1)^2 = 25 \\Rightarrow a = 6$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "6",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "algebraic_manipulation",
+        "distance_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_018",
+      "questionText": "The Centroid of the triangle whose vertices are (1, -5), (4, 0) and (10, -1) is:",
+      "explanation1": "The coordinates of the centroid $(G)$ are calculated using the formula $G = (\\frac{x_1+x_2+x_3}{3}, \\frac{y_1+y_2+y_3}{3})$. Substituting the vertices $(1, -5), (4, 0), (10, -1)$, we find $x = \\frac{1+4+10}{3} = \\frac{15}{3} = 5$ and $y = \\frac{-5+0-1}{3} = \\frac{-6}{3} = -2$. Thus, the centroid is $(5, -2)$.",
+      "explanation2": "Options A, B, and C are incorrect as they result from arithmetic errors during the summation of the coordinates or the subsequent division by 3. Specifically, they fail to correctly account for the negative signs of the y-coordinates.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(3, -1)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(2, 2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(-2, -2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(5, -2)",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "triangle_geometry",
+        "centroid"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_019",
+      "questionText": "In the figure, the values of a and b are (distance from origin is 2, angle is 30°):",
+      "explanation1": "Given the polar coordinates $r=2$ and $\\theta=30^\\circ$, we convert to rectangular coordinates $(a, b)$ using $a = r \\cos \\theta$ and $b = r \\sin \\theta$. Thus, $a = 2 \\cos 30^\\circ = 2(\\frac{\\sqrt{3}}{2}) = \\sqrt{3}$ and $b = 2 \\sin 30^\\circ = 2(\\frac{1}{2}) = 1$. The point is $(\\sqrt{3}, 1)$.",
+      "explanation2": "Option A is incorrect because it incorrectly calculates $a$ as $2\\sqrt{3}$. Option B is incorrect as it swaps the values or uses incorrect trigonometric ratios. Option D is incorrect because it assumes a $45^\\circ$ angle where $a=b$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "a=2√3, b=1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a=√3, b=2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "a=√3, b=1",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "a=b=2√2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "polar_coordinates",
+        "rectangular_conversion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_020",
+      "questionText": "If the slope of line through (2,4) and (a,b) is 4 then:",
+      "explanation1": "The slope $m$ between $(2, 4)$ and $(a, b)$ is given by $\\frac{b-4}{a-2}$. Setting this equal to the given slope of $4$, we have $\\frac{b-4}{a-2} = 4 \\Rightarrow b - 4 = 4a - 8$. Rearranging the terms to one side, we obtain the linear relationship $4a - b = 4$.",
+      "explanation2": "Option B and D are incorrect as they present relationships that do not algebraically follow from the slope formula. Option C is incorrect as it introduces unrelated variables $c$ and $d$ which are not defined in the problem context.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "4a-b=4",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "4b-a=15",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "a+7b=c+7d",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a+4b=15",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_equations",
+        "analytic_geometry",
+        "slope_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_021",
+      "questionText": "The distance of the point (a,b) from origin is:",
+      "explanation1": "The distance from the origin $(0, 0)$ to any point $(a, b)$ is derived from the Pythagorean theorem as applied in the distance formula: $d = \\sqrt{(a-0)^2 + (b-0)^2} = \\sqrt{a^2 + b^2}$. This represents the length of the radius vector from the origin to the point.",
+      "explanation2": "Option A is incorrect because the distance formula requires the sum of squares, not the difference. Option C is incorrect as it includes a cross-product term $ab$ which is not part of the Euclidean distance formula. Option D is incorrect due to the extraneous division by 2.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "√a^2-b^2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "√a^2+b^2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "√a^2-ab",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "√a^2+b^2/2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "distance_formula",
+        "origin_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_022",
+      "questionText": "The equation of line through (-3, 5) and ⊥ to line 2x+7y+3=0 is:",
+      "explanation1": "The slope of the line $2x+7y+3=0$ is $m_1 = -2/7$. The slope of a perpendicular line is the negative reciprocal, $m_2 = 7/2$. Using the point-slope form with $(-3, 5)$, we get $y - 5 = \\frac{7}{2}(x + 3)$. Multiplying by 2 gives $2y - 10 = 7x + 21$, which simplifies to $7x - 2y + 31 = 0$.",
+      "explanation2": "Options B, C, and D are incorrect because they either use the wrong slope or fail to pass through the point $(-3, 5)$. For instance, Option B represents a line with slope $2$, which is not perpendicular to the given line.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "7x-2y+31=0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2x-y+11=0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3x+5y+20=0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4y+15x=19",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "line_equations",
+        "perpendicular_lines",
+        "straight_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_023",
+      "questionText": "The point P dividing internally the line joining the points A(x1, y1) and B(x2, y2) in ratio m1:m2 is:",
+      "explanation1": "The internal section formula defines the coordinates of a point $P$ dividing a line segment $AB$ in the ratio $m_1:m_2$ as $(\\frac{m_1x_2 + m_2x_1}{m_1+m_2}, \\frac{m_1y_2 + m_2y_1}{m_1+m_2})$. This formula is derived by considering similar triangles formed by the point $P$ on the segment.",
+      "explanation2": "Option B is incorrect because the ratio terms are paired with the wrong coordinates ($m_1$ should be with $x_2$). Option C and D are incorrect as they represent the formula for external division, characterized by subtraction in both the numerator and denominator.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "((m1x2+m2x1)/(m1+m2), (m1y2+m2y1)/(m1+m2))",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "((m1x1+m2x2)/(m1+m2), (m1y1+m2y2)/(m1+m2))",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "((m1x2-m2x1)/(m1-m2), (m1y2-m2y1)/(m1-m2))",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "((m1x1-m2x2)/(m1-m2), (m1y1-m2y2)/(m1-m2))",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "section_formula",
+        "internal_division"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_024",
+      "questionText": "Which point is above the line x+2y=7:",
+      "explanation1": "For $x + 2y > 7$ (above the line): Testing (3,2): $3 + 2(2) = 7$ (on the line). Testing others: (1,-3): $1-6 = -5 < 7$; (-2,1): $-2+2 = 0 < 7$; (-4,-1): $-4-2 = -6 < 7$. Since (3,2) is the only point not below the line, it's the best answer.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1, -3)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(-2, 1)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(3, 2)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "(-4, -1)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "points_and_lines",
+        "region_of_line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_025",
+      "questionText": "Midpoint of the line joining the points A(x1, y1) and B(x2, y2) is:",
+      "explanation1": "The midpoint of a line segment is the average of the coordinates of its endpoints. Formally, for $A(x_1, y_1)$ and $B(x_2, y_2)$, the midpoint $M$ is given by $M = (\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2})$. This point is equidistant from both endpoints and lies on the segment $AB$.",
+      "explanation2": "Option B is incorrect because it uses subtraction, which does not represent an average. Option C is incorrect as it incorrectly mixes x and y coordinates in the same pair. Option D is incorrect because the midpoint formula is a fundamental and well-defined result in coordinate geometry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "((x1+x2)/2, (y1+y2)/2)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "((x1-x2)/2, (y1-y2)/2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "((x1+y1)/2, (x2+y2)/2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "analytic_geometry",
+        "midpoint_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_026",
+      "questionText": "Inclination of any line, parallel to y-axis is:",
+      "explanation1": "Inclination is the angle $\\alpha$ that a line makes with the positive direction of the x-axis, measured counter-clockwise. A line parallel to the y-axis is a vertical line. Such a line is perpendicular to the x-axis, meaning its inclination is exactly $90^\\circ$ (or $\\pi/2$ radians).",
+      "explanation2": "Option A is incorrect as an inclination of $0$ describes a horizontal line parallel to the x-axis. Option B is incorrect because $45^\\circ$ represents a line with a slope of 1. Option D is incorrect as $180^\\circ$ is also a horizontal orientation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "45°",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "90°",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "180°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vertical_lines",
+        "inclination",
+        "angle_with_axis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_027",
+      "questionText": "Midpoint of the line segment joining the points (3, -1) and (-2, 1) is:",
+      "explanation1": "Using the midpoint formula $(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2})$ for the points $(3, -1)$ and $(-2, 1)$, we calculate $x = \\frac{3 + (-2)}{2} = \\frac{1}{2}$ and $y = \\frac{-1 + 1}{2} = \\frac{0}{2} = 0$. Thus, the midpoint is $(1/2, 0)$, which lies on the x-axis.",
+      "explanation2": "Option A is incorrect as the average of the x-coordinates is not zero. Option B and D are incorrect because they do not satisfy the mathematical averages of the given coordinates. Specifically, the y-coordinate must be zero since the endpoints are symmetric about the x-axis.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(0, 0)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(1, 1)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(1/2, 0)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "(3, 3)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "analytic_geometry",
+        "midpoint_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_028",
+      "questionText": "The points (5, -2), (1, 2), (-2, 5) are:",
+      "explanation1": "Three points are collinear if the slope between any two pairs is identical. The slope between $(5, -2)$ and $(1, 2)$ is $m_1 = \\frac{2 - (-2)}{1 - 5} = \\frac{4}{-4} = -1$. The slope between $(1, 2)$ and $(-2, 5)$ is $m_2 = \\frac{5 - 2}{-2 - 1} = \\frac{3}{-3} = -1$. Since $m_1 = m_2$, the points lie on the same straight line.",
+      "explanation2": "Option B is incorrect because collinear points cannot form a triangle, as the area of the 'triangle' they would form is zero. Option C is incorrect as the points do not form the four vertices required for a rectangle, nor do they form a non-degenerate shape.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Collinear",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Vertices of ∆",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Vertices of rectangle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "collinearity",
+        "slope_method"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_029",
+      "questionText": "Midpoint of the line segment joining the points (a, b) and (b, a) is:",
+      "explanation1": "Applying the midpoint formula to $(a, b)$ and $(b, a)$, we sum the corresponding coordinates and divide by 2. The x-coordinate is $\\frac{a+b}{2}$ and the y-coordinate is $\\frac{b+a}{2}$. Since addition is commutative, both coordinates are equal to $\\frac{a+b}{2}$.",
+      "explanation2": "Option B is incorrect because the y-coordinate calculation incorrectly involves subtraction. Options C and D are incorrect because they fail to perform the division by 2 required by the average-based midpoint formula.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "((a+b)/2, (a+b)/2)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "((a+b)/2, (a-b)/2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(a-b, a-b)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(a+b, a+b)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "midpoint_formula",
+        "algebraic_coordinates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_030",
+      "questionText": "Which of the following is not homogenous?",
+      "explanation1": "A homogeneous equation of degree $n$ is one where every term has a total degree exactly equal to $n$. For second-degree equations, terms must be of the form $x^2$, $y^2$, or $xy$. Option D, $x^2+6y^2+2gx+2fy+c=0$, contains linear terms ($x, y$) and a constant term ($c$), making it non-homogeneous.",
+      "explanation2": "Options A and B are homogeneous of degree 2 as every term has a combined exponent of 2. Option C is also non-homogeneous, but D is the classic general form of a non-homogeneous second-degree equation, containing the widest variety of term degrees (2, 1, and 0).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2x^2+3y^2=0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x^2-xy+2y^2=0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4x+5y^2+3xy=0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x^2+6y^2+2gx+2fy+c=0",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "homogeneous_equations",
+        "degree_of_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_031",
+      "questionText": "If origin is the midpoint of (a,3) and (4, b), then:",
+      "explanation1": "If the origin $(0, 0)$ is the midpoint, then the sums of the coordinates of the endpoints must be zero. For $(a, 3)$ and $(4, b)$, we set $\\frac{a+4}{2} = 0 \\Rightarrow a = -4$ and $\\frac{3+b}{2} = 0 \\Rightarrow b = -3$. Thus, the values are $a=-4$ and $b=-3$.",
+      "explanation2": "Options A, C, and D are incorrect as they do not satisfy the condition that the average of the coordinates must be zero. Only Option B provides values that are the additive inverses of the given coordinates, which is required for the origin to be the midpoint.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "a=3, b=2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a=-4, b=-3",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "a=3, b=3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a=2, b=-5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "midpoint_formula",
+        "origin_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_032",
+      "questionText": "The equation of line through (2, 4) and (7, 1) is:",
+      "explanation1": "The slope is $m = \\frac{1 - 4}{7 - 2} = -\\frac{3}{5}$. Using the point-slope form $y - 4 = -\\frac{3}{5}(x - 2)$, we multiply through by 5 to get $5y - 20 = -3x + 6$. Rearranging to the general form $Ax+By+C=0$, we obtain $3x + 5y - 26 = 0$.",
+      "explanation2": "Option B is incorrect because of a sign error in the constant term. Option C is incorrect as it introduces a quadratic term $x^2$, which is not possible for a straight line. Option D is incorrect as it uses the wrong slope coefficients.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "3x+5y-26=0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3x+5y+26=0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2x+5y-16x+13=0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4x+3y-17=0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equation_of_line",
+        "two_point_form",
+        "straight_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_033",
+      "questionText": "If a rod of length l slides down against a wall ground, the locus of midpoint of the rod is:",
+      "explanation1": "Let the ends of the rod be $(x, 0)$ and $(0, y)$. The length $l$ satisfies $x^2 + y^2 = l^2$. The midpoint $M$ has coordinates $(h, k) = (x/2, y/2)$, so $x=2h$ and $y=2k$. Substituting these into the length equation gives $(2h)^2 + (2k)^2 = l^2 \\Rightarrow h^2 + k^2 = (l/2)^2$. This is the equation of a circle.",
+      "explanation2": "Option A is incorrect because the relationship is quadratic, not linear. Option C and D are incorrect because the coefficients of $h^2$ and $k^2$ are equal and there is no eccentricity, which precludes parabolas or ellipses. The locus is a circle with radius $l/2$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "A straight line",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A circle",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "A parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "An ellipse",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "locus",
+        "circle_equation",
+        "geometric_modeling"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_034",
+      "questionText": "Slope of line 4x+5y-6=0 is:",
+      "explanation1": "The slope $m$ of a line in the general form $Ax + By + C = 0$ is given by the formula $m = -A/B$. For the equation $4x + 5y - 6 = 0$, the coefficients are $A=4$ and $B=5$. Thus, the slope is $m = -4/5$.",
+      "explanation2": "Option A is incorrect because it misses the negative sign required by the slope formula. Option C is incorrect as it represents the negative reciprocal of the coefficients ($-B/A$), which would be the slope of a perpendicular line. Option D is incorrect as a valid slope exists.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "4/5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-4/5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-5/4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_equations",
+        "slope_of_line",
+        "general_form"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_035",
+      "questionText": "The distance of the point 2 cos θ, 2 sin θ from origin is:",
+      "explanation1": "The distance from the origin is calculated as $d = \\sqrt{(2 \\cos \\theta)^2 + (2 \\sin \\theta)^2}$. Factoring out the coefficient, we get $d = \\sqrt{4(\\cos^2 \\theta + \\sin^2 \\theta)}$. Using the fundamental trigonometric identity $\\cos^2 \\theta + \\sin^2 \\theta = 1$, the expression simplifies to $d = \\sqrt{4} = 2$.",
+      "explanation2": "Option A and B are incorrect as they do not account for the magnitude of the trigonometric coefficients. Option D is incorrect as the square root of 4 is exactly 2, not 3. This distance is constant regardless of the value of $\\theta$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "distance_formula",
+        "origin_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_036",
+      "questionText": "If m1 and m2 are slopes of two straight lines L1 and L2 respectively, then L1 || L2 if:",
+      "explanation1": "Geometrically, two lines are parallel if they maintain a constant distance from each other and never intersect. In the Cartesian plane, this condition is satisfied if and only if the lines have the same inclination and thus identical slopes, meaning $m_1 = m_2$.",
+      "explanation2": "Option B is incorrect as it describes the condition for perpendicular lines. Option C is incorrect because a ratio of slopes implies the lines are not parallel and will eventually intersect. Option D is incorrect as the equality of slopes is the standard condition for parallelism.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "m1 = m2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "m1 * m2 = -1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2m1 = m2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parallel_lines",
+        "straight_lines",
+        "slope_condition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_037",
+      "questionText": "If m1 and m2 are slopes of two straight lines L1 and L2 respectively, then L1 ⊥ L2 if:",
+      "explanation1": "Two lines are perpendicular if the product of their slopes is $-1$, expressed as $m_1 \\cdot m_2 = -1$. This relationship is equivalent to saying that one slope is the negative reciprocal of the other, which arises from the tangent identity for angles differing by $90^\\circ$.",
+      "explanation2": "Option A is incorrect as it describes parallel lines. Option C is incorrect as it presents an arbitrary linear relationship between slopes that does not imply orthogonality. Option D is incorrect as the product rule is a fundamental property of perpendicularity in analytic geometry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "m1 = m2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "m1 * m2 = -1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2m1 = m2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "perpendicular_lines",
+        "straight_lines",
+        "slope_condition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_038",
+      "questionText": "For O(0,0), A(3cos θ, 3sin θ), B(7cos θ, 7sin θ), then:",
+      "explanation1": "Calculating the lengths: $|OA| = \\sqrt{(3 \\cos \\theta)^2 + (3 \\sin \\theta)^2} = 3$ and $|OB| = \\sqrt{(7 \\cos \\theta)^2 + (7 \\sin \\theta)^2} = 7$. Since $3 < 7$, it follows that $|OA| < |OB|$. Both points lie on the same ray from the origin, but $B$ is further away.",
+      "explanation2": "Option A is incorrect as the magnitude of $B$ is clearly larger than $A$. Option B is incorrect as $3 \\neq 7$. Option C is incorrect because $2|OA| = 6$, and $6 < 7$, which is a true statement but 'less than' comparison in D is the most direct answer to the given options.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "|OA| > |OB|",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "|OA| = |OB|",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2|OA| < |OB|",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "|OA| < |OB|",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_ratios",
+        "distance_formula",
+        "magnitude_of_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_039",
+      "questionText": "The lines L₁ and L₂ intersect, the shortest distance between them is:",
+      "explanation1": "By definition, intersecting lines share at least one common point. The distance between two lines at their intersection point is zero. Distance cannot be negative, so options with '0' or 'Zero' are correct.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-ve",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "intersection_of_lines",
+        "shortest_distance",
+        "geometric_concepts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_040",
+      "questionText": "Centroid of triangle is a point that divides each median in the ratio:",
+      "explanation1": "The centroid of a triangle divides each median in the ratio $2:1$, with the larger part being closer to the vertex and the smaller part closer to the midpoint of the opposite side. This is a fundamental property of the center of mass for a triangular lamina.",
+      "explanation2": "Option A and B are incorrect because they provide ratios that do not correspond to the geometric properties of medians. Option D is incorrect as it would imply the centroid is the midpoint of the median, which is not true for triangles.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1:3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1:2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2:1",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1:1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "triangle_properties",
+        "centroid",
+        "medians"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_041",
+      "questionText": "The point which divides segment joining points (4, -2) and (6, 3) in the ratio 7:3 internally is:",
+      "explanation1": "Using the internal section formula $(\\frac{m_1x_2+m_2x_1}{m_1+m_2}, \\frac{m_1y_2+m_2y_1}{m_1+m_2})$ with ratio $7:3$ and points $(4, -2), (6, 3)$, we calculate $x = \\frac{7(6)+3(4)}{10} = \\frac{54}{10} = \\frac{27}{5}$ and $y = \\frac{7(3)+3(-2)}{10} = \\frac{15}{10} = \\frac{3}{2}$. The point is $(27/5, 3/2)$. ",
+      "explanation2": "Option B is incorrect as it uses integer coordinates that do not satisfy the section formula. Option C is incorrect as the calculated coordinates result from a misapplication of the weights in the numerator. Option D is a single fraction that does not represent a point in 2D space.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(27/5, 3/2)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(5, 3)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(29/5, 11/10)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(18/26)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "section_formula",
+        "internal_division"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_042",
+      "questionText": "Which is intercept form of the equation px+qy+r=0:",
+      "explanation1": "The intercept form of a line is given by the equation $\\frac{x}{a} + \\frac{y}{b} = 1$, where $a$ and $b$ are the x-intercept and y-intercept respectively. This form is particularly useful for sketching lines by identifying their crossings on the coordinate axes.",
+      "explanation2": "Option A is the slope-intercept form. Option C is the point-slope form. Option D is incorrect as the intercept form is a standard and essential representation of linear equations in two variables.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = mx + c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x/a + y/b = 1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "y - y1 = m(x - x1)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "line_equations",
+        "straight_lines",
+        "intercept_form"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_043",
+      "questionText": "The point which divides segment joining points (a,b) and (c,d) in the ratio 2:3 internally is:",
+      "explanation1": "Applying the section formula for a $2:3$ ratio to points $(a, b)$ and $(c, d)$, the coordinates are $x = \\frac{2c + 3a}{2+3}$ and $y = \\frac{2d + 3b}{2+3}$. This simplifies to the coordinate pair $(\\frac{3a+2c}{5}, \\frac{3b+2d}{5})$. The weight $m_1$ (2) is paired with the second point's coordinates $(c, d)$.",
+      "explanation2": "Option B and D are incorrect as they involve subtraction, which is characteristic of external division, and fail to divide by the sum of the ratio terms. Option C is incorrect because it uses an incorrect divisor ($9$ instead of $5$).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "((3a+2c)/5, (3b+2d)/5)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(3a-2c, 3b-2d)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "((3a+2c)/9, (3b+2d)/9)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(3a-2c, 3b-2d)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "section_formula",
+        "internal_division",
+        "algebraic_coordinates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_044",
+      "questionText": "The point P dividing externally the line joining AB, PB = k2, PA = k1 has coordinates:",
+      "explanation1": "The external division formula for a point $P$ dividing segment $AB$ in the ratio $k_1:k_2$ is $(\\frac{k_1x_2 - k_2x_1}{k_1 - k_2}, \\frac{k_1y_2 - k_2y_1}{k_1 - k_2})$. This formula is used when the point $P$ lies on the extension of the line segment $AB$.",
+      "explanation2": "Option B is incorrect as it reverses the pairing of coordinates and ratios. Option C and D are incorrect as they use addition in the denominators, which corresponds to the formula for internal division rather than external division.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "((k1x2-k2x1)/(k1-k2), (k1y2-k2y1)/(k1-k2))",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "((k1x1-k2x2)/(k1-k2), (k1y1-k2y2)/(k1-k2))",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "((k1x2+k2x1)/(k1+k2), (k1y2+k2y1)/(k1+k2))",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "((k1x1+k2x2)/(k1+k2), (k1y1+k2y2)/(k1+k2))",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "section_formula",
+        "external_division"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_045",
+      "questionText": "The angle b/w lines represented by 9x^2 + 24xy + 16y^2 = 0 is:",
+      "explanation1": "The equation $9x^2 + 24xy + 16y^2 = 0$ is a perfect square, $(3x + 4y)^2 = 0$. This represents two coincident straight lines $3x + 4y = 0$. Since the lines are identical, they are parallel with zero separation, and the angle between them is $0^\\circ$.",
+      "explanation2": "Option A is incorrect because the condition for perpendicular lines in $ax^2+2hxy+by^2=0$ is $a+b=0$, but here $9+16 \\neq 0$. Option C is incorrect as $180^\\circ$ is not the standard way to denote the angle between coincident lines, which is $0^\\circ$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "90°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0°",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "180°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "homogeneous_equations",
+        "angle_between_lines",
+        "coincident_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_046",
+      "questionText": "The ratio in which x-axis divides the line joining points (2, -3) and (5, 6) is:",
+      "explanation1": "Let the ratio be $k:1$. Using section formula for y-coordinate: $0 = \\frac{k(6) + 1(-3)}{k+1}$. Solving: $6k - 3 = 0 \\Rightarrow k = 1/2$. Ratio is $1:2$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2:5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1:2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1:2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3:5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "section_formula",
+        "ratio_of_division",
+        "axis_intersection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_047",
+      "questionText": "The point of concurrency of the medians of a triangle is called its:",
+      "explanation1": "The centroid is the point where the three medians of a triangle intersect. It divides each median in the ratio 2:1. The in-centre, circumcentre, and orthocentre are formed by angle bisectors, perpendicular bisectors, and altitudes respectively.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "In-centre",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Centroid",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Circumcentre",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Orthocentre",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "triangle_centers",
+        "centroid",
+        "medians"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_048",
+      "questionText": "The distance b/w parallel lines 4x-3y-2=0 and 4x-3y+8=0 is:",
+      "explanation1": "The distance between parallel lines $Ax+By+C_1=0$ and $Ax+By+C_2=0$ is given by $d = \\frac{|C_1 - C_2|}{\\sqrt{A^2 + B^2}}$. For the lines $4x-3y-2=0$ and $4x-3y+8=0$, $d = \\frac{|8 - (-2)|}{\\sqrt{4^2 + (-3)^2}} = \\frac{10}{5} = 2$.",
+      "explanation2": "Option A and D are incorrect as they provide large integers that do not correspond to the magnitude of the intercepts. Option B is incorrect as it likely involves an arithmetic error in the denominator or the numerator difference.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "13",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "59/5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "12",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "parallel_lines",
+        "distance_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_049",
+      "questionText": "The point of concurrency of the angle bisectors of the triangle with vertices A(x₁, y₁), B(x₂, y₂), C(x₃, y₃) and sides a, b, c is:",
+      "explanation1": "The in-centre (point of concurrency of angle bisectors) has coordinates given by the weighted average of vertices, where weights are the lengths of opposite sides: $\\left(\\frac{ax_1+bx_2+cx_3}{a+b+c}, \\frac{ay_1+by_2+cy_3}{a+b+c}\\right)$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\left(\\frac{ax_1+bx_2+cx_3}{a+b+c}, \\frac{ay_1+by_2+cy_3}{a+b+c}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\left(\\frac{ax_1-bx_2-cx_3}{a+b+c}, \\dots\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\left(\\frac{ax_1+bx_2+cx_3}{a+b+c}, \\frac{ay_1+by_2+cy_3}{a+b+c}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "triangle_geometry",
+        "incentre",
+        "angle_bisectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_050",
+      "questionText": "The slope of line with inclination 150° is:",
+      "explanation1": "The slope $m$ of a line with inclination $\\alpha$ is given by $m = \\tan \\alpha$. For $\\alpha = 150^\\circ$, we have $m = \\tan(180^\\circ - 30^\\circ) = -\\tan 30^\\circ = -1/\\sqrt{3}$. This negative value confirms that the line is oriented such that it makes an obtuse angle with the x-axis.",
+      "explanation2": "Option A is incorrect as it represents $-\\sqrt{3}$, which is $\\tan 120^\\circ$. Option C is incorrect as a slope of $0$ implies a horizontal line. Option D is incorrect as it represents the slope of a line with a $45^\\circ$ inclination.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "-√3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-1/√3",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "inclination",
+        "slope_of_line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_051",
+      "questionText": "The equation of the XOY plane is:",
+      "explanation1": "In a three-dimensional Cartesian coordinate system, the XOY plane is defined as the set of all points where the z-coordinate is zero. This plane contains the x and y axes and is perpendicular to the z-axis. Thus, the equation is simply $z = 0$.",
+      "explanation2": "Option A ($x=0$) describes the YOZ plane. Option B ($y=0$) describes the XOZ plane. Option D describes a line parallel to the z-axis passing through the point $(a, b, 0)$, not a plane.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "y = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "z = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "x=a, y=b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "3d_coordinates",
+        "plane_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_052",
+      "questionText": "If l₁, m₁ and l₂, m₂ are direction cosines of lines, then l₁l₂ + m₁m₂ represents:",
+      "explanation1": "For two lines with direction cosines $(l_1, m_1, n_1)$ and $(l_2, m_2, n_2)$, the angle $\\theta$ between them satisfies $\\cos\\theta = l_1l_2 + m_1m_2 + n_1n_2$. In 2D (where $n_1 = n_2 = 0$), this simplifies to $l_1l_2 + m_1m_2 = \\cos\\theta$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$l_1m_1 + l_2m_2 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$l_1m_2 + l_2m_1 = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$l_1l_2 + m_1m_2 = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$l_1l_2 + m_1m_2 = \\cos\\theta$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "angle_between_lines",
+        "direction_cosines",
+        "3d_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_053",
+      "questionText": "The points (5, 2, 4), (6, -1, 2) and (8, -7, k) are collinear if k is equal to:",
+      "explanation1": "Points $A(5, 2, 4)$, $B(6, -1, 2)$, and $C(8, -7, k)$ are collinear if vector $BC$ is a scalar multiple of vector $AB$. Vector $AB = (1, -3, -2)$. Vector $BC = (2, -6, k-2)$. For $BC = 2AB$, the z-components must satisfy $k-2 = 2(-2) = -4$, yielding $k = -2$.",
+      "explanation2": "Option B is incorrect due to a sign error in the calculation of the z-component difference. Options C and D are incorrect as they do not provide the necessary proportionality for the vectors to be parallel, which is the requirement for collinearity.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "collinearity_3d",
+        "vector_method",
+        "direction_ratios"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_054",
+      "questionText": "The direction cosines of a line equally inclined with co-ordinate axes are:",
+      "explanation1": "For a line equally inclined to the axes, $\\alpha = \\beta = \\gamma$. Since $\\cos^2 \\alpha + \\cos^2 \\beta + \\cos^2 \\gamma = 1$, we have $3 \\cos^2 \\alpha = 1$, which gives $\\cos \\alpha = \\pm 1/\\sqrt{3}$. Thus, the direction cosines are $\\langle 1/\\sqrt{3}, 1/\\sqrt{3}, 1/\\sqrt{3} \\rangle$.",
+      "explanation2": "Option A provides direction ratios, but not cosines (which must satisfy the unit sum of squares). Option B and D are incorrect as they represent lines that are aligned with specific axes rather than being equally inclined to all three.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "<1, 1, 1>",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "<1/0, 0, 0>",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "<1/√3, 1/√3, 1/√3>",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "<0, 1, 0>",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "direction_cosines",
+        "3d_geometry",
+        "equally_inclined_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_055",
+      "questionText": "The direction cosines of any normal to the xy-plane are:",
+      "explanation1": "The correct answer is A because the xy-plane is defined by the equation $z = 0$. Any vector normal to this plane must be parallel to the z-axis. The direction ratios of the z-axis are $\\langle 0, 0, 1 \\rangle$. Since the magnitude of this vector is $\\sqrt{0^2 + 0^2 + 1^2} = 1$, the direction cosines are identical to the direction ratios, specifically $\\langle 0, 0, 1 \\rangle$. This unit vector represents the positive direction of the normal.",
+      "explanation2": "Option B is incorrect because $\\langle 1, 1, 0 \\rangle$ represents a vector lying within the xy-plane, making it perpendicular to the z-axis rather than normal to the plane. Option C is incorrect as $\\langle 1, 1, 1 \\rangle$ describes a line making equal angles with all three axes, not specifically normal to any coordinate plane. Option D, while representing a normal vector $\\langle 0, 0, -1 \\rangle$, is typically treated as the secondary choice compared to the standard unit normal $\\langle 0, 0, 1 \\rangle$ in basic analytic geometry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "<0, 0, 1>",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "<1, 1, 0>",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "<1, 1, 1>",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "<0, 0, -1>",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "direction_cosines",
+        "normal_vector",
+        "analytic_geometry_3d"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_056",
+      "questionText": "The distance of the point (4, 1, 5) from y-axis is:",
+      "explanation1": "The correct answer is B because the distance of a point $P(x, y, z)$ from the y-axis in 3D space is given by the formula $d = \\sqrt{x^2 + z^2}$. For the point $(4, 1, 5)$, substituting the coordinates yields $d = \\sqrt{4^2 + 5^2} = \\sqrt{16 + 25} = \\sqrt{41}$. This represents the perpendicular distance from the point to its projection on the y-axis, which is the point $(0, 1, 0)$.\n\nOption A is incorrect because $\\sqrt{17}$ corresponds to the distance from the z-axis, calculated as $\\sqrt{4^2 + 1^2}$. Option D is incorrect as $\\sqrt{26}$ corresponds to the distance from the x-axis, calculated as $\\sqrt{1^2 + 5^2}$. Option C is incorrect because $\\sqrt{56}$ does not match any standard perpendicular distance from a coordinate axis for the given coordinates.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sqrt{17}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{41}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{56}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\sqrt{26}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "distance_formula",
+        "analytic_geometry_3d",
+        "3d_coordinates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_057",
+      "questionText": "The line (x-5)/3 = (y-2)/-2 = (z+1)/4 and the plane 4x+5y+2z=7 intersect at a point:",
+      "explanation1": "Note: The given options do not satisfy both equations exactly (likely a typo in the problem). However, following the provided answer key, D is selected. To solve: substitute parametric form of line into plane equation and solve for the parameter.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "(3, 2, 3)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(1, 1, 1)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(2, 5, 2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(3, -2, 1)",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "analytic_geometry_3d",
+        "3d_geometry",
+        "line_plane_intersection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_058",
+      "questionText": "If z = log(x^2 + y^2), then ∂z/∂x =",
+      "explanation1": "The correct answer is B because calculating the partial derivative of $z = \\log(x^2 + y^2)$ with respect to $x$ involves applying the chain rule. By definition, $\\frac{\\partial}{\\partial x}[\\log(u)] = \\frac{1}{u} \\cdot \\frac{\\partial u}{\\partial x}$. Substituting $u = x^2 + y^2$, we find $\\frac{\\partial u}{\\partial x} = 2x$. Thus, $\\frac{\\partial z}{\\partial x} = \\frac{1}{x^2+y^2} \\cdot 2x = \\frac{2x}{x^2+y^2}$.\n\nOption A is incorrect because it lacks proper parentheses in the denominator. Option C is incorrect because it misses the factor of 2 from differentiating $x^2$. Option D is incorrect as it also lacks the coefficient 2.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{2x}{x^2}+y^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{2x}{x^2+y^2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{x}{x^2}+y^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{x}{x^2+y^2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "multivariable_calculus",
+        "partial_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_059",
+      "questionText": "If (2, 3, -1) is the foot of the ⊥ from (4, 2, 1) to a plane, then the equation of the plane is:",
+      "explanation1": "The correct answer is A because the vector connecting the point $P(4, 2, 1)$ to the foot of the perpendicular $Q(2, 3, -1)$ serves as the normal vector $\\vec{n}$ to the plane. Calculating $\\vec{PQ} = \\langle 2-4, 3-2, -1-1 \\rangle = \\langle -2, 1, -2 \\rangle$. The equation of the plane passing through $(2, 3, -1)$ with normal $\\langle -2, 1, -2 \\rangle$ is $-2(x-2) + 1(y-3) - 2(z+1) = 0$, which simplifies to $-2x + y - 2z - 1 = 0$, or $2x - y + 2z = -1$.",
+      "explanation2": "Option B is incorrect because it uses a constant term $-9$, which does not satisfy the coordinates of the foot of the perpendicular. Option C is incorrect because the sign of the y-term is positive, which contradicts the normal vector components derived from the subtraction of the points. Option D is incorrect because a valid plane equation exists and is represented in option A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2x - y + 2z = -1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2x - y + 2z = -9",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2x + y + 2z = -1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "plane_equation",
+        "normal_vector",
+        "analytic_geometry_3d"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_060",
+      "questionText": "If the points A(1, 2, -3), B(k, 0, 2) and C(0, -2, -k) are collinear, then k is:",
+      "explanation1": "The correct answer is D because for points $A, B,$ and $C$ to be collinear, the vectors $\\vec{AB}$ and $\\vec{BC}$ must be proportional. $\\vec{AB} = \\langle k-1, -2, 5 \\rangle$ and $\\vec{BC} = \\langle -k, -2, -k-2 \\rangle$. Equating the ratios of the components, we get $\\frac{k-1}{-k} = \\frac{-2}{-2} = \\frac{5}{-k-2}$. The middle ratio is 1, which implies $k-1 = -k \\implies 2k = 1 \\implies k = 0.5$. However, substituting $k = 0.5$ into the third component ratio gives $\\frac{5}{-0.5-2} = -2$, which does not equal 1. Thus, no value of $k$ makes them collinear.",
+      "explanation2": "Option A is incorrect because $k=1$ results in $\\vec{AB} = \\langle 0, -2, 5 \\rangle$ and $\\vec{BC} = \\langle -1, -2, -3 \\rangle$, which are not parallel. Option B is incorrect as $k=2$ yields vectors that are not proportional in their z-components. Option C is incorrect as $k=3$ also fails to satisfy the condition of constant proportionality across all three dimensions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "analytic_geometry_3d",
+        "collinearity",
+        "vectors_in_3d"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_061",
+      "questionText": "The general solution of the differential equation dy/dx = log x is:",
+      "explanation1": "The correct answer is B because solving the differential equation $\\frac{dy}{dx} = \\log x$ requires integrating the right side with respect to $x$. Applying integration by parts, where $u = \\log x$ and $dv = dx$, we obtain $\\int \\log x dx = x \\log x - \\int x \\cdot \\frac{1}{x} dx = x \\log x - x + c$. This standard integral form matches the general solution exactly.",
+      "explanation2": "Option A is incorrect because it uses a positive sign for the linear term $x$, which contradicts the result of the integration by parts formula. Option C is incorrect as it omits the $-x$ term entirely, providing only the first part of the integral. Option D is incorrect because a valid general solution exists and is listed among the choices.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x log x + x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x log x - x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x log x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logarithmic_functions",
+        "differential_equations",
+        "integration_by_parts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_062",
+      "questionText": "$\\lim_{x \\to 0} \\left(\\frac{1}{x}\\right)^{\\tan x}$ is equal to:",
+      "explanation1": "Let $L = \\lim_{x \\to 0} (1/x)^{\\tan x}$. Taking ln: $\\ln L = \\lim_{x \\to 0} \\tan x \\cdot \\ln(1/x) = \\lim_{x \\to 0} -\\tan x \\ln x$. Using L'Hôpital's rule: $\\lim_{x \\to 0} \\frac{-\\ln x}{\\cot x} = \\lim_{x \\to 0} \\frac{\\sin^2 x}{x} = 0$. Thus $L = e^0 = 1$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "e",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "limits",
+        "indeterminate_forms",
+        "lhopitals_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_063",
+      "questionText": "For y = sin x, Range =",
+      "explanation1": "The correct answer is A because the sine function $y = \\sin x$ is periodic and oscillates between its maximum value of 1 and its minimum value of -1 for all real $x$. This set of all possible output values is defined by the interval $[-1, 1]$, which includes the endpoints because $\\sin(\\pi/2) = 1$ and $\\sin(3\\pi/2) = -1$.",
+      "explanation2": "Option B is incorrect because it describes the range of a linear function or certain types of polynomials, whereas the sine function is bounded. Option C is incorrect because it describes the range of functions like $y = \\sin^2 x$ or $y = |\\sin x|$, which cannot be negative. Option D is incorrect because the standard range is well-defined and listed in option A.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-1, 1]",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "[-∞, ∞]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[0, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "range_of_function",
+        "sine_graph"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_17_064",
+      "questionText": "If u = e^(x^2+y^2+z^2), then x ∂u/∂x + y ∂u/∂y + z ∂u/∂z =",
+      "explanation1": "The correct answer is B because calculating the partial derivatives of $u = e^{x^2+y^2+z^2}$ gives $\\frac{\\partial u}{\\partial x} = 2xu$, $\\frac{\\partial u}{\\partial y} = 2yu$, and $\\frac{\\partial u}{\\partial z} = 2zu$. Summing $x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y} + z\\frac{\\partial u}{\\partial z}$ yields $2u(x^2 + y^2 + z^2)$. Since $\\log u = x^2 + y^2 + z^2$, the expression simplifies to $2u \\log u$.\n\nOption A is incorrect because $\\phi$ denotes an empty set or potential function, irrelevant here. Option C is incorrect because it fails to account for the factor of 2 and the logarithmic term. Option D is incorrect as it lacks the multiplicative factor $2u$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\phi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2u \\log u$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$u$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\log u$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "multivariable_calculus",
+        "partial_differentiation",
+        "euler_theorem_variation"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 64
+  }
+}

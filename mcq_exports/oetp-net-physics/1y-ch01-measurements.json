@@ -1,0 +1,1202 @@
+{
+  "name": "Measurements",
+  "slug": "1y-ch01-measurements",
+  "sortOrder": 1,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_1_006",
+      "questionText": "Dimension of power?",
+      "explanation1": "Power ($P$) is defined as the rate of doing work, $P = \\frac{W}{t}$. The dimensions of work ($W$) are force times displacement: $[MLT^{-2}][L] = [ML^2T^{-2}]$. Dividing this by the dimension of time $[T]$ gives $[ML^2T^{-3}]$. This correctly represents power in terms of the base dimensions of mass, length, and time.",
+      "explanation2": "Option A ($ML^2T^{-2}$) corresponds to the dimensions of work or energy, not power. Option C ($M^0L^{-1}T^0$) is the dimension of wave number or inverse length. Option D ($M^{-1}L^2T^3$) is physically nonsensical in this context, representing a reciprocal form that does not align with any standard mechanical quantity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$M^1L^2T^{-2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$M^1L^2T^{-3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$M^0L^{-1}T^0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$M^{-1}L^2T^3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "power",
+        "derived_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_017",
+      "questionText": "Parsec is the unit of?",
+      "explanation1": "Parsec (parallax second) is a unit of length used in astronomy to measure large distances to objects outside the Solar System. It is defined as the distance at which one astronomical unit ($AU$) subtends an angle of one arcsecond. One parsec is approximately equal to $3.26$ light-years or $3.08 \\times 10^{16}$ meters.",
+      "explanation2": "Option A is incorrect as frequency is measured in Hertz ($Hz$). Option B is incorrect because mass is measured in kilograms ($kg$). Option D is incorrect; while 'second' appears in the name 'parsec', it refers to an arcsecond (a unit of angle), not a second of time.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frequency",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mass",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Distance",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Time",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "distance_measurement",
+        "astronomical_units",
+        "parsec"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_004",
+      "questionText": "Weight is equivalent to which of the following",
+      "explanation1": "Weight is defined as the gravitational force exerted on an object by a celestial body, typically Earth. Mathematically, it is expressed as $W = mg$, where $m$ is mass and $g$ is the acceleration due to gravity. Since weight is measured in Newtons ($N$) and follows the vector properties of a force, it is fundamentally equivalent to force.",
+      "explanation2": "Option A is incorrect because momentum is the product of mass and velocity ($p = mv$), having units of $kg \\cdot m/s$. Option B is incorrect as energy is a scalar quantity measured in Joules ($J$). Option C is incorrect because acceleration is the rate of change of velocity ($m/s^2$), whereas weight is the product of mass and acceleration.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Acceleration",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Force",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "force_definition",
+        "si_units",
+        "weight_and_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_005",
+      "questionText": "1 femto is equal to",
+      "explanation1": "Applying the definitions of SI prefixes, 1 femto ($f$) equals $10^{-15}$ and 1 atto ($a$) equals $10^{-18}$. To find how many atto-units are in one femto-unit, we divide the magnitudes: $\\frac{10^{-15}}{10^{-18}} = 10^3 = 1000$. Therefore, 1 femto is precisely equal to 1000 atto.",
+      "explanation2": "Options A, B, and D are incorrect as they provide factors of 10, 100, and 10000 respectively. These do not align with the cubic-power steps ($10^3$) standard in the SI prefix system beyond the kilo/milli range. Femto and atto are separated by exactly three orders of magnitude ($10^3$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 atto",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "100 atto",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1000 atto",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "10000 atto",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "si_prefixes",
+        "scientific_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_018",
+      "questionText": "Which one has least value?",
+      "explanation1": "Comparing the powers of 10 for each SI prefix: Milli ($m$) is $10^{-3}$, Pico ($p$) is $10^{-12}$, Femto ($f$) is $10^{-15}$, and Atto ($a$) is $10^{-18}$. Since $10^{-18}$ is the smallest value among these (having the most negative exponent), Atto is the least value.",
+      "explanation2": "Milli is the largest among the choices. Pico and Femto are significantly smaller than Milli but larger than Atto. Each step from Pico to Femto and then to Atto represents a decrease by a factor of 1000 ($10^{-3}$), making Atto the definitive minimum in this list.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Femto",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pico",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Atto",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Milli",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_prefixes",
+        "scientific_notation",
+        "measurements"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_001",
+      "questionText": "Volume of sphere having radius 17 cm is:",
+      "explanation1": "The volume of a sphere is calculated using the geometric formula $V = \\frac{4}{3}\\pi r^3$. Substituting the given radius $r = 17 \\text{ cm}$ into the equation, we obtain $V = \\frac{4}{3} \\times \\pi \\times (17)^3$. Calculating the cube of 17 yields 4913. Multiplying this by $\\frac{4}{3}\\pi$ (approximately 4.18879) results in a volume of $20579.526 \\dots \\text{ cm}^3$, which rounds to $20579.53 \\text{ cm}^3$.",
+      "explanation2": "Options B, C, and D are numerically incorrect by several orders of magnitude. These values ($0.03$, $0.08$, and $0.01$) likely represent errors in unit conversion or the use of an incorrect formula, such as neglecting the $r^3$ term or using the wrong geometric shape formula. In physics, maintaining the correct power of the dimension (length cubed for volume) is essential for magnitude accuracy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$20579.53 \\text{ cm}^3$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$0.03 \\text{ cm}^3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0.08 \\text{ cm}^3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0.01 \\text{ cm}^3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sphere_volume",
+        "geometric_formulas",
+        "unit_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_002",
+      "questionText": "Ratio of Nano to Atto is:",
+      "explanation1": "The correct answer is A because it follows from the standard SI prefix definitions. Nano ($n$) represents a factor of $10^{-9}$, while atto ($a$) represents $10^{-18}$. The ratio is determined by dividing the numerical value of nano by that of atto: $\\frac{10^{-9}}{10^{-18}}$. By applying the laws of exponents, $10^{-9 - (-18)} = 10^{-9 + 18} = 10^9$.",
+      "explanation2": "Option B ($10^8$) is incorrect as it implies a factor of 10 error in the prefix definitions. Option C ($10^{12}$) incorrectly assumes a different relationship, possibly confusing atto with pico ($10^{-12}$). Option D ($10^{-9}$) is the inverse of the correct ratio, representing the ratio of atto to nano instead of nano to atto.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10^9$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$10^8$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10^{12}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$10^{-9}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_prefixes",
+        "scientific_notation",
+        "unit_ratios"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_003",
+      "questionText": "Zeros are always considered significant when they are",
+      "explanation1": "According to the rules of significant figures, zeros positioned between two non-zero digits are always considered significant. This is because these zeros are part of the actual measurement and define the precision of the value. For example, in the measurement $1001 \\text{ kg}$, all four digits are significant because the zeros are 'trapped' between the non-zero digits 1 and 1.",
+      "explanation2": "Option B is incorrect because leading zeros (those to the left of non-zero digits) are never significant; they serve only to locate the decimal point. Option C is incorrect as a blanket statement because trailing zeros are only significant if a decimal point is present or if they are indicated by scientific notation. Option D is incorrect as it includes these erroneous conditions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "In between non-zero digits",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "On left of non-zero digits",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "On right of non-zero digits",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "precision",
+        "significant_figures",
+        "measurement_rules"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_007",
+      "questionText": "Which one of the following is correct",
+      "explanation1": "All statements provided are fundamental constants and prefix relationships in physics. $1 \\text{ GeV}$ (Giga-electron Volt) is indeed $10^9 \\text{ eV}$. Similarly, $1 \\text{ MeV}$ (Mega-electron Volt) is $10^6 \\text{ eV}$. The conversion factor $1 \\text{ eV} = 1.6 \\times 10^{-19} \\text{ J}$ is the standard bridge between atomic and SI energy units, representing the work done on an electron moved through a potential of 1 Volt.",
+      "explanation2": "Since options A, B, and C are all individually correct and represent consistent definitions within the SI and atomic unit systems, the only valid conclusion is 'All of the above'. Denying any of these would contradict established physical definitions and prefix standards used in particle and nuclear physics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1 \\text{ GeV} = 10^9 \\text{ eV}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1 \\text{ MeV} = 10^6 \\text{ eV}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1 \\text{ eV} = 1.6 \\times 10^{-19} \\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "si_prefixes",
+        "energy_units",
+        "electron_volt"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_008",
+      "questionText": "Dimensions of torsional couple is similar to the dimension of",
+      "explanation1": "Torsional couple refers to torque ($\\tau$), which is the rotational equivalent of force. It is defined as the product of force and the perpendicular distance from the axis of rotation ($\\tau = F \\times r$). Its dimensions are $[MLT^{-2}][L] = [ML^2T^{-2}]$. Work ($W = F \\cdot d$) shares the exact same base dimensions, although the physical interpretation (scalar vs. vector) differs.",
+      "explanation2": "Option A is incorrect because power has dimensions of $[ML^2T^{-3}]$. Option B is incorrect as current is a base dimension $[A]$. Option D is incorrect because the galvanometer constant involves units like $A/\\text{rad}$ or $T/m^2$, which do not simplify to the dimensions of energy/work.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Power",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Work",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Galvanometer constant",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "work_energy",
+        "torque"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_009",
+      "questionText": "Branch of physics which deals with sub atomic particles.",
+      "explanation1": "Particle physics is the specific branch of physics dedicated to the study of the fundamental constituents of matter and radiation, and the interactions between them. This includes sub-atomic particles such as quarks, leptons, and bosons. While other branches deal with structures containing these particles, particle physics focuses on the entities themselves.",
+      "explanation2": "Option A (Atomic physics) deals with the atom as an isolated system of electrons and a nucleus. Option C (Molecular physics) focuses on the physical properties of molecules. Option D (Nuclear physics) is restricted to the study of the atomic nucleus and its constituents (protons and neutrons), whereas particle physics goes deeper into more fundamental levels.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atomic physics",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Particle physics",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Molecular physics",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Nuclear physics",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "particle_physics",
+        "branches_of_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_010",
+      "questionText": "Dimensions of work?",
+      "explanation1": "Work ($W$) is defined as the scalar product of force ($F$) and displacement ($d$). Using Newton's Second Law, $F = ma$, the dimensions of force are $[MLT^{-2}]$. Multiplying by the dimension of displacement $[L]$, we obtain $[ML^2T^{-2}]$. This dimension is characteristic of all forms of energy, consistent with the work-energy theorem.",
+      "explanation2": "Option A is the dimension of force ($MLT^{-2}$). Option B is the dimension of pressure or stress ($ML^{-1}T^{-2}$). Option C is incorrect due to the positive exponent on time ($T^2$), which would imply a quantity that increases quadratically with time, inconsistent with the definition of work.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$M L T^{-2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$M L^{-1}T^{-2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$ML^2T^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$ML^2T^{-2}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "derived_units",
+        "work"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_011",
+      "questionText": "The SI unit of mass is?",
+      "explanation1": "The International System of Units (SI) identifies seven base units from which all others are derived. For mass, the base unit is the kilogram ($kg$). It is unique among SI base units as it is the only one defined with a prefix ('kilo'), a historical artifact from the original French metric system.",
+      "explanation2": "Options A, B, and D (milligram, gram, and ton) are units used to measure mass, but they are not the standard SI base unit. They are either multiples (ton), sub-multiples (milligram), or the non-prefixed base of the metric system (gram), but for SI calculations, the kilogram is the required standard.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Miligram",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Gram",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Kilogram",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Ton",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "mass",
+        "base_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_012",
+      "questionText": "SI unit of velocity is:",
+      "explanation1": "Velocity ($v$) is a derived quantity defined as the rate of change of displacement with respect to time ($v = \\Delta d / \\Delta t$). In the SI system, displacement is measured in meters ($m$) and time in seconds ($s$). Thus, the unit of velocity is $m/s$, often expressed using negative indices as $ms^{-1}$.",
+      "explanation2": "Option A ($ms$) is the unit for the product of length and time, which has no standard physical name. Option B ($s/m$) is the unit of slowness, the reciprocal of velocity. Option D ($s/m^2$) is unrelated to kinematics and represents a different physical relationship altogether.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "ms",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "s/m",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "m/s",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$s/m^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "kinematics",
+        "velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_013",
+      "questionText": "SI unit of acceleration is:",
+      "explanation1": "Acceleration ($a$) is defined as the rate of change of velocity ($v$) per unit time ($t$), given by $a = \\Delta v / \\Delta t$. Since velocity has SI units of $m/s$ and time has units of $s$, the unit of acceleration becomes $(m/s) / s = m/s^2$. In scientific notation, this is written as $ms^{-2}$.",
+      "explanation2": "Option A ($ms^{-1}$) is the SI unit for velocity. Option C ($ms^2$) is incorrect as it implies multiplying meters by seconds squared. Option D ($ms$) is the unit for the product of displacement and time, which does not correspond to acceleration.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$ms^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$ms^{-2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$ms^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "ms",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "kinematics",
+        "acceleration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_014",
+      "questionText": "What are the units of a and b in $v = a + bt$, where unit of $v = ms^{-1}$ and $t = s$",
+      "explanation1": "According to the Principle of Homogeneity, every term in a physical equation must have the same units. In the equation $v = a + bt$, each term must have the units of velocity ($ms^{-1}$). Thus, the unit of $a$ is $ms^{-1}$. For the term $bt$, we have $[b] \\times [s] = ms^{-1}$, which implies the unit of $b$ must be $ms^{-2}$ (the unit of acceleration).",
+      "explanation2": "Options B, C, and D are incorrect because they violate the homogeneity principle. If $b$ had units of $ms^{-1}$, then $bt$ would have units of meters ($m$), which cannot be added to a velocity. Similarly, $a$ must match the units of $v$ directly, ruling out units like $ms^{-2}$ for $a$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$ms^{-1}$ and $ms^{-2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$ms^{-1}$ and $ms^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$ms^{-2}$ and $ms^{-2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$ms^{-2}$ and $ms^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinematic_equations",
+        "unit_analysis",
+        "dimensional_homogeneity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_015",
+      "questionText": "What is absolute uncertainty in length of 10m measured by scale of precision of 0.1m?",
+      "explanation1": "Absolute uncertainty in a single measurement is equal to the least count or precision of the measuring instrument. The problem states the scale has a precision of $0.1 \\text{ m}$. Therefore, any measurement taken with this scale, regardless of the total magnitude (such as $10 \\text{ m}$), carries an absolute uncertainty of $0.1 \\text{ m}$.",
+      "explanation2": "Option B ($10$) is the magnitude of the measurement itself, not the uncertainty. Option C ($0.01$) might be confused with fractional uncertainty if one incorrectly divided $0.1$ by $10$, but the question asks for 'absolute' uncertainty. Option D ($1.5$) is arbitrary and has no physical basis in the given parameters.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.01",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1.5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "measurements",
+        "precision",
+        "uncertainty"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_016",
+      "questionText": "Unit of light year is:",
+      "explanation1": "A light year is defined as the distance that light travels in a vacuum in one Julian year ($365.25$ days). Despite the word 'year' in its name, it is a measure of distance, not time. The SI unit for distance or length is the meter ($m$). Numerically, one light year is approximately $9.46 \\times 10^{15}$ meters.",
+      "explanation2": "Option A (Seconds) is the unit of time, which confuses the duration of the travel with the distance traveled. Option C (Meter/Second) is the unit of speed. Option D (Volts) is the unit of electric potential, which is entirely unrelated to astronomical distances.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Seconds",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Meter",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Meter/Second",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Volts",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "astronomical_units",
+        "length_measurement",
+        "light_year"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_019",
+      "questionText": "If $v = a + bt$, the dimensions of a and b are:",
+      "explanation1": "By the Principle of Homogeneity, each term in the equation $v = a + bt$ must have the same dimensions as velocity ($[LT^{-1}]$). Therefore, $[a] = [LT^{-1}]$. For the term $bt$, we have $[b][T] = [LT^{-1}]$, which yields $[b] = [LT^{-2}]$. This identifies $a$ as having dimensions of velocity and $b$ as having dimensions of acceleration.",
+      "explanation2": "Option B is incorrect because it assigns $b$ the dimension of time $[T]$, making $bt$ have dimensions of $[T^2]$. Option C is incorrect as $[L^{-2}T]$ is not a standard kinematic dimension. Option D is incorrect because a valid solution exists in Option A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$LT^{-1}$ and $LT^{-2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$LT^{-1}$ and $T$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$L^{-2}T$ and $T$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "kinematics",
+        "homogeneity_principle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_020",
+      "questionText": "Radian is a:",
+      "explanation1": "In the SI system, units are categorized into base, derived, and supplementary units. Radian ($rad$) and Steradian ($sr$) are the two supplementary units. They are used for plane angles and solid angles, respectively. They are unique because they are dimensionless (ratios of lengths or areas) yet possess defined units.",
+      "explanation2": "Option A is incorrect because there are only seven base units (meter, kilogram, second, ampere, kelvin, mole, candela). Option B is incorrect as derived units are products or ratios of base units (like $m/s^2$ or Joule). Radians do not fit the standard 'derived' category because they are dimensionless ratios.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Base unit",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Derived unit",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Supplementary unit",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "angular_measurement",
+        "supplementary_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_021",
+      "questionText": "Least count of micrometer screw gauge is?",
+      "explanation1": "The least count of a micrometer screw gauge is determined by the ratio of the pitch of the screw to the number of divisions on the circular scale. Typically, for a standard micrometer with a pitch of $0.5 \\text{ mm}$ and $50$ divisions, $LC = 0.5/50 = 0.01 \\text{ mm}$. This corresponds to $0.001 \\text{ cm}$.",
+      "explanation2": "Option A ($0.02 \\text{ cm}$) and Option B ($0.01 \\text{ cm}$) are too large, typically corresponding to the least count of a vernier caliper. Option D ($0.02 \\text{ mm}$) is a possible least count for some instruments but is not the standard precision for a standard metric micrometer screw gauge.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.02 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.01 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.01 mm",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.02 mm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "measuring_instruments",
+        "least_count",
+        "micrometer_screw_gauge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_022",
+      "questionText": "What are the Dimensions of $P^2/m$, where P is the momentum and m is the mass?",
+      "explanation1": "Momentum ($P$) is defined as $mv$, with dimensions $[MLT^{-1}]$. Substituting this into the expression $P^2/m$, we get $([MLT^{-1}])^2 / [M] = [M^2L^2T^{-2}] / [M] = [ML^2T^{-2}]$. This quantity is proportional to kinetic energy ($K.E. = P^2/2m$), which correctly shares the dimensions of work and energy.",
+      "explanation2": "Options A and B ($M^2L^2T^2$) are incorrect as they involve a squared mass and positive power of time, which do not correspond to any standard mechanical energy quantity. Option D ($MLT^{-2}$) represents the dimensions of force, not energy.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$M^2L^2T^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$M^2L^2T^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$ML^2T^{-2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$MLT^{-2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "dimensional_analysis",
+        "momentum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_023",
+      "questionText": "If A = 2.79 and B = 8.1, then A+B =",
+      "explanation1": "When adding or subtracting measurements, the result should be rounded to the same number of decimal places as the measurement with the fewest decimal places. $A = 2.79$ has two decimal places, while $B = 8.1$ has only one. Their sum is $10.89$. Rounding this to one decimal place yields $10.9$, ensuring the precision of the result is consistent with the least precise input.",
+      "explanation2": "Option A ($10.89$) is incorrect because it retains more decimal places than the least precise measurement ($8.1$). Option C ($11$) is an over-rounding that discards significant information. Following the standard rules of significant figures in addition is required for scientific accuracy.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10.89",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10.9",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "11",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "precision",
+        "significant_figures",
+        "addition_rules"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_024",
+      "questionText": "Number of Significant figures in 0.000634 is:",
+      "explanation1": "In the number $0.000634$, the leading zeros are merely placeholders used to indicate the position of the decimal point and are not significant. According to the rules, all non-zero digits are significant. Thus, the digits $6$, $3$, and $4$ are the only significant figures, giving a total of three.",
+      "explanation2": "Option A ($7$) incorrectly counts the leading zeros. Option B ($6$) likely counts the zeros after the decimal but before the first non-zero digit. Leading zeros are never significant regardless of whether they appear before or after the decimal point, as they do not represent measured values.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "precision",
+        "significant_figures",
+        "measurement_rules"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_025",
+      "questionText": "1 inch = _____ cm",
+      "explanation1": "The conversion factor between inches and centimeters is exactly defined in the international yard and pound agreement of 1959. One inch is equal to $2.54 \\text{ cm}$. This is an exact conversion and is used globally to bridge the imperial and metric systems for length measurement.",
+      "explanation2": "Options A ($2.50$), B ($2.52$), and D ($2.56$) are incorrect approximations or values that do not align with the standard definition. Precision in unit conversion is critical in engineering to prevent cumulative errors in calculations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2.50",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2.52",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2.54",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2.56",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "length_measurement",
+        "imperial_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_026",
+      "questionText": "Unit of pressure?",
+      "explanation1": "Pressure ($P$) is defined as force ($F$) acting per unit area ($A$), $P = F/A$. The SI unit for force is the Newton ($N$) and for area is the square meter ($m^2$). The resulting derived unit, $N/m^2$, is named the Pascal ($Pa$) in honor of Blaise Pascal.",
+      "explanation2": "Option A (Kelvin) is the SI unit for temperature. Option B (Candela) is the SI unit for luminous intensity. Option D (Joule) is the SI unit for energy or work. None of these units represent the ratio of force over area.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kelvin",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Candela",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Pascal",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Joule",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "pressure",
+        "fluids"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_027",
+      "questionText": "$Pa \\cdot m^2$ is the unit of",
+      "explanation1": "By rearranging the definition of pressure ($P = F/A$), we find that force ($F$) is the product of pressure and area ($F = P \\times A$). Since the unit of pressure is the Pascal ($Pa$) and the unit of area is $m^2$, the product $Pa \\cdot m^2$ is equivalent to the Newton ($N$), which is the unit of force.",
+      "explanation2": "Option A (Work) has units of $Pa \\cdot m^3$ (Pressure $\\times$ Volume). Option B (Pressure) is just $Pa$. Option D (Power) is energy per unit time, which would involve an additional time dimension ($Pa \\cdot m^3 / s$), not present in the given expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Work",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Force",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Power",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_analysis",
+        "pressure",
+        "force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_028",
+      "questionText": "Which of the following quantity has the dimension $[MLT^{-1}]$",
+      "explanation1": "Momentum ($p$) is the product of mass ($m$) and velocity ($v$). Its dimensions are $[M] \\times [LT^{-1}] = [MLT^{-1}]$. This matches the dimension given in the question. Momentum is a vector quantity that represents the 'quantity of motion' of an object.",
+      "explanation2": "Option A (Force) has dimensions $[MLT^{-2}]$. Option B (Work) has dimensions $[ML^2T^{-2}]$. Option D (Pressure) has dimensions $[ML^{-1}T^{-2}]$. Only momentum correctly matches the power of $-1$ for the time dimension.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Force",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Work",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Momentum",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Pressure",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "momentum",
+        "fundamental_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_029",
+      "questionText": "If $v$ is the velocity of an object, then the following equation is always: $\\left[1 - \\frac{v^2}{c^2}\\right]^{-0.25}$",
+      "explanation1": "For any physical object with mass, the velocity $v$ is always less than the speed of light $c$ ($v < c$). This implies $v/c < 1$ and $v^2/c^2 < 1$. Consequently, the term $(1 - v^2/c^2)$ is a positive value between 0 and 1. Raising a value in the range $(0, 1)$ to a negative power, such as $-0.25$, is equivalent to $1 / (1 - v^2/c^2)^{0.25}$. Since the denominator is less than 1, the overall result is always greater than 1.",
+      "explanation2": "Option B is incorrect because positive numbers less than 1 only become smaller when raised to positive powers. A negative exponent indicates a reciprocal, which flips the value to be greater than 1. Option C is only true in the trivial case where $v=0$, but for a moving object, the value must exceed unity.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Greater than 1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Less than 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equal to 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mathematical_physics",
+        "relativistic_physics",
+        "velocity_limit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_030",
+      "questionText": "Suppose A = 4.1, and B = 3.26 and the result from calculator comes to be 1.00876543. What should be the correct number of significant figures in final answer if the calculation involves multiplication and division only?",
+      "explanation1": "In calculations involving multiplication and division, the final result must be rounded to the same number of significant figures as the factor with the smallest number of significant figures. Here, $A = 4.1$ has two significant figures, and $B = 3.26$ has three. The minimum is two; therefore, the final answer must be expressed with exactly two significant figures.",
+      "explanation2": "Option B ($3$) incorrectly follows the precision of factor $B$. Option C ($4$) and Option D ($9$) are incorrect as they retain more significant digits than are justified by the least precise input measurement ($A$). Scientific integrity requires that the result cannot be more certain than the inputs.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "measurements",
+        "significant_figures",
+        "multiplication_rules"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_031",
+      "questionText": "Which measure is nearest to your height?",
+      "explanation1": "The average height of an adult human typically ranges from $150 \\text{ cm}$ to $190 \\text{ cm}$. Among the given options, $160 \\text{ cm}$ (approximately $5'3''$) is a realistic human height. This question tests the ability to estimate physical quantities in appropriate SI units and order of magnitude.",
+      "explanation2": "Option A ($0.01 \\text{ cm}$) is the thickness of a hair. Option B ($2 \\text{ cm}$) is the width of a finger. Option C ($40 \\text{ cm}$) is the length of a forearm. These values are significantly smaller than the total stature of a human being.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.01 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "40 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "160 cm",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "estimation",
+        "human_height"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_032",
+      "questionText": "1 femto =",
+      "explanation1": "The SI prefix 'femto' denotes a factor of $10^{-15}$. It is commonly used in nuclear physics and sub-atomic scales, such as describing the size of a nucleus ($1 \\text{ femtometer} = 1 \\text{ fm}$). It follows the sequence: milli ($10^{-3}$), micro ($10^{-6}$), nano ($10^{-9}$), pico ($10^{-12}$), then femto ($10^{-15}$).",
+      "explanation2": "Option B ($10^{-9}$) is the definition of nano. Option C ($10^{-6}$) is the definition of micro. These are orders of magnitude larger than femto. Selecting the correct power of ten is essential for defining the scale of physical phenomena.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10^{-15}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$10^{-9}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10^{-6}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_prefixes",
+        "scientific_notation",
+        "measurements"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_033",
+      "questionText": "1 rad is equal to how many degrees?",
+      "explanation1": "The relationship between degrees and radians is given by $\\pi \\text{ rad} = 180^\\circ$. To find the value of one radian in degrees, we divide $180$ by $\\pi$: $180 / 3.14159265\\dots \\approx 57.29577\\dots$. Rounding to three decimal places, we obtain $57.296$ degrees.",
+      "explanation2": "Options A ($57.196$), C ($58.196$), and D ($58.296$) are numerically incorrect. These errors may arise from using an imprecise value of $\\pi$ or simple calculation mistakes. The conversion factor is a fundamental constant in trigonometry and angular mechanics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "57.196",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "57.296",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "58.196",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "58.296",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "angular_measurement",
+        "radian_degree"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_034",
+      "questionText": "If 5.1 is added to 3.014, the number of significant figures in final answer would be?",
+      "explanation1": "The sum of $5.1$ and $3.014$ is $8.114$. However, for addition, the result must be rounded to the least number of decimal places present in any of the terms. $5.1$ has one decimal place, so the sum must be rounded to one decimal place: $8.1$. The number $8.1$ contains two significant figures (the digit 8 and the digit 1).",
+      "explanation2": "Options A, C, and D are incorrect. Option C ($3$) might be chosen if one incorrectly applied the multiplication rule (counting total sig figs of $5.1$). Option D ($4$) incorrectly retains all digits without rounding. The addition rule specifically limits the result based on the decimal position.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "measurements",
+        "significant_figures",
+        "addition_rules"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 34
+  }
+}

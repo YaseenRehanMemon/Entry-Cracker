@@ -1,0 +1,712 @@
+{
+  "name": "Atomic Structure",
+  "slug": "1y-ch05-atomic-structure",
+  "sortOrder": 5,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_CHEM_1_001_1y-ch05-atomic-structure",
+      "questionText": "The correct order of orbitals is:",
+      "explanation1": "Orbitals fill according to the Aufbau principle using the $(n+\\ell)$ rule: lower $(n+\\ell)$ fills first; when equal, lower $n$ fills first. For 4s: $n+\\ell = 4+0 = 4$; for 3d: $n+\\ell = 3+2 = 5$. Thus 4s fills before 3d. The correct sequence is: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s. Option B incorrectly places 3d before 4s. Option C includes impossible 3f orbital ($\\ell_{max} = n-1 = 2$ for $n=3$). Option D misorders 5s relative to 4d.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1s, 2s, 2p, 3s, 3p, 3d, 4p, 4s, 5s",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1s, 2s, 2p, 3s, 3p, 3d, 3f, 4s, 5d",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1s, 2s, 2p, 3s, 3p, 4s, 4p, 4d, 5s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electronic_configuration",
+        "quantum_numbers",
+        "aufbau_principle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_002_1y-ch05-atomic-structure",
+      "questionText": "Diameter of Hydrogen atom is?",
+      "explanation1": "The Bohr radius for hydrogen in ground state ($n=1$) is $a_0 = 0.529 \\text{ \\AA}$. Atomic diameter equals twice the radius: $d = 2r = 2 \\times 0.529 \\text{ \\AA} = 1.058 \\text{ \\AA}$. Note: atomic size varies by definition (covalent, van der Waals, or Bohr radius), but the Bohr model gives this standard theoretical value for the hydrogen atom in its ground state.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.058 \\text{ \\AA}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1.061 \\text{ \\AA}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0.55 \\text{ \\AA}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1.313 \\text{ \\AA}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bohr_model",
+        "atomic_radius",
+        "hydrogen_atom"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_003_1y-ch05-atomic-structure",
+      "questionText": "If an electron makes a transition from 4th orbit to inner orbits, then the wavelength for which the radius is maximum, lies in which of the following series?",
+      "explanation1": "The correct answer is B because the maximum wavelength in an emission spectrum corresponds to the transition with the minimum energy difference ($\\Delta E = hc/\\lambda$). For an electron transitioning from $n=4$ to inner orbits ($n=1, 2, 3$), the smallest energy gap occurs for the $n=4 \\to n=3$ transition. Spectral lines terminating at the $n=3$ level constitute the Paschen series.",
+      "explanation2": "Option A is incorrect because the Lyman series ($n_1=1$) involves the highest energy transitions and thus the shortest wavelengths. Option C is incorrect because the Brackett series involves transitions terminating at $n=4$. Option D is incorrect as the Pfund series terminates at $n=5$, which is an outer shell relative to the starting point of $n=4$ in this scenario.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lyman series",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Paschen series",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Brackett series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Pfund series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen_spectrum",
+        "paschen_series",
+        "rydberg_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_004_1y-ch05-atomic-structure",
+      "questionText": "If an electron of hydrogen atom jumps from $5^{th}$ orbit to $7^{th}$ orbit, its atomic radius increases by",
+      "explanation1": "In the Bohr model, orbital radius follows $r_n = n^2 a_0$. For $n=5$: $r_5 = 25a_0$; for $n=7$: $r_7 = 49a_0$. Percentage increase: $\\frac{r_7 - r_5}{r_5} \\times 100 = \\frac{49-25}{25} \\times 100 = \\frac{24}{25} \\times 100 = 96\\%$. The radius nearly doubles when transitioning from the 5th to 7th orbit.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "97%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "98%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "96%",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bohr_model",
+        "atomic_radius",
+        "orbital_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_005_1y-ch05-atomic-structure",
+      "questionText": "Breaking of neutron produces?",
+      "explanation1": "Free neutron decay (beta-minus decay) produces: $n \\rightarrow p^+ + e^- + \\bar{\\nu}_e$. This weak interaction process conserves charge (0 → +1 + (-1) + 0) and lepton number (0 → 0 + 1 + (-1)). The electron antineutrino ($\\bar{\\nu}_e$) is essential for lepton number conservation. Positrons appear in beta-plus decay (proton → neutron), not neutron decay.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electron, proton and electron antineutrino",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Electron, positron and neutrino",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Proton and positron",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Alpha particles",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "subatomic_particles",
+        "beta_decay",
+        "radioactive_decay"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_006_1y-ch05-atomic-structure",
+      "questionText": "P.E of an electron in the orbit of an atom is",
+      "explanation1": "The correct answer is B because the potential energy ($V$) of an electron in an atom is negative. By convention, potential energy is defined as zero at infinity, where the electron is completely free from the nucleus. Since the nucleus and electron exert an attractive force, the system is bound, and the potential energy within the atom is lower than at infinity ($V = -ke^2/r$).",
+      "explanation2": "Option A is incorrect because zero potential energy corresponds only to an ionized state where the electron is at an infinite distance from the nucleus. Option C is incorrect because positive potential energy would imply a repulsive force, which would prevent the formation of a stable atom. Option D is incorrect as the negative sign is a fundamental requirement for bound states in an attractive potential field.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Less than zero",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Greater than zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "bohr_model",
+        "electrostatic_potential"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_007_1y-ch05-atomic-structure",
+      "questionText": "The velocity of electron in outermost shell is?",
+      "explanation1": "The correct answer is A because, according to the Bohr model, the velocity of an electron in a hydrogen-like atom is inversely proportional to the principal quantum number ($n$). The formula is $v_n = \\frac{Ze^2}{2\\epsilon_0 nh}$. As $n$ increases for outer shells, the velocity $v$ decreases. Consequently, the electron in the outermost shell moves with the minimum velocity compared to inner shells.",
+      "explanation2": "Option B is incorrect because the maximum velocity is achieved in the first orbit ($n=1$), where the electrostatic attraction is most intense. Option C is incorrect because the velocity follows a strict inverse relationship with the shell number rather than being intermediate. Option D is incorrect as the relationship is derived directly from the quantization of angular momentum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Minimum",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Intermediate",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quantum_numbers",
+        "bohr_model",
+        "electron_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_008_1y-ch05-atomic-structure",
+      "questionText": "Spectrum of which series is in the visible region?",
+      "explanation1": "The correct answer is B because the Balmer series consists of electronic transitions that terminate at the second energy level ($n_1=2$). The energy differences for transitions from $n=3, 4, 5,$ or $6$ to $n=2$ result in the emission of photons with wavelengths between $400 \\text{ nm}$ and $700 \\text{ nm}$, which corresponds to the visible region of the electromagnetic spectrum.",
+      "explanation2": "Option A is incorrect because the Lyman series terminates at $n_1=1$, involving high-energy transitions that fall in the ultraviolet region. Options C and D are incorrect because the Paschen ($n_1=3$) and Pfund ($n_1=5$) series involve lower energy transitions that emit radiation in the infrared region, which is invisible to the human eye.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lyman series",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Balmer series",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Paschen series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Pfund series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen_spectrum",
+        "balmer_series",
+        "visible_spectrum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_009_1y-ch05-atomic-structure",
+      "questionText": "Spectrum of which series is in the UV region?",
+      "explanation1": "The correct answer is A because the Lyman series includes all electronic transitions that terminate at the ground state ($n_1=1$). These transitions involve the largest energy gaps in the hydrogen atom's energy level diagram, resulting in the emission of high-energy photons located in the ultraviolet (UV) region of the electromagnetic spectrum.",
+      "explanation2": "Option B is incorrect because the Balmer series transitions terminate at $n_1=2$ and produce lines in the visible region. Options C and D are incorrect because transitions to $n=3$ (Paschen) and $n=5$ (Pfund) involve smaller energy releases, producing longer wavelengths that fall in the infrared region.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lyman series",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Balmer series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Paschen series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Pfund series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen_spectrum",
+        "lyman_series",
+        "ultraviolet_region"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_010_1y-ch05-atomic-structure",
+      "questionText": "Which orbitals always possess same energy:",
+      "explanation1": "The correct answer is B because 'degenerate' is the formal scientific term used to describe orbitals that possess the same energy level. For example, in the absence of an external magnetic field, the three $2p$ orbitals ($2p_x, 2p_y, 2p_z$) are degenerate. This equality in energy is a prerequisite for the application of Hund's rule during electron configuration.",
+      "explanation2": "Option A is incorrect as a primary answer because while hybrid orbitals (such as $sp^3$) are equivalent in energy and shape, the term 'degenerate' is the broader and more fundamental classification for any orbitals with equal energy. Option D is incorrect as the question seeks the specific technical term defined by energy equivalence. Option C is rejected based on the standard definitions in quantum chemistry.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hybrid orbitals",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Degenerate orbitals",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "None of these",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "degenerate_orbitals",
+        "hunds_rule",
+        "hybrid_orbitals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_011_1y-ch05-atomic-structure",
+      "questionText": "In a discharge tube, at room pressure there is",
+      "explanation1": "The correct answer is C because at room pressure ($1 \\text{ atm}$ or $760 \\text{ torr}$), gases act as insulators and do not conduct electricity. The high density of molecules at this pressure leads to such frequent collisions that ions cannot be accelerated sufficiently to maintain a discharge. Therefore, no discharge is observed until the pressure is significantly reduced.",
+      "explanation2": "Options A, B, and D are incorrect because they suggest some degree of conductivity at atmospheric pressure. In a discharge tube, the gas only becomes a conductor and begins to glow when the pressure is lowered to approximately $0.01 \\text{ torr}$ to $1 \\text{ torr}$. At room pressure, the electrical resistance of the gas is nearly infinite for standard voltage sources.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maximum discharge",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Minimum discharge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No discharge",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Moderate discharge",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cathode_rays",
+        "discharge_tube",
+        "gas_conductivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_012_1y-ch05-atomic-structure",
+      "questionText": "Which of the following quantum numbers are for p-subshell?",
+      "explanation1": "The correct answer is A because the p-subshell is defined by an azimuthal quantum number ($\\ell$) of 1. The magnetic quantum number ($m$) describes the spatial orientation of the orbitals and can take values ranging from $-\\ell$ to $+\\ell$. For $\\ell=1$, the possible values of $m$ are $-1, 0, +1$, which correspond to the three p-orbitals.",
+      "explanation2": "Option B is incorrect because $\\ell=0$ corresponds to an s-subshell, which has only one orbital ($m=0$). Option C is incorrect as $\\ell=2$ represents a d-subshell, which contains five orbitals. Option D is incorrect because $\\ell=3$ represents an f-subshell, and the listed values for $m$ are incomplete for that subshell type.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ell = 1$, m = +1, 0, -1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\ell = 0$, m = +1, 0, -1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\ell = 2$, m = +1, 0, -1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\ell = 3$, m = +1, 0, -1, +2, -2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quantum_numbers",
+        "p_subshell",
+        "orbital_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_013_1y-ch05-atomic-structure",
+      "questionText": "Which quantum number decides energy of orbitals?",
+      "explanation1": "The correct answer is B because the principal quantum number ($n$) is the primary determinant of the energy and average distance of an electron from the nucleus. In the Bohr model for hydrogen, the energy of an orbital is strictly defined by $n$ ($E \\propto -1/n^2$). Higher values of $n$ correspond to higher energy levels (shells).",
+      "explanation2": "Option A is incorrect because the magnetic quantum number only determines the orientation of orbitals in space and does not affect their energy in the absence of a magnetic field. Option C is incorrect as the azimuthal quantum number ($\\ell$) determines the shape and subshell, and while it affects energy in multi-electron atoms, $n$ is the principal factor. Option D is incorrect because the magnetic quantum number is not an energy determinant.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnetic quantum number",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Principal quantum number",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Azimuthal quantum number",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bohr_model",
+        "orbital_energy",
+        "principal_quantum_number"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_014_1y-ch05-atomic-structure",
+      "questionText": "d subshell has",
+      "explanation1": "The correct answer is B because the number of orbitals in a subshell is calculated using the formula $2\\ell + 1$. For a d-subshell, the azimuthal quantum number ($\\ell$) is 2. Substituting this into the formula gives $2(2) + 1 = 5$. These five orbitals are designated as $d_{xy}, d_{yz}, d_{zx}, d_{x^2-y^2},$ and $d_{z^2}$.",
+      "explanation2": "Option A is incorrect because 3 orbitals correspond to a p-subshell ($\\ell=1$). Option C is incorrect as 7 orbitals correspond to an f-subshell ($\\ell=3$). Option D is incorrect because 12 is not a valid number of orbitals for any standard subshell in the atomic shell model based on the $2\\ell+1$ rule.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 orbitals",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5 orbitals",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "7 orbitals",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "12 orbitals",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quantum_numbers",
+        "orbital_theory",
+        "d_subshell"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_015_1y-ch05-atomic-structure",
+      "questionText": "When alpha particles are bombarded on beryllium _____ is formed.",
+      "explanation1": "The correct answer is A because the bombardment of Beryllium ($^9_4Be$) with alpha particles ($^4_2He$) results in a nuclear transmutation that produces Carbon-12 ($^{12}_6C$) and a neutron ($^1_0n$). This specific reaction was utilized by James Chadwick in 1932 to prove the existence of the neutron. The balanced nuclear equation is $^9_4Be + ^4_2He \\to ^{12}_6C + ^1_0n$.",
+      "explanation2": "Options B, C, and D are incorrect because they violate the principle of conservation of atomic number and mass number. The sum of atomic numbers of the reactants is 6, which matches Carbon (6) but not Oxygen (8), Phosphorus (15), or Sulfur (16). The reaction specifically yields Carbon-12 and a free neutron.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "C",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "O",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "S",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "alpha_particles",
+        "neutron_discovery",
+        "nuclear_reactions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_016_1y-ch05-atomic-structure",
+      "questionText": "Brackett series of H-atom is in which of the following regions of electromagnetic spectrum?",
+      "explanation1": "The correct answer is A because the Brackett series comprises transitions where electrons fall from outer orbits ($n \\ge 5$) to the fourth orbit ($n=4$). These transitions involve relatively small energy releases, placing the emitted radiation in the infrared (IR) region. The wavelengths for this series typically range from $1.46 \\mu m$ to $4.05 \\mu m$.",
+      "explanation2": "Option B is incorrect because the Far infrared region is generally associated with transitions to higher levels like $n_1=5$ (Pfund series). Option C is incorrect as the Near infrared region typically contains the Paschen series ($n_1=3$). Option D is incorrect because the visible region is strictly the domain of the Balmer series in the hydrogen spectrum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Infrared",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Far infrared",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Near infrared",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Visible",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen_spectrum",
+        "brackett_series",
+        "infrared_region"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_017_1y-ch05-atomic-structure",
+      "questionText": "If an electron jumps from fourth to first orbit, which of the following series will it show?",
+      "explanation1": "The correct answer is A because the name of a spectral series in the hydrogen spectrum is determined solely by the final energy level ($n_1$) of the transition. When an electron jumps from any higher orbit (such as $n=4$) to the first orbit ($n_1=1$), the resulting spectral line always belongs to the Lyman series, which lies in the ultraviolet region.",
+      "explanation2": "Option B is incorrect because the Balmer series requires the transition to end at the second orbit ($n_1=2$). Option C is incorrect because the Pfund series requires the transition to terminate at the fifth orbit ($n_1=5$). The starting level (4th orbit) only determines the specific line within the Lyman series, not the series itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lyman",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Balmer",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Pfund",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen_spectrum",
+        "lyman_series",
+        "electron_transitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_018_1y-ch05-atomic-structure",
+      "questionText": "Number of transitions possible for an electron in the 6th shell are",
+      "explanation1": "The correct answer is B because the total number of possible spectral lines (transitions) for an electron returning from the $n^{th}$ shell to the ground state is calculated by the combination formula $\\frac{n(n-1)}{2}$. For an electron in the 6th shell ($n=6$), the number of transitions is $\\frac{6(6-1)}{2} = \\frac{30}{2} = 15$. This includes all possible direct and indirect jumps.",
+      "explanation2": "Options A, C, and D are incorrect because they fail to satisfy the mathematical relationship for all possible transitions between $n$ energy levels. For instance, an electron starting from $n=5$ would produce 10 lines, while $n=7$ would produce 21 lines. The value 15 is the mathematically correct result for $n=6$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "15",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "20",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "25",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen_spectrum",
+        "electron_transitions",
+        "spectral_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_019_1y-ch05-atomic-structure",
+      "questionText": "What are the values of orbital quantum number ($\\ell$) and magnetic quantum number (m) for p-subshell?",
+      "explanation1": "The correct answer is A because the p-subshell is uniquely identified by an orbital (azimuthal) quantum number ($\\ell$) of 1. For a given value of $\\ell$, the magnetic quantum number ($m$) can take any integer value from $-\\ell$ to $+\\ell$, including zero. Therefore, for a p-subshell, the possible $m$ values are $-1, 0, +1$.",
+      "explanation2": "Option B is incorrect because $\\ell=0$ represents the s-subshell. Option C is incorrect because $\\ell=2$ represents the d-subshell, which has five orientations ($m = -2, -1, 0, +1, +2$). Option D is incorrect because $\\ell=3$ corresponds to the f-subshell, which has seven possible orientations. The combination $\\ell=1$ is specific to p-orbitals.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ell = 1$, m = 0, +1, -1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\ell = 0$, m = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\ell = 2$, m = 0, +/-1, +/-2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\ell = 3$, m = 0, +/-1, +/-2, +/-3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quantum_numbers",
+        "p_subshell",
+        "orbital_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_020_1y-ch05-atomic-structure",
+      "questionText": "If an electron jumps from $6^{th}$ orbit to $2^{nd}$ orbit then decrease in radius will be?",
+      "explanation1": "The correct answer is A because the radius of an orbit in the Bohr model is proportional to the square of the principal quantum number ($r_n = n^2 r_0$). The radius of the 6th orbit is $36r_0$ and the radius of the 2nd orbit is $4r_0$. The decrease in radius is $36r_0 - 4r_0 = 32r_0$. The percentage decrease is $(\\frac{32}{36}) \\times 100 \\approx 88.89\\%$, which is approximately $90\\%$.",
+      "explanation2": "Options B, C, and D are incorrect because they significantly underestimate the reduction in radius. Since the radius depends on $n^2$, dropping from $n=6$ to $n=2$ results in a drastic reduction, where nearly $89\\%$ of the original orbital radius is lost. The value $90\\%$ is the closest approximation among the given choices.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "90%",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "60%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "30%",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "20%",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bohr_model",
+        "atomic_radius",
+        "electron_transitions"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:36:45.273Z",
+    "totalQuestions": 20
+  }
+}

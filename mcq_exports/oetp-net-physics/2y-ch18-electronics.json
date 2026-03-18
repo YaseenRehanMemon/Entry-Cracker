@@ -1,0 +1,300 @@
+{
+  "name": "Electronics",
+  "slug": "2y-ch18-electronics",
+  "sortOrder": 18,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_2_001_2y-ch18-electronics",
+      "questionText": "At least how many diodes are required to convert A.C fully into D.C?",
+      "explanation1": "The correct answer is D because a bridge rectifier utilizes four diodes to achieve full-wave rectification. This specific configuration ensures that during both the positive and negative half-cycles of the A.C. input, the current is directed through the load in the same direction. By employing four diodes, the bridge circuit avoids the need for a center-tapped transformer, making it the most efficient and standard method for 'fully' converting A.C. to D.C. in many electronic applications.",
+      "explanation2": "Option A is incorrect as a single diode provides only half-wave rectification, resulting in the loss of half the power from the A.C. signal. Option B is incorrect because while two diodes can perform full-wave rectification, they require a center-tap transformer, which is not as universally applicable as the four-diode bridge. Option C is incorrect because a three-diode configuration is not a standard design for single-phase rectification and does not provide a symmetrical full-wave output.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electronics",
+        "rectification",
+        "diodes",
+        "bridge_rectifier"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_002_2y-ch18-electronics",
+      "questionText": "When a p-n junction (transistor junction) is forward biased, its dynamic resistance will be in the order of:",
+      "explanation1": "In forward bias, the external potential opposes the barrier potential, narrowing the depletion region and allowing majority carriers to flow easily. This results in a very low resistance, typically ranging from a few ohms to a few hundred ohms. In the context of the original options, 'Nano ohms' was likely a placeholder for 'negligibly small resistance' compared to the mega-ohm range of reverse bias.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Very low (Ohms)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Kilo ohms",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Mega ohms",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Milli ohms",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistance",
+        "transistor",
+        "biasing",
+        "junction_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_003_2y-ch18-electronics",
+      "questionText": "A.C is converted to D.C by:",
+      "explanation1": "The correct answer is B because a rectifier is an electronic device designed specifically to convert alternating current (A.C.), which periodically reverses direction, into direct current (D.C.), which flows in only one direction. This process is achieved by using components like diodes that permit current flow in one direction while blocking it in the other, effectively 'rectifying' the bidirectional sinusoidal waveform into a unidirectional output suitable for powering electronic circuits.",
+      "explanation2": "Option A is incorrect because an oscillator performs the opposite function, converting D.C. into A.C. to generate signals of specific frequencies. Option C is incorrect as an amplifier is used to increase the amplitude or power of a signal without changing its type from A.C. to D.C. Option D is incorrect because a D.C. motor is a transducer that converts electrical energy into mechanical work and is not involved in the rectification of electrical currents.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oscillator",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Rectifier",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Amplifier",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "DC motor",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electronics",
+        "diodes",
+        "rectifier",
+        "ac_dc_conversion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_004_2y-ch18-electronics",
+      "questionText": "A transistor cannot be used as",
+      "explanation1": "The correct answer is C because a transistor is a passive semiconductor component that acts as a control element rather than a generator of energy. It requires a direct current (D.C.) bias from an external power supply to operate. While it can modulate or amplify the power provided by the external supply, it lacks the internal mechanism to generate electrical potential or current spontaneously, thus it cannot serve as a primary power source like a battery or fuel cell.",
+      "explanation2": "Option A and B are incorrect because these are standard modes of transistor operation; it functions as a switch by transitioning between saturation and cutoff states, and as an amplifier by modulating collector current with a smaller base current. Option D is incorrect because a transistor-based common-emitter configuration naturally produces a phase inversion, allowing it to function as a logic inverter where a high base signal results in a low collector output.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "As a Switch",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "As an Amplifier",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "As a Power Source",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "As an inverter",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electronics",
+        "switch",
+        "transistor_applications",
+        "amplifier"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_005_2y-ch18-electronics",
+      "questionText": "The width of the depletion region increases primarily due to:",
+      "explanation1": "Under reverse bias, the external electric field pulls the majority charge carriers (electrons in the n-region and holes in the p-region) away from the junction. This leaves behind more immobile ions (uncovered donors and acceptors), which increases the width of the depletion region. (Note: The original key C 'Majority charge carriers' refers to the movement of these carriers away from the junction).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Forward biasing",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Minority charge carriers",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Reverse biasing",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "biasing",
+        "pn_junction",
+        "depletion_region",
+        "majority_carriers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_006_2y-ch18-electronics",
+      "questionText": "When semi-conductors dopped in ____ then they are p-type:",
+      "explanation1": "The correct answer is B because p-type semiconductors are produced by introducing trivalent impurity atoms from Group III of the periodic table, such as Boron, Gallium, or Indium, into a pure semiconductor crystal like Silicon. Trivalent atoms have only three valence electrons, which means they cannot complete all four covalent bonds with neighboring Silicon atoms. This results in the creation of a 'hole,' which acts as a positive charge carrier and constitutes the majority carrier in p-type material.",
+      "explanation2": "Option A is incorrect because doping with pentavalent impurities (Group V elements like Phosphorus) introduces an extra electron, creating an n-type semiconductor. Option C is incorrect because the doping process must be specific to either trivalent or pentavalent atoms to achieve the desired carrier type; mixing them would lead to compensation rather than a pure p-type or n-type material. Option D is incorrect as trivalent doping is the scientifically defined method for creating p-type semiconductors.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pentavalent",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Trivalent",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electronics",
+        "doping",
+        "p_type_semiconductor",
+        "trivalent_impurities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_007_2y-ch18-electronics",
+      "questionText": "A type of metals containing alloys, ceramics etc., when heated their temperature reaches to a state called Transition temperature state and their resistance reaches to zero. These types of metals are called:",
+      "explanation1": "The correct answer is D because superconductors are a unique class of materials that undergo a phase transition at a specific 'transition temperature' ($T_c$), below which their electrical resistance drops to exactly zero. This phenomenon allows them to conduct electricity without any energy loss due to heating. Materials such as certain metal alloys and ceramics can exhibit this behavior, which is often accompanied by the Meissner effect—the complete expulsion of magnetic fields from the interior of the superconductor.",
+      "explanation2": "Option A is incorrect because ordinary conductors like copper always possess some resistance due to collisions between electrons and the lattice ions. Option B is incorrect as insulators have a very large band gap that prevents the flow of charge carriers, resulting in extremely high resistance. Option C is incorrect because semiconductors have a resistance that decreases as temperature increases, but they do not reach a state of zero resistance at a transition temperature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conductors",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Insulators",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Semi-conductors",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Superconductors",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resistance",
+        "transition_temperature",
+        "superconductors",
+        "solid_state_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_008_2y-ch18-electronics",
+      "questionText": "If x and y are the input of the GATE, and z is the output, the following table represents:\nx=0,y=1,z=1; x=1,y=0,z=1; x=0,y=0,z=1; x=1,y=1,z=0",
+      "explanation1": "The correct answer is B because the logical behavior described in the table perfectly matches the truth table of a NAND (NOT-AND) gate. The output $z$ is '1' (High) for the input combinations $(0,1)$, $(1,0)$, and $(0,0)$, and only becomes '0' (Low) when both inputs $x$ and $y$ are '1'. This follows the Boolean expression $z = \\overline{x \\cdot y}$, which is the inverse of the AND operation. The NAND gate is considered a universal gate because it can be used to construct any other logic function.",
+      "explanation2": "Option A is incorrect because an OR gate would produce an output of '0' for the $(0,0)$ input combination, whereas the table shows '1'. Option C is incorrect because an XOR (Exclusive-OR) gate would produce an output of '0' for identical inputs like $(0,0)$ and $(1,1)$; however, the table shows '1' for $(0,0)$, which is inconsistent with XOR logic but consistent with NAND logic.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "OR GATE",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "NAND GATE",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "XOR GATE",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logic_gates",
+        "digital_electronics",
+        "nand_gate",
+        "truth_table"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 8
+  }
+}

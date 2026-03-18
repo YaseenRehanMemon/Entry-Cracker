@@ -1,0 +1,2520 @@
+{
+  "name": "Atomic Spectra",
+  "slug": "ch12-atomic-spectra",
+  "sortOrder": 12,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "KIPS_PHY_12_006",
+      "questionText": "The angular momentum of an electron in the third Bohr orbit is:",
+      "explanation1": "Bohr's quantization condition states $L = n\\hbar = n\\frac{h}{2\\pi}$. For $n = 3$: $L = \\frac{3h}{2\\pi}$. Note that options A and B are mathematically identical since $\\hbar \\equiv h/2\\pi$, so $3\\hbar = 3h/2\\pi$. The standard textbook form is $\\frac{3h}{2\\pi}$, expressed as option A.",
+      "explanation2": "Option C ($9h/2\\pi$) would correspond to $n^2\\hbar$, which has no physical basis in Bohr's postulate. Option D ($6h/2\\pi = 3h/\\pi$) is twice the correct value, corresponding to $n = 6$ not $n = 3$. Bohr's postulate mandates integer multiples of $\\hbar$, not $n^2$ or $2n$ multiples.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{3h}{2\\pi}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{3\\hbar}{1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{9h}{2\\pi}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{6h}{2\\pi}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular momentum quantization",
+        "Bohr model",
+        "quantum number",
+        "Planck constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_007",
+      "questionText": "If the radius of the first Bohr orbit is $(r_0)$, the radius of the third orbit is:",
+      "explanation1": "Since $r_n = n^2 a_0$, the ratio of radii at different orbits is $r_n/r_1 = n^2$. For the third orbit: $r_3 = 3^2 \\cdot r_0 = 9r_0$. This quadratic scaling is a direct consequence of Bohr's quantization condition combined with the Coulomb centripetal force balance.",
+      "explanation2": "Option B ($3r_0$) would correspond to a linear dependence $r_n \\propto n$, which is incorrect. Option D ($27r_0$) would imply $r_n \\propto n^3$, which also has no derivation from Bohr theory. The $n^2$ dependence distinguishes Bohr orbits from, for example, the harmonic oscillator where spacing is linear.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(r_0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(3r_0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(9r_0)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$(27r_0)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quantum number",
+        "Bohr orbit radius",
+        "hydrogen atom",
+        "orbital scaling"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_001",
+      "questionText": "Which spectral series is observed in the ultraviolet region?",
+      "explanation1": "The Lyman series corresponds to all electron transitions terminating at $n = 1$ (the ground state). Because the ground state has the lowest energy, transitions to it release the largest energy photons. By $E = hf$, higher energy implies higher frequency and, by $c = f\\lambda$, shorter wavelength — placing the entire Lyman series in the ultraviolet region ($\\lambda \\approx 91$–$122$ nm).",
+      "explanation2": "The Balmer series ($n \\to 2$) lies in the visible and near-UV region. The Paschen series ($n \\to 3$) and Brackett series ($n \\to 4$) lie in the infrared region, as transitions terminating at higher $n$ levels release progressively smaller energies, yielding longer wavelengths insufficient to constitute ultraviolet radiation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Balmer",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Lyman",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Paschen",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Brackett",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "Lyman series",
+        "spectral series",
+        "ultraviolet",
+        "hydrogen spectrum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_002",
+      "questionText": "The radius of the nth Bohr orbit in hydrogen is proportional to:",
+      "explanation1": "From Bohr's quantization condition $mvr = n\\hbar$ combined with the Coulomb force providing centripetal acceleration, the orbital radius is derived as $r_n = n^2 a_0$, where $a_0 = 0.529$ Å is the Bohr radius. This quadratic dependence on $n$ means the third orbit has radius $9a_0$, and the fourth has $16a_0$.",
+      "explanation2": "Option A ($r \\propto n$) is incorrect; it would predict a linear spacing of orbits. Options C and D ($r \\propto 1/n$ or $1/n^2$) are physically impossible since higher quantum numbers correspond to larger, not smaller, orbits. The energy $E_n = -13.6/n^2$ eV decreases in magnitude as $n$ increases, consistent with orbits growing outward.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$(1/n)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(1/n^2)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "quantum number",
+        "Bohr orbit radius",
+        "hydrogen atom"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_003",
+      "questionText": "What is the energy of an electron in the second Bohr orbit of hydrogen?",
+      "explanation1": "Applying the Bohr energy formula $E_n = -\\frac{13.6}{n^2}$ eV with $n = 2$: $E_2 = -\\frac{13.6}{4} = -3.4$ eV. The negative sign confirms the electron is bound to the nucleus. This is the energy of the first excited state of hydrogen.",
+      "explanation2": "Option A ($-13.6$ eV) corresponds to $n = 1$ (ground state). Option C ($-1.5$ eV, approximately) corresponds to $n = 3$: $E_3 = -13.6/9 \\approx -1.51$ eV. Option D ($-0.85$ eV) corresponds to $n = 4$: $E_4 = -13.6/16 = -0.85$ eV. Each of these represents a different principal quantum level.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-13.6 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-3.4 eV",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-1.5 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-0.85 eV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen atom",
+        "Bohr energy levels",
+        "energy quantization",
+        "excited state"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_004",
+      "questionText": "A transition from (n = 4) to (n = 2) in hydrogen results in a photon belonging to which series?",
+      "explanation1": "The Balmer series is defined by all transitions terminating at $n = 2$. The transition $n = 4 \\to n = 2$ satisfies this condition, emitting a photon of energy $\\Delta E = E_4 - E_2 = -0.85 - (-3.4) = 2.55$ eV, corresponding to a wavelength of $\\approx 486$ nm — the $H_\\beta$ line in the visible blue region.",
+      "explanation2": "The Lyman series requires termination at $n = 1$; Paschen at $n = 3$; Brackett at $n = 4$. Since this transition ends at $n = 2$, none of those designations apply. A transition from $n = 4$ to $n = 1$ would belong to Lyman, and $n = 5$ to $n = 3$ would belong to Paschen.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lyman",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Balmer",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Paschen",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Brackett",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "emission spectrum",
+        "spectral series",
+        "Balmer series",
+        "hydrogen transitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_005",
+      "questionText": "The ionization energy of hydrogen is:",
+      "explanation1": "Ionization energy is the energy required to remove an electron from the ground state ($n = 1$) to $n = \\infty$. Since $E_1 = -13.6$ eV and $E_\\infty = 0$, the ionization energy is $\\Delta E = 0 - (-13.6) = 13.6$ eV. This is the minimum energy needed to completely free the electron from the proton's Coulomb attraction.",
+      "explanation2": "Option A (3.4 eV) is the magnitude of $E_2$, which would only ionize a hydrogen atom already in the first excited state ($n = 2$). Option C ($\\approx 1.5$ eV) corresponds to ionization from $n = 3$, and option D (0.85 eV) from $n = 4$. None of these represent ground-state ionization.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3.4 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "13.6 eV",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1.5 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.85 eV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ionization energy",
+        "Bohr model",
+        "hydrogen atom",
+        "ground state"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_008",
+      "questionText": "How does the orbital velocity of an electron change when it jumps from (n = 2) to (n = 4)?",
+      "explanation1": "The orbital velocity in the Bohr model is $v_n = \\frac{e^2}{4\\pi\\epsilon_0 n\\hbar} = \\frac{v_1}{n}$, inversely proportional to $n$. Going from $n = 2$ to $n = 4$: $v_4/v_2 = n_2/n_4 = 2/4 = 1/2$. The velocity therefore halves — electrons in higher orbits move more slowly.",
+      "explanation2": "Option A (doubles) and D (four times) both incorrectly suggest increasing velocity with increasing $n$, contradicting $v_n \\propto 1/n$. Option C (one-fourth) would require the velocity to scale as $1/n^2$, which is incorrect. The inverse-$n$ dependence arises because larger orbits have greater circumference and the electron takes longer to complete each revolution.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doubles",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Halves",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Becomes one-fourth",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Becomes four times",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "quantum number",
+        "hydrogen atom",
+        "orbital velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_009",
+      "questionText": "Which transition results in the emission of the shortest wavelength photon?",
+      "explanation1": "Shortest wavelength corresponds to maximum photon energy. The energy released is $\\Delta E = 13.6\\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right)$ eV. For $n=5 \\to n=1$: $\\Delta E = 13.6(1 - 1/25) = 13.6 \\times 0.96 = 13.056$ eV — the largest among all given options. Higher energy means shorter $\\lambda$ by $\\lambda = hc/\\Delta E$.",
+      "explanation2": "For comparison: $n=4\\to2$ gives $\\Delta E = 13.6(1/4 - 1/16) = 2.55$ eV; $n=3\\to2$ gives $1.89$ eV; $n=6\\to3$ gives $13.6(1/9-1/36) = 1.13$ eV. All yield far less energy than the $n=5\\to1$ transition, hence longer wavelengths. Transitions terminating at $n=1$ (Lyman series) always produce the highest-energy photons.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(n = 5 to n = 1)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(n = 4 to n = 2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(n = 3 to n = 2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(n = 6 to n = 3)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "Lyman series",
+        "spectral series",
+        "photon energy",
+        "Bohr transitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_010",
+      "questionText": "When an electron jumps from (n = 4) to (n = 1), the energy of the photon emitted is:",
+      "explanation1": "The emitted photon energy equals the energy difference: $\\Delta E = E_1 - E_4 = \\left(-\\frac{13.6}{1}\\right) - \\left(-\\frac{13.6}{16}\\right) = -13.6 + 0.85 = -12.75$ eV. The magnitude, $12.75$ eV, is the photon energy. This corresponds to the third line of the Lyman series ($n=4\\to1$).",
+      "explanation2": "Option B (10.2 eV) corresponds to the $n=2\\to1$ transition: $13.6(1 - 1/4) = 10.2$ eV. Option C (2.55 eV) is the $n=4\\to2$ transition (Balmer). Option D (0.66 eV) does not correspond to any standard hydrogen transition between the listed levels. Each transition has a unique, calculable energy signature.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "12.75 eV",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10.2 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2.55 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.66 eV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "Lyman series",
+        "hydrogen transitions",
+        "photon energy",
+        "energy levels"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_011",
+      "questionText": "According to Bohr's theory, the energy of an electron in an atom:",
+      "explanation1": "Both statements B and C are simultaneously true. Bohr's first postulate asserts that electrons occupy discrete stationary states — energy is quantized ($E_n = -13.6/n^2$ eV). The orbital radius is $r_n = n^2 a_0$, so energy is a direct function of radius: $E_n = -ke^2/(2r_n)$. Quantization of energy and dependence on orbit radius are two equivalent descriptions of the same physical constraint.",
+      "explanation2": "Option A (continuous energy variation) is the classical prediction, explicitly rejected by Bohr's postulates. Option B alone is correct but incomplete — the energy is also directly related to the orbital radius since $r_n$ uniquely determines $E_n$. The equivalence $E_n = -ke^2/(2r_n)$ means knowing $r_n$ is sufficient to determine $E_n$, making D the most complete answer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Can vary continuously",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Is quantized",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Depends on the orbit's radius",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both B and C",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "hydrogen atom",
+        "energy quantization",
+        "Bohr postulates",
+        "orbit radius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_012",
+      "questionText": "The ratio of energies ($E_1 : E_2 : E_3$) is:",
+      "explanation1": "From $E_n = -13.6/n^2$ eV, the magnitudes are $|E_1| = 13.6$ eV, $|E_2| = 3.4$ eV, $|E_3| \\approx 1.51$ eV. The ratio of magnitudes is $13.6 : 3.4 : 1.51 = 1 : 1/4 : 1/9$. This is equivalent to $1 : n_1^{-2} : n_2^{-2}$ with $n_1=2, n_2=3$, confirming the inverse-square dependence on principal quantum number.",
+      "explanation2": "Option A (1:2:3) and D (1:1/2:1/3) suggest linear or inverse-linear scaling, both inconsistent with $E_n \\propto 1/n^2$. Option C (1:4:9) inverts the scaling — it would imply $E_n \\propto n^2$, meaning higher orbits have more binding energy, which contradicts the Bohr model where higher orbits are less bound.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1:2:3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1:1/4:1/9",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1:4:9",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1:1/2:1/3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "quantum number",
+        "energy levels",
+        "energy ratios"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_013",
+      "questionText": "The shortest wavelength in the Lyman series corresponds to:",
+      "explanation1": "Shortest wavelength corresponds to maximum photon energy within the series. In the Lyman series (all transitions to $n=1$), maximum energy is released when $n_i = \\infty$: $\\Delta E = 13.6(1 - 0) = 13.6$ eV. The corresponding wavelength, called the series limit, is $\\lambda_{min} = hc/13.6\\,\\text{eV} \\approx 91.2$ nm. This is the ionization limit of the Lyman series.",
+      "explanation2": "Option A ($n=2\\to1$) gives the minimum energy (10.2 eV) and thus the longest wavelength in the Lyman series. Option C ($n=3\\to1$) gives 12.09 eV, producing a shorter wavelength than A but not the shortest. Option D ($n=\\infty\\to2$) defines the series limit of the Balmer series, not Lyman.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n = 2$ to $n = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n = \\infty$ to $n = 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$n = 3$ to $n = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n = \\infty$ to $n = 2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "hydrogen spectrum",
+        "series limit",
+        "shortest wavelength"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_014",
+      "questionText": "Angular momentum ratio $L_2 : L_3$:",
+      "explanation1": "By Bohr's quantization condition, $L_n = n\\hbar$. Therefore $L_2 = 2\\hbar$ and $L_3 = 3\\hbar$, giving the ratio $L_2 : L_3 = 2 : 3$. Angular momentum scales linearly with $n$, unlike energy (which scales as $1/n^2$) or radius (which scales as $n^2$).",
+      "explanation2": "Option B (3:2) inverts the ratio, incorrectly suggesting the $n=3$ orbit has less angular momentum than $n=2$. Options C (4:9) and D (9:4) arise from squaring the quantum numbers, which applies to orbital radii ($r_n \\propto n^2$), not angular momenta. The linear relationship $L_n = n\\hbar$ is a foundational postulate of the Bohr model.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2:3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3:2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4:9",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9:4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quantization",
+        "Bohr model",
+        "angular momentum",
+        "quantum number ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_015",
+      "questionText": "Absorption occurs during:",
+      "explanation1": "Absorption occurs when an electron transitions from a lower energy level to a higher one, requiring an incoming photon to supply the energy difference. The transition $n=1 \\to n=2$ requires absorption of $\\Delta E = 10.2$ eV. In all other options (B, C, D), the electron moves to a lower $n$ value or the transition proceeds downward — these correspond to emission.",
+      "explanation2": "Options B ($n=2\\to1$), C ($n=3\\to1$), and D ($n=4\\to3$) all represent downward transitions where $n$ decreases, releasing energy as emitted photons. Only upward transitions (increasing $n$) constitute absorption. The ground state $n=1$ is the most common starting level for absorption in a cool hydrogen gas, giving rise to the Lyman absorption series.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n = 1$ to $n = 2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$n = 2$ to $n = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n = 3$ to $n = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n = 4$ to $n = 3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "absorption",
+        "Bohr model",
+        "energy levels",
+        "emission",
+        "photon interaction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_016",
+      "questionText": "When a hydrogen atom is in its first excited level, what is the relation of radius and Bohr radius?",
+      "explanation1": "The first excited state corresponds to $n = 2$. Applying $r_n = n^2 a_0$: $r_2 = 4a_0$, which is 4 times the Bohr radius $a_0 = 0.529$ Å (the $n=1$ radius). The $n^2$ scaling means each successive excited level produces a dramatically larger orbit.",
+      "explanation2": "Option A (twice) would imply $r_n \\propto n$, which is incorrect. Option C (same) would mean no change in orbital size upon excitation, contradicting the Bohr model entirely. Option D (half) is impossible since $r_n$ always increases with $n$. The quadratic dependence $r_n = n^2 a_0$ uniquely determines the factor of 4 for $n = 2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Twice",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4 times",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Half",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen atom",
+        "excited state",
+        "Bohr radius",
+        "orbital radius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_017",
+      "questionText": "What is the energy required to ionize an H-atom from the third excited state, if the ground state ionization energy of H-atom is 13.6 eV?",
+      "explanation1": "The third excited state corresponds to $n = 4$ (ground = $n=1$, first excited = $n=2$, second = $n=3$, third = $n=4$). The energy of this state is $E_4 = -13.6/4^2 = -13.6/16 = -0.85$ eV. Ionization from this level requires $|E_4| = 0.85$ eV to bring the electron to $E_\\infty = 0$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.85 eV",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3.4 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "13.6 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "12.1 eV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ionization energy",
+        "Bohr model",
+        "hydrogen atom",
+        "excited state",
+        "energy levels"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_018",
+      "questionText": "$\\frac{1}{\\lambda_n} = R \\left( \\frac{1}{p^2} - \\frac{1}{n^2} \\right)$ in this relation P = 1,2,3,...... and n will be",
+      "explanation1": "In the Rydberg formula $1/\\lambda = R(1/p^2 - 1/n^2)$, the term $p$ denotes the lower level and $n$ the upper level from which the electron descends. For emission, $n > p$ strictly — otherwise $1/\\lambda$ becomes zero or negative, which is unphysical. Hence $n$ takes values $P+1, P+2, P+3, \\ldots$, each producing a distinct spectral line in the series defined by $p$.",
+      "explanation2": "Option A includes $n = P$, which would give $1/\\lambda = 0$ (infinite wavelength) — a degenerate, non-physical case. Options C and D ($n < P$) give negative $1/\\lambda$, which is physically meaningless since wavelength cannot be negative. The strict condition $n > p$ ensures a positive wavenumber and a real emitted photon.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "P, P+1, P+2....",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "P+1, P+2....",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "P, P-1, P-2....",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "P-1, P-2....",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "spectral series",
+        "hydrogen spectrum",
+        "Rydberg formula",
+        "wavenumber"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_019",
+      "questionText": "Lyman series of H-atoms lie in the _______ region of electromagnetic spectrum",
+      "explanation1": "The Lyman series ($n \\to 1$) spans wavelengths from $\\approx 91.2$ nm (series limit, $n=\\infty\\to1$) to $\\approx 121.6$ nm (first line, $n=2\\to1$). This entire range falls within the ultraviolet region of the electromagnetic spectrum (approximately 10–400 nm). These photons are far too energetic to be visible to the human eye.",
+      "explanation2": "The visible region (400–700 nm) contains the Balmer series ($n\\to2$). The infrared region harbors the Paschen ($n\\to3$), Brackett ($n\\to4$), and Pfund ($n\\to5$) series. Option D (red) refers to the long-wavelength end of the visible spectrum (~620–750 nm), which also does not include Lyman series photons.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "visible",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "ultraviolet",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "infrared",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "red",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic spectrum",
+        "Lyman series",
+        "ultraviolet",
+        "hydrogen spectrum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_020",
+      "questionText": "The Balmer series for hydrogen atom corresponds to electronic transitions that terminate in the state of quantum number $n = 2$. The longest wavelength of photon emitted is",
+      "explanation1": "Longest wavelength in the Balmer series corresponds to the smallest energy transition: $n=3\\to2$. Applying the Rydberg formula: $\\frac{1}{\\lambda} = R\\left(\\frac{1}{4} - \\frac{1}{9}\\right) = R\\cdot\\frac{5}{36}$. Therefore $\\lambda = \\frac{36}{5R}$. This is the $H_\\alpha$ line at approximately 656 nm (red).",
+      "explanation2": "Option A ($5R/36$) is the wavenumber $1/\\lambda$, not the wavelength itself. Option B ($36/5$) omits the Rydberg constant $R$ in the denominator, rendering it dimensionally incorrect (wavelength must have units of length, $1/R$ ∼ m). Option D ($5/36$) is also dimensionally incorrect and is simply the reciprocal of $\\lambda$ without the Rydberg constant.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{5R}{36}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{36}{5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{36}{5R}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{5}{36}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Balmer series",
+        "Rydberg formula",
+        "longest wavelength",
+        "H-alpha line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_021",
+      "questionText": "The hydrogen atoms are excited to the stationary state designated by the principal quantum number $n = 4$. The number of maximum spectral lines are observing",
+      "explanation1": "The number of possible spectral lines from an excited state $n$ is given by $N = \\frac{n(n-1)}{2}$. For $n = 4$: $N = \\frac{4 \\times 3}{2} = 6$. These arise from all possible downward transitions: $4\\to3$, $4\\to2$, $4\\to1$, $3\\to2$, $3\\to1$, and $2\\to1$ — one line per unique pair of levels.",
+      "explanation2": "Option A (2) and B (4) undercount the available transitions. Option D (8) exceeds the maximum; with only 4 levels ($n = 1,2,3,4$), the number of unique pairs is $\\binom{4}{2} = 6$, not 8. The combinatorial formula $n(n-1)/2$ accounts for every distinct $(n_i, n_f)$ pair with $n_i > n_f$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "8",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "spectral lines",
+        "Bohr model",
+        "excited state",
+        "number of lines",
+        "combinatorics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_022",
+      "questionText": "Bracket series is obtained when all the transition of electron terminate at",
+      "explanation1": "The Brackett series is defined by all transitions terminating at $n = 4$. The Rydberg formula for this series is $\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{16} - \\frac{1}{n^2}\\right)$, $n = 5, 6, 7, \\ldots$. This series lies entirely in the mid-infrared region, with wavelengths ranging from approximately 1.46 $\\mu$m to 2.63 $\\mu$m.",
+      "explanation2": "The first orbit ($n=1$) is the terminus for the Lyman series. The second orbit ($n=2$) defines the Balmer series. The third orbit ($n=3$) is the terminus of the Paschen series. The series designations in order are: Lyman ($p=1$), Balmer ($p=2$), Paschen ($p=3$), Brackett ($p=4$), Pfund ($p=5$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "First orbit",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Third orbit",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Second orbit",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Fourth orbit",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "spectral series",
+        "hydrogen spectrum",
+        "Brackett series",
+        "infrared"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_023",
+      "questionText": "Number of the emission spectra are",
+      "explanation1": "There are three types of emission spectra: (1) continuous spectrum — emitted by incandescent solids or dense gases, covering all wavelengths; (2) line (atomic) spectrum — emitted by excited gaseous atoms, consisting of discrete wavelengths; (3) band spectrum — emitted by excited molecules, showing groups of closely spaced lines. This classification is standard in atomic and molecular spectroscopy.",
+      "explanation2": "Options A (one) and C (two) undercount the types. Option D (four) overcounts — there is no standard fourth category of emission spectrum in classical spectroscopy. The three-fold classification (continuous, line, band) comprehensively describes all observed emission phenomena from different states of matter.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "One",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Three",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Two",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Four",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "emission spectra",
+        "types of spectra",
+        "line spectrum",
+        "continuous spectrum",
+        "band spectrum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_024",
+      "questionText": "When an electron transitions from the $n^{th}$ to the $p^{th}$ orbit in a hydrogen atom, the wavelength of the emitted radiation is given by:",
+      "explanation1": "The Rydberg formula for emission from orbit $n$ to orbit $p$ (where $n > p$) is $\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{p^2} - \\frac{1}{n^2}\\right)$. Here $p$ is the lower (final) orbit, $n$ is the upper (initial) orbit. For emission to yield positive wavelength, we need $p < n$, making $1/p^2 > 1/n^2$. Option B reverses the terms (giving negative wavelength). Options C and D fix specific values, representing only the Paschen and Brackett series respectively.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{p^2} - \\frac{1}{n^2} \\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{n^2} - \\frac{1}{p^2} \\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{3^2} - \\frac{1}{n^2} \\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{p^2} - \\frac{1}{4^2} \\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "hydrogen atom",
+        "spectral series",
+        "Rydberg formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_025",
+      "questionText": "The photon of highest frequency emitted in the Lyman series is given as:",
+      "explanation1": "The highest frequency in the Lyman series corresponds to the series limit ($n=\\infty \\to 1$): $\\frac{1}{\\lambda_{min}} = R_H(1 - 0) = R_H$. Since $f = c/\\lambda$, the maximum frequency is $f_{max} = c \\cdot R_H = R_H c$. Dimensional analysis confirms: $[R_H][c] = \\text{m}^{-1} \\cdot \\text{m/s} = \\text{s}^{-1} = \\text{Hz}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f = \\frac{c}{R_H}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f = \\frac{R_H}{c}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$f = R_H c$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$f = \\frac{R_H c}{e}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "series limit",
+        "maximum frequency",
+        "Rydberg constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_026",
+      "questionText": "Which of the following is true for the number of spectral lines when going from the Lyman series to the Paschen series?",
+      "explanation1": "Each hydrogen spectral series is theoretically infinite, containing lines from $n = p+1$ to $n = \\infty$ (where $p$ is the series lower level: $p=1$ for Lyman, $p=2$ for Balmer, $p=3$ for Paschen). All series have the same infinite number of possible transitions. Therefore, the number of spectral lines is unchanged across different series. Note: In practice, higher series have lines that bunch more closely near their series limit, but the total count remains infinite for all series.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Unchanged",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "May decrease or increase",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "spectral series",
+        "hydrogen spectrum",
+        "number of lines",
+        "series comparison"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_027",
+      "questionText": "Number of spectral lines in hydrogen atom is",
+      "explanation1": "Since $n$ can take any positive integer value from 1 to $\\infty$, there are infinitely many possible energy levels in hydrogen. Each distinct pair $(n_i, n_f)$ with $n_i > n_f \\geq 1$ produces a unique spectral line. The total number of such pairs is $\\sum_{n=1}^{\\infty}(n-1) = \\infty$. Hydrogen's spectrum therefore contains infinitely many lines, grouped into the Lyman, Balmer, Paschen, and higher series.",
+      "explanation2": "Options A (3), B (6), and C (15) would apply only if the hydrogen atom had a finite number of levels (e.g., $n_{max}=3$ gives $3$ lines; $n_{max}=4$ gives $6$; $n_{max}=6$ gives $15$). Since no such upper bound exists in the Bohr model, all finite answers are incorrect. The series limit transitions from $n=\\infty$ produce the highest-frequency lines of each series.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "15",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "infinite",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "spectral lines",
+        "hydrogen spectrum",
+        "energy levels",
+        "infinite series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_028",
+      "questionText": "The figure shows energy levels P, Q, R, S, and G of an atom where G is the ground state. A red line in the emission spectrum can be obtained by an energy level change from Q to S. A blue line can be obtained by which energy level change?",
+      "explanation1": "Blue light has higher frequency (shorter wavelength) than red light, requiring a larger energy gap. The red line arises from $Q \\to S$ (a relatively small energy difference). A blue line requires a transition with a larger energy gap. In the energy level ordering $P > Q > R > S > G$ (from highest to lowest energy), the transition $R \\to Q$ is a downward transition (emission) that releases more energy than $Q \\to S$, yielding a higher-frequency (blue) photon. Options B and D represent upward transitions (absorption, not emission).",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "R to S",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Q to R",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R to Q",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "P to Q",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "emission spectrum",
+        "energy levels",
+        "photon frequency",
+        "color of spectral lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_029",
+      "questionText": "The maximum wavelength of Lyman series is......",
+      "explanation1": "The maximum wavelength in the Lyman series is the first line, corresponding to $n=2\\to1$. Applying the Rydberg formula: $\\frac{1}{\\lambda_{max}} = R\\left(1 - \\frac{1}{4}\\right) = \\frac{3R}{4}$. Therefore $\\lambda_{max} = \\frac{4}{3R}$. Numerically, with $R = 1.097\\times10^7$ m$^{-1}$, $\\lambda_{max} \\approx 121.6$ nm (Lyman-$\\alpha$ line).",
+      "explanation2": "Option B ($R^2$) is dimensionally incorrect — $R$ has units m$^{-1}$, so $R^2$ has units m$^{-2}$, not m. Option C ($C/R$, presumably speed of light divided by Rydberg constant) has units of m$^2$/s — also not a wavelength. Option D ($1/R^2$) has units m$^2$, which is an area, not a wavelength.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{4}{3R}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{R^2}{1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{C}{R}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{R^2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "Rydberg formula",
+        "maximum wavelength",
+        "Lyman-alpha"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_030",
+      "questionText": "An atom is excited to an energy level $E_i$ from its ground state energy level $E_0$. The wavelength of the radiation emitted is",
+      "explanation1": "When the atom de-excites from $E_i$ back to $E_0$, it emits a photon of energy $\\Delta E = E_i - E_0 > 0$. Using $E_{photon} = hf = hc/\\lambda$, the emitted wavelength is $\\lambda = hc/(E_i - E_0)$. This is option D. The energy difference must be positive since $E_i > E_0$ (excited state has higher energy than ground state).",
+      "explanation2": "Option A gives a negative quantity since $E_0 < E_i$, so $(E_0 - E_i) < 0$ — wavelength cannot be negative. Option B is $(E_i - E_0)/hc$, which has units of J/(J·s·m/s) = m$^{-1}$ — this is wavenumber, not wavelength. Option C omits $c$ from the denominator, giving $\\Delta E/h = f$, which is frequency, not wavelength.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(E_0 - E_i) / hc$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{E_i - E_0}{hc}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(E_i - E_0) / h$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{hc}{(E_i - E_0)}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "energy levels",
+        "photon wavelength",
+        "de-excitation",
+        "Planck relation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_031",
+      "questionText": "Which of the transitions in hydrogen atom emits a photon of lowest frequency ($n$ = quantum number)",
+      "explanation1": "Lowest frequency corresponds to minimum energy difference. Computing $\\Delta E$ for each: $n=2\\to1$: $13.6(1-0.25) = 10.2$ eV; $n=4\\to3$: $13.6(1/9 - 1/16) = 13.6\\times7/144 \\approx 0.66$ eV; $n=3\\to1$: $13.6(1-1/9) \\approx 12.09$ eV; $n=4\\to2$: $13.6(1/4-1/16) = 2.55$ eV. The transition $n=4\\to3$ releases the least energy (0.66 eV), giving the lowest frequency photon.",
+      "explanation2": "Option A ($n=2\\to1$, 10.2 eV) and C ($n=3\\to1$, 12.09 eV) both involve transitions to the ground state with large energy gaps. Option D ($n=4\\to2$, 2.55 eV) is larger than $n=4\\to3$. Adjacent high-$n$ transitions always have the smallest energy gaps because $\\Delta E = 13.6\\left|\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right|$ diminishes rapidly for large $n$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n = 2$ to $n = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n = 4$ to $n = 3$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$n = 3$ to $n = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n = 4$ to $n = 2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "photon energy",
+        "Bohr transitions",
+        "lowest frequency",
+        "energy gap"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_032",
+      "questionText": "During the transition of Electron of Hydrogen atom from higher orbit to a third orbit, a photon of:",
+      "explanation1": "The Paschen series is defined by all electron transitions terminating at $n = 3$. Any transition from $n = 4, 5, 6, \\ldots$ to $n = 3$ produces a photon belonging to this series. The Rydberg formula gives $1/\\lambda = R_H(1/9 - 1/n^2)$, $n > 3$. Paschen series photons lie in the near-infrared region ($\\lambda \\approx 0.82$–$1.875$ $\\mu$m).",
+      "explanation2": "The Lyman series requires termination at $n=1$; the Balmer series at $n=2$; and the Brackett series at $n=4$. Since the transition ends at $n=3$, only the Paschen series applies. Confusing the series requires only recalling the terminal orbit number: Lyman=1, Balmer=2, Paschen=3, Brackett=4, Pfund=5.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Paschen series is emitted",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Lyman series is emitted",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Balmer series is emitted",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Brackett series is emitted",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "spectral series",
+        "hydrogen transitions",
+        "infrared",
+        "Paschen series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_033",
+      "questionText": "The radiations emitted from hydrogen filled discharge tube shows:",
+      "explanation1": "A hydrogen discharge tube excites individual atoms in the gas phase, causing electrons to jump between discrete energy levels. Upon de-excitation, each transition emits a photon of precise wavelength. The resulting spectrum consists of sharp, discrete lines at specific wavelengths — a line (atomic emission) spectrum. This was the experimental basis for Bohr's model development.",
+      "explanation2": "A continuous spectrum is produced by dense incandescent bodies (blackbody radiation) with no gaps. A band spectrum is characteristic of molecules, where rotational and vibrational sublevels produce groups of closely spaced lines. Since hydrogen in a discharge tube exists as individual atoms (not molecules), it produces a line spectrum, not a band or continuous spectrum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continuous spectrum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Line spectrum",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Band spectrum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "emission spectrum",
+        "line spectrum",
+        "hydrogen discharge tube",
+        "atomic spectra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_034",
+      "questionText": "An electron jumps from the 4th orbit to the 2nd orbit of hydrogen atom. Given the Rydberg's constant R = 10⁵ cm⁻¹. The frequency in Hz of the emitted radiation will be",
+      "explanation1": "The wavenumber is $\\bar{\\nu} = R\\left(\\frac{1}{4} - \\frac{1}{16}\\right) = R\\cdot\\frac{3}{16}$. With $R = 10^5$ cm$^{-1} = 10^7$ m$^{-1}$: $\\bar{\\nu} = \\frac{3\\times10^7}{16}$ m$^{-1}$. Frequency: $f = c\\bar{\\nu} = 3\\times10^8 \\times \\frac{3\\times10^7}{16} = \\frac{9\\times10^{15}}{16} = \\frac{9}{16}\\times10^{15}$ Hz.",
+      "explanation2": "Option A omits the conversion from cm$^{-1}$ to m$^{-1}$ and from wavenumber to frequency (multiplication by $c$), yielding only the wavenumber in cm$^{-1}$. Option B applies only the factor $3/16$ to $10^{15}$ without the additional factor of 3 from $c\\times R$. Option D ($3/4 \\times 10^{15}$) incorrectly uses $3/4$ instead of $9/16$, likely from arithmetic error.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{3}{16} \\times 10^5$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{3}{16} \\times 10^{15}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{9}{16} \\times 10^{15}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{3}{4} \\times 10^{15}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "calculation",
+        "Balmer series",
+        "Rydberg constant",
+        "emission frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_035",
+      "questionText": "If an electron jumps from 1st orbital to 3rd orbital, then it will",
+      "explanation1": "Moving from $n=1$ to $n=3$ is an upward transition — the electron moves to a higher energy state. Since $E_1 = -13.6$ eV and $E_3 = -1.51$ eV, the energy difference is $\\Delta E = E_3 - E_1 = -1.51 - (-13.6) = 12.09$ eV. This energy must be supplied to the electron, constituting absorption of a photon (or collision energy transfer).",
+      "explanation2": "Option B (release energy) applies to downward transitions ($n$ decreases), where the electron falls to a more negative energy state, emitting a photon. Option C (no gain) would violate energy conservation — transitioning between non-degenerate levels without energy exchange is impossible. The sign of $\\Delta n$ unambiguously determines absorption (positive $\\Delta n$) versus emission (negative $\\Delta n$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Absorb energy",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Release energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No gain of energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "absorption",
+        "Bohr model",
+        "energy levels",
+        "upward transition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_036",
+      "questionText": "The ratio of the frequencies of the long wavelength limits of Lyman and Balmer series of hydrogen spectrum is",
+      "explanation1": "Long wavelength limit = lowest frequency line = smallest $n$ transition. Lyman long-wavelength limit: $n=2\\to1$, $f_L = cR(1 - 1/4) = 3cR/4$. Balmer long-wavelength limit: $n=3\\to2$, $f_B = cR(1/4 - 1/9) = 5cR/36$. Ratio: $f_L/f_B = (3/4)/(5/36) = (3/4)\\times(36/5) = 108/20 = 27/5$.",
+      "explanation2": "Option B (5:27) inverts the ratio, implying the Lyman first line has lower frequency than the Balmer first line, which is incorrect since Lyman photons are far more energetic. Options C (4:1) and D (1:4) would arise from comparing only the squared quantum numbers without correctly applying the Rydberg formula, ignoring the actual energy differences involved.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "27:5",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "5:27",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4:1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1:4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "calculation",
+        "Lyman series",
+        "Balmer series",
+        "Rydberg formula",
+        "frequency ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_037",
+      "questionText": "The electron in the hydrogen atom makes a transition from n = 2 energy state to the ground state n = 1. The wavelength of emitted photon is",
+      "explanation1": "Applying the Rydberg formula for $n=2\\to1$: $\\frac{1}{\\lambda} = R\\left(\\frac{1}{1^2} - \\frac{1}{2^2}\\right) = R\\left(1 - \\frac{1}{4}\\right) = \\frac{3R}{4}$. Inverting: $\\lambda = \\frac{4}{3R}$. This is the Lyman-$\\alpha$ line at $\\approx 121.6$ nm. The Rydberg constant $R$ carries units of m$^{-1}$, making $4/(3R)$ have units of meters.",
+      "explanation2": "Option A ($3R/4$) is the wavenumber $1/\\lambda$, not the wavelength itself. Options B and D lack the Rydberg constant entirely and are therefore dimensionless — an impossibility for a wavelength, which must carry units of length. The correct form requires $R$ in the denominator to yield the proper dimension of meters.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{3R}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{3}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{4}{3R}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{4}{3}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength calculation",
+        "Lyman series",
+        "Rydberg formula",
+        "Lyman-alpha"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_038",
+      "questionText": "Shortest wavelength photon in the Balnier series is",
+      "explanation1": "The shortest wavelength in the Balmer series corresponds to $n=\\infty\\to2$ (series limit). Applying Rydberg: $\\frac{1}{\\lambda_{min}} = R\\left(\\frac{1}{4} - 0\\right) = \\frac{R}{4}$. Therefore $\\lambda_{min} = \\frac{4}{R}$. Numerically, with $R = 1.097\\times10^7$ m$^{-1}$: $\\lambda_{min} \\approx 364.6$ nm, at the ultraviolet boundary of the Balmer series.",
+      "explanation2": "Option B ($R/4$) is the wavenumber (units m$^{-1}$), not the wavelength. Options C and D are pure numbers without physical units — a wavelength must be expressed in length units. The correct result $4/R$ has units of $1/\\text{m}^{-1} = \\text{m}$, as expected for a wavelength.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{4}{R}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{R}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Balmer series",
+        "series limit",
+        "shortest wavelength",
+        "Rydberg formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_039",
+      "questionText": "To find the longest wavelength radiation in the Balmer series, the value of $n$ used is:",
+      "explanation1": "Longest wavelength corresponds to minimum photon energy, which occurs for the smallest possible energy transition in the Balmer series. With $p=2$ fixed for Balmer, the minimum energy transition is from $n=3$ to $n=2$ (the first line of the series, H$_\\alpha$ at 656 nm). Using $n=3$ in $\\frac{1}{\\lambda} = R(1/2^2 - 1/n^2)$ gives the longest wavelength.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\infty$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Balmer series",
+        "Rydberg formula",
+        "longest wavelength",
+        "H-alpha line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_040",
+      "questionText": "Photon of high frequency will be absorbed when transition takes place from:",
+      "explanation1": "Absorption requires an upward transition (increasing $n$), and high frequency implies large $\\Delta E$. Among the upward transitions given: $1\\to5$ gives $\\Delta E = 13.6(1 - 1/25) = 13.056$ eV; $3\\to5$ gives $13.6(1/9 - 1/25) = 1.085$ eV; $4\\to5$ gives $13.6(1/16-1/25) = 0.306$ eV. The $1\\to5$ transition absorbs the highest-energy (highest-frequency) photon.",
+      "explanation2": "Option B ($5\\to1$) is a downward transition — this is emission, not absorption. Options C ($3\\to5$) and D ($4\\to5$) are upward transitions (absorption) but involve much smaller energy differences than $1\\to5$, as the energy levels become more densely packed at higher $n$. The largest energy gap in hydrogen always involves the ground state $n=1$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1st to 5th orbit",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "5th to 1st orbit",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3rd to 5th orbit",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4th to 5th orbit",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "absorption",
+        "Bohr transitions",
+        "energy gap",
+        "high frequency photon"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_041",
+      "questionText": "Balmer series lies in that region of electromagnetic wave spectrum, which is known as:",
+      "explanation1": "The Balmer series ($n \\to 2$) spans wavelengths from 364.6 nm (series limit) to 656.3 nm (H$_\\alpha$). The visible range is approximately 400–700 nm, and the four visible Balmer lines — H$_\\alpha$ (656 nm, red), H$_\\beta$ (486 nm, blue-green), H$_\\gamma$ (434 nm, violet), H$_\\delta$ (410 nm, violet) — fall squarely within this window. The series limit extends slightly into the near-UV.",
+      "explanation2": "While the Balmer series limit ($\\approx 365$ nm) technically extends into the UV, the most prominent and classically studied lines are in the visible region. The Lyman series is entirely UV; Paschen, Brackett, and Pfund series are infrared. Option C (invisible) is imprecise — Balmer lines are specifically visible, making it the only series historically observed before the UV and IR series were detected.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Visible region",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Ultraviolet region",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Invisible region",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infra-red region",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen spectrum",
+        "Balmer series",
+        "visible spectrum",
+        "spectral region"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_042",
+      "questionText": "The relation for Paschen series is given as",
+      "explanation1": "The Paschen series corresponds to all transitions terminating at $n_f = 3$. Substituting $p = 3$ into the general Rydberg formula: $\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{3^2} - \\frac{1}{n^2}\\right)$ for $n = 4, 5, 6, \\ldots$. This series lies in the near-infrared region. The first Paschen line ($n=4\\to3$) has $\\lambda \\approx 1.875$ $\\mu$m.",
+      "explanation2": "Option A ($p=2$) defines the Balmer series. Option B ($p=4$) defines the Brackett series. Option D ($p=5$) defines the Pfund series. Each series is uniquely identified by the lower quantum number $p$; the Paschen series specifically requires $p=3$, corresponding to the third orbit as the terminal state.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{2^2} - \\frac{1}{n^2} \\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{4^2} - \\frac{1}{n^2} \\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{3^2} - \\frac{1}{n^2} \\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{5^2} - \\frac{1}{n^2} \\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen spectrum",
+        "Rydberg formula",
+        "infrared",
+        "Paschen series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_043",
+      "questionText": "In Bohr model of hydrogen atom, let PE represent potential energy and TE the total energy. In going to a bigger level:",
+      "explanation1": "In the Bohr model: $PE_n = -ke^2/r_n = -2\\times13.6/n^2$ eV (becomes less negative as $n$ increases — PE increases toward zero). $KE_n = ke^2/(2r_n) = 13.6/n^2$ eV (decreases). $TE_n = KE + PE = -13.6/n^2$ eV (becomes less negative as $n$ increases — TE also increases toward zero). Both PE and TE increase (become less negative) as $n$ increases. The book's answer B is incorrect.",
+      "explanation2": "Option B (PE increases, TE decreases) is self-contradictory: since $TE = KE + PE$ and $KE > 0$ while $PE = 2\\cdot TE$, if PE increases then TE must also increase (both move toward zero). Option A (PE decreases, TE increases) incorrectly claims PE decreases. Option D (both decrease) is also wrong — 'decrease' toward more negative values would mean the atom becomes more tightly bound, which contradicts going to a higher orbit.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "PE decreases, TE increases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "PE increases, TE decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "PE increases, TE increases",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "PE decreases, TE decreases",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential energy",
+        "Bohr model",
+        "total energy",
+        "energy analysis",
+        "Virial theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_044",
+      "questionText": "What is the ratio of the energies of the hydrogen atom in its first excited state and its second excited state?",
+      "explanation1": "The energy of an electron in the $n^{th}$ orbit of a hydrogen atom is $E_n = -E_0/n^2$. The first excited state is $n=2$ ($E_2 \\propto 1/4$) and the second excited state is $n=3$ ($E_3 \\propto 1/9$). The ratio of their magnitudes is $E_2 : E_3 = (1/4) : (1/9) = 9 : 4$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1:4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4:1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4:9$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$9:4$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "energy levels",
+        "energy ratio",
+        "excited states"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_045",
+      "questionText": "In the nth orbit, the energy of an electron $E_n = -13.6/n^2$ eV for hydrogen atom. The energy required to take the electron from first orbit to second orbit will be",
+      "explanation1": "The energy required to move an electron from $n=1$ to $n=2$ is $\\Delta E = E_2 - E_1 = \\left(-\\frac{13.6}{4}\\right) - \\left(-\\frac{13.6}{1}\\right) = -3.4 + 13.6 = 10.2$ eV. This corresponds to the Lyman-$\\alpha$ photon energy. The book's answer B (12.1 eV) is the excitation energy from $n=1$ to $n=3$, not $n=2$.",
+      "explanation2": "Option B (12.1 eV) = $E_3 - E_1 = -1.51 - (-13.6) = 12.09$ eV — this is the $n=1\\to3$ transition. Option C (13.6 eV) is the ionization energy from $n=1$ to $n=\\infty$. Option D (3.4 eV) is $|E_2|$, the magnitude of the energy at $n=2$, not the transition energy between $n=1$ and $n=2$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10.2 eV",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "12.1 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "13.6 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3.4 eV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "hydrogen atom",
+        "energy levels",
+        "Lyman-alpha",
+        "excitation energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_046",
+      "questionText": "Ionization potential of hydrogen atom is 13.6 V. Hydrogen atoms in the ground state are excited by monochromatic radiation of photon energy 12.1 eV. The spectral lines emitted by hydrogen atoms according to Bohr's theory will be",
+      "explanation1": "A photon of 12.1 eV excites the electron from $n=1$ to $n=3$ (since $E_3 - E_1 = 12.09 \\approx 12.1$ eV). From $n=3$, possible downward transitions are: $3\\to2$, $3\\to1$, and $2\\to1$ — yielding $N = \\frac{3(3-1)}{2} = 3$ spectral lines. These three lines correspond to Lyman series ($3\\to1$ and $2\\to1$) and Balmer series ($3\\to2$) photons.",
+      "explanation2": "Option A (four) would require excitation to $n=4$, which demands $E_4 - E_1 = 12.75$ eV — more than the available 12.1 eV. Options C (two) and D (one) undercount; once the electron reaches $n=3$, it can cascade through multiple intermediate states before reaching ground state, producing all three transition combinations among levels 1, 2, and 3.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Four",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Three",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Two",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "One",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "energy levels",
+        "number of lines",
+        "spectral lines emitted",
+        "excitation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_047",
+      "questionText": "Which of the following series lies in ultraviolet region?",
+      "explanation1": "The Lyman series ($n\\to1$) spans 91.2–121.6 nm, entirely within the ultraviolet region (10–400 nm). Because transitions to $n=1$ release the largest energy photons in hydrogen, the corresponding wavelengths are shortest and fall in the UV. This was confirmed experimentally by Theodore Lyman in the early 20th century.",
+      "explanation2": "The Balmer series spans 364.6–656.3 nm, primarily in the visible. The Paschen series spans 0.82–1.875 $\\mu$m (near-infrared). The Brackett series spans 1.46–2.63 $\\mu$m (mid-infrared). Each successive series lies at longer wavelengths (lower energy) as the terminal orbit $p$ increases, since smaller energy gaps produce lower-energy photons.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Balmer series",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pascher series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lyman series",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Bracket series",
+          "isCorrect": false
+        },
+        {
+          "key": "E",
+          "text": "NMDCAT 2021",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "spectral series",
+        "ultraviolet",
+        "hydrogen spectrum",
+        "NMDCAT"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_048",
+      "questionText": "The line spectrum of hydrogen atom contains the spectral lines in the region of:",
+      "explanation1": "Hydrogen's complete line spectrum spans all regions of the electromagnetic spectrum. The Lyman series lies in the UV; the Balmer series spans visible and near-UV; the Paschen, Brackett, and Pfund series lie in the infrared. Since $n$ ranges from 1 to $\\infty$, transitions produce photons covering UV, visible, and IR — collectively, all three listed regions.",
+      "explanation2": "Options A, B, and C are each individually true for particular series but incomplete as standalone answers. Option A alone would exclude the Balmer (visible) and Paschen/Brackett/Pfund (infrared) series. Option B alone would exclude Lyman (UV) and Balmer (visible). Option C alone excludes UV and IR series. Only option D correctly acknowledges the full spectral coverage of hydrogen's line spectrum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultraviolet",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Infrared",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Visible",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "spectral series",
+        "hydrogen spectrum",
+        "spectral regions",
+        "UV visible infrared"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_049",
+      "questionText": "The speed of an electron in the first Bohr orbit of a hydrogen atom is approximately:",
+      "explanation1": "The velocity of an electron in the $n^{th}$ Bohr orbit is $v_n = c \\alpha / n$, where $\\alpha$ is the fine-structure constant (approx. $1/137$) and $c$ is the speed of light. For $n=1$, $v \\approx 3 \\times 10^8 / 137 \\approx 2.19 \\times 10^6$ m/s.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2.19 \\times 10^6$ $ms^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2.19 \\times 10^4$ $ms^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2.19 \\times 10^8$ $ms^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3.00 \\times 10^8$ $ms^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "orbital speed",
+        "fine structure constant",
+        "first orbit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_050",
+      "questionText": "Which one of the following series lies in the ultraviolet region?",
+      "explanation1": "The Lyman series results from all transitions $n \\to 1$, emitting photons with wavelengths in the range 91.2–121.6 nm — entirely within the ultraviolet region. These are the highest-energy photons emitted by hydrogen, arising from transitions to the lowest (most tightly bound) energy level.",
+      "explanation2": "The Balmer series (visible/near-UV), Paschen series (near-IR), and Brackett series (mid-IR) all emit lower-energy photons than the Lyman series. The ultraviolet designation is exclusive to Lyman among the named hydrogen series, a consequence of the ground state ($n=1$) having by far the most negative energy in the spectrum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Balmer series",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pascher series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lyman series",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Bracket series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "spectral series",
+        "ultraviolet",
+        "hydrogen spectrum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_051",
+      "questionText": "Which of the following X-ray photons has the longest wavelength?",
+      "explanation1": "Wavelength is inversely proportional to the energy of the photon. Transitions to the K-shell involve very large energy gaps, resulting in short wavelengths. Transitions within the M-shell (like $M_\\alpha$) involve much smaller energy differences compared to K or L series transitions, thus producing photons with the longest wavelength.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$K_\\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$K_\\beta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$K_\\gamma$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$M_\\alpha$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "longest wavelength",
+        "X-ray spectra",
+        "characteristic X-rays",
+        "K-series",
+        "M-series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_052",
+      "questionText": "Among the characteristic X-rays, the photon with the lowest energy (and thus longest wavelength) is usually:",
+      "explanation1": "In X-ray spectroscopy, the energy of a photon depends on the difference between the energy levels of the electron transition. Transitions involving outer shells (like the M-shell) result in much lower energy emissions compared to those involving inner shells (like the K-shell). Consequently, $M_\\alpha$ has the longest wavelength.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$K_\\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$K_\\beta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$K_\\gamma$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$M_\\alpha$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "longest wavelength",
+        "X-ray spectra",
+        "characteristic X-rays",
+        "K-series",
+        "M-series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_053",
+      "questionText": "The shortest possible wavelength is associated with:",
+      "explanation1": "The Lyman series limit ($n=\\infty\\to1$) gives the shortest wavelength in the entire hydrogen spectrum: $\\lambda_{min} = 1/R_H \\approx 91.2$ nm. Since transitions to $n=1$ involve the largest possible energy differences (the ground state has the most negative energy), Lyman photons have the highest frequencies and shortest wavelengths of all hydrogen emission lines.",
+      "explanation2": "The Balmer series limit is $4/R_H \\approx 365$ nm; Paschen limit is $9/R_H \\approx 820$ nm; Brackett limit is $16/R_H \\approx 1458$ nm. Each successive series limit wavelength is $p^2/R_H$, growing quadratically with $p$. Therefore the Lyman series ($p=1$) unambiguously contains the shortest wavelengths in the hydrogen spectrum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lyman series",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Balmer series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Paschen series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Brackett series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "hydrogen spectrum",
+        "series limit",
+        "shortest wavelength"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_054",
+      "questionText": "The longest wavelength observed in the Balmer series of the hydrogen spectrum is:",
+      "explanation1": "The longest wavelength in any series occurs for the transition from the level immediately above the base level. For the Balmer series ($n_1=2$), this is $n=3 \\to 2$. Using the Rydberg formula: $1/\\lambda = R(1/2^2 - 1/3^2) = R(1/4 - 1/9) = 5R/36$. Solving for wavelength gives $\\lambda = 36/(5R)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{36}{5R}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{36}{7R}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{36}{11R}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{5R}{36}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Balmer series",
+        "Rydberg formula",
+        "longest wavelength",
+        "H-alpha"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_055",
+      "questionText": "The shortest wavelength of Lyman series is ($R_H$ = Rydberg constant)",
+      "explanation1": "The shortest wavelength of the Lyman series is at the series limit ($n=\\infty\\to1$): $\\frac{1}{\\lambda_{min}} = R_H\\left(1 - 0\\right) = R_H$. Therefore $\\lambda_{min} = \\frac{1}{R_H}$. With $R_H = 1.097\\times10^7$ m$^{-1}$, this gives $\\lambda_{min} \\approx 91.2$ nm, the ionization threshold of the Lyman series.",
+      "explanation2": "Option A ($R_H$ itself) has units m$^{-1}$ — a wavenumber, not a wavelength. Option C ($3R_H$) is also dimensionally a wavenumber with no physical significance for the Lyman limit. Option D ($5/R_H$) would correspond to a wavenumber of $R_H/5$, which has no direct spectroscopic meaning in the Lyman series formula.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$R_H$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/R_H$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3R_H$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$5/R_H$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "series limit",
+        "shortest wavelength",
+        "Rydberg constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_056",
+      "questionText": "If Rydberg constant for hydrogen is $R_H$ then wave length '$\\lambda$' of first line in Lyman series is",
+      "explanation1": "The first line of the Lyman series is $n=2\\to1$. Applying Rydberg: $\\frac{1}{\\lambda} = R_H\\left(1 - \\frac{1}{4}\\right) = \\frac{3R_H}{4}$. Inverting: $\\lambda = \\frac{4}{3R_H}$. This is the Lyman-$\\alpha$ line at 121.6 nm. The $R_H$ in the denominator provides the correct dimension of length.",
+      "explanation2": "Option A ($4R_H/3$) has units m$^{-1}$ — a wavenumber, not a wavelength. Option B ($R_H/3$) is also dimensionally a wavenumber. Option D ($3R_H/4$) is precisely the wavenumber ($1/\\lambda$) of this transition, not the wavelength itself. The wavelength requires taking the reciprocal of the wavenumber, placing $R_H$ in the denominator.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{4R_H}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{R_H}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{4}{3R_H}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{3R_H}{4}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength calculation",
+        "Lyman series",
+        "Rydberg constant",
+        "Lyman-alpha",
+        "first line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_057",
+      "questionText": "The kinetic energy of an electron in first Bohr radius of H - atom is:",
+      "explanation1": "By the virial theorem applied to a Coulomb potential, $KE = -\\frac{1}{2}PE = -TE$. Since $TE_1 = -13.6$ eV, the kinetic energy is $KE_1 = -TE_1 = +13.6$ eV. Kinetic energy is always positive (no negative KE), confirming option B. This also verifies $PE_1 = 2\\times TE_1 = -27.2$ eV and $KE_1 + PE_1 = 13.6 - 27.2 = -13.6$ eV = $TE_1$.",
+      "explanation2": "Option A (13.6 J) uses SI joules — the correct value in eV is $13.6$ eV $= 2.18\\times10^{-18}$ J, not $13.6$ J (which would be enormous for an atomic system). Option C ($-13.6$ eV) is negative — kinetic energy cannot be negative in classical mechanics. Option D (13.6 keV) is three orders of magnitude too large, characteristic of nuclear rather than atomic energy scales.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "13.6 J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "13.6 eV",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-13.6 eV",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "13.6 KeV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic energy",
+        "Bohr model",
+        "energy analysis",
+        "first orbit",
+        "virial theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_058",
+      "questionText": "What is the longest wavelength of radiation in the Paschen series?",
+      "explanation1": "The Paschen series corresponds to transitions ending at $n=3$. The longest wavelength occurs for the lowest energy transition, $n=4 \\to 3$. Using the formula $1/\\lambda = R(1/3^2 - 1/4^2) = R(7/144)$, and taking $R \\approx 1.097 \\times 10^7$ $m^{-1}$, we get $\\lambda = 144 / (7 \\cdot 1.097 \\times 10^7) \\approx 1.877 \\times 10^{-6}$ m.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.87 \\times 10^8$ m",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1.87 \\times 10^{-3}$ m",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1.87 \\times 10^{-7}$ m",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1.877 \\times 10^{-6}$ m",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "calculation",
+        "Rydberg formula",
+        "longest wavelength",
+        "infrared",
+        "Paschen series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_059",
+      "questionText": "The Balmer series of hydrogen is important because it:",
+      "explanation1": "The Balmer series is historically significant because its lines fall in the visible region (400–700 nm), making them directly observable with simple optical instruments. Johann Balmer empirically found the wavelength formula in 1885 before quantum theory existed, providing crucial experimental data that Bohr's model later explained theoretically. Visibility was essential to early spectroscopic investigation.",
+      "explanation2": "Option A is false — quantum theory applies equally to all hydrogen series (Lyman, Paschen, Brackett, etc.). Option C is false — hydrogen has infinitely many spectral series. Option D is contradictory — Balmer's work supported, rather than disproved, quantization. The Balmer series is singled out in early spectroscopy precisely because human vision allows its direct detection without specialized detectors.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Is the only one for which the quantum theory can be used",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Is in the visible region",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Is the only series that occurs for hydrogen",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Disproves the lowest possible quantum number n",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrogen spectrum",
+        "Balmer series",
+        "visible light",
+        "historical significance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_060",
+      "questionText": "Which X-ray photon will have the longest wavelength?",
+      "explanation1": "The wavelength of an X-ray photon is inversely proportional to the energy difference between the electronic shells involved in the transition ($E = \\frac{hc}{\\lambda}$). The $K$-series transitions involve an electron falling to the $n=1$ shell, which requires a very large energy gap. In contrast, the $M_\\alpha$ transition occurs when an electron falls from the $n=4$ to the $n=3$ shell. Because the energy gap between higher shells is much smaller than those involving the $K$-shell, the $M_\\alpha$ photon carries the least energy and thus possesses the longest wavelength.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$K_\\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$K_\\beta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$K_\\gamma$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$M_\\alpha$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "longest wavelength",
+        "X-ray spectra",
+        "characteristic X-rays",
+        "K-series",
+        "M-series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_061",
+      "questionText": "Which of the following series of the hydrogen spectrum lie in the infra-red region?",
+      "explanation1": "The hydrogen emission spectrum is divided into series based on the final energy level of the electron. The Lyman series ($n \\to 1$) lies in the ultraviolet region, and the Balmer series ($n \\to 2$) is primarily in the visible region. The Paschen ($n \\to 3$), Brackett ($n \\to 4$), and Pfund ($n \\to 5$) series all involve smaller energy transitions that result in radiation within the infrared (IR) portion of the electromagnetic spectrum. Therefore, both options B and C represent infrared series.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lyman and Balmer",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Brackett and Pfund",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Paschen series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both B and C",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "spectral series",
+        "hydrogen spectrum",
+        "Brackett series",
+        "infrared",
+        "Pfund series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_062",
+      "questionText": "In which spectral series is the for ultraviolet region of electromagnetic spectrum found?",
+      "explanation1": "The Lyman series ($n\\to1$), spanning $\\approx 91$–$122$ nm, lies entirely in the ultraviolet region. Transitions to the ground state release the maximum possible energy for hydrogen, corresponding to photon wavelengths below 400 nm. The Lyman series is the sole hydrogen spectral series that falls completely within the UV region.",
+      "explanation2": "The Paschen ($n\\to3$) and Pfund ($n\\to5$) series lie in the infrared. The Balmer series ($n\\to2$) spans visible and near-UV wavelengths (365–656 nm), primarily in the visible. None of these contain the UV-exclusive spectral range of 91–122 nm characteristic of the Lyman series.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Paschen series",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Balmer series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lyman series",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Pfund series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "spectral series",
+        "ultraviolet",
+        "hydrogen spectrum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_063",
+      "questionText": "An atom makes a transition from a state of energy $E_i$ to a lower state with energy $E_n$. What is the wavelength of the emitted radiation in terms of the Planck constant $h$ and the speed of light $c$?",
+      "explanation1": "When an electron transitions from a higher energy level $E_i$ to a lower energy level $E_n$, the energy of the emitted photon is equal to the difference between these two levels: $\\Delta E = E_i - E_n$. According to the photon energy equation $E = \\frac{hc}{\\lambda}$, where $h$ is Planck's constant and $c$ is the speed of light, we can solve for wavelength: $\\lambda = \\frac{hc}{\\Delta E}$. Substituting the energy difference, we get $\\lambda = \\frac{hc}{E_i - E_n}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{hc}{E_i}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{h}{c(E_i - E_n)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{hc}{E_i - E_n}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{c}{h(E_i - E_n)}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "photon wavelength",
+        "de-excitation",
+        "Planck relation",
+        "energy transition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_064",
+      "questionText": "Which of the following series of hydrogen spectrum lies in visible region?",
+      "explanation1": "The Balmer series ($n\\to2$) produces four prominent visible lines: H$_\\alpha$ at 656 nm (red), H$_\\beta$ at 486 nm (blue-green), H$_\\gamma$ at 434 nm (violet), and H$_\\delta$ at 410 nm (violet). These are directly observable and were the first hydrogen spectral lines discovered and catalogued. The series spans 364.6–656.3 nm, with the primary lines in the visible range.",
+      "explanation2": "The Lyman series (91–122 nm) lies in the ultraviolet. The Paschen series (820 nm–1.875 $\\mu$m) lies in the near-infrared. The Brackett series (1.46–2.63 $\\mu$m) lies in the mid-infrared. Among all hydrogen series, only the Balmer series has spectral lines overlapping the visible window of approximately 400–700 nm.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Balmer",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Brackett",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lyman",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Paschen",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "spectral series",
+        "hydrogen spectrum",
+        "Balmer series",
+        "visible light"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_065",
+      "questionText": "The Lyman series contain the wavelengths in the __________ of the hydrogen spectrum",
+      "explanation1": "The Lyman series spans 91.2 nm (series limit, $n=\\infty\\to1$) to 121.6 nm (Lyman-$\\alpha$, $n=2\\to1$). This range falls within the ultraviolet region (approximately 10–400 nm). All Lyman series photons carry energies between 10.2 eV and 13.6 eV, well above the 1.77–3.10 eV range of visible photons.",
+      "explanation2": "Far-infrared ($>25$ $\\mu$m) corresponds to very low-energy transitions, such as those found in the Pfund and Humphreys series. The infrared region (0.7–25 $\\mu$m) encompasses the Paschen, Brackett, and Pfund series. The visible region (400–700 nm) contains the Balmer series. The Lyman series is strictly ultraviolet, a fact established experimentally by Theodore Lyman in 1906–1914.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Far-infrared region",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Infrared region",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ultraviolet region",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Visible region",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "ultraviolet",
+        "hydrogen spectrum",
+        "spectral region"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_066",
+      "questionText": "If an electron in the hydrogen atom jumps from the second to the first orbit, the emitted radiation has a wavelength of:",
+      "explanation1": "According to the Rydberg formula, the reciprocal of the wavelength for a transition in hydrogen is given by $\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{n_1^2} - \\frac{1}{n_2^2} \\right)$. For a jump from the second orbit ($n_2 = 2$) to the first orbit ($n_1 = 1$), the calculation is: $\\frac{1}{\\lambda} = R_H \\left( \\frac{1}{1^2} - \\frac{1}{2^2} \\right) = R_H \\left( 1 - \\frac{1}{4} \\right) = \\frac{3R_H}{4}$. To find the wavelength $\\lambda$, we take the reciprocal of this value, resulting in $\\lambda = \\frac{4}{3R_H}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{4}{3R_H}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{3}{4R_H}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$R_H$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{4}{R_H}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "hydrogen transitions",
+        "Rydberg formula",
+        "Lyman-alpha"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_067",
+      "questionText": "Which series falls in ultra violet region?",
+      "explanation1": "The Lyman series ($n\\to1$) is the sole hydrogen spectral series lying in the ultraviolet region, spanning 91.2–121.6 nm. The large energy of these transitions ($10.2$–$13.6$ eV) results from the ground state ($n=1$) having the most negative energy in the hydrogen spectrum, maximizing the energy released in any transition terminating there.",
+      "explanation2": "The Brackett ($n\\to4$, mid-IR), Pfund ($n\\to5$, mid-IR), and Paschen ($n\\to3$, near-IR) series all lie in the infrared region. Each successive series (higher terminal $n$) has lower photon energies and longer wavelengths. The ultraviolet designation is unique to the Lyman series among all named hydrogen emission series.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lyman",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Brackett",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Pfund",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Paschen",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Lyman series",
+        "spectral series",
+        "ultraviolet",
+        "hydrogen spectrum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_068",
+      "questionText": "The potential through which an electron should be accelerated, so that, on collision it can lift the electron in the atom from its ground state to same higher state is known as",
+      "explanation1": "The excitation potential (or exciting potential) is the minimum accelerating potential through which an electron must be accelerated such that, upon colliding with an atom, it transfers sufficient kinetic energy ($eV_{exc} = \\Delta E$) to promote the atom's electron from the ground state to a specific excited state. This is distinct from the ionization potential, which removes the electron entirely.",
+      "explanation2": "Option A (ionization potential) is the potential required to completely remove an electron from the atom (to $n=\\infty$), which is higher than the excitation potential. Option C (acceleration potential) is a generic term for any accelerating voltage, not specific to atomic excitation. Option D (none) is incorrect since option B is the established term in atomic physics for this quantity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ionization potential",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Exciting potential",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Acceleration potential",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "excitation potential",
+        "ionization potential",
+        "atomic excitation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_12_069",
+      "questionText": "According to the Bohr model of an atom, the radius of the $n^{th}$ orbit is proportional to:",
+      "explanation1": "In Bohr's atomic model, the radius $r_n$ of the $n^{th}$ stationary orbit for a hydrogen-like atom is derived as $r_n = \\frac{n^2 h^2 \\epsilon_0}{\\pi m Z e^2}$. This expression shows that for a specific atom (where $Z$ is constant), the radius is directly proportional to the square of the principal quantum number $n$. Thus, as the orbit number increases, the radius grows quadratically ($r_n \\propto n^2$).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{n}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$n^3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Bohr model",
+        "quantum number",
+        "Bohr orbit radius",
+        "orbital scaling"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:35:17.616Z",
+    "totalQuestions": 69
+  }
+}

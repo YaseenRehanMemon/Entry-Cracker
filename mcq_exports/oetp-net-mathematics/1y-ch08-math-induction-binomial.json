@@ -1,0 +1,222 @@
+{
+  "name": "Mathematical Induction and Binomial Theorem",
+  "slug": "1y-ch08-math-induction-binomial",
+  "sortOrder": 8,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_1_001_1y-ch08-math-induction-binomial",
+      "questionText": "Sum of coefficients in expansion of $(x + y)^5$ is?",
+      "explanation1": "The sum of the binomial coefficients in the expansion of $(x+y)^n$ is determined by substituting all variables with unity. For the given expression $(x+y)^5$, setting $x=1$ and $y=1$ yields $(1+1)^5 = 2^5$. Evaluating this power results in 32. This result is consistent with the property that the sum of the $n^{th}$ row of Pascal's triangle equals $2^n$, where $n$ is the index of the expansion.",
+      "explanation2": "Option A is incorrect as 30 does not correspond to any power of 2. Option B, 31, is the sum of coefficients in $(x+y)^5 - 1$, which is not the requirement here. Option D is incorrect because the calculated value 32 is explicitly present as Option C. These errors typically arise from miscounting terms or failing to apply the variable substitution method correctly, which is the most efficient way to find the sum of coefficients.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "30",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "31",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "32",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_expansion",
+        "binomial_theorem",
+        "sum_of_coefficients"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_002_1y-ch08-math-induction-binomial",
+      "questionText": "What is the coefficient of $a^8b^4$ in the expansion $(a + b)^{12}$?",
+      "explanation1": "The general term in the binomial expansion of $(a+b)^n$ is given by $T_{r+1} = \\binom{n}{r} a^{n-r} b^r$. To find the coefficient of $a^8b^4$ in $(a+b)^{12}$, identify $n=12$ and $r=4$ (since the exponent of $b$ is $r$). Calculating the combination $\\binom{12}{4}$ gives $\\frac{12 \\times 11 \\times 10 \\times 9}{4 \\times 3 \\times 2 \\times 1} = 495$. Thus, the coefficient is 495, which corresponds to the weight of the ninth term in the expansion.\n\nOption A is incorrect due to a calculation error in the factorial division. Option C and D are incorrect as they deviate from the standard value of the combination $\\binom{12}{4}$. Specifically, $\\binom{12}{4}$ and $\\binom{12}{8}$ are identical by the property $\\binom{n}{r} = \\binom{n}{n-r}$, and both equal 495, making B the only mathematically sound choice. Choosing other options often results from arithmetic mistakes in the expansion of factorials.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "494",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "495",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "496",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "497",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "general_term",
+        "binomial_coefficient"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_003_1y-ch08-math-induction-binomial",
+      "questionText": "Midterm in the expansion of $(3 - 2x)^7$ is:",
+      "explanation1": "In the expansion of $(A+B)^n$, if $n$ is odd, there are two middle terms given by the positions $\\frac{n+1}{2}$ and $\\frac{n+3}{2}$. For $n=7$, these are the $4^{th}$ and $5^{th}$ terms. The $4^{th}$ term is calculated as $T_4 = \\binom{7}{3} (3)^{7-3} (-2x)^3$. This simplifies to $35 \\times 3^4 \\times (-8x^3) = 35 \\times 81 \\times (-8) x^3 = -22680x^3$. This magnitude and sign correctly match Option B.\n\nOption A is incorrect because it lacks the negative sign and the magnitude is significantly smaller, likely due to omitting the $\\binom{7}{3}$ factor. Option C is incorrect as it represents an entirely different power of $x$ ($x^4$) and does not correspond to the numerical coefficient of either middle term. Since Option B exactly matches the $4^{th}$ term of the expansion, Option D is also ruled out as a viable answer.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$540x^3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-22680x^3$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1040x^4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_expansion",
+        "general_term",
+        "middle_term"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_004_1y-ch08-math-induction-binomial",
+      "questionText": "How many terms are there in the expansion of $(1 + x)^n$?",
+      "explanation1": "According to the Binomial Theorem, the expansion of $(x+a)^n$ for a positive integer $n$ consists of terms $T_{r+1} = \\binom{n}{r} x^{n-r} a^r$, where $r$ ranges from 0 to $n$. Since the index $r$ starts at 0 and ends at $n$, the total count of terms is $n+1$. This is a fundamental property of finite binomial expansions, where the number of terms is always one greater than the exponent of the binomial.",
+      "explanation2": "Option A, $2^n$, is the sum of the binomial coefficients, not the number of terms. Option B, $n^2$, has no basis in binomial theory for the count of terms. Option D, $n-1$, incorrectly suggests there are fewer terms than the power, whereas the expansion always includes a constant term and terms up to the $n^{th}$ power, totaling $n+1$ distinct elements. Confusing the sum of coefficients with the number of terms is a common error.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2^n$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n + 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$n - 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_theorem",
+        "number_of_terms",
+        "polynomial_expansion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_005_1y-ch08-math-induction-binomial",
+      "questionText": "What is the coefficient of fourth power of $x$ in $(2 - x)^6$?",
+      "explanation1": "The general term $T_{r+1}$ in the expansion of $(2-x)^6$ is given by $\\binom{6}{r} (2)^{6-r} (-x)^r$. To find the coefficient of $x^4$, set $r=4$. Substituting this value, the term becomes $\\binom{6}{4} (2)^{6-4} (-x)^4 = 15 \\times 2^2 \\times x^4 = 15 \\times 4 \\times x^4 = 60x^4$. Therefore, the coefficient of the fourth power of $x$ is 60, as obtained by evaluating the combination and the constant factor.\n\nOption B is incorrect as 10 is not related to the coefficients of this specific expansion. Option C, $\\frac{6}{4}$, incorrectly treats the binomial index as a simple fraction, which is not applicable in combination theory. Option D is simply the base value of the first term and does not account for the combination $\\binom{6}{4}$ or the power of the constant term. These options fail to integrate all components of the general term formula.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "60",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{6}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_expansion",
+        "general_term",
+        "coefficient_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_006_1y-ch08-math-induction-binomial",
+      "questionText": "The term which is independent of $x$ in $(x^2 - \\frac{1}{2x})^7$ is:",
+      "explanation1": "The general term in the expansion is $T_{r+1} = \\binom{7}{r} (x^2)^{7-r} (-\\frac{1}{2x})^r$. Simplifying the powers of $x$: $x^{14-2r} \\cdot x^{-r} = x^{14-3r}$. For a term to be independent of $x$, the exponent must be zero: $14 - 3r = 0$, which gives $r = \\frac{14}{3}$. Since $r$ must be a non-negative integer, there is no term independent of $x$ in this expansion.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "No such term",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Middle Term",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Last Term",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_expansion",
+        "general_term",
+        "term_independent_of_x"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 6
+  }
+}

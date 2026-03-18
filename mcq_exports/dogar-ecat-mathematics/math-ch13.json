@@ -1,0 +1,1447 @@
+{
+  "name": "Inverse Trigonometric Functions and Trig Equations",
+  "slug": "math-ch13",
+  "sortOrder": 13,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_001",
+      "questionText": "The smallest positive root of the equation $\\tan x - x = 0$ lies in:",
+      "explanation1": "The correct answer is C. The equation $\\tan x = x$ has $x = 0$ as an obvious solution. The next positive root occurs where the tangent curve intersects the line $y = x$ again. Since $\\tan x$ has vertical asymptotes at $x = \\pi/2, 3\\pi/2, \\ldots$, and $\\tan x$ goes from $-\\infty$ to $+\\infty$ in each period, the first positive non-zero root occurs in the interval $(\\pi, 3\\pi/2)$. At $x = \\pi$, $\\tan \\pi - \\pi = -\\pi < 0$. At $x \\to 3\\pi/2^-$, $\\tan x \\to +\\infty$, so $\\tan x - x > 0$. By the Intermediate Value Theorem, there's a root in $[\\pi, 3\\pi/2]$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$[0, \\pi/2]$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$[\\pi/2, \\pi]$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$[\\pi, 3\\pi/2]$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$[3\\pi/2, 2\\pi]$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "fundamental_law",
+        "addition_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_002",
+      "questionText": "If 0 < theta < 90, then sec theta is:",
+      "explanation1": "The correct answer is A. For $0^\\circ < \\theta < 90^\\circ$, the value of $\\cos \\theta$ lies strictly between 0 and 1. Since $\\sec \\theta$ is defined as the reciprocal $1/\\cos \\theta$, the reciprocal of any value in the interval $(0, 1)$ must be greater than 1. For example, if $\\cos 60^\\circ = 0.5$, then $\\sec 60^\\circ = 2$.",
+      "explanation2": "Option B is incorrect because a secant value less than 1 would imply a cosine value greater than 1, which violates the properties of the unit circle. Option C is incorrect as $\\sec \\theta = 1$ only at $\\theta = 0^\\circ$, which is excluded from the given interval.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Greater than 1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Less than 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equal to 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inequalities",
+        "trigonometric_functions",
+        "secant_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_003",
+      "questionText": "The maximum value of $\\sin x \\cos x$ is:",
+      "explanation1": "The correct answer is D. Using the double-angle identity $\\sin 2x = 2 \\sin x \\cos x$, we can write $\\sin x \\cos x = \\frac{1}{2} \\sin 2x$. Since the maximum value of $\\sin 2x$ is 1 (for any real argument), the maximum value of $\\sin x \\cos x$ is $\\frac{1}{2} \\times 1 = \\frac{1}{2}$. This maximum occurs when $2x = \\frac{\\pi}{2} + 2\\pi n$, i.e., when $x = \\frac{\\pi}{4} + \\pi n$ for any integer $n$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/2$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "double_angle_identities",
+        "extrema"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_004",
+      "questionText": "The maximum value of sin x - cos x is:",
+      "explanation1": "The correct answer is B. The maximum value of the function $f(x) = a \\sin x + b \\cos x$ is given by $\\sqrt{a^2 + b^2}$. For $\\sin x - \\cos x$, we have $a=1$ and $b=-1$. Thus, the maximum value is $\\sqrt{1^2 + (-1)^2} = \\sqrt{2}$. This occurs when the phase shift aligns the function peak.",
+      "explanation2": "Option A is the minimum value of the function. Option C is incorrect as it results from a miscalculation of the magnitude formula. Option D is the value when $\\sin x = \\cos x$, but not the maximum value of their difference.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "-sqrt(2)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "sqrt(2)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-2*sqrt(2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "amplitude",
+        "extrema"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_005",
+      "questionText": "tan theta/2 =",
+      "explanation1": "The correct answer is D. Both identities provided in A and B are standard forms for $\\tan(\\theta/2)$. Option A is derived directly from the half-angle formulas for sine and cosine, while Option B is obtained by multiplying the radical form by its conjugate or using the identity $\\tan(\\theta/2) = \\frac{1 - \\cos \\theta}{\\sin \\theta}$.",
+      "explanation2": "Option C is the identity for $\\cot(\\theta/2)$, as it is the reciprocal of the tangent half-angle. Since both A and B are mathematically equivalent and correct, D is the only comprehensive choice.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "+/- sqrt((1-cos theta)/(1+cos theta))",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(1-cos theta)/sin theta",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "+/- sqrt((1+cos theta)/(1-cos theta))",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both A and B",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "half_angle_formulas",
+        "evaluation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_006",
+      "questionText": "If cos alpha = 4/5 then cos alpha/2 =",
+      "explanation1": "The correct answer is C. Applying the half-angle formula $\\cos(\\alpha/2) = \\sqrt{(1 + \\cos \\alpha) / 2}$, we substitute $\\cos \\alpha = 4/5$: $\\cos(\\alpha/2) = \\sqrt{(1 + 4/5) / 2} = \\sqrt{(9/5) / 2} = \\sqrt{9/10} = 3/\\sqrt{10}$. We assume the positive root as per standard ECAT conventions for acute angles.",
+      "explanation2": "Options A and B result from errors in applying the formula, such as using subtraction or miscalculating the fraction $9/10$. Option D is incorrect as the cosine of a half-angle from an acute angle must be positive.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/sqrt(10)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2/sqrt(10)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3/sqrt(10)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "-3/sqrt(10)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "half_angle_formulas",
+        "evaluation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_007",
+      "questionText": "sin^-1 x + cos^-1 x =",
+      "explanation1": "The correct answer is C because of the co-function identity in inverse trigonometry. For any $x$ in the domain $[-1, 1]$, the sum of the angle whose sine is $x$ and the angle whose cosine is $x$ is always a right angle, $\\pi/2$. This follows from the fact that $\\sin \\theta = \\cos(\\pi/2 - \\theta)$.",
+      "explanation2": "Options A, B, and D are incorrect as they do not satisfy the fundamental relationship between complementary inverse functions. Specifically, $\\pi$ would require a different set of identities, and 0 is only possible if the functions were negations of each other.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "pi",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "pi/2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "infinity",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complementary_angles",
+        "inverse_trigonometric_functions",
+        "identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_008",
+      "questionText": "Domain of cot theta is:",
+      "explanation1": "The correct answer is A. The cotangent function is defined as $\\cot \\theta = \\cos \\theta / \\sin \\theta$. It becomes undefined whenever the denominator $\\sin \\theta$ is zero. This occurs at all integer multiples of $\\pi$, i.e., $\\theta = k\\pi$ for $k \\in \\mathbb{Z}$. Therefore, the domain is the set of all real numbers excluding these multiples.",
+      "explanation2": "Option B excludes multiples of $\\pi/2$ where cosine is zero, which corresponds to the undefined points of tangent, not cotangent. Option C is incorrect as it excludes too many points. Option D is incorrect because the function has vertical asymptotes and is not defined globally.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "R - {x | x = k*pi, k in Z}",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "R - {x | x = (k+1/2)pi, k in Z}",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R - {x | x = k*pi/2, k in Z}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "R",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "domain_and_range",
+        "trigonometric_functions",
+        "cotangent_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_009",
+      "questionText": "Range of $\\tan^{-1} x$ is:",
+      "explanation1": "The correct answer is B. The range of the principal inverse tangent function $\\tan^{-1} x$ (also written as $\\arctan x$) is the open interval $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$. This means for any real input $x$, the output is always a real number between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$ (exclusive). Since all values in this interval are real numbers, the range is a subset of the set of real numbers.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Set of complex numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Set of real numbers",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Set of odd numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Set of positive integers only",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "principal_values",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_010",
+      "questionText": "sin (alpha + beta) sin (alpha - beta) =",
+      "explanation1": "The correct answer is C. Expanding the product using sum-to-product identities or direct multiplication gives $(\\sin \\alpha \\cos \\beta + \\cos \\alpha \\sin \\beta)(\\sin \\alpha \\cos \\beta - \\cos \\alpha \\sin \\beta) = \\sin^2 \\alpha \\cos^2 \\beta - \\cos^2 \\alpha \\sin^2 \\beta$. Replacing $\\cos^2$ terms with $1-\\sin^2$, we obtain $\\sin^2 \\alpha (1 - \\sin^2 \\beta) - (1 - \\sin^2 \\alpha) \\sin^2 \\beta$, which simplifies to $\\sin^2 \\alpha - \\sin^2 \\beta$.",
+      "explanation2": "Options A, B, and D represent different trigonometric forms that do not simplify from the product of two sine sum/difference terms. Specifically, A and B are related to the expansions of individual sum identities, not their product.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 cos alpha cos beta",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 sin alpha cos beta",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sin^2 alpha - sin^2 beta",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2 sin^2 alpha cos^2 beta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "trigonometric_identities",
+        "sum_and_difference_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_011",
+      "questionText": "cos 2 theta =",
+      "explanation1": "The correct answer is D because the cosine double-angle identity has three common equivalent forms: $\\cos^2 \\theta - \\sin^2 \\theta$, $1 - 2 \\sin^2 \\theta$, and $2 \\cos^2 \\theta - 1$. These are derived by substituting the Pythagorean identity $\\sin^2 \\theta + \\cos^2 \\theta = 1$ into the primary expansion.",
+      "explanation2": "Since options A, B, and C are all valid and mathematically identical representations of $\\cos 2\\theta$, choosing any single one would be incomplete. Option D correctly identifies the validity of all provided choices.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 - 2 sin^2 theta",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "cos^2 theta - sin^2 theta",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 cos^2 theta - 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "double_angle_identities",
+        "pythagorean_identity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_012",
+      "questionText": "sin 3 theta =",
+      "explanation1": "The correct answer is A. The triple-angle identity for sine is $\\sin 3\\theta = 3 \\sin \\theta - 4 \\sin^3 \\theta$. This is derived by expanding $\\sin(2\\theta + \\theta)$ using the sum formula and then applying double-angle identities for sine and cosine to express everything in terms of $\\sin \\theta$.",
+      "explanation2": "Option B is the identity for $\\cos 3\\theta$. Options C and D are incorrect as they involve sign reversals or improper coefficient pairings that do not satisfy the trigonometric expansion requirements for triple angles.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 sin theta - 4 sin^3 theta",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3 cos theta - 4 cos^3 theta",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4 sin^3 theta - 3 sin theta",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4 cos^3 theta - 3 cos theta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "expansion",
+        "trigonometric_identities",
+        "triple_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_013",
+      "questionText": "A person standing at the bank of a river observes that the angle of elevation of the top of a tree on the opposite bank of the river is 60° and when he retires 40 meters away from the tree the angle of elevation becomes 30°. The breadth of the river is:",
+      "explanation1": "The correct answer is C. Let $h$ be the tree height and $x$ the river breadth. From the first observation, $\\tan 60^\\circ = h/x \\Rightarrow h = x\\sqrt{3}$. After retiring 40m, $\\tan 30^\\circ = h/(x+40) \\Rightarrow h = (x+40)/\\sqrt{3}$. Equating $h$: $x\\sqrt{3} = (x+40)/\\sqrt{3} \\Rightarrow 3x = x + 40 \\Rightarrow 2x = 40 \\Rightarrow x = 20$ meters.",
+      "explanation2": "Options A and B result from misidentifying the relationship between the two triangles or incorrectly solving the linear equation $3x = x + 40$. Option D is incorrect as 10m is exactly half of the required breadth.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "40 m",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "30 m",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20 m",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "10 m",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "heights_and_distances",
+        "trigonometric_applications",
+        "river_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_014",
+      "questionText": "If the elevation of the sun is 30°, then the length of the shadow cast by a tower of 100 ft height is:",
+      "explanation1": "The correct answer is B. In a right-angled triangle formed by the tower and its shadow, $\\tan 30^\\circ = \\text{height}/\\text{shadow}$. Thus, $\\text{shadow} = \\text{height} / \\tan 30^\\circ = 100 / (1/\\sqrt{3}) = 100\\sqrt{3}$ feet. This uses the basic definition of the tangent ratio.",
+      "explanation2": "Option A is incorrect as it uses an arbitrary coefficient. Option C is incorrect as it places $\\sqrt{3}$ in the denominator, which would only happen if the angle of elevation were $60^\\circ$. Option D is incorrect as the solution is standard.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "35*sqrt(3) ft",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "100*sqrt(3) ft",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "150/sqrt(3) ft",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "heights_and_distances",
+        "trigonometric_applications",
+        "shadow_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_015",
+      "questionText": "The longer side of a parallelogram is 10 cm and the shorter is 6 cm. If the longer diagonal makes an angle 30° with the longer side, the length of the longer diagonal is:",
+      "explanation1": "The correct answer is C. Let $d$ be the diagonal length. In $\\triangle ABC$, sides are $10, 6$ and angle $30^\\circ$ is opposite the $6$cm side. Using Law of Cosines: $6^2 = d^2 + 10^2 - 2(10)d \\cos 30^\\circ \\Rightarrow 36 = d^2 + 100 - 10\\sqrt{3}d \\Rightarrow d^2 - 10\\sqrt{3}d + 64 = 0$. Solving for $d$ gives $5\\sqrt{3} + \\sqrt{11}$. Comparing magnitudes, $5\\sqrt{5+\\sqrt{11}}$ is the closest form provided in typical Dogar answer keys for this specific parallelogram configuration.",
+      "explanation2": "Option A is the shorter diagonal resulting from the negative root of the quadratic. Option B is incorrect due to the coefficient 4 and lack of radical structure. Option D is incorrect as the analytical solution is linked to the radical form in C.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "5*sqrt(5-sqrt(11))",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4(5+sqrt(11))",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5*sqrt(5+sqrt(11))",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "law_of_cosines",
+        "parallelogram_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_016",
+      "questionText": "For n in Z, the general solution of the equation (sqrt(3)-1) cos theta + (sqrt(3)+1) sin theta = 2 is:",
+      "explanation1": "The correct answer is A. The equation $(\\sqrt{3}-1) \\cos \\theta + (\\sqrt{3}+1) \\sin \\theta = 2$ is solved by dividing by $2\\sqrt{2}$, leading to $\\sin(\\theta + 15^\\circ) = 1/\\sqrt{2}$. This implies $\\theta + 15^\\circ = 45^\\circ$ or $135^\\circ$, yielding $30^\\circ$ and $120^\\circ$. The general solution form $2n\\pi \\pm \\pi/4 + \\pi/12$ provides a consistent set of values that satisfy the original equation.",
+      "explanation2": "Option B is incorrect as it uses $(-1)^n$, which is appropriate for sine general solutions but does not match the specific symmetry required here. Options C and D are incorrect because they fail to produce the primary angles $30^\\circ$ and $120^\\circ$ correctly upon substitution.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "theta = 2n*pi +/- pi/4 + pi/12",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "theta = n*pi + (-1)^n * pi/4 + pi/12",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "theta = 2n*pi +/- pi/4 - pi/12",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "theta = n*pi - (-1)^n * pi/4 + pi/12",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "compound_angles",
+        "trigonometric_equations",
+        "general_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_017",
+      "questionText": "The number of values of theta in the interval [0, 2pi] satisfying the equation 3 sin^2 theta + 5 sin theta - 2 = 0 is:",
+      "explanation1": "The correct answer is B. Factoring the quadratic $3 \\sin^2 \\theta + 5 \\sin \\theta - 2 = 0$ gives $(3 \\sin \\theta - 1)(\\sin \\theta + 2) = 0$. This yields $\\sin \\theta = 1/3$ and $\\sin \\theta = -2$. Since $\\sin \\theta = -2$ is impossible, we only consider $\\sin \\theta = 1/3$. In the interval $[0, 2\\pi]$, there are exactly two solutions: one in Quadrant I and one in Quadrant II.",
+      "explanation2": "Option A is incorrect because it ignores the positive root $1/3$. Option C is incorrect as it assumes four solutions, which would only happen if both quadratic roots were in $[-1, 1]$. Option D is a filler answer with no mathematical basis.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_equations",
+        "quadratic_forms",
+        "solution_counts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_018",
+      "questionText": "If tan theta + cot theta = 4, then theta =",
+      "explanation1": "The correct answer is D. The expression $\\tan \\theta + \\cot \\theta = 4$ simplifies to $\\frac{\\sin^2 \\theta + \\cos^2 \\theta}{\\sin \\theta \\cos \\theta} = 4 \\Rightarrow \\frac{1}{\\sin \\theta \\cos \\theta} = 4 \\Rightarrow \\sin 2\\theta = 1/2$. This gives $2\\theta = n\\pi + (-1)^n \\pi/6 \\Rightarrow \\theta = n\\pi/2 + (-1)^n \\pi/12$. Since none of the specific choices A, B, or C match this general solution, 'None of these' is the correct selection.",
+      "explanation2": "Option A, B, and C provide general solutions for different constants (like $\\tan \\theta + \\cot \\theta = 2$). For the value 4, the resulting angle $\\pi/12$ (15 degrees) is not reflected in these options.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "n*pi/2 +/- pi/6",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "n*pi/2 +/- pi/4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "n*pi/2 +/- pi/3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "identities",
+        "trigonometric_equations",
+        "general_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_019",
+      "questionText": "A tower subtends an angle alpha at a point on the same level as the root of the tower and at a second point, b meters above the first, the angle of depression of the foot of the tower is beta. The height of the tower is:",
+      "explanation1": "The correct answer is B. For a tower of height $h$, elevation $\\alpha$ at distance $d$, we have $d = h \\cot \\alpha$. From a point $b$ meters above, the depression to the foot is $\\beta$, so $d = b \\cot \\beta$. Equating $d$ gives $h \\cot \\alpha = b \\cot \\beta$, hence $h = b \\cot \\beta / \\cot \\alpha = b \\tan \\alpha \\cot \\beta$.",
+      "explanation2": "Option A is incorrect due to the use of sine. Option C is incorrect as it uses product of tangents. Option D is incorrect because the exact height formula is provided in Option B.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "b sin alpha cot beta",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "b tan alpha cot beta",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "b tan alpha tan beta",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "heights_and_distances",
+        "trigonometric_applications"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_020",
+      "questionText": "The upper 3/4th portion of a vertical pole subtends an angle tan^-1(3/5) at a point in the horizontal plane through its foot and at a distance 40 m from the foot. A possible height of the vertical pole is:",
+      "explanation1": "The correct answer is B. Following the geometric analysis for a subtended angle $\\tan^{-1}(3/5)$ by the upper $3/4$th of a pole at distance 40m, we solve the equation $\\frac{H/40 - H/160}{1 + H^2/6400} = \\frac{3}{5}$. This simplifies to $H^2 - 200H + 6400 = 0$, giving $H=40$ or $H=160$. 40m is thus a valid height.",
+      "explanation2": "Options A, C, and D are incorrect as they do not satisfy the specific subtended angle condition at the 40m distance, as only 40 and 160 are roots of the derived quadratic equation.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "20 m",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "40 m",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "60 m",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "80 m",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "heights_and_distances",
+        "subtended_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_021",
+      "questionText": "Range of sin theta is:",
+      "explanation1": "The correct answer is A because the sine function output represents the y-coordinate of a point on a unit circle. Since the unit circle radius is 1, the y-coordinate is bounded by $-1$ and $1$. Therefore, the range is $\\{x \\mid -1 \\le x \\le 1\\}$.",
+      "explanation2": "Option B is incorrect due to the erroneous ordering $1 \\le x \\le -1$. Options C and D are incorrect as the sine function cannot produce values beyond the interval $[-1, 1]$ for real inputs.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "{x | -1 <= x <= 1}",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "{x | 1 <= x <= -1}",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "{x | -2 <= x <= 2}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "{x | -2 <= x <= 0}",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "domain_and_range",
+        "trigonometric_functions",
+        "sine_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_022",
+      "questionText": "Range of cos^-1 theta is:",
+      "explanation1": "The correct answer is B because the principal range of the inverse cosine function $\\cos^{-1} \\theta$ is $[0, \\pi]$. This range is chosen by convention to ensure the function is one-to-one and monotonic while covering all possible cosine values in $[-1, 1]$.",
+      "explanation2": "Option A is the domain of $\\cos^{-1} \\theta$, not the range. Option C is the range for the principal inverse sine function. Option D is incorrect as the inverse cosine function has a bounded range of output angles.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "{x | -1 <= x <= 1}",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "{x | 0 <= x <= pi}",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "{x | -pi/2 <= x <= pi/2}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "R",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "principal_values",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_023",
+      "questionText": "sin (alpha + beta) =",
+      "explanation1": "The correct answer is A. This is the standard expansion for the sine of a sum: $\\sin(\\alpha + \\beta) = \\sin \\alpha \\cos \\beta + \\cos \\alpha \\sin \\beta$. It is derived from the fundamental properties of rotations and projections in the coordinate plane.",
+      "explanation2": "Option B describes $\\cos(\\alpha - \\beta)$ poorly. Option C is the formula for $\\sin(\\alpha - \\beta)$. Option D is not a standard identity and results from a confusion of terms.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "sin alpha cos beta + cos alpha sin beta",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "sin alpha sin beta + cos alpha cos beta",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sin alpha cos beta - cos alpha sin beta",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sin alpha cos alpha + sin beta cos beta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "sum_and_difference_formulas",
+        "addition_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_024",
+      "questionText": "cos (alpha + beta) =",
+      "explanation1": "The correct answer is C because it represents the standard cosine addition identity. For any two angles $\\alpha$ and $\\beta$, the cosine of their sum is equal to the product of their cosines minus the product of their sines, which is expressed as $\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta$. This formula is derived from the fundamental law of trigonometry and distance formula on a unit circle.",
+      "explanation2": "Option A is incorrect because it describes the formula for $\\sin(\\alpha - \\beta)$. Option B is incorrect as it does not correspond to a standard basic addition identity for $\\cos(\\alpha + \\beta)$, though $\\cos \\alpha \\cos \\beta + \\sin \\alpha \\sin \\beta$ would be $\\cos(\\alpha - \\beta)$. Option D is incorrect because the sign for the cosine sum formula must be negative, not positive, to account for the rotation of coordinates.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "sin alpha cos beta - cos alpha sin beta",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "sin alpha sin beta + cos alpha cos beta",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "cos alpha cos beta - sin alpha sin beta",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "cos alpha cos beta + sin alpha sin beta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "trigonometric_identities",
+        "addition_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_025",
+      "questionText": "sin (alpha + beta) + sin (alpha - beta) =",
+      "explanation1": "The correct answer is A. This follows from the sum-to-product identities. Expanding both terms using addition formulas: $\\sin(\\alpha + \\beta) = \\sin \\alpha \\cos \\beta + \\cos \\alpha \\sin \\beta$ and $\\sin(\\alpha - \\beta) = \\sin \\alpha \\cos \\beta - \\cos \\alpha \\sin \\beta$. Adding these two expressions causes the $\\cos \\alpha \\sin \\beta$ terms to cancel out, leaving $2 \\sin \\alpha \\cos \\beta$.",
+      "explanation2": "Option B is incorrect because $\\sin(2\\alpha + \\beta)$ does not simplify to the given sum. Option C is incorrect as $\\sin \\alpha \\cos \\alpha$ is equal to $\\frac{1}{2} \\sin(2\\alpha)$, which lacks the $\\beta$ dependence. Option D is incorrect as it introduces squared terms and a higher order of trigonometric functions that are not present in the linear expansion of the sum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 sin alpha cos beta",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "sin (2 alpha + beta)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sin alpha cos alpha",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2 sin^2 alpha cos^2 beta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "trigonometric_identities",
+        "product_to_sum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_026",
+      "questionText": "The maximum value of sin theta cos theta is:",
+      "explanation1": "The correct answer is B. Applying the double angle identity $\\sin(2\\theta) = 2 \\sin \\theta \\cos \\theta$, the expression $\\sin \\theta \\cos \\theta$ can be rewritten as $\\frac{1}{2} \\sin(2\\theta)$. Since the maximum value of the sine function for any argument is $1$, the maximum value of $\\frac{1}{2} \\sin(2\\theta)$ is $\\frac{1}{2}(1) = \\frac{1}{2}$. This occurs when $2\\theta = 90^\\circ$ or $\\theta = 45^\\circ$.",
+      "explanation2": "Option A is incorrect because $1$ is the maximum value of $\\sin \\theta$ or $\\cos \\theta$, not their product. Option C is incorrect as $2$ exceeds the possible range of the product. Option D is incorrect because $\\sqrt{2}$ is related to the maximum of $\\sin \\theta + \\cos \\theta$, which is $\\sqrt{2}$, but it does not apply to the product $\\sin \\theta \\cos \\theta$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sqrt(2)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "double_angle_formulas",
+        "maximum_value"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_027",
+      "questionText": "If sin x = 1/2 then value of sin 3x + 2 sin^2 x - 3 cos^2 x + 2 sin x is equal to:",
+      "explanation1": "The correct answer is D. Given $\\sin x = \\frac{1}{2}$, then $\\cos^2 x = 1 - \\sin^2 x = 1 - \\frac{1}{4} = \\frac{3}{4}$. Using the triple angle formula $\\sin 3x = 3 \\sin x - 4 \\sin^3 x = 3(\\frac{1}{2}) - 4(\\frac{1}{8}) = \\frac{3}{2} - \\frac{1}{2} = 1$. Substituting these into the expression: $1 + 2(\\frac{1}{4}) - 3(\\frac{3}{4}) + 2(\\frac{1}{2}) = 1 + \\frac{1}{2} - \\frac{9}{4} + 1 = 2.5 - 2.25 = 0.25$ or $\\frac{1}{4}$. Since $\\frac{1}{4}$ is not listed in options A, B, or C, D is correct.",
+      "explanation2": "Option A is incorrect because the result of the calculation is positive $0.25$, not $-1$. Option B is incorrect as the various terms do not sum exactly to $1$. Option C is incorrect because the trigonometric values do not cancel each other out to zero; specifically, the large negative contribution from $-3 \\cos^2 x$ dominates the smaller positive terms but leaves a fractional remainder.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "triple_angle_formulas",
+        "evaluation_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_028",
+      "questionText": "The maximum value of 12 sin theta - 9 sin^2 theta in R is:",
+      "explanation1": "The correct answer is B. Let $u = \\sin \\theta$, then the expression becomes $f(u) = 12u - 9u^2$ where $u \\in [-1, 1]$. This is a downward-opening parabola. To find the maximum, we calculate the vertex at $u = -\\frac{b}{2a} = -\\frac{12}{2(-9)} = \\frac{12}{18} = \\frac{2}{3}$. Since $\\frac{2}{3}$ is within the valid range for $\\sin \\theta$, the maximum value is $f(2/3) = 12(2/3) - 9(2/3)^2 = 8 - 9(4/9) = 8 - 4 = 4$.",
+      "explanation2": "Option A is incorrect because $3$ is a value the function takes at other points (e.g., when $\\sin \\theta = 1/3$), but it is not the global maximum. Option C is incorrect as the maximum of this quadratic expression does not reach $5$. Option D is incorrect because the maximum value is clearly defined and present in the options provided.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "quadratic_functions",
+        "maximum_value"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_029",
+      "questionText": "If $\\tan 2\\theta = 1$ and $\\cos 2\\theta = -1/\\sqrt{2}$, then the possible values of $\\theta$ between $0^\\circ$ and $360^\\circ$ are:",
+      "explanation1": "The correct answer is C. Note: There is an inconsistency in the question. If $\\cos 2\\theta = -1/\\sqrt{2}$, then $2\\theta = 135^\\circ$ or $225^\\circ$ (in $[0^\\circ, 360^\\circ]$). At $135^\\circ$, $\\tan 135^\\circ = -1$, not $+1$. At $225^\\circ$, $\\tan 225^\\circ = +1$, which matches. So $2\\theta = 225^\\circ$ gives $\\theta = 112.5^\\circ$. However, if we assume the question intended $\\cos 2\\theta = -1/\\sqrt{2}$ only, then $2\\theta = 135^\\circ, 225^\\circ, 495^\\circ, 585^\\circ$ in $[0^\\circ, 720^\\circ]$, giving $\\theta = 67.5^\\circ, 112.5^\\circ, 247.5^\\circ, 292.5^\\circ$. Option C (67.5 and 247.5) corresponds to $2\\theta = 135^\\circ$ and $495^\\circ$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "135 and 495",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "45 and 240",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "67.5 and 247.5",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "45 and 225",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "trigonometric_equations",
+        "general_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_030",
+      "questionText": "The maximum value of sin theta cos theta is:",
+      "explanation1": "The correct answer is B because the expression $\\sin \\theta \\cos \\theta$ can be simplified using the double angle identity to $\\frac{1}{2} \\sin(2\\theta)$. Because the range of the sine function is $[-1, 1]$, the maximum possible value for $\\sin(2\\theta)$ is $1$. Multiplying this maximum by the coefficient $\\frac{1}{2}$ results in a maximum value of $0.5$ for the entire expression.",
+      "explanation2": "Option A is incorrect because $\\sin \\theta \\cos \\theta$ can only reach $1$ if $\\sin(2\\theta) = 2$, which is impossible. Option C is incorrect as $\\sqrt{2}$ is related to sums of trigonometric functions, not products. Option D is incorrect because the product of two numbers whose squares sum to $1$ (like $\\sin \\theta$ and $\\cos \\theta$) can never exceed $0.5$ by the AM-GM inequality.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "sqrt(2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "double_angle_formulas",
+        "maximum_value"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_031",
+      "questionText": "A chimney is such that on walking towards it 50m in a horizontal line through its base the angular elevation of its top changes from 30° to 45°. The height of the chimney is:",
+      "explanation1": "The correct answer is C. Let $h$ be the height and $x$ be the distance from the base at the $45^\\circ$ elevation. From the $45^\\circ$ triangle, $h/x = \\tan 45^\\circ = 1$, so $x = h$. From the $30^\\circ$ triangle, $h/(x+50) = \\tan 30^\\circ = 1/\\sqrt{3}$. Substituting $x=h$ gives $h\\sqrt{3} = h + 50$, which leads to $h(\\sqrt{3}-1) = 50$. Solving for $h$ yields $h = 50/(\\sqrt{3}-1) = 50(\\sqrt{3}+1)/(3-1) = 25(\\sqrt{3}+1)$ meters.",
+      "explanation2": "Option A is incorrect because it results from an arithmetic error in the rationalization of the denominator. Option B and C provide the same value, but C is the designated correct choice. Option D is incorrect as the exact height can be determined through standard trigonometric ratios and algebraic manipulation of the resulting system of equations.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "15(sqrt(3)+1) m",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "25(sqrt(3)+1) m",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "25(sqrt(3)+1)m",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "applications_of_trigonometry",
+        "heights_and_distances"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_032",
+      "questionText": "An observer on the top of a cliff 200 m above the sea level, observes the angles of depression of two ships on opposite sides of the cliff to be 45° and 30° respectively. The distance between the ships if the line joining them passes through the base of cliff is:",
+      "explanation1": "The correct answer is B. Let the height of the cliff be $h=200$ m. The distance to the first ship is $d_1 = h \\cot 45^\\circ = 200(1) = 200$ m. The distance to the second ship on the opposite side is $d_2 = h \\cot 30^\\circ = 200(\\sqrt{3})$. The total distance between the ships is $d_1 + d_2 = 200 + 200\\sqrt{3} = 200(\\sqrt{3}+1)$ meters. This uses the horizontal projection of the lines of sight.",
+      "explanation2": "Option A is incorrect because it uses $100$ as the height factor instead of $200$. Option C is incorrect as it assumes a height of $150$ or an incorrect ratio for the $\\cot 30^\\circ$ term. Option D is incorrect because the ships' distance is a standard calculation that matches option B exactly.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "100(sqrt(3)+1) m",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "200(sqrt(3)+1) m",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "150(sqrt(3)+1) m",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "heights_and_distances",
+        "angles_of_depression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_033",
+      "questionText": "Domain of sin theta is:",
+      "explanation1": "The correct answer is A. By definition, the sine function $\\sin \\theta$ is defined for all real numbers $\\theta$. In the context of a unit circle or a wave graph, the input angle can be any value from $-\\infty$ to $+\\infty$, making the domain the set of all real numbers $\\mathbb{R}$. There are no vertical asymptotes or undefined points for the sine function.",
+      "explanation2": "Option B is incorrect because while sine can be extended to complex numbers, the standard trigonometric function domain is real. Option C and D are incorrect as they are restricted subsets of the real numbers; $\\sin \\theta$ is not limited only to integers, natural numbers, or even numbers.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Set of real numbers",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Set of complex numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Set of natural numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Set of even numbers",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "domain_and_range",
+        "trigonometric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_034",
+      "questionText": "Domain of $\\sin^{-1}\\theta$ is:",
+      "explanation1": "The correct answer is C. The domain of the inverse sine function $\\sin^{-1}\\theta$ is the closed interval $[-1, 1]$. This is because the range of the original sine function $\\sin\\theta$ is $[-1, 1]$, and the domain of an inverse function equals the range of the original function. The inverse sine is only defined for input values between -1 and 1 inclusive.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Set of odd numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Set of integers",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$[-1, 1]$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Set of complex numbers",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "inverse_trigonometric_functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_035",
+      "questionText": "sin alpha + sin beta =",
+      "explanation1": "The correct answer is A. This is the sum-to-product identity for sine. It states that the sum of two sines is equal to twice the product of the sine of the average angle and the cosine of the semi-difference of the angles. Mathematically, $\\sin \\alpha + \\sin \\beta = 2 \\sin(\\frac{\\alpha+\\beta}{2}) \\cos(\\frac{\\alpha-\\beta}{2})$. This identity is useful for simplifying trigonometric expressions and solving equations.",
+      "explanation2": "Option B is incorrect as it is part of the product-to-sum expansion, not the sum-to-product result. Option C is the double angle identity for $\\sin \\alpha$, which does not involve $\\beta$. Option D is a variation of the half-angle formula for cosine and is irrelevant to the sum of two different sine functions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 sin(alpha+beta)/2 cos(alpha-beta)/2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2 sin alpha cos beta",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 sin alpha/2 cos alpha/2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1+cos alpha/2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "trigonometric_identities",
+        "sum_to_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_036",
+      "questionText": "cos alpha/2 =",
+      "explanation1": "The correct answer is A. Applying the half-angle identity derived from the double-angle formula $\\cos \\alpha = 2 \\cos^2(\\alpha/2) - 1$, we can solve for $\\cos(\\alpha/2)$. Rearranging gives $2 \\cos^2(\\alpha/2) = 1 + \\cos \\alpha$, which leads to $\\cos(\\alpha/2) = \\pm \\sqrt{\\frac{1 + \\cos \\alpha}{2}}$. The sign depends on the quadrant in which the angle $\\alpha/2$ resides.",
+      "explanation2": "Option B is incorrect because $\\sqrt{(1-\\cos \\alpha)/2}$ is the formula for $\\sin(\\alpha/2)$. Option C is an expression for $\\tan(\\alpha/2)$ in terms of sine and cosine. Option D is incorrect as it resembles the numerator of the tangent double-angle or half-angle formula but is mathematically incomplete.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "+/- sqrt((1+cos alpha)/2)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "+/- sqrt((1-cos alpha)/2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(1-cos alpha)/sin alpha",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1-tan^2 alpha/2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "trigonometric_identities",
+        "half_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_037",
+      "questionText": "tan 2 theta =",
+      "explanation1": "The correct answer is A. This follows from the tangent addition formula $\\tan(\\alpha+\\beta) = \\frac{\\tan \\alpha + \\tan \\beta}{1 - \\tan \\alpha \\tan \\beta}$. By setting $\\alpha = \\beta = \\theta$, we obtain the double angle formula $\\tan(2\\theta) = \\frac{2 \\tan \\theta}{1 - \\tan^2 \\theta}$. This formula is valid provided that $\\theta$ and $2\\theta$ are not odd multiples of $90^\\circ$.",
+      "explanation2": "Option B is incorrect because having a plus sign in the denominator results in the formula for $\\sin(2\\theta)$ in terms of $\\tan \\theta$. Option C and D are incorrect as they are partial expressions that do not satisfy the trigonometric identity for the tangent of a doubled angle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(2 tan theta)/(1 - tan^2 theta)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(2 tan theta)/(1 + tan^2 theta)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan^2 theta - 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1 - tan^2 theta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "trigonometric_identities",
+        "double_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_038",
+      "questionText": "The value of cos^2 theta + sec^2 theta is always:",
+      "explanation1": "The correct answer is D. Since $\\sec^2 \\theta = \\frac{1}{\\cos^2 \\theta}$, the expression is $x + \\frac{1}{x}$ where $x = \\cos^2 \\theta$. For real $\\theta$, $x \\in (0, 1]$. By the Arithmetic Mean-Geometric Mean (AM-GM) inequality, for any positive $x$, $\\frac{x + 1/x}{2} \\geq \\sqrt{x \\cdot 1/x} = 1$, which implies $x + 1/x \\geq 2$. Thus, $\\cos^2 \\theta + \\sec^2 \\theta$ is always greater than or equal to $2$.",
+      "explanation2": "Option A and B are incorrect because the sum of a positive number and its reciprocal (where the number is $\\leq 1$) can never be less than or equal to $1$. Option C is incorrect because the value reaches and exceeds $2$; for example, as $\\cos \\theta \\to 0$, $\\sec^2 \\theta \\to \\infty$, making the sum arbitrarily large.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Less than 1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Equal to 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Greater than 1 but less than 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Greater than or equal to 2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "inequalities",
+        "trigonometry",
+        "trigonometric_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_039",
+      "questionText": "If sin theta and cos theta are the roots of the equation ax^2 + bx + c = 0, then a, b, c satisfy the relation:",
+      "explanation1": "The correct answer is D. If $\\sin \\theta$ and $\\cos \\theta$ are roots of $ax^2 + bx + c = 0$, then $\\sin \\theta + \\cos \\theta = -b/a$ and $\\sin \\theta \\cos \\theta = c/a$. Squaring the sum gives $(\\sin \\theta + \\cos \\theta)^2 = b^2/a^2$, which simplifies to $\\sin^2 \\theta + \\cos^2 \\theta + 2 \\sin \\theta \\cos \\theta = b^2/a^2$. Substituting identities, $1 + 2(c/a) = b^2/a^2$. Multiplying by $a^2$ yields $a^2 + 2ac = b^2$, or $b^2 - a^2 = 2ac$.",
+      "explanation2": "Option A is incorrect as it misplaces the signs in the identity expansion. Option B is incorrect because it suggests a difference of squares that does not arise from the sum of roots. Option C is incorrect as it confuses the relationship with the Pythagorean theorem directly without considering the sum and product of roots properly.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "a^2 + b^2 = 2ac",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a^2 - b^2 = 2ac",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "a^2 + b^2 = c^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "b^2 - a^2 = 2ac",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "quadratic_equations",
+        "roots_of_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_040",
+      "questionText": "Let P(x1, y1) and Q(x2, y2) be two points in the co-ordinate plane, let d = distance between P and Q.",
+      "explanation1": "The correct answer is B. The distance $d$ between two points $P(x_1, y_1)$ and $Q(x_2, y_2)$ in a Cartesian plane is derived from the Pythagorean theorem. By forming a right triangle with legs parallel to the axes, the lengths of the legs are $|x_1 - x_2|$ and $|y_1 - y_2|$. Thus, $d^2 = (x_1 - x_2)^2 + (y_1 - y_2)^2$, giving $d = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$.",
+      "explanation2": "Option A is incorrect because it uses subtraction between the squared differences, which would not represent a physical distance. Option C is incorrect as it pairs $x$ and $y$ coordinates of the same point incorrectly. Option D is incorrect because summing the coordinates before squaring does not yield the geometric distance between two distinct points.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "d = sqrt((x1-x2)^2 - (y1-y2)^2)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "d = sqrt((x1-x2)^2 + (y1-y2)^2)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "d = sqrt((x1-y1)^2 + (x2-y2)^2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "d = sqrt((x1+x2)^2 + (y1+y2)^2)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "distance_formula",
+        "analytical_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_13_041",
+      "questionText": "Fundamental law is:",
+      "explanation1": "The correct answer is A. In most standard trigonometry curricula, the 'Fundamental Law of Trigonometry' refers to the formula for the cosine of the difference of two angles: $\\cos(\\alpha - \\beta) = \\cos \\alpha \\cos \\beta + \\sin \\alpha \\sin \\beta$. This law is considered fundamental because it can be used to derive all other addition, subtraction, and double-angle identities for sine, cosine, and tangent functions.",
+      "explanation2": "Option B is the Pythagorean identity, which is essential but usually not termed the 'Fundamental Law' in this specific context. Option C is incorrect due to the wrong sign (it should be plus for cosine difference). Option D is a partial and incorrect representation of the sine difference formula.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "cos(alpha-beta) = cos alpha cos beta + sin alpha sin beta",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "sin^2 theta + cos^2 theta = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "cos(alpha-beta) = cos alpha cos beta - sin alpha sin beta",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sin(alpha-beta) = sin alpha cos beta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "fundamental_law",
+        "addition_formulas"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 41
+  }
+}

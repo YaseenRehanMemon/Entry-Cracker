@@ -1,0 +1,3393 @@
+{
+  "name": "Waves",
+  "slug": "phy-ch07",
+  "sortOrder": 7,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_001",
+      "questionText": "Waves transmit ____ from one place to another.",
+      "explanation1": "For a particle in SHM, the displacement is $x = A \\sin(\\omega t)$. To find the time to go from the mean position ($x=0$) to half the amplitude ($x=A/2$), we set $A/2 = A \\sin(\\frac{2\\pi}{T} t)$. This gives $\\sin(\\frac{2\\pi}{T} t) = 1/2$. The first positive solution is $\\frac{2\\pi}{T} t = \\frac{\\pi}{6}$. Solving for $t$ yields $t = \\frac{T}{12}$.",
+      "explanation2": "Option A ($T/2$) is the time for a half cycle. Option B ($T/4$) is the time to reach the maximum amplitude $A$. Option C ($T/8$) is incorrect because the velocity is not constant; the particle moves faster near the mean position, so it reaches $A/2$ in less than half the time it takes to reach $A$. The trigonometric calculation proves $T/12$ is correct.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "mass",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "both",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "time_period",
+        "shm_kinematics",
+        "displacement_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_002",
+      "questionText": "The waves that require a material medium for their propagation are called:",
+      "explanation1": "The correct answer is A because simple harmonic motion (SHM) in a simple pendulum is an approximation based on the small-angle theorem. The restoring force is given by $F = -mg \\sin\\theta$. For the motion to be SHM, the restoring force must be proportional to the displacement, which requires $\\sin\\theta \\approx \\theta$. This approximation holds strictly true only when the amplitude of motion is very small, typically less than 10 degrees, ensuring the pendulum's period remains nearly constant and independent of the amplitude.",
+      "explanation2": "Option B is incorrect because at large amplitudes, the approximation $\\sin\\theta \\approx \\theta$ fails, making the restoring force non-linear and the motion non-SHM. Option C is incorrect because the period of a real pendulum does depend on the amplitude if it is large, violating the core principles of simple harmonic motion. Option D is irrelevant as the condition for small amplitude is a well-established requirement for the standard linear oscillator model of a pendulum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "matter waves",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "electromagnetic waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "carrier waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "mechanical waves",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "simple_harmonic_motion",
+        "restoring_force",
+        "small_angle_approximation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_003",
+      "questionText": "The distance between any two consecutive crests or troughs is called:",
+      "explanation1": "The correct answer is A because fidelity in acoustics refers to the degree of exactness with which an electronic system reproduces the original sound. High-fidelity (Hi-Fi) equipment aims to provide a sound that is as close as possible to the live performance, with minimal distortion or noise. It involves the accurate reproduction of the frequency response, dynamic range, and tonal balance of the input audio signal, ensuring that the listener perceives the sound exactly as it was recorded.",
+      "explanation2": "Option B is incorrect because fidelity in the context of waves and sound specifically relates to audio, while visual accuracy is typically referred to as resolution or sharpness. Option C is too narrow; while music is a form of sound, fidelity applies to any audio signal, including speech. Option D is incorrect because it describes a copying process rather than the acoustic characteristic of reproduction quality in an audio system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "frequency",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "period",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "wave length",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "phase difference",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_properties",
+        "acoustics",
+        "sound_waves",
+        "fidelity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_004",
+      "questionText": "When two identical traveling waves are superimposed, the velocity of the resultant wave:",
+      "explanation1": "The correct answer is B because the phenomenon of beats is strictly a result of the superposition of two sound waves with slightly different frequencies. When these waves overlap, they periodically interfere constructively and destructively, creating a resultant wave whose amplitude varies over time. The beat frequency is calculated as the absolute difference between the two source frequencies, $|f_1 - f_2|$. While similar amplitudes improve the visibility of the beats, the fundamental requirement is the difference in frequency.",
+      "explanation2": "Option A is incorrect because having the same amplitude is preferred for clear beats but is not a physical requirement for the production of the phenomenon itself. Option C is incorrect because a constant phase difference would lead to stationary interference patterns rather than time-varying beats. Option D is incorrect because the phase relationship between the two sources changes continuously due to the frequency difference, making a 'same phase' condition impossible to maintain.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "increases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "remains unchanged",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "becomes zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "interference",
+        "superposition_principle",
+        "beats"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_005",
+      "questionText": "It is possible to distinguish between transverse and longitudinal wave form the property of:",
+      "explanation1": "The correct answer is A. The time period of a simple pendulum is defined by the formula $T = 2\\pi\\sqrt{\\frac{L}{g}}$. For a second's pendulum, the period $T$ is fixed at 2 seconds. Thus, $L$ must be directly proportional to $g$ to maintain the same period. If the gravitational acceleration on the moon $g_m$ is $1/6$ of that on Earth $g_e$, the length $L_m$ must also be $1/6$ of the length on Earth $L_e$. Given $L_e = 1 \\text{ m}$, the length on the moon is $1/6 \\text{ m}$.",
+      "explanation2": "Option B is incorrect as it implies an inverse relationship between length and gravity, which would result in a much longer period. Option C is incorrect because it suggests a squared relationship ($1/6^2$), which is mathematically inconsistent with the period formula. Option D is incorrect because it implies $L$ increases as $g$ decreases, which is physically impossible for a constant-period pendulum.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "refraction",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "polarization",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "interference",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "diffraction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "time_period",
+        "seconds_pendulum",
+        "gravitational_acceleration",
+        "moon_gravity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_006",
+      "questionText": "Velocity of sound in vacuum is:",
+      "explanation1": "The correct answer is C. The relationship between velocity $v$ and displacement $x$ in SHM is given by $v = \\omega \\sqrt{x_0^2 - x^2}$, where $x_0$ is the amplitude. Squaring both sides yields $v^2 = \\omega^2 (x_0^2 - x^2)$, which can be rearranged into the standard form of an ellipse: $\\frac{x^2}{x_0^2} + \\frac{v^2}{(\\omega x_0)^2} = 1$. This equation represents an ellipse with semi-axes $x_0$ and $\\omega x_0$, confirming that the phase-space trajectory is elliptical.",
+      "explanation2": "Option A is incorrect because a straight line would imply a linear relationship between $v$ and $x$, which is not the case. Option B is incorrect unless $\\omega = 1$, making the axes equal; however, in general physics, $\\omega \\neq 1$, resulting in an ellipse. Option D is incorrect because a hyperbola would imply that velocity increases as displacement increases, which contradicts the conservation of energy in a closed SHM system.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "332 ms^-1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "320 ms^-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "224 ms^-1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "ellipse",
+        "velocity_displacement_graph",
+        "phase_space"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_007",
+      "questionText": "Sound waves do not travel in vacuum because:",
+      "explanation1": "The correct answer is D. According to the Doppler effect, when a source moves toward a stationary listener, the apparent frequency $f'$ is given by $f' = f \\frac{v}{v - u_s}$, where $v$ is the speed of sound and $u_s$ is the speed of the source. Given $u_s = v/10$, substituting this into the formula gives $f' = f \\frac{v}{v - v/10} = f \\frac{v}{9v/10} = f \\frac{10}{9}$. Thus, the ratio of apparent frequency to real frequency $f'/f$ is $10/9$.",
+      "explanation2": "Option A ($11/10$) is incorrect because it describes the ratio when the listener moves toward a stationary source. Option B ($11/9$) is incorrect as it does not follow from the standard Doppler formulas. Option C is incorrect because it squares the ratio, which is not part of the linear frequency shift relationship. The provided answer 'A' in the source material is likely a typo or assumes listener motion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "they are transverse waves",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "they are stationary waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "they require material medium for propagation",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "they do not have enough energy",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "doppler_effect",
+        "apparent_frequency",
+        "sound_waves",
+        "source_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_008",
+      "questionText": "Silence zone takes place due to:",
+      "explanation1": "For a particle in SHM, the displacement is $x = A \\sin(\\omega t)$. To find the time to go from the mean position ($x=0$) to half the amplitude ($x=A/2$), we set $A/2 = A \\sin(\\frac{2\\pi}{T} t)$. This gives $\\sin(\\frac{2\\pi}{T} t) = 1/2$. The first positive solution is $\\frac{2\\pi}{T} t = \\frac{\\pi}{6}$. Solving for $t$ yields $t = \\frac{T}{12}$.",
+      "explanation2": "Option A ($T/2$) is the time for a half cycle. Option B ($T/4$) is the time to reach the maximum amplitude $A$. Option C ($T/8$) is incorrect because the velocity is not constant; the particle moves faster near the mean position, so it reaches $A/2$ in less than half the time it takes to reach $A$. The trigonometric calculation proves $T/12$ is correct.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "constructive interference",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "destructive interference",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "beats",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "resonance",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "time_period",
+        "shm_kinematics",
+        "displacement_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_009",
+      "questionText": "Beats are the results of:",
+      "explanation1": "The correct answer is A because simple harmonic motion (SHM) in a simple pendulum is an approximation based on the small-angle theorem. The restoring force is given by $F = -mg \\sin\\theta$. For the motion to be SHM, the restoring force must be proportional to the displacement, which requires $\\sin\\theta \\approx \\theta$. This approximation holds strictly true only when the amplitude of motion is very small, typically less than 10 degrees, ensuring the pendulum's period remains nearly constant and independent of the amplitude.",
+      "explanation2": "Option B is incorrect because at large amplitudes, the approximation $\\sin\\theta \\approx \\theta$ fails, making the restoring force non-linear and the motion non-SHM. Option C is incorrect because the period of a real pendulum does depend on the amplitude if it is large, violating the core principles of simple harmonic motion. Option D is irrelevant as the condition for small amplitude is a well-established requirement for the standard linear oscillator model of a pendulum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "diffraction of sound waves",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "constructive and destructive interference",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "polarization",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "destructive interference",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "simple_harmonic_motion",
+        "restoring_force",
+        "small_angle_approximation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_010",
+      "questionText": "The beats frequency (sensible) for a human ear is:",
+      "explanation1": "The correct answer is A because fidelity in acoustics refers to the degree of exactness with which an electronic system reproduces the original sound. High-fidelity (Hi-Fi) equipment aims to provide a sound that is as close as possible to the live performance, with minimal distortion or noise. It involves the accurate reproduction of the frequency response, dynamic range, and tonal balance of the input audio signal, ensuring that the listener perceives the sound exactly as it was recorded.",
+      "explanation2": "Option B is incorrect because fidelity in the context of waves and sound specifically relates to audio, while visual accuracy is typically referred to as resolution or sharpness. Option C is too narrow; while music is a form of sound, fidelity applies to any audio signal, including speech. Option D is incorrect because it describes a copying process rather than the acoustic characteristic of reproduction quality in an audio system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "425 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "7 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "256 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "202 Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_properties",
+        "acoustics",
+        "sound_waves",
+        "fidelity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_011",
+      "questionText": "Which phenomenon can be applied to estimate the velocity of star with respect to earth?",
+      "explanation1": "For a particle in SHM, the displacement is $x = A \\sin(\\omega t)$. To find the time to go from the mean position ($x=0$) to half the amplitude ($x=A/2$), we set $A/2 = A \\sin(\\frac{2\\pi}{T} t)$. This gives $\\sin(\\frac{2\\pi}{T} t) = 1/2$. The first positive solution is $\\frac{2\\pi}{T} t = \\frac{\\pi}{6}$. Solving for $t$ yields $t = \\frac{T}{12}$.",
+      "explanation2": "Option A ($T/2$) is the time for a half cycle. Option B ($T/4$) is the time to reach the maximum amplitude $A$. Option C ($T/8$) is incorrect because the velocity is not constant; the particle moves faster near the mean position, so it reaches $A/2$ in less than half the time it takes to reach $A$. The trigonometric calculation proves $T/12$ is correct.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doppler effect",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Interference of waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Beats phenomena",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "time_period",
+        "shm_kinematics",
+        "displacement_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_012",
+      "questionText": "Doppler effect applies to:",
+      "explanation1": "The correct answer is A because simple harmonic motion (SHM) in a simple pendulum is an approximation based on the small-angle theorem. The restoring force is given by $F = -mg \\sin\\theta$. For the motion to be SHM, the restoring force must be proportional to the displacement, which requires $\\sin\\theta \\approx \\theta$. This approximation holds strictly true only when the amplitude of motion is very small, typically less than 10 degrees, ensuring the pendulum's period remains nearly constant and independent of the amplitude.",
+      "explanation2": "Option B is incorrect because at large amplitudes, the approximation $\\sin\\theta \\approx \\theta$ fails, making the restoring force non-linear and the motion non-SHM. Option C is incorrect because the period of a real pendulum does depend on the amplitude if it is large, violating the core principles of simple harmonic motion. Option D is irrelevant as the condition for small amplitude is a well-established requirement for the standard linear oscillator model of a pendulum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "sound waves only",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "light wave only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "both sound and light waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "neither sound nor light wave",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "simple_harmonic_motion",
+        "restoring_force",
+        "small_angle_approximation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_013",
+      "questionText": "When the source of sound moves away from a stationary listener then ____ occurs.",
+      "explanation1": "The correct answer is A because fidelity in acoustics refers to the degree of exactness with which an electronic system reproduces the original sound. High-fidelity (Hi-Fi) equipment aims to provide a sound that is as close as possible to the live performance, with minimal distortion or noise. It involves the accurate reproduction of the frequency response, dynamic range, and tonal balance of the input audio signal, ensuring that the listener perceives the sound exactly as it was recorded.",
+      "explanation2": "Option B is incorrect because fidelity in the context of waves and sound specifically relates to audio, while visual accuracy is typically referred to as resolution or sharpness. Option C is too narrow; while music is a form of sound, fidelity applies to any audio signal, including speech. Option D is incorrect because it describes a copying process rather than the acoustic characteristic of reproduction quality in an audio system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "an apparent increase in frequency",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "an apparent decrease in frequency",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "an apparent decrease in wavelength",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "no apparent change in frequency",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_properties",
+        "acoustics",
+        "sound_waves",
+        "fidelity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_014",
+      "questionText": "What sort of waves exhibit the Doppler effect?",
+      "explanation1": "The correct answer is B because the phenomenon of beats is strictly a result of the superposition of two sound waves with slightly different frequencies. When these waves overlap, they periodically interfere constructively and destructively, creating a resultant wave whose amplitude varies over time. The beat frequency is calculated as the absolute difference between the two source frequencies, $|f_1 - f_2|$. While similar amplitudes improve the visibility of the beats, the fundamental requirement is the difference in frequency.",
+      "explanation2": "Option A is incorrect because having the same amplitude is preferred for clear beats but is not a physical requirement for the production of the phenomenon itself. Option C is incorrect because a constant phase difference would lead to stationary interference patterns rather than time-varying beats. Option D is incorrect because the phase relationship between the two sources changes continuously due to the frequency difference, making a 'same phase' condition impossible to maintain.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "light waves",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "water waves",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "sound waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "all of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "interference",
+        "superposition_principle",
+        "beats"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_015",
+      "questionText": "The Doppler effect is produced if:",
+      "explanation1": "The correct answer is A. The time period of a simple pendulum is defined by the formula $T = 2\\pi\\sqrt{\\frac{L}{g}}$. For a second's pendulum, the period $T$ is fixed at 2 seconds. Thus, $L$ must be directly proportional to $g$ to maintain the same period. If the gravitational acceleration on the moon $g_m$ is $1/6$ of that on Earth $g_e$, the length $L_m$ must also be $1/6$ of the length on Earth $L_e$. Given $L_e = 1 \\text{ m}$, the length on the moon is $1/6 \\text{ m}$.",
+      "explanation2": "Option B is incorrect as it implies an inverse relationship between length and gravity, which would result in a much longer period. Option C is incorrect because it suggests a squared relationship ($1/6^2$), which is mathematically inconsistent with the period formula. Option D is incorrect because it implies $L$ increases as $g$ decreases, which is physically impossible for a constant-period pendulum.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "the source is in motion",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "the detector is in motion",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "both of the above",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "time_period",
+        "seconds_pendulum",
+        "gravitational_acceleration",
+        "moon_gravity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_016",
+      "questionText": "Waves disturbances may also come in a concentrated bundles like shock waves from an airplane flying at:",
+      "explanation1": "For a particle in SHM, the displacement is $x = A \\sin(\\omega t)$. To find the time to go from the mean position ($x=0$) to half the amplitude ($x=A/2$), we set $A/2 = A \\sin(\\frac{2\\pi}{T} t)$. This gives $\\sin(\\frac{2\\pi}{T} t) = 1/2$. The first positive solution is $\\frac{2\\pi}{T} t = \\frac{\\pi}{6}$. Solving for $t$ yields $t = \\frac{T}{12}$.",
+      "explanation2": "Option A ($T/2$) is the time for a half cycle. Option B ($T/4$) is the time to reach the maximum amplitude $A$. Option C ($T/8$) is incorrect because the velocity is not constant; the particle moves faster near the mean position, so it reaches $A/2$ in less than half the time it takes to reach $A$. The trigonometric calculation proves $T/12$ is correct.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sonic speed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Supersonic speed",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Extra supersonic speed",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "time_period",
+        "shm_kinematics",
+        "displacement_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_017",
+      "questionText": "Reflection of radar waves from the aero planes is an example of:",
+      "explanation1": "The correct answer is A because simple harmonic motion (SHM) in a simple pendulum is an approximation based on the small-angle theorem. The restoring force is given by $F = -mg \\sin\\theta$. For the motion to be SHM, the restoring force must be proportional to the displacement, which requires $\\sin\\theta \\approx \\theta$. This approximation holds strictly true only when the amplitude of motion is very small, typically less than 10 degrees, ensuring the pendulum's period remains nearly constant and independent of the amplitude.",
+      "explanation2": "Option B is incorrect because at large amplitudes, the approximation $\\sin\\theta \\approx \\theta$ fails, making the restoring force non-linear and the motion non-SHM. Option C is incorrect because the period of a real pendulum does depend on the amplitude if it is large, violating the core principles of simple harmonic motion. Option D is irrelevant as the condition for small amplitude is a well-established requirement for the standard linear oscillator model of a pendulum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resonance",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Doppler effect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Interference",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Beat phenomenon",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "simple_harmonic_motion",
+        "restoring_force",
+        "small_angle_approximation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_018",
+      "questionText": "A wave in which the displacement of the wave travel perpendicular to the direction of propagation of waves is called:",
+      "explanation1": "The correct answer is A because fidelity in acoustics refers to the degree of exactness with which an electronic system reproduces the original sound. High-fidelity (Hi-Fi) equipment aims to provide a sound that is as close as possible to the live performance, with minimal distortion or noise. It involves the accurate reproduction of the frequency response, dynamic range, and tonal balance of the input audio signal, ensuring that the listener perceives the sound exactly as it was recorded.",
+      "explanation2": "Option B is incorrect because fidelity in the context of waves and sound specifically relates to audio, while visual accuracy is typically referred to as resolution or sharpness. Option C is too narrow; while music is a form of sound, fidelity applies to any audio signal, including speech. Option D is incorrect because it describes a copying process rather than the acoustic characteristic of reproduction quality in an audio system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Longitudinal waves",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Water waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "progressive wave",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Transverse wave",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_properties",
+        "acoustics",
+        "sound_waves",
+        "fidelity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_019",
+      "questionText": "The response of the human ear to the loudness of sound is ____ in nature:",
+      "explanation1": "The correct answer is B because the phenomenon of beats is strictly a result of the superposition of two sound waves with slightly different frequencies. When these waves overlap, they periodically interfere constructively and destructively, creating a resultant wave whose amplitude varies over time. The beat frequency is calculated as the absolute difference between the two source frequencies, $|f_1 - f_2|$. While similar amplitudes improve the visibility of the beats, the fundamental requirement is the difference in frequency.",
+      "explanation2": "Option A is incorrect because having the same amplitude is preferred for clear beats but is not a physical requirement for the production of the phenomenon itself. Option C is incorrect because a constant phase difference would lead to stationary interference patterns rather than time-varying beats. Option D is incorrect because the phase relationship between the two sources changes continuously due to the frequency difference, making a 'same phase' condition impossible to maintain.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Logarithmic",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Exponential",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Linear",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hyperbolic",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "interference",
+        "superposition_principle",
+        "beats"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_020",
+      "questionText": "The distance between two consecutive crests or trough is called:",
+      "explanation1": "The correct answer is A. The time period of a simple pendulum is defined by the formula $T = 2\\pi\\sqrt{\\frac{L}{g}}$. For a second's pendulum, the period $T$ is fixed at 2 seconds. Thus, $L$ must be directly proportional to $g$ to maintain the same period. If the gravitational acceleration on the moon $g_m$ is $1/6$ of that on Earth $g_e$, the length $L_m$ must also be $1/6$ of the length on Earth $L_e$. Given $L_e = 1 \\text{ m}$, the length on the moon is $1/6 \\text{ m}$.",
+      "explanation2": "Option B is incorrect as it implies an inverse relationship between length and gravity, which would result in a much longer period. Option C is incorrect because it suggests a squared relationship ($1/6^2$), which is mathematically inconsistent with the period formula. Option D is incorrect because it implies $L$ increases as $g$ decreases, which is physically impossible for a constant-period pendulum.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amplitude",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Frequency",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Wavelength",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "time_period",
+        "seconds_pendulum",
+        "gravitational_acceleration",
+        "moon_gravity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_021",
+      "questionText": "The human ear is most sensitive in the frequency range of:",
+      "explanation1": "The correct answer is D because in simple harmonic motion, the acceleration $a$ is related to the displacement $x$ by the equation $a = -\\omega^2 x$. The negative sign indicates that the acceleration is always directed opposite to the displacement. In terms of phase, a negative sign corresponds to a phase difference of $\\pi$ radians (or 180 degrees). Therefore, acceleration is always leading or lagging the displacement by $\\pi$, indicating they are perfectly out of phase.",
+      "explanation2": "Option A is incorrect because velocity and displacement have a phase difference of $\\pi/2$; velocity is zero at maximum displacement. Option B is incorrect because velocity and acceleration also maintain a $\\pi/2$ phase difference, as acceleration is zero when velocity is maximum (at the mean position). Option C is incorrect because the phase lead of velocity over displacement is $\\pi/2$, not $\\pi$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2,000 to 4,000 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4,000 to 8,000 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3,000 to 6,000 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "5,000 to 11,000 Hz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "displacement",
+        "acceleration",
+        "simple_harmonic_motion",
+        "phase_relationship"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_022",
+      "questionText": "One wavelength is the distance covered in a time is called:",
+      "explanation1": "The correct answer is C. The relationship between velocity $v$ and displacement $x$ in SHM is given by $v = \\omega \\sqrt{x_0^2 - x^2}$, where $x_0$ is the amplitude. Squaring both sides yields $v^2 = \\omega^2 (x_0^2 - x^2)$, which can be rearranged into the standard form of an ellipse: $\\frac{x^2}{x_0^2} + \\frac{v^2}{(\\omega x_0)^2} = 1$. This equation represents an ellipse with semi-axes $x_0$ and $\\omega x_0$, confirming that the phase-space trajectory is elliptical.",
+      "explanation2": "Option A is incorrect because a straight line would imply a linear relationship between $v$ and $x$, which is not the case. Option B is incorrect unless $\\omega = 1$, making the axes equal; however, in general physics, $\\omega \\neq 1$, resulting in an ellipse. Option D is incorrect because a hyperbola would imply that velocity increases as displacement increases, which contradicts the conservation of energy in a closed SHM system.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oscillation Time",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Time period",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Wave",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Reverberation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "ellipse",
+        "velocity_displacement_graph",
+        "phase_space"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_023",
+      "questionText": "Applications of the results of scientific studies in the design of buildings etc. is called:",
+      "explanation1": "The correct answer is D. According to the Doppler effect, when a source moves toward a stationary listener, the apparent frequency $f'$ is given by $f' = f \\frac{v}{v - u_s}$, where $v$ is the speed of sound and $u_s$ is the speed of the source. Given $u_s = v/10$, substituting this into the formula gives $f' = f \\frac{v}{v - v/10} = f \\frac{v}{9v/10} = f \\frac{10}{9}$. Thus, the ratio of apparent frequency to real frequency $f'/f$ is $10/9$.",
+      "explanation2": "Option A ($11/10$) is incorrect because it describes the ratio when the listener moves toward a stationary source. Option B ($11/9$) is incorrect as it does not follow from the standard Doppler formulas. Option C is incorrect because it squares the ratio, which is not part of the linear frequency shift relationship. The provided answer 'A' in the source material is likely a typo or assumes listener motion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Optics",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Wave mechanics",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Acoustics",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Statics",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "doppler_effect",
+        "apparent_frequency",
+        "sound_waves",
+        "source_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_024",
+      "questionText": "Which one of the following instances are the waves plane-polarized?",
+      "explanation1": "The correct answer is C. Loudness is a subjective perception of sound that is primarily dependent on the intensity (which is proportional to the square of the amplitude) of the sound wave. Conversely, pitch is the subjective perception related to the frequency of the sound wave. High-frequency waves are perceived as high-pitched, while high-intensity waves are perceived as loud. Therefore, the physiological characteristics of loudness and pitch are mapped to the physical characteristics of intensity and frequency respectively.",
+      "explanation2": "Options A and B are incorrect because the velocity of sound in a given medium is constant and does not determine the loudness or pitch of a note. Option D is incorrect because harmonics determine the quality or timbre of the sound, not the pitch itself, although the fundamental frequency determines the pitch. Loudness is strictly not a function of the number of harmonics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultra-violet rays",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Visible light",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Infra-red radiation",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Gamma rays",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "intensity",
+        "frequency",
+        "pitch",
+        "loudness",
+        "characteristics_of_sound"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_025",
+      "questionText": "Ultra-Violet rays differ X-rays in that ultra violet rays:",
+      "explanation1": "The correct answer is D. The tension $T$ in the string of a simple pendulum is given by $T = mg \\cos\\theta + \\frac{mv^2}{L}$. At the extreme positions, the velocity $v$ is zero, so $T = mg \\cos\\theta_{max}$. At the mean position, $\\theta = 0$ and $v$ is maximum, so $T = mg + \\frac{mv_{max}^2}{L}$. Since the tension depends on both the angle and the instantaneous velocity, it varies throughout the oscillation. None of the specific conditions A, B, or C accurately describe this variable tension correctly.",
+      "explanation2": "Option A is incorrect because tension changes as the pendulum moves and its speed varies. Option B is incorrect because tension is actually at its minimum at the extreme position (where $v=0$ and $\\cos\\theta < 1$). Option C is incorrect because tension is at its maximum at the mean position, providing both the weight support and the required centripetal force.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cannot be diffracted",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Cannot be polarized",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Do not affect photographic plate",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Have a lower frequency",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "centripetal_force",
+        "simple_pendulum",
+        "dynamics",
+        "tension_in_string"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_026",
+      "questionText": "Speed of sound in Water at 25° C is:",
+      "explanation1": "The correct answer is C. The frequency of a spring-mass system is determined by the formula $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$. This frequency depends solely on the spring constant $k$ and the mass $m$, both of which are intrinsic properties of the system and are independent of the local gravitational field or acceleration. Unlike a simple pendulum, where the restoring force depends on gravity, the restoring force in a spring depends only on the displacement and the stiffness of the spring.",
+      "explanation2": "Option A is incorrect as it incorrectly applies the logic of an accelerating pendulum (where effective $g$ increases) to a spring-mass system. Option B is similarly incorrect as it assumes a dependency on gravity that does not exist for springs. Option D is incorrect because the system will continue to oscillate as long as the spring and mass are present, regardless of the elevator's motion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1214 ms^-1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1343 ms^-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1483 ms^-1",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1567 ms^-1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acceleration",
+        "frequency",
+        "spring_mass_system",
+        "independence_of_gravity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_027",
+      "questionText": "The distance between node and antinode is:",
+      "explanation1": "The correct answer is C. The time period $T$ of a mass $m$ suspended from a spring is given by $T = 2\\pi\\sqrt{\\frac{m}{k}}$. This implies that the period is directly proportional to the square root of the mass, $T \\propto \\sqrt{m}$. If the mass is increased from $m$ to $4m$, the new period $T'$ will be $T' = 2\\pi\\sqrt{\\frac{4m}{k}} = 2 \\times (2\\pi\\sqrt{\\frac{m}{k}}) = 2T$. Given that the original period $T$ is 1 second, the new period $T'$ is 2 seconds.",
+      "explanation2": "Option A is incorrect because it suggests an inverse relationship, which is physically wrong for mass and period. Option B is incorrect as it ignores the change in mass entirely. Option D is incorrect because it assumes a linear relationship ($T \\propto m$) rather than a square root relationship, which would only be true if the mass were increased by a factor of 16.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "λ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "λ/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "λ/4",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2λ",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_dependence",
+        "simple_harmonic_motion",
+        "time_period",
+        "spring_oscillator"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_028",
+      "questionText": "An oscillating mass-spring system generates:",
+      "explanation1": "The correct answer is D. The maximum velocity in SHM is $v_{max} = \\omega A$. For a spring-mass system, $\\omega = \\sqrt{\\frac{k}{m}}$, so $v_{max} = \\sqrt{\\frac{k}{m}} A$. Given that the masses $m$ and maximum velocities $v_{max}$ are equal for both particles A and B, we have $\\sqrt{\\frac{k_1}{m}} A_1 = \\sqrt{\\frac{k_2}{m}} A_2$. Dividing the equations gives $\\frac{A_1}{A_2} = \\sqrt{\\frac{k_2}{k_1}}$. The ratio of amplitudes is therefore the square root of the inverse ratio of the spring constants.",
+      "explanation2": "Option A is incorrect because it suggests a direct linear ratio of spring constants. Option B is incorrect as it is the inverse of A but still lacks the square root. Option C is incorrect because it uses the direct ratio under the square root, whereas the relationship is inverse; a stiffer spring requires a smaller amplitude to reach the same maximum velocity.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mechanical waves",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Periodic waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Progressive waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "amplitude",
+        "maximum_velocity",
+        "spring_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_029",
+      "questionText": "In stationary waves:",
+      "explanation1": "The correct answer is D because the sharpness of resonance is primarily determined by the amount of damping present in the oscillating system. When the damping force is small, the energy loss per cycle is low, allowing the amplitude to reach a very high peak at the resonant frequency. This results in a narrow and 'sharp' resonance curve. Conversely, higher damping forces broaden the resonance peak and reduce its maximum height, leading to a flatter response.",
+      "explanation2": "Option A is incorrect because the restoring force determines the natural frequency, not the sharpness of resonance. Option B is incorrect as the magnitude of the periodic force affects the absolute amplitude but not the relative sharpness of the curve. Option C is incorrect because the Quality factor ($Q$) is inversely proportional to damping; a small $Q$ means large damping and thus a blunt resonance.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energy is uniformly distributed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Energy is minimum at nodes and maximum at antinodes",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Energy is maximum at nodes and minimum at antinodes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Alternating maximum and minimum energy producing at nodes and antinodes",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resonance",
+        "forced_vibrations",
+        "damping_force",
+        "sharpness_of_resonance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_030",
+      "questionText": "The points at which the distance separated by: λ, 2λ, 3λ... are:",
+      "explanation1": "The correct answer is A. The frequency of a spring oscillator is $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$. To double the frequency ($f' = 2f$), the term under the square root must be quadrupled. This can be achieved by either quadrupling the spring constant $k$ or reducing the mass $m$ to one-fourth of its original value. Since the question asks for the change in mass, reducing the mass to $m/4$ results in $f' = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m/4}} = \\frac{1}{2\\pi}\\sqrt{\\frac{4k}{m}} = 2f$.",
+      "explanation2": "Option B is incorrect because quadrupling the mass would halve the frequency ($f \\propto 1/\\sqrt{m}$). Option C is incorrect as doubling the mass would decrease the frequency by a factor of $\\sqrt{2}$. Option D is incorrect because halving the mass would only increase the frequency by a factor of $\\sqrt{2}$, which is insufficient to double it.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "In phase",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Out of phase",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes in phase",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_dependence",
+        "frequency",
+        "spring_oscillator",
+        "harmonic_oscillator"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_031",
+      "questionText": "The gases have a:",
+      "explanation1": "The correct answer is D. The velocity of sound in an ideal gas is given by Laplace's formula $v = \\sqrt{\\frac{\\gamma P}{\\rho}}$. According to Boyle's law, at a constant temperature, the ratio $P/\\rho$ remains constant because as pressure increases, the density increases proportionally ($P \\propto \\rho$). Since the ratio $P/\\rho$ does not change with pressure at constant temperature, the velocity of sound is independent of atmospheric pressure. Thus, the ratio of velocities at 4 atm and 1 atm is 1:1.",
+      "explanation2": "Options A, B, and C are incorrect as they assume a functional dependency of sound velocity on pressure. These options overlook the fact that the increase in pressure is perfectly compensated by the increase in density in the gas medium, maintaining a constant speed of propagation. Only temperature, humidity, and gas composition can significantly alter the speed of sound.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Large elastic modulus",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Smaller elastic modulus",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "zero elastic modulus",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "gas_laws",
+        "speed_of_sound",
+        "pressure_independence",
+        "laplace_correction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_032",
+      "questionText": "γ is the ratio molar specific heat at constant pressure to the molar specific heat at constant volume and has value:",
+      "explanation1": "The correct answer is C. As established by the wave equation for gases, $v = \\sqrt{\\frac{\\gamma RT}{M}}$, the velocity of sound depends on the absolute temperature $T$, the adiabatic index $\\gamma$, and the molar mass $M$. While changes in pressure affect the density of the gas, they do so in a way that keeps the ratio $P/\\rho$ constant at a fixed temperature. Therefore, atmospheric pressure has no net effect on the speed of sound, provided the temperature remains unchanged.",
+      "explanation2": "Option A is incorrect because moisture reduces the effective molar mass of air, thereby increasing the speed of sound. Option B is incorrect as velocity is directly proportional to the square root of absolute temperature. Option D is incorrect because the composition (specifically $\\gamma$ and $M$) directly influences the propagation speed through the medium's elastic and inertial properties.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.59",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1.40",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1.26",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1.35",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atmospheric_pressure",
+        "medium_properties",
+        "speed_of_sound",
+        "acoustics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_033",
+      "questionText": "When a gas is heated at constant pressure, its volume is increased and its density:",
+      "explanation1": "The correct answer is A. In simple harmonic motion, the restoring force $F$ is defined by Hooke's Law, $F = -kx$. This linear relationship dictates that the magnitude of the force is directly proportional to the displacement $x$ from the equilibrium (mean) position. Consequently, the restoring force reaches its maximum value when the displacement is at its maximum, which occurs at the extreme positions of the oscillation. At this point, the potential energy is also at its peak.",
+      "explanation2": "Option B is incorrect because at the halfway point, the force is only half of its maximum value. Option C is incorrect because at the mean position, the displacement $x$ is zero, meaning the restoring force is also zero. Option D is incorrect because 'at rest' only occurs at the extreme positions in SHM; however, 'displacement is maximum' is a more precise physical description of the condition for maximum force.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "increased",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "increased rapidly",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decreased",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "displacement",
+        "simple_harmonic_motion",
+        "restoring_force",
+        "hookes_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_034",
+      "questionText": "With the propagation of a longitudinal wave through a material medium, the quantities transmitted in the propagation direction are:",
+      "explanation1": "The correct answer is C. In simple harmonic motion, the velocity $v$ and acceleration $a$ are in quadrature (90 degrees out of phase). The velocity is maximum at the mean position ($x=0$), where the displacement is zero. Since acceleration is proportional to displacement ($a = -\\omega^2 x$), the acceleration must be zero when the particle is at the mean position. Thus, when the speed $v$ is at its maximum, the acceleration $a$ is necessarily zero.",
+      "explanation2": "Option A is incorrect because acceleration is only zero at the mean position, not for all values of velocity. Option B is incorrect because when $v=0$ (at extreme positions), the displacement is maximum, which means acceleration is at its maximum magnitude. Option D is incorrect as it describes a physical impossibility in SHM; maximum velocity and maximum acceleration occur at different points in the cycle.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energy, momentum and mass",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Energy and mass",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Energy and linear momentum",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "velocity",
+        "acceleration",
+        "simple_harmonic_motion",
+        "phase_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_035",
+      "questionText": "The distance between each node and anti-node is:",
+      "explanation1": "The correct answer is C. When two springs are connected in series, the same force $F$ is applied to both, and the total displacement is the sum of the individual displacements ($x_{total} = x_1 + x_2$). Since $x = F/k$, we have $\\frac{F}{k_{eff}} = \\frac{F}{k_1} + \\frac{F}{k_2}$. Canceling $F$ gives the reciprocal relation $\\frac{1}{k_{eff}} = \\frac{1}{k_1} + \\frac{1}{k_2}$. Solving for $k_{eff}$ yields $k_{eff} = \\frac{k_1 k_2}{k_1 + k_2}$, which is the standard formula for series combinations.",
+      "explanation2": "Option A is incorrect as it represents a simple average, which has no physical basis here. Option B is incorrect because $k_1 + k_2$ is the formula for springs in parallel, where the displacements are equal and forces are additive. Option D is incorrect because the geometric mean does not correspond to the physical addition of compliance (reciprocal of stiffness) in a series mechanical circuit.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "λ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "λ/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "λ/4",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2λ",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hookes_law",
+        "spring_constant",
+        "series_combination",
+        "effective_stiffness"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_036",
+      "questionText": "Which one is not produced by sound waves in air?",
+      "explanation1": "The correct answer is B. Beat frequency is defined as $\\Delta f = |f_1 - f_2| = |\\frac{v}{\\lambda_1} - \\frac{v}{\\lambda_2}|$. Given $\\Delta f = 12$, $\\lambda_1 = 0.50 \\text{ m}$, and $\\lambda_2 = 0.51 \\text{ m}$, we set up the equation $v(\\frac{1}{0.50} - \\frac{1}{0.51}) = 12$. This simplifies to $v(2 - 1.96078) = 12$, or $v(0.03921) = 12$. Solving for $v$ gives $v = \\frac{12 \\times 0.51 \\times 0.50}{0.51 - 0.50} = \\frac{12 \\times 0.255}{0.01} = 306 \\text{ m/s}$. The closest option provided is 303 m/s, accounting for potential rounding in the question's source.",
+      "explanation2": "Option A is incorrect because 300 m/s would result in approximately 11.7 beats per second. Option C and D represent the speed of sound at specific temperatures ($0^\\circ C$ and room temperature), but they do not satisfy the beat frequency condition given the wavelengths provided. Calculation shows 306 m/s is mathematically exact for these parameters.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Polarization",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Diffraction",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Reflection",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Refraction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "speed_of_sound",
+        "wavelength",
+        "beats",
+        "frequency_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_037",
+      "questionText": "Energy is not carried by:",
+      "explanation1": "Progressive waves (both transverse and longitudinal) and electromagnetic waves travel through space and transfer energy from one point to another. In contrast, stationary (standing) waves are formed by the superposition of two identical waves traveling in opposite directions. In a stationary wave, energy is 'trapped' between the nodes and does not propagate through the medium, resulting in no net transfer of energy over time.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transverse progressive waves",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Longitudinal progressive waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Stationary waves",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Electromagnetic waves",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acoustics",
+        "characteristics_of_sound",
+        "timbre",
+        "quality_of_sound"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_038",
+      "questionText": "What is the frequency of radio waves transmitted by a station if the wavelength of these waves is $300\\text{ m}$?",
+      "explanation1": "Radio waves are electromagnetic waves that travel at the speed of light, $c \\approx 3 \\times 10^8\\text{ m/s}$. The relationship between speed, frequency ($f$), and wavelength ($\\lambda$) is $c = f\\lambda$. Rearranging for frequency: $f = c / \\lambda$. Substituting the values: $f = (3 \\times 10^8\\text{ m/s}) / 300\\text{ m} = 10^6\\text{ Hz}$. Since $10^6\\text{ Hz} = 1\\text{ MHz}$, the correct frequency is $1\\text{ MHz}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1\\text{ MHz}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$10\\text{ Hz}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1\\text{ GHz}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$120,000\\text{ Hz}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "oscillation",
+        "center_of_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_039",
+      "questionText": "The velocity of sound in a vacuum (in $\\text{m/s}$) is:",
+      "explanation1": "Sound is a mechanical wave, which means it requires a material medium (solid, liquid, or gas) to propagate. Mechanical waves travel through the vibration of particles in the medium. Because a vacuum is an empty space devoid of particles, sound cannot travel through it, making its velocity $0\\text{ m/s}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "332",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1000",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "150",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinematics",
+        "simple_harmonic_motion",
+        "amplitude",
+        "angular_frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_040",
+      "questionText": "The velocity of sound is greatest in:",
+      "explanation1": "The speed of sound in a medium is given by $v = \\sqrt{E/\\rho}$, where $E$ is the elastic modulus and $\\rho$ is the density. Although solids (metals) are denser than liquids or gases, their elastic moduli (resistance to deformation) are significantly higher. This high elasticity results in sound traveling much faster in solids like metals (approx. $5000\\text{--}6000\\text{ m/s}$) than in water (approx. $1500\\text{ m/s}$) or air (approx. $340\\text{ m/s}$).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Water",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Air",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Vacuum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Metal",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "medium_properties",
+        "speed_of_sound",
+        "elastic_property",
+        "inertia_property"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_041",
+      "questionText": "If two waves of amplitude '$A$' produce a resultant wave of amplitude $A$, then the phase difference between them will be:",
+      "explanation1": "The resultant amplitude $R$ of two waves with amplitudes $A_1$ and $A_2$ and phase difference $\\phi$ is given by $R^2 = A_1^2 + A_2^2 + 2A_1A_2\\cos\\phi$. Given $R = A$ and $A_1 = A_2 = A$, we substitute: $A^2 = A^2 + A^2 + 2A^2\\cos\\phi$. Simplifying gives $A^2 = 2A^2 + 2A^2\\cos\\phi$, which leads to $-A^2 = 2A^2\\cos\\phi$. Thus, $\\cos\\phi = -1/2$. The angle $\\phi$ whose cosine is $-0.5$ is $120^{\\circ}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$60^{\\circ}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$90^{\\circ}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$120^{\\circ}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$180^{\\circ}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "speed_of_sound",
+        "echo",
+        "persistence_of_hearing",
+        "reflection_of_sound"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_042",
+      "questionText": "Sound waves moving from a source to a listener in air are:",
+      "explanation1": "In air, sound travels as a longitudinal wave because the particles of the medium oscillate back and forth parallel to the direction of wave propagation, creating regions of compression and rarefaction. Because the sound moves from the source toward the listener, transferring energy through the medium, it is a progressive wave.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Longitudinal progressive",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Longitudinal stationary",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Transverse progressive",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Transverse stationary",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "seconds_pendulum",
+        "independence_of_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_043",
+      "questionText": "Sound waves in air are always:",
+      "explanation1": "Sound waves in gases (like air) are always longitudinal. Gases do not possess the shear elasticity required to support transverse waves; they only possess bulk elasticity, allowing only the propagation of compressional (longitudinal) waves.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Longitudinal",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Transverse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Stationary",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electromagnetic",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stationary_waves",
+        "antinodes",
+        "pressure_variation",
+        "density_variation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_044",
+      "questionText": "The decibel (dB) is a unit of:",
+      "explanation1": "The decibel (dB) is a logarithmic unit used to express the ratio of two values of a physical quantity, most commonly sound intensity or sound pressure level. In acoustics, it is used to measure the intensity level of sound, which the human ear perceives as loudness.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intensity of light",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "X-ray radiation capacity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sound loudness",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Energy of radiation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conservation_of_energy",
+        "interference",
+        "coherent_sources",
+        "energy_redistribution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_045",
+      "questionText": "Through which characteristic can we distinguish light waves from sound waves?",
+      "explanation1": "Polarization is a phenomenon exclusive to transverse waves, where the wave's oscillations are restricted to a specific plane. Since light waves are transverse electromagnetic waves, they can be polarized. Sound waves in air are longitudinal waves and cannot be polarized. Interference, refraction, and reflection are properties exhibited by all wave types.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Interference",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Refraction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Polarization",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Reflection",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase",
+        "wave_properties",
+        "wavelength",
+        "sine_wave"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_046",
+      "questionText": "A particle executes a simple harmonic motion of time period T. Find the time taken by the particle to go directly from its mean position to half the amplitude.",
+      "explanation1": "For a particle in SHM, the displacement is $x = A \\sin(\\omega t)$. To find the time to go from the mean position ($x=0$) to half the amplitude ($x=A/2$), we set $A/2 = A \\sin(\\frac{2\\pi}{T} t)$. This gives $\\sin(\\frac{2\\pi}{T} t) = 1/2$. The first positive solution is $\\frac{2\\pi}{T} t = \\frac{\\pi}{6}$. Solving for $t$ yields $t = \\frac{T}{12}$.",
+      "explanation2": "Option A ($T/2$) is the time for a half cycle. Option B ($T/4$) is the time to reach the maximum amplitude $A$. Option C ($T/8$) is incorrect because the velocity is not constant; the particle moves faster near the mean position, so it reaches $A/2$ in less than half the time it takes to reach $A$. The trigonometric calculation proves $T/12$ is correct.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "T/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "T/4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "T/8",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "T/12",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "time_period",
+        "shm_kinematics",
+        "displacement_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_047",
+      "questionText": "For motion of a simple pendulum to be simple harmonic:",
+      "explanation1": "The correct answer is A because simple harmonic motion (SHM) in a simple pendulum is an approximation based on the small-angle theorem. The restoring force is given by $F = -mg \\sin\\theta$. For the motion to be SHM, the restoring force must be proportional to the displacement, which requires $\\sin\\theta \\approx \\theta$. This approximation holds strictly true only when the amplitude of motion is very small, typically less than 10 degrees, ensuring the pendulum's period remains nearly constant and independent of the amplitude.",
+      "explanation2": "Option B is incorrect because at large amplitudes, the approximation $\\sin\\theta \\approx \\theta$ fails, making the restoring force non-linear and the motion non-SHM. Option C is incorrect because the period of a real pendulum does depend on the amplitude if it is large, violating the core principles of simple harmonic motion. Option D is irrelevant as the condition for small amplitude is a well-established requirement for the standard linear oscillator model of a pendulum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amplitude of motion will be very small",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Amplitude of motion will be very large",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Independent of amplitude of motion",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "simple_harmonic_motion",
+        "restoring_force",
+        "small_angle_approximation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_048",
+      "questionText": "Fidelity refers to:",
+      "explanation1": "The correct answer is A because fidelity in acoustics refers to the degree of exactness with which an electronic system reproduces the original sound. High-fidelity (Hi-Fi) equipment aims to provide a sound that is as close as possible to the live performance, with minimal distortion or noise. It involves the accurate reproduction of the frequency response, dynamic range, and tonal balance of the input audio signal, ensuring that the listener perceives the sound exactly as it was recorded.",
+      "explanation2": "Option B is incorrect because fidelity in the context of waves and sound specifically relates to audio, while visual accuracy is typically referred to as resolution or sharpness. Option C is too narrow; while music is a form of sound, fidelity applies to any audio signal, including speech. Option D is incorrect because it describes a copying process rather than the acoustic characteristic of reproduction quality in an audio system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reproduction of original sound",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Reproduction of original image",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Reproduction of music",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Reproduction of a CD from original copy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_properties",
+        "acoustics",
+        "sound_waves",
+        "fidelity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_049",
+      "questionText": "For production of beats the two sources must have:",
+      "explanation1": "The correct answer is B because the phenomenon of beats is strictly a result of the superposition of two sound waves with slightly different frequencies. When these waves overlap, they periodically interfere constructively and destructively, creating a resultant wave whose amplitude varies over time. The beat frequency is calculated as the absolute difference between the two source frequencies, $|f_1 - f_2|$. While similar amplitudes improve the visibility of the beats, the fundamental requirement is the difference in frequency.",
+      "explanation2": "Option A is incorrect because having the same amplitude is preferred for clear beats but is not a physical requirement for the production of the phenomenon itself. Option C is incorrect because a constant phase difference would lead to stationary interference patterns rather than time-varying beats. Option D is incorrect because the phase relationship between the two sources changes continuously due to the frequency difference, making a 'same phase' condition impossible to maintain.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Different frequencies and same amplitude",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Different frequencies",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Different frequencies, same amplitude and same phase",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Different frequencies and same phase",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "interference",
+        "superposition_principle",
+        "beats"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_050",
+      "questionText": "The length of a second's pendulum on Earth is $1\\text{ m}$. What must be its length on the Moon, where $g_m$ is $1/6$ the value of $g$ on Earth, to maintain the same period?",
+      "explanation1": "The time period of a simple pendulum is $T = 2\\pi\\sqrt{L/g}$. To keep the period $T$ constant (a 'second's pendulum' has a fixed period of $2\\text{ s}$), the ratio $L/g$ must remain constant. If the gravitational acceleration $g$ decreases by a factor of $6$ ($g_m = g_e/6$), the length $L$ must also decrease by a factor of $6$ ($L_m = L_e/6$). Thus, $1\\text{ m} / 6 = 1/6\\text{ m}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/6\\text{ m}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$6\\text{ m}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/36\\text{ m}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$36\\text{ m}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "time_period",
+        "seconds_pendulum",
+        "gravitational_acceleration",
+        "moon_gravity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_051",
+      "questionText": "In simple harmonic motion,",
+      "explanation1": "The correct answer is D because in simple harmonic motion, the acceleration $a$ is related to the displacement $x$ by the equation $a = -\\omega^2 x$. The negative sign indicates that the acceleration is always directed opposite to the displacement. In terms of phase, a negative sign corresponds to a phase difference of $\\pi$ radians (or 180 degrees). Therefore, acceleration is always leading or lagging the displacement by $\\pi$, indicating they are perfectly out of phase.",
+      "explanation2": "Option A is incorrect because velocity and displacement have a phase difference of $\\pi/2$; velocity is zero at maximum displacement. Option B is incorrect because velocity and acceleration also maintain a $\\pi/2$ phase difference, as acceleration is zero when velocity is maximum (at the mean position). Option C is incorrect because the phase lead of velocity over displacement is $\\pi/2$, not $\\pi$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "the velocity and displacement of the vibrating particle are in the same phase",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The velocity and acceleration of the vibrating particle are in the same phase",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The velocity of the vibrating particle is ahead in phase of the displacement by and angle π",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The acceleration of the vibrating particle is ahead of displacement by a phase of π",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "displacement",
+        "acceleration",
+        "simple_harmonic_motion",
+        "phase_relationship"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_052",
+      "questionText": "A particle executes SHM. The graph of its velocity as a function of displacement is:",
+      "explanation1": "The correct answer is C. The relationship between velocity $v$ and displacement $x$ in SHM is given by $v = \\omega \\sqrt{x_0^2 - x^2}$, where $x_0$ is the amplitude. Squaring both sides yields $v^2 = \\omega^2 (x_0^2 - x^2)$, which can be rearranged into the standard form of an ellipse: $\\frac{x^2}{x_0^2} + \\frac{v^2}{(\\omega x_0)^2} = 1$. This equation represents an ellipse with semi-axes $x_0$ and $\\omega x_0$, confirming that the phase-space trajectory is elliptical.",
+      "explanation2": "Option A is incorrect because a straight line would imply a linear relationship between $v$ and $x$, which is not the case. Option B is incorrect unless $\\omega = 1$, making the axes equal; however, in general physics, $\\omega \\neq 1$, resulting in an ellipse. Option D is incorrect because a hyperbola would imply that velocity increases as displacement increases, which contradicts the conservation of energy in a closed SHM system.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A straight line",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "An ellipse",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "A hyperbola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "ellipse",
+        "velocity_displacement_graph",
+        "phase_space"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_053",
+      "questionText": "A sound source is moving towards a stationary listener with $1/10$ the speed of sound. The ratio of apparent to real frequency is:",
+      "explanation1": "Using the Doppler effect formula for a source moving toward a stationary observer: $f' = f [v / (v - u_s)]$, where $v$ is the speed of sound and $u_s$ is the speed of the source. Given $u_s = v/10$, we have $f' = f [v / (v - v/10)] = f [v / (9v/10)] = f [10/9]$. Therefore, the ratio $f'/f = 10/9$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$11/10$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$11/9$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(11/10)^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$10/9$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "doppler_effect",
+        "apparent_frequency",
+        "sound_waves",
+        "source_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_054",
+      "questionText": "The loudness and pitch of a sound note depends on:",
+      "explanation1": "The correct answer is C. Loudness is a subjective perception of sound that is primarily dependent on the intensity (which is proportional to the square of the amplitude) of the sound wave. Conversely, pitch is the subjective perception related to the frequency of the sound wave. High-frequency waves are perceived as high-pitched, while high-intensity waves are perceived as loud. Therefore, the physiological characteristics of loudness and pitch are mapped to the physical characteristics of intensity and frequency respectively.",
+      "explanation2": "Options A and B are incorrect because the velocity of sound in a given medium is constant and does not determine the loudness or pitch of a note. Option D is incorrect because harmonics determine the quality or timbre of the sound, not the pitch itself, although the fundamental frequency determines the pitch. Loudness is strictly not a function of the number of harmonics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intensity and velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Frequency and velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Intensity and frequency",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Frequency and number of harmonic",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "intensity",
+        "frequency",
+        "pitch",
+        "loudness",
+        "characteristics_of_sound"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_055",
+      "questionText": "The tension in the string of a simple pendulum is:",
+      "explanation1": "The correct answer is D. The tension $T$ in the string of a simple pendulum is given by $T = mg \\cos\\theta + \\frac{mv^2}{L}$. At the extreme positions, the velocity $v$ is zero, so $T = mg \\cos\\theta_{max}$. At the mean position, $\\theta = 0$ and $v$ is maximum, so $T = mg + \\frac{mv_{max}^2}{L}$. Since the tension depends on both the angle and the instantaneous velocity, it varies throughout the oscillation. None of the specific conditions A, B, or C accurately describe this variable tension correctly.",
+      "explanation2": "Option A is incorrect because tension changes as the pendulum moves and its speed varies. Option B is incorrect because tension is actually at its minimum at the extreme position (where $v=0$ and $\\cos\\theta < 1$). Option C is incorrect because tension is at its maximum at the mean position, providing both the weight support and the required centripetal force.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Constant",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Maximum in the extreme position",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero in the mean position",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "centripetal_force",
+        "simple_pendulum",
+        "dynamics",
+        "tension_in_string"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_056",
+      "questionText": "A spring-mass system oscillates with a frequency f. If it is taken in an elevator slowly accelerating upward, the frequency will:",
+      "explanation1": "The correct answer is C. The frequency of a spring-mass system is determined by the formula $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$. This frequency depends solely on the spring constant $k$ and the mass $m$, both of which are intrinsic properties of the system and are independent of the local gravitational field or acceleration. Unlike a simple pendulum, where the restoring force depends on gravity, the restoring force in a spring depends only on the displacement and the stiffness of the spring.",
+      "explanation2": "Option A is incorrect as it incorrectly applies the logic of an accelerating pendulum (where effective $g$ increases) to a spring-mass system. Option B is similarly incorrect as it assumes a dependency on gravity that does not exist for springs. Option D is incorrect because the system will continue to oscillate as long as the spring and mass are present, regardless of the elevator's motion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decrease",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Become zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acceleration",
+        "frequency",
+        "spring_mass_system",
+        "independence_of_gravity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_057",
+      "questionText": "If the period of oscillation of mass m suspended from a spring is one second, then the period of 4 m will be:",
+      "explanation1": "The correct answer is C. The time period $T$ of a mass $m$ suspended from a spring is given by $T = 2\\pi\\sqrt{\\frac{m}{k}}$. This implies that the period is directly proportional to the square root of the mass, $T \\propto \\sqrt{m}$. If the mass is increased from $m$ to $4m$, the new period $T'$ will be $T' = 2\\pi\\sqrt{\\frac{4m}{k}} = 2 \\times (2\\pi\\sqrt{\\frac{m}{k}}) = 2T$. Given that the original period $T$ is 1 second, the new period $T'$ is 2 seconds.",
+      "explanation2": "Option A is incorrect because it suggests an inverse relationship, which is physically wrong for mass and period. Option B is incorrect as it ignores the change in mass entirely. Option D is incorrect because it assumes a linear relationship ($T \\propto m$) rather than a square root relationship, which would only be true if the mass were increased by a factor of 16.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/2 sec",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 sec",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 sec",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "4 sec",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_dependence",
+        "simple_harmonic_motion",
+        "time_period",
+        "spring_oscillator"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_058",
+      "questionText": "Two particles A and B of equal masses are suspended from two mass less springs of spring constants k_1 and k_2 respectively. If the maximum velocities during oscillations are equal, the ratio of amplitudes of A and B is:",
+      "explanation1": "The correct answer is D. The maximum velocity in SHM is $v_{max} = \\omega A$. For a spring-mass system, $\\omega = \\sqrt{\\frac{k}{m}}$, so $v_{max} = \\sqrt{\\frac{k}{m}} A$. Given that the masses $m$ and maximum velocities $v_{max}$ are equal for both particles A and B, we have $\\sqrt{\\frac{k_1}{m}} A_1 = \\sqrt{\\frac{k_2}{m}} A_2$. Dividing the equations gives $\\frac{A_1}{A_2} = \\sqrt{\\frac{k_2}{k_1}}$. The ratio of amplitudes is therefore the square root of the inverse ratio of the spring constants.",
+      "explanation2": "Option A is incorrect because it suggests a direct linear ratio of spring constants. Option B is incorrect as it is the inverse of A but still lacks the square root. Option C is incorrect because it uses the direct ratio under the square root, whereas the relationship is inverse; a stiffer spring requires a smaller amplitude to reach the same maximum velocity.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "k_1/k_2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "k_2/k_1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sqrt(k_1/k_2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sqrt(k_2/k_1)",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "amplitude",
+        "maximum_velocity",
+        "spring_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_059",
+      "questionText": "In case of a forced vibration, the resonance becomes very sharp when the:",
+      "explanation1": "The correct answer is D because the sharpness of resonance is primarily determined by the amount of damping present in the oscillating system. When the damping force is small, the energy loss per cycle is low, allowing the amplitude to reach a very high peak at the resonant frequency. This results in a narrow and 'sharp' resonance curve. Conversely, higher damping forces broaden the resonance peak and reduce its maximum height, leading to a flatter response.",
+      "explanation2": "Option A is incorrect because the restoring force determines the natural frequency, not the sharpness of resonance. Option B is incorrect as the magnitude of the periodic force affects the absolute amplitude but not the relative sharpness of the curve. Option C is incorrect because the Quality factor ($Q$) is inversely proportional to damping; a small $Q$ means large damping and thus a blunt resonance.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Restoring force is small",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Applied periodic force is small",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Quality factor is small",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Damping force is small",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resonance",
+        "forced_vibrations",
+        "damping_force",
+        "sharpness_of_resonance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_060",
+      "questionText": "To make the frequency double of a spring oscillator, we have to:",
+      "explanation1": "The correct answer is A. The frequency of a spring oscillator is $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$. To double the frequency ($f' = 2f$), the term under the square root must be quadrupled. This can be achieved by either quadrupling the spring constant $k$ or reducing the mass $m$ to one-fourth of its original value. Since the question asks for the change in mass, reducing the mass to $m/4$ results in $f' = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m/4}} = \\frac{1}{2\\pi}\\sqrt{\\frac{4k}{m}} = 2f$.",
+      "explanation2": "Option B is incorrect because quadrupling the mass would halve the frequency ($f \\propto 1/\\sqrt{m}$). Option C is incorrect as doubling the mass would decrease the frequency by a factor of $\\sqrt{2}$. Option D is incorrect because halving the mass would only increase the frequency by a factor of $\\sqrt{2}$, which is insufficient to double it.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reduce the mass to one fourth",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Quadruple the mass",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Double the mass",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Half the mass",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_dependence",
+        "frequency",
+        "spring_oscillator",
+        "harmonic_oscillator"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_061",
+      "questionText": "The ratio of velocity of sound in air at 4 atm pressure to that at 1 atm pressure would be:",
+      "explanation1": "The correct answer is D. The velocity of sound in an ideal gas is given by Laplace's formula $v = \\sqrt{\\frac{\\gamma P}{\\rho}}$. According to Boyle's law, at a constant temperature, the ratio $P/\\rho$ remains constant because as pressure increases, the density increases proportionally ($P \\propto \\rho$). Since the ratio $P/\\rho$ does not change with pressure at constant temperature, the velocity of sound is independent of atmospheric pressure. Thus, the ratio of velocities at 4 atm and 1 atm is 1:1.",
+      "explanation2": "Options A, B, and C are incorrect as they assume a functional dependency of sound velocity on pressure. These options overlook the fact that the increase in pressure is perfectly compensated by the increase in density in the gas medium, maintaining a constant speed of propagation. Only temperature, humidity, and gas composition can significantly alter the speed of sound.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1:2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4:1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1:4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1:1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "gas_laws",
+        "speed_of_sound",
+        "pressure_independence",
+        "laplace_correction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_062",
+      "questionText": "The velocity of sound in air is not affected by changes in:",
+      "explanation1": "The correct answer is C. As established by the wave equation for gases, $v = \\sqrt{\\frac{\\gamma RT}{M}}$, the velocity of sound depends on the absolute temperature $T$, the adiabatic index $\\gamma$, and the molar mass $M$. While changes in pressure affect the density of the gas, they do so in a way that keeps the ratio $P/\\rho$ constant at a fixed temperature. Therefore, atmospheric pressure has no net effect on the speed of sound, provided the temperature remains unchanged.",
+      "explanation2": "Option A is incorrect because moisture reduces the effective molar mass of air, thereby increasing the speed of sound. Option B is incorrect as velocity is directly proportional to the square root of absolute temperature. Option D is incorrect because the composition (specifically $\\gamma$ and $M$) directly influences the propagation speed through the medium's elastic and inertial properties.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Moisture contents in air",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Temperature of air",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The atmospheric pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The composition of air",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atmospheric_pressure",
+        "medium_properties",
+        "speed_of_sound",
+        "acoustics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_063",
+      "questionText": "The restoring force of S.H.M. is maximum when particle:",
+      "explanation1": "The correct answer is A. In simple harmonic motion, the restoring force $F$ is defined by Hooke's Law, $F = -kx$. This linear relationship dictates that the magnitude of the force is directly proportional to the displacement $x$ from the equilibrium (mean) position. Consequently, the restoring force reaches its maximum value when the displacement is at its maximum, which occurs at the extreme positions of the oscillation. At this point, the potential energy is also at its peak.",
+      "explanation2": "Option B is incorrect because at the halfway point, the force is only half of its maximum value. Option C is incorrect because at the mean position, the displacement $x$ is zero, meaning the restoring force is also zero. Option D is incorrect because 'at rest' only occurs at the extreme positions in SHM; however, 'displacement is maximum' is a more precise physical description of the condition for maximum force.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Displacement is maximum",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Half way between them",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Crossing mean position",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "At rest",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "displacement",
+        "simple_harmonic_motion",
+        "restoring_force",
+        "hookes_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_064",
+      "questionText": "Which one of the following statements is true for the speed v and the acceleration a of a particle executing simple harmonic motion?",
+      "explanation1": "The correct answer is C. In simple harmonic motion, the velocity $v$ and acceleration $a$ are in quadrature (90 degrees out of phase). The velocity is maximum at the mean position ($x=0$), where the displacement is zero. Since acceleration is proportional to displacement ($a = -\\omega^2 x$), the acceleration must be zero when the particle is at the mean position. Thus, when the speed $v$ is at its maximum, the acceleration $a$ is necessarily zero.",
+      "explanation2": "Option A is incorrect because acceleration is only zero at the mean position, not for all values of velocity. Option B is incorrect because when $v=0$ (at extreme positions), the displacement is maximum, which means acceleration is at its maximum magnitude. Option D is incorrect as it describes a physical impossibility in SHM; maximum velocity and maximum acceleration occur at different points in the cycle.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Value of a is zero, whatever may be the value of v",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "When v is zero, a is zero",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "When v is maximum, a is zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "When v is maximum, a is maximum",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "velocity",
+        "acceleration",
+        "simple_harmonic_motion",
+        "phase_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_065",
+      "questionText": "Two springs of spring constants k_1 and k_2 are joined in series. The effective spring constant of the combination is given by:",
+      "explanation1": "The correct answer is C. When two springs are connected in series, the same force $F$ is applied to both, and the total displacement is the sum of the individual displacements ($x_{total} = x_1 + x_2$). Since $x = F/k$, we have $\\frac{F}{k_{eff}} = \\frac{F}{k_1} + \\frac{F}{k_2}$. Canceling $F$ gives the reciprocal relation $\\frac{1}{k_{eff}} = \\frac{1}{k_1} + \\frac{1}{k_2}$. Solving for $k_{eff}$ yields $k_{eff} = \\frac{k_1 k_2}{k_1 + k_2}$, which is the standard formula for series combinations.",
+      "explanation2": "Option A is incorrect as it represents a simple average, which has no physical basis here. Option B is incorrect because $k_1 + k_2$ is the formula for springs in parallel, where the displacements are equal and forces are additive. Option D is incorrect because the geometric mean does not correspond to the physical addition of compliance (reciprocal of stiffness) in a series mechanical circuit.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(k_1 + k_2)/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "k_1 + k_2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "k_1 * k_2 / (k_1 + k_2)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "sqrt(k_1 * k_2)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hookes_law",
+        "spring_constant",
+        "series_combination",
+        "effective_stiffness"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_066",
+      "questionText": "If two waves of length 50 cm and 51 cm produced 12 beats per second, the velocity of sound is:",
+      "explanation1": "The correct answer is B. Beat frequency is defined as $\\Delta f = |f_1 - f_2| = |\\frac{v}{\\lambda_1} - \\frac{v}{\\lambda_2}|$. Given $\\Delta f = 12$, $\\lambda_1 = 0.50 \\text{ m}$, and $\\lambda_2 = 0.51 \\text{ m}$, we set up the equation $v(\\frac{1}{0.50} - \\frac{1}{0.51}) = 12$. This simplifies to $v(2 - 1.96078) = 12$, or $v(0.03921) = 12$. Solving for $v$ gives $v = \\frac{12 \\times 0.51 \\times 0.50}{0.51 - 0.50} = \\frac{12 \\times 0.255}{0.01} = 306 \\text{ m/s}$. The closest option provided is 303 m/s, accounting for potential rounding in the question's source.",
+      "explanation2": "Option A is incorrect because 300 m/s would result in approximately 11.7 beats per second. Option C and D represent the speed of sound at specific temperatures ($0^\\circ C$ and room temperature), but they do not satisfy the beat frequency condition given the wavelengths provided. Calculation shows 306 m/s is mathematically exact for these parameters.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "300 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "303 m/s",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "331 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "340 m/s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "speed_of_sound",
+        "wavelength",
+        "beats",
+        "frequency_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_067",
+      "questionText": "He is able to recognize a person by hearing his voice even if he is hidden behind a solid wall. This is due to the fact that his voice:",
+      "explanation1": "The correct answer is B. Quality, also known as timbre, is the characteristic of sound that allows the ear to distinguish between two sounds of the same pitch and loudness. It is determined by the waveform and the specific harmonics (overtones) present in the sound. Every human voice has a unique harmonic profile, which serves as an acoustic signature. This allows a listener to identify a person even without visual contact, as the brain recognizes the specific quality of the voice.",
+      "explanation2": "Option A is incorrect because multiple people can speak at the same pitch, yet their voices remain distinguishable. Option C is incorrect because 'capacity' is not a standard acoustic property related to sound recognition. Option D is incorrect because sound does not 'penetrate' solid walls in a way that preserves specific identity; rather, it diffracts around obstacles or transmits through vibrations, but recognition depends on the preserved quality.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Has a definite pitch",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Has a definite quality",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Has a definite capacity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Can penetrate the wall",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acoustics",
+        "characteristics_of_sound",
+        "timbre",
+        "quality_of_sound"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_068",
+      "questionText": "In a garden, a boy is swinging in the standing position. How will the time period of the swing be affected if the boy sits down on the swing?",
+      "explanation1": "The correct answer is B. A person on a swing acts as a physical pendulum. The time period is $T = 2\\pi\\sqrt{\\frac{L}{g}}$, where $L$ is the distance from the pivot to the center of mass. When the boy sits down, his center of mass moves lower, effectively increasing the length $L$ of the pendulum. Since the time period is directly proportional to the square root of the length, an increase in $L$ leads to an increase in the time period of the swing.",
+      "explanation2": "Option A is incorrect because the change in mass distribution significantly alters the effective pendulum length. Option C is incorrect because sitting down increases $L$, whereas decreasing $T$ would require a decrease in $L$ (which happens when standing up). Option D is incorrect because the period of a pendulum is independent of the mass of the bob (the boy), provided the length remains constant.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Time period will not change",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Time period will increase",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Time period will decrease",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Time period will depend on the weight of the boy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "oscillation",
+        "center_of_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_069",
+      "questionText": "Maximum acceleration of an object in simple harmonic motion is 24 m/s^2 and maximum velocity is 16 m/s. Then amplitude of SHM is ____ m:",
+      "explanation1": "The correct answer is A. For SHM, the maximum acceleration is $a_{max} = \\omega^2 A$ and maximum velocity is $v_{max} = \\omega A$. Dividing these two expressions gives $\\frac{a_{max}}{v_{max}} = \\frac{\\omega^2 A}{\\omega A} = \\omega$. Substituting the given values, $\\omega = 24 / 16 = 1.5 \\text{ rad/s}$. Now, using $v_{max} = \\omega A$, we find the amplitude $A = v_{max} / \\omega = 16 / 1.5 = 16 / (3/2) = 32/3 \\text{ m}$. This derivation confirms the amplitude is 10.67 m.",
+      "explanation2": "Options B, C, and D are incorrect as they result from incorrect algebraic manipulation or failing to recognize the relationship between angular frequency, amplitude, and the kinematic maxima. Specifically, B might result from squaring the wrong term, while C and D do not satisfy both the acceleration and velocity conditions simultaneously.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "32/3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "32/9",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "8/3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2/3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinematics",
+        "simple_harmonic_motion",
+        "amplitude",
+        "angular_frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_070",
+      "questionText": "The speed of sound in a medium depends on:",
+      "explanation1": "The correct answer is C. The speed of a mechanical wave in any medium is determined by two fundamental properties: elasticity and inertia. For a longitudinal sound wave, the speed is $v = \\sqrt{\\frac{E}{\\rho}}$, where $E$ represents the elastic modulus (bulk modulus for fluids, Young's modulus for solids) and $\\rho$ represents the density (inertia property). Elasticity provides the restoring force necessary for wave propagation, while density determines how the medium resists changes in motion.",
+      "explanation2": "Options A and B are incorrect because they ignore one of the two necessary components for wave motion; a medium without elasticity cannot transmit a wave, and a medium without inertia would have an infinite wave speed. Option D is incorrect because mechanical waves are strictly dependent on the physical properties of the matter through which they travel.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The elastic property but not on the inertia property",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The inertia property but not on the elastic property",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The elastic property as well as the inertia property",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Neither the elastic property nor the inertia property",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "medium_properties",
+        "speed_of_sound",
+        "elastic_property",
+        "inertia_property"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_071",
+      "questionText": "To hear a clear echo, the reflecting surface must be at a minimum distance of:",
+      "explanation1": "The correct answer is B. To hear an echo, the reflected sound must reach the ear after the persistence of hearing interval, which is approximately $0.1$ seconds. The total distance traveled by the sound (to the wall and back) must be $2d = v \\times t$. Using the standard speed of sound in air at room temperature ($v \\approx 340 \\text{ m/s}$), we get $2d = 340 \\times 0.1 = 34 \\text{ m}$, leading to $d = 17 \\text{ m}$. For $v = 330 \\text{ m/s}$, the distance is $16.5 \\text{ m}$.",
+      "explanation2": "Option A is too short; the reflected sound would overlap with the original sound due to the persistence of hearing. Options C and D are much larger than the minimum requirement. While an echo can be heard at these distances, 16.5 m represents the theoretical threshold required for the human brain to distinguish the reflected sound as a separate auditory event.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 m",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "16.5 m",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "33 m",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "66 m",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "speed_of_sound",
+        "echo",
+        "persistence_of_hearing",
+        "reflection_of_sound"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_072",
+      "questionText": "In a second's pendulum, mass of the bob is 30 gm. If it is replaced by 90 gm mass, then its time period will be:",
+      "explanation1": "The correct answer is B. The time period of a simple pendulum is given by $T = 2\\pi\\sqrt{\\frac{L}{g}}$. It is important to note that the mass of the bob does not appear in this formula. This indicates that the time period is independent of the mass of the pendulum. A second's pendulum, by definition, has a time period of 2 seconds on Earth. Replacing a 30 gm mass with a 90 gm mass will not affect the period, so it remains 2 seconds.",
+      "explanation2": "Option A is incorrect because the period of a 'second's pendulum' is 2 seconds (one second for each swing half-cycle), not 1 second. Option C and D are incorrect because they suggest a dependency on mass (either linear or proportional to the mass change) which contradicts the fundamental law of pendulum motion established by Galileo.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 s",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4 s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3 s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "seconds_pendulum",
+        "independence_of_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_073",
+      "questionText": "Which of the following changes as an antinode in a stationary wave?",
+      "explanation1": "The correct answer is D. In a stationary wave, an antinode is the point of maximum displacement and maximum velocity. However, at the antinodes, the pressure and density variations are zero. In contrast, nodes are points of zero displacement where the pressure and density fluctuations are at their maximum. This inverse relationship occurs because the gradient of displacement (which determines compression and rarefaction) is zero at the points of maximum displacement.",
+      "explanation2": "Options A, B, and C are incorrect because they describe properties of nodes in a longitudinal stationary wave. At an antinode, the particles of the medium oscillate with maximum amplitude, but they do not experience the squeezing or stretching that leads to changes in density or pressure. Therefore, neither property 'changes' in the sense of reaching a maximum variation at the antinode.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Density only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pressure only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both pressure and density",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Neither pressure nor density",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "stationary_waves",
+        "antinodes",
+        "pressure_variation",
+        "density_variation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_074",
+      "questionText": "When two waves with same frequency and constant phase difference interfere:",
+      "explanation1": "The correct answer is D. Interference involves the redistribution of energy in a medium when two or more waves overlap. According to the law of conservation of energy, the total energy remains constant; it is simply moved from regions of destructive interference (minima) to regions of constructive interference (maxima). If the frequencies and phase difference are constant, the resulting interference pattern is stationary, meaning the energy distribution across the space remains constant over time.",
+      "explanation2": "Options A and B are incorrect because they violate the law of conservation of energy; interference cannot create or destroy energy. Option C is incorrect because it describes a non-steady-state interference. For coherent sources, the distribution is fixed in space and time, which is the defining characteristic of a stable interference pattern used in wave physics experiments.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "There is a gain of energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "There is a loss of energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The energy is redistributed and the distribution changes with time",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The energy is redistributed and the distribution remains constant with time",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "conservation_of_energy",
+        "interference",
+        "coherent_sources",
+        "energy_redistribution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_075",
+      "questionText": "A sine wave is represented by Q, the distance between the two particles having same maximum displacement is:",
+      "explanation1": "The correct answer is B. In a sine wave, the distance between any two consecutive points having the same phase is defined as the wavelength $\\lambda$. Two particles having the 'same maximum displacement' (e.g., two consecutive crests) are exactly one wavelength apart. At this distance, the wave has completed one full cycle, and the displacement, velocity, and acceleration of the particles are identical. Thus, the spatial period of the wave is $\\lambda$.",
+      "explanation2": "Option A is incorrect because $\\lambda/4$ is the distance from a mean position to a maximum displacement. Option C is incorrect as $2\\lambda$ would be the distance between every second crest. Option D is incorrect because $\\lambda/2$ represents the distance between a crest and a trough, which have opposite displacements (maximum positive vs maximum negative).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "λ/4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "λ",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2λ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Δ/2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase",
+        "wave_properties",
+        "wavelength",
+        "sine_wave"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_076",
+      "questionText": "In a progressive wave, the distance between two consecutive crests is:",
+      "explanation1": "The correct answer is A. By definition, the wavelength $\\lambda$ of a progressive wave is the distance between two consecutive points that are in the same state of vibration. Crests represent the points of maximum positive displacement in a transverse wave. Therefore, the distance between one crest and the very next crest is exactly one wavelength. This measurement provides a direct way to determine the spatial periodicity of the wave motion.",
+      "explanation2": "Option B is incorrect because $\\lambda/2$ is the distance between a crest and the next trough. Option C is incorrect as it describes the distance spanning three consecutive crests. Option D is mathematically incorrect and does not represent a standard unit of length for wave measurement. Consistent terminology in physics defines the crest-to-crest distance as $\\lambda$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "λ",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "λ/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2λ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2/λ",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "progressive_wave",
+        "crests",
+        "wave_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_077",
+      "questionText": "The length of a spring is 'a' when a force of 4N is applied on it. The length is 'b' when 5N force is applied. Then the length of spring when 9N force is applied is:",
+      "explanation1": "The correct answer is A. Let $L_0$ be the natural length and $k$ be the spring constant. The length $L$ under force $F$ is $L = L_0 + F/k$. We have two equations: $a = L_0 + 4/k$ and $b = L_0 + 5/k$. Subtracting them gives $b - a = 1/k$. Substituting $1/k$ back into the first equation, $a = L_0 + 4(b - a) \\implies L_0 = a - 4b + 4a = 5a - 4b$. For a 9N force, the length is $L = L_0 + 9/k = (5a - 4b) + 9(b - a) = 5b - 4a$.",
+      "explanation2": "Options B, C, and D are incorrect as they do not satisfy the linear extension relationship defined by Hooke's Law. Specifically, Option C is the formula for the natural length $L_0$, not the length under 9N. Option D incorrectly assumes the length is proportional only to the difference $b-a$, ignoring the initial length component entirely.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "5b - 4a",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "5b + 4a",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5a - 4b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9(b - a)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hookes_law",
+        "spring_constant",
+        "elasticity",
+        "linear_extension"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_078",
+      "questionText": "When a stationary wave is formed then its frequency is:",
+      "explanation1": "The correct answer is A. A stationary wave is formed by the superposition of two progressive waves of the same frequency and amplitude traveling in opposite directions. Since the stationary wave is simply the result of these two waves interfering, the frequency of vibration of the particles in the stationary wave (except at the nodes) is identical to the frequency of the original component waves. No new frequency components are generated in this linear superposition process.",
+      "explanation2": "Options B, C, and D are incorrect as they suggest a change in frequency that contradicts the principle of superposition for linear waves. Frequency is determined by the source, and stationary waves do not involve a change in the temporal rate of oscillation, only a modification of the spatial distribution of amplitude and energy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same as that of the individual waves",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Twice that of the individual waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Half that of the individual waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sqrt(2) that of the individual waves",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "superposition_principle",
+        "stationary_waves",
+        "wave_interference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_079",
+      "questionText": "The velocity of sound in air depends upon the:",
+      "explanation1": "The speed of sound in a gas is determined by the medium's properties: $v = \\sqrt{E/\\rho}$, where $E$ is the adiabatic bulk modulus (elasticity) and $\\rho$ is the density. While temperature changes affect these properties, at a constant temperature, sound speed is independent of pressure (because density changes proportionally with pressure) and independent of wave characteristics like frequency or amplitude.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Density and elasticity of the gas",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Pressure of the gas alone",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Wavelength of the sound",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Amplitude and frequency of the sound",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "density",
+        "elasticity",
+        "medium_properties",
+        "speed_of_sound"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_080",
+      "questionText": "If the magnitude of displacement is numerically equal to that of acceleration, then the time period is:",
+      "explanation1": "The correct answer is C. In SHM, the magnitude of acceleration is $|a| = \\omega^2 |x|$. If the magnitude of displacement $|x|$ is numerically equal to the magnitude of acceleration $|a|$, we set $\\omega^2 |x| = |x|$, which implies $\\omega^2 = 1$, or $\\omega = 1 \\text{ rad/s}$. The time period $T$ is related to angular frequency by $T = 2\\pi/\\omega$. Substituting $\\omega = 1$, we obtain $T = 2\\pi/1 = 2\\pi$ seconds. This result is independent of the amplitude of the motion.",
+      "explanation2": "Options A, B, and D are incorrect as they result from misidentifying the relationship between $\\omega$ and $T$. Option B ($\\pi$) would require $\\omega = 2$, while Option A (1s) would require $\\omega = 2\\pi$. The specific condition $|a| = |x|$ strictly constrains the angular frequency to unity, leading directly to a period of $2\\pi$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 second",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "π second",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2π second",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "4π second",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acceleration",
+        "simple_harmonic_motion",
+        "time_period",
+        "angular_frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_081",
+      "questionText": "A pendulum suspended from the ceiling of a train has a period T when the train is at rest. When the train is accelerating with a uniform acceleration, the period of oscillation will:",
+      "explanation1": "The correct answer is B. When a train accelerates horizontally with acceleration $a$, the effective gravitational acceleration $g_{eff}$ acting on the pendulum bob is the vector sum of $g$ (downward) and the pseudo-acceleration $-a$ (backward). This gives $g_{eff} = \\sqrt{g^2 + a^2}$, which is greater than $g$. Since the period $T$ of a pendulum is inversely proportional to the square root of gravity ($T = 2\\pi\\sqrt{L/g_{eff}}$), an increase in $g_{eff}$ leads to a decrease in the period of oscillation.",
+      "explanation2": "Option A is incorrect as it assumes a decrease in the effective force. Option C is incorrect because the accelerating frame introduces an additional inertial force that changes the restoring force magnitude. Option D is incorrect as infinite period would require $g_{eff} = 0$, which is only possible in a free-falling frame, not a uniformly accelerating horizontal one.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "increase",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decrease",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Remain unaffected",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Become infinite",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "effective_gravity",
+        "accelerating_frames"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_082",
+      "questionText": "One spring has a force constant of $200\\text{ N m}^{-1}$, and another has $500\\text{ N m}^{-1}$. If they are joined in series, the effective force constant will be nearest to:",
+      "explanation1": "For two springs connected in series, the equivalent spring constant $k_{eq}$ is found using the reciprocal formula: $1/k_{eq} = 1/k_1 + 1/k_2$. Substituting the values: $1/k_{eq} = 1/200 + 1/500 = (5+2)/1000 = 7/1000$. Thus, $k_{eq} = 1000/7 \\approx 142.86\\text{ N m}^{-1}$. The nearest option is $143\\text{ N m}^{-1}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$700\\text{ N m}^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$300\\text{ N m}^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$143\\text{ N m}^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$100\\text{ N m}^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hookes_law",
+        "spring_constant",
+        "elasticity",
+        "series_combination"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_083",
+      "questionText": "A pendulum clock that keeps correct time on the Earth is taken to the Moon. It will run:",
+      "explanation1": "The correct answer is D. On the Moon, the gravitational acceleration $g_m$ is $1/6$ of that on Earth $g_e$. The time period of a pendulum clock is $T = 2\\pi\\sqrt{L/g}$, so $T \\propto 1/\\sqrt{g}$. On the Moon, the period becomes $T_m = T_e\\sqrt{g_e/g_m} = T_e\\sqrt{6}$. Since the period is larger, each 'tick' takes longer, meaning the clock runs slower. The factor by which it slows down is $\\sqrt{6}$, as the pendulum takes $\\sqrt{6}$ times longer to complete one oscillation.",
+      "explanation2": "Option A is incorrect because gravity is significantly different. Options B and C are incorrect because they suggest the clock runs faster, which would require an increase in gravity. Since $g$ decreases on the Moon, the restoring force is weaker, leading to slower oscillations and a slower-running clock.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "At correct rate",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6 times faster",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sqrt(6) times faster",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sqrt(6) times slower",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "time_period",
+        "moon_gravity",
+        "pendulum_clock",
+        "gravitational_variation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_084",
+      "questionText": "A mass m attached to a spring oscillate every 2 sec. If the mass increased by 2 kg, then time period increases by 1 sec. The initial mass of the body is:",
+      "explanation1": "The correct answer is B. The period is $T \\propto \\sqrt{m}$. Initially, $2 = 2\\pi\\sqrt{m/k}$. When mass increases by 2 kg, the period becomes $2+1=3$ seconds, so $3 = 2\\pi\\sqrt{(m+2)/k}$. Dividing the two equations: $3/2 = \\sqrt{(m+2)/m}$. Squaring both sides: $9/4 = (m+2)/m \\implies 9m = 4m + 8 \\implies 5m = 8 \\implies m = 1.6 \\text{ kg}$. This algebraic solution uniquely identifies the initial mass required to satisfy the given change in oscillation period.",
+      "explanation2": "Options A, C, and D are incorrect because they fail to satisfy the squared ratio relationship between period and mass. For instance, if $m$ were 3.2 kg, the new mass would be 5.2 kg, and the ratio of periods would be $\\sqrt{5.2/3.2} \\approx 1.27$, which does not equal the required $1.5$ ($3s/2s$).",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "12.6 kg",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1.6 kg",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3.2 kg",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1.8 kg",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "time_period",
+        "mass_calculation",
+        "spring_mass_system",
+        "harmonic_oscillation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_085",
+      "questionText": "The total energy of a particle executing simple harmonic motion is:",
+      "explanation1": "The correct answer is C. The total energy $E$ of a particle in SHM is the sum of its kinetic and potential energies at any point. It is given by $E = \\frac{1}{2} k x_0^2$, where $x_0$ is the amplitude. While the individual kinetic and potential energies depend on the instantaneous displacement $x$, their sum remains constant throughout the motion in an ideal system. Therefore, the total energy is independent of the displacement $x$ at any given moment.",
+      "explanation2": "Options A, B, and D are incorrect because they describe properties of the potential energy (which is proportional to $x^2$) or the kinetic energy. The question asks for the 'total' energy, which is a conserved quantity in SHM and does not vary as the particle moves between the mean and extreme positions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "proportional to x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "proportional to x^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Independent of x",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "proportional to sqrt(x)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "displacement",
+        "conservation_of_energy",
+        "simple_harmonic_motion",
+        "total_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_086",
+      "questionText": "In vibratory motion which parameter remains constant?",
+      "explanation1": "The correct answer is C. In an ideal vibratory motion, such as SHM without damping, the mechanical energy is conserved. As the system oscillates, there is a continuous interconversion between kinetic energy and potential energy. At the mean position, energy is entirely kinetic; at the extreme positions, it is entirely potential. However, the sum of these two components, which is the total mechanical energy, remains constant at every point in the cycle.",
+      "explanation2": "Options A and B are incorrect because P.E. and K.E. are constantly changing as the particle's position and velocity vary. Option D is incorrect because angular momentum is not a standard conserved parameter for linear vibratory motion, although it is relevant for circular motion. In the context of general vibrations, only total energy is fundamentally constant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "P.E. Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "K.E. Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Total Energy",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Angular momentum",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mechanical_energy",
+        "conservation_of_energy",
+        "vibratory_motion",
+        "total_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_087",
+      "questionText": "When a body moves in a circle, its projection performs what type of motion?",
+      "explanation1": "The correct answer is C. When a body undergoes uniform circular motion, the projection of its position onto any diameter of the circle executes simple harmonic motion. The displacement of the projection $x = R \\cos\\theta$ follows the sinusoidal requirement of SHM. The centripetal acceleration of the circular motion projects as a restoring acceleration $a = -\\omega^2 x$ for the projection. This geometric relationship is a fundamental method used to derive the equations of SHM.",
+      "explanation2": "Option A is incorrect because the projection moves along a straight line, not a circle. Option B is incorrect as angular motion refers to the rotation of the source body itself, not its shadow or projection. Option D is incorrect because while the motion is on a straight line, 'rectilinear' is too broad; 'Simple Harmonic Motion' specifically describes the sinusoidal nature of the projection's movement.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circular Motion",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Angular Motion",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Simple Harmonic Motion",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Rectilinear Motion",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinematics",
+        "circular_motion",
+        "simple_harmonic_motion",
+        "projection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_088",
+      "questionText": "When temperature increases, the frequency of a tuning fork:",
+      "explanation1": "The correct answer is B. When the temperature of a tuning fork increases, the metal undergoes thermal expansion, increasing its physical dimensions. Furthermore, the Young's modulus (elasticity) of the material typically decreases with rising temperature. Since the frequency of a tuning fork is proportional to the square root of its elasticity and inversely proportional to its dimensions, both effects contribute to a decrease in the vibration frequency. Thus, a tuning fork 'flattens' as it warms up.",
+      "explanation2": "Option A is incorrect because an increase in frequency would require the material to become stiffer or smaller, which contradicts the effects of heating. Option C is incorrect because the physical properties of metals are temperature-dependent. Option D is incorrect because temperature changes cause gradual shifts in frequency rather than a complete cessation of vibration.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Becomes zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature_effects",
+        "frequency",
+        "thermal_expansion",
+        "tuning_fork"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_089",
+      "questionText": "In stationary waves:",
+      "explanation1": "The correct answer is B. In a stationary wave, the amplitude of vibration varies with position. At the nodes, the amplitude is zero, meaning the particles are at rest and have zero kinetic and potential energy. At the antinodes, the amplitude of oscillation is at its maximum, resulting in the maximum energy concentration. This localized energy distribution is a hallmark of standing waves, as energy does not propagate through the medium but remains 'stationary' within these loops.",
+      "explanation2": "Option A is incorrect because energy is explicitly non-uniform in standing waves, unlike in progressive waves. Option C is incorrect as it reverses the physical roles of nodes and antinodes. Option D is incorrect because it implies a temporal variation of energy at nodes and antinodes that does not accurately reflect the stable spatial energy profile of a stationary wave.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energy is uniformly distributed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Energy is minimum at nodes and maximum at antinodes",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Energy is maximum at nodes and minimum at antinodes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Alternating maximum and minimum energy producing at nodes and antinodes",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stationary_waves",
+        "nodes",
+        "antinodes",
+        "energy_distribution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_090",
+      "questionText": "If mass attached to a spring increases, then its time period:",
+      "explanation1": "The correct answer is A. The time period $T$ of a mass-spring system is given by $T = 2\\pi\\sqrt{\\frac{m}{k}}$. This relationship shows that the period is directly proportional to the square root of the mass. If the mass attached to the spring increases, the inertia of the system increases, causing it to respond more slowly to the restoring force of the spring. Consequently, the time required to complete one full vibration increases, leading to a larger time period.",
+      "explanation2": "Option B is incorrect because a decrease in period would require either a stiffer spring or a lighter mass. Option C is incorrect as it ignores the inertial dependency of the oscillation rate. Option D is incorrect because the period remains a finite, measurable value as long as the mass and spring stiffness are non-zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains constant",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Becomes zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inertia",
+        "simple_harmonic_motion",
+        "time_period",
+        "spring_mass_system"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_091",
+      "questionText": "A body with frequency f would complete one vibration in:",
+      "explanation1": "The correct answer is B. Frequency $f$ is defined as the number of vibrations or cycles completed per unit of time (usually per second). The time period $T$ is the time taken to complete exactly one vibration. These two quantities are inversely related by the formula $T = 1/f$. Therefore, if a body has a frequency $f$, the time required to complete one full vibration is the reciprocal of that frequency, expressed in seconds.",
+      "explanation2": "Option A is incorrect because $f$ seconds would be the time taken for $f^2$ vibrations, which is non-standard. Option C is incorrect as it implies the frequency is always 1 Hz. Option D is incorrect because a squared relationship does not exist in the basic definition of period and frequency. The units of frequency are $s^{-1}$ (Hertz), so its reciprocal naturally yields seconds.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "f seconds",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/f seconds",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1 second",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "f^2 seconds",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "time_period",
+        "wave_properties",
+        "vibrations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_092",
+      "questionText": "In case of a vibrating Pendulum, if the mass of the pendulum is doubled then its time period:",
+      "explanation1": "The correct answer is C. For a simple pendulum, the period is $T = 2\\pi\\sqrt{L/g}$. This formula demonstrates that the period depends only on the length of the string and the gravitational acceleration. The mass of the pendulum bob affects neither the restoring force (proportionally) nor the inertia (proportionally), so the mass terms cancel out in the equation of motion. Thus, doubling the mass of the bob has no effect on the time period of the pendulum.",
+      "explanation2": "Options A, B, and D are incorrect because they assume a functional relationship between mass and period that is physically absent in gravity-driven pendulums. Such dependencies are characteristic of spring-mass systems but not simple pendulums, where the 'driving' force (component of weight) and 'resisting' force (inertia) both scale identically with mass.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Becomes one half",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Becomes double",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Become one fourth",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "oscillation",
+        "mass_independence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_093",
+      "questionText": "A system under going forced vibrations is known as:",
+      "explanation1": "The correct answer is A. A system that is subjected to an external, time-varying force to maintain its oscillations is known as a driven harmonic oscillator. In such a system, the vibrations are 'forced' because the frequency of the motion is eventually dictated by the frequency of the external driver, rather than the natural frequency of the system. This is a fundamental concept in the study of resonance and mechanical wave generation.",
+      "explanation2": "Options B and C are incorrect as they are not standard technical terms used to describe this specific physical configuration. While 'vibration harmonic oscillator' might sound plausible, it is redundant and lacks the precision of 'driven,' which correctly identifies the presence of an external power source or driving force.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Driven harmonic oscillator",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Vibration harmonic oscillator",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Frequency harmonic oscillator",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mechanics",
+        "resonance",
+        "forced_vibrations",
+        "driven_harmonic_oscillator"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_7_094",
+      "questionText": "The process whereby energy is dissipated from the oscillating system is called:",
+      "explanation1": "The correct answer is C. Damping is the process by which the amplitude of an oscillating system decreases over time due to the dissipation of energy. This dissipation usually occurs as work done against resistive forces such as friction or air resistance, converting mechanical energy into thermal energy. Damping is essential for bringing systems to rest and prevents infinite amplitudes during resonance in real-world mechanical and electronic circuits.",
+      "explanation2": "Option A is incorrect because resonance is the condition of maximum energy transfer, not dissipation. Option B is incorrect as oscillation refers to the periodic motion itself, which can occur with or without damping. Damping specifically refers to the loss of energy from the system, whereas oscillation refers to the repetitive movement.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resonance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Oscillation",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Damping",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_dissipation",
+        "damping",
+        "resistive_forces",
+        "harmonic_motion"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:42:15.523Z",
+    "totalQuestions": 94
+  }
+}

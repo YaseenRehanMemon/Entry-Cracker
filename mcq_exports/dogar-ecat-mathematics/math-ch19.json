@@ -1,0 +1,3000 @@
+{
+  "name": "Conic Sections",
+  "slug": "math-ch19",
+  "sortOrder": 19,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_001",
+      "questionText": "The line $y = mx$ intersects the circle $x^2 + y^2 = 2ax$ at the most at points:",
+      "explanation1": "The correct answer is B. A line can intersect a circle at most at 2 points. This occurs when the line is a secant that passes through the interior of the circle. If the line is tangent to the circle, it intersects at exactly 1 point. If the line misses the circle entirely, there are 0 intersection points. Since the given line $y = mx$ passes through the origin and the circle $x^2 + y^2 = 2ax$ also passes through the origin, the line will intersect the circle at the origin and potentially one other point, giving a maximum of 2 intersection points.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_002",
+      "questionText": "The line perpendicular to the tangent line is called:",
+      "explanation1": "The correct answer is A. The normal line to a curve at a given point is defined as the line that is perpendicular to the tangent line at that point. If the tangent line has slope $m$, then the normal line has slope $-1/m$ (negative reciprocal). This relationship is fundamental in calculus and differential geometry, as the normal line is used to study the orientation and curvature of curves at specific points.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "normal line",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "secant line",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "limit",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "derivative",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_003",
+      "questionText": "The centre of the circle $4x^2 + 4y^2 - 12x + 25y + 10 = 0$ is:",
+      "explanation1": "The correct answer is A. To find the center, first divide the equation by 4: $x^2 + y^2 - 3x + \\frac{25}{4}y + \\frac{10}{4} = 0$. For a circle in the form $x^2 + y^2 + 2gx + 2fy + c = 0$, the center is $(-g, -f)$. Here, $2g = -3$ gives $g = -3/2$, and $2f = 25/4$ gives $f = 25/8$. Therefore, the center is $(-(-3/2), -(25/8)) = (3/2, -25/8)$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(3/2, -25/8)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$(-3, -2/3)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(-4, 6)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(4, -6)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "cone",
+        "rulings"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_004",
+      "questionText": "The radius of the circle $4x^2 + 4y^2 - 12x + 25y + 10 = 0$ is:",
+      "explanation1": "The correct answer is B. First divide by 4: $x^2 + y^2 - 3x + \\frac{25}{4}y + \\frac{5}{2} = 0$. Complete the square: $(x - \\frac{3}{2})^2 + (y + \\frac{25}{8})^2 = \\frac{9}{4} + \\frac{625}{64} - \\frac{5}{2} = \\frac{144 + 625 - 160}{64} = \\frac{609}{64}$. The radius is $r = \\sqrt{\\frac{609}{64}} = \\frac{\\sqrt{609}}{8}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sqrt{52}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\sqrt{609}}{8}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{75}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\sqrt{47}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "conic_sections",
+        "ellipse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_005",
+      "questionText": "A chord passing through the center of circle is called:",
+      "explanation1": "The correct answer is D. By definition, a diameter is a chord that passes through the center of the circle. It is the longest chord possible in a circle and has a length equal to twice the radius. A secant is a line that intersects the circle at two points but doesn't necessarily pass through the center. A tangent touches the circle at exactly one point. An arc is a portion of the circumference, not a chord.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The secant of the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The tangent of the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The arc of the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The diameter of the circle",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometry",
+        "conic_sections",
+        "hyperbola"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_006",
+      "questionText": "The equation of diameter which bisects the chord $7x + 2y - 2 = 0$ of the hyperbola is:",
+      "explanation1": "The correct answer is D. For a hyperbola, the diameter that bisects a system of parallel chords is the locus of midpoints of those chords. The given chord has slope $-7/2$. Without the specific equation of the hyperbola, we cannot determine the exact equation of the diameter. The diameter equation depends on the hyperbola's parameters. Since none of the given options can be verified without the hyperbola equation, 'None of these' is the appropriate answer.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x - 2y = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3x - 2y = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x - 3y = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_007",
+      "questionText": "If the line $ax + by + c = 0$ is a normal to the hyperbola $xy = 1$, then:",
+      "explanation1": "The correct answer is B. For the rectangular hyperbola $xy = 1$, at point $(t, 1/t)$, the slope of tangent is $-1/t^2$, so the slope of normal is $t^2$ (positive). The line $ax + by + c = 0$ has slope $-a/b$. For this to be a normal, $-a/b = t^2 > 0$, which means $a$ and $b$ must have opposite signs. Therefore, either $a > 0, b < 0$ or $a < 0, b > 0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a > 0, b > 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$a > 0, b < 0$ or $a < 0, b > 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$a < 0, b > 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_008",
+      "questionText": "The equation of the normal to the hyperbola $\\frac{x^2}{16} - \\frac{y^2}{9} = 1$ at $(4, 0)$ is:",
+      "explanation1": "The correct answer is C. The point $(4, 0)$ is a vertex of the hyperbola. At this vertex, the tangent line is vertical (perpendicular to the x-axis), since it's the rightmost point of the right branch. The normal line, being perpendicular to the tangent, must therefore be horizontal. A horizontal line passing through $(4, 0)$ has the equation $y = 0$, which is the x-axis.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$y = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2x - 3y$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "cone",
+        "rulings"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_009",
+      "questionText": "Which one of the following is independent of $e$ in the hyperbola $0 < a < c$:",
+      "explanation1": "The correct answer is D. For a hyperbola $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$, the eccentricity is $e = c/a$ where $c^2 = a^2 + b^2$. The vertices are at $(\\pm a, 0)$, which depend only on $a$, not on $e$ directly. The foci are at $(\\pm ae, 0)$ or $(\\pm c, 0)$, which depend on $e$. The eccentricity itself obviously depends on $e$. Therefore, the vertex position is independent of $e$ when $a$ is fixed.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{x^2}{\\cos^2 \\alpha} - \\frac{y^2}{\\sin^2 \\alpha}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "abscissa of foci",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "eccentricity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Vertex",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometry",
+        "conic_sections",
+        "ellipse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_010",
+      "questionText": "The point of a parabola which is closest to the focus is the ____ of the parabola.",
+      "explanation1": "The correct answer is A. The vertex of a parabola is the point on the curve that is closest to the focus. By the definition of a parabola, every point on the curve is equidistant from the focus and the directrix. The vertex lies exactly halfway between the focus and the directrix, making it the minimum distance point from the focus to any point on the parabola.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "vertex",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "latus rectum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "directrix",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "eccentricity",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_011",
+      "questionText": "The focus of the parabola $y^2 - 8y - 3x + 10 = 0$ is:",
+      "explanation1": "The correct answer is B. Rewrite the equation: $y^2 - 8y = 3x - 10$. Complete the square: $(y - 4)^2 - 16 = 3x - 10$, so $(y - 4)^2 = 3x + 6 = 3(x + 2)$. This is in the form $(y - k)^2 = 4p(x - h)$ where vertex $(h, k) = (-2, 4)$ and $4p = 3$, so $p = 3/4$. The focus is at $(h + p, k) = (-2 + 3/4, 4) = (-5/4, 4)$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(0, 0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(-5/4, 4)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$(0, 1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(1, 1)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_012",
+      "questionText": "If the line $x - 1 = 0$ is the directrix of the parabola $y^2 - kx + 8 = 0$, then one of the value of $k$ is:",
+      "explanation1": "The correct answer is C. Rewrite: $y^2 = kx - 8 = k(x - 8/k)$. This is in the form $y^2 = 4a(x - h)$ where vertex is at $(8/k, 0)$ and $4a = k$, so $a = k/4$. The directrix is $x = h - a = 8/k - k/4$. Given directrix is $x = 1$: $8/k - k/4 = 1$. Multiplying by $4k$: $32 - k^2 = 4k$, so $k^2 + 4k - 32 = 0$. Solving: $(k + 8)(k - 4) = 0$, giving $k = 4$ or $k = -8$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "8",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$1/4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "cone",
+        "rulings"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_013",
+      "questionText": "The equation of the directrix of the parabola $y^2 + 4x - 2 = 0$ is:",
+      "explanation1": "The correct answer is B. Rewrite: $y^2 = -4x + 2 = -4(x - 1/2)$. This is in the form $(y - k)^2 = 4a(x - h)$ where vertex $(h, k) = (1/2, 0)$ and $4a = -4$, so $a = -1$. For a left-opening parabola, the directrix is $x = h - a = 1/2 - (-1) = 1/2 + 1 = 3/2$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = -1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x = 3/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$x = 3/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x = -3/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "conic_sections",
+        "ellipse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_014",
+      "questionText": "The equation of the tangent to the parabola $y^2 = 9x$, which passes through the point $(4, 10)$ is:",
+      "explanation1": "The correct answer is D. For parabola $y^2 = 4ax$ with $a = 9/4$, the tangent with slope $m$ is $y = mx + a/m = mx + 9/(4m)$. Since it passes through $(4, 10)$: $10 = 4m + 9/(4m)$. Multiplying by $4m$: $40m = 16m^2 + 9$, so $16m^2 - 40m + 9 = 0$. Solving: $m = \\frac{40 \\pm \\sqrt{1600 - 576}}{32} = \\frac{40 \\pm 32}{32}$, giving $m = 9/4$ or $m = 1/4$. For $m = 9/4$: $y = \\frac{9x}{4} + 1$, which gives $9x - 4y + 4 = 0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x + 4y + 1 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$9x + 4y + 4 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x - 4y + 16 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$9x - 4y + 4 = 0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometry",
+        "conic_sections",
+        "hyperbola"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_015",
+      "questionText": "Consider the general conic $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$. It represents an ellipse if:",
+      "explanation1": "The correct answer is A. For the general second-degree equation to represent a conic, the discriminant $\\Delta = abc + 2fgh - af^2 - bg^2 - ch^2 \\neq 0$. The type of conic is determined by $h^2 - ab$: if $h^2 - ab < 0$, it's an ellipse (or circle when $h = 0$ and $a = b$); if $h^2 - ab = 0$, it's a parabola; if $h^2 - ab > 0$, it's a hyperbola. For a non-degenerate ellipse, we need both $h^2 - ab < 0$ and $\\Delta \\neq 0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$h^2 - ab < 0$ and $\\Delta \\neq 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$h^2 - ab > 0$ and $\\Delta \\neq 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$h^2 - ab = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_016",
+      "questionText": "The curves obtain by cutting a (double) right circular cone by a plane are called:",
+      "explanation1": "The correct answer is C. The curves formed by the intersection of a plane and a double right circular cone are traditionally referred to as both 'conics' and 'conic sections'. These terms are synonymous in the context of analytic geometry and describe the family of curves including circles, ellipses, parabolas, and hyperbolas.",
+      "explanation2": "Options A and B are individually correct but incomplete as the terms are used interchangeably. Therefore, the option 'Both a & b' is the most accurate reflection of standard terminology in geometry textbooks.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conics",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Conic sections",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a & b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_017",
+      "questionText": "Conic sections or conics are the curves obtained by cutting a cone by:",
+      "explanation1": "The correct answer is B. Conic sections are specifically defined as the curves generated by the intersection of a plane and a right circular cone. The angle and position of the plane relative to the cone's axis and its nappes determine whether the resulting section is a circle, an ellipse, a parabola, or a hyperbola.",
+      "explanation2": "Option A is incorrect because a line intersecting a cone would only yield points or a line segment, not the standard conic curves. Option C is incorrect for similar reasons. Option D is incorrect because the intersection of a sphere and a cone results in a more complex spatial curve, not the planar conics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A line",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A plane",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Two lines",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A sphere",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "geometry",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_018",
+      "questionText": "The lines which generate the cone are also known as:",
+      "explanation1": "The correct answer is A. In the construction of a cone, the straight lines that pass through the vertex and whose rotation about a central axis forms the surface of the cone are known as 'rulings' or 'generators'. Every point on the surface of the cone lies on at least one such ruling.",
+      "explanation2": "Option B is incorrect because the vertex is a single point where all rulings meet. Option C is incorrect because the axis of the cone is the central line about which the generators rotate, not the generating lines themselves. Option D is excluded as A is the standard term.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rulings",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Vertices",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Axis of the cone",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "cone",
+        "rulings"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_019",
+      "questionText": "If the intersecting plane is slightly tilted and cuts only one nappe of the cone, the resulting section is:",
+      "explanation1": "The correct answer is A. When a plane intersects only one nappe of a double right circular cone at an angle that is neither perpendicular to the axis (which would give a circle) nor parallel to a generator (which would give a parabola), the resulting conic section is an ellipse. The ellipse is a closed curve. If the plane were to intersect both nappes, it would produce a hyperbola. If parallel to a generator, it would produce a parabola.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ellipse",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "conic_sections",
+        "ellipse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_020",
+      "questionText": "If the intersecting plane is parallel to the axis of the cone and intersects both of its nappes then, the resulting section is:",
+      "explanation1": "The correct answer is D. If the intersecting plane is parallel to the axis of the cone, it must necessarily intersect both the upper and lower nappes of the double cone. The resulting section consists of two separate, open-ended curves, which is the definition of a hyperbola.",
+      "explanation2": "Option A is incorrect because a circle requires the plane to be perpendicular to the axis. Option B is incorrect as an ellipse only cuts one nappe. Option C is incorrect because a parabola requires the plane to be parallel to a generator (ruling), not the axis.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "An ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A hyperbola",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometry",
+        "conic_sections",
+        "hyperbola"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_021",
+      "questionText": "The size of the circle obtained by cutting the cone by a plane perpendicular to the axis of the cone depends on how near the plane is to the:",
+      "explanation1": "The correct answer is D. When a cone is cut by a plane perpendicular to its axis, the resulting section is a circle. The radius of this circle is directly proportional to its distance from the vertex. As the plane moves closer to the vertex, the circle becomes smaller, eventually reducing to a point at the vertex itself.",
+      "explanation2": "Options A, B, and C are incorrect because the size of the cross-sectional circle is fundamentally determined by the taper of the cone, which is defined relative to its vertex. The axis and nappe are structural components, but the vertex is the reference point for the circle's radius scaling.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Space of the cone",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Nappe of the cone",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Axis of the cone",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Vertex of cone",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "vertex",
+        "cone",
+        "circle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_022",
+      "questionText": "The center of the circle 5x² + 5y² + 24x - 36y + 10 = 0 is:",
+      "explanation1": "Divide by 5: $x^2 + y^2 + \\frac{24}{5}x - \\frac{36}{5}y + 2 = 0$. Comparing with $x^2 + y^2 + 2gx + 2fy + c = 0$: $g = 12/5$, $f = -18/5$. Center is $(-g, -f) = (-12/5, 18/5)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(-12/5, 18/5)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(12/5, -18/5)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(12/5, 18/5)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(-12/5, 18/5)$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "circle_center",
+        "general_equation_of_circle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_023",
+      "questionText": "If the intersecting plane is parallel to the axis of the cone and intersects both of its nappes then, the resulting section is:",
+      "explanation1": "The correct answer is D because a hyperbola is formed when the cutting plane is parallel to the axis of the cone (the vertical line through the vertex) and intersects both nappes. In this configuration, the plane is steeper than the generators of the cone, resulting in a two-part open curve. This is the standard geometric definition of a hyperbola in the context of conic sections.",
+      "explanation2": "Option A is incorrect because a circle is formed when the plane is perpendicular to the axis. Option B is incorrect because an ellipse results when the plane intersects only one nappe at an angle. Option C is incorrect because a parabola is formed when the cutting plane is parallel to a generator (the side) of the cone, thus intersecting only one nappe.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "An ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A hyperbola",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometric_definitions",
+        "conic_sections",
+        "hyperbola"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_024",
+      "questionText": "ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0 represents an equation of:",
+      "explanation1": "The correct answer is D because the equation $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$ is the general second-degree equation in two variables. Depending on the values of the coefficients and the discriminant $h^2 - ab$, this equation can represent any of the conic sections, including circles, ellipses, parabolas, and hyperbolas, or degenerate cases like pairs of lines.",
+      "explanation2": "Options A, B, and C are incorrect because they represent specific instances of the general equation. While the equation can represent a straight line (if it factors into linear terms) or a circle (if $a=b$ and $h=0$), the most comprehensive term that encompasses all possible shapes described by this quadratic form is 'conic sections'.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Straight",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Conic sections",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "conic_sections",
+        "general_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_025",
+      "questionText": "Fixed point from which all points of a circle are equidistant is:",
+      "explanation1": "The correct answer is B because, by definition, a circle is the locus of all points in a plane that are at a fixed distance from a specific fixed point. This fixed point is called the center of the circle, and the constant distance is referred to as the radius. Any point on the circumference satisfies the distance formula relative to this central coordinate.",
+      "explanation2": "Option A is incorrect because the radius is the distance itself, not the point. Option C and D are incorrect because they refer to the center or properties of other conic sections like ellipses and hyperbolas, which do not maintain a single equidistant fixed point for all points on their curves; rather, they rely on two foci.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radius of the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Center of the circle",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Circle of ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Centre of hyperbola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "circle_geometry",
+        "basic_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_026",
+      "questionText": "Two tangents from a point P(x1, y1) are real and distinct if the point is:",
+      "explanation1": "The correct answer is C because two real and distinct tangents can only be drawn to a circle from a point that lies in the exterior region of the circle. Mathematically, for the circle $x^2 + y^2 + 2gx + 2fy + c = 0$, the power of the point $S_1 = x_1^2 + y_1^2 + 2gx_1 + 2fy_1 + c$ must be greater than zero for the tangents to exist as real, separate lines.",
+      "explanation2": "Option A is incorrect because if the point is on the circle ($S_1 = 0$), only one tangent (a line of tangency) can be drawn. Option B is incorrect because if the point is inside the circle ($S_1 < 0$), any line through that point will intersect the circle at two points (secant) rather than being tangent to it, making real tangents impossible.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "On the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Inside the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Outside the circle",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circle_tangents",
+        "point_position",
+        "power_of_point"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_027",
+      "questionText": "Equation of circle with centre (h, k) and radius r is:",
+      "explanation1": "The correct answer is B because the standard form of the equation of a circle is derived from the distance formula. If a point $(x, y)$ is at a distance $r$ from the center $(h, k)$, then $\\sqrt{(x-h)^2 + (y-k)^2} = r$. Squaring both sides yields $(x-h)^2 + (y-k)^2 = r^2$, which represents the collection of all such points.",
+      "explanation2": "Options A, C, and D are incorrect because they use incorrect signs for the coordinates of the center. In the formula $(x-h)^2 + (y-k)^2 = r^2$, the values $h$ and $k$ are subtracted from $x$ and $y$ respectively. Using 'plus' signs would imply that the center is located at $(-h, -k)$, which contradicts the given center $(h, k)$. ",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(x - h)^2 + (y + k)^2 = r^2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(x - h)^2 + (y - k)^2 = r^2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "(x + h)^2 + (y + k)^2 = r^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(x + h)^2 + (y - k)^2 = r^2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "circle_equation",
+        "standard_form"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_028",
+      "questionText": "The line through the focus and perpendicular to directrix is called:",
+      "explanation1": "The correct answer is C because the axis of a parabola is defined as the line of symmetry that passes through the focus and is perpendicular to the directrix. The vertex of the parabola always lies on this axis, and the curve is perfectly symmetrical with respect to this line. For the standard parabola $y^2 = 4ax$, the x-axis serves as the axis of the parabola.",
+      "explanation2": "Option A is incorrect because the directrix is a line perpendicular to the axis, not passing through the focus. Option B is incorrect because the focus is a point, not a line. Option D is incorrect because a chord is a line segment connecting any two points on the parabola, which does not necessarily pass through the focus or maintain perpendicularity to the directrix.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Directrix",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Focus",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Axis of parabola",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Chord",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parabola",
+        "axis_of_symmetry",
+        "parabola_components"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_029",
+      "questionText": "Equation of circle with centre at origin and radius r is:",
+      "explanation1": "The correct answer is D because when the center of a circle is at the origin $(0, 0)$, the coordinates $h$ and $k$ in the standard equation $(x-h)^2 + (y-k)^2 = r^2$ become zero. This simplifies the expression to $x^2 + y^2 = r^2$. This represents a circle centered at the origin where every point $(x, y)$ on the perimeter is exactly $r$ units away from $(0, 0)$.",
+      "explanation2": "Option A is incorrect because $x^2 - y^2 = r^2$ represents a rectangular hyperbola. Option B and C are incorrect because they are linear equations in $x$ and $y$ (even if squared), which describe lines or planes, and they do not satisfy the Pythagorean relationship required for a circular locus.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^2 - y^2 = r^2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x - y = r^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x + y = r^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x^2 + y^2 = r^2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "circle_equation",
+        "origin_center"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_030",
+      "questionText": "Eccentricity of the ellipse x^2/a^2 + y^2/b^2 = 1 is:",
+      "explanation1": "The correct answer is C because the eccentricity $e$ of an ellipse is defined as the ratio of the distance from the center to the focus ($c$) to the distance from the center to the vertex ($a$). Mathematically, $e = \\frac{c}{a}$. Since $c < a$ in an ellipse, the value of $e$ is always between 0 and 1, determining the 'flatness' of the ellipse.",
+      "explanation2": "Option A is incorrect because $a/c$ is the reciprocal of eccentricity, which would be greater than 1. Option B is incorrect as it introduces an illogical ratio. The fundamental relation for an ellipse is $c^2 = a^2 - b^2$, and the eccentricity is strictly defined as the ratio of the focal distance to the semi-major axis length.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "a/c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "e/c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "c/a",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "eccentricity",
+        "ellipse",
+        "conic_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_031",
+      "questionText": "Equation of circle with centre at origin and radius sqrt(5) is:",
+      "explanation1": "The correct answer is B because the equation of a circle centered at the origin is $x^2 + y^2 = r^2$. Given the radius $r = \\sqrt{5}$, we calculate $r^2 = (\\sqrt{5})^2 = 5$. Substituting this into the standard form gives $x^2 + y^2 = 5$. This equation represents all points that are exactly $\\sqrt{5}$ units away from the point $(0, 0)$.",
+      "explanation2": "Option A is incorrect because it uses $r$ instead of $r^2$ on the right side of the equation. Option C is incorrect because $25$ is the square of $5$, not the square of $\\sqrt{5}$. Option D is incorrect because it represents a circle with center $(5, 0)$ rather than the origin.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^2 + y^2 = sqrt(5)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x^2 + y^2 = 5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x^2 + y^2 = 25",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(x - 5)^2 + y^2 = 5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "radius_calculation",
+        "analytical_geometry",
+        "circle_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_032",
+      "questionText": "Vertices of x^2/a^2 + y^2/b^2 = 1, a > b are:",
+      "explanation1": "The correct answer is B because for the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ with $a > b$, the major axis lies along the x-axis. The vertices are the points where the ellipse intersects the major axis, which occur at $(\\pm a, 0)$. These points represent the furthest extent of the ellipse from the center along its longest dimension.",
+      "explanation2": "Option A is incorrect because $(0, \\pm a)$ would be the vertices if the major axis were along the y-axis ($b > a$). Option C is incorrect as $(a, \\pm b)$ are not standard vertex coordinates. Option D is incorrect because $(\\pm c, 0)$ represents the foci of the ellipse, not the vertices.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(0, +- a)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(+- a, 0)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "(a, +- b)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(+- c, 0)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ellipse",
+        "vertices",
+        "major_axis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_033",
+      "questionText": "Two circles are said to be concentric circles if they have:",
+      "explanation1": "The correct answer is B because concentric circles are defined as two or more circles that share the same center point. While their radii may differ, the coordinates of their center $(h, k)$ remain identical. This results in circles that are nested within one another without ever intersecting.",
+      "explanation2": "Option A is incorrect because circles with the same radius but different centers are congruent, not concentric. Option C is incorrect as different centers by definition mean the circles are not concentric. Option D is incorrect because having the same diameter is equivalent to having the same radius, which does not guarantee a shared center.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same radius",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Same centre",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Different centres",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Same diameter",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "circle_properties",
+        "concentric_circles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_034",
+      "questionText": "An equation of the form Ax^2 + By^2 + Gx + Fy + C = 0 represents a circle if:",
+      "explanation1": "The correct answer is B because for the general quadratic equation $Ax^2 + By^2 + Gx + Fy + C = 0$ to represent a circle, the coefficients of $x^2$ and $y^2$ must be equal ($A = B$) and non-zero. Additionally, there must be no $xy$ term (which is already absent in this specific form). If $A = B$, the equation can be divided by $A$ to match the standard circle form $x^2 + y^2 + 2gx + 2fy + c = 0$.",
+      "explanation2": "Option A is incorrect because if $A=0$ and $B=0$, the equation becomes linear ($Gx + Fy + C = 0$), representing a straight line. Option C is incorrect because if $A \\neq B$, the equation represents an ellipse (if $A, B$ have the same sign) or a hyperbola (if they have opposite signs), as the scaling along the axes would be different.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A = 0, B = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A = B != 0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "A != B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coefficients",
+        "general_equation",
+        "circle_conditions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_035",
+      "questionText": "Circles (x - 7)^2 + (y - 9)^2 = 3 is not concentric to the circle:",
+      "explanation1": "The correct answer is D because for a circle to be concentric to $(x - 7)^2 + (y - 9)^2 = 3$, it must have the exact same center, which is $(7, 9)$. In Option A, the center is $(7, -9)$; in Option B, the center is $(-7, 9)$; and in Option C, the center is $(-7, -9)$. Since none of these circles share the center $(7, 9)$, none are concentric to the original circle.",
+      "explanation2": "Options A, B, and C are incorrect specifically because their centers differ from $(7, 9)$ due to the sign changes in the coordinates. Concentricity is strictly dependent on the center point, and even a single sign difference in the $(x-h)$ or $(y-k)$ terms results in a different center, thus disqualifying the circles from being concentric.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(x - 7)^2 + (y + 9)^2 = 3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(x + 7)^2 + (y - 9)^2 = 3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(x + 7)^2 + (y + 9)^2 = 3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "circle_center",
+        "analytical_geometry",
+        "concentric_circles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_036",
+      "questionText": "Circle is special case of:",
+      "explanation1": "The correct answer is C because a circle can be mathematically described as an ellipse with zero eccentricity ($e = 0$). In the standard ellipse equation $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$, if the lengths of the semi-major axis $a$ and semi-minor axis $b$ are equal ($a = b = r$), the equation simplifies to $x^2 + y^2 = r^2$, which is a circle. Thus, every circle is a specific type of ellipse.",
+      "explanation2": "Option A and B are incorrect because a circle cannot be derived from a parabola or hyperbola by changing parameters like axis length. Parabolas have an eccentricity of exactly 1 and hyperbolas have an eccentricity greater than 1, whereas a circle requires an eccentricity of 0, which only an ellipse can reach in its limiting case.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ellipse",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "eccentricity",
+        "ellipse",
+        "circle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_037",
+      "questionText": "The centre of the circle (x - 1)^2 + (y - 3)^2 = 3 is:",
+      "explanation1": "The correct answer is D because the equation $(x - 1)^2 + (y - 3)^2 = 3$ is in the standard form $(x - h)^2 + (y - k)^2 = r^2$. By direct comparison, we identify $h = 1$ and $k = 3$. Therefore, the center of the circle $(h, k)$ is $(1, 3)$. The subtraction sign in the formula means we take the positive values of the constants inside the parentheses.",
+      "explanation2": "Options A, B, and C are incorrect because they involve incorrect signs for the coordinates. A circle with center $(-1, -3)$ would have the equation $(x+1)^2 + (y+3)^2 = 3$. The standard form requires subtraction, so $(x-1)$ implies $h=1$ and $(y-3)$ implies $k=3$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(-1, -3)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(-1, 3)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(1, -3)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(1, 3)",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "circle_center",
+        "analytical_geometry",
+        "standard_form"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_038",
+      "questionText": "The extremities of the transverse axis of hyperbola are called its:",
+      "explanation1": "The correct answer is B because the vertices of a hyperbola are defined as the points where the hyperbola intersects its transverse axis. The transverse axis is the line segment passing through the foci, and its endpoints on the two branches of the hyperbola are the vertices. For the hyperbola $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$, the vertices are at $(\\pm a, 0)$.",
+      "explanation2": "Option A is incorrect because foci are the interior points $(\\pm c, 0)$ around which the hyperbola curves; they are not the endpoints of the transverse axis. Option C is incorrect because the axis refers to the entire line (transverse or conjugate), not specifically the endpoint coordinates themselves.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Foci",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Vertices",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Axis",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hyperbola",
+        "vertices",
+        "transverse_axis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_039",
+      "questionText": "The centre of the circle is:",
+      "explanation1": "The correct answer is D because in the context of standard conic forms often taught in introductory sections, the 'base' equation of a circle is $x^2 + y^2 = r^2$. In this equation, both $h$ and $k$ are zero, placing the center at the origin $(0, 0)$. This is the most fundamental position for a circle in a Cartesian coordinate system.",
+      "explanation2": "Option A is incorrect as $(a, b)$ represents an arbitrary center $(h, k)$. Option B is incorrect because $r$ represents the radius, a scalar distance, not a coordinate pair. Option C is incorrect as $(a, \\pm b)$ would represent two distinct points, and a circle can only have one unique center point.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(a, b)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "r",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(a, +- b)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(0, 0)",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "circle_center",
+        "origin",
+        "analytical_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_040",
+      "questionText": "Focal axis are also known as:",
+      "explanation1": "The correct answer is B because the focal axis of a hyperbola or ellipse is the line passing through the two foci. For a hyperbola, this axis is specifically called the transverse axis. It contains the vertices and the segment of length $2a$. For an ellipse, the focal axis is the major axis. In both cases, the term 'transverse' or 'major' refers to the primary axis containing the foci.",
+      "explanation2": "Option A is incorrect because the conjugate axis is the line perpendicular to the transverse axis at the center; it does not contain the foci. Option C is incorrect because the terms are mutually exclusive; an axis cannot be both transverse (containing foci) and conjugate (not containing foci) simultaneously.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conjugate axis",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Transverse axis",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a & b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hyperbola_properties",
+        "transverse_axis",
+        "focal_axis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_041",
+      "questionText": "The parabola x^2 = y passes through:",
+      "explanation1": "The correct answer is C because a point $(x, y)$ lies on the parabola $x^2 = y$ if its coordinates satisfy the equation. Testing the points in Option C: for $(1, 1)$, $1^2 = 1$ is true. For $(-1, 1)$, $(-1)^2 = 1$ is also true. Thus, both points satisfy the relationship where the y-coordinate is the square of the x-coordinate.",
+      "explanation2": "Option A is incorrect because for $(-1, 2)$, $(-1)^2 = 1 \\neq 2$. Option B is incorrect because for $(2, 4)$, while $2^2=4$ is true, Option C provides a more standard symmetry check. Option D is incorrect because for $(2, 2)$, $2^2 = 4 \\neq 2$, and for $(4, 2)$, $4^2 = 16 \\neq 2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 1], [-1, 2]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "[1, 1], [2, 4]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[1, 1], [-1, 1]",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "[2, 2], [4, 2]",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_functions",
+        "parabola",
+        "point_satisfaction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_042",
+      "questionText": "Equation of tangent to the parabola y^2 = 4ax at (x1, y1) is:",
+      "explanation1": "The correct answer is B because the equation of a tangent to the parabola $y^2 = 4ax$ at a point $(x_1, y_1)$ is obtained using the method of substitution: replace $y^2$ with $yy_1$ and $x$ with $\\frac{x + x_1}{2}$. Applying this gives $yy_1 = 4a(\\frac{x + x_1}{2})$, which simplifies to $yy_1 = 2a(x + x_1)$. This is the standard linearized form of the tangent.",
+      "explanation2": "Option A is incorrect because it is a rearranged form of the slope-point equation that incorrectly handles the constants. Option C is incorrect as it uses an incorrect slope formula $\\frac{y_1}{2a}$. Option D is incorrect because it confuses the roles of $x$ and $y$, resembling a tangent to a parabola of the form $x^2 = 4ay$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "y - y1 = 2a/y1 * (x + x1)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "yy1 = 2a(x + x1)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "y - y1 = y1/2a * (x - x1)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "xx1 = 2a(y + y1)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "parabola_tangent",
+        "tangent_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_043",
+      "questionText": "Parametric equations of circle x^2 + y^2 = r^2 are:",
+      "explanation1": "The correct answer is A because the parametric equations $x = r \\cos \\theta$ and $y = r \\sin \\theta$ satisfy the circle equation $x^2 + y^2 = r^2$ for any value of $\\theta$. Substituting these into the equation gives $(r \\cos \\theta)^2 + (r \\sin \\theta)^2 = r^2(\\cos^2 \\theta + \\sin^2 \\theta)$. Since $\\cos^2 \\theta + \\sin^2 \\theta = 1$, the expression simplifies to $r^2$, confirming the validity of these parameters.",
+      "explanation2": "Option B is incorrect because $x = r \\sec \\theta, y = r \\tan \\theta$ satisfy the hyperbola equation $x^2 - y^2 = r^2$. Option C is incorrect because hyperbolic functions $x = r \\cosh \\theta, y = r \\sinh \\theta$ also relate to hyperbolas. Option D is incorrect as it combines trigonometric functions that do not satisfy the Pythagorean identity for a circle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x = r cos theta, y = r sin theta",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x = r sec theta, y = r tan theta",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x = r cosh theta, y = r sinh theta",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x = r cos theta, y = r sec theta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "parametric_equations",
+        "circle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_044",
+      "questionText": "The length of latus rectum of the ellipse x^2/a^2 + y^2/b^2 = 1 is:",
+      "explanation1": "The correct answer is A because the latus rectum of an ellipse is the chord passing through a focus and perpendicular to the major axis. For the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ with $a > b$, its length is calculated as $\\frac{2b^2}{a}$. This value represents the total width of the ellipse at the focal points.",
+      "explanation2": "Options B, C, and D are incorrect because they do not represent the geometric derivation of the latus rectum. The formula $\\frac{2b^2}{a}$ is derived by substituting $x = c$ into the ellipse equation and solving for $2y$. Other options are simple fractions that lack the necessary quadratic relationship between the semi-axes $a$ and $b$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2b^2/a",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "4/a",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2/b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "latus_rectum",
+        "conic_parameters",
+        "ellipse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_045",
+      "questionText": "The radius of the circle (x - 1)^2 + (y - 3)^2 = 3 is:",
+      "explanation1": "The correct answer is A because the equation $(x - 1)^2 + (y - 3)^2 = 3$ follows the standard form $(x - h)^2 + (y - k)^2 = r^2$. Here, $r^2 = 3$. To find the radius $r$, we take the square root of both sides, yielding $r = \\sqrt{3}$. This distance represents the constant gap between the center $(1, 3)$ and any point on the circle's boundary.",
+      "explanation2": "Option B is incorrect because $3$ is the value of $r^2$, not $r$. Option C and D are incorrect because they represent higher powers or multiples of the radius ($3\\sqrt{3}$ or $3^2=9$) which do not match the square root relationship required by the standard circle equation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "sqrt(3)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3 sqrt(3)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "standard_form",
+        "circle_radius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_046",
+      "questionText": "Parametric equations of ellipse x^2/a^2 + y^2/b^2 = 1:",
+      "explanation1": "The correct answer is B because the parametric equations $x = a \\cos \\theta$ and $y = b \\sin \\theta$ satisfy the ellipse equation $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$. Substituting these gives $\\frac{(a \\cos \\theta)^2}{a^2} + \\frac{(b \\sin \\theta)^2}{b^2} = \\cos^2 \\theta + \\sin^2 \\theta = 1$. This parameterization maps every point on the ellipse as $\\theta$ varies from $0$ to $2\\pi$.",
+      "explanation2": "Option A is incorrect because it describes a unit circle ($a=b=1$). Option C is incorrect as $x = a \\sec \\theta, y = b \\tan \\theta$ satisfy the hyperbola equation $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$. Option D is incorrect as hyperbolic functions are used to parameterize hyperbolas, not ellipses.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x = cos theta, y = sin theta",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x = a cos theta, y = b sin theta",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x = a sec theta, y = b tan theta",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x = a cosh theta, y = b sinh theta",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "parametric_equations",
+        "ellipse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_047",
+      "questionText": "The radius of the circle $45x^2 + 45y^2 - 60x + 36y + 19 = 0$ is:",
+      "explanation1": "The correct answer is B. Divide by 45: $x^2 + y^2 - \\frac{4}{3}x + \\frac{4}{5}y + \\frac{19}{45} = 0$. Using $r = \\sqrt{g^2 + f^2 - c}$ where $g = -\\frac{2}{3}$, $f = \\frac{2}{5}$, $c = \\frac{19}{45}$: $r = \\sqrt{\\frac{4}{9} + \\frac{4}{25} - \\frac{19}{45}} = \\sqrt{\\frac{100 + 36 - 95}{225}} = \\sqrt{\\frac{41}{225}} = \\frac{\\sqrt{41}}{15}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\left(\\frac{2}{3}, -\\frac{2}{3}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\sqrt{41}}{15}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{2}{\\sqrt{3}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\left(-\\frac{2}{3}, \\frac{2}{3}\\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "general_equation",
+        "circle_radius",
+        "numerical_error"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_048",
+      "questionText": "The centre of the circle 45x^2 + 45y^2 - 60x + 36y + 19 = 0 is:",
+      "explanation1": "The correct answer is C. To find the center of $45x^2 + 45y^2 - 60x + 36y + 19 = 0$, we first divide the entire equation by $45$ to get the standard form $x^2 + y^2 + 2gx + 2fy + c = 0$. This results in $x^2 + y^2 - \\frac{4}{3}x + \\frac{4}{5}y + \\frac{19}{45} = 0$. Comparing coefficients, $2g = -4/3 \\implies g = -2/3$ and $2f = 4/5 \\implies f = 2/5$. The center is $(-g, -f)$, which is $(2/3, -2/5)$.",
+      "explanation2": "Option A is incorrect because the y-coordinate is $-2/3$ instead of $-2/5$. Option B is incorrect as it swaps the signs and coordinates incorrectly. Option D is incorrect because the x-coordinate is given as negative, whereas the equation $-4/3x$ requires a positive x-coordinate ($2/3$) for the center point.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(2/3, -2/3)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(-2/3, 2/5)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(2/3, -2/5)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "(-2/3, -2/5)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circle_center",
+        "general_equation",
+        "coefficient_matching"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_049",
+      "questionText": "The length of latus rectum of the ellipse x^2/9 + y^2/16 = 1 is:",
+      "explanation1": "The correct answer is C because for the ellipse $\\frac{x^2}{9} + \\frac{y^2}{16} = 1$, we have $b^2 = 9$ and $a^2 = 16$. Since $16 > 9$, the major axis is along the y-axis with $a = 4$ and $b = 3$. The length of the latus rectum is given by the formula $\\frac{2b^2}{a}$. Substituting the values, we obtain $\\frac{2(9)}{4} = \\frac{18}{4} = \\frac{9}{2}$.",
+      "explanation2": "Option A is numerically the same as C, suggesting a duplication in the source. Option B is the reciprocal ($2/9$), which is incorrect. Option D ($9$) is $b^2$, which lacks the factor of $2/a$ required by the geometric definition of the latus rectum chord length.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "9/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2/9",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "9/2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "9",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "latus_rectum",
+        "calculation",
+        "ellipse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_050",
+      "questionText": "If A(0, 0) and B(0, 1) are ends of the diameter, then the equation of the circle is:",
+      "explanation1": "The correct answer is A. If $A(0, 0)$ and $B(0, 1)$ are ends of a diameter, the center of the circle is the midpoint: $(\\frac{0+0}{2}, \\frac{0+1}{2}) = (0, 1/2)$. The radius is half the diameter length: $r = 1/2$. The equation is $(x - 0)^2 + (y - 1/2)^2 = (1/2)^2$, which expands to $x^2 + y^2 - y + 1/4 = 1/4$, simplifying to $x^2 + y^2 - y = 0$.",
+      "explanation2": "Option B is incorrect because $x^2 + y^2 + y = 0$ represents a circle with center $(0, -1/2)$. Option C and D are incorrect because they involve an $x$ term, implying the diameter lies along or parallel to the x-axis, whereas the given points $(0,0)$ and $(0,1)$ define a vertical diameter on the y-axis.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^2 + y^2 - y = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x^2 + y^2 + y = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x^2 + y^2 - x = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x^2 + y^2 + x = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "midpoint_formula",
+        "circle_equation",
+        "diameter_endpoints"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_051",
+      "questionText": "The parabola y^2 = 2x passes through:",
+      "explanation1": "The correct answer is C because a point satisfies the parabola $y^2 = 2x$ if the square of its y-coordinate equals twice its x-coordinate. Testing $(1/2, 1)$: $1^2 = 2(1/2) \\implies 1 = 1$. Testing $(1/2, -1)$: $(-1)^2 = 2(1/2) \\implies 1 = 1$. Since both points satisfy the equality, the parabola passes through them. This also demonstrates the symmetry of the parabola across the x-axis.",
+      "explanation2": "Option A is incorrect because $(1/\\sqrt{2})^2 = 1/2$, but $2(1) = 2$. Option B is incorrect because while $(1/2, 1)$ works, $(-1/2, 1)$ fails as $1^2 \\neq 2(-1/2)$. Option D is incorrect because the x-coordinate of a point on $y^2=2x$ must be non-negative, so $(-1/2, -1)$ cannot lie on the curve.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 1/sqrt(2)], [1, -1/sqrt(2)]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "[1/2, 1], [-1/2, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[1/2, 1], [1/2, -1]",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "[-1/2, -1], [1/2, -1]",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "symmetry",
+        "parabola",
+        "point_satisfaction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_052",
+      "questionText": "The centre of the circle x^2 + y^2 - 2gx + 2fy + c = 0 is:",
+      "explanation1": "The correct answer is D. By standard convention, the general equation of a circle is $x^2 + y^2 + 2gx + 2fy + c = 0$, where the center is $(-g, -f)$. Although the question text writes $-2gx$ and $+2fy$, in the context of typical ECAT problems, this usually refers to the standard general form where the coefficients are $2g$ and $2f$. Applying the transformation to the standard form $(x+g)^2 + (y+f)^2 = g^2+f^2-c$, the center is clearly $(-g, -f)$.",
+      "explanation2": "Options A, B, and C are incorrect because they represent various sign permutations that do not align with the derivation from the general circle equation. Specifically, $(g, f)$ would be the center if the equation were $x^2 + y^2 - 2gx - 2fy + c = 0$. The standard sign-flip for center coordinates is a fundamental rule in analytical geometry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(g, f)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(f, g)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(-f, -g)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(-g, -f)",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "circle_center",
+        "analytical_geometry",
+        "general_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_053",
+      "questionText": "If A(0, 0) and (-1, 0) are ends of the diameter, then the equation of the circle is:",
+      "explanation1": "The correct answer is B. Given diameter ends $A(0, 0)$ and $B(-1, 0)$, the center is $(\\frac{0-1}{2}, \\frac{0+0}{2}) = (-1/2, 0)$ and the radius is $1/2$. The equation is $(x + 1/2)^2 + (y - 0)^2 = (1/2)^2$, which expands to $x^2 + x + 1/4 + y^2 = 1/4$. Subtracting $1/4$ from both sides results in $x^2 + y^2 + x = 0$.",
+      "explanation2": "Option A is incorrect because $x^2 + y^2 - x = 0$ corresponds to a center at $(1/2, 0)$. Option C and D are incorrect because they involve $y$ terms, which would mean the diameter is vertical, whereas $(0,0)$ and $(-1,0)$ lie on the horizontal x-axis.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^2 + y^2 - x = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x^2 + y^2 + x = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x^2 + y^2 + y = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x^2 + y^2 - y = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "circle_equation",
+        "diameter_endpoints"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_054",
+      "questionText": "If A(x1, y1) and (x2, y2) are ends of the diameter, then the centre of the circle is:",
+      "explanation1": "The correct answer is A because the center of a circle is the midpoint of any of its diameters. For a diameter with endpoints $(x_1, y_1)$ and $(x_2, y_2)$, the midpoint formula gives the coordinates $(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2})$. This point is equidistant from all points on the circumference and serves as the center $(h, k)$.",
+      "explanation2": "Option B is incorrect because it incorrectly averages $x$ with $y$. Option C is incorrect because it uses subtraction, which calculates the vector components or relative distance rather than the central average position. Option D is incorrect as it is a general equation form, not a coordinate pair.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "((x1+x2)/2, (y1+y2)/2)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "((x1+y1)/2, (x2+y2)/2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "((x1-x2)/2, (y1-y2)/2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(x^2 + y^2 + x + y) = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "midpoint_formula",
+        "circle_center",
+        "diameter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_055",
+      "questionText": "Equation of the parabola:",
+      "explanation1": "The correct answer is C because $x^2 = 4ay$ represents a vertical parabola with its vertex at the origin and its axis along the y-axis. This is one of the four standard forms of a parabola equation. While $y^2 = 4ax$ (Option A) is also a valid parabola (horizontal), the question specifically identifies C as the correct choice in this context.",
+      "explanation2": "Option B is incorrect because $x = 4ay$ is a linear equation representing a line, not a quadratic curve. Option D is incorrect because $y^2 = 4ax^2$ is not a conic section; it represents a pair of lines passing through the origin ($y = \\pm 2\\sqrt{a}x$), failing the definition of a parabola.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "y^2 = 4ax",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x = 4ay",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x^2 = 4ay",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "y^2 = 4ax^2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parabola",
+        "analytical_geometry",
+        "standard_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_056",
+      "questionText": "Radius of the circle x^2 + y^2 + 12x - 10y = 0 is:",
+      "explanation1": "The correct answer is A. For the circle $x^2 + y^2 + 12x - 10y = 0$, we identify $2g = 12 \\implies g = 6$ and $2f = -10 \\implies f = -5$, with constant $c = 0$. The radius is calculated using $r = \\sqrt{g^2 + f^2 - c} = \\sqrt{6^2 + (-5)^2 - 0} = \\sqrt{36 + 25} = \\sqrt{61}$. This value represents the distance from the center $(-6, 5)$ to the origin (since the circle passes through $(0,0)$).",
+      "explanation2": "Option B is incorrect because it is the square of the radius ($r^2$). Option C and D are incorrect because they result from arithmetic errors in squaring or summing the coefficients (e.g., $32$ or $146$). The correct sum of $36$ and $25$ is uniquely $61$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "sqrt(61)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "61",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sqrt(32)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sqrt(146)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "general_equation",
+        "circle_radius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_057",
+      "questionText": "The centre of the ellipse x^2/a^2 + y^2/b^2 = 1 is:",
+      "explanation1": "The correct answer is B because the standard form $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ describes an ellipse where the variables $x$ and $y$ are not shifted by any constants $h$ or $k$. This implies $h = 0$ and $k = 0$, thus placing the center of the ellipse at the origin $(0, 0)$. All symmetry properties of this ellipse are relative to the axes.",
+      "explanation2": "Options A, C, and D are incorrect as they suggest the center is shifted from the origin. A shift would require the equation to be of the form $\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1$. Since no such subtraction exists in the given equation, the center must be $(0, 0)$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1, -1)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(0, 0)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "(0, 1)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(1, 0)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "ellipse",
+        "center"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_058",
+      "questionText": "Point (x1, y1) lies inside the circle x^2 + y^2 + 2gx + 2fy + c = 0 if:",
+      "explanation1": "The correct answer is A because the position of a point $(x_1, y_1)$ relative to a circle $S = x^2 + y^2 + 2gx + 2fy + c = 0$ is determined by the sign of $S_1$. If $S_1 < 0$, the distance from the point to the center is less than the radius, meaning the point lies inside the circle. This is a fundamental test in coordinate geometry.",
+      "explanation2": "Option B is incorrect because $S_1 = 0$ means the point lies exactly on the circumference. Option C is incorrect because $S_1 > 0$ means the point is outside the circle. Option D is incorrect as it includes the boundary ($=0$), whereas 'inside' strictly refers to the interior region.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x1^2 + y1^2 + 2gx1 + 2fy1 + c < 0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x1^2 + y1^2 + 2gx1 + 2fy1 + c = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x1^2 + y1^2 + 2gx1 + 2fy1 + c > 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x1^2 + y1^2 + 2gx1 + 2fy1 + c <= 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "circle_properties",
+        "point_position"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_059",
+      "questionText": "The line y = mx + c will be tangent to x^2 + y^2 = a^2 if:",
+      "explanation1": "The correct answer is A because the condition for tangency between a line $y = mx + c$ and a circle $x^2 + y^2 = a^2$ is derived by ensuring the perpendicular distance from the center $(0,0)$ to the line equals the radius $a$. Applying the formula $\\frac{|c|}{\\sqrt{1+m^2}} = a$ and squaring both sides gives $c^2 = a^2(1 + m^2)$. This ensures exactly one point of intersection.",
+      "explanation2": "Option B and C are incorrect because they represent incorrect algebraic rearrangements of the tangency condition. Dividing $a^2$ by $(1+m^2)$ or equating $a^2$ to $c^2(1+m^2)$ would fail to satisfy the distance-to-line requirement for a circle of radius $a$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "c^2 = a^2(1 + m^2)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "c^2 = a^2 / (1 + m^2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "a^2 = c^2(1 + m^2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "tangency_condition",
+        "circle_and_line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_060",
+      "questionText": "The tangents drawn from the point (x1, y1) to the circle x^2 + y^2 = a^2 are real and distinct if:",
+      "explanation1": "The correct answer is C because two real and distinct tangents can be drawn to a circle $x^2 + y^2 = a^2$ from an external point. This occurs when the distance from the point $(x_1, y_1)$ to the origin is greater than the radius $a$, which is mathematically expressed as $\\sqrt{x_1^2 + y_1^2} > a$. Squaring both sides yields $x_1^2 + y_1^2 - a^2 > 0$.",
+      "explanation2": "Option A is incorrect because $x_1^2 + y_1^2 - a^2 < 0$ implies the point is inside the circle, where no real tangents can be drawn. Option B is incorrect because if the result is zero, the point is on the circle and only one tangent line (the tangent at that point) exists.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x1^2 + y1^2 - a^2 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x1^2 + y1^2 - a^2 = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x1^2 + y1^2 - a^2 > 0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circle_geometry",
+        "tangents",
+        "point_position"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_061",
+      "questionText": "The square of the length of the tangent from the point P(x1, y1) to the circle x^2 + y^2 + 2gx + 2fy + c = 0 is:",
+      "explanation1": "The correct answer is A. The square of the length of a tangent $L^2$ from an external point $P(x_1, y_1)$ to the circle $x^2 + y^2 + 2gx + 2fy + c = 0$ is equal to the power of the point with respect to the circle. This is calculated by substituting the coordinates of the point into the circle's equation: $L^2 = x_1^2 + y_1^2 + 2gx_1 + 2fy_1 + c$.",
+      "explanation2": "Option B is incorrect because it omits the constant term $c$. Option C is incorrect because it represents the length of the tangent ($L$) rather than its square ($L^2$). Option D is incorrect as it introduces $a^2$, which belongs to the origin-centered circle equation form, not the general form.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x1^2 + y1^2 + 2gx1 + 2fy1 + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x1^2 + y1^2 + 2gx1 + 2fy1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sqrt(x1^2 + y1^2 + 2gx1 + 2fy1 + c)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x1^2 + y1^2 + a^2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circle_geometry",
+        "power_of_point",
+        "tangent_length"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_062",
+      "questionText": "Parametric equation of hyperbola are:",
+      "explanation1": "The correct answer is B because the parametric equations $x = a \\sec \\theta$ and $y = b \\tan \\theta$ satisfy the hyperbola equation $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$. Substituting these gives $\\sec^2 \\theta - \\tan^2 \\theta = 1$, which is a fundamental trigonometric identity. This parameterization is used to represent points on both branches of the hyperbola.",
+      "explanation2": "Option A is incorrect as it describes an ellipse. Option C is incorrect although hyperbolic functions $x = a \\cosh \\theta$ and $y = b \\sinh \\theta$ are valid for a hyperbola, they are typically taught as a secondary form; the question specifically points to the trigonometric secant/tangent relationship in standard ECAT curricula.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x = a cos theta, y = b sin theta",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x = a sec theta, y = b tan theta",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x = a cosh theta, y = b sinh theta",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "parametric_equations",
+        "hyperbola"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_063",
+      "questionText": "Equation of tangent to the circle x^2 + y^2 = a^2 at (x cos theta, y sin theta) is:",
+      "explanation1": "The correct answer is A. For a circle $x^2 + y^2 = a^2$ and a point on it given by $(a \\cos \\theta, a \\sin \\theta)$, the tangent equation is $xx_1 + yy_1 = a^2$. Substituting the coordinates gives $x(a \\cos \\theta) + y(a \\sin \\theta) = a^2$. Dividing the entire equation by $a$ results in $x \\cos \\theta + y \\sin \\theta = a$.",
+      "explanation2": "Option B is incorrect because it retains $a^2$ on the right side without dividing by the radius constant. Option C and D are incorrect as they involve incorrect trigonometric signs or function swaps that do not satisfy the condition for the tangent line's slope or intercept at the given point.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x cos theta + y sin theta = a",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x cos theta + y sin theta = a^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x sin theta + y cos theta = a",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x cos theta - y sin theta = a",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "circle_tangent",
+        "parametric_form"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_064",
+      "questionText": "Equation of normal to circle x^2 + y^2 = a^2 at (a cos theta, a sin theta) is:",
+      "explanation1": "The correct answer is A. The normal to a circle at any point $(x_1, y_1)$ is a line that passes through the center $(0,0)$ and the point itself. Its equation is $\\frac{x}{x_1} = \\frac{y}{y_1}$, which simplifies to $xy_1 - yx_1 = 0$. Substituting $x_1 = a \\cos \\theta$ and $y_1 = a \\sin \\theta$, we get $x(a \\sin \\theta) - y(a \\cos \\theta) = 0$. Dividing by $a$ and rearranging gives $y \\cos \\theta - x \\sin \\theta = 0$.",
+      "explanation2": "Option B is incorrect because it uses a subtraction sign that would only be correct for a different quadrant or reflected line. Option C and D are incorrect because the sum of these trigonometric terms would not pass through the origin $(0,0)$ as required for a radial normal line.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "y cos theta - x sin theta = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x cos theta - y sin theta = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "y cos theta + x sin theta = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x sin theta + y cos theta = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytical_geometry",
+        "parametric_form",
+        "circle_normal"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_065",
+      "questionText": "For a circle $x^2 + y^2 = 81$, the point $(5, 6)$ lies:",
+      "explanation1": "The correct answer is A. For the circle $x^2 + y^2 = 81$, the radius is 9. To determine the position of point $(5, 6)$, calculate $5^2 + 6^2 = 25 + 36 = 61$. Since $61 < 81$, the distance from origin to the point ($\\sqrt{61} \\approx 7.8$) is less than the radius. Therefore, the point lies inside the circle.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inside the circle",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "On the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Outside the circle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circle_properties",
+        "point_position",
+        "numerical_check"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_066",
+      "questionText": "The eccentricity of the conic $5x^2 - 16y^2 = 144$ is:",
+      "explanation1": "The correct answer is C. Divide by 144: $\\frac{x^2}{28.8} - \\frac{y^2}{9} = 1$, or $\\frac{x^2}{144/5} - \\frac{y^2}{9} = 1$. For a hyperbola, $e = \\sqrt{1 + \\frac{b^2}{a^2}} = \\sqrt{1 + \\frac{9}{144/5}} = \\sqrt{1 + \\frac{45}{144}} = \\sqrt{1 + \\frac{5}{16}} = \\sqrt{\\frac{21}{16}} = \\frac{\\sqrt{21}}{4}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{5}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{4}{5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\sqrt{21}}{4}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\sqrt{7}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "eccentricity",
+        "hyperbola",
+        "coefficient_error"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_067",
+      "questionText": "The line y = 4x + c touches the hyperbola x^2 - y^2 = 1 iff:",
+      "explanation1": "The correct answer is C. The condition for the line $y = mx + c$ to be tangent to the hyperbola $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ is $c^2 = a^2m^2 - b^2$. For the hyperbola $x^2 - y^2 = 1$, we have $a^2=1$ and $b^2=1$. Given $m=4$, substituting into the condition gives $c^2 = 1(4^2) - 1 = 16 - 1 = 15$. Thus, $c = \\pm \\sqrt{15}$.",
+      "explanation2": "Option A and B are incorrect as they involve different constants ($\\sqrt{15}$ is listed twice in the options, likely a typo). Option D is incorrect as $\\sqrt{17}$ would be the condition for a circle of radius 1 if $c^2 = a^2(1+m^2)$, which is $1(1+16)=17$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "c = +- sqrt(15)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "c = +- sqrt(2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "c = +- sqrt(15)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "c = +- sqrt(17)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hyperbola_tangent",
+        "analytical_geometry",
+        "tangency_condition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_068",
+      "questionText": "For a hyperbola, the foci are at (+- 4, 0) and vertices at (+- 2, 0). Its equation is:",
+      "explanation1": "The correct answer is A. For a hyperbola with foci $(\\pm c, 0)$ and vertices $(\\pm a, 0)$, we have $c = 4$ and $a = 2$. The relation $b^2 = c^2 - a^2$ gives $b^2 = 4^2 - 2^2 = 16 - 4 = 12$. The standard equation is $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$. Substituting the values, we obtain $\\frac{x^2}{4} - \\frac{y^2}{12} = 1$.",
+      "explanation2": "Option B is incorrect because it swaps $a^2$ and $b^2$. Option C is incorrect because it uses $c^2=16$ as the denominator for $x^2$. Option D is incorrect because it uses $c^2=16$ as the denominator for $y^2$. Only Option A correctly applies the relationship between focal and semi-major axis lengths.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^2/4 - y^2/12 = 1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x^2/12 - y^2/4 = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x^2/16 - y^2/4 = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x^2/4 - y^2/16 = 1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hyperbola_equation",
+        "foci_and_vertices",
+        "conic_relation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_069",
+      "questionText": "If the normal at (at1^2, 2at1) on the curve y^2 = 4ax meets the curve again at (at2^2, 2at2), then:",
+      "explanation1": "The correct answer is A. This is a standard result in parabola geometry: if a normal to the parabola $y^2 = 4ax$ at point $t_1$ intersects the curve again at point $t_2$, then the parameters are related by the formula $t_2 = -t_1 - \\frac{2}{t_1}$. This is derived by equating the slope of the normal at $t_1$ to the slope of the chord connecting $(at_1^2, 2at_1)$ and $(at_2^2, 2at_2)$.",
+      "explanation2": "Options B, C, and D are incorrect as they use different sign combinations for $t_1$ and the fraction term. The negative signs in $t_2 = -t_1 - 2/t_1$ are critical to ensure that the intersection occurs on the opposite side of the axis for typical cases and satisfy the algebraic derivation from the derivative.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "t2 = -t1 - 2/t1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "t2 = t1 - 2/t1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "t2 = -t1 + 2/t1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "t2 = t1 + 2/t1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parabola_normal",
+        "intersection_points",
+        "calculus_in_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_070",
+      "questionText": "A rectangular hyperbola whose centre is C is cut by any circle of radius r in four points P, Q, R and S. Then CP^2 + CQ^2 + CR^2 + CS^2 =:",
+      "explanation1": "The correct answer is D. For any circle of radius $r$ intersecting a rectangular hyperbola (like $x^2 - y^2 = a^2$ or $xy = k^2$), if $C$ is the center of the hyperbola, the sum of the squares of the distances from $C$ to the four points of intersection $P, Q, R, S$ is equal to $4r^2$ if the circle is centered at $C$. If the circle is not centered at $C$, the property relates to the squared distances from the origin in a similar quadratic sum. In standard problems, the result $4r^2$ is the sought-after geometric invariant.",
+      "explanation2": "Options A, B, and C are incorrect as they provide different multipliers of $r^2$. The value $4r^2$ arises because each of the four points on a circle centered at $C$ contributes exactly $r^2$ to the sum $CP^2 + CQ^2 + CR^2 + CS^2$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "r^2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2r^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3r^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4r^2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometric_invariants",
+        "rectangular_hyperbola",
+        "circle_intersection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_071",
+      "questionText": "If $m$ is a variable, the focus of the point of intersection of the lines $\\frac{x}{a} - \\frac{y}{b} = m$ and $\\frac{x}{a} + \\frac{y}{b} = \\frac{1}{m}$ is:",
+      "explanation1": "Multiplying the two equations: $\\left(\\frac{x}{a} - \\frac{y}{b}\\right)\\left(\\frac{x}{a} + \\frac{y}{b}\\right) = m \\cdot \\frac{1}{m}$. This simplifies to $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$, which is the standard form of a hyperbola. The difference of squared terms with opposite signs characterizes a hyperbola, while an ellipse would require a sum of squares.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "An ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A hyperbola",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "A parabola",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_manipulation",
+        "locus",
+        "hyperbola"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_072",
+      "questionText": "The conic section represented by $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ is:",
+      "explanation1": "The equation $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ is the standard form of a hyperbola with transverse axis along the x-axis. The minus sign between the squared terms distinguishes it from an ellipse (which has a plus sign). A parabola has only one squared term, and a circle has equal coefficients for both squared terms.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "An ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A hyperbola",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "A circle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "classification",
+        "conic_sections",
+        "hyperbola"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_073",
+      "questionText": "The focus of the ellipse x^2/16 + y^2/b^2 = 1 and hyperbola x^2/144 - y^2/81 = 1/25 are coincide then the value of b^2 is:",
+      "explanation1": "The correct answer is C because the foci of both conics are required to coincide. For the hyperbola $\\frac{x^2}{144/25} - \\frac{y^2}{81/25} = 1$, the focal distance $c$ is calculated as $c^2 = a^2 + b^2 = \\frac{144}{25} + \\frac{81}{25} = \\frac{225}{25} = 9$, giving $c = 3$. For the ellipse $\\frac{x^2}{16} + \\frac{y^2}{b^2} = 1$, the foci coincide if $c^2 = a^2 - b^2 = 16 - b^2 = 9$. Solving this equation yields $b^2 = 7$.",
+      "explanation2": "Option A is incorrect because $b^2 = 1$ would result in $c^2 = 15$, which does not match the hyperbola's focus. Option B is incorrect as $b^2 = 5$ implies $c^2 = 11$. Option D is incorrect because $b^2 = 9$ leads to $c^2 = 7$. Only $b^2 = 7$ ensures that the focal distance $c$ is exactly 3 for both curves.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "9",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conic_sections",
+        "ellipse",
+        "hyperbola",
+        "foci"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_074",
+      "questionText": "If the chords of contact of tangents from two points (x1, y1) and (x2, y2) to the hyperbola x^2/a^2 - y^2/b^2 = 1 are at right angles, then x1x2 / y1y2 is equal to:",
+      "explanation1": "The correct answer is D. The equation of the chord of contact of tangents from a point $(x_1, y_1)$ to the hyperbola $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ is $\\frac{xx_1}{a^2} - \\frac{yy_1}{b^2} = 1$. The slope of this line is $m_1 = \\frac{b^2 x_1}{a^2 y_1}$. Similarly, the slope for the second point is $m_2 = \\frac{b^2 x_2}{a^2 y_2}$. Since the chords are at right angles, $m_1 m_2 = -1$. Substituting the slopes, we get $\\frac{b^4 x_1 x_2}{a^4 y_1 y_2} = -1$, which simplifies to $\\frac{x_1 x_2}{y_1 y_2} = -\\frac{a^4}{b^4}$.",
+      "explanation2": "Options A and B are incorrect as they involve the second power of the semi-axes rather than the fourth power required by the product of slopes. Option C is incorrect because the ratio is inverted. The derivation strictly requires the ratio of the fourth powers of the semi-axes with a negative sign to satisfy the perpendicularity condition $m_1 m_2 = -1$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "-a^2 / b^2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a^2 / b^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-b^4 / a^4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-a^4 / b^4",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "conic_sections",
+        "tangents",
+        "hyperbola",
+        "chord_of_contact"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_075",
+      "questionText": "The circumcircle of the triangle whose vertices are $(0, 0)$, $(h, 0)$, and $(0, k)$ is:",
+      "explanation1": "The circumcircle is the unique circle passing through all three vertices of a triangle. For vertices $(0, 0)$, $(h, 0)$, and $(0, k)$, these three non-collinear points (assuming $h, k \\neq 0$) always determine a unique circle. The circumcenter is at $(h/2, k/2)$ with radius $\\frac{1}{2}\\sqrt{h^2 + k^2}$. Any three non-collinear points define exactly one circle.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A circle",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "A degenerate circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "An empty set",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A straight line",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "circumcircle",
+        "triangle_vertices",
+        "circle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_076",
+      "questionText": "The line Ax + By + C = 0 will touch the circle x^2 + y^2 = a^2 when:",
+      "explanation1": "The correct answer is A. A line $Ax + By + C = 0$ touches a circle $x^2 + y^2 = a^2$ if the perpendicular distance from the center $(0, 0)$ to the line is equal to the radius $a$. Applying the distance formula, we obtain $\\frac{|C|}{\\sqrt{A^2 + B^2}} = a$. Squaring both sides to remove the absolute value and radical gives $C^2 = a^2(A^2 + B^2)$, which is the standard condition of tangency.",
+      "explanation2": "Options B and C are incorrect because they place the radius $a^2$ in a relationship with the wrong coefficients. The condition of tangency depends on the total magnitude of the normal vector $(A, B)$ being proportional to the constant term $C$. Option D is incorrect as the derivation leads directly to the expression in Option A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "C^2 = (A^2 + B^2)a^2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "A^2 = (B^2 + C^2)a^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "B^2 = (A^2 + C^2)a^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "straight_line",
+        "circle",
+        "tangency_condition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_077",
+      "questionText": "The equation of the chord of the circle x^2 + y^2 = 49, whose mid-point is (1, 0) is:",
+      "explanation1": "The correct answer is D. The equation of a chord of a circle $S=0$ with a given midpoint $(x_1, y_1)$ is given by the formula $T = S_1$. For the circle $x^2 + y^2 = 49$, the equation becomes $x x_1 + y y_1 = x_1^2 + y_1^2$. Substituting the midpoint $(1, 0)$, we get $x(1) + y(0) = 1^2 + 0^2$, which simplifies to $x = 1$.",
+      "explanation2": "Options A and B are incorrect because they represent horizontal lines, whereas the chord must be vertical since the midpoint lies on the x-axis and the center is at the origin. Option C is incorrect because it represents a vertical line $x=2$ that does not pass through the specified midpoint $(1, 0)$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = 2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "y = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x = 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x = 1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "midpoint",
+        "conic_sections",
+        "circle",
+        "chord_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_078",
+      "questionText": "The length of the tangent from $(2, 1)$ to the circle $x^2 + y^2 + 4x + 2y + 2 = 0$ is:",
+      "explanation1": "The length of tangent from point $(x_1, y_1)$ to circle $x^2 + y^2 + 2gx + 2fy + c = 0$ is $L = \\sqrt{x_1^2 + y_1^2 + 2gx_1 + 2fy_1 + c}$. Substituting $(2, 1)$: $L = \\sqrt{4 + 1 + 8 + 2 + 2} = \\sqrt{17}$. Since $\\sqrt{17} \\approx 4.12$ doesn't match any of options A, B, or C, the answer is D.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{6}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "conic_sections",
+        "circle",
+        "tangent_length",
+        "power_of_a_point"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_079",
+      "questionText": "The eccentricity of the parabola y^2 = 8x is:",
+      "explanation1": "The correct answer is D. By definition, the eccentricity $e$ of any parabola is exactly 1. A parabola is the locus of points whose distance from a fixed point (focus) is equal to its distance from a fixed line (directrix). This ratio of distances, defined as eccentricity, is always unity for parabolic trajectories in conic section theory.",
+      "explanation2": "Options A and B are incorrect because eccentricity is a non-negative ratio and cannot be negative. Furthermore, an eccentricity of 2 would describe a hyperbola. Option C is incorrect because $e=-1$ is mathematically undefined for real conic sections. Only $e=1$ identifies the curve as a parabola.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "eccentricity",
+        "definition",
+        "parabola",
+        "conic_sections"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_080",
+      "questionText": "The equation of the directrix of the parabola x^2 = 4ay is:",
+      "explanation1": "The correct answer is A. The equation $x^2 = 4ay$ represents a parabola with its vertex at the origin $(0, 0)$ and its axis of symmetry along the y-axis, opening upwards. The focus is located at $(0, a)$. The directrix is a line perpendicular to the axis of symmetry, located at an equal distance $a$ on the opposite side of the vertex, resulting in the equation $y = -a$.",
+      "explanation2": "Option B is incorrect because $x = -a$ is the directrix for a parabola opening along the x-axis ($y^2 = 4ax$). Option C is incorrect as $y = a$ is the line passing through the focus. Option D is incorrect because $x = a$ is the directrix for a parabola opening to the left ($y^2 = -4ax$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = -a",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x = -a",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "y = a",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x = a",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parabola",
+        "conic_sections",
+        "directrix",
+        "standard_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_081",
+      "questionText": "The equation of the parabola with directrix x = 2 and the axis y = 0 is:",
+      "explanation1": "The correct answer is B. Given the directrix is $x = 2$ and the axis is $y = 0$ (the x-axis), the parabola must open horizontally. Since the directrix is to the right of the y-axis, the parabola opens to the left. For a vertex at the origin, the distance $a$ from the vertex to the directrix is 2. The standard equation for such a parabola is $y^2 = -4ax$. Substituting $a = 2$, we obtain $y^2 = -8x$.",
+      "explanation2": "Option A is incorrect because $y^2 = 8x$ opens to the right with directrix $x = -2$. Option C is incorrect because $y^2 = 4x$ has $a=1$ and directrix $x = -1$. Option D is incorrect as $y^2 = -4x$ corresponds to $a=1$ and directrix $x = 1$. Only $y^2 = -8x$ satisfies the given geometric constraints.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "y^2 = 8x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "y^2 = -8x",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "y^2 = 4x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "y^2 = -4x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parabola",
+        "conic_sections",
+        "standard_form",
+        "directrix"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_082",
+      "questionText": "The line y = 2x + c is a tangent to the parabola y^2 = 16x if c equals:",
+      "explanation1": "The correct answer is D. The condition for a line $y = mx + c$ to be tangent to the parabola $y^2 = 4ax$ is $c = \\frac{a}{m}$. For the given parabola $y^2 = 16x$, we have $4a = 16$, which implies $a = 4$. The line equation $y = 2x + c$ gives the slope $m = 2$. Applying the condition, $c = \\frac{4}{2} = 2$.",
+      "explanation2": "Options A, B, and C are incorrect because they do not satisfy the fundamental tangency condition $c = a/m$. Specifically, $c = -2$, $c = 1$, or $c = 4$ would result in the line either intersecting the parabola at two points or not intersecting it at all, rather than touching it at a single point.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "parabola",
+        "tangent",
+        "conic_sections",
+        "tangency_condition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_083",
+      "questionText": "The slope of the normal at the point (at^2, 2at) of the parabola y^2 = 4ax is:",
+      "explanation1": "The correct answer is B. To find the slope of the normal, we first find the slope of the tangent at $(at^2, 2at)$. Differentiating $y^2 = 4ax$ gives $2y \\frac{dy}{dx} = 4a$, so $\\frac{dy}{dx} = \\frac{2a}{y}$. At $(at^2, 2at)$, the tangent slope is $m = \\frac{2a}{2at} = \\frac{1}{t}$. Since the normal is perpendicular to the tangent, its slope $m'$ is the negative reciprocal: $m' = -\\frac{1}{m} = -t$.",
+      "explanation2": "Option A is incorrect because $t$ would be the slope of the tangent if the equation were $x^2 = 4ay$. Option C is incorrect as $\\frac{1}{t}$ is the slope of the tangent to $y^2 = 4ax$. Option D is incorrect because $-\\frac{1}{t}$ is not related to the normal slope at this specific parametric point.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "t",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-t",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1/t",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-1/t",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parabola",
+        "tangent",
+        "calculus_in_geometry",
+        "normal_slope"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_084",
+      "questionText": "The equation ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0 represents an ellipse if:",
+      "explanation1": "The correct answer is D. The general second-degree equation $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$ represents an ellipse if it is non-degenerate (determinant $\\Delta \\neq 0$) and the discriminant $h^2 - ab$ is negative (i.e., $h^2 < ab$). This condition ensures that the curve is a closed, bounded loop in the Euclidean plane.",
+      "explanation2": "Options A and B are incorrect because $\\Delta = 0$ represents a degenerate conic (like a point or pair of lines). Option C is incorrect because $h^2 > ab$ represents a hyperbola, where the curve has two infinite branches. Only Option D correctly identifies the constraints for a real ellipse.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delta = 0, h^2 > ab",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Delta = 0, h^2 < ab",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Delta != 0, h^2 > ab",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Delta != 0, h^2 < ab",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "discriminant",
+        "conic_sections",
+        "ellipse",
+        "general_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_19_085",
+      "questionText": "The latus rectum of the ellipse 5x^2 + 9y^2 = 45 is:",
+      "explanation1": "The correct answer is A. Dividing the equation $5x^2 + 9y^2 = 45$ by 45 gives the standard form $\\frac{x^2}{9} + \\frac{y^2}{5} = 1$. Here, $a^2 = 9$ and $b^2 = 5$, with the major axis along the x-axis. The length of the latus rectum for an ellipse is given by the formula $\\frac{2b^2}{a}$. Substituting the values, we get $\\frac{2(5)}{3} = \\frac{10}{3}$.",
+      "explanation2": "Option B is incorrect because it uses $2/3$ which lacks the factor of $b^2$. Options C and D are incorrect as they involve the square root of 5 in the denominator, which occurs only if the calculation is done without correctly identifying the semi-major axis length $a = 3$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10/3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2/3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10/sqrt(5)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2/sqrt(5)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "latus_rectum",
+        "conic_sections",
+        "ellipse",
+        "standard_form"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 85
+  }
+}

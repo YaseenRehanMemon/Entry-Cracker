@@ -1,0 +1,992 @@
+{
+  "name": "Differentiation",
+  "slug": "2y-ch02-differentiation",
+  "sortOrder": 11,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_2_001_2y-ch02-differentiation",
+      "questionText": "Derivative of $2x^5$ is",
+      "explanation1": "The correct answer is C because the derivative is found by applying the Power Rule, which states that $\\frac{d}{dx}(x^n) = nx^{n-1}$. For the expression $2x^5$, the constant $2$ remains a multiplier, while the power $5$ is brought down and the exponent is reduced by one. Thus, $2 \\cdot 5x^{5-1} = 10x^4$. This is a direct application of basic differentiation rules for polynomials.",
+      "explanation2": "Option A is incorrect because it treats the derivative as a constant, ignoring the variable term. Option B is incorrect as it only reduces the power to $1$, which is not consistent with the power rule for $x^5$. Option D is incorrect because it fails to reduce the exponent of the variable after multiplying by the power, retaining $x^5$ instead of $x^4$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$10x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10x^4$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$10x^5$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "polynomial_differentiation",
+        "basic_derivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_002_2y-ch02-differentiation",
+      "questionText": "Which of the following Mathematician gave the notation $dy/dx$ for the derivative?",
+      "explanation1": "The correct answer is D because the notation $\\frac{dy}{dx}$ was introduced by Gottfried Wilhelm Leibniz. He developed this notation to represent the derivative as a ratio of infinitesimals, reflecting the 'limit of a quotient' concept. Leibniz's notation is particularly favored in calculus for its clarity in expressing the variables involved and for its utility in the chain rule and integration.",
+      "explanation2": "Option A is incorrect because Isaac Newton utilized the 'dot notation' ($\\dot{y}$) to represent fluxions (derivatives) with respect to time. Option B is incorrect because Augustin-Louis Cauchy introduced the differential operator notation $D_x f$. Option C is incorrect because Joseph-Louis Lagrange is credited with the prime notation ($f'(x)$), which is common in functional analysis.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Newton",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Cauchy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lagrange",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Leibniz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "differentiation_notation",
+        "history_of_calculus",
+        "leibniz_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_003_2y-ch02-differentiation",
+      "questionText": "Ripples in shape of circles are produced when a stone is thrown in water. If the rate of change of circumference of these circles is $12\\pi$, what is the rate of change of Area of the circle when the radius is 3cm?",
+      "explanation1": "The correct answer is B because we must relate the rates of change of circumference and area. Given $\\frac{dC}{dt} = 12\\pi$ and $C = 2\\pi r$, differentiating with respect to time yields $12\\pi = 2\\pi \\frac{dr}{dt}$, which implies $\\frac{dr}{dt} = 6$. For the area $A = \\pi r^2$, the rate of change is $\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}$. Substituting $r = 3$ and $\\frac{dr}{dt} = 6$ gives $\\frac{dA}{dt} = 2\\pi(3)(6) = 36\\pi$.",
+      "explanation2": "Option A is incorrect because it likely results from a calculation error in the chain rule or substitution. Option C is incorrect as it might stem from using the diameter instead of the radius or doubling the required value. Option D is incorrect because it does not correspond to the product of the circumference and the radial rate of change at the given point.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$28\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$36\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$54\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$60\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "application_of_derivatives",
+        "circle_geometry",
+        "related_rates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_004_2y-ch02-differentiation",
+      "questionText": "What are the two numbers whose sum is 20 but their product is maximum?",
+      "explanation1": "The correct answer is A because, for a fixed sum, the product of two numbers is maximized when the numbers are equal. Let the numbers be $x$ and $20-x$. Their product $P(x) = x(20-x) = 20x - x^2$. To find the maximum, we set the first derivative $P'(x) = 20 - 2x = 0$, which yields $x = 10$. Since $P''(x) = -2 < 0$, the product is indeed a maximum when both numbers are 10.",
+      "explanation2": "Option B ($15, 5$) yields a product of $75$, which is less than $100$. Option C ($0, 20$) yields a product of $0$, representing a minimum for non-negative integers. Option D ($1, 19$) yields a product of $19$. None of these pairs satisfy the condition of maximizing the product as effectively as the equal distribution of the sum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10, 10$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$15, 5$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0, 20$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1, 19$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "application_of_derivatives",
+        "optimization",
+        "maxima_minima"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_005_2y-ch02-differentiation",
+      "questionText": "What is the derivative of $2t^3$ with respect to $3t^2$?",
+      "explanation1": "The correct answer is B because the derivative of one function $u(t)$ with respect to another $v(t)$ is given by $\\frac{du}{dv} = \\frac{du/dt}{dv/dt}$. Here, $u = 2t^3$ and $v = 3t^2$. Differentiating each with respect to $t$, we obtain $\\frac{du}{dt} = 6t^2$ and $\\frac{dv}{dt} = 6t$. Thus, the derivative $\\frac{du}{dv} = \\frac{6t^2}{6t} = t$. This follows the parametric differentiation principle.",
+      "explanation2": "Option A is incorrect because it merely returns the original function $u(t)$. Option C is incorrect because it fails to properly simplify the ratio of the derivatives, perhaps by incorrect exponent subtraction. Option D is incorrect as it represents the reciprocal of the correct derivative, which would be the derivative of $3t^2$ with respect to $2t^3$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2t^3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$t$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$t^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/t$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "parametric_differentiation",
+        "relative_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_006_2y-ch02-differentiation",
+      "questionText": "The function of the form $f(x, y) = c$, can be differentiated using which of the following methods?",
+      "explanation1": "The correct answer is B because a function defined by an equation of the form $f(x, y) = c$, where $y$ cannot be easily isolated as an explicit function of $x$, is termed an implicit function. To find its derivative, we differentiate both sides of the equation with respect to $x$ while treating $y$ as a function of $x$ (applying the chain rule to terms involving $y$). This method is known as implicit differentiation.",
+      "explanation2": "Option A is incorrect because the Chain Rule is a component used within implicit differentiation, not the overarching method for such equations. Option C is incorrect because the Product Rule is a specific rule for differentiating products of functions, not a general method for implicit equations. Option D is incorrect because Newton's method is a numerical technique for finding roots of equations, not a differentiation method.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chain Rule",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Implicit differentiation",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Product Rule",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Newton's method",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "function_types",
+        "implicit_differentiation",
+        "differentiation_methods"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_007_2y-ch02-differentiation",
+      "questionText": "Find the derivative of $3^{2x}$",
+      "explanation1": "The correct answer is A because the derivative of an exponential function of the form $a^{f(x)}$ is $a^{f(x)} \\ln(a) f'(x)$. Applying this to $3^{2x}$, where $a=3$ and $f(x)=2x$, we obtain $3^{2x} \\cdot \\ln(3) \\cdot \\frac{d}{dx}(2x)$. Since the derivative of $2x$ is $2$, the result is $2 \\cdot \\ln(3) \\cdot 3^{2x}$. This follows directly from the rules for transcendental functions.",
+      "explanation2": "Option B is incorrect because it misses the factor of $2$ resulting from the chain rule applied to the exponent $2x$. Option C is incorrect as it treats the exponent like a power rule base, which is invalid for exponential functions. Option D is incorrect because it uses $\\ln(2)$ instead of the natural log of the base, which is $3$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\ln(3) \\times 3^{2x}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\ln(3) \\times 3^{2x}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2x \\times 3^{2x}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\ln(2) \\times 3^{2x}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "transcendental_functions",
+        "exponential_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_008_2y-ch02-differentiation",
+      "questionText": "The derivate of $f(x)$ with respect to '$x$' is defined as:",
+      "explanation1": "The correct answer is A because, by definition, the derivative of a function $f(x)$ at a point represents the instantaneous rate of change of the function value with respect to the independent variable $x$. Geometrically, this corresponds to the slope of the tangent line to the graph of $f$ at that point. Mathematically, it is defined as the limit of the difference quotient as the increment in $x$ approaches zero.",
+      "explanation2": "Option B and C are incorrect because the derivative describes the general rate of change, which can be either an increase (positive derivative) or a decrease (negative derivative). Restricting the definition to only 'increase' or 'decrease' is incomplete and inaccurate as a general definition for the derivative of a function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The rate of change of $f(x)$ with respect to '$x$'",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "The increase in the relevance rate of $f(x)$ with respect to '$x$'",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The decrease in the relevance rate of $f(x)$ with respect to '$x$'",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rate_of_change",
+        "calculus_fundamentals",
+        "definition_of_derivative"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_009_2y-ch02-differentiation",
+      "questionText": "Derivative of $\\csc^{-1}(x)$ is:",
+      "explanation1": "The correct answer is A because the standard derivative formula for the inverse cosecant function is $\\frac{d}{dx}(\\csc^{-1} x) = -\\frac{1}{|x|\\sqrt{x^2 - 1}}$ for $|x| > 1$. This is derived by using the relationship $y = \\csc^{-1} x \\implies \\csc y = x$ and applying implicit differentiation along with the trigonometric identity $\\cot^2 y = \\csc^2 y - 1$. The negative sign reflects that the function is decreasing on its domain.",
+      "explanation2": "Option B is incorrect because it uses an addition sign under the radical, which is characteristic of inverse hyperbolic or other inverse trig forms like $\\sinh^{-1}x$. Option C is incorrect because it lacks the negative sign, which would represent the derivative of $\\sec^{-1}x$. Option D is incorrect as it omits the $|x|$ factor in the denominator.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\frac{1}{|x|\\sqrt{x^2 - 1}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-\\frac{1}{|x|\\sqrt{x^2 + 1}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{|x|\\sqrt{x^2 - 1}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\frac{1}{\\sqrt{x^2 - 1}}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "differentiation_formulas",
+        "reciprocal_trigonometric_derivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_010_2y-ch02-differentiation",
+      "questionText": "What is the derivative of $\\tan(\\sqrt{x})$",
+      "explanation1": "The correct answer is C because we must apply the Chain Rule to the composition of functions $\\tan(u)$ and $u = \\sqrt{x}$. The derivative of $\\tan(u)$ with respect to $u$ is $\\sec^2(u)$, and the derivative of $u = x^{1/2}$ with respect to $x$ is $\\frac{1}{2}x^{-1/2} = \\frac{1}{2\\sqrt{x}}$. Multiplying these results according to the Chain Rule yields $\\frac{d}{dx}[\\tan(\\sqrt{x})] = \\sec^2(\\sqrt{x}) \\cdot \\frac{1}{2\\sqrt{x}} = \\frac{\\sec^2(\\sqrt{x})}{2\\sqrt{x}}$.",
+      "explanation2": "Option A is incorrect because it fails to apply the chain rule to the inner function $\\sqrt{x}$. Option B is incorrect because the coefficient is $\\frac{1}{2\\sqrt{x}}$, not a constant $\\frac{1}{\\sqrt{2}}$. Option D is incorrect as it incorrectly applies the tangent function to the derivative of the inner term rather than multiplying by it.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sec^2(\\sqrt{x})$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{\\sqrt{2}}\\sec^2(\\sqrt{x})$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\sec^2(\\sqrt{x})}{2\\sqrt{x}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\sec^2(\\sqrt{x})\\tan\\left(\\frac{1}{2\\sqrt{x}}\\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "square_root_derivative",
+        "trigonometric_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_011_2y-ch02-differentiation",
+      "questionText": "Differentiate $\\ln(e)$ with respect to '$x$'",
+      "explanation1": "The correct answer is B because $\\ln(e)$ is a constant. By the properties of logarithms, $\\ln(e) = 1$. The derivative of any constant value with respect to a variable $x$ is always zero, as there is no change in the value of the function as $x$ varies. Thus, $\\frac{d}{dx}(\\ln e) = \\frac{d}{dx}(1) = 0$. This highlights the importance of simplifying expressions before differentiation.",
+      "explanation2": "Option A is incorrect because it confuses the derivative with some form of $1/e$. Option C is incorrect as it assumes the function is $\\ln(x)$, whose derivative is $1/x$. Option D is incorrect because $e$ is the base of the logarithm, not the result of the differentiation process.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/e$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1/x$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$e$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logarithmic_differentiation",
+        "constant_rule",
+        "properties_of_logarithms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_012_2y-ch02-differentiation",
+      "questionText": "For which of the following intervals is the function $y = x^2 - 6x + 5$ increasing?",
+      "explanation1": "The correct answer is C because a function is increasing where its first derivative is positive. For $y = x^2 - 6x + 5$, the derivative is $y' = 2x - 6$. Setting $y' > 0$ gives $2x - 6 > 0$, which simplifies to $2x > 6$ or $x > 3$. In this interval, the slope of the tangent line is positive, indicating that the function values are increasing as $x$ increases.",
+      "explanation2": "Option A is incorrect because it refers to the interval between the roots ($x=1$ and $x=5$), where the function is actually below the x-axis, not necessarily increasing. Option B is incorrect because while the function is increasing for $x > 5$, it starts increasing earlier at $x > 3$. Option D is incorrect as the function is decreasing for $x < 3$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1 < x < 5$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x > 5$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x > 3$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$x < 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "application_of_derivatives",
+        "increasing_decreasing_functions",
+        "first_derivative_test"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_013_2y-ch02-differentiation",
+      "questionText": "Differentiate $\\sin(2x)$ with respect to $x$.",
+      "explanation1": "Using the Chain Rule, the derivative of $\\sin(u)$ is $\\cos(u) \\cdot \\frac{du}{dx}$. Here $u = 2x$, so $\\frac{du}{dx} = 2$. Therefore, $\\frac{d}{dx}[\\sin(2x)] = 2\\cos(2x)$. Option C ($2\\cos^2 x$) is equivalent to $1 + \\cos(2x)$, which is incorrect.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\cos(2x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2\\sin(2x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2\\cos^2 x$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\cos(2x)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "chain_rule",
+        "trigonometric_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_014_2y-ch02-differentiation",
+      "questionText": "Which of the following Mathematician gave the notation $D\\,f(x)$ for the derivative?",
+      "explanation1": "The correct answer is B because the operator notation $D f(x)$ or $D_x y$ for the derivative was introduced by the French mathematician Augustin-Louis Cauchy. This notation treats differentiation as a linear operator acting on a function space. It is particularly useful in differential equations and functional analysis where the operation of differentiation is separated from the function itself.",
+      "explanation2": "Option A is incorrect because Newton used dots. Option C is incorrect because Lagrange used primes ($f'$). Option D is incorrect because Leonhard Euler, while contributing greatly to notation, is not primarily associated with the introduction of the $D$ operator for derivatives in this specific context, although he used similar functional notations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Newton",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Cauchy",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Lagrange",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Euler",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differentiation_notation",
+        "history_of_calculus",
+        "cauchy_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_015_2y-ch02-differentiation",
+      "questionText": "$\\frac{d(0)}{dx} =$",
+      "explanation1": "The correct answer is B because $0$ is a constant value. The derivative $\\frac{d}{dx}(c)$ for any constant $c$ is zero, as the value of the constant does not change regardless of the change in $x$. Since $0$ is the additive identity and a constant, its rate of change is zero. This is a fundamental property of the differentiation operator.",
+      "explanation2": "Option A is incorrect because 'constant' is the nature of the function being differentiated, not the value of the derivative itself (which is specifically zero). Option C is incorrect as an infinite derivative would imply a vertical tangent, which is not applicable to a horizontal line like $y=0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Constant",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Infinite",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "basic_derivatives",
+        "constant_rule",
+        "zero_derivative"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_016_2y-ch02-differentiation",
+      "questionText": "Derivative of $\\sin(x)$ is",
+      "explanation1": "The correct answer is B because, by the standard rules of trigonometric differentiation, the derivative of the sine function is the cosine function. That is, $\\frac{d}{dx}(\\sin x) = \\cos x$. This can be proven using the limit definition of the derivative and the addition formula for sine: $\\lim_{h \\to 0} \\frac{\\sin(x+h) - \\sin x}{h} = \\cos x$.",
+      "explanation2": "Option A is incorrect because $-\\cos x$ is the derivative of $-\\sin x$ or the integral of $\\sin x$. Option C and D are incorrect because they involve reciprocal trigonometric functions (cosecant), which do not appear in the basic derivative of the primary sine function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\cos(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\cos(x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\csc(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\csc(x)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "basic_derivatives",
+        "trigonometric_differentiation",
+        "sine_derivative"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_017_2y-ch02-differentiation",
+      "questionText": "If $x = 3t$ and $y = at$, find $\\frac{dy}{dx}$",
+      "explanation1": "The correct answer is B because for parametric equations $x = f(t)$ and $y = g(t)$, the derivative is $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$. Differentiating $x = 3t$ gives $\\frac{dx}{dt} = 3$. Differentiating $y = at$ gives $\\frac{dy}{dt} = a$. Therefore, $\\frac{dy}{dx} = \\frac{a}{3}$. This reflects the ratio of the rates at which $y$ and $x$ change with respect to the parameter $t$.",
+      "explanation2": "Option A is incorrect because it multiplies the rates instead of dividing them. Option C is incorrect as it represents $\\frac{dx}{dy}$, the reciprocal of the required derivative. Option D is incorrect because differentiation is a multiplicative process for linear terms, not an additive one.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3a$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$a/3$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3/a$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$a + 3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "parametric_differentiation",
+        "linear_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_018_2y-ch02-differentiation",
+      "questionText": "Find the derivative of the following expression: $e^{x^{-2}}$",
+      "explanation1": "To find the derivative of $e^{u}$ where $u = x^{-2}$, we apply the Chain Rule: $\\frac{d}{dx}(e^u) = e^u \\cdot \\frac{du}{dx}$. The derivative of $u = x^{-2}$ is $\\frac{du}{dx} = -2x^{-3}$. Thus, the full derivative is $e^{x^{-2}} \\cdot (-2x^{-3}) = -2x^{-3} e^{x^{-2}}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-2x^{-3} e^{x^{-2}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-\\frac{1}{2}e^{x^{-1}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-2x^{-2} e^{x^{-2}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$e^{x^{-2}}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "chain_rule",
+        "exponential_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_019_2y-ch02-differentiation",
+      "questionText": "Compute the following derivative: $\\frac{d}{dx}(e^e)$",
+      "explanation1": "The correct answer is D because $e^e$ is a constant. Both $e$ (Euler's number) and $e$ raised to the power of $e$ are fixed numerical values ($\\approx 15.15$). The derivative of any constant with respect to any variable $x$ is identically zero, as there is no functional dependence on $x$. Thus, $\\frac{d}{dx}(e^e) = 0$.",
+      "explanation2": "Option A is incorrect because it assumes the function behaves like $e^x$, which it does not since the exponent is a constant. Option B is incorrect as it confuses the derivative with the value of $\\ln e$. Option C is incorrect because there is no $x$ variable in the original expression to justify its appearance in the derivative.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$e^e$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$e^x$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "basic_derivatives",
+        "constant_rule",
+        "transcendental_constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_020_2y-ch02-differentiation",
+      "questionText": "Find derivative of $\\left(\\frac{1}{x}\\right)^x$",
+      "explanation1": "The correct answer is A. To differentiate $y = (1/x)^x$, we use logarithmic differentiation. Taking the natural log gives $\\ln y = x \\ln(1/x) = x \\ln(x^{-1}) = -x \\ln x$. Differentiating both sides with respect to $x$ yields $\\frac{1}{y} y' = -[1 \\cdot \\ln x + x \\cdot (1/x)] = -(\\ln x + 1)$. Multiplying by $y$ gives $y' = -(1/x)^x (\\ln x + 1)$, which is equivalent to $(1/x)^x (-\\ln x - 1)$.",
+      "explanation2": "Option B is incorrect because it suggests a rational form that does not arise from the logarithmic differentiation of a power function. Option C is incorrect as it misses the constant $-1$ term inside the bracket, which comes from the product rule application to $x \\cdot (1/x)$. Option D is incorrect because it omits the original function $y$, which is a required factor in the final derivative.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\left(\\frac{1}{x}\\right)^x(-\\ln(x) - 1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{x}{-\\ln(x) - 1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-\\left(\\frac{1}{x}\\right)^x(\\ln x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\ln(x) - 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "logarithmic_differentiation",
+        "variable_exponent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_021_2y-ch02-differentiation",
+      "questionText": "Find the derivate of $\\sqrt{\\tan^{-1}(x)}$",
+      "explanation1": "The correct answer is B. Applying the Chain Rule to $y = [\\tan^{-1}(x)]^{1/2}$, we first differentiate the outer square root function to get $\\frac{1}{2}[\\tan^{-1}(x)]^{-1/2}$. Then, we multiply by the derivative of the inner function, $\\tan^{-1}(x)$, which is $\\frac{1}{1+x^2}$. Combining these, we obtain $y' = \\frac{1}{2\\sqrt{\\tan^{-1}(x)}} \\cdot \\frac{1}{1+x^2} = \\frac{1}{2(1+x^2)\\sqrt{\\tan^{-1}(x)}}$.",
+      "explanation2": "Option A is incorrect because it fails to multiply by the derivative of the inner inverse tangent function. Option C is incorrect because it only provides the derivative of $\\tan^{-1}(x)$, ignoring the square root operation. Option D is incorrect as it places the $1+x^2$ term in the numerator, which is the reciprocal of the correct placement.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{2\\sqrt{\\tan^{-1}(x)}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{2(1+x^2)\\sqrt{\\tan^{-1}(x)}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{2(1+x^2)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1+x^2}{2\\sqrt{\\tan^{-1}(x)}}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "chain_rule",
+        "square_root_derivative"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_022",
+      "questionText": "Evaluate the following derivative: $\\frac{d^4}{dx^4}(e^{-5})$",
+      "explanation1": "The correct answer is C because $e^{-5}$ is a constant. The derivative of any constant, regardless of the order of differentiation, is zero. Specifically, the first derivative is $\\frac{d}{dx}(e^{-5}) = 0$, and all subsequent higher-order derivatives of zero will also be zero. Therefore, the fourth derivative $\\frac{d^4}{dx^4}(e^{-5}) = 0$.",
+      "explanation2": "Option A is incorrect because it assumes the derivative of an exponential constant is the constant itself. Option B is incorrect as there is no mathematical basis for the exponent to change to $-1$. Option D is incorrect because it treats the exponent as a variable power that is being reduced, which is only applicable to polynomial terms like $x^n$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$e^{-5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$e^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-120e^{-5}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "constant_rule",
+        "zero_derivative",
+        "higher_order_derivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_023",
+      "questionText": "If $y = \\csc^{3/2} x$, find $y'$",
+      "explanation1": "The correct answer is D. To find the derivative of $y = \\csc^{3/2} x$, we apply the Chain Rule. Differentiating the power gives $\\frac{3}{2} \\csc^{1/2} x$. Then, we multiply by the derivative of the base function $\\csc x$, which is $-\\csc x \\cot x$. Thus, $y' = \\frac{3}{2} \\sqrt{\\csc x} \\cdot (-\\csc x \\cot x) = -\\frac{3}{2} \\csc x \\cot x \\sqrt{\\csc x}$. This combines the power rule and trigonometric differentiation.",
+      "explanation2": "Option A is incorrect because it uses a power of $2$ for cosecant and lacks the cotangent term. Option B is incorrect as it introduces a subtraction term $(\\csc x - \\cot x)$ which does not arise from the product of the derivatives. Option C is incorrect because it incorrectly uses secant and cotangent functions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\frac{3}{2}\\csc^2(x)\\sqrt{\\csc(x)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\csc^{3/2}(x)(\\csc x - \\cot x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-\\frac{1}{2}\\sec^2(x)\\sqrt{\\cot(x)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\frac{3}{2}\\csc(x)\\cot(x)\\sqrt{\\csc(x)}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "trigonometric_differentiation",
+        "fractional_powers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_024",
+      "questionText": "Find $\\frac{dy}{dx}$ if $y = \\ln e^{3x}$",
+      "explanation1": "The correct answer is C because the expression can be simplified using logarithmic properties before differentiation. Since $\\ln(e^u) = u$, the function $y = \\ln e^{3x}$ simplifies directly to $y = 3x$. Differentiating $3x$ with respect to $x$ yields $y' = 3$. Simplifying transcendental expressions first often avoids the unnecessary complexity of the chain rule.",
+      "explanation2": "Option A is incorrect because it represents the original exponential part without the logarithm or differentiation. Option B is incorrect as it is the simplified version of the function itself, not its derivative. Option D is incorrect because it follows from an incorrect application of the chain rule without simplifying first.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$e^{3x}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{3}{e^{3x}}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "exponential_differentiation",
+        "logarithmic_properties",
+        "simplification_before_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_025",
+      "questionText": "Find derivative w.r.t $x$ of: $\\frac{1 + \\frac{1}{x}}{1 - \\frac{1}{x}}$",
+      "explanation1": "The correct answer is A. First, simplify the complex fraction by multiplying the numerator and denominator by $x$: $y = \\frac{1 + 1/x}{1 - 1/x} = \\frac{x + 1}{x - 1}$. Now, apply the Quotient Rule: $y' = \\frac{(x-1)(1) - (x+1)(1)}{(x-1)^2} = \\frac{x - 1 - x - 1}{(x-1)^2} = \\frac{-2}{(x-1)^2}$. This demonstrates how algebraic simplification facilitates the differentiation process.",
+      "explanation2": "Option B is incorrect because it results from differentiating the numerator and denominator separately, which violates the Quotient Rule. Option C is incorrect as it represents the square of the original function's reciprocal form rather than its derivative. Option D is incorrect because a valid derivative exists and matches option A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\frac{2}{(x-1)^2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1 - \\frac{1}{x^2}}{\\left(1 - \\frac{1}{x}\\right)^2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{(1+x)^2}{(1-x)^2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rational_functions",
+        "simplification_before_differentiation",
+        "quotient_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_026",
+      "questionText": "Minimum value of $\\sin x + \\cos x$ over the interval $[0, 2\\pi]$ is:",
+      "explanation1": "The correct answer is B. To find the minimum of $f(x) = \\sin x + \\cos x$, we solve $f'(x) = \\cos x - \\sin x = 0$, which gives $\\tan x = 1$. In the interval $[0, 2\\pi]$, this occurs at $x = \\pi/4$ and $x = 5\\pi/4$. Evaluating the function: $f(\\pi/4) = \\sqrt{2}$ (maximum) and $f(5\\pi/4) = -\\frac{1}{\\sqrt{2}} - \\frac{1}{\\sqrt{2}} = -\\sqrt{2}$. Since $-\\sqrt{2}$ is lower than the values at the endpoints ($f(0)=1, f(2\\pi)=1$), it is the absolute minimum.",
+      "explanation2": "Option A is incorrect as $\\sqrt{2}$ is the maximum value of the function. Option C is incorrect because the function never reaches zero at its extrema. Option D is incorrect because $-1/\\sqrt{2}$ is only the value of one of the components ($\\sin x$ or $\\cos x$) at certain points, not the combined minimum value.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sqrt{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-\\sqrt{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-1/\\sqrt{2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "application_of_derivatives",
+        "maxima_minima"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_027",
+      "questionText": "$\\frac{d}{dx}(\\log_3 x) =$",
+      "explanation1": "The correct answer is B because the derivative of a logarithm with base $a$ is given by $\\frac{d}{dx}(\\log_a x) = \\frac{1}{x \\ln a}$. For base $3$, we apply the change of base formula to convert the expression to natural logarithms: $\\log_3 x = \\frac{\\ln x}{\\ln 3}$. Differentiating this with respect to $x$ gives $\\frac{1}{\\ln 3} \\cdot \\frac{d}{dx}(\\ln x) = \\frac{1}{\\ln 3} \\cdot \\frac{1}{x} = \\frac{1}{x \\ln 3}$.",
+      "explanation2": "Option A is incorrect because it is the derivative of the natural logarithm ($\\ln x$), which has base $e$. Option C is incorrect because it uses the common logarithm ($\\log 3$, base 10) in the denominator instead of the natural logarithm. Option D is incorrect because it omits the $x$ variable from the denominator.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{x}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{x\\ln(3)}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{x\\log 3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{\\log 3}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transcendental_functions",
+        "logarithmic_differentiation",
+        "change_of_base"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_028",
+      "questionText": "What is the order of the differential equation: $\\frac{d^3y}{dx^3} + \\left(\\frac{xd^2y}{dx^2}\\right)^2 + \\frac{dy}{dx} - x = 4$",
+      "explanation1": "The correct answer is C because the order of a differential equation is defined as the order of the highest derivative present in the equation. In the given expression, the derivatives are of the third order ($\\frac{d^3y}{dx^3}$), second order ($\\frac{d^2y}{dx^2}$), and first order ($\\frac{dy}{dx}$). Since the highest derivative is the third order, the order of the differential equation is 3.",
+      "explanation2": "Option A is incorrect because it likely confuses order with some other parameter or sums the exponents. Option B is incorrect as there is no fourth-order derivative in the equation. Option D is incorrect because, although a second-order derivative exists, it is not the highest order present in the expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "calculus_terminology",
+        "order_and_degree"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 28
+  }
+}

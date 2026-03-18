@@ -1,0 +1,752 @@
+{
+  "name": "Electromagnetic Induction",
+  "slug": "2y-ch15-electromagnetic-induction",
+  "sortOrder": 15,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_2_001_2y-ch15-electromagnetic-induction",
+      "questionText": "Transformer cannot step up",
+      "explanation1": "Transformers operate on the principle of mutual induction, which requires a varying magnetic flux $\\Phi_B$ to induce an electromotive force (emf) in the secondary coil according to Faraday's law: $\\varepsilon = -N \\frac{d\\Phi_B}{dt}$. Since direct current (DC) produces a constant magnetic field, the rate of change of flux is zero ($\\frac{d\\Phi_B}{dt} = 0$), and no voltage is induced in the secondary winding. Consequently, a transformer cannot step up or down DC voltage.",
+      "explanation2": "Option B is incorrect because AC voltage naturally provides a time-varying magnetic flux, which is the fundamental requirement for transformer operation. Option D is incorrect as it includes AC, which a transformer can certainly step up. Option C is a placeholder that does not apply since the inability to transform DC is a well-established physical limitation of stationary induction devices.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "DC voltage",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "AC voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "None of these",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mutual_induction",
+        "dc_vs_ac",
+        "transformer_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_002_2y-ch15-electromagnetic-induction",
+      "questionText": "Which of the following is NOT a primary application of electromagnetic induction?",
+      "explanation1": "Generators, induction cookers, and transformers are fundamental applications of Faraday's Law of Induction. While traditional telephone receivers contain an electromagnet to move a diaphragm, their primary operation is based on the motor effect (force on a current-carrying wire in a magnetic field) rather than electromagnetic induction (generation of EMF from a changing magnetic flux).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric Generator",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Induction Cooker",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Transformer",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Telephone Receiver",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "communication_systems",
+        "transformers",
+        "applications_of_emi"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_003_2y-ch15-electromagnetic-induction",
+      "questionText": "A.C generator can be converted into D.C generator by",
+      "explanation1": "The correct answer is B because split rings, also known as a commutator, act as a mechanical rectifier. In an AC generator, slip rings maintain a continuous connection with the same ends of the coil, resulting in an alternating output. By replacing them with split rings, the connection to the external circuit is reversed every half cycle at the exact moment the induced emf in the coil reverses, ensuring that the current in the external circuit flows in only one direction, thus producing DC.",
+      "explanation2": "Option A is incorrect because slip rings are specifically used in AC generators to allow the alternating current to pass to the external circuit without rectification. Option C is a distractor and has no function in electrical machines. Option D is incorrect because the conversion from AC to DC output is a standard engineering modification achieved by changing the ring configuration.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Slip rings",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Split rings",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Stopper",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be converted",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dc_generator",
+        "commutator",
+        "ac_vs_dc_conversion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_004_2y-ch15-electromagnetic-induction",
+      "questionText": "A coil is placed near a magnet. Emf will be induced in it when",
+      "explanation1": "According to Faraday's law of electromagnetic induction, an emf is induced in a coil whenever there is a change in the magnetic flux $\\Phi_B = \\vec{B} \\cdot \\vec{A} = BA\\cos\\theta$ passing through it. Changing the area ($A$) as in option A, rotating the coil to change the angle ($\\theta$) as in option B, or moving the magnet to change the magnetic field strength ($B$) as in option C, all result in a non-zero rate of change of flux ($\\frac{d\\Phi_B}{dt}$), thereby inducing an emf.",
+      "explanation2": "Options A, B, and C are all individually valid methods of inducing an emf because each alters a distinct variable in the flux equation. Since any variation in flux leads to induction regardless of which parameter is modified, selecting any single one would be incomplete. Therefore, 'All of these' is the only comprehensive answer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Area of coil is changed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Coil is rotated",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Magnet which was placed at a distance is moved closer to it",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "faradays_law",
+        "electromagnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_005_2y-ch15-electromagnetic-induction",
+      "questionText": "Torsion balance is used to measure:",
+      "explanation1": "The correct answer is E because a torsion balance is a highly sensitive instrument designed to measure very weak forces by observing the twisting of a fine wire. Historically, it was used by Coulomb to measure electric and magnetic forces (leading to Coulomb's Law) and by Cavendish to measure the gravitational force between lead spheres, which allowed for the determination of the universal gravitational constant $G$. It can also be calibrated to determine the torsion constant (analogous to a spring constant) of the wire.",
+      "explanation2": "Options A, B, C, and D are all specific and famous applications of the torsion balance in physics history. Because the device is versatile and can measure any force that produces a measurable torque on the fiber, restricting the answer to only one of these options would ignore its broader utility in experimental physics.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spring constant",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electric force",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Magnetic force",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Gravitational constant",
+          "isCorrect": false
+        },
+        {
+          "key": "E",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coulombs_law",
+        "torsion_balance",
+        "cavendish_experiment"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_006_2y-ch15-electromagnetic-induction",
+      "questionText": "Which of the following statement is true?\ni) Toroid is a solenoid bent into circular path\nii) Solenoid is a toroid in open",
+      "explanation1": "The correct answer is A because a toroid is structurally defined as a long solenoid that has been bent into a closed circular shape to form a doughnut-like structure (an anchor ring). This configuration ensures that the magnetic field is contained entirely within the core of the toroid, with zero field outside. This definition is standard in electromagnetic theory.",
+      "explanation2": "Statement (ii) is technically imprecise and not a standard definition. While a solenoid can be conceptually viewed as a toroid with an infinite radius, physicists do not define a solenoid as an 'open toroid'. Option C is incorrect because statement (ii) lacks formal rigor, and option D is incorrect because statement (i) is a standard description found in textbooks.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "i is true",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ii is true",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "solenoid",
+        "toroid"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_007_2y-ch15-electromagnetic-induction",
+      "questionText": "Induced emf depends upon:",
+      "explanation1": "For a conductor of length $L$ moving with velocity $v$ in a uniform magnetic field $B$, the motional emf induced is given by the expression $\\varepsilon = vBL\\sin\\theta$. This relationship demonstrates that the magnitude of the induced emf is directly proportional to the speed of the conductor, the strength of the magnetic field, and the length of the conductor moving through that field.",
+      "explanation2": "Options A, B, and C represent the individual physical variables that constitute the motional emf equation. Since the induced voltage is a product of these quantities, it is dependent on all of them simultaneously. Choosing only one variable would be an incomplete description of the dependencies involved in the induction process.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$v$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$B$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$L$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "magnetic_field",
+        "faradays_law",
+        "motional_emf"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_008_2y-ch15-electromagnetic-induction",
+      "questionText": "If the current flow increases to 100 times, the energy stored in the inductor will increase to:",
+      "explanation1": "The energy $U_L$ stored in the magnetic field of an inductor is given by the formula $U_L = \\frac{1}{2}LI^2$. This relationship indicates that the stored energy is proportional to the square of the current ($U_L \\propto I^2$). If the current $I$ increases by a factor of 100, the energy will increase by a factor of $100^2$, which equals 10,000.",
+      "explanation2": "Option A is incorrect because it assumes a linear relationship between energy and current, ignoring the quadratic dependency. Option B is incorrect as it implies a cubic relationship ($I^3$). Option D is incorrect because energy in an inductor is fundamentally dependent on the square of the current flowing through its windings.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "100 times",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1,000 times",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10,000 times",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Remains same",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inductance",
+        "magnetic_energy",
+        "energy_in_inductor"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_009_2y-ch15-electromagnetic-induction",
+      "questionText": "A changing electric field produces",
+      "explanation1": "The correct answer is C according to the Maxwell-Ampere law, which states that a time-varying electric field acts as a source of a magnetic field. This is known as displacement current. Mathematically, $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0(I + \\varepsilon_0 \\frac{d\\Phi_E}{dt})$. Thus, a changing electric flux $\\Phi_E$ generates a changing magnetic field in the surrounding space, forming the basis for electromagnetic wave propagation.",
+      "explanation2": "Option A is incorrect because a changing electric field is the field itself, not an emf; emf is the line integral of an electric field. Option B is incorrect because while a changing electric field induces a 'displacement current', it does not produce a conduction current unless a physical conductor is present. Option D is incorrect given the fundamental symmetric principles of Maxwell's equations.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "emf",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Changing magnetic field",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_waves",
+        "maxwells_equations",
+        "displacement_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_010_2y-ch15-electromagnetic-induction",
+      "questionText": "What will be the energy stored in an inductor of $2$ H if a current of $10$ A passes through it?",
+      "explanation1": "The energy $U$ stored in an inductor is given by the formula $U = \\frac{1}{2} L I^2$. Substituting $L = 2$ H and $I = 10$ A: $U = \\frac{1}{2} \\times 2 \\times (10)^2 = 100$ J.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "100 J",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "200 J",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "50 J",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_energy",
+        "energy_in_inductor",
+        "inductance_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_011_2y-ch15-electromagnetic-induction",
+      "questionText": "If Ns/Np is the turn ratio, then for step up transformer",
+      "explanation1": "The correct answer is A because a step-up transformer is designed to increase the secondary voltage relative to the primary voltage ($V_s > V_p$). According to the transformer equation $\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$, the output voltage is directly proportional to the number of turns in the secondary coil. Therefore, to achieve a higher output voltage, the number of secondary turns $N_s$ must exceed the number of primary turns $N_p$.",
+      "explanation2": "Option B describes an isolation transformer where the voltage remains unchanged ($N_s = N_p$). Option C describes a step-down transformer where the secondary voltage is lower than the primary voltage ($N_s < N_p$). Option D is incorrect because the relationship between turns and voltage is the fundamental governing principle of transformer design.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ns > Np",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Ns = Np",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ns < Np",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "step_up_transformer",
+        "turn_ratio",
+        "transformer_ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_012_2y-ch15-electromagnetic-induction",
+      "questionText": "Resistance opposes current, inductor opposes",
+      "explanation1": "The correct answer is B because an inductor exhibits a property known as self-inductance. According to Lenz's law and Faraday's law, when the current through an inductor changes, a back-emf is induced ($\\varepsilon = -L \\frac{dI}{dt}$) that opposes the change in magnetic flux. This effectively means the inductor resists any variation in the current, whether it is increasing or decreasing, to maintain the existing state of flux.",
+      "explanation2": "Option A is incorrect because resistance is the property that opposes the magnitude of the current flow itself. Option C is incorrect because the inductor does not oppose the emf of the battery directly; it opposes the *rate of change* of current produced by that emf. Option D is incorrect as the primary physical characteristic of inductance is the inertia-like opposition to change, not a general opposition to all electrical quantities.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Change in current",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "emf of a battery",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "back_emf",
+        "lenzs_law",
+        "self_inductance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_013_2y-ch15-electromagnetic-induction",
+      "questionText": "The direction of induced emf is given by which of the following law?",
+      "explanation1": "The correct answer is B because Lenz's law specifically addresses the polarity and direction of the induced emf. It states that the direction of the induced current is such that it creates a magnetic field that opposes the change in magnetic flux that produced it. This principle of conservation of energy is represented by the negative sign in Faraday's law: $\\varepsilon = -N \\frac{d\\Phi_B}{dt}$.",
+      "explanation2": "Option A is incorrect because Faraday's law primarily quantifies the magnitude of the induced emf ($|\\varepsilon| = N \\frac{d\\Phi_B}{dt}$). Option C is incorrect because Ampere's law relates magnetic fields to the currents that produce them, which is a static or quasi-static relationship unrelated to the direction of induction. Option D is incorrect as Lenz's law is the definitive rule for direction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Faraday law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Lenz law",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Ampere law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "lenzs_law",
+        "induced_emf_direction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_014_2y-ch15-electromagnetic-induction",
+      "questionText": "Which electrical quantity cannot be changed by a transformer?",
+      "explanation1": "In an ideal transformer, the law of conservation of energy dictates that the power input to the primary coil must equal the power output from the secondary coil ($P_p = P_s$). While a transformer can change voltage and current levels, the total power ($P = VI$) remains constant. In real-world applications, power actually decreases slightly due to efficiency losses, but a transformer cannot 'transform' power to a different intentional level like it does with voltage.",
+      "explanation2": "Options A and B are incorrect because the fundamental purpose of a transformer is to change voltage and current. Option D is incorrect because inductance is a physical property of the coils. While the transformer doesn't 'change' the inductance of the individual coils during operation, power is the primary quantity that remains invariant (ideally) in the power transfer context.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Power",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Inductance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "transformer_efficiency",
+        "electrical_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_015_2y-ch15-electromagnetic-induction",
+      "questionText": "When a conductor moves in magnetic field the induced emf is",
+      "explanation1": "The correct answer is A because the emf induced in a conductor due to its motion through a magnetic field is formally termed 'motional emf'. This phenomenon is explained by the Lorentz force acting on the free electrons within the conductor ($\\vec{F} = q(\\vec{v} \\times \\vec{B})$), which drives them toward one end, creating a potential difference. The magnitude is given by $\\varepsilon = vBL\\sin\\theta$.",
+      "explanation2": "Option B is incorrect because rotational emf is a specific case of motional emf applicable to rotating bodies. Option C is a non-standard term in electromagnetism. Option D is incorrect because 'motional emf' is the precise and generally accepted classification for the induction resulting from the translational motion of a conductor in a field.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Motional",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Rotational",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Transferal",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "lorentz_force",
+        "motional_emf",
+        "conductor_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_016_2y-ch15-electromagnetic-induction",
+      "questionText": "The potential difference in electric charge between two points in a circuit is commonly known as:",
+      "explanation1": "Voltage is the common name for electric potential difference, representing the work done per unit charge. While 'Emf' describes the potential difference generated by a source, 'Voltage' is the general term for the difference between any two points. Option B and C refer to charge storage capacity and field strength respectively.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Emf",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Capacitance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Intensity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Voltage",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "voltage",
+        "electric_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_017_2y-ch15-electromagnetic-induction",
+      "questionText": "When carrying electricity on long distances. Step up transformer are used to:",
+      "explanation1": "The correct answer is B because power loss in transmission lines is primarily due to Joule heating, calculated as $P_{loss} = I^2R$. To minimize this loss over long distances, the current $I$ must be minimized. A step-up transformer increases the voltage $V$, which, for a given power level ($P = VI$), requires a proportional decrease in current $I$, thereby significantly reducing energy dissipation in the wires.",
+      "explanation2": "Option A is incorrect because it violates the principle of conservation of energy; increasing both voltage and current would imply an increase in power. Option C is incorrect because increasing the current would lead to extreme heat losses. Option D is incorrect as high-voltage, low-current transmission is the fundamental engineering standard for all modern electrical grids.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase both voltage and current",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Increase voltage reduce current",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Increase current reduce voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "step_up_transformer",
+        "joule_heating",
+        "power_transmission"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_018_2y-ch15-electromagnetic-induction",
+      "questionText": "A D.C generator is converted in A.C generator by",
+      "explanation1": "The correct answer is B. A DC generator uses split rings (a commutator) to rectify the naturally alternating induced emf into a unidirectional current. To convert this device into an AC generator, the split rings must be replaced with slip rings. Slip rings provide a continuous electrical connection that does not reverse, allowing the alternating emf produced in the rotating coil to be delivered directly to the external circuit as AC.",
+      "explanation2": "Option A and D are incorrect as the number of rings is not the critical factor for AC/DC conversion. Option C describes the reverse process: converting an AC generator into a DC generator by replacing slip rings with a commutator (split rings) to ensure the output current is rectified.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increasing the rings",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Replacing split rings by slip rings",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Replacing slip rings by split rings",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Decreasing the rings",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ac_generator",
+        "slip_rings",
+        "generator_conversion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_019_2y-ch15-electromagnetic-induction",
+      "questionText": "Electric Generators work on the principle of:",
+      "explanation1": "The correct answer is D. Electric generators operate on the principle of electromagnetic induction, specifically Faraday's Law. By rotating a coil in a magnetic field, the magnetic flux $\\Phi_B$ through the coil changes over time. This change in flux induces an electromotive force (emf) $\\varepsilon = -N \\frac{d\\Phi_B}{dt}$, which drives an electric current in a closed circuit, converting mechanical energy into electrical energy.",
+      "explanation2": "Option A relates to static electric forces. Option B relates to gravitational attraction. Option C relates magnetic fields to the currents that generate them. While Ampere's law is a fundamental part of electromagnetism, the specific principle governing the generation of electricity from motion is electromagnetic induction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Coulomb's law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Newton's law of gravitation",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ampere's law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electromagnetic Induction",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "electromagnetic_induction",
+        "electric_generator"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_020_2y-ch15-electromagnetic-induction",
+      "questionText": "Unit of induced emf is",
+      "explanation1": "The correct answer is A. Electromotive force (emf) is defined as the work done or energy supplied per unit charge. Since it represents a potential difference between the terminals of a source, its SI unit is the Volt ($V$), where $1\\text{ V} = 1\\text{ Joule per Coulomb}$. It is not a mechanical force, despite the name, and thus shares the same unit as voltage.",
+      "explanation2": "Option B is the unit for electric current. Option C is the unit for mechanical force. Option D is the unit for energy or work. Although emf is related to work, it is specifically work per unit charge, which is measured in Volts rather than Joules.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Volts",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Ampere",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Newton",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Joule",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electric_potential",
+        "emf_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_021_2y-ch15-electromagnetic-induction",
+      "questionText": "Which of the following statements is True about the A.C and D.C Generators?",
+      "explanation1": "The correct answer is A because the type of ring used in a generator determines the waveform of the output current. Slip rings maintain the alternating nature of the induced emf, making them standard for AC generators. In contrast, split rings (commutators) act as mechanical rectifiers that reverse the connection to the external circuit every half-cycle, resulting in a unidirectional DC output.",
+      "explanation2": "Option B is the exact inverse of the correct configuration. Options C and D are incorrect because the choice between slip rings and split rings is a fundamental design requirement based on whether the desired output is alternating current (AC) or direct current (DC).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Slip Rings for A.C and Split rings for D.C",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Split rings for A.C and Slip Rings for D.C",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Either Slip rings for A.C or Split rings for D.C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Either Split rings for A.C or Slip rings for D.C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "commutator",
+        "slip_rings",
+        "ac_vs_dc_generator"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 21
+  }
+}

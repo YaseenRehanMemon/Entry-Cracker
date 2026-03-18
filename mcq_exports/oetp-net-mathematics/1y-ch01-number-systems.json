@@ -1,0 +1,818 @@
+{
+  "name": "Number Systems",
+  "slug": "1y-ch01-number-systems",
+  "sortOrder": 1,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_1_007",
+      "questionText": "Additive inverse of $2 + \\sqrt{3}i$ is:",
+      "explanation1": "The additive inverse of a complex number $z = a + bi$ is defined as $-z = -a - bi$. For the given number $z = 2 + \\sqrt{3}i$, we negate both the real part, $2 \\to -2$, and the imaginary part, $\\sqrt{3} \\to -\\sqrt{3}$. Thus, the additive inverse is $-2 - \\sqrt{3}i$.",
+      "explanation2": "Option A is incorrect because it is the complex conjugate, not the additive inverse. Option B is incorrect because it only negates the real part. Option D is incorrect as it introduces an arbitrary decimal value $-0.5$ which is not present in the original arithmetic expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2 - \\sqrt{3}i$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-2 + \\sqrt{3}i$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-2 - \\sqrt{3}i$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-0.5 - \\sqrt{3}i$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "additive_inverse",
+        "field_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_008",
+      "questionText": "What is the real component of the complex number $(4 - i)^2$?",
+      "explanation1": "Expanding $(4 - i)^2$ using the algebraic identity $(a - b)^2 = a^2 - 2ab + b^2$ yields $4^2 - 2(4)(i) + i^2$. Substituting $i^2 = -1$, we obtain $16 - 8i - 1$, which simplifies to $15 - 8i$. Therefore, the real component of the resulting complex number is $15$.",
+      "explanation2": "Option A is incorrect as $-8$ is the imaginary coefficient. Option B is incorrect because it results from treating $i^2$ as $+1$ rather than $-1$. Option D is incorrect since $15$ is the mathematically correct real part derived from the expansion.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$17$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$15$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "expansion",
+        "real_part"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_001",
+      "questionText": "Modulus of iota is equal to:",
+      "explanation1": "The modulus of a complex number $z = a + bi$ is defined as $|z| = \\sqrt{a^2 + b^2}$. For iota ($i$), the real part $a = 0$ and the imaginary part $b = 1$. Substituting these values into the formula yields $|i| = \\sqrt{0^2 + 1^2} = 1$. Geometrically, this represents the distance of the point $(0, 1)$ from the origin in the complex plane, which is exactly one unit.",
+      "explanation2": "Option A is incorrect because $i$ is the complex number itself, not its magnitude. Option B is incorrect as a modulus must be a non-negative real number by definition. Option D is incorrect because the square root in the modulus formula always results in a positive value for non-zero complex numbers; distance cannot be negative in the complex plane.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$i$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-i$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "modulus",
+        "iota"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_002",
+      "questionText": "Additive inverse of a complex number $(a, b)$ is written as:",
+      "explanation1": "The additive inverse of any number is the value that, when added to the original number, results in the additive identity. In the field of complex numbers, the additive identity is $(0, 0)$. For a complex number $z = (a, b)$, the additive inverse is $-z = (-a, -b)$. This satisfies the condition $(a, b) + (-a, -b) = (a-a, b-b) = (0, 0)$.",
+      "explanation2": "Option A is incorrect because it only negates the real part, resulting in $(0, 2b)$ upon addition. Option B is incorrect as it only negates the imaginary part, which defines the complex conjugate. Option D is incorrect because it represents a reciprocal-like structure, which pertains to multiplicative inverses rather than additive identity properties.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(-a, b)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(a, -b)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(-a, -b)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$(1/a, 1/b)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "additive_inverse",
+        "field_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_003",
+      "questionText": "If $a > b$, then according to addition properties of inequalities $a + c$ ______ $c + b$",
+      "explanation1": "According to the addition property of inequalities, if $a > b$, then adding any real number $c$ to both sides of the inequality maintains the direction of the inequality. Thus, $a + c > b + c$. Since addition is commutative in the field of real numbers, $b + c = c + b$, leading directly to the conclusion that $a + c > c + b$.",
+      "explanation2": "Option B is incorrect because adding a constant value to both sides cannot reverse the inequality sign. Option C is incorrect as the addition of the same value to unequal quantities results in unequal sums. Option D is incorrect because the result is a well-defined fundamental law of algebra.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$>$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$<$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$=$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "field_properties",
+        "real_numbers",
+        "inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_004",
+      "questionText": "What is the area of a rectangular room with length of $5 - 3i$ and width of $2i$?",
+      "explanation1": "The area of a rectangle is determined by the product of its length and width. Applying this to complex dimensions, we calculate $(5 - 3i) \\times 2i$. Distributing $2i$ over the terms, we obtain $10i - 6i^2$. Recalling that $i^2 = -1$, the expression simplifies to $10i - 6(-1)$, which equals $6 + 10i$.",
+      "explanation2": "Option B is incorrect as it appears to be a result of simple addition or subtraction rather than multiplication. Options C and D are incorrect because they provide purely real numbers, whereas the product of these specific complex numbers must contain an imaginary component since the $10i$ term does not cancel out.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$6 + 10i$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$5 - i$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$16$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$8$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "multiplication",
+        "area"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_005",
+      "questionText": "Real component of $(4 - i)^2$ is:",
+      "explanation1": "Expanding $(4 - i)^2$ using $(a - b)^2 = a^2 - 2ab + b^2$ with $a = 4$ and $b = i$: $(4 - i)^2 = 16 - 2(4)(i) + i^2 = 16 - 8i - 1 = 15 - 8i$. The real component is $15$. Option A is incorrect as $8$ is the magnitude of the imaginary coefficient. Option C is incorrect as it results from mishandling $i^2$ or arithmetic errors. Option D is incorrect as $7$ does not appear in the correctly expanded expression $15 - 8i$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$15$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$23$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$7$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "expansion",
+        "real_part"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_006",
+      "questionText": "Real part of $(2 - 3i)^6$ is:",
+      "explanation1": "Using binomial expansion of $(2 - 3i)^6$: Real terms occur when powers of $i$ are even. Real part = $\\binom{6}{0}(2)^6(-3i)^0 + \\binom{6}{2}(2)^4(-3i)^2 + \\binom{6}{4}(2)^2(-3i)^4 + \\binom{6}{6}(2)^0(-3i)^6$ = $64 + 15(16)(-9) + 15(4)(81) + 1(-729)$ = $64 - 2160 + 4860 - 729 = 2035$. Option A is just $2^6$, ignoring all other terms. Options C and D result from calculation errors in binomial coefficients or signs.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "64",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2035",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "828",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "132",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "binomial_expansion",
+        "de_moivres_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_009",
+      "questionText": "Iota expressed in the form of coordinates is:",
+      "explanation1": "A complex number $z = a + bi$ can be represented as an ordered pair $(a, b)$ in the Cartesian plane (Argand diagram). For iota ($i$), the real part $a$ is $0$ and the imaginary part $b$ is $1$. Therefore, its coordinate representation is uniquely $(0, 1)$.",
+      "explanation2": "Option B is incorrect because $(1, 0)$ represents the real number $1$. Option C is incorrect as $(0, 0)$ represents the origin or the complex number zero. Option D is incorrect because the mapping of complex numbers to coordinates is a fundamental principle in complex analysis.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(0, 1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$(1, 0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(0, 0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "It is impossible to express a complex number in the form of coordinates",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "argand_diagram",
+        "coordinates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_010",
+      "questionText": "Which one of the following is the real part of the complex number: $6(2 - 3i)$?",
+      "explanation1": "To find the real part, we apply the distributive property by multiplying the scalar $6$ with the complex number $2 - 3i$. This yields $6(2) - 6(3i) = 12 - 18i$. The real part of this complex number is the term independent of $i$, which is $12$.",
+      "explanation2": "Option A is incorrect because $2$ is the real part of the original complex number before scaling. Option C is incorrect as $-3$ is the imaginary coefficient of the original number. Option D is incorrect because $6$ is the scalar multiplier itself, not the resulting real part.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$12$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$6$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "real_part",
+        "scalar_multiplication"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_011",
+      "questionText": "Simplify the expression $(1 + i)^8$",
+      "explanation1": "The expression $(1 + i)^8$ can be simplified by first squaring the base: $(1 + i)^2 = 1 + 2i + i^2 = 1 + 2i - 1 = 2i$. Raising this to the fourth power gives $(2i)^4 = 2^4 \\times i^4$. Since $2^4 = 16$ and $i^4 = 1$, the final result is $16$.",
+      "explanation2": "Option A is incorrect because $i^4$ evaluates to $+1$, not $-1$. Option C is incorrect as it likely arises from a miscalculation of the power of $2$. Option D is incorrect because the simplification of $(1+i)^8$ must yield a positive real value.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-16$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$16$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$32$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "de_moivres_theorem",
+        "powers_of_iota"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_012",
+      "questionText": "Additive identity of complex number",
+      "explanation1": "The additive identity in the complex number system is the element that, when added to any complex number $z = (a, b)$, results in $z$ itself. This property is satisfied by $(0, 0)$, as $(a, b) + (0, 0) = (a + 0, b + 0) = (a, b)$. Thus, $(0, 0)$ is the unique additive identity.",
+      "explanation2": "Option A is incorrect because $(1, 0)$ is the multiplicative identity. Option B is incorrect as $(0, 1)$ represents the imaginary unit $i$. Option D is incorrect because $(-1, 0)$ is the additive inverse of the multiplicative identity, not the identity itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(1, 0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(0, 1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(0, 0)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$(-1, 0)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "field_properties",
+        "additive_identity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_013",
+      "questionText": "Find the imaginary part of $(2 + 3i)^3$",
+      "explanation1": "Expanding $(2 + 3i)^3$ using the binomial theorem $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$, where $a=2$ and $b=3i$, we obtain $8 + 3(4)(3i) + 3(2)(9i^2) + 27i^3$. Simplifying the powers of $i$, we get $8 + 36i - 54 - 27i$. Combining like terms results in $-46 + 9i$. The imaginary part is $9$ (not $9i$). Option A is incorrect as it results from a summation error of imaginary terms. Option C is incorrect because it is the real part of the expansion. Option D is incorrect because it reflects only the final term $b^3$ and neglects the $3a^2b$ term.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$44$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$9$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-46$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-27$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "binomial_expansion",
+        "imaginary_part"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_014",
+      "questionText": "If $a > b$, then $ax > bx$, when $x$",
+      "explanation1": "The multiplication property of inequalities states that the direction of an inequality is preserved when both sides are multiplied by a positive real number. Therefore, if $a > b$, the inequality $ax > bx$ remains true if and only if $x > 0$.",
+      "explanation2": "Option D is incorrect because multiplying by a negative number reverses the inequality sign, yielding $ax < bx$. Option B is incorrect as multiplying by zero results in $0 = 0$. Option A is incorrect because it includes zero and negative values which violate the condition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$< 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$= 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$> 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$< 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "field_properties",
+        "real_numbers",
+        "inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_015",
+      "questionText": "If $a$ and $b$ are two positive numbers such that $a < b$, then: $\\frac{\\frac{1}{a} - \\frac{1}{b}}{\\frac{1}{a} + \\frac{1}{b}}$ is:",
+      "explanation1": "Given $0 < a < b$, taking reciprocals reverses the inequality: $\\frac{1}{a} > \\frac{1}{b}$. Thus the numerator $\\frac{1}{a} - \\frac{1}{b} > 0$ (positive). Since $a$ and $b$ are positive, the denominator $\\frac{1}{a} + \\frac{1}{b} > 0$ (positive). A positive divided by a positive yields a positive result ($> 0$). Option B is incorrect because the numerator is positive, not negative. Option C is incorrect as the expression equals zero only if $a = b$, contradicting $a < b$. Option D is incorrect since the sign is definitively positive.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$> 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$< 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$= 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_numbers",
+        "inequalities",
+        "reciprocals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_016",
+      "questionText": "If $a$ and $b$ are two non-negative numbers such that $a > b$, then: $\\frac{\\frac{1}{a} - \\frac{1}{b}}{\\frac{1}{a} + \\frac{1}{b}}$ is:",
+      "explanation1": "For $a > b > 0$, the reciprocal relationship yields $1/a < 1/b$. Consequently, the numerator $1/a - 1/b$ is negative. Since $a$ and $b$ are positive, the denominator $1/a + 1/b$ is positive. A negative value divided by a positive value results in a negative quotient ($< 0$).",
+      "explanation2": "Option A is incorrect because $1/a$ is smaller than $1/b$ in this case, making the numerator negative. Option C is incorrect as the expression is zero only when $a = b$. Option D is incorrect as the order properties of real numbers provide a definitive result.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$> 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$< 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$= 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_numbers",
+        "inequalities",
+        "reciprocals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_017",
+      "questionText": "Associative property of Multiplication is applicable on:",
+      "explanation1": "The associative property $(xy)z = x(yz)$ holds for all listed sets. Rational numbers $\\mathbb{Q}$ and complex numbers $\\mathbb{C}$ form fields where associativity is a fundamental axiom. For $2 \\times 2$ matrices, matrix multiplication is associative: $(AB)C = A(BC)$ for all matrices $A, B, C$, which can be verified by direct computation of matrix elements using the definition $(AB)_{ij} = \\sum_k A_{ik}B_{kj}$. This associativity holds despite matrix multiplication being non-commutative ($AB \\neq BA$ in general). Thus all three options satisfy the associative property, making D correct.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2 \\times 2$ matrices",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Rational numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Complex Numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "algebraic_structures",
+        "associative_property",
+        "matrices"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_018",
+      "questionText": "Find the multiplicative inverse of complex number $z = 5 + i$",
+      "explanation1": "The multiplicative inverse of $z = a + bi$ is $z^{-1} = \\frac{a}{a^2 + b^2} - \\frac{b}{a^2 + b^2}i$. For $z = 5 + i$, $a = 5$ and $b = 1$. The sum of squares is $a^2 + b^2 = 5^2 + 1^2 = 26$. Substituting these values gives $(5/26) - (1/26)i$, represented as $(5/26, -1/26)$. ",
+      "explanation2": "Option A is incorrect as it represents the additive inverse $(-z)$. Option B is incorrect because it uses an incorrect denominator ($5+1=6$) instead of the sum of squares. Option D is incorrect as it is the complex conjugate ($\\bar{z}$), not the multiplicative inverse.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(-5, -1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\left(\\frac{5}{6}, \\frac{1}{6}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\left(\\frac{5}{26}, -\\frac{1}{26}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$5 - i$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "field_properties",
+        "multiplicative_inverse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_019",
+      "questionText": "The absolute value of $z = \\frac{1+i}{3-i}$ is:",
+      "explanation1": "The modulus of a quotient is the quotient of the moduli: $|z_1/z_2| = |z_1| / |z_2|$. Here, $|1 + i| = \\sqrt{1^2 + 1^2} = \\sqrt{2}$ and $|3 - i| = \\sqrt{3^2 + (-1)^2} = \\sqrt{10}$. Thus, $|z| = \\sqrt{2} / \\sqrt{10} = \\sqrt{1/5}$. Rationalizing gives $\\sqrt{5}/5$.",
+      "explanation2": "Option A is incorrect as it represents the square of the modulus for a different set of values. Options C and D are incorrect because they provide magnitudes that exceed the correct ratio, failing to account for the magnitude of the divisor.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sqrt{1/10}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{5}/5$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\sqrt{10}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "modulus",
+        "rationalization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_020",
+      "questionText": "For De Moivre's Theorem, $n$ belongs to which of the following sets?",
+      "explanation1": "De Moivre's Theorem states that $(\\cos \\theta + i \\sin \\theta)^n = \\cos(n\\theta) + i \\sin(n\\theta)$. This identity is fundamentally defined and proven for all integers ($n \\in \\mathbb{Z}$). While the theorem can be used to find roots for rational exponents, the standard identity is primarily associated with the set of integers.",
+      "explanation2": "Option B is incorrect as a primary domain, though the theorem facilitates finding roots for rational $n$. Option C is incorrect as the discrete form shown is typically restricted to $\\mathbb{Z}$ or $\\mathbb{Q}$ in textbooks. Option D is too restrictive as it excludes negative integers.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\mathbb{Z}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\mathbb{Q}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\mathbb{R}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\mathbb{N}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "de_moivres_theorem",
+        "number_sets"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_021",
+      "questionText": "Find the real part in $(\\cos\\theta - i\\sin\\theta)^2$, for $\\theta = 45°$",
+      "explanation1": "Applying De Moivre's Theorem, $(\\cos \\theta - i \\sin \\theta)^2 = (\\cos(-\\theta) + i \\sin(-\\theta))^2 = \\cos(-2\\theta) + i \\sin(-2\\theta) = \\cos(2\\theta) - i \\sin(2\\theta)$. The real part is $\\cos(2\\theta)$. For $\\theta = 45^\\circ$, the real part is $\\cos(90^\\circ) = 0$.",
+      "explanation2": "Options B and C are incorrect because $\\cos(90^\\circ)$ equals $0$, not $1$ or $-1$. Option D is incorrect as it confuses the angle argument ($90^\\circ$) with the resulting value of the trigonometric function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$90$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "de_moivres_theorem",
+        "trigonometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_022",
+      "questionText": "Find $(\\bar{z})^2$ if $z = 2 + \\sqrt{3}i$",
+      "explanation1": "For $z = 2 + \\sqrt{3}i$, the conjugate is $\\bar{z} = 2 - \\sqrt{3}i$. Squaring this gives $(2 - \\sqrt{3}i)^2 = 2^2 - 2(2)(\\sqrt{3}i) + (\\sqrt{3}i)^2 = 4 - 4\\sqrt{3}i + 3i^2$. Substituting $i^2 = -1$, we get $4 - 4\\sqrt{3}i - 3 = 1 - 4\\sqrt{3}i$.",
+      "explanation2": "Options A and B are incorrect as they result from common expansion errors, such as neglecting cross-terms or the sign of $i^2$. Option D is incorrect because the imaginary part must be negative, as the conjugate of $2 + \\sqrt{3}i$ involves a subtraction sign.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4 - 3i$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4 + 3i$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1 - 4\\sqrt{3}i$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$1 + 4\\sqrt{3}i$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "expansion",
+        "conjugate"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_023",
+      "questionText": "If $\\frac{a}{b} = \\frac{c}{d}$ then $\\frac{a+b}{a-b} = \\frac{c+d}{c-d}$ represents ______ property",
+      "explanation1": "The property described is Componendo-Dividendo. It states that if $a/b = c/d$, then the ratio of the sum to the difference of terms on the left is equal to the ratio of the sum to the difference on the right: $(a+b)/(a-b) = (c+d)/(c-d)$. This is a standard algebraic rule for proportions.",
+      "explanation2": "Option A is incorrect as Convertendo refers to $a/(a-b) = c/(c-d)$. Option C is incorrect as Componendo only involves addition ($a+b$). Option D is incorrect as Dividendo only involves subtraction ($a-b$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Convertendo",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Componendo-Dividendo",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Componendo",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Dividendo",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_numbers",
+        "algebraic_properties",
+        "ratios_and_proportions"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 23
+  }
+}

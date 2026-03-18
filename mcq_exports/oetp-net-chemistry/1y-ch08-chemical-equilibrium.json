@@ -1,0 +1,677 @@
+{
+  "name": "Chemical Equilibrium",
+  "slug": "1y-ch08-chemical-equilibrium",
+  "sortOrder": 8,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_CHEM_1_001_1y-ch08-chemical-equilibrium",
+      "questionText": "Equilibrium constant has no units if?",
+      "explanation1": "The equilibrium constant $K_c$ is defined as the ratio of the product of the concentrations of products to the product of the concentrations of reactants, each raised to the power of their stoichiometric coefficients. The units of $K_c$ are given by $(mol \\cdot dm^{-3})^{\\Delta n}$, where $\\Delta n$ is the difference between the number of moles of gaseous products and reactants. If the number of moles is identical on both sides of the equation, $\\Delta n = 0$, making $K_c$ a dimensionless quantity with no units.",
+      "explanation2": "Option B is incorrect because a difference in the number of moles results in a non-zero $\\Delta n$, leading to units such as $mol \\cdot dm^{-3}$ or its inverse. Option C is incorrect as a greater number of moles in the products implies $\\Delta n > 0$, which also results in specific units for the equilibrium constant. Option D is incorrect because the rate of reaction relates to kinetics and does not determine the units of the thermodynamic equilibrium constant $K_c$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The number moles are same on both sides of the chemical equation",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "The number of moles is different on both sides",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The number of moles is greater in the product",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "If the rate of reaction is constant",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "equilibrium_constant",
+        "units_of_kc"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_002_1y-ch08-chemical-equilibrium",
+      "questionText": "Le Chatelier's principle explains effect of all of the following except",
+      "explanation1": "The correct answer is D because Le Chatelier's principle specifically addresses how a system at equilibrium responds to changes in external conditions such as concentration, pressure, and temperature. It predicts the direction in which the equilibrium position shifts to counteract the imposed change. Time is a kinetic factor related to the rate at which equilibrium is reached, rather than the state of equilibrium itself. Therefore, Le Chatelier's principle does not describe or explain the effect of time on the equilibrium position.",
+      "explanation2": "Options A, B, and C are incorrect because pressure, temperature, and concentration are the primary variables that influence the position of a chemical equilibrium. Changes in these parameters force the system to shift forward or backward according to Le Chatelier's principle. For instance, increasing pressure favors the side with fewer gas moles, and increasing temperature favors the endothermic direction. Since the principle explicitly covers these three factors, they cannot be the correct choice for an 'except' question.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Concentration",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Time",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "chemical_kinetics",
+        "le_chateliers_principle",
+        "equilibrium_factors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_003_1y-ch08-chemical-equilibrium",
+      "questionText": "Buffer capacity depends upon",
+      "explanation1": "The correct answer is D because buffer capacity, which measures the ability of a solution to resist $pH$ changes upon the addition of an acid or base, is intrinsically linked to the concentrations of the buffer components. According to the Henderson-Hasselbalch equation, $pH = pK_a + \\log \\frac{[Salt]}{[Acid]}$, the effectiveness of a buffer depends on the $pH$ relative to the $pK_a$ (or $pOH$ relative to $pK_b$). Buffer capacity is maximized when the $pH$ equals the $pK_a$, meaning it depends on the existing $pH$ and $pOH$ levels of the solution.",
+      "explanation2": "Option A and B are individually incomplete because buffer systems can be either acidic or basic. An acidic buffer's capacity is evaluated relative to its $pH$, while a basic buffer's capacity is evaluated relative to its $pOH$. Since the question asks for the general dependence of buffer capacity, selecting only one would ignore the other half of buffer chemistry. Option C is incorrect because buffer capacity is not a constant value; it changes significantly as the ratio of salt to acid/base deviates from unity or as the total concentration changes.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "pH",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "pOH",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "buffer_capacity",
+        "buffer_solutions",
+        "henderson_hasselbalch_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_004_1y-ch08-chemical-equilibrium",
+      "questionText": "The pH of a buffer solution depends on:",
+      "explanation1": "The correct answer is C. According to the Henderson-Hasselbalch equation, the pH of a buffer solution is determined by: pH = pKa + log([salt]/[acid]). This means the pH depends on the pKa value of the weak acid component and the ratio of conjugate base (salt) to weak acid concentrations. Different buffer systems have different pKa values and can be prepared with different ratios, allowing buffers to be tailored for specific pH ranges. Option A is incorrect because buffers can maintain various pH values. Option B is incorrect because buffer pH is not random—it follows the Henderson-Hasselbalch equation.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same value for all buffers",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Different values randomly",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The pKa of the weak acid and ratio of salt to acid",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "buffer_solutions",
+        "ph_maintenance",
+        "buffer_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_005_1y-ch08-chemical-equilibrium",
+      "questionText": "Buffer solution is a solution which resists change in?",
+      "explanation1": "The correct answer is A because, by definition, a buffer solution is an aqueous solution consisting of a mixture of a weak acid and its conjugate base, or vice versa. Its primary chemical function is to maintain a relatively constant $pH$ when small amounts of a strong acid or a strong base are added to it. This resistance to $pH$ change occurs because the buffer components can neutralize the added $H^+$ or $OH^-$ ions, preventing significant shifts in the hydronium ion concentration.",
+      "explanation2": "Option B is incorrect because buffer solutions do not primarily resist changes in concentration; in fact, diluting a buffer can eventually lead to a loss of buffering capacity. Option C is incorrect because the number of moles of solutes changes whenever an acid or base is added and neutralized. Option D is incorrect because the term 'buffer' in chemistry specifically refers to the stabilization of acidity/alkalinity ($pH$) and has no direct relationship with the rate of a chemical reaction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "pH",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Concentration",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Number of moles",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Rate of reaction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "buffer_solutions",
+        "acid_base_equilibrium",
+        "ph_resistance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_006_1y-ch08-chemical-equilibrium",
+      "questionText": "The Haber Process is used to produce ammonia commercially according to the following equilibrium:\n$N_{2(g)} + 3H_{2(g)} \\rightleftharpoons 2NH_{3(g)}$ + energy\nWhich of the following conditions will produce the highest yield of ammonia?",
+      "explanation1": "The correct answer is C. The Haber process for the synthesis of ammonia, $N_{2(g)} + 3H_{2(g)} \\rightleftharpoons 2NH_{3(g)}$, is an exothermic reaction ($\\Delta H = -92.4\\ kJ/mol$). According to Le Chatelier's principle, decreasing the temperature favors the exothermic (forward) direction to produce more heat. Furthermore, the reaction involves a decrease in the number of gaseous moles (from 4 moles of reactants to 2 moles of products). Therefore, increasing the pressure shifts the equilibrium toward the side with fewer moles, which is the product side, thereby maximizing the yield of $NH_3$.",
+      "explanation2": "Option A is incorrect because, although high pressure is beneficial, a high temperature would favor the endothermic reverse reaction, thereby decreasing the ammonia yield. Option B is incorrect because both increasing temperature and decreasing pressure shift the equilibrium to the left, favoring the reactants. Option D is incorrect because decreasing the pressure would favor the side with more gaseous moles (the reactants), leading to a lower yield of ammonia despite the favorable low temperature.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase temperature and increase pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Increase temperature and decrease pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decrease temperature and increase pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Decrease temperature and decrease pressure",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "le_chateliers_principle",
+        "haber_process",
+        "industrial_chemistry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_007_1y-ch08-chemical-equilibrium",
+      "questionText": "If the value of $K_c$ is larger than the ratio [products]/[reactants], the reaction:",
+      "explanation1": "The correct answer is C. The ratio [products]/[reactants] at any moment is the reaction quotient $Q_c$. When $K_c > Q_c$, the equilibrium constant is larger than the current concentration ratio, indicating the system has not reached equilibrium and contains more reactants than required at equilibrium. Consequently, the reaction proceeds forward, converting reactants to products until $Q_c$ increases to equal $K_c$. Option A is incorrect because equilibrium requires $Q_c = K_c$. Option B is true but less specific than C. Option D is incorrect because reverse direction occurs when $Q_c > K_c$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Is at equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Is not at equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Will proceed in the forward direction",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Will proceed in the reverse direction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "reaction_direction",
+        "reaction_quotient"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_008_1y-ch08-chemical-equilibrium",
+      "questionText": "A solution has pH of 10. What is the value of $[OH^-]$?",
+      "explanation1": "The correct answer is A. Given that $pH = 10$, we can determine the $pOH$ using the relation $pH + pOH = 14$ (at $25^\\circ C$). This yields $pOH = 14 - 10 = 4$. By definition, $pOH = -\\log[OH^-]$, which implies $[OH^-] = 10^{-pOH}$. Substituting the value, we obtain $[OH^-] = 10^{-4}\\ M$. This calculation relies on the auto-ionization constant of water, $K_w = [H^+][OH^-] = 10^{-14}$, where $[H^+] = 10^{-10}\\ M$ and thus $[OH^-]$ must be $10^{-4}\\ M$.",
+      "explanation2": "Option B is incorrect because $[OH^-] = 10^4$ would represent an impossible concentration in aqueous solution and corresponds to a $pOH$ of -4. Option C is incorrect as $10^6$ is likewise physically unrealistic for molarity in this context. Option D is incorrect because $10^{-7}\\ M$ is the concentration of hydroxide ions in a neutral solution ($pH = 7$). Since the solution is basic ($pH = 10$), the concentration of $OH^-$ must be significantly higher than $10^{-7}\\ M$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10^{-4}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$10^4$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10^6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$10^{-7}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ionic_product_of_water",
+        "ph_calculations",
+        "hydroxide_ion_concentration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_009_1y-ch08-chemical-equilibrium",
+      "questionText": "What is correct relation between $K_w$, $K_a$ and $K_b$?",
+      "explanation1": "The correct answer is B because, for any conjugate acid-base pair in aqueous solution, the product of the acid dissociation constant ($K_a$) and the base dissociation constant ($K_b$) is equal to the ionic product of water ($K_w$). This relationship is derived from the fact that the sum of the reactions for the ionization of an acid and its conjugate base results in the auto-ionization of water. Mathematically, this is expressed as $K_a \\times K_b = [H^+][A^-]/[HA] \\times [HA][OH^-]/[A^-] = [H^+][OH^-] = K_w$.",
+      "explanation2": "Options A and D are incorrect because they suggest a quotient relationship between the constants, which does not align with the derivation from the equilibrium expressions. Multiplying the two expressions cancels the concentration of the acid and conjugate base, leaving only the product of $H^+$ and $OH^-$. Option C is incorrect as the relationship between equilibrium constants is multiplicative rather than additive or subtractive, following the laws of thermodynamics and chemical equilibrium.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$K_w = K_a/K_b$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$K_w = K_a \\times K_b$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$K_w = K_b - K_a$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$K_w = K_b/K_a$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conjugate_acid_base_pairs",
+        "ionization_constants",
+        "aqueous_equilibria"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_010_1y-ch08-chemical-equilibrium",
+      "questionText": "For the following reaction:\n$N_{2(g)} + 3H_{2(g)} \\rightleftharpoons 2NH_{3(g)}$\nHow can we avoid maximum yield of ammonia?",
+      "explanation1": "The correct answer is C. In the Haber process, $N_{2(g)} + 3H_{2(g)} \\rightleftharpoons 2NH_{3(g)}$, the forward reaction is accompanied by a decrease in the number of moles of gas (from 4 to 2). According to Le Chatelier's principle, decreasing the pressure shifts the equilibrium towards the side with the greater number of moles, which is the reactant side. This effectively reduces the production of ammonia. Therefore, to 'avoid' or minimize the maximum yield of ammonia, one would decrease the pressure of the system.",
+      "explanation2": "Option A is incorrect because while increasing temperature also avoids maximum yield (due to the exothermic nature), pressure is often the more critical industrial variable mentioned in such contexts. Option B is incorrect because the continuous withdrawal of ammonia shifts the equilibrium to the right, maximizing the yield. Option D is incorrect because increasing pressure shifts the equilibrium towards the side with fewer moles (ammonia), thereby increasing the yield rather than avoiding it.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "By increasing temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "By continuous withdraw of ammonia",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "By decreasing pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "By increasing pressure",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "le_chateliers_principle",
+        "haber_process",
+        "reaction_yield"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_011_1y-ch08-chemical-equilibrium",
+      "questionText": "If concentration of $OH^-$ ions is 0.1 molar. What is the pH of the solution?",
+      "explanation1": "The correct answer is A. Given a hydroxide ion concentration $[OH^-] = 0.1\\ M$, which can be written as $10^{-1}\\ M$, we first calculate the $pOH$. Applying the formula $pOH = -\\log[OH^-]$, we get $pOH = -\\log(10^{-1}) = 1$. Since $pH + pOH = 14$ at $25^\\circ C$, the $pH$ is calculated as $14 - 1 = 13$. A $pH$ of 13 correctly identifies the solution as strongly basic, consistent with a high concentration of $OH^-$ ions.",
+      "explanation2": "Option B is incorrect as it would correspond to a $pOH$ of 5 ($[OH^-] = 10^{-5}\\ M$). Option C is incorrect because a $pH$ of 6 represents an acidic solution, which contradicts the presence of a strong base. Option D is incorrect as a $pH$ of 3 is strongly acidic. These options fail to account for the fundamental logarithmic relationship between ion concentration and the $pH/pOH$ scales, as well as the inverse relationship between $H^+$ and $OH^-$ concentrations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "13",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "9",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ph_calculations",
+        "poh_calculations",
+        "strong_bases"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_012_1y-ch08-chemical-equilibrium",
+      "questionText": "Which one of these shows the Henderson-Hasselbalch equation?",
+      "explanation1": "The correct answer is D. The Henderson-Hasselbalch equation describes buffer systems in two forms: for acidic buffers, pH = pKa + log([salt]/[acid]), and for basic buffers, pOH = pKb + log([salt]/[base]). Both equations relate the pH or pOH to the dissociation constant and the ratio of conjugate base to acid (or conjugate acid to base). Option B is mathematically equivalent to option A but is not the standard form. Both A and C represent the traditional formulations for acidic and basic buffer systems respectively.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "pH = pKa + log [salt]/[acid]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "pH = pKa - log [acid]/[salt]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "pOH = pKb + log [salt]/[base]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both A & C",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "buffer_solutions",
+        "henderson_hasselbalch_equation",
+        "acid_base_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_013_1y-ch08-chemical-equilibrium",
+      "questionText": "If $K_c$ = 1, then reaction is:",
+      "explanation1": "The correct answer is A. When the equilibrium constant $K_c$ equals 1, it signifies that the system is at equilibrium and the product of the concentrations of the products is exactly equal to the product of the concentrations of the reactants (assuming unit stoichiometry). This represents a state where the rates of the forward and reverse reactions are equal, and no further net change in concentration occurs. It does not imply that the reaction is complete, but rather that it is balanced between reactants and products.",
+      "explanation2": "Option B is incorrect because a net shift in the forward direction only occurs if the reaction quotient $Q_c$ is less than $K_c$. If $K_c = 1$ and the system is already at that ratio, no shift occurs. Option C is incorrect because a 'complete' reaction would have a very large $K_c$ (approaching infinity), indicating almost total conversion of reactants to products. $K_c = 1$ indicates a significant presence of both reactants and products at equilibrium.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "At equilibrium",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Moves in forward direction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Complete",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "reaction_quotient",
+        "chemical_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_014_1y-ch08-chemical-equilibrium",
+      "questionText": "For the following reaction:\n$N_{2(g)} + 3H_{2(g)} \\rightleftharpoons 2NH_{3(g)}$\nHow can we get maximum yield of ammonia?",
+      "explanation1": "The correct answer is D. To achieve the maximum yield of ammonia in the Haber process ($N_{2(g)} + 3H_{2(g)} \\rightleftharpoons 2NH_{3(g)} + energy$), multiple factors must be optimized according to Le Chatelier's principle. Continuous withdrawal of $NH_3$ (Option A) removes a product, shifting the equilibrium forward. Increasing pressure (Option B) favors the side with fewer gas moles (the product side). Decreasing temperature (Option C) favors the exothermic forward reaction. Combining these conditions ensures the highest possible industrial output of ammonia.",
+      "explanation2": "Options A, B, and C are all individually correct strategies to shift the equilibrium towards the production of ammonia. Because each of these changes independently promotes the forward reaction, selecting 'All of the above' is the only comprehensive answer. Neglecting any of these factors would result in a sub-optimal yield, as the system would either reach equilibrium too quickly with less product or favor the formation of reactants.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "By continuous with-drawl of ammonia",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "By increasing pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "By decreasing temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "le_chateliers_principle",
+        "haber_process",
+        "industrial_chemistry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_015_1y-ch08-chemical-equilibrium",
+      "questionText": "In a exothermic process, forward direction reaction is favored by:",
+      "explanation1": "The correct answer is B because exothermic reactions release heat to the surroundings ($\\Delta H < 0$). According to Le Chatelier's principle, if a system at equilibrium is subjected to a decrease in temperature, it will respond by shifting in the direction that produces heat to compensate for the loss. In an exothermic process, the forward reaction produces heat; therefore, cooling the system shifts the equilibrium position toward the products, favoring the forward direction.",
+      "explanation2": "Option A is incorrect because increasing the temperature adds heat to the system. For an exothermic reaction, this favors the endothermic reverse reaction which consumes the added heat, thereby reducing the yield of products. Option C is incorrect as fluctuating the temperature does not consistently favor a single direction; equilibrium requires stable conditions to maintain a specific yield. Option D is incorrect because temperature is a primary variable that dictates the direction of shift for any reaction with a non-zero enthalpy change.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase in temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decrease in temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Increase and decrease repeatedly",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "exothermic_reactions",
+        "le_chateliers_principle",
+        "temperature_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_016_1y-ch08-chemical-equilibrium",
+      "questionText": "For the reaction: $2N_2 + O_2 \\rightleftharpoons 2NO$, if $K_c = 1 \\times 10^{-15}$, this indicates:",
+      "explanation1": "The correct answer is B. An equilibrium constant $K_c = 1 \\times 10^{-15}$ is extremely small, indicating that at equilibrium, the concentration of reactants vastly exceeds the concentration of products. This means the equilibrium position lies far to the left, and the reaction barely proceeds in the forward direction under standard conditions. The reactants (N₂ and O₂) are much more stable than the product (NO). Option A is incorrect because a large $K_c$ (>1) would favor products. Option C is incorrect because equal concentrations would require $K_c \\approx 1$. Option D is incorrect because $K_c$ describes the equilibrium position, not whether the system has reached equilibrium.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reaction strongly favors products",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Reaction strongly favors reactants",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Reactants and products are present in equal amounts",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Reaction is at equilibrium",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "equilibrium_constant",
+        "extent_of_reaction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_017_1y-ch08-chemical-equilibrium",
+      "questionText": "For a reversible reaction to reach an equilibrium state the reaction should be carried out in:",
+      "explanation1": "The correct answer is D. For a chemical system to reach a state of dynamic equilibrium, it must be a closed system where no matter can enter or leave. This is especially critical for reactions involving gases, such as the synthesis of $HI$ or $NH_3$. In a closed vessel, the concentrations of reactants and products can stabilize as the forward and reverse rates equalize. If the vessel were open, gaseous products would escape, preventing the reverse reaction from occurring at a rate sufficient to reach equilibrium.",
+      "explanation2": "Option C is incorrect because in an open vessel, gaseous species are lost to the atmosphere, meaning the system never reaches equilibrium and the reaction typically goes to completion in one direction. Options A and B are incorrect because the material of the vessel (glass or iron) does not define the equilibrium state itself, although it might act as a catalyst or withstand different pressures. The fundamental requirement for equilibrium is the confinement of all participating species within the reaction space.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Glass vessel",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Iron vessel",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Open vessel",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Closed vessel",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "reversible_reactions",
+        "closed_systems",
+        "equilibrium_conditions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_018_1y-ch08-chemical-equilibrium",
+      "questionText": "A solution having pH = 0 is",
+      "explanation1": "The correct answer is D. The $pH$ scale ranges from 0 to 14 at room temperature, where $pH\\ 7$ is neutral. Values below 7 indicate acidity, and the lower the $pH$, the higher the concentration of $H^+$ ions. A $pH$ of 0 corresponds to a hydronium ion concentration of $10^0\\ M = 1\\ M$, which is characteristic of a very strong acid (e.g., $1\\ M\\ HCl$). Therefore, a solution with $pH = 0$ is classified as strongly acidic.",
+      "explanation2": "Options A and B are incorrect because basic solutions have $pH$ values greater than 7, with strongly basic solutions approaching $pH\\ 14$. Option C is incorrect as a neutral solution must have a $pH$ of exactly 7, where $[H^+] = [OH^-] = 10^{-7}\\ M$. The value of 0 represents the extreme acidic end of the standard logarithmic scale, signifying a high density of protons and negligible hydroxide concentration.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Strongly basic",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Weakly basic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Neutral",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Strongly acidic",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "hydrogen_ion_concentration",
+        "ph_scale",
+        "strong_acids"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_019_1y-ch08-chemical-equilibrium",
+      "questionText": "If $K_c < 1$ for a reaction, this indicates that at equilibrium:",
+      "explanation1": "The correct answer is B. When $K_c < 1$, the equilibrium constant expression $K_c = \\frac{[products]}{[reactants]}$ indicates that the denominator (reactant concentrations) must be larger than the numerator (product concentrations) at equilibrium. This means the equilibrium position favors reactants over products. Note that $K_c$ describes the equilibrium state, not the direction of reaction progress (which depends on comparing $Q_c$ to $K_c$). Option A is incorrect because products are favored when $K_c > 1$. Option C is incorrect because $K_c < 1$ describes the nature of the equilibrium position, not whether a particular system has reached equilibrium.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Products are favored",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Reactants are favored",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "The system is at equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "reaction_direction",
+        "chemical_equilibrium"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:36:45.273Z",
+    "totalQuestions": 19
+  }
+}

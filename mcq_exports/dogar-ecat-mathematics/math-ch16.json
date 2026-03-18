@@ -1,0 +1,2126 @@
+{
+  "name": "Integration",
+  "slug": "math-ch16",
+  "sortOrder": 16,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_001",
+      "questionText": "If y = f(x), then f(x + Δx) is nearly equal to:",
+      "explanation1": "The differential $dy$ is defined as $f'(x) \\Delta x$. For small $\\Delta x$, the change in the function $\\Delta y = f(x + \\Delta x) - f(x)$ is approximately equal to the differential $dy$. Therefore, $f(x + \\Delta x) \\approx f(x) + dy$. This linear approximation is the basis for differentials in calculus.",
+      "explanation2": "Option A is incorrect because it lacks the $\\Delta x$ factor in the second term. Option C is incorrect as it suggests a product of function values. Option D is incorrect because it confuses the variable $x$ with $y$ and the increment $\\Delta x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "f(x) + f'(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "f(x) + dy",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "f(y).f(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(y + Δx)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differentials",
+        "linear_approximation",
+        "calculus_basics",
+        "error_estimation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_002",
+      "questionText": "The integration is the reverse process of:",
+      "explanation1": "Integration is fundamentally defined as the process of finding a function whose derivative is given. Because it reverses the action of finding a derivative, it is often referred to as antidifferentiation. This relationship is formalized in the Fundamental Theorem of Calculus.",
+      "explanation2": "Option A is incorrect as tabulation is a method of organizing data. Option B is incorrect because subtraction is an arithmetic operation. Option C is incorrect as classification refers to grouping data. Integration is specifically the inverse of differentiation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tabulation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Subtraction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Classification",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Differentiation",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "calculus_definitions",
+        "fundamental_theorem_of_calculus",
+        "differentiation",
+        "integration_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_003",
+      "questionText": "If ∫g'(x) dx = f(x), then f(x) is called:",
+      "explanation1": "If the derivative of a function $f(x)$ is $g'(x)$, or more accurately if $\\int g'(x) dx = f(x)$, then $f(x)$ is called an anti-derivative of $g'(x)$. This means that differentiating $f(x)$ would return the original function $g'(x)$.",
+      "explanation2": "Option A is incorrect because $f(x)$ is the result of integration, not differentiation. Option C is incorrect because $f(x)$ is an anti-derivative of $g'(x)$, not a derivative of $g(x)$. Option D is incorrect as a correct mathematical term exists.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Derivative of f(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Anti-derivative",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Derivative of g(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "calculus_terminology",
+        "fundamental_theorem_of_calculus",
+        "integration_theory",
+        "anti_derivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_004",
+      "questionText": "∫(2x^3 - 3x) dx =",
+      "explanation1": "To evaluate the integral $\\int(2x^3 - 3x) dx$, we integrate each term separately using the power rule $\\int x^n dx = \\frac{x^{n+1}}{n+1}$. This gives $\\frac{2x^4}{4} - \\frac{3x^2}{2} + C$, which simplifies to $\\frac{x^4}{2} - \\frac{3x^2}{2} + C$.",
+      "explanation2": "Option A is incorrect because it uses a plus sign instead of a minus sign between the terms. Option B and Option D are incorrect because they provide polynomial expressions of incorrect degrees that do not include the constant of integration properly.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^4/2 + 3x^2/2 + c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2x + 3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x^4/2 - 3x^2/2 + c",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2x^2 + 3x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "indefinite_integral",
+        "integration",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_005",
+      "questionText": "Suitable substitution to evaluate: ∫√(x^2 - a^2) dx is",
+      "explanation1": "For integrals involving the radical $\\sqrt{x^2 - a^2}$, the standard trigonometric substitution is $x = a \\sec \\theta$. This is because $a^2 \\sec^2 \\theta - a^2 = a^2 (\\sec^2 \\theta - 1) = a^2 \\tan^2 \\theta$, which simplifies the square root to $a \\tan \\theta$.",
+      "explanation2": "Option A and Option B are incorrect because they are used for radicals of the form $\\sqrt{a^2 - x^2}$. Option C is incorrect as it is used for radicals of the form $\\sqrt{x^2 + a^2}$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x = a sin θ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x = a cos θ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x = a tan θ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x = a sec θ",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_substitution",
+        "integration_substitution",
+        "radical_integrals",
+        "calculus_techniques"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_006",
+      "questionText": "∫sin(ax) dx =",
+      "explanation1": "The integral of $\\sin(ax)$ is $-\\frac{\\cos ax}{a} + C$. This is derived from the fact that the derivative of $\\cos(ax)$ is $-a \\sin(ax)$. Dividing by the constant $a$ and accounting for the sign change during differentiation ensures the result is correct.",
+      "explanation2": "Option B is incorrect because it misses the division by the constant $a$. Option C is incorrect because it lacks the negative sign. Option D is incorrect because it ignores the coefficient $a$ in the argument.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-cos ax / a + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-cos ax + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "cos ax / a + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "cos x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "trigonometric_integration",
+        "integration_formulas",
+        "basic_calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_007",
+      "questionText": "∫ 1/√(a^2 - x^2) dx =",
+      "explanation1": "The integral $\\int \\frac{1}{\\sqrt{a^2 - x^2}} dx$ is a standard integral resulting in the inverse sine function. The formula is $\\sin^{-1}(x/a) + C$. This can be verified by differentiating $\\sin^{-1}(x/a)$, which yields $\\frac{1}{\\sqrt{1 - (x/a)^2}} \\cdot \\frac{1}{a} = \\frac{1}{\\sqrt{a^2 - x^2}}$.",
+      "explanation2": "Option B and Option C are incorrect because they correspond to the derivatives of inverse tangent and inverse secant respectively. Option D is incorrect because the $1/a$ factor is not required outside the inverse sine function for this specific radical form.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "sin^-1(x/a) + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "tan^-1(x/a) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sec^-1(x/a) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/a sin^-1(x/a) + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "standard_integrals",
+        "calculus",
+        "integration_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_008",
+      "questionText": "∫ (1 - cos 2x) / (1 + cos 2x) dx =",
+      "explanation1": "Using the identities $1 - \\cos 2x = 2 \\sin^2 x$ and $1 + \\cos 2x = 2 \\cos^2 x$, the integral becomes $\\int \\frac{2 \\sin^2 x}{2 \\cos^2 x} dx = \\int \\tan^2 x dx$. Applying the identity $\\tan^2 x = \\sec^2 x - 1$, the integral is $\\int (\\sec^2 x - 1) dx = \\tan x - x + C$.",
+      "explanation2": "Option B is incorrect as it uses cotangent. Option C and Option D are incorrect because they suggest simple trigonometric results without the linear $x$ term produced by integrating 1.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "tan x - x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-cot x - x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan 2x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "cot 2x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "integration",
+        "pythagorean_identity",
+        "calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_009",
+      "questionText": "∫e^x (f(x) + f'(x)) dx =",
+      "explanation1": "This is a special form of integration where $\\int e^x (f(x) + f'(x)) dx = e^x f(x) + C$. This can be proved by applying integration by parts to $\\int e^x f(x) dx$ or by differentiating $e^x f(x)$ using the product rule, which returns $e^x f'(x) + e^x f(x)$.",
+      "explanation2": "Option A is incorrect because it involves division. Option C is incorrect as it associates $e^x$ with the derivative $f'(x)$. Option D is incorrect because it places $f(x)$ in the exponent.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "e^x / f(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "e^x f(x) + c",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "e^x f'(x) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "e^f(x) + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "integration_by_parts",
+        "exponential_integration",
+        "derivative_identities",
+        "calculus_shortcuts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_010",
+      "questionText": "∫ (1 - cos x) / (1 + cos x) dx =",
+      "explanation1": "Using half-angle identities $1 - \\cos x = 2 \\sin^2(x/2)$ and $1 + \\cos x = 2 \\cos^2(x/2)$, the integral becomes $\\int \\tan^2(x/2) dx = \\int (\\sec^2(x/2) - 1) dx$. Integrating this yields $2 \\tan(x/2) - x + C$. The factor of 2 comes from the reciprocal of the coefficient of $x$ in the argument.",
+      "explanation2": "Option A and Option B are incorrect as they involve the cotangent function. Option D is incorrect for the same reason. The linear term $-x$ is essential as it arises from the integration of $-1$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "-cot x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-cot x - x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 tan(x/2) - x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "cot x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "half_angle_formulas",
+        "integration",
+        "calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_011",
+      "questionText": "∫ (tan x + tan^3 x) dx =",
+      "explanation1": "The integral $\\int (\\tan x + \\tan^3 x) dx$ can be simplified by factoring: $\\int \\tan x (1 + \\tan^2 x) dx = \\int \\tan x \\sec^2 x dx$. Using the substitution $u = \\tan x$ and $du = \\sec^2 x dx$, the integral becomes $\\int u du = \\frac{u^2}{2} + C = \\frac{\\tan^2 x}{2} + C$.",
+      "explanation2": "Option B is incorrect as it suggests a power of 3. Option C is incorrect as it lacks the divisor 2. Option D is incorrect because it provides the derivative of $\\tan x$ instead of its integral.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "tan^2 x / 2 + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "tan^3 x / 3 + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan^2 x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sec^2 x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "power_rule",
+        "integration_by_substitution",
+        "calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_012",
+      "questionText": "If n ≠ -1, then ∫ [f(x)]^n f'(x) dx =",
+      "explanation1": "This integral follows the general power rule for integration, which states that if the derivative of the inner function is present as a multiplier, the integral is the function raised to the power $n+1$ divided by $n+1$. Thus, $\\int [f(x)]^n f'(x) dx = \\frac{[f(x)]^{n+1}}{n+1} + C$.",
+      "explanation2": "Option B is incorrect because it lacks the exponent $n+1$. Option C is incorrect because it lacks the $+1$ in both the exponent and the denominator. Option D is incorrect because it provides the result for differentiation, not integration.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[f(x)]^(n+1) / (n+1) + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "f(x) / (n+1) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[f(x)]^n / n + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "n[f(x)]^(n-1) + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "calculus_fundamentals",
+        "integration_theory",
+        "chain_rule_integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_013",
+      "questionText": "The general solution of differential equation of order 'n' is that solution which contains _______ essential arbitrary constants.",
+      "explanation1": "In the theory of differential equations, the general solution of an $n$-th order differential equation must contain exactly $n$ independent arbitrary constants. This corresponds to the $n$ successive integrations required to find the function from its $n$-th derivative.",
+      "explanation2": "Option A and Option C are incorrect because they provide $n-1$ and $n+1$ respectively. Option D is incorrect because a solution with zero constants is a particular solution, not a general solution.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "n-1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "n",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "n+1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "general_solution",
+        "order_of_differential_equations",
+        "arbitrary_constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_014",
+      "questionText": "∫ (e^(2x) - 1) / (e^x + 1) dx =",
+      "explanation1": "The integral $\\int \\frac{e^{2x} - 1}{e^x + 1} dx$ is simplified by factoring the numerator as a difference of squares: $e^{2x} - 1 = (e^x - 1)(e^x + 1)$. The $(e^x + 1)$ terms cancel, leaving $\\int (e^x - 1) dx$. Integrating this gives $e^x - x + C$.",
+      "explanation2": "Option A is incorrect as it omits the $-x$ term. Option C is incorrect as it provides a squared expression. Option D is incorrect as it only shows the constant of integration.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "e^x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "e^x - x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "(e^x - 1)^2 / 2 + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "indefinite_integral",
+        "exponential_functions",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_030",
+      "questionText": "∫e^(1 + ln x) dx =",
+      "explanation1": "The correct answer is C because the integrand $e^{1 + \\ln x}$ can be simplified using laws of exponents and logarithms. Specifically, $e^{1 + \\ln x} = e \\cdot e^{\\ln x} = e \\cdot x$. Integrating $e \\cdot x$ with respect to $x$ gives $e \\cdot \\frac{x^2}{2} + c$. This problem tests the ability to simplify transcendental expressions before applying basic integration rules.",
+      "explanation2": "Option A is incorrect because it introduces a square root which is not part of the simplification. Option B is incorrect because it suggests the integral of the function is the function itself. Option D is incorrect because it omits the constant factor $e$. These options represent a lack of understanding of logarithmic identities or the treatment of constants in integration.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "√1 + x^2 + c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "e^(1 + ln x) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "e.x^2 / 2 + c",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "x^2 + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simplification",
+        "integration",
+        "logarithmic_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_015",
+      "questionText": "∫ √x (1 - √x) dx =",
+      "explanation1": "The correct answer is C because the integrand $\\sqrt{x} (1 - \\sqrt{x})$ can be simplified through distribution to $x^{1/2} - x$. Applying the power rule of integration, $\\int x^n dx = \\frac{x^{n+1}}{n+1} + c$, to each term results in $\\frac{x^{3/2}}{3/2} - \\frac{x^2}{2} + c$. This simplifies to the expression $\\frac{2}{3} x^{3/2} - \\frac{1}{2} x^2 + c$. The calculation is a straightforward application of fundamental integration principles for algebraic functions.",
+      "explanation2": "Option A is incorrect as it introduces an invalid functional form $x^{\\sqrt{x}}$, which does not follow from the power rule. Option B is incorrect because the coefficient of the first term is $1/3$, failing to account for the reciprocal of the exponent $3/2$, which is $2/3$. Option D is incorrect as it provides an exponential solution involving $e$, which is characteristic of transcendental functions and not the algebraic polynomial presented in the problem.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^√x / √x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/3 x^(3/2) - 1/2 x^2 + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2/3 x^(3/2) - 1/2 x^2 + c",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1/2 e^(1/2x)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_functions",
+        "power_rule",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_016",
+      "questionText": "∫ (2x - 1) / (x^2 - x + 3) dx =",
+      "explanation1": "The correct answer is A because the integrand is of the form $\\frac{f'(x)}{f(x)}$. Let $f(x) = x^2 - x + 3$, then its derivative is $f'(x) = 2x - 1$. By the logarithmic rule of integration, $\\int \\frac{f'(x)}{f(x)} dx = \\ln|f(x)| + c$. Therefore, the integral evaluates to $\\ln(x^2 - x + 3) + c$. This rule is a direct consequence of the chain rule applied to the natural logarithm function.",
+      "explanation2": "Option B is incorrect because it suggests the integral of a quotient is simply its numerator, which ignores the integration process. Option C is incorrect as the integral of a non-zero positive function over its domain cannot be zero unless the limits are identical. Option D is incorrect because it lacks the necessary constant of integration $c$, which is mandatory for all indefinite integrals to represent the entire family of antiderivatives.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln(x^2 - x + 3) + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(2x - 1) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "ln(x^2 - x + 3)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "integration",
+        "logarithmic_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_017",
+      "questionText": "Solution of differential equation dy/dx + sin x / sin y = 0",
+      "explanation1": "The correct answer is D because the differential equation $\\frac{dy}{dx} + \\frac{\\sin x}{\\sin y} = 0$ is a separable equation. Rearranging the terms gives $\\sin y dy = -\\sin x dx$. Integrating both sides yields $\\int \\sin y dy = -\\int \\sin x dx$, which results in $-\\cos y = \\cos x + c'$. This can be rewritten as $\\cos y + \\cos x = c$. This follows the standard procedure for solving first-order separable differential equations.",
+      "explanation2": "Option A is incorrect because the integration of $\\sin y$ results in $-\\cos y$, not $\\sin x$. Option B is incorrect as it suggests a direct equality between sine functions, which does not account for the integration process. Option C is incorrect because it uses sine functions instead of the cosine functions that result from the integration of the respective trigonometric terms. These options fail to correctly apply the antiderivative rules for trigonometric functions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "sin x = cos y",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "sin x = sin y",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sin x + sin y = c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "cos y + cos x = c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "differential_equations",
+        "separable_variables"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_018",
+      "questionText": "$\\int \\csc x \\, dx =$",
+      "explanation1": "The correct answer is C. The standard integral $\\int \\csc x \\, dx = \\ln|\\csc x - \\cot x| + c$. Using identities: $\\csc x - \\cot x = \\frac{1 - \\cos x}{\\sin x} = \\frac{2\\sin^2(x/2)}{2\\sin(x/2)\\cos(x/2)} = \\tan(x/2)$. Thus, $\\int \\csc x \\, dx = \\ln\\left|\\tan\\frac{x}{2}\\right| + c$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ln|\\tan x| + c$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\ln|\\csc x| + c$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\ln\\left|\\tan\\frac{x}{2}\\right| + c$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2\\ln|\\tan x| + c$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "integration",
+        "cosecant_integral"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_019",
+      "questionText": "∫ (e^x + cos x) dx =",
+      "explanation1": "The correct answer is A because integration is a linear operator, allowing the expression $\\int (e^x + \\cos x) dx$ to be evaluated as $\\int e^x dx + \\int \\cos x dx$. The antiderivative of $e^x$ is $e^x$, and the antiderivative of $\\cos x$ is $\\sin x$. Summing these results and adding the arbitrary constant of integration $c$ yields $e^x + \\sin x + c$. This is a fundamental application of the basic integration table.",
+      "explanation2": "Option B is incorrect because the derivative of $\\sin x$ is $\\cos x$, meaning the integral of $\\cos x$ must be positive $\\sin x$. Option C is redundant and incorrect for the same sign error. Option D is incorrect because it completely omits the integral of the $e^x$ term, providing only a partial and thus incorrect solution to the problem. These options fail to correctly identify the antiderivatives of the elementary functions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "e^x + sin x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "e^x - sin x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "e^x - sin x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sin x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "exponential_functions",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_020",
+      "questionText": "The slope of tangent to the curve y = x^2 - 2x at P(1, 0) is:",
+      "explanation1": "The correct answer is A because the slope of the tangent to a curve $y = f(x)$ at a given point is defined by the derivative $f'(x)$ evaluated at that point. For the function $y = x^2 - 2x$, the derivative is $\\frac{dy}{dx} = 2x - 2$. Substituting the x-coordinate of the point $P(1, 0)$ into the derivative gives $m = 2(1) - 2 = 0$. A slope of zero indicates that the tangent line at this specific point is horizontal.",
+      "explanation2": "Option B is incorrect because a slope of 1 would require the derivative to evaluate to 1 at $x=1$, which is not supported by the calculation $2(1)-2$. Option C is incorrect as $-2$ is the slope at $x=0$, not at $x=1$. Option D is incorrect since a valid numerical answer exists. These options reflect errors in either the differentiation process or the evaluation of the derivative at the point of tangency.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "application_of_derivatives",
+        "differentiation",
+        "tangent_slope"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_021",
+      "questionText": "∫ dx/x =",
+      "explanation1": "The correct answer is C because by the definition of the natural logarithm, the derivative of $\\ln|x|$ is $1/x$. Consequently, the indefinite integral $\\int \\frac{1}{x} dx$ is $\\ln|x| + c$. The absolute value is used to ensure the argument of the logarithm remains positive, extending the domain of the antiderivative to all non-zero real numbers. This is one of the most fundamental rules in the study of calculus.",
+      "explanation2": "Option A is incorrect because it involves a composite trigonometric function which is unrelated to the reciprocal power. Option B is similarly incorrect as it introduces the tangent function. Option D is incorrect as it suggests a negative logarithm of a tangent function, which is the integral of a different expression entirely. These options confuse the basic power rule for $n=-1$ with more complex trigonometric identities.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "cos(ln x)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "tan(ln x)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "ln|x| + c",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "-ln(tan x)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "integration",
+        "natural_logarithm",
+        "reciprocal_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_040",
+      "questionText": "$\\int_0^1 \\frac{dx}{1 + x^2} =$",
+      "explanation1": "The correct answer is A. The antiderivative of $\\frac{1}{1 + x^2}$ is $\\arctan x$. Evaluating the definite integral: $\\arctan(1) - \\arctan(0) = \\frac{\\pi}{4} - 0 = \\frac{\\pi}{4}$. Options C and D are incorrect as they show indefinite integral forms of different inverse trigonometric functions.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sec^{-1} x + c$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\sin^{-1} x + c$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definite_integrals",
+        "inverse_trigonometry",
+        "arctangent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_022",
+      "questionText": "∫ (sin x + cos x) / (sin x - cos x) dx =",
+      "explanation1": "The correct answer is A because the integrand is a rational function of trigonometric terms where the numerator is the derivative of the denominator. Let $u = \\sin x - \\cos x$, then $du = (\\cos x + \\sin x) dx$. The integral transforms into $\\int \\frac{1}{u} du$, which evaluates to $\\ln|u| + c$. Substituting back for $u$ gives $\\ln|\\sin x - \\cos x| + c$. This demonstrates the effective use of the substitution method in calculus.",
+      "explanation2": "Option B is incorrect because it omits the natural logarithm, suggesting a linear result instead of a logarithmic one. Option C is incorrect because it only accounts for the sine function in the logarithm. Option D is incorrect because it only accounts for the cosine function. Both C and D fail to recognize that the entire denominator must be treated as the variable of substitution to correctly simplify the integral.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln(sin x - cos x) + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "sin x - cos x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "ln(sin x) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "ln(cos x) + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "substitution_method",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_023",
+      "questionText": "∫ dx =",
+      "explanation1": "The correct answer is A because the integral $\\int dx$ is equivalent to $\\int 1 \\cdot dx$ or $\\int x^0 dx$. Applying the power rule $\\int x^n dx = \\frac{x^{n+1}}{n+1} + c$ for $n=0$, we obtain $\\frac{x^{0+1}}{0+1} + c = x + c$. In geometric terms, this represents the antiderivative of a constant function, which is a linear function with a slope equal to that constant. The inclusion of $c$ accounts for the vertical shift of the antiderivative.",
+      "explanation2": "Option B is incorrect because it lacks the constant of integration $c$, which is required for all indefinite integrals. Option C is incorrect as it introduces numerical constants $\\sqrt{3} + 1$ that have no relevance to the problem. Option D is incorrect because it suggests the integral of 1 is 1, which confuses the function with its integral. These errors stem from a misunderstanding of basic integration notation and requirements.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "√3 + 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "basics",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_024",
+      "questionText": "$\\int \\frac{\\sin 2x}{\\cos^2 x} \\, dx =$",
+      "explanation1": "The correct answer is C. Using $\\sin 2x = 2\\sin x\\cos x$: $\\int \\frac{2\\sin x\\cos x}{\\cos^2 x} \\, dx = \\int 2\\tan x \\, dx$. Since $\\int \\tan x \\, dx = \\ln|\\sec x| + c$, we get $2\\ln|\\sec x| + c = \\ln(\\sec^2 x) + c$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ln(\\cos^2 x) + c$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\ln(\\sin^2 x) + c$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\ln(\\sec^2 x) + c$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\ln(\\sin x) + c$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "integration",
+        "logarithms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_025",
+      "questionText": "∫ (x^3 - 3x^2) (3x^2 - 6x) dx =",
+      "explanation1": "The correct answer is A because the integrand is of the form $f(x) \\cdot f'(x)$. Let $u = x^3 - 3x^2$, then $du = (3x^2 - 6x) dx$. The integral transforms into $\\int u du$, which evaluates to $\\frac{u^2}{2} + c$. Substituting $x^3 - 3x^2$ back for $u$ results in $\\frac{(x^3 - 3x^2)^2}{2} + c$. This is a standard application of the substitution method where the derivative of one factor is present as the other factor.",
+      "explanation2": "Option B is incorrect because it omits the squaring and the denominator of 2 required by the power rule for $u^1$. Option C is incorrect as it omits the integration constant and the power rule application entirely. Option D is incorrect since option A provides the mathematically correct solution. These errors often occur when the chain rule in reverse is not fully applied during the integration process.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(x^3 - 3x^2)^2 / 2 + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(x^3 - 3x^2) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x^3 - 3x^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "power_rule",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_026",
+      "questionText": "∫e^x sin 2x dx =",
+      "explanation1": "The correct answer is D because none of the provided options A, B, or C match the actual result of the integral. Applying the formula $\\int e^{ax} \\sin bx dx = \\frac{e^{ax}}{a^2 + b^2} (a \\sin bx - b \\cos bx) + c$ with $a=1$ and $b=2$, we obtain $\\frac{e^x}{5} (\\sin 2x - 2 \\cos 2x) + c$. Since this expression is not listed, 'None of above' is the correct choice.",
+      "explanation2": "Option A is incorrect because it simplifies the trigonometric part too much and ignores the exponential integration formula. Option B is incorrect for similar reasons, as it does not account for the specific constants produced by integration by parts. Option C is incorrect because the coefficient $1/2$ is incorrect; the correct denominator is 5. These options represent common incorrect guesses for integrals involving products of transcendental functions.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "(e^x sin x) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(e^x cos x) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(e^x sin x)/2 + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "exponential_functions",
+        "integration_by_parts",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_027",
+      "questionText": "∫cot x sin(ln(sin x)) dx =",
+      "explanation1": "The correct answer is A because we can use the substitution $u = \\ln(\\sin x)$. The derivative of $u$ is $du = \\cot x dx$. The integral then becomes $\\int \\sin(u) du$, which is $-\\cos(u) + c$. Substituting back for $u$ yields $-\\cos(\\ln(\\sin x)) + c$. This problem is a multi-step substitution task that tests the student's ability to recognize functional compositions and their derivatives within an integrand.",
+      "explanation2": "Option B is incorrect because it suggests the integral of sine is positive sine. Option C is incorrect as it introduces an exponential form $e^{\\sin x}$ which is entirely unrelated to the sine of a logarithm. Option D is incorrect because it misses the negative sign that results from the antiderivative of the sine function. These errors reflect a failure to correctly identify the nested functions or the basic trigonometric integration rules.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "-cos(ln(sin x)) + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "sin(ln(sin x)) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "e^sin x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "cos(ln(sin x)) + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "chain_rule",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_028",
+      "questionText": "∫dx / (x^2 - 9) =",
+      "explanation1": "The correct answer is A because the integral $\\int \\frac{dx}{x^2 - a^2}$ follows the standard formula $\\frac{1}{2a} \\ln|\\frac{x-a}{x+a}| + c$. In this case, $a^2 = 9$, so $a = 3$. Substituting $a=3$ into the formula gives $\\frac{1}{6} \\ln|\\frac{x-3}{x+3}| + c$. This result can also be derived using the method of partial fractions, which decomposes the integrand into simpler rational terms.",
+      "explanation2": "Option B is incorrect because the terms in the numerator and denominator of the logarithmic argument are swapped. Option C is incorrect because it uses the arctangent formula, which is only applicable for integrals of the form $\\int \\frac{dx}{x^2 + a^2}$. Option D is incorrect because a valid standard solution exists. These mistakes often stem from confusing the signs in the denominator of the integrand or the corresponding integral formulas.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/6 ln((x-3)/(x+3)) + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1/6 ln((x+3)/(x-3)) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/9 tan^-1 (x/3) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "partial_fractions",
+        "integration",
+        "logarithmic_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_029",
+      "questionText": "∫e^sin x cos x dx =",
+      "explanation1": "The correct answer is A because we can use the substitution method. Let $u = \\sin x$, then $du = \\cos x dx$. Substituting these into the integral transforms it into $\\int e^u du$. The antiderivative of $e^u$ is simply $e^u + c$. Replacing $u$ with $\\sin x$ results in the final answer $e^{\\sin x} + c$. This is a direct application of the substitution rule for exponential functions with composite exponents.",
+      "explanation2": "Option B is incorrect because it uses $\\cos x$ as the exponent, which would require $-\\sin x$ in the integrand. Option C is incorrect because it ignores the trigonometric component of the exponent entirely. Option D is incorrect since the correct solution is indeed provided in Option A. These errors typically arise from neglecting the $du$ term in the substitution or failing to correctly identify the inner function $u(x)$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "e^sin x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "e^cos x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "e^x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "exponential_functions",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_031",
+      "questionText": "$\\int e^{\\ln(\\sec x)} \\, dx =$",
+      "explanation1": "The correct answer is B. The integrand simplifies: $e^{\\ln(\\sec x)} = \\sec x$. The standard integral $\\int \\sec x \\, dx = \\ln|\\sec x + \\tan x| + c$. This is derived by multiplying by $\\frac{\\sec x + \\tan x}{\\sec x + \\tan x}$ and using substitution $u = \\sec x + \\tan x$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ln|\\sec x| + c$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\ln|\\sec x + \\tan x| + c$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\ln|\\ln(\\cos x)| + c$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\ln(\\sec x) + c$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "integration",
+        "logarithmic_identities",
+        "secant_integral"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_032",
+      "questionText": "∫e^ln(sin x) dx =",
+      "explanation1": "The correct answer is A because the integrand $e^{\\ln(\\sin x)}$ simplifies to $\\sin x$ by the property that $e^{\\ln(u)} = u$. The integral $\\int \\sin x dx$ yields $-\\cos x + c$. This problem is an exercise in utilizing logarithmic identities to simplify a seemingly complex transcendental integrand into a basic trigonometric one before performing a standard integration.",
+      "explanation2": "Option B is incorrect because it provides the integral of $1/x$ as applied to $\\sin x$, which is not relevant here. Option C is incorrect as it introduces unnecessary logarithmic complexity. Option D is incorrect because it gives the integral of the cotangent function. These mistakes arise from either failing to simplify the exponent or incorrectly identifying the antiderivative of the sine function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-cos x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ln|sin x| + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "ln|ln(sin x)| + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "ln(cos x) + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "integration",
+        "logarithmic_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_033",
+      "questionText": "Solution of differential equation dy/dx = 1 / √(1 - x^2) is:",
+      "explanation1": "The correct answer is A because the differential equation $\\frac{dy}{dx} = \\frac{1}{\\sqrt{1 - x^2}}$ can be solved by direct integration of both sides with respect to $x$. Thus, $y = \\arcsin x + c$. By definition of inverse trigonometric functions, the derivative of $\\arcsin x$ is $\\frac{1}{\\sqrt{1 - x^2}}$. This is a direct application of inverse sine differentiation in reverse.",
+      "explanation2": "Option B is incorrect because the derivative of $\\arccos x$ is $-\\frac{1}{\\sqrt{1 - x^2}}$, which differs by a negative sign. Option C is incorrect as the exponential function is unrelated to the rational square root form of the integrand. Option D is incorrect because the valid solution is listed. These options reflect confusion between the different inverse trigonometric derivatives.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = arcsin x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "y = arccos x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "y = e^x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "integration",
+        "inverse_trigonometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_034",
+      "questionText": "∫_a^b f(x) dx =",
+      "explanation1": "The correct answer is A because it expresses a fundamental property of definite integrals. When the limits of integration are interchanged, the sign of the integral is reversed. Mathematically, $\\int_a^b f(x) dx = - \\int_b^a f(x) dx$. This property is crucial for manipulating integral expressions in complex calculations and follows from the definition of the definite integral as the difference of antiderivatives evaluated at the limits.",
+      "explanation2": "Option B is incorrect because it suggests that swapping the limits has no effect on the value of the integral, which violates the fundamental theorem of calculus. Option C and D are incorrect as they provide specific inverse trigonometric functions that are unrelated to the general property being tested. These distractors attempt to confuse a general rule with specific antiderivatives.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-∫_b^a f(x) dx",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "∫_b^a f(x) dx",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sin^-1 x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "tan^-1 x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "calculus_fundamentals",
+        "definite_integrals",
+        "properties_of_integrals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_035",
+      "questionText": "∫_1^2 (x^2 + 1) dx =",
+      "explanation1": "The correct answer is C because by applying the fundamental theorem of calculus, the indefinite integral is $\\frac{x^3}{3} + x$. Evaluating this from 1 to 2 gives $(\\frac{8}{3} + 2) - (\\frac{1}{3} + 1) = \\frac{14}{3} - \\frac{4}{3} = \\frac{10}{3}$. The calculation involves basic arithmetic with fractions and the application of the power rule for integration.",
+      "explanation2": "Option A is incorrect because $5/2$ is not the result of the evaluation. Option B is incorrect similarly. Option D is incorrect as it represents a calculation error in either the integration or the substitution of the limits. These options represent common mistakes made during the subtraction of the evaluated bounds or errors in the fractional arithmetic involved.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "5/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "8/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10/3",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "3/2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "definite_integrals",
+        "fundamental_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_036",
+      "questionText": "∫_0^π/4 cos 2x dx =",
+      "explanation1": "The correct answer is B because the integral of $\\cos 2x$ is $\\frac{\\sin 2x}{2}$. Applying the limits from $0$ to $\\pi/4$, we get $[\\frac{\\sin(\\pi/2)}{2} - \\frac{\\sin 0}{2}] = \\frac{1}{2} - 0 = 1/2$. This process involves the chain rule for integration where the coefficient of $x$ in the trigonometric argument must be accounted for by division.",
+      "explanation2": "Option A is incorrect because it misses the division by 2, yielding 1. Option C is incorrect as it results from multiplying by 2 instead of dividing. Option D is incorrect as it introduces unrelated constants involving $\\sqrt{3}$. These errors occur when the student forgets the integration rule for $f(ax)$ or makes mistakes in evaluating the sine function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "√3 + 1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "chain_rule",
+        "definite_integrals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_037",
+      "questionText": "∫_1^2 ln x dx =",
+      "explanation1": "The correct answer is A because the integral of $\\ln x$ is $x \\ln x - x$. Evaluating this from 1 to 2 gives $[2 \\ln 2 - 2] - [1 \\ln 1 - 1] = \\ln 4 - 2 + 1 = \\ln 4 - 1$. Since $1 = \\ln e$, this can be rewritten as $\\ln(4/e)$. This demonstrates the use of logarithmic properties to simplify the final numerical result obtained from integration by parts.",
+      "explanation2": "Option B is incorrect because it uses $e^2$, which would result from a different subtraction. Option D is incorrect because it uses $\\ln(2/e)$, which fails to account for the $x$ coefficient in the $x \\ln x$ term. These options represent common algebraic errors in simplifying logarithmic expressions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln(4/e)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ln(4/e^2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "ln(4/e)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "ln(2/e)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "integration_by_parts",
+        "definite_integrals",
+        "logarithms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_038",
+      "questionText": "∫_0^π/2 sin x dx =",
+      "explanation1": "The correct answer is B because the antiderivative of $\\sin x$ is $-\\cos x$. Evaluating the definite integral from $0$ to $\\pi/2$ yields $[-\\cos(\\pi/2)] - [-\\cos(0)] = 0 - (-1) = 1$. This is a standard result representing the area under one-quarter of a sine wave cycle. The correct application involves careful management of the negative signs.",
+      "explanation2": "Option A is incorrect because it mistakes the integral for the limit itself. Option C is incorrect as it introduces a factor of 1/4. Option D is incorrect as it provides an indefinite integral expression which is inappropriate for a definite integral. These errors reflect a failure to apply the fundamental theorem of calculus correctly.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "π/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "π/4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sin^-1 x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "definite_integrals",
+        "fundamental_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_039",
+      "questionText": "∫_1^2 dx/x =",
+      "explanation1": "The correct answer is A because the indefinite integral of $1/x$ is $\\ln|x|$. Evaluating the definite integral from 1 to 2 requires calculating $\\ln(2) - \\ln(1)$. Since $\\ln(1) = 0$, the result simplifies to $\\ln 2$. This represents the area under the hyperbola between $x=1$ and $x=2$ and is a foundational example of logarithmic integration.",
+      "explanation2": "Option B is incorrect because $\\ln 1 = 0$, which is only the value at the lower bound. Option C is incorrect as $e$ is the base of the logarithm, not the result. Option D is incorrect as $\\sqrt{3}$ has no relevance to the integral of a reciprocal function. These distractors target students who may confuse integral results with common constants.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln 2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ln 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "e",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "√3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definite_integrals",
+        "natural_logarithm",
+        "hyperbolic_area"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_041",
+      "questionText": "∫_0^1 e^x dx =",
+      "explanation1": "The correct answer is A because the antiderivative of $e^x$ is $e^x$. Applying the fundamental theorem of calculus over the interval $[0, 1]$, we compute $e^1 - e^0 = e - 1$. This calculation is a basic exercise in evaluating exponential functions at common bounds and illustrates the unique property of the exponential function being its own derivative and antiderivative.",
+      "explanation2": "Option B is incorrect because it adds 1 instead of subtracting it. Option C and D are incorrect as they provide indefinite integral forms of inverse trigonometric functions, which have no connection to the integration of an exponential function. Such distractors test for fundamental confusion between function families.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "e - 1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "e + 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "cos^-1 x + c",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sin^-1 x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "exponential_functions",
+        "definite_integrals",
+        "fundamental_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_042",
+      "questionText": "$\\int_0^{\\pi/4} \\sec^2 x \\, dx =$",
+      "explanation1": "The correct answer is A. The indefinite integral of $\\sec^2 x$ is $\\tan x$ (since $\\frac{d}{dx}\\tan x = \\sec^2 x$). Evaluating the definite integral: $\\int_0^{\\pi/4} \\sec^2 x \\, dx = [\\tan x]_0^{\\pi/4} = \\tan(\\pi/4) - \\tan(0) = 1 - 0 = 1$. Option B would only occur for an odd function over a symmetric interval. Option C is the indefinite integral of $\\sec x$, not $\\sec^2 x$. Option D gives an indefinite form with an arbitrary constant, but this is a definite integral with a specific numerical value.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\ln|\\sec x + \\tan x|$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\tan x + C$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "definite_integrals",
+        "tangent_derivative"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_043",
+      "questionText": "$\\int_0^{\\pi/4} \\tan x \\, dx =$",
+      "explanation1": "The correct answer is A. The integral $\\int \\tan x \\, dx = \\ln|\\sec x| + C$. Evaluating from $0$ to $\\pi/4$: $[\\ln|\\sec x|]_0^{\\pi/4} = \\ln|\\sec(\\pi/4)| - \\ln|\\sec(0)| = \\ln(\\sqrt{2}) - \\ln(1) = \\ln \\sqrt{2} - 0 = \\ln \\sqrt{2}$. Option B gives a negative value ($\\ln \\frac{1}{2} = -\\ln 2$), which is incorrect. Options C and D present inverse trigonometric functions as indefinite results, which are fundamentally different from the logarithmic antiderivative of tangent.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ln \\sqrt{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\ln \\frac{1}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan^{-1} x + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\sin^{-1} x + C$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "definite_integrals",
+        "logarithms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_044",
+      "questionText": "∫_0^1 cos x dx =",
+      "explanation1": "The correct answer is A because the antiderivative of $\\cos x$ is $\\sin x$. Evaluating the definite integral from 0 to 1 gives $\\sin(1) - \\sin(0) = \\sin 1$. This is a straightforward application of the fundamental theorem of calculus using basic trigonometric integration rules and assumes the input is in radians.",
+      "explanation2": "Option B is incorrect because it introduces a division by 2. Option C is incorrect as it provides $\\pi/2$, which is not the value of the sine function at 1. Option D is incorrect because it gives an indefinite inverse trigonometric form which is unrelated to the problem. These errors arise from incorrect recall of antiderivatives.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "sin 1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "sin 1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "π/2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sin^-1 x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "definite_integrals",
+        "fundamental_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_045",
+      "questionText": "∫_0^1 dx / √(1 - x^2) =",
+      "explanation1": "The correct answer is A because the integral of $\\frac{1}{\\sqrt{1 - x^2}}$ is $\\arcsin x$. Evaluating from 0 to 1 gives $\\arcsin(1) - \\arcsin(0) = \\pi/2 - 0 = \\pi/2$. This integral represents the area under the curve that defines a part of the unit circle and is a fundamental constant in trigonometric calculus related to the circle's properties.",
+      "explanation2": "Option B is incorrect because $\\pi/4$ is the result of the arctangent integral. Option C is incorrect as the integral is positive. Option D is incorrect because it provides an indefinite form which is not appropriate for a definite integral. These distractions test the ability to differentiate between the various inverse trigonometric antiderivatives.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "π/2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "π/4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sin^-1 x + c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definite_integrals",
+        "inverse_trigonometry",
+        "arcsine"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_046",
+      "questionText": "The area bounded by y = x-axis and the curve y = 4x - x^2 is:",
+      "explanation1": "The correct answer is A because the area is found by integrating the curve $y = 4x - x^2$ between its x-intercepts 0 and 4. The area is $\\int_0^4 (4x - x^2) dx = [2x^2 - \\frac{x^3}{3}]_0^4 = 32 - \\frac{64}{3} = \\frac{32}{3}$. This is a standard application of definite integration for calculating the area bounded by a parabola and the x-axis.",
+      "explanation2": "Option B is incorrect because 32 is the result before the subtraction of the cubic term. Option C is incorrect as it results from an error in the coefficient. Option D is incorrect because 64 is the value if the denominator were ignored. These errors reflect failures in basic polynomial integration or fractional subtraction.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "32/3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "32",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "64/3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "64",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definite_integrals",
+        "area_under_curve",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_047",
+      "questionText": "∫_2^3 dx / (x^2 - x) =",
+      "explanation1": "The correct answer is A because the integrand decomposes into $\\frac{1}{x-1} - \\frac{1}{x}$. Integrating gives $\\ln|\\frac{x-1}{x}|$. Evaluating from 2 to 3, we get $\\ln(2/3) - \\ln(1/2) = \\ln(4/3)$. This result demonstrates the application of partial fraction decomposition combined with logarithmic properties to solve a rational integral over a specific interval.",
+      "explanation2": "Option B is incorrect because the ratio is inverted. Option C is incorrect as $\\ln 2$ is only part of the evaluation. Option D is incorrect because the integral is non-zero. These mistakes often stem from errors in partial fraction constants or logarithmic subtraction rules applied during the evaluation of limits.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln(4/3)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ln(3/4)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "ln 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "partial_fractions",
+        "definite_integrals",
+        "logarithms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_048",
+      "questionText": "∫_0^π/2 (sin x)^3 cos x dx =",
+      "explanation1": "The correct answer is A because using the substitution $u = \\sin x$, the integral becomes $\\int_0^1 u^3 du = \\frac{1}{4}$. This demonstrates how a change of variables simplifies a trigonometric product into a simple power function for easier evaluation and is a classic example of using the power rule for integration on trigonometric functions.",
+      "explanation2": "Option B is incorrect because it uses the wrong exponent. Option C is incorrect as it provides a constant unrelated to the power rule. Option D is incorrect as the integrand is positive. These errors reflect a failure to correctly perform the substitution or a lack of understanding of the definite integration process.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/4",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "π/2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "substitution_method",
+        "definite_integrals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_049",
+      "questionText": "∫_0^b dx / (x^2 + a^2) =",
+      "explanation1": "The correct answer is C because the indefinite integral is $\\frac{1}{a} \\arctan(x/a)$. Evaluating from 0 to $b$ yields $\\frac{1}{a} \\arctan(b/a) - 0 = \\frac{1}{a} \\arctan(b/a)$. This result follows directly from the standard formula for integrals of rational functions that lead to inverse trigonometric forms and correctly applies the bounds.",
+      "explanation2": "Option A is incorrect because it provides only the indefinite integral form. Option B is incorrect as it includes the constant $c$. Option D is incorrect because the correct solution is provided. These distractions test whether the student can distinguish between indefinite and definite integral expressions and apply limits correctly.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/a tan^-1(x/a)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/a tan^-1(x/a) + c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/a tan^-1(b/a)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definite_integrals",
+        "inverse_trigonometry",
+        "arctangent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_050",
+      "questionText": "∫_e^(e^2) dx / (x ln x) =",
+      "explanation1": "The correct answer is A because using $u = \\ln x$, the integral transforms to $\\int_1^2 \\frac{1}{u} du = \\ln 2$. This problem tests the recognition of the logarithmic derivative in the denominator and the correct adjustment of limits during substitution. It is a practical application of the change of variables formula in definite integration.",
+      "explanation2": "Option B is incorrect as it results from a failure to subtract the logs. Option C is incorrect as 1 would be the result if the limits were different. Option D is incorrect because 2 is the upper limit for $u$, not the final value. These errors commonly occur when students forget to change the integration limits.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln 2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ln 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "definite_integrals",
+        "logarithms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_051",
+      "questionText": "The order and degree of the differential equation d^2y/dx^2 + y(dy/dx)^2 - x = 0 are respectively:",
+      "explanation1": "The correct answer is A because the order is the highest derivative (2nd) and the degree is its power (1st) after rationalization. In the given equation, $\\frac{d^2y}{dx^2}$ is the highest order derivative, and it is raised to the power of 1. Classification of differential equations by order and degree is a fundamental skill in solving them.",
+      "explanation2": "Option B is incorrect because it confuses order with degree. Option C is incorrect as it suggests the degree is 2. Option D is incorrect as it provides arbitrary values. These errors show a fundamental misunderstanding of how to classify differential equations based on their derivative terms and their respective algebraic powers.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2, 1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1, 2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2, 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2, 4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "order_and_degree",
+        "classification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_052",
+      "questionText": "The order of the differential equation of all circles whose axes coincide with the axis of ordinates is:",
+      "explanation1": "The correct answer is A because the family $x^2 + (y-k)^2 = r^2$ has two arbitrary constants ($k$ and $r$), requiring a second-order differential equation. Differentiating twice allows for the elimination of both independent parameters, resulting in a differential equation that describes all circles whose centers lie on the y-axis.",
+      "explanation2": "Option B is incorrect because three constants are not present. Option C is incorrect as the order is too high. Option D is incorrect because a first-order equation would only eliminate one constant. These mistakes occur when students fail to correctly identify the number of independent parameters in the general equation.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "order",
+        "geometric_families"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_053",
+      "questionText": "The degree of the differential equation (d^2y/dx^2)^(3/2) = (dy/dx)^2 + x is:",
+      "explanation1": "The correct answer is A because squaring both sides to rationalize gives $(\\frac{d^2y}{dx^2})^3 = [(\\frac{dy}{dx})^2 + x]^2$, making the degree 3. The degree is defined as the power of the highest order derivative once the equation is free from radicals and fractional exponents, which is a key step in this analysis.",
+      "explanation2": "Option B is incorrect as it might be based on the first derivative. Option C is incorrect because it ignores rationalization. Option D is incorrect as it provides an unrelated value. These errors stem from a failure to follow the formal procedure for determining the degree of an equation containing radicals.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rationalization",
+        "differential_equations",
+        "degree"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_054",
+      "questionText": "The differential equation representing the family of curves y = a cos(x + b), where a, b are parameters, is:",
+      "explanation1": "The correct answer is B because $y'' = -a \\cos(x+b) = -y$, leading to $y'' + y = 0$. This second-order linear differential equation represents the family of curves where the second derivative is proportional to the negative of the function itself, a characteristic of trigonometric oscillatory behavior.",
+      "explanation2": "Option A is incorrect because the sign would result from an exponential family. Option C is incorrect as it is a first-order equation. Option D is incorrect since the correct equation is a standard result. These errors typically involve signs or incorrect identification of the relationship between derivatives and the original function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "d^2y/dx^2 - y = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "d^2y/dx^2 + y = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "dy/dx - y = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "differential_equations",
+        "formation_of_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_055",
+      "questionText": "The differential equations of all conics whose axes coincide with the co-ordinate axis is:",
+      "explanation1": "The correct answer is C because differentiating $Ax^2 + By^2 = 1$ twice and eliminating $A$ and $B$ leads to $xyy'' + x(y')^2 - yy' = 0$. This reflects the general property of conics centered at the origin with axes aligned to the coordinate system, where the relationship between the variables and their derivatives is constrained by the conic's geometry.",
+      "explanation2": "Option A and B are incorrect as they represent simpler relationships. Option D is incorrect as it represents circles. These options represent either oversimplification or a failure to correctly differentiate and eliminate two distinct arbitrary constants from the general conic equation which describes the family.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "d^2y/dx^2 = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "d^3y/dx^3 = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "xy d^2y/dx^2 + x(dy/dx)^2 - y dy/dx = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "d^2y/dx^2 + y = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "conic_sections",
+        "formation_of_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_056",
+      "questionText": "The differential equation of all st. lines which are at a constant distance 'p' from the origin is:",
+      "explanation1": "The correct answer is A because substituting $m = y'$ into $y - xy' = p \\sqrt{1 + m^2}$ and squaring gives $(y - xy')^2 = p^2(1 + (y')^2)$. This differential equation characterizes the family of lines that maintain a fixed distance from the origin, utilizing the relationship between the slope and the intercept in normal form.",
+      "explanation2": "Option B is incorrect because it omits the square. Option C and D are incorrect as they introduce negative signs. These distractors aim to catch students who might misremember the distance formula from the origin to a line or the algebraic manipulation required to eliminate the square root.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "(y - xy')^2 = p^2(1 + (y')^2)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(y - xy')^2 = p^2(1 + y')",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(y - xy')^2 = p^2(1 - (y')^2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(y - xy')^2 = p^2(1 - y')",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "differential_equations",
+        "tangents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_057",
+      "questionText": "The solution of dy/dx = 2^-y is:",
+      "explanation1": "The correct answer is C because integrating $2^y dy = dx$ gives $\\frac{2^y}{\\ln 2} = x + c$, which simplifies to $2^y = x \\ln 2 + k$. This follows the standard procedure for solving first-order separable equations and accounts for the specific rule for integrating exponential functions with a base other than $e$.",
+      "explanation2": "Option A is incorrect because it includes an extra $2^x$ term. Option B is incorrect as it omits the natural log term. Option D is incorrect because it suggests a simple one-to-one relationship between exponents. These errors stem from neglecting the specific rules for integrating non-e exponential bases.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2^y = 2^x ln 2 + k",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2^y = 2.x + k",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2^y = x ln 2 + k",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2^y = 2^x + k",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "exponential_functions",
+        "separable_variables"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_058",
+      "questionText": "Solution of dy/dx = y + xy + x + 1 is:",
+      "explanation1": "The correct answer is A because factoring gives $\\frac{dy}{dx} = (y+1)(x+1)$, which separates to $\\ln(y+1) = \\frac{x^2}{2} + x + c$, or $y+1 = Ae^{x^2/2 + x}$. This is a clear example of solving a separable first-order differential equation using factoring and the properties of natural logarithms to isolate the dependent variable.",
+      "explanation2": "Option B is incorrect because it introduces an $x e^x$ term. Option C is incorrect as it ignores the quadratic term. Option D is incorrect as the solution is provided. These errors occur when the student fails to factor the original expression or makes mistakes in the integration of the polynomial terms.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "y + 1 = Ae^(x^2/2 + x)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "y + 1 = Axe^x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "y = Ce^x + 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "factoring",
+        "separable_variables"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_059",
+      "questionText": "Solution of dy/dx = (x^2 + xy) / x^2 is:",
+      "explanation1": "The correct answer is B based on the assumption that the equation simplifies to $\\frac{dy}{dx} = x + 1$. Integrating yields $y = \\frac{x^2}{2} + x + c$. This is consistent with common textbook problems where the integrand is a simple polynomial, and it demonstrates the basic application of the power rule to solve a first-order differential equation.",
+      "explanation2": "Option A is incorrect as it would be the solution to a more complex equation. Option C is incorrect because the exponential function does not result from integrating a polynomial. Option D is incorrect as a solution is provided. These options reflect either more advanced techniques or unrelated functional forms.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = x ln x + cx",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "y = x^2/2 + x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "y = e^x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "integration",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_16_060",
+      "questionText": "Solution of differential equation dy/dx = √(1 - y^2) / √(1 - x^2) is:",
+      "explanation1": "The correct answer is C because separating gives $\\frac{dy}{\\sqrt{1-y^2}} = \\frac{dx}{\\sqrt{1-x^2}}$, which integrates to $\\arcsin y = \\arcsin x + c$. This solution directly utilizes the known antiderivatives for the inverse sine function and correctly applies the method of separation of variables to a first-order differential equation.",
+      "explanation2": "Option A is incorrect because it suggests the sum is constant. Option B is incorrect for sign errors. Option D is incorrect as a valid solution is derived. These errors often stem from incorrect algebraic manipulation of the separable terms or misidentifying the correct inverse trigonometric antiderivative.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "sin^-1 y + sin^-1 x = c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "sin^-1 y - sin^-1 x = c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sin^-1 y = sin^-1 x + c",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differential_equations",
+        "inverse_trigonometry",
+        "separable_variables"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 60
+  }
+}

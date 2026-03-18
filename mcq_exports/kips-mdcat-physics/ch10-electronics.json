@@ -1,0 +1,883 @@
+{
+  "name": "Electronics",
+  "slug": "ch10-electronics",
+  "sortOrder": 10,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "KIPS_PHY_10_001",
+      "questionText": "Which component is primarily responsible for allowing current in only one half-cycle in a half-wave rectifier?",
+      "explanation1": "The diode is the primary rectifying element in a half-wave rectifier. By virtue of its unidirectional conduction property — conducting when forward-biased (positive half-cycle) and blocking when reverse-biased (negative half-cycle) — it permits current flow through the load $R_L$ during only one half-cycle of the AC input. This selective conduction is the defining mechanism of rectification, converting AC to pulsating DC.",
+      "explanation2": "A capacitor (A) functions as a filter element to smooth the pulsating DC output after rectification, not to enforce unidirectional conduction. A resistor (B) is a passive, linear element that allows current in both directions equally. A transformer (D) steps voltage up or down and provides galvanic isolation, but it transmits both half-cycles of AC unchanged. None of these components exhibit the rectifying asymmetry that defines the diode's role.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capacitor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Resistor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Diode",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Transformer",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectification",
+        "diode",
+        "half-wave rectifier",
+        "unidirectional conduction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_002",
+      "questionText": "What is the nature of the output voltage of a half-wave rectifier without a filter?",
+      "explanation1": "Without a filter capacitor, the output of a half-wave rectifier is pulsating DC — it flows in one direction only (satisfying the DC criterion) but varies periodically between zero and the peak value $V_p$, producing discrete pulses at the same frequency as the input. It is not pure DC, which would require a constant voltage. The output is zero for the blocked half-cycles and sinusoidal in shape during the conducting half-cycles.",
+      "explanation2": "Pure DC (A) implies a constant, non-varying voltage — achievable only after filtering. Sinusoidal AC (B) alternates in polarity, which the rectifier output does not. Alternating current (D) reverses direction periodically, whereas the rectifier output always maintains the same polarity. The distinguishing feature of the unfiltered half-wave output is that it is unipolar yet non-steady, hence pulsating DC.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pure DC",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Sinusoidal AC",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Pulsating DC",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Alternating Current",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectification",
+        "half-wave rectifier",
+        "pulsating DC",
+        "output waveform"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_003",
+      "questionText": "In a half-wave rectifier, the transformer is used to:",
+      "explanation1": "The transformer in a half-wave rectifier circuit serves all three stated functions simultaneously. It can step up the voltage ($V_s > V_p$) for high-voltage applications, step down ($V_s < V_p$) for low-voltage DC supplies, and provides galvanic isolation between the mains supply and the output circuit — a critical safety feature. The turns ratio $n = N_s / N_p$ determines whether voltage is stepped up or down, while the core inherently provides isolation.",
+      "explanation2": "Option A (step up only) and option B (step down only) are both correct in their respective contexts but incomplete — the transformer's function depends on the turns ratio and application requirement. Option C (isolation only) is likewise a valid but partial description. Since the transformer performs all three functions depending on design, excluding any one of them yields an incomplete answer. Therefore 'all of the above' is the only comprehensive and correct choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Step up voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Step down voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Provide isolation",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "isolation",
+        "transformer",
+        "half-wave rectifier",
+        "step-up",
+        "step-down"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_004",
+      "questionText": "What is the conduction angle of the diode in a half-wave rectifier?",
+      "explanation1": "In a half-wave rectifier, the diode conducts only during the positive half-cycle of the AC input sinusoid. One complete AC cycle spans $360°$; the diode is forward-biased and conducts for exactly one half of this — from $0°$ to $180°$ — giving a conduction angle of $180°$. During the remaining $180°$ (negative half-cycle), the diode is reverse-biased and no current flows through the load.",
+      "explanation2": "A conduction angle of $90°$ (A) would imply the diode conducts for only one quarter of the cycle, which is not the case in standard half-wave rectification. $270°$ (C) would mean three-quarters of a cycle conduct, which corresponds to no standard single-diode rectifier topology. $360°$ (D) would mean conduction throughout the full cycle, which describes a short circuit rather than rectification. Only $180°$ correctly represents half-cycle conduction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "90°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "180°",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "270°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "360°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "diode",
+        "half-wave rectifier",
+        "conduction angle",
+        "forward bias"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_005",
+      "questionText": "How many diodes conduct during each half-cycle in a bridge rectifier?",
+      "explanation1": "In a bridge rectifier, four diodes are arranged in a bridge configuration. During the positive half-cycle, diodes $D_1$ and $D_3$ are forward-biased and conduct, while $D_2$ and $D_4$ are reverse-biased. During the negative half-cycle, $D_2$ and $D_4$ conduct and $D_1$, $D_3$ are blocked. In both cases, exactly two diodes are conducting simultaneously, establishing a current path through the load $R_L$ in the same direction for both half-cycles.",
+      "explanation2": "One diode conducting (A) describes the half-wave rectifier topology. Three diodes conducting simultaneously (C) does not correspond to any standard bridge rectifier conduction path — the circuit topology requires current to enter through one diode, pass through the load, and exit through another, always totaling two. All four diodes conducting simultaneously (D) would represent a short-circuit condition, collapsing the output voltage to near zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bridge rectifier",
+        "full-wave rectification",
+        "diode conduction",
+        "current path"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_006",
+      "questionText": "What is a key disadvantage of a bridge rectifier compared to a center-tapped rectifier?",
+      "explanation1": "The bridge rectifier requires four diodes, compared to only two diodes for a center-tapped full-wave rectifier. This is its primary disadvantage: higher component count, increased circuit complexity, and additional forward voltage drops. Each half-cycle has current passing through two diodes in series, incurring a voltage drop of $2V_F$ (approximately $1.4\\ \\text{V}$ for silicon), reducing the effective output voltage relative to the center-tapped configuration.",
+      "explanation2": "The bridge rectifier does not have higher $PIV$ requirements (A) — in fact, the $PIV$ per diode in a bridge rectifier is $V_m$, whereas in a center-tapped rectifier it is $2V_m$, making the bridge superior in this regard. The rectification efficiency (C) of a full-wave rectifier is approximately $81.2\\%$ for both topologies. Ripple frequency (D) is $2f$ for both full-wave configurations, so this is not a distinguishing disadvantage.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Higher PIV",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Requires more diodes",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Lower efficiency",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Higher ripple frequency",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "comparison",
+        "bridge rectifier",
+        "center-tapped rectifier",
+        "PIV",
+        "diode count"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_007",
+      "questionText": "In a full-wave rectifier, if the peak voltage is 30 V, what is the RMS voltage at the output?",
+      "explanation1": "For a full-wave rectified output, the RMS voltage is related to the peak voltage by $V_{rms} = \\frac{V_m}{\\sqrt{2}}$. Substituting $V_m = 30\\ \\text{V}$: $V_{rms} = \\frac{30}{\\sqrt{2}} = \\frac{30}{1.414} \\approx 21.2\\ \\text{V}$. This relationship holds because the full-wave rectified waveform has the same RMS value as the original sinusoid, since both half-cycles contribute equally to the RMS calculation.",
+      "explanation2": "$30\\ \\text{V}$ (A) equals the peak voltage $V_m$, not the RMS value. $15\\ \\text{V}$ (C) equals $V_m / 2$, which has no standard significance in rectifier analysis. $9.55\\ \\text{V}$ (D) corresponds to $V_m / \\pi \\approx 9.55\\ \\text{V}$, which is the average (DC) value of the full-wave rectified output: $V_{avg} = \\frac{2V_m}{\\pi}$, not the RMS value. These are distinct quantities that must not be conflated.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 V",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "21.2 V",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "15 V",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9.55 V",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "calculation",
+        "RMS voltage",
+        "full-wave rectifier",
+        "peak voltage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_008",
+      "questionText": "The applied input A.C. power to a half-wave rectifier is 100 watts. The D.C. output power obtained is 40 watts. What is the rectification efficiency?",
+      "explanation1": "Rectification efficiency is defined as the ratio of DC output power to the applied AC input power, expressed as a percentage: $\\eta = \\frac{P_{DC}}{P_{AC}} \\times 100\\%$. Substituting the given values: $\\eta = \\frac{40\\ \\text{W}}{100\\ \\text{W}} \\times 100\\% = 40\\%$. This is consistent with the theoretical maximum rectification efficiency of a half-wave rectifier, which is $\\eta_{max} \\approx 40.6\\%$ (neglecting diode forward resistance).",
+      "explanation2": "$50\\%$ (A) has no basis from the given data ($40/100 \\neq 0.5$). $80\\%$ (B) would correspond to $P_{DC} = 80\\ \\text{W}$, which contradicts the stated output. $95\\%$ (D) far exceeds the theoretical maximum efficiency of any rectifier circuit. The straightforward application of $\\eta = P_{DC}/P_{AC}$ with the provided figures unambiguously yields $40\\%$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "50%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "80%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "40%",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "95%",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power",
+        "calculation",
+        "half-wave rectifier",
+        "rectification efficiency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_009",
+      "questionText": "The ripple factor indicates the number of ripples in the:",
+      "explanation1": "The ripple factor $\\gamma$ quantifies the degree of fluctuation (ripple) present in the DC output of a rectifier. It is defined as $\\gamma = \\frac{V_{rms(ac)}}{V_{DC}}$, where $V_{rms(ac)}$ is the RMS value of the AC component superimposed on the DC output. A lower ripple factor indicates a smoother, more ideal DC output. It is therefore a measure of the purity of the DC output — the smaller $\\gamma$, the less ripple in the DC output.",
+      "explanation2": "The ripple factor pertains exclusively to the output side of the rectifier, not the AC input (C) — the AC input is a pure sinusoid with no DC component, making a ripple factor meaningless there. The ripple factor does not describe an AC output (A); by definition, the output of a rectifier is unipolar (DC with superimposed ripple), not AC. 'None of these' (D) is incorrect since the DC output is the correct context by definition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.C output",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "D.C output",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "A.C input",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectifier",
+        "ripple factor",
+        "DC output",
+        "filter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_010",
+      "questionText": "For a half wave or full wave rectifier the Peak Inverse Voltage of the rectifier is always:",
+      "explanation1": "The Peak Inverse Voltage ($PIV$) is the maximum reverse voltage a diode must withstand during the non-conducting half-cycle. For a half-wave rectifier, $PIV = V_m$ (the peak of the input). For a center-tapped full-wave rectifier, $PIV = 2V_m$ because the non-conducting diode sees the peak of the full secondary plus the output voltage. In both cases, the $PIV$ rating required must be greater than (or at minimum equal to) the peak input voltage to prevent reverse breakdown.",
+      "explanation2": "Option B (smaller than input) is incorrect: selecting a diode with $PIV$ rating below the peak input voltage would result in reverse breakdown and diode failure. Option C (equal to input voltage) is only marginally true for the bridge rectifier ($PIV = V_m$) but underestimates the requirement for center-tapped configurations ($PIV = 2V_m$). Option D misrepresents the relationship — neither configuration yields a $PIV$ smaller than the peak input voltage.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Greater than the input voltage",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Smaller than the input voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equal to the input voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Greater than the input voltage or smaller for the half wave rectifier",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "half-wave rectifier",
+        "PIV",
+        "full-wave rectifier",
+        "peak inverse voltage",
+        "diode rating"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_011",
+      "questionText": "The device which converts A.C into D.C is called:",
+      "explanation1": "A rectifier is, by definition, the electronic circuit that converts alternating current (AC) — which periodically reverses direction — into direct current (DC), which flows in one direction only. This conversion exploits the unidirectional conduction property of semiconductor diodes. The resulting output, prior to filtering, is pulsating DC. After filtering with a capacitor, it approximates steady DC suitable for powering electronic devices.",
+      "explanation2": "An oscillator (A) performs the inverse function — it generates AC (or oscillating signals) from DC power. A capacitor (C) is a passive energy-storage element that can smooth DC but cannot by itself convert AC to DC. A diode (D) is the active rectifying element within the rectifier circuit, but 'diode' alone does not describe the complete device or circuit that performs AC-to-DC conversion; that complete circuit is called a rectifier.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oscillator",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Rectifier",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Capacitor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Diode",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electronics",
+        "rectifier",
+        "definition",
+        "AC to DC"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_012",
+      "questionText": "The types of rectifications are:",
+      "explanation1": "Rectification is classified into two fundamental types based on the portion of the AC cycle that is converted: (1) half-wave rectification, in which only one half-cycle (either positive or negative) is utilized to produce output, and (2) full-wave rectification, in which both half-cycles are converted, yielding output during the entire period $T$. These two categories are exhaustive of the standard rectification schemes in electronics.",
+      "explanation2": "Options A (3), B (4), and C (5) all overcount the number of rectification types. There is no standard third type of rectification in electronics beyond half-wave and full-wave. While full-wave rectification is further subdivided by circuit topology (center-tapped vs. bridge), these are implementations of full-wave rectification, not independent types. The classification is based on which portion of the AC cycle contributes to DC output, yielding exactly two types.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "classification",
+        "full-wave rectification",
+        "rectification types",
+        "half-wave rectification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_013",
+      "questionText": "Rectification is possible by:",
+      "explanation1": "Rectification is accomplished by a diode, which conducts current in the forward direction (when $V_{anode} > V_{cathode}$) and blocks it in the reverse direction. This asymmetric conduction property — extremely low resistance when forward-biased and extremely high resistance when reverse-biased — is the physical basis of rectification. When a diode is placed in an AC circuit, it passes only one polarity of the input, producing pulsating DC.",
+      "explanation2": "A transistor (A) is primarily an amplifying or switching device; while it can be configured for certain nonlinear functions, it is not the standard nor simplest device for rectification. An amplifier (C) increases signal amplitude but does not convert AC to DC by itself. A capacitor (D) stores charge and smooths voltage but cannot enforce unidirectional current flow — it passes AC and blocks steady DC, which is the opposite of what rectification requires.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transistor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Diode",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Amplifier",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Capacitor",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectification",
+        "diode",
+        "unidirectional conduction",
+        "forward bias"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_014",
+      "questionText": "A semiconductor diode acts as a rectifier because:",
+      "explanation1": "Rectification is the process of converting AC to DC. A diode facilitates this because it is unidirectional; it allows current to pass easily when the P-side is positive (low resistance/forward bias) but blocks current when the P-side is negative (high resistance/reverse bias), effectively 'cutting off' half of the AC wave.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "It has low resistance when forward biased and high resistance when reverse biased",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "It has high resistance in both biasing states",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "It can store electrical charge like a capacitor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Its conductivity decreases as the temperature increases",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectification",
+        "semiconductor",
+        "diode",
+        "forward bias",
+        "reverse bias"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_015",
+      "questionText": "What is the output waveform of a simple half-wave rectifier circuit without a filter capacitor?",
+      "explanation1": "In a half-wave rectifier, the diode only conducts during the positive half-cycle of the input AC. During the negative half-cycle, the diode is reverse-biased and blocks the signal. Consequently, the output consists of positive pulses followed by periods of zero voltage, repeating at the same frequency as the input.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A continuous steady DC line",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Periodic positive sinusoidal pulses with gaps in between",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "A complete sine wave mirrored on the x-axis",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A square wave",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "diode",
+        "half-wave rectifier",
+        "pulsating DC",
+        "output waveform"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_016",
+      "questionText": "In a series circuit with an ideal diode, a resistor $R$, and a source voltage $V$, what is the voltage across the resistor when the diode is forward biased?",
+      "explanation1": "When an ideal diode is forward biased, it acts as a closed switch with zero resistance and zero voltage drop. According to Kirchhoff’s Voltage Law (KVL), the entire supply voltage $V$ must drop across the resistor $R$. Thus, $V_R = V$ during the conduction phase.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$V/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$V$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2V$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "forward bias",
+        "reverse bias",
+        "PN junction diode",
+        "KVL",
+        "voltage divider"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_017",
+      "questionText": "The simplest type of rectification known as half wave rectification is obtained by:",
+      "explanation1": "Half-wave rectification is achieved by inserting a diode in series with the AC supply and the load. During the negative half-cycle, the diode is reverse-biased and suppresses (blocks) that half of the AC supply from reaching the load. Only the positive half-cycle passes through to produce output current. This selective suppression of one half of the AC waveform is the defining mechanism of half-wave rectification, accomplished by the unidirectional property of the diode.",
+      "explanation2": "A transistor (A) can switch circuits but is not the device used in half-wave rectification; a diode is. Suppressing harmonics (C) refers to filtering techniques in signal processing and has no relation to rectification. A Coolidge tube (D) is a type of X-ray tube used in radiology and is entirely unrelated to rectification circuits. The diode's role in blocking one half-cycle of the AC input is the sole mechanism of half-wave rectification.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Using a transistor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Suppressing half wave of A.C supply by using diode",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Suppressing the harmonics in A.C voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Using a Coolidge tube",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definition",
+        "diode",
+        "half-wave rectification",
+        "AC suppression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_018",
+      "questionText": "Output of half wave rectifier is suitable only",
+      "explanation1": "The output of a half-wave rectifier is highly pulsating DC with significant ripple and a low average value ($V_{avg} = V_m / \\pi \\approx 0.318 V_m$). This makes it unsuitable for sensitive electronic circuits. However, charging batteries is a viable application because the battery's electrochemical process responds to the average current delivered, and the battery itself acts as a filter, accepting the intermittent current pulses without requiring smooth DC. The charge accumulates regardless of the pulsating nature.",
+      "explanation2": "Operating a radio (A) requires stable, well-filtered DC for the amplifier stages; the high ripple of a half-wave rectifier would introduce intolerable noise (hum) into the audio signal. Running a DC motor (C) with pulsating half-wave DC causes excessive torque ripple, mechanical vibration, and inefficient operation — a filtered supply or full-wave rectification is required. 'All of these' (D) is incorrect precisely because applications A and C require much smoother DC than a half-wave rectifier provides.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "To operate radio",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Charging batteries",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "For running a D.C motor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "applications",
+        "half-wave rectifier",
+        "pulsating DC",
+        "battery charging",
+        "ripple"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_019",
+      "questionText": "During the interval 0 $\\rightarrow$ $\\frac{T}{2}$ the forward biased diode offers:",
+      "explanation1": "During the interval $0 \\rightarrow T/2$ (the positive half-cycle), the diode in a half-wave rectifier is forward-biased. In the forward-biased state, the depletion region narrows and the diode presents very low dynamic resistance (ideally zero for an ideal diode; approximately $r_d = \\frac{nV_T}{I_D}$ for a real diode, typically a few ohms). This low forward resistance allows substantial current to flow through the load $R_L$, producing the output voltage pulse.",
+      "explanation2": "Very high resistance (B) characterizes the reverse-biased state of the diode during the interval $T/2 \\rightarrow T$ (the negative half-cycle), not the conducting interval. 'Very small current' (C) contradicts the physical situation — the forward-biased diode supports the full load current, not a negligibly small current. Zero resistance (D) is the ideal approximation for a perfect conductor or an ideal switch; a real forward-biased diode has a small but non-zero forward resistance and a finite voltage drop $V_F$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Very small resistance",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Very high resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Very small current flow through it",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero resistance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conduction",
+        "half-wave rectifier",
+        "forward bias",
+        "diode resistance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_020",
+      "questionText": "If the frequency of the input AC signal to a half-wave rectifier is $N$, the frequency and nature of the output will be:",
+      "explanation1": "In half-wave rectification, one output pulse is produced for every single cycle of the input. Therefore, the frequency of the output pulses remains $N$. Since the output is not a flat line but consists of sinusoidal peaks and zeros, it is described as pulsating DC.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$N$ and Pulsating",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2N$ and Steady",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$N/2$ and Smooth",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$N$ and Continuous DC",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "waveform",
+        "half-wave rectifier",
+        "pulsating DC",
+        "output frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_021",
+      "questionText": "The most common device used as filter is:",
+      "explanation1": "A capacitor is the most common and simplest filter element in rectifier circuits. Connected in parallel with the load $R_L$, it charges to near the peak voltage $V_m$ during the conducting half-cycle and discharges slowly through $R_L$ during the non-conducting intervals, maintaining an approximately constant output voltage. The time constant $\\tau = R_L C$ must be much larger than the period $T$ of the ripple for effective filtering. This capacitive filtering reduces ripple factor $\\gamma$ significantly.",
+      "explanation2": "A resistor (B) in a filter context is used in RC filters, but alone it only drops voltage — it cannot maintain the output during non-conducting intervals since it dissipates energy rather than storing it. An inductor (C) is used in LC or $\\pi$-filters for high-current applications, but it is more expensive and bulkier than a capacitor and is not the most common choice. A transformer (D) operates at the input side to adjust voltage levels and does not perform output filtering.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capacitor",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Resistor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Inductor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Transformer",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectifier",
+        "capacitor",
+        "filter",
+        "ripple reduction",
+        "smoothing"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_022",
+      "questionText": "By the method by which only one half of A.C cycle is converted into direct current is called:",
+      "explanation1": "Half-wave rectification is defined as the process in which only one half-cycle of the AC input (either positive or negative) is allowed to pass to the load, while the other half-cycle is blocked by the diode. The result is that only half the AC cycle is converted into direct (unidirectional) current, hence the designation 'half-wave.' The output consists of pulses separated by zero-voltage intervals corresponding to the blocked half-cycles.",
+      "explanation2": "Half-wave amplification (A) and full-wave amplification (D) are not standard electronic terms — 'amplification' refers to increasing signal amplitude, not to conversion of AC polarity. Full-wave rectification (B) converts both half-cycles of the AC input into pulsating DC, yielding output pulses during the entire input period with frequency $2f$. Since the question specifically describes conversion of only one half-cycle, full-wave rectification is incorrect.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Half Wave amplification",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Full wave rectification",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Half wave rectification",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Full wave amplification",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definition",
+        "diode",
+        "AC to DC",
+        "half-wave rectification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_023",
+      "questionText": "If the time period of the input AC signal in a full-wave bridge rectifier is $T$, the time period of the output signal will be:",
+      "explanation1": "A full-wave rectifier converts both the positive and negative half-cycles of the input into positive output pulses. This doubles the frequency ($f_{out} = 2f_{in}$). Since the time period is the reciprocal of frequency ($T = 1/f$), the output period becomes half of the input period ($T_{out} = T/2$).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$T/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$T$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2T$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$T/4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bridge rectifier",
+        "full-wave rectification",
+        "output period",
+        "ripple frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_10_024",
+      "questionText": "In a bridge rectifier circuit, how many diodes are in a conducting state during any single half-cycle of the input AC?",
+      "explanation1": "A bridge rectifier uses four diodes arranged in a diamond shape. During each half-cycle, two diagonally opposite diodes are forward-biased and conduct the current in series with the load, while the other two are reverse-biased and remain non-conductive. This ensures that the load current always flows in the same direction.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bridge rectifier",
+        "full-wave rectification",
+        "diode conduction",
+        "current path"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:35:17.616Z",
+    "totalQuestions": 24
+  }
+}

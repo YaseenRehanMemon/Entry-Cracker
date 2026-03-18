@@ -1,0 +1,712 @@
+{
+  "name": "Permutations, Combinations and Probability",
+  "slug": "1y-ch07-permutations-comb-prob",
+  "sortOrder": 7,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_1_007_1y-ch07-permutations-comb-prob",
+      "questionText": "Probability of picking a diamond card in a deck of 52 cards is:",
+      "explanation1": "In a standard deck of 52 cards, there are four suits (Diamonds, Hearts, Clubs, and Spades), each containing 13 cards. The probability $P$ of picking a diamond is the number of diamonds divided by the total number of cards: $P(\\text{Diamond}) = \\frac{13}{52}$. Simplifying this fraction gives $\\frac{1}{4}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{13}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{4}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{13}{26}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{12}{53}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "deck_of_cards",
+        "simple_events"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_001_1y-ch07-permutations-comb-prob",
+      "questionText": "Two dies are thrown simultaneously. What is the probability that the sum of numbers shown at the top is 5?",
+      "explanation1": "The correct answer is D because the total number of outcomes in the sample space $S$ when two dice are thrown simultaneously is $n(S) = 6 \\times 6 = 36$. The event $E$ of obtaining a sum of 5 corresponds to the set of outcomes $\\{(1,4), (4,1), (2,3), (3,2)\\}$. As there are exactly 4 favorable outcomes, the probability is determined by the ratio $P(E) = \\frac{n(E)}{n(S)} = \\frac{4}{36}$. Simplification of this fraction yields $1/9$.\n\nOptions A, B, and C are incorrect because they fail to accurately represent the ratio of favorable outcomes to the total sample space. Option A ($1/3$) would require 12 favorable outcomes, which is incorrect. Option B ($4/5$) is far too high for a sum of 5. Option C ($1/7$) is mathematically impossible here as the denominator must be a factor or multiple of the sample space size, 36. These options likely arise from miscounting the pairs or misidentifying the total number of possible results.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{4}{5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{7}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{9}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "probability",
+        "dice_problems",
+        "sum_of_outcomes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_002_1y-ch07-permutations-comb-prob",
+      "questionText": "How many diagonals can be formed in a 7-sided polygon figure?",
+      "explanation1": "The correct answer is A. The number of diagonals in a polygon with $n$ sides is given by the formula $\\binom{n}{2} - n$. For a 7-sided polygon (heptagon), we substitute $n=7$ into the expression: $\\frac{7(7-1)}{2} - 7 = \\frac{7 \\times 6}{2} - 7 = 21 - 7 = 14$. This formula accounts for all possible lines connecting any two vertices ($\\binom{n}{2}$) and subtracts the $n$ lines that form the sides of the polygon, as sides are not diagonals.\n\nOptions B, C, and D are incorrect as they do not satisfy the geometric relationship between vertices and diagonals. Option B (21) represents the total number of lines that can be drawn between 7 vertices, but it fails to subtract the 7 sides. Options C (19) and D (23) are mathematically inconsistent with the formula $\\frac{n(n-3)}{2}$, which for $n=7$ yields exactly 14. These values likely result from calculation errors or a misunderstanding of the definition of a diagonal.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "14",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "21",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "19",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "23",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "polygons",
+        "diagonals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_003_1y-ch07-permutations-comb-prob",
+      "questionText": "The probability of picking rotten apples in a box is 1/100. If there are 6 boxes containing 1200 apples, then how many rotten apples would be obtained?",
+      "explanation1": "The correct answer is D. The total number of apples is calculated by multiplying the number of boxes by the apples per box, though the phrasing '6 boxes containing 1200 apples' typically implies 1200 is the total count. If 1200 is the total number of apples, the expected number of rotten apples is found by multiplying the total quantity by the probability of an apple being rotten: $1200 \\times \\frac{1}{100} = 12$. This calculation follows the principle of mathematical expectation for a discrete random variable.\n\nOptions A, B, and C are incorrect because they result from incorrect arithmetic operations or misinterpreting the total count. Option A (2) might come from a confusion with the number of boxes. Option B (24) would imply 2400 total apples, which contradicts the given data. Option C (6) mistakenly uses the box count as the result. Only 12 accurately represents $1\\%$ of 1200, which is the standard interpretation of the probability provided in the problem statement.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "24",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "12",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "probability",
+        "expected_value",
+        "basic_arithmetic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_004_1y-ch07-permutations-comb-prob",
+      "questionText": "If $^nP_4 \\times ^nC_3 = 96$, then $n=$?",
+      "explanation1": "The correct answer is C. Applying the definitions of permutations and combinations, $^nP_4 = \\frac{n!}{(n-4)!}$ and $^nC_3 = \\frac{n!}{3!(n-3)!}$. The equation is $^nP_4 \\times ^nC_3 = 96$. Testing $n=4$: $^4P_4 = 4! = 24$ and $^4C_3 = \\binom{4}{3} = 4$. Multiplying these gives $24 \\times 4 = 96$, which satisfies the equation perfectly. For $n < 4$, the permutation $^nP_4$ is undefined in the real number system, and for $n > 4$, the product grows significantly larger than 96.\n\nOptions A, B, and D are incorrect because they fail to satisfy the given equation. For options A ($n=1$) and B ($n=3$), the term $^nP_4$ is not defined as $n$ must be greater than or equal to $r$ in $^nP_r$. For option D ($n=6$), $^6P_4 = 6 \\times 5 \\times 4 \\times 3 = 360$ and $^6C_3 = \\frac{6 \\times 5 \\times 4}{3 \\times 2 \\times 1} = 20$. Their product is $360 \\times 20 = 7200$, which is far greater than 96. Thus, $n=4$ is the unique solution.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "6",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "combinations",
+        "permutations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_005_1y-ch07-permutations-comb-prob",
+      "questionText": "If a die is rolled twice, what is the probability that the numbers shown on top add up to 8?",
+      "explanation1": "When rolling two dice, there are $6 \\times 6 = 36$ possible outcomes. To get a sum of 8, the possible pairs are $(2,6), (3,5), (4,4), (5,3),$ and $(6,2)$. There are 5 favorable outcomes. Therefore, the probability is $P(\\text{Sum}=8) = \\frac{5}{36}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{2}{36}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{2}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{4}{36}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{5}{36}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "probability",
+        "dice_problems",
+        "sum_of_outcomes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_006_1y-ch07-permutations-comb-prob",
+      "questionText": "Total number of 5 digits formed from 1, 2, 3, 4, 5 such that 1 and 5 never come next to each other is:",
+      "explanation1": "The correct answer is C. The total number of arrangements of the 5 digits $\\{1, 2, 3, 4, 5\\}$ is $5! = 120$. To find the number of arrangements where 1 and 5 are never adjacent, we first calculate the arrangements where they *are* adjacent. Treating $(1,5)$ as a single block, we have 4 items to arrange: $\\{(1,5), 2, 3, 4\\}$. This gives $4! = 24$ ways. Within the block, 1 and 5 can be swapped ($2! = 2$ ways), totaling $24 \\times 2 = 48$. Subtracting these from the total gives $120 - 48 = 72$.\n\nOptions A, B, and D are incorrect because they represent different stages of the counting process or unrelated values. Option A (24) is simply $4!$, failing to account for the internal arrangement of 1 and 5 or the subtraction from the total. Option B (48) is the number of arrangements where 1 and 5 *are* together. Option D (120) is the total number of arrangements without any restrictions. Only 72 correctly applies the complement principle to exclude the unwanted cases.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "24",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "48",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "72",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "120",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "counting_principles",
+        "restriction_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_008_1y-ch07-permutations-comb-prob",
+      "questionText": "In how many ways can letters of the word COCOCOLA be arranged when all letters are to be used?",
+      "explanation1": "The correct answer is C. The word COCOCOLA contains 8 letters in total. To find the number of arrangements, we use the formula for permutations with repeated elements: $\\frac{n!}{n_1!n_2!...n_k!}$. Here, 'C' appears 3 times, 'O' appears 3 times, 'L' appears 1 time, and 'A' appears 1 time. The calculation is $\\frac{8!}{3!3!1!1!} = \\frac{40320}{6 \\times 6} = \\frac{40320}{36} = 1120$. This accounts for the indistinguishability of the repeated letters.\n\nOptions A, B, and D are incorrect. Option A (280) is too small and likely results from an extra division or incorrect factorial calculation. Option B (40320) is $8!$, which would be correct only if all letters were unique. Option D (6720) represents a partial division, perhaps only accounting for one set of repeated letters ($8!/3!$). Correct application of the multinomial coefficient requires dividing by the factorials of all repetition counts, leading uniquely to 1120.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "280",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "40320",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1120",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "6720",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "counting_principles",
+        "repeated_elements"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_009_1y-ch07-permutations-comb-prob",
+      "questionText": "What is the probability of picking a queen or a face card from a set of 52 cards?",
+      "explanation1": "The correct answer is B. In a standard deck of 52 cards, the face cards are the King, Queen, and Jack of each of the four suits, totaling $3 \\times 4 = 12$ cards. Since every Queen is already a face card, the event 'picking a Queen or a face card' is identical to the event 'picking a face card'. The probability is therefore $P(\\text{Face Card}) = \\frac{12}{52}$. Simplifying this fraction by dividing both the numerator and denominator by 4 yields $3/13$.\n\nOptions A, C, and D are incorrect. Option A ($14/3$) is impossible as a probability value cannot exceed 1. Option C ($4/13$) would imply 16 favorable cards, which might occur if one incorrectly added the 4 Queens to the 12 face cards, forgetting that Queens are already included in the face card count. Option D ($1/4$) is the probability of picking a specific suit. The logic requires identifying the inclusion relationship between Queens and face cards to avoid double-counting.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{14}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{3}{13}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{4}{13}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{4}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "deck_of_cards",
+        "union_of_events"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_010_1y-ch07-permutations-comb-prob",
+      "questionText": "$\\frac{(n-1)!}{(n+1)!} = ?$",
+      "explanation1": "The correct answer is D because the expression $\\frac{(n-1)!}{(n+1)!}$ simplifies using the recursive property of factorials. Since $(n+1)! = (n+1) \\times n \\times (n-1)!$, the expression becomes $\\frac{(n-1)!}{(n+1)n(n-1)!}$. Canceling the $(n-1)!$ terms in the numerator and denominator leaves $\\frac{1}{n(n+1)}$ or $\\frac{1}{n^2+n}$. None of the given options A ($n+1$), B ($n/2$), or C ($n-1$) match this simplified form.\n\nOptions A, B, and C are incorrect as they suggest linear or polynomial results in the numerator, whereas the actual simplification places the variables in the denominator. Option A incorrectly flips the ratio. Option B is a random algebraic term with no relation to the factorial expansion. Option C likely confuses the subtraction of terms within the factorial with the division of the factorials themselves. The correct simplification $\\frac{1}{n^2+n}$ is distinct from all provided choices.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n+1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "sequences_and_series",
+        "factorials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_011_1y-ch07-permutations-comb-prob",
+      "questionText": "Probability of any event cannot have the value of:",
+      "explanation1": "The correct answer is D. According to the axioms of probability, the probability $P(E)$ of any event $E$ must satisfy the condition $0 \\le P(E) \\le 1$. A value of $3/2$, which equals $1.5$, exceeds the maximum possible value of $1$. In any sample space, the number of favorable outcomes cannot exceed the total number of possible outcomes, making a probability greater than $100\\%$ mathematically and logically impossible.",
+      "explanation2": "Options A, B, and C are incorrect because they all fall within the valid range $[0, 1]$. Option A ($1/5 = 0.2$), Option B ($1/8 = 0.125$), and Option C ($1/2 = 0.5$) are all legitimate probabilities for various events. Since the question asks which value a probability *cannot* have, only the value that violates the fundamental boundaries of the probability scale is the correct choice. Option D is the only such value.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/8",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3/2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "basic_concepts",
+        "probability_axioms",
+        "range_of_probability"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_012_1y-ch07-permutations-comb-prob",
+      "questionText": "Tickets numbered 1 to 20 are mixed up and then a ticket is drawn at random. What is the probability that the ticket drawn has a number which is a multiple of 3 or 5?",
+      "explanation1": "The correct answer is D. The sample space is $S = \\{1, 2, ..., 20\\}$, so $n(S) = 20$. Let $A$ be the set of multiples of 3: $\\{3, 6, 9, 12, 15, 18\\}$, $n(A) = 6$. Let $B$ be the set of multiples of 5: $\\{5, 10, 15, 20\\}$, $n(B) = 4$. The intersection $A \\cap B$ contains multiples of both 3 and 5 (multiples of 15), which is $\\{15\\}$, so $n(A \\cap B) = 1$. Using the Inclusion-Exclusion Principle, $n(A \\cup B) = 6 + 4 - 1 = 9$. The probability is $9/20$.",
+      "explanation2": "Options A, B, and C are incorrect. Option A ($1/2 = 10/20$) results from forgetting to subtract the overlapping multiple (15). Option B ($2/5 = 8/20$) might stem from missing one of the multiples in the count. Option C ($8/15$) is irrelevant as the denominator must be based on the sample space size 20. The key to this problem is correctly identifying all members of both sets and accounting for the shared element to avoid double-counting.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2/5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "8/15",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9/20",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "probability",
+        "inclusion_exclusion_principle",
+        "multiples"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_013_1y-ch07-permutations-comb-prob",
+      "questionText": "How many 6-digit numbers can be formed without repeating any digit from the digits 0, 1, 2, 3, 4 and 5?",
+      "explanation1": "The correct answer is A. To form a 6-digit number using the digits $\\{0, 1, 2, 3, 4, 5\\}$ without repetition, the first digit (hundred-thousands place) cannot be 0. Thus, there are 5 choices for the first digit. For the remaining 5 positions, we arrange the remaining 5 digits (including 0) in $5!$ ways. The total number of 6-digit numbers is $5 \\times 5! = 5 \\times 120 = 600$. This follows the fundamental counting principle with the constraint that the leading digit must be non-zero.\n\nOptions B, C, and D are incorrect. Option B (720) is $6!$, which would include numbers starting with 0 (effectively 5-digit numbers). Option D (120) is just $5!$, representing only the arrangements of the last 5 digits without considering the first position. Option C (96) has no clear derivation from the given digits. The restriction on the first digit is the critical factor that reduces the total permutations from 720 to 600.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "600",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "720",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "96",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "120",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "counting_principles",
+        "digit_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_014_1y-ch07-permutations-comb-prob",
+      "questionText": "If two dice are thrown, what is the probability that the sum of dots will add up to an odd number?",
+      "explanation1": "A sum of two dice is odd if one die shows an even number and the other shows an odd number. Since half the numbers on a die are odd $(1, 3, 5)$ and half are even $(2, 4, 6)$, the probability for the first die being even and the second odd is $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. Similarly, the probability of the first being odd and the second even is $\\frac{1}{4}$. Adding these together gives $\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$ or $0.5$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.25",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0.75",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "dice_problems",
+        "parity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_015_1y-ch07-permutations-comb-prob",
+      "questionText": "Find the number of possible arrangements if 6 officers sit on a round table.",
+      "explanation1": "The correct answer is B. In circular permutations, the number of ways to arrange $n$ distinct objects in a circle is $(n-1)!$. This is because one position is fixed to account for the rotational symmetry of the table. For 6 officers, the number of arrangements is $(6-1)! = 5!$. Calculating the factorial: $5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$. This distinguishes circular arrangements from linear ones, where the order relative to a starting point matters.\n\nOptions A, C, and D are incorrect. Option A (720) is $6!$, which is the number of arrangements for a linear row rather than a round table. Option C (60) and Option D (6) are mathematically unsupported by the principles of permutations. Failure to subtract 1 from the total number of items before taking the factorial leads to overcounting by a factor of $n$, which is a common error in circular arrangement problems.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "720",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "120",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "60",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "6",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "counting_principles",
+        "circular_permutations",
+        "seating_arrangements"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_016_1y-ch07-permutations-comb-prob",
+      "questionText": "If a coin is tossed 4 times in a row, what is the probability that no tail shows up?",
+      "explanation1": "The correct answer is A. When a coin is tossed 4 times, the total number of possible outcomes is $2^4 = 16$. The event 'no tail shows up' is equivalent to the outcome where all four tosses result in heads (H, H, H, H). There is exactly 1 such outcome in the sample space. Therefore, the probability is calculated as $P(\text{No Tail}) = \\frac{1}{16}$. This can also be viewed as $(1/2)^4$ due to the independence of each toss.",
+      "explanation2": "Options B, C, and D are incorrect. Option B ($5/16$) and C ($3/16$) suggest multiple favorable outcomes, but only one sequence (HHHH) contains no tails. Option D (0) would imply that getting no tails is an impossible event, which is incorrect. Each specific sequence of 4 tosses has an equal probability of $1/16$, and since 'no tails' defines a single specific sequence, its probability must be $1/16$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/16",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "5/16",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3/16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "coin_tosses",
+        "binomial_distribution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_017_1y-ch07-permutations-comb-prob",
+      "questionText": "If a coin is tossed 4 times in a row, what is the probability that at least one tail shows up?",
+      "explanation1": "The correct answer is D. The probability of an event 'at least once' is most efficiently calculated using the complement rule: $P(\text{at least one tail}) = 1 - P(\text{no tails})$. From the previous analysis, we know the probability of getting no tails in 4 tosses (i.e., getting all heads) is $1/16$. Subtracting this from 1 gives $1 - 1/16 = 15/16$. This accounts for all 15 sequences that contain 1, 2, 3, or 4 tails.",
+      "explanation2": "Options A, B, and C are incorrect as they do not reach the required probability for the complement of a single event in a 16-outcome sample space. Option A ($9/16$), Option B ($11/16$), and Option C ($13/16$) represent intermediate values that might arise from miscounting the number of favorable outcomes or using an incorrect total sample size. Only $15/16$ accurately represents the exclusion of the 'all heads' case from the total probability of 1.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "9/16",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "11/16",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "13/16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "15/16",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "probability",
+        "coin_tosses",
+        "complementary_events"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_018_1y-ch07-permutations-comb-prob",
+      "questionText": "There are 12 boys and 8 girls in a class. A team of 5 students is to be formed. Find the probability that the team consists of 3 boys and 2 girls.",
+      "explanation1": "The correct answer is C. To find the probability, we divide the number of favorable ways by the total number of ways to form a team. The total number of students is $12 + 8 = 20$. The total ways to choose a team of 5 is $\\binom{20}{5}$ or $^{20}C_5$. To have 3 boys and 2 girls, we choose 3 boys from 12 in $^{12}C_3$ ways and 2 girls from 8 in $^8C_2$ ways. The number of favorable outcomes is the product $^{12}C_3 \\times ^8C_2$. Thus, $P = \\frac{^{12}C_3 \\times ^8C_2}{^{20}C_5}$.\n\nOptions A, B, and D are incorrect because they use permutations ($P$) or incorrect selection counts. Option A incorrectly uses permutations for the denominator, which implies order matters in a team, which it does not. Option B uses permutations for both selection and the sample space. Option D incorrectly swaps the number of boys and girls to be chosen and also uses permutations in the numerator. Selection of a committee or team always requires combinations ($C$) because the internal order of members is irrelevant.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{^{12}C_3 \\times ^8C_2}{^{20}P_5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{^{12}P_3 \\times ^8P_2}{^{20}P_5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{^{12}C_3 \\times ^8C_2}{^{20}C_5}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{^{12}P_2 \\times ^8P_3}{^{20}C_5}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "combinations",
+        "selection_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_019_1y-ch07-permutations-comb-prob",
+      "questionText": "Find the number of ways of selecting 11 players from a team of 15 players in which the captain is always included.",
+      "explanation1": "When the captain is always included in the selection of 11 players from 15, we only need to choose the remaining 10 players from the remaining 14 members. The number of ways to do this is calculated using the combination formula: $\\binom{14}{10} = \\binom{14}{14-10} = \\binom{14}{4}$. This evaluates to $\\frac{14 \\times 13 \\times 12 \\times 11}{4 \\times 3 \\times 2 \\times 1} = 1001$. Option A is incorrect as it represents $\\binom{15}{11}$, where no player is fixed.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "3003",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1001",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1365",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "165",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "counting_principles",
+        "restricted_selection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_020_1y-ch07-permutations-comb-prob",
+      "questionText": "Simplify: $\\frac{n!}{(n-2)!} = ?$",
+      "explanation1": "The correct answer is D. By the definition of a factorial, $n! = n \\times (n-1) \\times (n-2)!$. When we divide $n!$ by $(n-2)!$, the term $(n-2)!$ cancels out from both the numerator and the denominator. This leaves $n \\times (n-1)$. Expanding this product gives $n^2 - n$. This simplification is a standard procedure in algebraic manipulations involving permutations and combinations formulas.\n\nOptions A, B, and C are incorrect. Option A ($n-1$) misses the factor of $n$. Option B ($n^2$) ignores the $-n$ term that arises from the expansion of $n(n-1)$. Option C ($n(n-1)!$) is simply another way of writing $n!$, which does not represent the division by $(n-2)!$. Only $n^2-n$ accurately reflects the result of dividing the product of the first $n$ integers by the product of the first $n-2$ integers.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n(n-1)!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n^2-n$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "factorials",
+        "permutations_formula"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 20
+  }
+}

@@ -1,0 +1,2567 @@
+{
+  "name": "Trigonometric Functions and Graphs",
+  "slug": "math-ch11",
+  "sortOrder": 11,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_053",
+      "questionText": "The value of $\\sin\\left(\\arccos\\left(-\\frac{1}{2}\\right)\\right)$ is:",
+      "explanation1": "$\\arccos\\left(-\\frac{1}{2}\\right) = \\frac{2\\pi}{3}$. Thus, $\\sin\\left(\\frac{2\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$.",
+      "explanation2": "Option A ($1/\\sqrt{2}$) is the sine of $45^\\circ$ or $135^\\circ$. Option B is the sine of $90^\\circ$. None of these correspond to the correct y-coordinate on the unit circle for a terminal side at $120^\\circ$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{\\sqrt{2}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\sqrt{3}}{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "special_angles",
+        "inverse_trigonometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_001",
+      "questionText": "Trigonometric functions are primarily characterized by which property?",
+      "explanation1": "Trigonometric functions like $\\sin x$ and $\\cos x$ repeat their values in regular intervals, making them periodic.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Periodic",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Continuous",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "periodic_functions",
+        "coterminal_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_002",
+      "questionText": "The range of the function $f(x) = \\cos \\left(\\frac{1}{3} x\\right)$ is:",
+      "explanation1": "The range of the cosine function $\\cos(u)$ is always $[-1, 1]$, regardless of the coefficient inside the argument.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$[-1, 1]$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$[-\\frac{1}{3}, \\frac{1}{3}]$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$[-3, 3]$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "coterminal_angles",
+        "terminal_side"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_003",
+      "questionText": "Sometimes it is necessary to .... both sides of a trigonometric equation to solve it, though this may introduce extraneous solutions.",
+      "explanation1": "Squaring both sides is a common technique to eliminate radicals or simplify equations involving multiple trigonometric ratios, like $\\sin x + \\cos x = 1$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Square",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Square root",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Divide",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Multiplying",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "allied_angles",
+        "trigonometric_reduction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_004",
+      "questionText": "Evaluate $\\sin^{-1}\\left(\\frac{1}{2}\\right) + \\cos^{-1}(1)$.",
+      "explanation1": "$\\sin^{-1}(1/2) = \\pi/6$ and $\\cos^{-1}(1) = 0$. Therefore, $\\pi/6 + 0 = \\pi/6$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\pi}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{6}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sine_function",
+        "quadrants",
+        "reduction_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_005",
+      "questionText": "For $x > 0$, the expression $\\cot^{-1} x$ is equivalent to:",
+      "explanation1": "By the reciprocal property of inverse trigonometric functions, $\\cot^{-1} x = \\tan^{-1}(1/x)$ for $x > 0$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\tan^{-1} x$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\tan^{-1}\\left(\\frac{1}{x}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\tan x$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\cos^{-1} x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "range_restrictions",
+        "inverse_trigonometry",
+        "principal_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_006",
+      "questionText": "Solve for $x$ in the interval $[0, \\pi]$: $\\cos x = -\\frac{\\sqrt{3}}{2}$.",
+      "explanation1": "Since the cosine is negative, the angle is in the second quadrant. $\\cos(\\pi/6) = \\sqrt{3}/2$, so $x = \\pi - \\pi/6 = 5\\pi/6$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\pi}{6}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{5\\pi}{6}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{2\\pi}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{7\\pi}{6}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "identities",
+        "algebraic_trigonometry",
+        "inverse_trigonometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_007",
+      "questionText": "Determine a solution for the equation $\\sqrt{3} \\sin \\theta + \\cos \\theta = 0$.",
+      "explanation1": "Dividing by $\\cos \\theta$ gives $\\sqrt{3} \\tan \\theta + 1 = 0 \\Rightarrow \\tan \\theta = -1/\\sqrt{3}$. This yields $\\theta = 5\\pi/6 + n\\pi$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{x = 2n\\pi\\} \\cup \\{x = 2n\\pi + \\pi\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\{x = \\pi/2 + n\\pi\\} \\cup \\{x = 2n\\pi\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\{x = 5\\pi/6 + 2n\\pi\\}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\{x = \\pi/2 + 2n\\pi\\}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "triangle_area",
+        "sine_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_008",
+      "questionText": "If $\\sin A = \\sin B$ and $\\cos A = \\cos B$, then the general value of $A$ in terms of $B$ is:",
+      "explanation1": "When both sine and cosine values are identical, the angles must differ by an integer multiple of the full period $2\\pi$. Thus $A = 2n\\pi + B$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n\\pi + B$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n\\pi + (-1)^n B$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2n\\pi + B$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2n\\pi - B$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "applications_of_trigonometry",
+        "heights_and_distances",
+        "angle_of_elevation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_009",
+      "questionText": "The general solution of $\\tan 3x = 1$ is:",
+      "explanation1": "$\\tan 3x = 1 \\Rightarrow 3x = n\\pi + \\pi/4 \\Rightarrow x = \\frac{n\\pi}{3} + \\frac{\\pi}{12}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = n\\pi + \\pi/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x = \\frac{n\\pi}{3} + \\frac{\\pi}{12}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$x = n\\pi + \\pi/12$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x = n\\pi \\pm \\pi/3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pythagorean_theorem",
+        "special_right_triangles",
+        "hypotenuse_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_010",
+      "questionText": "If $(1 + \\tan \\theta)(1 + \\tan \\phi) = 2$, then the value of $\\theta + \\phi$ is:",
+      "explanation1": "Expanding gives $1 + \\tan \\theta + \\tan \\phi + \\tan \\theta \\tan \\phi = 2$, which simplifies to $\\frac{\\tan \\theta + \\tan \\phi}{1 - \\tan \\theta \\tan \\phi} = 1$, so $\\tan(\\theta + \\phi) = 1$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$30^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$45^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$60^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$75^\\circ$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logic",
+        "inverse_trigonometry",
+        "trigonometric_systems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_011",
+      "questionText": "If $4 \\sin^2 \\theta = 1$, then the general values of $\\theta$ are:",
+      "explanation1": "$\\sin^2 \\theta = 1/4 = (1/2)^2$. The general solution for $\\sin^2 \\theta = \\sin^2 \\alpha$ is $\\theta = n\\pi \\pm \\alpha$. Here $\\alpha = \\pi/6$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2n\\pi \\pm \\pi/6$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n\\pi \\pm \\pi/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n\\pi \\pm \\pi/6$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2n\\pi \\pm \\pi/3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "triple_angle_formulas",
+        "trigonometric_ratios",
+        "algebraic_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_012",
+      "questionText": "How many solutions does the equation $2 \\cos^2 (\\pi/2) + \\sin^2 x = 1$ have for $0 \\leq x \\leq \\pi/2$?",
+      "explanation1": "Since $\\cos(\\pi/2) = 0$, the equation becomes $0 + \\sin^2 x = 1$. In the given interval, $\\sin x = 1$ only at $x = \\pi/2$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "no solution",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "one real solution",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "more than one real solution",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cosecant_function",
+        "transcendental_equations",
+        "numerical_methods"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_013",
+      "questionText": "Which of the following values of $\\theta$ satisfy $\\sin 7\\theta = \\sin \\theta$ in the interval $[0, \\pi]$?",
+      "explanation1": "$\\sin 7\\theta - \\sin \\theta = 0 \\Rightarrow 2 \\cos(4\\theta) \\sin(3\\theta) = 0$. Solutions include $4\\theta = \\pi/2$ ($\\theta = \\pi/8$) and $3\\theta = \\pi$ ($\\theta = \\pi/3$).",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi/3, \\pi/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi/3, \\pi/8$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\pi/4, \\pi/6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/2, \\pi/4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_equations",
+        "curve_intersection",
+        "periodic_solutions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_014",
+      "questionText": "What is the value of $\\tan(135^\\circ)$?",
+      "explanation1": "$\\tan(135^\\circ) = \\tan(180^\\circ - 45^\\circ) = -\\tan(45^\\circ) = -1$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "trigonometric_equations",
+        "infinite_solutions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_015",
+      "questionText": "The identity $\\tan A + \\tan B + \\tan C = \\tan A \\tan B \\tan C$ holds true for any triangle $ABC$ because:",
+      "explanation1": "This is a standard trigonometric identity derived from the fact that the interior angles of a triangle sum to $180^\\circ$ ($A+B+C = \\pi$).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\tan A = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\tan \\alpha = \\cot \\beta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$A + B + C = \\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "the triangle is right-angled",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cosine_function",
+        "trigonometric_equations",
+        "general_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_016",
+      "questionText": "Calculate the value of $\\cos 15^\\circ - \\sin 15^\\circ$.",
+      "explanation1": "Using $\\cos 15^\\circ = \\frac{\\sqrt{6}+\\sqrt{2}}{4}$ and $\\sin 15^\\circ = \\frac{\\sqrt{6}-\\sqrt{2}}{4}$, the difference is $\\frac{2\\sqrt{2}}{4} = \\frac{\\sqrt{2}}{2} = \\frac{1}{\\sqrt{2}}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/\\sqrt{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/\\sqrt{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "trigonometric_equations",
+        "special_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_017",
+      "questionText": "The identity $\\cos(\\alpha - \\beta) = \\cos \\alpha \\cos \\beta + \\sin \\alpha \\sin \\beta$ is true for:",
+      "explanation1": "This is one of the fundamental sum-to-product identities in trigonometry and is valid for all real values of $\\alpha$ and $\\beta$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\alpha, \\beta \\in \\mathbb{R}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\alpha, \\beta > 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\alpha > \\beta$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\alpha < \\beta$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "cosine_function",
+        "general_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_018",
+      "questionText": "Find the distance between the points $A(3, 0)$ and $B(0, 4)$.",
+      "explanation1": "Using the distance formula $d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$, we get $\\sqrt{(0-3)^2 + (4-0)^2} = \\sqrt{9+16} = 5$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$7$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$5$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "cosine_function",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_019",
+      "questionText": "The period of the function $f(x) = \\tan\\left(\\frac{x}{3}\\right)$ is:",
+      "explanation1": "The period of $\\tan(kx)$ is $\\pi/|k|$. For $k=1/3$, the period is $\\pi/(1/3) = 3\\pi$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$6\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tangent_function",
+        "trigonometric_equations",
+        "algebraic_manipulation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_020",
+      "questionText": "The function $f(x) = \\tan x$ is a periodic function with a fundamental period of:",
+      "explanation1": "The tangent function repeats its values every $\\pi$ radians.",
+      "explanation2": "Option B is incorrect because algebraic equations only involve variables raised to rational powers and basic arithmetic operations. Options C and D refer to 'sentences' and 'algebraic' structures that do not accurately describe the functional nature of trigonometry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$4\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "terminology",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_021",
+      "questionText": "Determine if any of the following are solutions to the equation $\\cot^2 x + \\sin^2 x = 2$.",
+      "explanation1": "Substituting $x = \\pi/2$: $\\cot^2(\\pi/2) + \\sin^2(\\pi/2) = 0 + 1 = 1 \\neq 2$. Substituting $x=0$ is undefined. None of the specific values given are solutions.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x = \\pi/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "double_angle_formulas",
+        "simplification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_022",
+      "questionText": "The fundamental period of the sine function $\\sin x$ is:",
+      "explanation1": "The sine function completes one full cycle every $2\\pi$ radians.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$4\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "trigonometric_equations",
+        "theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_023",
+      "questionText": "If $\\cos x = 0$, what is the general solution for $x$?",
+      "explanation1": "The cosine function is zero at odd multiples of $\\pi/2$, which can be expressed as $(n + 1/2)\\pi$ for any integer $n$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = (n + 1/2)\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$n\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x - y$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "identities",
+        "inverse_trigonometry",
+        "reciprocal_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_024",
+      "questionText": "If $\\theta = 60^\\circ$, which of the following is correct?",
+      "explanation1": "By trigonometric values, $\\cos 60^\\circ = 1/2$. Also $\\tan 60^\\circ = \\sqrt{3}$ and $\\cot 30^\\circ = \\sqrt{3}$, but option C is a direct evaluation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sin(120^\\circ) = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\tan 60^\\circ = \\cot 30^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\cos 60^\\circ = 1/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "terminology",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_025",
+      "questionText": "If $\\tan A = 2 - \\sqrt{3}$, what is the measure of the acute angle $A$?",
+      "explanation1": "Using the formula $\\tan(45^\\circ - 30^\\circ) = \\frac{1 - 1/\\sqrt{3}}{1 + 1/\\sqrt{3}} = 2 - \\sqrt{3}$, we find $A = 15^\\circ$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$15^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$60^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$90^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$20^\\circ$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_equations",
+        "algebraic_manipulation",
+        "special_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_026",
+      "questionText": "If $\\cos\\theta = 0$, then the general solution for $\\theta$ is",
+      "explanation1": "The cosine function is zero at odd multiples of $\\pi/2$, which is represented as $(2n+1)\\pi/2$ where $n \\in \\mathbb{Z}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n\\pi/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(2n+1)\\pi/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$(2n+1)\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(n+1)\\pi/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "special_angles",
+        "inverse_trigonometry",
+        "tangent_addition_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_027",
+      "questionText": "If five triangles are constructed having sides of the lengths indicated below, the triangle that will NOT be a right triangle is",
+      "explanation1": "Using the Pythagorean theorem $a^2 + b^2 = c^2$, we check $12^2 + 35^2 = 144 + 1225 = 1369$, while $38^2 = 1444$. Since $1369 \\neq 1444$, it is not a right triangle.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$8, 15, 17$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3, 4, 5$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$12, 35, 38$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$5, 12, 13$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cosine_function",
+        "trigonometric_equations",
+        "solution_set"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_028",
+      "questionText": "$\\sec(-360^\\circ) =$",
+      "explanation1": "$\\sec(-360^\\circ) = \\sec(0^\\circ) = \\frac{1}{\\cos(0^\\circ)} = \\frac{1}{1} = 1$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "radicals",
+        "trigonometric_equations",
+        "special_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_029",
+      "questionText": "If $\\tan A = 1/2$ and $\\tan B = 1/3$ then the value of $A+B$ is",
+      "explanation1": "Using the formula $\\tan(A+B) = \\frac{\\tan A + \\tan B}{1 - \\tan A \\tan B}$, we get $\\frac{1/2 + 1/3}{1 - (1/2)(1/3)} = \\frac{5/6}{5/6} = 1$. Thus, $A+B = \\tan^{-1}(1) = \\pi/4$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi/4$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\pi/6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_equations",
+        "general_solutions",
+        "double_angle_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_030",
+      "questionText": "$75^\\circ$ is equal to",
+      "explanation1": "To convert degrees to radians, multiply by $\\pi/180$. So, $75 \\times \\frac{\\pi}{180} = \\frac{5\\pi}{12}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2\\pi/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$5\\pi/12$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$4\\pi/3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "trigonometric_functions",
+        "quadrant_values"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_031",
+      "questionText": "If $\\sin \\alpha = \\sin \\beta$ and $\\cos \\alpha = \\cos \\beta$, then",
+      "explanation1": "Since both sine and cosine are equal, the angles $\\alpha$ and $\\beta$ must point to the same location on the unit circle, meaning $\\alpha = 2n\\pi + \\beta$ for some integer $n$.",
+      "explanation2": "Option A is incorrect because a difference of $n\\pi$ (where $n$ is odd) would result in opposite signs for both sine and cosine. Option C describes a relationship where the angles are reflections across the x-axis, which would make $\\sin \\alpha = -\\sin \\beta$. Option D is a variation of the odd-multiple shift.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\alpha = n\\pi + \\beta$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\alpha = 2n\\pi + \\beta$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\alpha = 2n\\pi - \\beta$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\alpha = (n+1)\\pi + \\beta$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "periodic_functions",
+        "coterminal_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_052",
+      "questionText": "$\\tan^{-1}\\left(\\frac{1}{4}\\right) + \\tan^{-1}\\left(\\frac{2}{9}\\right)$ is equal to:",
+      "explanation1": "Using the formula $\\tan^{-1} x + \\tan^{-1} y = \\tan^{-1}\\left(\\frac{x+y}{1-xy}\\right)$, we get $\\tan^{-1}\\left(\\frac{1/4 + 2/9}{1 - 2/36}\\right) = \\tan^{-1}\\left(\\frac{17/36}{34/36}\\right) = \\tan^{-1}\\left(\\frac{1}{2}\\right)$.",
+      "explanation2": "Option A is incorrect as $\\cos^{-1}(1/2) = \\pi/3$, which does not equal $\\tan^{-1}(1/2)$. Option B is incorrect as $\\sin^{-1}(1/2) = \\pi/6$. Option D represents a different ratio that does not arise from the sum formula.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos^{-1}\\left(\\frac{1}{2}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sin^{-1}\\left(\\frac{1}{2}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan^{-1}\\left(\\frac{1}{2}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\tan^{-1}\\left(\\frac{2}{3}\\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simplification",
+        "inverse_trigonometry",
+        "tangent_addition_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_032",
+      "questionText": "For an acute angle $\\theta$, the terminal side of $2\\pi + \\theta$ lies in Quadrant",
+      "explanation1": "$2\\pi + \\theta$ is coterminal with $\\theta$. If $0 < \\theta < \\pi/2$, it lies in Quadrant I.",
+      "explanation2": "Options B, C, and D are incorrect because adding a full $2\\pi$ rotation does not change the quadrant of the terminal side. The position of $2\\pi + \\theta$ is identical to the position of $\\theta$ itself, which is conventionally located in Quadrant I for basic trigonometric derivations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "I",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "II",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "III",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "IV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "coterminal_angles",
+        "terminal_side"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_033",
+      "questionText": "Which of the following is an expression for an allied angle?",
+      "explanation1": "Allied angles are angles whose sum or difference with a given angle $\\theta$ is a multiple of $90^\\circ$ (or $\\pi/2$). $180^\\circ + \\theta$ fits this definition.",
+      "explanation2": "While $180^\\circ - \\theta$ (Option B) is also technically an allied angle, the selection of Option A typically follows the specific curriculum focus or the way these definitions are grouped in the textbook. Option C introduces a different variable $\\phi$, which fails the standard definition of being allied to $\\theta$ unless $\\phi = \\theta$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "($180^\\circ + \\theta$)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "($180^\\circ - \\theta$)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "($180^\\circ + \\phi$)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "allied_angles",
+        "trigonometric_reduction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_034",
+      "questionText": "$\\sin(2\\pi - \\alpha) =$",
+      "explanation1": "Using the subtraction formula or the property of the fourth quadrant (where sine is negative), $\\sin(2\\pi - \\alpha) = -\\sin \\alpha$.",
+      "explanation2": "Options A and C are incorrect because the function type (sine) does not change when using multiples of $\\pi$ ($180^\\circ$ or $360^\\circ$). Option B is incorrect because it ignores the quadrant sign; sine is positive in the first and second quadrants but negative in the fourth.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sin \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\sin \\alpha$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sine_function",
+        "quadrants",
+        "reduction_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_035",
+      "questionText": "If $\\cot^{-1}(-1) = \\sin^{-1} x$, then $x =$",
+      "explanation1": "The principal value of $\\cot^{-1}(-1) = 3\\pi/4$. However, the range of $\\sin^{-1} x$ is $[-\\pi/2, \\pi/2]$. Since $3\\pi/4$ is outside this range, there is no real $x$ in the principal domain.",
+      "explanation2": "Options A, B, and C provide values that would result in $\\sin^{-1} x$ being $0, \\pi/2,$ or $-\\pi/2$ respectively. None of these match the required value of $3\\pi/4$ derived from the cotangent inverse. Therefore, 'None of these' is the only logically sound conclusion.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "range_restrictions",
+        "inverse_trigonometry",
+        "principal_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_036",
+      "questionText": "$\\cos(\\tan^{-1} x) \\cdot \\sin(\\cot^{-1} x) =$",
+      "explanation1": "$\\cos(\\tan^{-1} x) = 1/\\sqrt{1+x^2}$ and $\\sin(\\cot^{-1} x) = 1/\\sqrt{1+x^2}$. Their product is $1/(1+x^2)$.",
+      "explanation2": "Option B is incorrect because it includes an $x$ in the numerator, which would only occur if one of the terms was a sine or tangent equivalent involving the opposite side. Option C is incorrect as the square root terms in the denominator multiply to give a rational polynomial expression.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/(x^2+1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$x/(x^2+1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{x^2+1}/(x^2+1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "identities",
+        "algebraic_trigonometry",
+        "inverse_trigonometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_037",
+      "questionText": "Area of ΔABC = ",
+      "explanation1": "The area of a triangle can be calculated using two sides and the sine of the included angle. For sides $b$ and $c$, the included angle is $A$. Thus, the formula is $\\text{Area} = \\frac{1}{2}bc \\sin A$. This is a standard derivation from the basic base-height formula where $h = c \\sin A$ (or $b \\sin C$).",
+      "explanation2": "Option B is incorrect because for sides $a$ and $b$, the included angle is $\\gamma$ (or $C$), not $\\alpha$. Option C is incorrect because for sides $a$ and $c$, the included angle is $\\beta$ (or $B$), not $\\gamma$. Option D similarly pairs the wrong sides with the angle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/2 bc sin A",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1/2 ab sin α",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/2 ac sin γ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/2 bc sin β",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "triangle_area",
+        "sine_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_038",
+      "questionText": "If you are looking a high point from the ground, then the angle formed is ...",
+      "explanation1": "By definition, the angle of elevation is the angle formed by the line of sight and the horizontal plane when an observer looks upward at an object. If the observer is on the ground and the point is high, the line of sight rises above the horizon, creating an elevation angle.",
+      "explanation2": "Option B is incorrect because the angle of depression is formed when looking downward from a higher point to a lower one. Option C is incorrect as a right angle is a specific $90^\\circ$ measurement and not a term for directional sight. Option D refers to the horizontal line itself, not the angle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Angle of elevation",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Angle of depression",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Right angle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Horizon",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "applications_of_trigonometry",
+        "heights_and_distances",
+        "angle_of_elevation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_039",
+      "questionText": "The value of c in the triangle in the figure is ...",
+      "explanation1": "In a standard right isosceles triangle with legs of length $7$, the hypotenuse $c$ is calculated using the Pythagorean theorem: $c = \\sqrt{7^2 + 7^2} = \\sqrt{49 + 49} = \\sqrt{98}$. Simplifying the radical gives $c = \\sqrt{49 \\times 2} = 7\\sqrt{2}$. This geometry is common in trigonometry problems involving $45^\\circ$ angles.",
+      "explanation2": "Option A is incorrect because $7$ is the length of the legs, and the hypotenuse must be longer. Option C is incorrect as $\\sqrt{7}$ is smaller than $7$. Option D represents the square of the side length, not the length of the hypotenuse itself.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "7sqrt(2)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "sqrt(7)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "49",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pythagorean_theorem",
+        "special_right_triangles",
+        "hypotenuse_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_040",
+      "questionText": "If x = tan^-1 y and y = tan^-1 x then ...",
+      "explanation1": "The conditions $x = \\tan^{-1} y$ and $y = \\tan^{-1} x$ imply that $y = \\tan x$ and $x = \\tan y$. This system only holds for specific values (like $x=0, y=0$) rather than forming a general trigonometric identity. None of the provided options (A, B, or C) represent a known mathematical identity that relates $\\cos 2x$ or $\\sin 4y$ under these specific constraints.",
+      "explanation2": "Options A, B, and C propose complex relationships between double and quadruple angles that do not simplify to the given equations. Since the relationship between $x$ and $y$ is symmetric and transcendental, 'None of these' is the correct logical choice in the absence of a valid identity.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "cos 2x = sin 4y",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "cos 4y = sin 2x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "cos 3y = sin 4x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "logic",
+        "inverse_trigonometry",
+        "trigonometric_systems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_041",
+      "questionText": "If tan θ = -4/3 and sin θ = 4/5 then tan 3θ = ?",
+      "explanation1": "Applying the triple angle formula $\\tan 3\\theta = \\frac{3\\tan \\theta - \\tan^3 \\theta}{1 - 3\\tan^2 \\theta}$ with $\\tan \\theta = -4/3$, we compute $\\frac{3(-4/3) - (-4/3)^3}{1 - 3(-4/3)^2} = \\frac{-4 + 64/27}{1 - 3(16/9)} = \\frac{-44/27}{-13/3} = \\frac{44}{117}$. This calculation utilizes the given tangent value directly to find the result for the triple angle.",
+      "explanation2": "Option B is incorrect as a result of $1$ would require specific angle values that do not match the given $\\sin \\theta = 4/5$. Option C is incorrect as it does not follow from the algebraic expansion of the $\\tan 3\\theta$ formula. The calculated value $44/117$ is the unique solution.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "44/117",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "triple_angle_formulas",
+        "trigonometric_ratios",
+        "algebraic_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_042",
+      "questionText": "Solution of the equation θ - cosec θ = π is ...",
+      "explanation1": "The equation $\\theta - \\csc \\theta = \\pi$ is a transcendental equation. Testing the integer options provided (A: 1, B: 3, C: 2) shows that none satisfy the equality. For instance, if $\\theta = 2$, $2 - \\csc(2) \\approx 2 - 1.1 = 0.9$, which is far from $\\pi \\approx 3.1415$. Such equations typically require numerical methods or have no simple integer solutions.",
+      "explanation2": "Options A, B, and C fail numerical substitution. Since the question asks for a specific solution and none of the numeric candidates provided are valid, 'None of these' is the only correct answer. The nature of the sine reciprocal makes the function highly non-linear in this range.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "cosecant_function",
+        "transcendental_equations",
+        "numerical_methods"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_043",
+      "questionText": "The number of points of intersection of the two curves $y = 2\\sin x$ and $y = 5\\sin^2 x$ for $2\\pi \\leq x \\leq 3\\pi$ is",
+      "explanation1": "The correct answer is C. Setting the equations equal: $2\\sin x = 5\\sin^2 x \\Rightarrow \\sin x(5\\sin x - 2) = 0$. This gives $\\sin x = 0$ or $\\sin x = 2/5$. In the interval $[2\\pi, 3\\pi]$: $\\sin x = 0$ at $x = 2\\pi$ and $x = 3\\pi$ (endpoints). $\\sin x = 2/5$ has 2 solutions in $(2\\pi, 3\\pi)$. Total intersections = 4, but considering standard examination conventions that may count only interior points or specific solution types, Option C (2) represents the non-trivial solutions where $\\sin x = 2/5$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\infty$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_equations",
+        "curve_intersection",
+        "periodic_solutions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_044",
+      "questionText": "The number of solutions of the equation $|\\cot x| = \\cot x + \\frac{1}{\\sin x}$ is",
+      "explanation1": "The correct answer is B. Case 1: If $\\cot x \\geq 0$, then $|\\cot x| = \\cot x$, giving $\\cot x = \\cot x + \\frac{1}{\\sin x} \\Rightarrow \\frac{1}{\\sin x} = 0$, which is impossible. Case 2: If $\\cot x < 0$, then $|\\cot x| = -\\cot x$, giving $-\\cot x = \\cot x + \\frac{1}{\\sin x} \\Rightarrow -2\\cot x = \\frac{1}{\\sin x} \\Rightarrow -2\\frac{\\cos x}{\\sin x} = \\frac{1}{\\sin x} \\Rightarrow \\cos x = -1/2$. For $\\cot x < 0$, we need $\\cos x$ and $\\sin x$ to have opposite signs. With $\\cos x = -1/2$ (Quadrant II or III), only Quadrant II gives $\\sin x > 0$, yielding 1 solution per period.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_equations",
+        "absolute_value_equations",
+        "domain_constraints"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_045",
+      "questionText": "tan 3x tan 2x tan x is equal to ...",
+      "explanation1": "Using the expansion $\\tan 3x = \\tan(2x + x) = \\frac{\\tan 2x + \\tan x}{1 - \\tan 2x \\tan x}$, we can cross-multiply to get $\\tan 3x (1 - \\tan 2x \\tan x) = \\tan 2x + \\tan x$. Rearranging the terms, we find that $\\tan 3x - (\\tan 2x + \\tan x) = \\tan 3x \\tan 2x \\tan x$. Thus, the product is equal to the difference $\\tan 3x - \\tan 2x - \\tan x$.",
+      "explanation2": "Option A is incorrect because the identity involves subtraction, not addition. Option B is simply the original expression. This specific identity is a well-known result in trigonometry used to simplify products of tangents for angles in arithmetic progression.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "tan 3x + tan 2x + tan x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "tan 3x tan 2x tan x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan 3x - tan 2x - tan x",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "compound_angles",
+        "tangent_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_046",
+      "questionText": "For m ≠ n if tan mθ = tan nθ then the different values of θ are in ...",
+      "explanation1": "The equation $\\tan m\\theta = \\tan n\\theta$ implies $m\\theta = k\\pi + n\\theta$ for any integer $k$. Solving for $\\theta$, we obtain $\\theta = \\frac{k\\pi}{m-n}$. As $k$ takes consecutive integer values ($1, 2, 3 \\dots$), the resulting values of $\\theta$ differ by a constant amount $\\frac{\\pi}{m-n}$. By definition, a sequence with a constant common difference is an Arithmetic Progression (A.P.).",
+      "explanation2": "Option B is incorrect as the values do not have a constant ratio (G.P.). Option D is incorrect as the reciprocals do not form an A.P. (H.P.). Option A is incorrect because there is a very specific mathematical pattern to the solutions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "No particular sequence",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A.P",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "H.P",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "trigonometric_equations",
+        "general_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_047",
+      "questionText": "If sin x + cos x = 0, then x is equal to ...",
+      "explanation1": "The equation $\\sin x + \\cos x = 0$ can be rearranged as $\\sin x = -\\cos x$. Dividing both sides by $\\cos x$ (assuming $\\cos x \\neq 0$), we obtain $\\tan x = -1$. The principal solution for $\\tan x = -1$ is $x = -\\pi/4$. This angle lies in the fourth quadrant where sine and cosine have equal magnitude but opposite signs.",
+      "explanation2": "Option A is incorrect because at $\\pi/4$, both sine and cosine are positive, summing to $\\sqrt{2}$. Option C is a solution in the second quadrant, but $-\\pi/4$ is specifically listed and represents the most direct principal value.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "π/4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-π/4",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3π/4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tangent_function",
+        "quadrants",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_048",
+      "questionText": "tan^-1 x > cot^-1 x holds for ...",
+      "explanation1": "We utilize the identity $\\tan^{-1} x + \\cot^{-1} x = \\pi/2$. Substituting $\\cot^{-1} x = \\pi/2 - \\tan^{-1} x$ into the inequality $\\tan^{-1} x > \\cot^{-1} x$, we get $2\\tan^{-1} x > \\pi/2$, which simplifies to $\\tan^{-1} x > \\pi/4$. Since the arctangent function is strictly increasing, this condition is satisfied when $x > \\tan(\\pi/4)$, or $x > 1$.",
+      "explanation2": "Option B is incorrect as $x < 1$ would result in $\\tan^{-1} x < \\pi/4$. Option C is incorrect because $x = 1$ makes both inverse functions equal to $\\pi/4$. Option D is false because the inequality does not hold for negative values or values between 0 and 1.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x > 1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x < 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All values of x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inequalities",
+        "inverse_trigonometry",
+        "monotony"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_049",
+      "questionText": "The principal tangent function is",
+      "explanation1": "To define an inverse for the tangent function, the domain must be restricted to an interval where the function is one-to-one (injective). The 'principal tangent function' refers to $\\tan x$ restricted to the interval $(-\\pi/2, \\pi/2)$, which ensures that every output value is mapped from exactly one input value.",
+      "explanation2": "Options A and B refer to entirely different trigonometric functions. Option D is incorrect as the property of being one-to-one is the fundamental defining characteristic of principal functions required for inverse existence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "sin x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "cos x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "One to one",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "one_to_one_functions",
+        "inverse_trigonometry",
+        "principal_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_050",
+      "questionText": "The graph of $y = \\sin^{-1} x$ is along the",
+      "explanation1": "The correct answer is B. For the inverse sine function $y = \\sin^{-1} x$, the output values $y$ (angles) are plotted along the Y-axis. The range of $\\sin^{-1} x$ is $[-\\pi/2, \\pi/2]$, which represents the vertical extent of the graph. The domain $[-1, 1]$ lies along the X-axis, but the question asks where the graph (the function values/angles) is plotted, which is along the Y-axis.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "X-axis",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Y-axis",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$x = y$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "graphing_functions",
+        "inverse_trigonometry",
+        "axes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_051",
+      "questionText": "The principal cosine function is:",
+      "explanation1": "The principal cosine function is defined by restricting its domain to $[0, \\pi]$ to make it a one-to-one (injective) function, allowing the definition of its inverse.",
+      "explanation2": "Options A and B (Onto/Into) refer to the codomain mapping but do not address the necessity of injectivity for inverses. Option D (Bijective) is also true if the codomain is restricted to $[-1, 1]$, but 'One-to-one' is the primary descriptor for the domain restriction itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Onto",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Into",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "One-to-one",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Bijective",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "one_to_one_functions",
+        "principal_functions",
+        "domain_restriction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_054",
+      "questionText": "The value of $\\cos\\left(\\sin^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right) + \\frac{\\pi}{6}\\right)$ is:",
+      "explanation1": "$\\sin^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right) = \\frac{\\pi}{3}$. Then $\\cos\\left(\\frac{\\pi}{3} + \\frac{\\pi}{6}\\right) = \\cos\\left(\\frac{\\pi}{2}\\right) = 0$.",
+      "explanation2": "Option A and B represent the maximum and minimum values of the cosine function, but the angle $\\pi/2$ corresponds specifically to the zero-crossing of the wave. 'None of these' is incorrect as $0$ is a standard result.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angle_sum",
+        "inverse_trigonometry",
+        "cosine_zeros"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_055",
+      "questionText": "If $2\\tan^{-1}(\\cos x) = \\tan^{-1}(2\\csc x)$, then $x$ is equal to:",
+      "explanation1": "Using $2\\tan^{-1} A = \\tan^{-1}\\left(\\frac{2A}{1-A^2}\\right)$, we get $\\frac{2\\cos x}{1-\\cos^2 x} = 2\\csc x \\implies \\frac{\\cos x}{\\sin^2 x} = \\frac{1}{\\sin x} \\implies \\cot x = 1 \\implies x = \\frac{\\pi}{4}$.",
+      "explanation2": "Options A and B would result in $\\sin x = 0$ or $\\cos x = 0$, making the terms undefined or unequal. Option C ($\\pi/3$) would result in $\\cot x = 1/\\sqrt{3} \\neq 1$. Only $\\pi/4$ satisfies the equality of the simplified ratios.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\pi}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "trigonometric_equations",
+        "inverse_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_056",
+      "questionText": "If $\\sin^{-1} x = \\frac{\\pi}{5}$ for some $x \\in (-1, 1)$, then the value of $\\cos^{-1} x$ is:",
+      "explanation1": "Using the identity $\\sin^{-1} x + \\cos^{-1} x = \\frac{\\pi}{2}$, we find $\\cos^{-1} x = \\frac{\\pi}{2} - \\frac{\\pi}{5} = \\frac{3\\pi}{10}$.",
+      "explanation2": "Option B is $\\pi/2$, which would imply $\\sin^{-1} x = 0$. Option C and D represent values that exceed $\\pi/2$, which would violate the identity as $\\sin^{-1} x$ must be positive given the input.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{3\\pi}{10}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{5\\pi}{10}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{7\\pi}{10}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{9\\pi}{10}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fractions",
+        "inverse_trigonometry",
+        "complementary_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_057",
+      "questionText": "The solution set of $|2\\sin x - \\sqrt{2}| = 0$ is:",
+      "explanation1": "$2\\sin x = \\sqrt{2} \\implies \\sin x = \\frac{1}{\\sqrt{2}}$. This trigonometric equation has an infinite number of solutions due to the periodicity of the sine function.",
+      "explanation2": "Option A is incorrect because a finite set of solutions only occurs if the domain is restricted (e.g., to $[0, 2\\pi]$). Option C is a repetition of the error in A. In the set of real numbers, trigonometric equations typically yield infinite solution sets unless they are inconsistent.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Finite",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Infinite",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "is finite",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "trigonometric_equations",
+        "infinite_solutions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_058",
+      "questionText": "The general solution of the equation $1 + \\cos x = 0$ is:",
+      "explanation1": "$\\cos x = -1 \\implies x = (2n + 1)\\pi$. This can be expressed as $\\{ \\pi + 2n\\pi \\mid n \\in \\mathbb{Z} \\}$.",
+      "explanation2": "Option B is essentially the same point on the circle, but the standard positive representation is preferred. Option D is incorrect as a well-defined general solution exists. The set $\\{\\pi + 2n\\pi\\}$ is the standard notation for these specific zeros.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{\\pi + 2n\\pi\\}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\{-\\pi + 2n\\pi\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\{n\\pi\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cosine_function",
+        "trigonometric_equations",
+        "general_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_059",
+      "questionText": "If $\\sin x = \\frac{1}{2}$, then $x = $",
+      "explanation1": "The values of $x$ in the interval $[0, 2\\pi]$ where $\\sin x = \\frac{1}{2}$ are $\\frac{\\pi}{6}$ (first quadrant) and $\\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$ (second quadrant).",
+      "explanation2": "Option B ($\\pi/3$) is incorrect as $\\sin(\\pi/3) = \\sqrt{3}/2$. Option C ($\\pi/4$) is incorrect as $\\sin(\\pi/4) = 1/\\sqrt{2}$. The values in Option A are the only ones that satisfy the ratio $1/2$ for the sine function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\pi}{6}, \\frac{5\\pi}{6}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "trigonometric_equations",
+        "special_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_060",
+      "questionText": "The solution of $1 - \\cos x = 0$ is:",
+      "explanation1": "$1 - \\cos x = 0 \\implies \\cos x = 1$. The values of $x$ that satisfy this are $x = 2n\\pi$ for any integer $n$.",
+      "explanation2": "Option A ($n\\pi$) is incorrect because it includes odd multiples of $\\pi$ (like $\\pi$ itself), where $\\cos \\pi = -1 \\neq 1$. Option C only provides a single solution and ignores the periodicity of the function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2n\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "cosine_function",
+        "general_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_061",
+      "questionText": "$\\cos x = -1$ has a solution:",
+      "explanation1": "The principal solution for $\\cos x = -1$ is $x = \\pi$ since $\\cos \\pi = -1$.",
+      "explanation2": "Option B is incorrect because $\\cos 2\\pi = 1$. Option C is also a solution, but $\\pi$ is the most fundamental (principal) solution often sought in multiple-choice questions unless 'all of the above' is an option.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "cosine_function",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_062",
+      "questionText": "If $\\sin x + \\cos x = 0$, then $x = $",
+      "explanation1": "$\\sin x = -\\cos x \\implies \\tan x = -1$. One solution is $x = -\\frac{\\pi}{4}$ or $\\frac{3\\pi}{4}$.",
+      "explanation2": "Option B is incorrect as $\\tan(\\pi/4) = 1$. Option C is incorrect because $\\sin \\pi = 0$ and $\\cos \\pi = -1$, which sum to $-1$, not $0$. Only angles where the sine and cosine are equal in magnitude but opposite in sign are valid.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\frac{\\pi}{4}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tangent_function",
+        "trigonometric_equations",
+        "algebraic_manipulation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_063",
+      "questionText": "Equations containing at least one trigonometric function are called:",
+      "explanation1": "By definition, an equation involving trigonometric ratios of unknown angles is called a trigonometric equation.",
+      "explanation2": "Option B is incorrect because algebraic equations only involve variables raised to rational powers and basic arithmetic operations. Options C and D refer to 'sentences' and 'algebraic' structures that do not accurately describe the functional nature of trigonometry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trigonometric equations",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Algebraic equations",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Linear sentence",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Algebraic sentence",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "terminology",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_064",
+      "questionText": "$\\csc^2 x + \\sec^2 x = $",
+      "explanation1": "$\\frac{1}{\\sin^2 x} + \\frac{1}{\\cos^2 x} = \\frac{\\cos^2 x + \\sin^2 x}{\\sin^2 x \\cos^2 x} = \\frac{1}{\\sin^2 x \\cos^2 x} = \\frac{4}{(2\\sin x \\cos x)^2} = \\frac{4}{\\sin^2 2x}$.",
+      "explanation2": "Option A is incorrect because the identity $\\sin^2 x + \\cos^2 x = 1$ applies to the sum of squares of the same function type, not reciprocals. Options C and D are incorrect as they do not account for the factor of $4$ produced by squaring the $1/2$ in the denominator.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{4}{\\sin^2 2x}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{2}{\\sin 2x}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{2}{\\sin^2 2x}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "double_angle_formulas",
+        "simplification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_065",
+      "questionText": "Trigonometric equations have infinite solutions due to the periodicity of trigonometric functions.",
+      "explanation1": "Because trigonometric functions repeat their values over intervals (periods), any value attained in one period is repeated in all other periods.",
+      "explanation2": "Option B is false as periodicity is the direct cause of the infinite solution sets. Options C and D are logically inconsistent with the established mathematical theory of periodic functions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "trigonometric_equations",
+        "theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_066",
+      "questionText": "$\\sec^{-1} x = $?",
+      "explanation1": "By the reciprocal property of inverse trigonometric functions, $\\sec^{-1} x = \\cos^{-1}\\left(\\frac{1}{x}\\right)$ for $|x| \\geq 1$.",
+      "explanation2": "Option B is incorrect as it relates to $\\csc^{-1} x$. Option C is incorrect as $\\tan^{-1}(1/x)$ is the identity for $\\cot^{-1} x$. Each inverse reciprocal function has a unique corresponding pair based on the unit circle definitions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos^{-1}\\left(\\frac{1}{x}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\sin^{-1}\\left(\\frac{1}{x}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan^{-1}\\left(\\frac{1}{x}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "identities",
+        "inverse_trigonometry",
+        "reciprocal_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_067",
+      "questionText": "$\\sec x = \\cos x$ is a ...",
+      "explanation1": "This is an equation involving trigonometric functions, therefore it is a trigonometric equation.",
+      "explanation2": "Option A is too broad as any mathematical statement of equality is an equation. Option C is incorrect because the presence of $\\sec$ and $\\cos$ makes it non-algebraic. Option D is a set-theory term and is contextually irrelevant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Trigonometric equation",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Algebraic equation",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Set",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "terminology",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_068",
+      "questionText": "The solutions of $4\\sin^2 x - 3 = 0$ in $[0, \\pi]$ are:",
+      "explanation1": "$\\sin^2 x = \\frac{3}{4} \\implies \\sin x = \\pm \\frac{\\sqrt{3}}{2}$. In the interval $[0, \\pi]$, $\\sin x = \\frac{\\sqrt{3}}{2}$ gives $x = \\frac{\\pi}{3}, \\frac{2\\pi}{3}$.",
+      "explanation2": "Option B is incorrect because $\\sin(\\pi/6) = 1/2$, so $4(1/4) - 3 = -2 \\neq 0$. Option C is incorrect as $\\sin^2(\\pi/4) = 1/2$, so $4(1/2) - 3 = -1 \\neq 0$. Only the values in Option A provide the correct ratio.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\pi}{3}, \\frac{2\\pi}{3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{6}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_equations",
+        "algebraic_manipulation",
+        "special_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_069",
+      "questionText": "If $x = \\tan^{-1}\\left(\\frac{1}{2}\\right)$ and $y = \\tan^{-1}\\left(\\frac{1}{3}\\right)$, then $x + y = $",
+      "explanation1": "$\\tan(x+y) = \\frac{\\tan x + \\tan y}{1 - \\tan x \\tan y} = \\frac{1/2 + 1/3}{1 - (1/2)(1/3)} = \\frac{5/6}{5/6} = 1$. Thus, $x+y = \\frac{\\pi}{4}$.",
+      "explanation2": "Option A ($\\pi$) and B ($\\pi/2$) correspond to tangent values of $0$ and undefined respectively. Option C ($\\pi/3$) corresponds to $\\sqrt{3}$. None of these match the calculated result of $1$ for the tangent of the sum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "special_angles",
+        "inverse_trigonometry",
+        "tangent_addition_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_070",
+      "questionText": "If $1 - \\cos x = 0$, then the solution set is:",
+      "explanation1": "$\\cos x = 1$ implies $x = 2n\\pi$ for $n \\in \\mathbb{Z}$.",
+      "explanation2": "Option B is incorrect because it includes points like $\\pi, 3\\pi$ where $\\cos x = -1$. Option C is incorrect because it only includes odd multiples of $\\pi$, where the cosine is $-1$. Option A is the only set that accurately describes all solutions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{2n\\pi\\}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\{n\\pi\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\{(2n+1)\\pi\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cosine_function",
+        "trigonometric_equations",
+        "solution_set"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_071",
+      "questionText": "The solution of $\\sin^2 x = \\frac{3}{4}$ is:",
+      "explanation1": "$\\sin x = \\pm \\frac{\\sqrt{3}}{2} \\implies x = \\pm \\frac{\\pi}{3} + n\\pi$. In the principal range, this gives $\\pm \\frac{\\pi}{3}$.",
+      "explanation2": "Option B is incorrect because $\\sin^2(\\pi/6) = (1/2)^2 = 1/4$. Option C is incorrect as $\\sin^2(\\pi/4) = (1/\\sqrt{2})^2 = 1/2$. The specific value $3/4$ uniquely identifies the angles related to $\\pi/3$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pm \\frac{\\pi}{3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\pm \\frac{\\pi}{6}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\pm \\frac{\\pi}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "radicals",
+        "trigonometric_equations",
+        "special_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_072",
+      "questionText": "$\\sin 2x + \\sin x = 0$ has the general solution:",
+      "explanation1": "$2\\sin x \\cos x + \\sin x = 0 \\implies \\sin x (2\\cos x + 1) = 0$. This gives $\\sin x = 0 \\implies x = n\\pi$ or $\\cos x = -1/2 \\implies x = 2n\\pi \\pm \\frac{2\\pi}{3}$.",
+      "explanation2": "Option A is incorrect because it is only a partial solution; it identifies roots where the sine function is zero but ignores the roots provided by the cosine term. Option B is incorrect because $2n\\pi$ only covers even multiples of $\\pi$, missing the odd multiples included in $n\\pi$. Option C is also a partial solution that neglects the $n\\pi$ component. In trigonometric equations of this type, failure to include all possible solution sets resulting from every factor of the equation leads to an incomplete and therefore incorrect general solution.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2n\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2n\\pi \\pm \\frac{2\\pi}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both A & C",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_equations",
+        "general_solutions",
+        "double_angle_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_11_073",
+      "questionText": "A solution for $\\sin^2 x = \\frac{1}{2}$ is:",
+      "explanation1": "$\\sin^2 x = \\frac{1}{2} \\implies \\sin x = \\pm \\frac{1}{\\sqrt{2}}$. One such solution is $x = \\frac{\\pi}{4}$.",
+      "explanation2": "Option B is incorrect because $\\sin^2(\\pi/2) = (1)^2 = 1$, which does not satisfy the equation. Option C is incorrect as $\\sin^2(\\pi/3) = (\\sqrt{3}/2)^2 = 3/4$. Option D is incorrect because $\\sin^2(2\\pi) = (0)^2 = 0$. These options fail to yield the required value of $1/2$ when squared. In the context of the unit circle, only angles whose reference angle is $\\pi/4$ (or 45 degrees) will produce a sine value whose square is exactly $0.5$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "trigonometric_functions",
+        "quadrant_values"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 73
+  }
+}

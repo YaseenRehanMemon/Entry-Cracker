@@ -1,0 +1,2403 @@
+{
+  "name": "Electrostatics",
+  "slug": "phy-ch11",
+  "sortOrder": 11,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_004",
+      "questionText": "Electric charge of 100 μC is 13cm apart from another charge 16.9 nC electric force between them is:",
+      "explanation1": "The correct answer is A. Using Coulomb's Law: $F = k\\frac{q_1q_2}{r^2}$, where $k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$, $q_1 = 100\\mu C = 100\\times 10^{-6}\\text{ C}$, $q_2 = 16.9\\text{ nC} = 16.9\\times 10^{-9}\\text{ C}$, and $r = 13\\text{ cm} = 0.13\\text{ m}$. Substituting: $F = 9\\times 10^9 \\times \\frac{(100\\times 10^{-6})(16.9\\times 10^{-9})}{(0.13)^2} = 9\\times 10^9 \\times \\frac{1.69\\times 10^{-12}}{0.0169} = 9\\times 10^9 \\times 10^{-10} = 9\\times 10^1 = 90\\text{ N}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$9 \\times 10^1$ N",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "900 N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$9 \\times 10^2$ N",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$9 \\times 10^3$ N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_direction",
+        "electrostatics",
+        "point_charge",
+        "electric_field_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_001",
+      "questionText": "If the distance between the two point charges become half then force between them becomes:",
+      "explanation1": "According to Coulomb's law, $F = k\\frac{q_1q_2}{r^2}$, the force is inversely proportional to the square of the distance ($F \\propto \\frac{1}{r^2}$). If the distance becomes half ($r \\rightarrow \\frac{r}{2}$), then $F_{new} = k\\frac{q_1q_2}{(r/2)^2} = k\\frac{q_1q_2}{r^2/4} = 4 \\times k\\frac{q_1q_2}{r^2} = 4F$. Therefore, the force becomes four times the original value.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "double",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "half",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "four times",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "remains same",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "chemical_bonding",
+        "electrostatics",
+        "electric_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_002",
+      "questionText": "Two similar charges each of one coulomb placed in air one meter apart repel each other with a force:",
+      "explanation1": "Using Coulomb's law: $F = k\\frac{q_1q_2}{r^2}$, where $k = 9 \\times 10^9$ N·m²/C², $q_1 = q_2 = 1$ C, and $r = 1$ m. Substituting: $F = 9 \\times 10^9 \\times \\frac{1 \\times 1}{1^2} = 9 \\times 10^9$ N. For air, the permittivity is approximately equal to vacuum, so this value is accurate.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$9 \\times 10^9$ N",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$9.2 \\times 10^9$ N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$9 \\times 10^{10}$ N",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$5 \\times 10^9$ N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "vacuum_permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_003",
+      "questionText": "The number of electrons in one coulomb charge is equal to:",
+      "explanation1": "The charge of one electron is $e = 1.6 \\times 10^{-19}$ C. The number of electrons in one coulomb is $n = \\frac{1\\text{ C}}{1.6 \\times 10^{-19}\\text{ C/electron}} = 6.25 \\times 10^{18} \\approx 6.2 \\times 10^{18}$ electrons.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$6.2 \\times 10^{18}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1.6 \\times 10^{-19}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$6.2 \\times 10^{21}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1.6 \\times 10^{19}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electrostatics",
+        "coulombs_law",
+        "electrostatic_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_045",
+      "questionText": "Electric potential is a:",
+      "explanation1": "Electric potential at a point is defined as the work done per unit charge in bringing a positive test charge from infinity to that point. Since work and charge are both scalar quantities, their ratio, electric potential, must also be a scalar. It has magnitude and sign but no spatial direction, unlike the electric field vector.",
+      "explanation2": "Option B is incorrect because electric potential does not have a direction in space; only its gradient, the electric field, is a vector. Option C is incorrect as a null vector is a vector with zero magnitude, whereas electric potential is not a vector at all and can have non-zero values.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Scalar Quantity",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Vector quantity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Null vector",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_potential",
+        "scalar_quantities",
+        "electrostatics_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_005",
+      "questionText": "Electric force between two point charges in air or vacuum is F. If we replace air or vacuum by an insulator of dielectric of relative permittivity εr the force between the charges will:",
+      "explanation1": "In a medium with relative permittivity $\\epsilon_r$, the force becomes $F_{medium} = \\frac{F_{vacuum}}{\\epsilon_r}$. Since $\\epsilon_r > 1$ for any dielectric material, the force in the medium is always less than the force in vacuum. Therefore, the force decreases when air is replaced by a dielectric.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "decrease",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "increase",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "remain constant",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "depends upon conduction of dielectric",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "superposition_principle",
+        "electric_field",
+        "vector_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_006",
+      "questionText": "Two charges are placed at a certain distance. If the magnitude of each charge is doubled the force will become:",
+      "explanation1": "According to Coulomb's law, $F = k\\frac{q_1q_2}{r^2}$, the force is directly proportional to the product of the charges ($F \\propto q_1q_2$). If both charges are doubled ($q_1 \\rightarrow 2q_1$ and $q_2 \\rightarrow 2q_2$), then $F_{new} = k\\frac{(2q_1)(2q_2)}{r^2} = 4 \\times k\\frac{q_1q_2}{r^2} = 4F$. The force becomes quadruple.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/4th of its original value",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "quadruple force",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1/16th of its original value",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4 times of its original value",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "air_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_007",
+      "questionText": "In the region of any positive point charge the other positive point charge feels:",
+      "explanation1": "According to the fundamental principle of electrostatics, like charges repel each other and unlike charges attract each other. Since both charges are positive (like charges), they will experience a repulsive force that pushes them away from each other.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "attractive force",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "opposite force",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "repulsive force",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "both A and B",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "chemical_bonding",
+        "electrostatics",
+        "electric_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_008",
+      "questionText": "The electric field lines starting from a charge are also known as:",
+      "explanation1": "Electric field lines are conventionally called 'lines of force' in physics. This terminology was introduced by Michael Faraday to visualize the electric field. These lines represent the path that a positive test charge would follow if placed in the field.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "force of lines",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "lines of force",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "force lines",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "both A and B",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "vacuum_permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_009",
+      "questionText": "The map of electric field lines provides the information of electric field?",
+      "explanation1": "Electric field lines provide complete information about the electric field. The tangent to a field line at any point gives the direction of the electric field at that point, while the density (closeness) of the field lines indicates the strength or magnitude of the electric field. Closer lines mean stronger field.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "direction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "strength",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "both A and B",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electrostatics",
+        "coulombs_law",
+        "electrostatic_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_010",
+      "questionText": "Coulomb's law for the force between electric charges most closely resembles with:",
+      "explanation1": "Coulomb's law ($F = k\\frac{q_1q_2}{r^2}$) and Newton's law of gravitation ($F = G\\frac{m_1m_2}{r^2}$) both follow the inverse-square law, where force is proportional to the product of the fundamental quantities (charge or mass) and inversely proportional to the square of the distance between them.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Newton's law of motion",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Law of conservation of energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Gauss's theorem",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Newton's law of gravitation",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "vector_direction",
+        "electrostatics",
+        "point_charge",
+        "electric_field_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_011",
+      "questionText": "Electric field inside a hollow metallic charged sphere:",
+      "explanation1": "According to Gauss's law, the electric field inside a hollow conducting sphere is zero. All excess charge resides on the outer surface of the conductor, and the charges redistribute themselves such that the net electric field inside the hollow region is zero. This is known as electrostatic shielding.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "increasing towards centre",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "decreasing towards centre",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "chemical_bonding",
+        "electrostatics",
+        "electric_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_012",
+      "questionText": "Unit of electric flux density is:",
+      "explanation1": "Electric flux density ($D$) is defined as the electric flux per unit area. Since electric flux has units of coulomb (charge) and area is in m², the unit of electric flux density is C/m² (coulomb per square meter). It is also expressed as $D = \\epsilon_0\\epsilon_r E$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "coulomb",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "farad meter",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "coulomb/meter$^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "weber/meter$^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "vacuum_permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_013",
+      "questionText": "A point charge in space is attracted towards a dielectric material because of the:",
+      "explanation1": "When a point charge is placed near a dielectric material, it induces polarization in the dielectric. The molecules align such that opposite charges face the point charge, creating an attractive force. This phenomenon is called dielectric polarization and is responsible for the attraction.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "phenomenon of dielectric polarisation",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "phenomenon of electrostatic flux",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "dielectric hysteresis",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "all of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electrostatics",
+        "coulombs_law",
+        "electrostatic_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_014",
+      "questionText": "Electric flux linked with a surface will be maximum when:",
+      "explanation1": "Electric flux is given by $\\Phi = EA\\cos\\theta$, where $\\theta$ is the angle between the electric field and the area vector (normal to the surface). Flux is maximum when $\\cos\\theta = 1$ ($\\theta = 0°$), meaning the area vector is parallel to the field, which occurs when the surface itself is perpendicular to the electric field.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "the surface is held parallel to the electric field",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "the surface is held perpendicular to the electric field",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "the surface makes an angle of 45 with the field",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "all of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_direction",
+        "electrostatics",
+        "point_charge",
+        "electric_field_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_015",
+      "questionText": "Potential difference is the work done in moving unit positive charge from one point to another:",
+      "explanation1": "Potential difference between two points is defined as the work done in moving a unit positive charge from one point to another against the electric field intensity. Work must be done against the electric force to move a positive charge from lower to higher potential.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "in the direction of electric intensity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "against electric intensity",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "in any direction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "in the direction of electric flux",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "chemical_bonding",
+        "electrostatics",
+        "electric_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_016",
+      "questionText": "In a non-uniform electric field a polar molecule will experience:",
+      "explanation1": "In a non-uniform electric field, a polar molecule experiences both a net torque (which tends to align the molecule with the field) and a net force (because the field strength differs at the two ends of the dipole). The net force moves the molecule toward the region of stronger field.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Net torque",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Net force",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "both A and B",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "vacuum_permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_017",
+      "questionText": "Mica sheet is placed between the plates of a capacitor the capacity:",
+      "explanation1": "When a dielectric material like mica is inserted between the plates of a capacitor, the capacitance increases by a factor equal to the dielectric constant ($\\kappa$) of the material. The new capacitance is $C = \\kappa C_0$, where $C_0$ is the original capacitance. Mica has a dielectric constant greater than 1.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "increases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "first increases then decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "decreases then increases",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "chemical_bonding",
+        "electrostatics",
+        "electric_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_018",
+      "questionText": "A capacitor is a perfect insulator for:",
+      "explanation1": "A capacitor blocks direct current (DC) because once it is fully charged, no current flows through it. However, it allows alternating current (AC) to pass because the continuously changing voltage causes continuous charging and discharging, resulting in an effective current flow through the circuit.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "direct current",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "alternating current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "both for the direct and alternating current",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "vacuum_permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_019",
+      "questionText": "In a charged capacitor the energy resided in:",
+      "explanation1": "The energy stored in a charged capacitor resides in the electric field between its plates. The energy density in the electric field is given by $u = \\frac{1}{2}\\epsilon_0 E^2$. When the capacitor discharges, this stored electrical potential energy is released.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "electric field",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "nuclear field",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "gravitational field",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electrostatics",
+        "coulombs_law",
+        "electrostatic_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_020",
+      "questionText": "The value of the capacitance depends upon the:",
+      "explanation1": "Capacitance depends on the geometry of the capacitor (plate area, separation distance) and the dielectric material between the plates. For a parallel plate capacitor, $C = \\frac{\\epsilon_0\\epsilon_r A}{d}$. Capacitance is independent of the voltage applied or the charge stored.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "voltage applied",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "thickness of the capacitor plates",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "geometry of the capacitor",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "density of the capacitor plates",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_direction",
+        "electrostatics",
+        "point_charge",
+        "electric_field_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_021",
+      "questionText": "A capacitor is to have an energy content of 20 J. It must be placed across a potential difference of:",
+      "explanation1": "The energy stored in a capacitor is given by $E = \\frac{1}{2}CV^2$. To find the voltage $V$, we need to know both the energy ($E = 20$ J) and the capacitance ($C$). Since the capacitance value is not provided in the question, the voltage cannot be determined from the given information.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 volts",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 volts",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 volt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "cannot be determined",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "superposition_principle",
+        "electric_field",
+        "vector_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_022",
+      "questionText": "Equivalent capacitance is greater than individual capacitances in:",
+      "explanation1": "In a parallel combination, capacitors are connected across the same potential difference. The equivalent capacitance is the sum of individual capacitances: $C_{eq} = C_1 + C_2 + C_3 + \\cdots$. Since we're adding positive values, $C_{eq}$ is always greater than any individual capacitance. In series combination, $\\frac{1}{C_{eq}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\cdots$, making $C_{eq}$ smaller than the smallest individual capacitance.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "series combination",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "parallel combination",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "both series and parallel combinations",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "air_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_023",
+      "questionText": "An electric force which holds the charges to make atoms and molecules:",
+      "explanation1": "The correct answer is D. Atoms and molecules are held together by electrostatic forces, which are the attractive forces between positive charges (protons in the nucleus) and negative charges (electrons in the shells). These forces are responsible for chemical bonding, whether ionic (transfer of electrons) or covalent (sharing of electrons), as well as the structural integrity of the atom itself.",
+      "explanation2": "Options A and B are incomplete as the 'holding' force is an interaction between the two types of charges. A system of only positive or only negative charges would be unstable due to mutual repulsion. Option C is incorrect because neutral charges (neutrons) do not provide the long-range electrostatic force required to bind electrons to the nucleus.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive charges",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Negative charges",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Neutral charges",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A and B",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "atomic_structure",
+        "chemical_bonding",
+        "electrostatics",
+        "electric_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_024",
+      "questionText": "Relative permittivity of an air medium is ___ as compared to vacuum.",
+      "explanation1": "The correct answer is C. The relative permittivity $\\epsilon_r$ of vacuum is exactly 1 by definition. Air, while being a very poor dielectric, contains molecules that can be polarized. This polarization increases its permittivity slightly above that of a vacuum. At standard temperature and pressure, the relative permittivity of air is approximately $1.0006$, making it marginally greater than vacuum.",
+      "explanation2": "Option A is incorrect because while air is often approximated as 1 for simplicity, it is technically higher. Option B is incorrect because relative permittivity for any medium cannot be less than that of a vacuum ($1$). Option D is incorrect as a zero permittivity would imply that no electric field could exist in the medium, which is physically impossible.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equal",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Lesser",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Greater",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "vacuum_permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_025",
+      "questionText": "The constant K in Coulomb's Law depend upon:",
+      "explanation1": "The correct answer is D. The Coulomb constant $k$ in the equation $F = k \\frac{q_1 q_2}{r^2}$ is not a universal constant like $G$. Its value depends on the system of units used (in SI units, $k \\approx 9 \\times 10^9$, whereas in CGS units, $k = 1$). Additionally, it depends on the nature of the medium between the charges, as $k = 1 / (4 \\pi \\epsilon_0 \\epsilon_r)$.",
+      "explanation2": "Option C is incorrect because 'intensity of charge' refers to the magnitude of $q$, which is a variable in the force equation, not a factor that changes the constant $k$ itself. The constant describes the properties of space and medium, independent of the charges placed within it. Option D correctly identifies the dual dependency on units and permittivity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nature of medium",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "System of units",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Intensity of charge",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A & B",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electrostatics",
+        "coulombs_law",
+        "electrostatic_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_026",
+      "questionText": "The electric field created by a positive charge is directed:",
+      "explanation1": "The correct answer is A. By convention, the direction of an electric field is the direction of the force it would exert on a positive test charge. Since like charges repel, a positive test charge would be pushed away from a positive source charge. Therefore, the electric field lines for a positive point charge are directed radially outward in all directions from the center of the charge.",
+      "explanation2": "Options B and C are incorrect because field lines for a point charge are always radial (originating from a point), not tangential. Option D is incorrect because radially inward lines represent the electric field of a negative charge, which would attract a positive test charge toward its center.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radially outward",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Tangentially outward",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Tangentially inward",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Radially inward",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_direction",
+        "electrostatics",
+        "point_charge",
+        "electric_field_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_027",
+      "questionText": "At a point, the electric field intensity has:",
+      "explanation1": "The correct answer is C. The electric field intensity at any specific point in space is a vector quantity that is uniquely determined by the distribution of surrounding charges. According to the principle of superposition, the net electric field at a point is the vector sum of all individual fields. At any given instant and location, this sum results in exactly one unique magnitude and direction.",
+      "explanation2": "Option A is incorrect because 'infinite values' would imply physical instability and lack of definition. Option B is incorrect as every point in the vicinity of a charge has a measurable field intensity. Option D is incorrect because a single point cannot have two distinct field vectors simultaneously; such a condition would violate the fundamental nature of a vector field.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Infinite values",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "no value",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "One value",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Two values",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "superposition_principle",
+        "electric_field",
+        "vector_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_028",
+      "questionText": "The relative permittivity for air at 1 atmospheric pressure is:",
+      "explanation1": "The correct answer is B. The relative permittivity $\\epsilon_r$ (also known as the dielectric constant) for dry air at standard atmospheric pressure ($1\\,\\text{atm}$) and $20^\\circ\\text{C}$ is approximately $1.0006$. This value is extremely close to the permittivity of vacuum ($1.0000$), which is why air is often treated as a vacuum in elementary electrostatic calculations.",
+      "explanation2": "Option A ($1.0001$) is too low and corresponds to hydrogen gas. Option C ($1.00060$) is a more precise version of B but B is the standard significant figure representation in textbooks. Option D ($1.0008$) is slightly high for standard air and may correspond to air with higher humidity or different pressure conditions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.0001",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1.0006",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1.00060",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1.0008",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "dielectrics",
+        "relative_permittivity",
+        "air_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_029",
+      "questionText": "If an Area \"A\" is held perpendicular to the field lines of an electric field of intensity E, the flux through this area is:",
+      "explanation1": "The correct answer is A. Electric flux $\\Phi$ is defined as $\\vec{E} \\cdot \\vec{A} = EA \\cos\\theta$. When the 'Area' is held perpendicular to the field lines, the area vector $\\vec{A}$ (which is normal to the surface) is parallel to the electric field $\\vec{E}$. Thus, the angle $\\theta$ between $\\vec{E}$ and $\\vec{A}$ is $0^\\circ$. Since $\\cos 0^\\circ = 1$, the flux simplifies to $\\Phi = EA$.",
+      "explanation2": "Option B is incorrect due to incorrect units; flux is the product, not the ratio. Option C is incorrect as zero flux only occurs when the area is parallel to the field (normal is perpendicular). Option D uses the dot product notation $\\vec{E}\\cdot\\vec{A}$, which is the general formula, but A provides the specific simplified scalar result for the perpendicular orientation described.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "EA",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "E/A",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "E.A",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "electric_flux",
+        "vector_product",
+        "gausss_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_030",
+      "questionText": "The electric flux through the surface of a sphere of radius \"r\" due to a point charge q placed at the center depends upon:",
+      "explanation1": "The correct answer is D. According to Gauss's Law, the total electric flux through any closed surface is equal to the net charge enclosed divided by the permittivity of the medium ($\\Phi = q_{encl} / \\epsilon_0$). For a sphere with a charge $q$ at its center, the flux is $q / \\epsilon_0$. This result is independent of the sphere's radius or surface area, as the increase in area is exactly cancelled by the decrease in field strength.",
+      "explanation2": "Options A and B are incorrect because, although the field $E$ depends on $r^2$ and area depends on $r^2$, their product (flux) is radius-independent. Option C is incorrect as charges outside a closed surface contribute zero net flux because any field line entering the surface must also exit it. Thus, only the interior charge determines the flux.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The radius of the sphere",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The surface area of the sphere",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The quantity of charge outside of the sphere",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The quantity of charge inside of the sphere",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "electric_flux",
+        "gausss_law",
+        "closed_surface"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_031",
+      "questionText": "An alpha particle is accelerated through a potential difference of 10^6 volt. Its kinetic energy will be:",
+      "explanation1": "The correct answer is B. The kinetic energy gained by a charged particle accelerated through a potential difference $V$ is given by $K.E. = qV$. An alpha particle ($\\alpha$) consists of two protons and two neutrons, giving it a charge of $q = +2e$. Accelerating this charge through $10^6\\,\\text{V}$ (1 Megavolt) yields $K.E. = (2e) \\times (10^6\\,\\text{V}) = 2 \\times 10^6\\,\\text{eV} = 2\\,\\text{MeV}$.",
+      "explanation2": "Option A is incorrect because it accounts for only a single elementary charge ($1e$). Option C is incorrect because a charge of $+4e$ would be required to reach $4\\,\\text{MeV}$, whereas an alpha particle only has $+2e$. Option D is incorrect as it represents an 8-fold overestimation of the charge-potential product.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 MeV",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 MeV",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4 MeV",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "8 MeV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "electron_volt",
+        "electrostatics",
+        "alpha_particle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_032",
+      "questionText": "A test charge q is the charge which is:",
+      "explanation1": "The correct answer is A. A test charge $q_0$ is a theoretical construct used to probe an electric field. By definition, it must be 'very small' so that its own electric field does not significantly redistribute the source charges or alter the field it is intended to measure. It is essentially an infinitesimal probe that experiences the field without disturbing the electrostatic equilibrium of the system.",
+      "explanation2": "Option B is incorrect because a large charge would exert significant forces on the source charges, changing their configuration and the very field being measured. Option C is correct in that test charges are treated as point charges, but 'very small' (Option A) is the defining operational characteristic in the limit-based definition of the electric field $\\vec{E} = \\lim_{q_0 \\to 0} \\vec{F}/q_0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Very small",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Very large",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A point charge",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "test_charge",
+        "electric_field_definition",
+        "physics_models"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_033",
+      "questionText": "An electric field lines provides the information about:",
+      "explanation1": "Electric field lines provide comprehensive information about the electric field: (1) Direction - the tangent to a field line at any point gives the direction of the electric field; (2) Electric force - the field direction indicates the force direction on a positive test charge ($\\vec{F} = q\\vec{E}$); (3) Nature of charges - lines originate from positive charges and terminate on negative charges, revealing charge polarity. The density of lines indicates field strength. Therefore, all options are correct.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric force",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Direction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Medium",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "vector_direction",
+        "electrostatics",
+        "electric_field_lines",
+        "field_mapping"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_034",
+      "questionText": "Polarization of dielectric between the plates of a parallel plate capacitor _____ the capacity of the capacitor:",
+      "explanation1": "The correct answer is B. Polarization of a dielectric involves the alignment of molecular dipoles with the external electric field. This creates an induced surface charge on the dielectric that opposes the charge on the capacitor plates. This opposition reduces the effective electric field and the potential difference between the plates. For a fixed charge $Q$, since $C = Q/V$, a lower $V$ results in an increased capacitance.",
+      "explanation2": "Option A is incorrect because decreasing capacitance would require a material with a permittivity less than vacuum, which is physically impossible. Options C and D are incorrect because polarization is a constructive process for charge storage; it never 'nullifies' the capacity but rather enhances the energy storage density of the component.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "increases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "neutralizes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "nullify",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "capacitance",
+        "dielectric_polarization",
+        "electric_displacement"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_035",
+      "questionText": "The charges are attracted when:",
+      "explanation1": "The correct answer is B. Electrostatic attraction is a fundamental interaction that occurs between charges of opposite sign (one positive and one negative). This is a consequence of the electric field lines originating from positive charges and terminating on negative charges, creating a tension or 'pull' that draws the opposite charges toward each other.",
+      "explanation2": "Option A is incorrect because two positive charges will repel each other. Option C is incorrect because 'all of them' would include the case of like charges, which is false. Option D is incorrect because the law of attraction for opposite charges is a well-established physical certainty in classical electrostatics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both charges are positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Two charges are opposite",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "All of them",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "attraction",
+        "electric_force",
+        "charge_interactions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_036",
+      "questionText": "Capacitor is a device used for:",
+      "explanation1": "The correct answer is C. A capacitor is a passive electronic component designed specifically to store electrical energy in the form of an electrostatic charge. It consists of two conducting plates separated by an insulator (dielectric). When connected to a voltage source, opposite charges accumulate on the plates, creating an electric field that stores energy.",
+      "explanation2": "Option A is incorrect because 'storing voltage' is a colloquialism; voltage is the potential difference that causes charge to be stored. Option B is incorrect as capacitors do not store 'current' (flow of charge), but rather the charge itself. Option D is incorrect because capacitors do not 'produce' charge; they only redistribute and store charge provided by an external source.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Storing voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Storing current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Storing electric charge",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Producing charges",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "energy_storage",
+        "capacitors",
+        "charge_storage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_037",
+      "questionText": "The ratio of the capacitance of a parallel plate capacitor with an insulating substance as medium between the plates to its capacitance with vacuum (or air) as medium between them is the definition of:",
+      "explanation1": "The correct answer is A. The dielectric constant $K$ (or $\\epsilon_r$) is formally defined as the ratio of the capacitance of a capacitor with a specific medium between its plates ($C_{med}$) to its capacitance with vacuum between the plates ($C_{vac}$). Mathematically, $\\epsilon_r = C_{med} / C_{vac}$. This dimensionless number quantifies how much a material can enhance the charge-storing capacity relative to empty space.",
+      "explanation2": "Option B is incorrect as 'dielectric' refers to the material itself, not the ratio. Option C is technically a synonym for the dielectric constant, but in many Pakistani textbooks, 'Dielectric constant' is the preferred term for this specific ratio definition. Option D is incorrect as capacitance is the absolute measure ($Q/V$), not a ratio.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dielectric constant",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "dielectric",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "relative permittivity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "capacitance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "relative_permittivity",
+        "capacitance_ratio",
+        "dielectric_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_038",
+      "questionText": "The test charge is always a unit:",
+      "explanation1": "The correct answer is A. By universal convention in physics, a test charge is always assumed to be a unit positive charge ($+1\\,\\text{C}$ in conceptual terms, though physically infinitesimal). This standardization allows for a consistent definition of the electric field direction and potential, ensuring that the field points away from positive sources and toward negative sources.",
+      "explanation2": "Option B is incorrect because using a negative test charge would reverse all conventional vector directions for fields and potentials, leading to unnecessary complexity. Option C is incorrect as the charge must have a defined sign for vector analysis. Option D is incorrect as the positive convention is the bedrock of classical electromagnetic theory.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive charge",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Negative charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "electric_field",
+        "test_charge",
+        "physics_conventions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_039",
+      "questionText": "An alpha particle is accelerated through a potential difference of 10^6 volt. Its kinetic energy will be:",
+      "explanation1": "The correct answer is B. To find the energy in Joules, we convert from electron-volts or use $K.E. = qV$. For an alpha particle, $q = 2e = 2 \\times 1.6 \\times 10^{-19}\\,\\text{C} = 3.2 \\times 10^{-19}\\,\\text{C}$. With $V = 10^6\\,\\text{V}$, the energy is $K.E. = (3.2 \\times 10^{-19}) \\times 10^6 = 3.2 \\times 10^{-13}\\,\\text{J}$. This calculation confirms the energy magnitude in standard SI units.",
+      "explanation2": "Options A and C use the charge of a single proton ($1.6 \\times 10^{-19}\\,\\text{C}$), which is incorrect for a helium nucleus (alpha particle). Option D is incorrect because it fails to account for the $10^6$ multiplier from the potential difference, resulting in an energy value that is six orders of magnitude too small.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.6 x 10^-13 J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3.2 x 10^-13 J",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1.6 x 10^-19 J",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3.2 x 10^-19 J",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "si_units",
+        "electrostatics",
+        "alpha_particle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_040",
+      "questionText": "The force between two charges is 8 N. Now placed a thick of relativity 4 between two charges as a medium, the force then reduced to:",
+      "explanation1": "The correct answer is D. When a dielectric medium with relative permittivity $\\epsilon_r$ is placed between two charges, the electrostatic force is reduced by a factor of $\\epsilon_r$. Given the initial force in vacuum $F_{vac} = 8\\,\\text{N}$ and a medium with $\\epsilon_r = 4$, the new force $F_{med}$ is calculated as $F_{vac} / \\epsilon_r = 8 / 4 = 2\\,\\text{N}$. This reduction occurs due to the opposing field created by induced charges in the medium.",
+      "explanation2": "Options A, B, and C provide incorrect force values. $3\\,\\text{N}$, $4\\,\\text{N}$, and $6\\,\\text{N}$ do not follow the inverse relationship with the dielectric constant. Since the force must be exactly one-fourth of the original, $2\\,\\text{N}$ is the only mathematically sound conclusion.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4 N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6 N",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2 N",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "coulombs_law",
+        "dielectric_constant",
+        "electric_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_041",
+      "questionText": "Xerography means:",
+      "explanation1": "The term 'xerography' is derived from the Greek words 'xeros', meaning dry, and 'graphos', meaning writing. It refers to a dry photocopying technique that uses electrostatic charges to transfer toner onto paper without the need for liquid chemicals or inks. This process is the fundamental principle behind modern laser printers and photocopiers.",
+      "explanation2": "Option A is incorrect because typewriting involves mechanical impact to transfer ink from a ribbon. Option B is incorrect as 'wet writing' would imply the use of liquid inks or chemicals, which contradicts the dry nature of the xerographic process. Xerography specifically eliminates the drying time associated with wet processes.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Type writing",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Wet writing",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Dry writing",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "xerography",
+        "electrostatics_applications",
+        "dry_writing"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_042",
+      "questionText": "Selenium is an insulating material when exposed to:",
+      "explanation1": "Selenium is a photoconductor, which means its electrical conductivity increases significantly when it is exposed to light. In the absence of light, or in the dark, selenium behaves as an insulator, preventing the flow of electric charge. This property is critical in the xerographic process, where the selenium-coated drum holds a static charge only in dark areas.",
+      "explanation2": "Options A and C are incorrect because selenium becomes a conductor when exposed to light, including monochromatic light. In these states, it allows charges to leak away to the ground. Since the question asks for the state where it acts as an insulator, the only correct condition is the absence of light.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Light",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Dark",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Monochromatic light",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "xerography",
+        "selenium",
+        "photoconductor",
+        "insulators"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_043",
+      "questionText": "Two similar charges of equal magnitude of one coulomb are placed in vacuum at what distance they will exert force of 9 x 10^9 N?",
+      "explanation1": "According to Coulomb's law, the force between two charges is given by $F = k \\frac{q_1 q_2}{r^2}$. In a vacuum, $k \\approx 9 \\times 10^9 \\, \\text{N m}^2 \\text{C}^{-2}$. Given $F = 9 \\times 10^9 \\, \\text{N}$ and $q_1 = q_2 = 1 \\, \\text{C}$, the equation becomes $9 \\times 10^9 = (9 \\times 10^9) \\frac{1 \\times 1}{r^2}$. Solving for $r$ yields $r^2 = 1$, hence $r = 1$ meter.",
+      "explanation2": "Options A and B are incorrect as they would result in much smaller forces due to the inverse square relationship ($1/100$ and $1/10000$ of the required force respectively). Option C is physically impossible as zero distance would imply an infinite force, which contradicts the finite value given in the problem statement.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 meters",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "100 meters",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0 meters",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1 meters",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrostatic_force",
+        "coulombs_law",
+        "point_charges"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_044",
+      "questionText": "Why the toner is given a negative charge in the drum of a printer?",
+      "explanation1": "In the xerographic process, the drum is initially given a positive charge. When light hits the drum, it becomes conducting and loses charge, except in the dark areas representing the text. These dark areas remain positively charged. By giving the toner a negative charge, it is electrostatically attracted to these positive areas, ensuring the toner sticks precisely to the writing.",
+      "explanation2": "Option A is incorrect because the objective is not to spread toner randomly but to localize it on specific regions. Option C is incorrect as neutralization is a byproduct of the process, but the primary functional reason for the negative charge is to facilitate the specific attraction required to form the image on the drum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "To spread over the drum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "To stick the writing",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "To neutralize writing",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatic_attraction",
+        "xerography",
+        "toner",
+        "printer_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_046",
+      "questionText": "In an inkjet printer, the toner drops are:",
+      "explanation1": "In an inkjet printer, the ink droplets pass through a charging electrode. Based on the instructions from the computer, specific droplets are given an electrostatic charge. These charged droplets then pass through deflection plates that use an electric field to direct them either towards the paper or into a gutter, allowing for precise image formation.",
+      "explanation2": "Option A is partially correct but incomplete because charging alone is not sufficient; the droplets must also be deflected to control where they land. Option B is incorrect as uncharged drops would pass through the deflection plates without any control, which is only used for drops intended for the gutter.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Charged",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Not charged",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Charged and deflected",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics_applications",
+        "inkjet_printer",
+        "deflection_plates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_047",
+      "questionText": "The SI Unit of an electric flux is:",
+      "explanation1": "Electric flux $\\Phi_E$ is defined as the product of the electric field $E$ and the area $A$ perpendicular to the field ($\\Phi_E = \\vec{E} \\cdot \\vec{A}$). The SI unit for electric field is Newton per Coulomb ($\\text{N C}^{-1}$) and for area is square meters ($\\text{m}^2$). Therefore, the unit of flux is $(\\text{N C}^{-1})(\\text{m}^2)$, which is $\\text{N m}^2 \\text{C}^{-1}$.",
+      "explanation2": "Option A is incorrect because it lacks the squared term for distance (area). Options C and D are incorrect because the unit of charge (Coulomb) appears in the denominator to the first power in the definition of the electric field, not to the second power. These options do not satisfy the dimensional analysis of the flux equation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "NmC^-1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Nm^2C^-1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "NmC^-2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Nm^2C^-2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electric_flux",
+        "electrostatics_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_048",
+      "questionText": "In a charged capacitor the energy is stored in the form of:",
+      "explanation1": "When a capacitor is charged, work is done to move charges from one plate to another against the developing electric field. This work is stored as electrostatic potential energy within the electric field that exists in the space (dielectric) between the capacitor plates. The energy density is proportional to the square of the electric field strength.",
+      "explanation2": "Option B is incorrect because magnetic fields store energy in inductors, not capacitors. Option C and D are incorrect as nuclear and gravitational fields are not involved in the storage of electrical energy in standard electronic components like capacitors, which rely purely on electromagnetic interactions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric field",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Nuclear Field",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Gravitational Field",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "energy_storage",
+        "capacitor"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_049",
+      "questionText": "The Earth's potential is considered to be at:",
+      "explanation1": "The Earth is a massive conductor that can absorb or provide a virtually unlimited amount of charge without significantly changing its own potential. For practical purposes in physics and electrical engineering, the Earth is used as a reference point and its potential is defined as zero volts. This is the basis for 'grounding' electrical circuits.",
+      "explanation2": "Option B and D are incorrect because a maximum or infinite potential would make the Earth an unstable reference point for measurement. Option C is incorrect because 'minimum' is relative; potential can be negative. Defining Earth as zero provides a convenient and consistent standard.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infinite",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "earth_potential",
+        "grounding",
+        "reference_potential"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_050",
+      "questionText": "The electric field is uniform:",
+      "explanation1": "For two parallel plates of large area placed close together and carrying equal and opposite charges, the electric field lines are parallel and equally spaced in the region between them. This indicates that the electric field strength and direction are constant at all points in this space, making the field uniform.",
+      "explanation2": "Options A and B are incorrect because the field around a point charge follows the inverse square law ($E \\propto 1/r^2$), meaning the magnitude changes with distance. Option D is incorrect because the field near a single charged plate is only approximately uniform very close to the surface and lacks the confinement of the two-plate system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Near a positive point charge",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Near a negative point charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Between two parallel oppositely charged plates",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Near a charged plate",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field_lines",
+        "uniform_electric_field",
+        "parallel_plates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_051",
+      "questionText": "If a closed surface contains two equal and opposite charges, the net electric flux from the surface will be:",
+      "explanation1": "Gauss's Law states that the net electric flux through any closed surface is proportional to the net charge enclosed: $\\Phi_E = \\frac{Q_{net}}{\\epsilon_0}$. If the surface contains two equal and opposite charges ($+q$ and $-q$), the net charge $Q_{net}$ is zero. Consequently, the net electric flux through the surface must be zero.",
+      "explanation2": "Option A and B are incorrect because they would require a non-zero net charge within the surface. A positive flux implies a net positive charge, and a negative flux implies a net negative charge. Since the charges cancel each other out perfectly, no net flux can originate from the volume.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Negative",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_flux",
+        "gausss_law",
+        "net_charge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_052",
+      "questionText": "Gaussian surface may be:",
+      "explanation1": "A Gaussian surface is a hypothetical closed surface in three-dimensional space through which the flux of an electric field is calculated. Gauss's law is mathematically valid for a closed surface of any arbitrary shape. While specific shapes like spheres are chosen to simplify calculations using symmetry, the law itself does not restrict the surface geometry.",
+      "explanation2": "Options A and B are specific examples of Gaussian surfaces often used in textbooks due to their symmetry. However, stating it must be one of those would be incorrect. The definition of a Gaussian surface only requires it to be a closed boundary, regardless of its specific geometric configuration.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spherical",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Rectangular",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Any shape",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "gaussian_surface",
+        "gausss_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_053",
+      "questionText": "Which of the following is the property of electrostatic field lines?",
+      "explanation1": "The listed statements are fundamental properties of electric field lines. They originate from positive charges and terminate on negative charges. The density of lines represents the magnitude of the field, making the total number proportional to the charge. Furthermore, the tangent to a field line at any point gives the direction of the electric field vector.",
+      "explanation2": "Options A, B, and C are each correct individual properties. Since they are all established characteristics of electric field lines in classical electrostatics, selecting any single one would be incomplete. Therefore, the choice that encompasses all these properties is the only accurate answer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electrostatic field lines always start on positive charge and end on negative charges",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The number of lines that originate from or terminate on a charge is proportional to the magnitude of the charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The direction of the field at a point is along the tangent to the line of force",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All choices are correct",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electric_field_lines",
+        "electrostatics_properties",
+        "electric_field_direction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_054",
+      "questionText": "Is the Gravitational force is conservative?",
+      "explanation1": "A force is considered conservative if the work done by it in moving an object between two points is independent of the path taken. The gravitational force satisfies this condition, as the work depends only on the initial and final vertical positions. Additionally, the work done over any closed loop in a gravitational field is zero.",
+      "explanation2": "Option B is incorrect because non-conservative forces like friction depend on the path length and dissipate energy as heat. Option C is a colloquialism with no scientific basis in physics; a force is either conservative or it is not. Gravitational force is a classic example of a conservative central force.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "No",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A little",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conservative_force",
+        "gravitational_force",
+        "work_and_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_055",
+      "questionText": "Force on a charged particle due to an electrostatic field is called:",
+      "explanation1": "The force exerted on a stationary or moving charged particle by an electric field is the electrostatic force. It is calculated using the relation $\\vec{F} = q\\vec{E}$, where $q$ is the charge and $\\vec{E}$ is the electric field intensity. This force is responsible for the fundamental interaction between electric charges at rest.",
+      "explanation2": "Option A is incorrect as gravity acts on mass, not charge. Option C is incorrect because magnetic force only acts on moving charges and requires a magnetic field. Option D is incorrect as nuclear forces act over very short distances within the nucleus between nucleons and are not caused by the electrostatic field.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Force of gravity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electrostatic force",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Magnetic force",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Nuclear force",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "electrostatic_force",
+        "lorentz_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_056",
+      "questionText": "The unit of intensity of electric field is:",
+      "explanation1": "Electric field intensity $E$ is defined as the force $F$ experienced per unit test charge $q$, given by $E = F/q$. In SI units, force is measured in Newtons (N) and charge in Coulombs (C). Therefore, the unit for electric field intensity is Newton per Coulomb ($\\text{N/C}$). It can also be expressed as Volts per meter ($\\text{V/m}$).",
+      "explanation2": "Option B is the unit for electric potential (Volt). Option C (Volt-meter) is the unit for electric flux. Option D (Newton/meter) is the unit for surface tension or a spring constant. None of these align with the definition of electric field as force per unit charge.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "newton/coulomb",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "joule/coulomb",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "volt-meter",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "newton/metre",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electric_field_intensity",
+        "electrostatics_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_057",
+      "questionText": "Consider a spherical shell of metal at the centre of which a positive point charge is kept:",
+      "explanation1": "A positive charge $+q$ at the center will induce a negative charge $-q$ on the inner surface and a positive charge $+q$ on the outer surface of the metal shell. Inside the cavity, there is a field due to the central charge. Outside the shell, there is a field due to the induced positive charge on the outer surface. Thus, the field is non-zero in both regions.",
+      "explanation2": "Option A is incorrect because the induced charge on the outer surface creates an external field. Option B is incorrect as the central charge clearly produces a field in the cavity. Option C is incorrect because the metal shell only shields the interior of the metal itself, not the air-filled cavity containing the charge.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "The electric field is zero outside the shell",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The electric field is zero everywhere",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The electric field is zero in the region inside the shell",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The electric field is non-zero in both regions outside and inside the shell",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "electrostatic_shielding",
+        "induction",
+        "spherical_shell"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_058",
+      "questionText": "Flux coming out from a unit positive charge placed in air is:",
+      "explanation1": "According to Gauss's Law, the total electric flux $\\Phi_E$ through a closed surface is equal to the net enclosed charge divided by the permittivity of free space: $\\Phi_E = \\frac{Q}{\\epsilon_0}$. For a 'unit positive charge', $Q = 1$. Thus, the flux is $1/\\epsilon_0$, which is mathematically expressed as $\\epsilon_0^{-1}$.",
+      "explanation2": "Option A is incorrect as it places permittivity in the numerator. Options C and D are incorrect because they include the factor $4\\pi$. While $4\\pi$ appears in the constant $k$, the expression for total flux from a charge (derived from Gauss's Law) simply involves the ratio of charge to permittivity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "ε₀",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "ε₀⁻¹",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4πε₀",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4πε₀⁻¹",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_flux",
+        "permittivity",
+        "gausss_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_059",
+      "questionText": "An electric dipole is at the centre of a hollow sphere of radius r. The total normal electric flux through the sphere is (here Q is the charge and d is the distance between the two charges of the dipole):",
+      "explanation1": "An electric dipole consists of two equal and opposite charges, $+Q$ and $-Q$, separated by a small distance. The net charge of a dipole is always $(+Q) + (-Q) = 0$. By Gauss's Law, the total flux through any surface enclosing these charges is $Q_{net}/\\epsilon_0 = 0/\\epsilon_0 = 0$. Thus, the total flux through the sphere is zero.",
+      "explanation2": "Options A, B, and C are incorrect because they imply a non-zero net charge within the sphere. While the dipole creates a complex field pattern and local flux through parts of the sphere, the total integral of the flux over the entire closed surface must sum to zero because there is no net source inside.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Qd/ε₀",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2Qd/ε₀",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Q/ε₀",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electric_flux",
+        "gausss_law",
+        "net_charge",
+        "electric_dipole"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_060",
+      "questionText": "A hollow insulated conduction sphere is given a positive charge of 10 μC. What will be the electric field at the centre of the sphere if its radius is 2 meters?",
+      "explanation1": "In a conductor in electrostatic equilibrium, all excess charge resides on the outer surface. According to Gauss's Law, if we draw a Gaussian surface inside the hollow sphere, it encloses no charge. Therefore, the electric field at all points inside the hollow conductor, including the center, is zero.",
+      "explanation2": "Options B, C, and D are incorrect because they suggest a non-zero field value. Any non-zero field inside a conductor would cause free electrons to move until the field is neutralized. The radius and the amount of charge do not change the fact that the internal field of a hollow charged conductor is zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "5 μC/m^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20 μC/m^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "8 μC/m^2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "gausss_law",
+        "hollow_conductor"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_061",
+      "questionText": "A point charge Q is placed at the mid-point of a line joining two charges, 4q and q. If the net force on charge q is zero, then Q must be equal to:",
+      "explanation1": "Let the distance between $4q$ and $q$ be $r$. The charge $Q$ is at $r/2$. The force on $q$ due to $4q$ is $F_1 = k(4q^2)/r^2$. The force on $q$ due to $Q$ is $F_2 = k(Qq)/(r/2)^2 = 4kQq/r^2$. For the net force on $q$ to be zero, $F_1 + F_2 = 0$, which simplifies to $4q^2 + 4Qq = 0$. Solving for $Q$ yields $Q = -q$.",
+      "explanation2": "Option B and C are incorrect as they do not provide the exact magnitude of charge required to counteract the repulsion from the $4q$ charge. Option D is incorrect because it would provide too much attractive force, pulling the charge $q$ towards the center instead of keeping it in equilibrium.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "-q",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-2q",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-2q",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-4q",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coulombs_law",
+        "electrostatic_equilibrium",
+        "point_charges",
+        "force_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_062",
+      "questionText": "An electron of charge e coulomb passes through a potential difference of V volts. Its energy in joules will be:",
+      "explanation1": "The work done on a charge $q$ moving through a potential difference $V$ is given by $W = qV$. This work is converted into the kinetic energy of the particle. For an electron with charge $e$, the energy acquired is $e \\times V$. This is the definition of energy in electron-volts when expressed in Joules by using the value of the electronic charge.",
+      "explanation2": "Option A and C are incorrect as they involve ratios of charge and potential, which do not have the dimensions of energy (Work = Charge $\\times$ Potential). Option D is incorrect because the energy depends on both the potential difference and the magnitude of the charge being accelerated.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "V/e",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "eV",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "e/V",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "V",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electron_volt",
+        "work_done",
+        "electric_potential_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_063",
+      "questionText": "Equal charges are given to two spheres of different radii. The potential will:",
+      "explanation1": "The electric potential $V$ of a conducting sphere with charge $Q$ and radius $R$ is given by $V = \\frac{1}{4\\pi\\epsilon_0} \\frac{Q}{R}$. Since the charge $Q$ is the same for both spheres, the potential $V$ is inversely proportional to the radius $R$. Therefore, the sphere with the smaller radius will have a higher potential.",
+      "explanation2": "Option B is incorrect because a larger radius leads to a smaller potential for the same amount of charge. Option C is incorrect because potential is size-dependent for a given charge. Option D is incorrect as the potential of a conductor in equilibrium depends on its geometry and charge, not its material composition.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Be more on the smaller sphere",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Be more on the bigger sphere",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Be equal on both the spheres",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Depend on the nature of the material of the sphere",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "electric_potential",
+        "conducting_sphere"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_064",
+      "questionText": "If the distance of separation between two charges is increased, the electrical potential energy of the system will:",
+      "explanation1": "The electrical potential energy is $U = k \\frac{q_1 q_2}{r}$. If the charges are like (both positive or both negative), $U$ is positive and increasing $r$ decreases $U$. However, if the charges are unlike, $U$ is negative and increasing $r$ makes $U$ less negative (i.e., increases it). Thus, the effect depends on the signs of the charges.",
+      "explanation2": "Option A and B are only true for specific cases (unlike and like charges, respectively). Without knowing whether the charges attract or repel, one cannot definitively state the direction of change in potential energy. Since the types of charges are not specified, the most accurate answer is that it may increase or decrease.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decrease",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "May increase or decrease",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Remain the same",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coulombs_law",
+        "electric_potential_energy",
+        "like_unlike_charges"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_065",
+      "questionText": "A cube of metal is given a positive charge Q. For the above system, which of the following statements is true?",
+      "explanation1": "For any charged conductor in electrostatic equilibrium, the electric field lines must be perpendicular (normal) to the surface at every point. If they were not, there would be a tangential component of the field that would cause charges to move along the surface, contradicting the established state of equilibrium.",
+      "explanation2": "Option A and B are incorrect because the entire conductor, including its surface and interior, is at a constant, non-zero potential. Option D is incorrect because the electric field inside a solid conductor in equilibrium is always zero, as any internal field would be neutralized by the redistribution of free electrons.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric potential at the surface of the cube is zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electric potential within the cube is zero",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electric field is normal to the surface of the cube",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Electric field exists within the cube",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "electrostatic_equilibrium",
+        "conductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_066",
+      "questionText": "The volt is equal to:",
+      "explanation1": "Electric potential is defined as the work done or energy transferred per unit charge. The SI unit for work is the Joule (J) and for charge is the Coulomb (C). Therefore, 1 Volt is defined as 1 Joule per Coulomb ($1 \\, \\text{V} = 1 \\, \\text{J/C}$), which establishes the fundamental unit of potential difference.",
+      "explanation2": "Option A uses non-standard notation. Option B (Newton-meter squared) does not correspond to potential. Option D ($\\text{N m}^2/\\text{C}$) is the unit for electric flux. Only the ratio of energy to charge correctly defines the unit of electric potential in the SI system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "G/q",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Nm^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Joule/coulomb",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Nm^2/C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electric_potential",
+        "volt"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_11_067",
+      "questionText": "Two conductors having the same type of charges are connected by a conducting wire. There would not be any amount of charges on them if:",
+      "explanation1": "Charge flows between two connected conductors only if there is a potential difference between them. This is analogous to fluid flow between reservoirs. If both conductors are at the same electric potential, no work is required to move charge, and thus no net flow of charge occurs between them through the wire.",
+      "explanation2": "Option B is incorrect because spheres with the same charge but different sizes will have different potentials, causing charge to flow. Option C and D are incorrect because neither capacitance nor shape alone determines the direction of charge flow; potential is the unique driving factor for electrical current.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "They have the same potential",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "They have the same amount of charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "They have the same capacity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "They have the same shape",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_potential",
+        "electrostatic_equilibrium",
+        "conductors",
+        "charge_flow"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:42:15.523Z",
+    "totalQuestions": 67
+  }
+}

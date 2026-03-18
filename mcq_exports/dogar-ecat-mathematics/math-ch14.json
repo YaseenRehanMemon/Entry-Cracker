@@ -1,0 +1,2112 @@
+{
+  "name": "Functions and Limits",
+  "slug": "math-ch14",
+  "sortOrder": 14,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_001",
+      "questionText": "Every element of A × B is in form of:",
+      "explanation1": "The correct answer is A. By definition, the Cartesian product $A \\times B$ is the set of all possible ordered pairs $(a, b)$ where $a$ belongs to set $A$ and $b$ belongs to set $B$. Each entry in the resulting set must contain exactly two elements with a specific order, which distinguishes it from a simple set or a triplet.",
+      "explanation2": "Option B is incorrect because an ordered triplet belongs to $A \\times B \\times C$. Option C is incorrect as 'singles' would refer to elements of the individual sets $A$ or $B$. Option D is incorrect because while an element of the Cartesian product is part of the set, the term 'subset' refers to a collection of such pairs, not an individual element.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ordered pair",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Ordered triplet",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Singles",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "subset",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ordered_pairs",
+        "cartesian_product",
+        "sets_and_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_002",
+      "questionText": "If y is expressed in terms of a variable x as y = f(x) then y is called:",
+      "explanation1": "The correct answer is A. A function $y = f(x)$ is called an explicit function if the dependent variable $y$ is isolated on one side of the equation and expressed entirely in terms of the independent variable $x$. This is the most common way to define functions in calculus and algebra, such as $y = x^2 + 2x$.",
+      "explanation2": "Option B is incorrect because in an implicit function, $x$ and $y$ are intermingled in an equation (e.g., $x^2 + y^2 = 1$). Option C is incorrect as linear refers only to the degree of the polynomial, not the method of expression. Option D is incorrect because an identity function is a specific type of function where $f(x) = x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Explicit function",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Implicit function",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Linear function",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Identity function",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "types_of_functions",
+        "explicit_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_003",
+      "questionText": "The set of \"1st\" elements of all ordered pairs of f, binary relation is called:",
+      "explanation1": "The correct answer is B. In any relation or function defined as a set of ordered pairs $(x, y)$, the set of all first elements ($x$-coordinates) is defined as the domain. The domain represents all valid input values for which the function or relation is defined, ensuring that the mapping starts from these elements.",
+      "explanation2": "Option A is incorrect because the range is the set of all second elements ($y$-coordinates). Option C is incorrect as the codomain is the set from which the range is drawn, which may include elements not mapped to by any input. Option D is incorrect as the standard term is domain.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Range",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Domain",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Co-domain",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "domain_and_range",
+        "relations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_004",
+      "questionText": "If f: X -> Y is a function, then the elements of X are called:",
+      "explanation1": "The correct answer is A. For a function $f: X \\to Y$, every element $x \\in X$ is referred to as a pre-image of its corresponding element $y \\in Y$ (where $y = f(x)$). The term reflects the direction of the mapping, where elements of the domain 'come before' their results in the codomain during the evaluation process.",
+      "explanation2": "Option B is incorrect because images are the elements of the range $Y$ that result from applying the function. Option C is incorrect as constants are values that do not change. Option D is incorrect because 'ranges' refers to the set of images, not the individual input elements themselves.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pre-images",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Images",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Constants",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ranges",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "domain_and_range",
+        "pre_images"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_005",
+      "questionText": "If y = e^x, then f^-1(x)",
+      "explanation1": "The correct answer is A. To find the inverse of $y = e^x$, we swap $x$ and $y$ to get $x = e^y$. Taking the natural logarithm of both sides gives $\\ln(x) = \\ln(e^y) = y \\ln(e)$. Since $\\ln(e) = 1$, we obtain $y = \\ln(x)$. In many mathematical contexts, including this one, 'Log x' is used to denote the natural logarithm $\\ln(x)$ when dealing with exponential base $e$.",
+      "explanation2": "Option B is incorrect as $e^x$ is the original function, not its inverse. Option C is incorrect because $\\log e$ is a constant value ($1$), not a function of $x$. Option D is incorrect because $x^y$ is a power function that does not represent the inverse relationship of the natural exponential.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Log x",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "e^x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Log e",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x^y",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "inverse_functions",
+        "exponential_and_logarithmic_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_006",
+      "questionText": "If y is an image of x under the function f, we write it as:",
+      "explanation1": "The correct answer is C. The standard mathematical notation to indicate that $y$ is the image of $x$ under the transformation defined by $f$ is $y = f(x)$. This notation, introduced by Euler, compactly expresses the dependence of the output variable $y$ on the input variable $x$ according to the rules of function $f$.",
+      "explanation2": "Option A and B are incorrect as they imply that $x$ is a function of $y$, which describes the inverse mapping or a different relation entirely. Option D is incorrect because $y = x$ is the specific definition of the identity function, not the general notation for any function image.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "X = f(y)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "f(y) = x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "y = f(x)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "y = x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "mapping",
+        "notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_007",
+      "questionText": "The domain of f(x) = sqrt(x-1) is all x such that:",
+      "explanation1": "The correct answer is C. For the square root function $f(x) = \\sqrt{x-1}$ to produce real-valued outputs, the expression inside the radical (the radicand) must be non-negative. Therefore, we must satisfy the inequality $x - 1 \\geq 0$, which simplifies to $x \\geq 1$. This includes all real numbers from $1$ to positive infinity.",
+      "explanation2": "Option A is incorrect because it includes values less than $1$, which would result in the square root of a negative number (complex). Option B is incorrect as it excludes the value $x=1$, where the function is perfectly well-defined ($f(1)=0$). Option D is incorrect because option C is the correct and complete domain.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(-inf, 1)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(1, inf)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x >= 1",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "domain_and_range",
+        "radical_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_008",
+      "questionText": "The function f(x) = ax^2 + bx + c has maximum value if:",
+      "explanation1": "The correct answer is B. The graph of a quadratic function $f(x) = ax^2 + bx + c$ is a parabola. If the leading coefficient $a$ is negative ($a < 0$), the parabola opens downwards, meaning its vertex represents the highest point or maximum value of the function. Conversely, if $a > 0$, the parabola opens upwards and has a minimum.",
+      "explanation2": "Option A is incorrect because $a > 0$ results in a minimum value at the vertex. Option C is incorrect as $a = 1$ is just a specific case of $a > 0$ (a minimum). Option D is incorrect because if $a = 0$, the function ceases to be quadratic and becomes a linear function, which has no relative maximum unless the domain is restricted.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "a > 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a < 0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "a = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "quadratic_functions",
+        "maxima_and_minima"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_009",
+      "questionText": "If graph of a function f has hole, jump or break then f is:",
+      "explanation1": "The correct answer is B. By definition, a function is continuous if its graph can be drawn without lifting the pencil from the paper. If a graph contains a 'hole' (removable discontinuity), a 'jump' (step discontinuity), or a 'break' (infinite discontinuity), the function fails the continuity test at those specific points and is termed discontinuous.",
+      "explanation2": "Option A is incorrect because continuity implies the absence of holes, jumps, or breaks. Option C and D are incorrect as they refer to specific functional forms ($f(x)=1$ or $f(x)=c$) which are themselves continuous everywhere; they do not describe the nature of a graph with breaks.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continuous function",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Discontinuous",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "f(x) = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "f(x) = c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits_and_continuity",
+        "discontinuity",
+        "graphical_representation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_010",
+      "questionText": "If f(x) = x - x^2 is a function then f(-1) =",
+      "explanation1": "The correct answer is A. To evaluate $f(-1)$ for the function $f(x) = x - x^2$, we substitute $-1$ for every occurrence of $x$. This yields $f(-1) = (-1) - (-1)^2$. Since $(-1)^2 = 1$, the expression becomes $-1 - 1$, which equals $-2$. Proper handling of signs for the squared term is essential in this calculation.",
+      "explanation2": "Option B is incorrect because it ignores the subtraction of the squared term. Option C is incorrect as it assumes the terms cancel out. Option D is incorrect as it would require the first term to be positive or the squared term to be added rather than subtracted.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "polynomial_functions",
+        "evaluation_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_011",
+      "questionText": "If f(x) = sin(sqrt(x)) is a function, then f(0) =",
+      "explanation1": "The correct answer is D. To find $f(0)$ for $f(x) = \\sin(\\sqrt{x})$, we substitute $x = 0$ into the function. This gives $f(0) = \\sin(\\sqrt{0})$. Since $\\sqrt{0} = 0$, we then calculate $\\sin(0)$. The sine of $0$ radians (or degrees) is exactly $0$, confirming that the function passes through the origin $(0, 0)$.",
+      "explanation2": "Option A is incorrect as $\\sin(0)$ is not $1$; $1$ is the value of $\\cos(0)$. Options B and C are incorrect as they provide non-zero integer values that have no relation to the trigonometric evaluation of the sine of zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "functions",
+        "trigonometric_functions",
+        "evaluation_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_012",
+      "questionText": "The function $f(x) = \\frac{\\sqrt{x^2 - 1}}{x - 1}$ is undefined at:",
+      "explanation1": "The correct answer is C. A function is undefined when its denominator equals zero. For $f(x) = \\frac{\\sqrt{x^2 - 1}}{x - 1}$, setting the denominator $x - 1 = 0$ gives $x = 1$. Additionally, for the square root to be defined in real numbers, we need $x^2 - 1 \\geq 0$, meaning $x \\geq 1$ or $x \\leq -1$. At $x = 1$, both conditions conflict: the denominator becomes zero while the square root equals zero, creating an indeterminate form $\\frac{0}{0}$. Thus, $x = 1$ is a point where the function is undefined.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x = 2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x = 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "rational_functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_013",
+      "questionText": "If f: x -> x + 3 is a function, then f(3) =",
+      "explanation1": "The correct answer is C. The notation $f: x \\to x + 3$ defines a linear function where every input $x$ is mapped to $x + 3$. To find $f(3)$, we substitute the value $3$ into the mapping rule: $f(3) = 3 + 3 = 6$. This is a straightforward application of functional evaluation for a polynomial of degree one.",
+      "explanation2": "Option A is incorrect because $2$ would be the result of $x-1$ or similar rules. Option B is incorrect as it simply repeats the input value. Option D is incorrect because the output $6$ is a valid real number and is provided in the options.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "linear_functions",
+        "evaluation_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_014",
+      "questionText": "Polynomial function will be linear function if degree is:",
+      "explanation1": "The correct answer is A. A polynomial function $f(x) = a_n x^n + a_{n-1} x^{n-1} + \\dots + a_0$ is classified as a linear function if its highest power of $x$ (its degree) is exactly $1$. Such a function takes the form $f(x) = ax + b$ (where $a \\neq 0$), representing a straight line when plotted on a Cartesian coordinate system.",
+      "explanation2": "Option B is incorrect because a degree $0$ polynomial is a constant function. Option C is incorrect as a degree $2$ polynomial is a quadratic function. Option D is incorrect because a degree $3$ polynomial is a cubic function. Linear specifically denotes the first power.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "polynomial_functions",
+        "linear_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_015",
+      "questionText": "If f: x -> (2x^2 + 3x - 1) / (x + 3) is a function, then f(0) =",
+      "explanation1": "The correct answer is A. To evaluate $f(0)$ for $f(x) = \\frac{2x^2 + 3x - 1}{x + 3}$, we substitute $x = 0$ into the expression. The numerator becomes $2(0)^2 + 3(0) - 1 = -1$, and the denominator becomes $0 + 3 = 3$. Dividing the numerator by the denominator yields $-1/3$. This identifies the $y$-intercept of the function's graph.",
+      "explanation2": "Option B, C, and D are incorrect as they provide positive integer values that do not account for the negative constant term in the numerator or the division by the constant in the denominator. A simple zero-substitution confirms $-1/3$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-1/3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "rational_functions",
+        "evaluation_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_016",
+      "questionText": "For y = tan x, Range =",
+      "explanation1": "The correct answer is C. The range of the tangent function $y = \\tan x$ is the set of all real numbers, denoted by $\\mathbb{R}$. This is because the tangent of an angle represents the ratio of the $y$-coordinate to the $x$-coordinate on a unit circle, which can take any value from negative infinity to positive infinity as the angle approaches odd multiples of $\\pi/2$.",
+      "explanation2": "Option A is incorrect as the range includes non-integers. Option B is incorrect because the range includes irrational numbers. Option D is incorrect as it excludes negative numbers and zero, which are all part of the tangent function's output set.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Z",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Q",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "domain_and_range",
+        "trigonometric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_017",
+      "questionText": "If f: x -> cos x is a function, then f(pi) =",
+      "explanation1": "The correct answer is D. To evaluate $f(\\pi)$ for $f(x) = \\cos x$, we determine the cosine of $\\pi$ radians (or $180^\\circ$). On the unit circle, $\\pi$ radians corresponds to the point $(-1, 0)$. Since the cosine value corresponds to the $x$-coordinate of this point, $\\cos \\pi = -1$. This is a fundamental value in trigonometry.",
+      "explanation2": "Option A is incorrect as $\\cos \\pi$ is not $0$; $0$ is the value of $\\cos(\\pi/2)$. Option B is incorrect as $\\cos \\pi$ is not $1$; $1$ is the value of $\\cos(0)$. Option C is incorrect as the range of the cosine function is restricted to $[-1, 1]$, making $2$ impossible.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "trigonometric_functions",
+        "evaluation_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_018",
+      "questionText": "If f: x -> x + 1 is a function, then f^-1(1) =",
+      "explanation1": "The correct answer is B. To find $f^{-1}(1)$ for $f(x) = x + 1$, we must find the value of $x$ such that $f(x) = 1$. Setting up the equation $x + 1 = 1$ and solving for $x$ gives $x = 1 - 1 = 0$. Alternatively, if $y = x + 1$, then $x = y - 1$, so $f^{-1}(y) = y - 1$. Substituting $y = 1$ gives $f^{-1}(1) = 1 - 1 = 0$.",
+      "explanation2": "Option A is incorrect because $f^{-1}(1) = 1$ would imply $f(1) = 1$, which is false as $1+1=2$. Option C is incorrect as it provides $f(1)$ instead of the inverse value. Option D is incorrect because the inverse value is a clearly defined integer.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "inverse_functions",
+        "linear_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_019",
+      "questionText": "lim (x->2) (x^2 - 4) / (x - 2) =",
+      "explanation1": "The correct answer is C. The limit $\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$ initially results in the indeterminate form $0/0$. By factoring the numerator as a difference of squares, we get $\\frac{(x-2)(x+2)}{x-2}$. For $x \\neq 2$, the $(x-2)$ terms cancel, leaving $x+2$. Evaluating the limit as $x \\to 2$ gives $2 + 2 = 4$.",
+      "explanation2": "Option A and B are incorrect as they result from arithmetic errors during the evaluation of the simplified expression. Option D is incorrect because although the expression is $0/0$ at $x=2$, the limit exists and is equal to the value found through simplification.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_limits",
+        "limits_and_continuity",
+        "evaluation_of_limits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_020",
+      "questionText": "f(x) = x^2 - 4x + 1 is:",
+      "explanation1": "The correct answer is D. The function $f(x) = x^2 - 4x + 1$ is an algebraic function because it can be constructed using a finite number of algebraic operations (addition, subtraction, multiplication, division, and taking roots) on variables and constants. Specifically, it is a polynomial function, which is a subcategory of algebraic functions.",
+      "explanation2": "Option A is incorrect because it contains no trigonometric ratios like sine or cosine. Option B is incorrect as it lacks the logarithm operator. Option C is incorrect because the variable $x$ is not in the exponent, which is required for an exponential function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trigonometric function",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Logarithmic function",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Exponential function",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Algebraic function",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "functions",
+        "algebraic_functions",
+        "types_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_021",
+      "questionText": "lim (x->inf) (1 - 4/x)^x =",
+      "explanation1": "The correct answer is C. Using the standard limit result $\\lim_{n \\to \\infty} (1 + \\frac{k}{n})^n = e^k$, we can identify $k = -4$ and $n = x$. Applying this formula directly to $\\lim_{x \\to \\infty} (1 - \\frac{4}{x})^x$ gives $e^{-4}$. This limit is a common application of the definition of the number $e$ in calculus.",
+      "explanation2": "Option A is incorrect as it assumes $k=1$. Option B is incorrect because the negative sign in the expression must be reflected in the exponent of $e$. Option D is incorrect as the expression does not approach $1$; although $1-4/x \\to 1$, the power $x \\to \\infty$ produces a significant compounding effect.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "e",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "e^4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "e^-4",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits_and_continuity",
+        "special_limits",
+        "exponential_limits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_022",
+      "questionText": "f(x) = log x is",
+      "explanation1": "The correct answer is B. The function $f(x) = \\log x$ (or $\\ln x$) is categorized as a logarithmic function. It is defined as the inverse of an exponential function. It maps a positive real number to the exponent to which a fixed base must be raised to produce that number, representing a specific transcendental relationship.",
+      "explanation2": "Option A is incorrect as it involves no trigonometric ratios. Option C is incorrect because the variable is the argument of a log, not the exponent. Option D is incorrect because although logarithms are used in algebra, they are considered transcendental rather than strictly algebraic in the standard classification.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trigonometric function",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Logarithmic function",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Exponential function",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Algebraic function",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "logarithmic_functions",
+        "types_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_023",
+      "questionText": "lim (x->inf) e^x =",
+      "explanation1": "The correct answer is B. As $x$ increases without bound ($x \\to \\infty$), the value of the exponential function $e^x$ grows exponentially. Since the base $e$ is approximately $2.718$, which is greater than $1$, the function has no upper bound and the limit is positive infinity $(\\infty)$. This reflects the growth rate of exponential functions.",
+      "explanation2": "Option A is incorrect as $e^x$ only equals $1$ when $x = 0$. Option C is incorrect because the function values are always positive and increasing. Option D is incorrect as the limit as $x \\to -\\infty$ is $0$, but the limit as $x \\to \\infty$ is infinity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "inf",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-inf",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "exponential_functions",
+        "limits_and_continuity",
+        "limits_at_infinity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_024",
+      "questionText": "The graph of a linear function is:",
+      "explanation1": "The correct answer is D. A linear function is defined by an equation of the form $f(x) = ax + b$. In a Cartesian coordinate system, the locus of points $(x, f(x))$ satisfying this equation always forms a straight line. The coefficient $a$ represents the constant slope, and $b$ represents the $y$-intercept, which are the defining characteristics of linear geometry.",
+      "explanation2": "Options A, B, and C are incorrect because parabolas, ellipses, and hyperbolas are conic sections resulting from quadratic equations (degree $2$), not linear equations (degree $1$). A linear equation lacks the squared terms necessary to create curves.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Straight line",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "functions",
+        "linear_functions",
+        "graphical_representation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_025",
+      "questionText": "Let variable t take in succession the values 1, 1/2, 1/3, 1/4, ..., then t ->",
+      "explanation1": "The correct answer is D. The sequence of values $1, 1/2, 1/3, 1/4, \\dots$ can be generalized by the term $t_n = 1/n$. As $n$ increases towards infinity, the fraction $1/n$ becomes smaller and smaller, approaching a value of zero. Thus, the limit of the variable $t$ as it takes these successive values is $0$.",
+      "explanation2": "Options A, B, and C are incorrect as they provide fixed positive integers. The sequence is strictly decreasing and bounded below by zero, and it will eventually become smaller than any chosen positive epsilon, confirming its convergence to $0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences",
+        "limits_and_continuity",
+        "concept_of_limit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_026",
+      "questionText": "The linear function f(x) = ax + b is an identity function, if:",
+      "explanation1": "The correct answer is B. An identity function $f(x)$ is defined by the property $f(x) = x$ for all $x$. Given the linear form $f(x) = ax + b$, we must match coefficients. For $ax + b$ to equal $x$, the coefficient of $x$ must be $1$ ($a = 1$) and the constant term must be $0$ ($b = 0$). This ensures the output is always identical to the input.",
+      "explanation2": "Option A is incorrect because $a=0, b=1$ results in a constant function $f(x)=1$. Option C is incorrect as it results in $f(x)=x+1$. Option D is incorrect because $a=0, b=0$ results in the constant zero function $f(x)=0$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "a = 0, b = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a = 1, b = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "a = 1, b = 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a = 0, b = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "types_of_functions",
+        "identity_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_027",
+      "questionText": "lim (x->0) (1 - cos x) / x =",
+      "explanation1": "The correct answer is B. To evaluate $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x}$, we can use the Taylor series expansion for $\\cos x \\approx 1 - x^2/2$. Substituting this gives $\\frac{1 - (1 - x^2/2)}{x} = \\frac{x^2/2}{x} = x/2$. As $x \\to 0$, $x/2 \\to 0$. Alternatively, multiplying by the conjugate $(1+\\cos x)$ leads to $\\frac{\\sin^2 x}{x(1+\\cos x)} = \\frac{\\sin x}{x} \\cdot \\frac{\\sin x}{1+\\cos x} = 1 \\cdot \\frac{0}{2} = 0$.",
+      "explanation2": "Option A is incorrect because $1$ is the limit for $\\frac{\\sin x}{x}$, not $\\frac{1-\\cos x}{x}$. Option C and D are incorrect as the limit is a well-known standard trigonometric limit that equals zero, derived from the rate of change of the cosine function at zero.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_limits",
+        "limits_and_continuity",
+        "special_limits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_028",
+      "questionText": "The function f: x -> 1 is",
+      "explanation1": "The correct answer is A. The function $f: x \\to 1$ maps every input value $x$ in its domain to the single constant value $1$. Because the output does not change regardless of the input, it is classified as a constant function. Its graph is a horizontal line with the equation $y = 1$.",
+      "explanation2": "Option B and C are incorrect because cubic and quadratic functions require the independent variable $x$ to be raised to the third and second powers, respectively. Option D is incorrect as the identity function requires $f(x) = x$, which changes as $x$ changes.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Constant function",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Cubic function",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Quadratic function",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Identity function",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "constant_functions",
+        "types_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_029",
+      "questionText": "lim (x->0) (e^x - 1) / x =",
+      "explanation1": "The correct answer is B. The limit $\\lim_{x \\to 0} \\frac{e^x - 1}{x}$ is a standard result in calculus that defines the derivative of $e^x$ at $x = 0$. Using L'Hôpital's Rule (since it is $0/0$), the derivative of the numerator is $e^x$ and the denominator is $1$. Evaluating at $x = 0$ gives $e^0/1 = 1/1 = 1$. This confirms the rate of change of the exponential function.",
+      "explanation2": "Option A is incorrect as it would imply a zero derivative. Option C is incorrect as it provides the base $e$ rather than its logarithm or derivative value at zero. Option D is incorrect as the limit does not evaluate to $2$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "e",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits_and_continuity",
+        "special_limits",
+        "exponential_limits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_030",
+      "questionText": "Sinh x =",
+      "explanation1": "The correct answer is B. By definition, the hyperbolic sine function, denoted as $\\sinh x$, is defined as the average of $e^x$ and $-e^{-x}$. Specifically, $\\sinh x = \\frac{e^x - e^{-x}}{2}$. This function is the odd part of the exponential function and shares many properties with the circular sine function, such as $\\sinh(0) = 0$.",
+      "explanation2": "Option A is incorrect because $\\frac{e^x + e^{-x}}{2}$ is the definition of the hyperbolic cosine function ($\\cosh x$). Option C is incorrect because it uses $x$ in the denominator instead of $2$, which does not correspond to standard hyperbolic notation. Option D is incorrect because the standard definition is provided.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(e^x + e^-x) / 2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(e^x - e^-x) / 2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "(e^x + e^-x) / x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "notation",
+        "hyperbolic_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_031",
+      "questionText": "If $A = \\{1, 2, 3, \\ldots, 100\\}$, how many distinct relations can be established:",
+      "explanation1": "The correct answer is A. A relation on set $A$ is defined as any subset of the Cartesian product $A \\times A$. If $A$ has $n$ elements, then $A \\times A$ has $n^2$ elements. The number of possible subsets of a set with $k$ elements is $2^k$. Since $A$ has $100$ elements, $n = 100$, and $A \\times A$ has $100^2 = 10000$ elements. Therefore, the number of distinct relations is $2^{10000}$. Option B is incorrect because $2^{100}$ would be the number of subsets of $A$ itself, not relations on $A$. Option C is a general formula without substituting $n = 100$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2^{10000}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2^{100}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2^n$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "counting_principles",
+        "relations",
+        "sets_and_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_032",
+      "questionText": "The range of f(x) = [x] is:",
+      "explanation1": "The correct answer is B. The notation $[x]$ denotes the greatest integer function (or floor function), which maps any real number $x$ to the largest integer less than or equal to $x$. Consequently, the output values are always integers. The set of all possible outputs (the range) is therefore the set of all integers, denoted by $\\mathbb{Z}$.",
+      "explanation2": "Option A is incorrect because the function can output negative integers and zero, which are not in the set of natural numbers $\\mathbb{N}$. Option C is incorrect because the range does not include non-integer real numbers like $0.5$. Option D is incorrect because the standard set notation for integers is provided.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Z",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "R",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "domain_and_range",
+        "greatest_integer_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_033",
+      "questionText": "tanh x =",
+      "explanation1": "The correct answer is B because the hyperbolic tangent function, $\\tanh x$, is defined as the ratio of the hyperbolic sine to the hyperbolic cosine. Specifically, $\\tanh x = \\frac{\\sinh x}{\\cosh x} = \\frac{(e^x - e^{-x})/2}{(e^x + e^{-x})/2}$. Simplifying this fraction by cancelling the factor of 2 in the denominators yields the expression $\\frac{e^x - e^{-x}}{e^x + e^{-x}}$. This result is a fundamental identity in hyperbolic trigonometry.",
+      "explanation2": "Option A is incorrect because it represents the reciprocal of the hyperbolic tangent, which is the hyperbolic cotangent function, $\\coth x = \\frac{e^x + e^{-x}}{e^x - e^{-x}}$. Option C is incorrect as it defines the hyperbolic cosine function, $\\cosh x = \\frac{e^x + e^{-x}}{2}$. These functions differ in their exponential structures and asymptotic behavior compared to the tangent ratio.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(e^x + e^-x) / (e^x - e^-x)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(e^x - e^-x) / (e^x + e^-x)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "(e^x + e^-x) / 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "hyperbolic_functions",
+        "exponential_forms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_034",
+      "questionText": "cosech x =",
+      "explanation1": "The correct answer is C because the hyperbolic cosecant function, $\\text{cosech } x$, is the reciprocal of the hyperbolic sine function, $\\sinh x$. Since $\\sinh x = \\frac{e^x - e^{-x}}{2}$, taking its reciprocal leads directly to $\\text{cosech } x = \\frac{1}{\\sinh x} = \\frac{2}{e^x - e^{-x}}$. This relation is analogous to the reciprocal relationship between the cosecant and sine functions in circular trigonometry.",
+      "explanation2": "Option A is incorrect because it is the definition of the hyperbolic cosine function, $\\cosh x$. Option B is incorrect because it represents the hyperbolic sine function, $\\sinh x$, rather than its reciprocal. The reciprocal function must invert the numerator and denominator of the base hyperbolic sine expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "(e^x + e^-x) / 2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(e^x - e^-x) / 2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 / (e^x - e^-x)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reciprocal_identities",
+        "hyperbolic_functions",
+        "exponential_forms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_035",
+      "questionText": "sinh^-1 x =",
+      "explanation1": "The correct answer is A because the inverse hyperbolic sine function, $\\sinh^{-1} x$, can be expressed in logarithmic form as $\\ln(x + \\sqrt{x^2 + 1})$. This is derived by setting $y = \\sinh^{-1} x$, which implies $x = \\sinh y = \\frac{e^y - e^{-y}}{2}$. Solving this quadratic equation in terms of $e^y$ and taking the natural logarithm leads to the given formula. The domain of this function is all real numbers.",
+      "explanation2": "Option B is incorrect as it represents the logarithmic form of the inverse hyperbolic cosine, $\\cosh^{-1} x = \\ln(x + \\sqrt{x^2 - 1})$. Option C is incorrect because it defines the inverse hyperbolic tangent, $\\tanh^{-1} x = \\frac{1}{2} \\ln(\\frac{1+x}{1-x})$. Option D corresponds to the inverse hyperbolic cotangent, $\\coth^{-1} x$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln(x + sqrt(x^2 + 1))",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ln(x + sqrt(x^2 - 1))",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/2 ln((1+x)/(1-x))",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/2 ln((x+1)/(x-1))",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_hyperbolic_functions",
+        "logarithmic_forms",
+        "logarithms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_036",
+      "questionText": "If f(x) = 2x - 3, then f(f^-1(3)) =",
+      "explanation1": "The correct answer is C because of the fundamental property of inverse functions. For any bijective function $f$ and its inverse $f^{-1}$, the composition $f(f^{-1}(x))$ always equals $x$ for all $x$ in the domain of $f^{-1}$. In this case, since the function $f(x) = 2x - 3$ is linear and therefore one-to-one and onto, $f(f^{-1}(3))$ must evaluate to the input value 3 without needing to explicitly find $f^{-1}(x)$.",
+      "explanation2": "Option A and B are incorrect as they suggest that the composite function would alter the input value. Calculating $f^{-1}(x)$ gives $\\frac{x+3}{2}$, so $f^{-1}(3) = \\frac{3+3}{2} = 3$. Substituting this back into $f(x)$ yields $f(3) = 2(3) - 3 = 3$. Any result other than 3 violates the definition of an inverse identity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "composite_functions",
+        "inverse_functions",
+        "identity_property"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_037",
+      "questionText": "coth^-1 x =",
+      "explanation1": "The correct answer is D because the inverse hyperbolic cotangent function, $\\coth^{-1} x$, is defined for $|x| > 1$. Its logarithmic representation is $\\frac{1}{2} \\ln(\\frac{x+1}{x-1})$. This formula is derived from the exponential definition of $\\coth y$, where solving $x = \\frac{e^{2y}+1}{e^{2y}-1}$ for $y$ yields the result. This function is essential in integration involving rational functions with quadratic denominators.",
+      "explanation2": "Option A and B represent inverse sine and cosine hyperbolic functions respectively. Option C is the logarithmic form for $\\tanh^{-1} x = \\frac{1}{2} \\ln(\\frac{1+x}{1-x})$, which is valid for $|x| < 1$. Option D correctly swaps the terms in the numerator and denominator to satisfy the domain restriction for the cotangent case.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln(x + sqrt(x^2 + 1))",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "ln(x + sqrt(x^2 - 1))",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/2 ln((1+x)/(1-x))",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/2 ln((x+1)/(x-1))",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "domain_restrictions",
+        "inverse_hyperbolic_functions",
+        "logarithmic_forms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_038",
+      "questionText": "The domain of function f(x) = sqrt(x^2 - 4) is",
+      "explanation1": "The correct answer is B because the domain of a square root function is restricted to values that make the radicand non-negative. For $f(x) = \\sqrt{x^2 - 4}$, we require $x^2 - 4 \\geq 0$, which simplifies to $x^2 \\geq 4$. Taking the square root of both sides gives $|x| \\geq 2$. This inequality describes the set $(-\\infty, -2] \\cup [2, \\infty)$, which can be expressed as the set of all real numbers excluding the open interval $(-2, 2)$.",
+      "explanation2": "Option A is incorrect because the function is undefined for values where $x^2 < 4$, such as $x=0$. Option C is incorrect because it excludes the points $-2$ and $2$ by using a closed interval; however, the radicand is zero at these points, and the square root of zero is defined. Thus, the boundary points must be included in the domain.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Real",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R - (-2, 2)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "R - [-2, 2]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inequalities",
+        "domain_of_functions",
+        "square_root_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_039",
+      "questionText": "cosech^-1 x =",
+      "explanation1": "The correct answer is A because the inverse hyperbolic cosecant function, $\\text{cosech}^{-1} x$, is expressed in logarithmic form as $\\ln(\\frac{1 + \\sqrt{1+x^2}}{x})$. This is obtained by taking the reciprocal relationship $\\text{cosech}^{-1} x = \\sinh^{-1}(1/x)$. Substituting $1/x$ into the $\\sinh^{-1}$ formula $\\ln(u + \\sqrt{u^2 + 1})$ and simplifying the algebraic expression leads directly to the result in option A.",
+      "explanation2": "Option B is incorrect because it resembles the logarithmic form of the inverse hyperbolic secant, $\\text{sech}^{-1} x$. Options C and D are incorrect due to erroneous algebraic manipulations under the square root or outside of it, failing to satisfy the definition derived from the exponential sinh identity.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln( (1 + sqrt(1+x^2))/x )",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "ln( (1 + sqrt(1-x^2))/x )",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "ln( (1 + sqrt(1+x))/x )",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "ln( (1 + x + sqrt(1+x^2))/x )",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reciprocal_identities",
+        "inverse_hyperbolic_functions",
+        "logarithmic_forms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_040",
+      "questionText": "If f(x) = 2x^2 - 3, then [f(x+h) - f(x)] / h =",
+      "explanation1": "The correct answer is A. Applying the difference quotient formula, we first calculate $f(x+h) = 2(x+h)^2 - 3 = 2(x^2 + 2xh + h^2) - 3 = 2x^2 + 4xh + 2h^2 - 3$. Then, $f(x+h) - f(x) = (2x^2 + 4xh + 2h^2 - 3) - (2x^2 - 3) = 4xh + 2h^2$. Dividing this result by $h$ yields $\\frac{4xh + 2h^2}{h} = 4x + 2h$, provided $h \\neq 0$.",
+      "explanation2": "Option B is incorrect as it misses a coefficient of 2 for the $h$ term, which arises from the $h^2$ term in the expansion. Option C is incorrect because the coefficient of $x$ should be 4, resulting from $2 \\times 2x$. These errors typically stem from improper expansion of the quadratic binomial or incorrect distribution of the constant factor 2.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "4x + 2h",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "4x + h",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2x + 2h",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "polynomial_functions",
+        "difference_quotient"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_041",
+      "questionText": "The term function was introduced by a mathematician:",
+      "explanation1": "The correct answer is A. The term 'function' was first introduced into the mathematical lexicon by the German mathematician Gottfried Wilhelm Leibniz in the late 17th century. He used it to describe quantities that vary from point to point on a curve, such as slopes and coordinates. This conceptualization laid the groundwork for the formal development of calculus and modern analysis.",
+      "explanation2": "Options B, C, and D are incorrect historical attributions. While mathematicians from France (like Descartes), Switzerland (like Euler), and England (like Newton) made monumental contributions to the development of the function concept and its notation, Leibniz is credited with the first usage of the specific term 'function' in a mathematical context.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "German",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "French",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Swiss",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "English",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "history_of_mathematics",
+        "mathematical_terminology"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_042",
+      "questionText": "If f(x) = x^2 + 2x + 1, then [f(x+h) - f(x)] / h =",
+      "explanation1": "The correct answer is C. To find the difference quotient for $f(x) = x^2 + 2x + 1$, we evaluate $f(x+h) = (x+h)^2 + 2(x+h) + 1 = x^2 + 2xh + h^2 + 2x + 2h + 1$. Subtracting $f(x)$ gives $[x^2 + 2xh + h^2 + 2x + 2h + 1] - [x^2 + 2x + 1] = 2xh + h^2 + 2h$. Dividing by $h$, we obtain $\\frac{2xh + h^2 + 2h}{h} = 2x + h + 2$.",
+      "explanation2": "Option A is incorrect because it ignores the terms involving $x$. Option B is incorrect because it omits the constant 2 that results from the $2x$ term in the original function. Both errors reflect incomplete algebraic expansion or a failure to subtract all components of the original function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "h",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2x + h",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2x + h + 2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "quadratic_functions",
+        "difference_quotient"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_043",
+      "questionText": "If A is the area of the circle and C is its circumference C, then A =",
+      "explanation1": "The correct answer is B. The circumference of a circle is given by $C = 2\\pi r$, which implies $r = \\frac{C}{2\\pi}$. The area is defined as $A = \\pi r^2$. Substituting the expression for $r$ into the area formula, we obtain $A = \\pi (\\frac{C}{2\\pi})^2 = \\pi \\frac{C^2}{4\\pi^2}$. Simplifying the expression by cancelling $\\pi$ results in $A = \\frac{C^2}{4\\pi}$.",
+      "explanation2": "Option A is incorrect because it uses $2\\pi$ in the denominator instead of $4\\pi$, failing to square the factor of 2 from the circumference formula. Option C is incorrect as it places the circumference in the denominator, which is dimensionally inconsistent with the calculation of an area.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "C^2 / (2pi)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "C^2 / (4pi)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "pi / C^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "algebraic_substitution",
+        "circle_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_044",
+      "questionText": "The volume of a cube of side length 2 is",
+      "explanation1": "The correct answer is C. The volume $V$ of a cube is calculated using the formula $V = s^3$, where $s$ is the length of one side. Given that the side length is 2 units, the volume is $2^3 = 2 \\times 2 \\times 2 = 8$ cubic units. This is a basic application of spatial geometry for regular polyhedra.",
+      "explanation2": "Option A is incorrect because it simply repeats the side length. Option B is incorrect as it represents the area of one face of the cube ($2^2=4$). Option D is incorrect as it corresponds to $2^4$, which has no direct geometric interpretation for a 3D cube.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 cubic units",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4 cubic units",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "8 cubic units",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "16 cubic units",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "volume",
+        "cube"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_045",
+      "questionText": "The area of a square of side length 2 is",
+      "explanation1": "The correct answer is B. The area $A$ of a square is determined by the formula $A = s^2$, where $s$ is the length of the side. For a square with a side length of 2 units, the area is $2^2 = 4$ square units. This represents the total two-dimensional space enclosed by the four equal sides.",
+      "explanation2": "Option A is incorrect because it represents the side length itself. Option C is incorrect because it gives the volume of a cube with that side length. Option D is incorrect as it corresponds to $2^4$, which is not relevant to the area calculation of a simple square.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 square units",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4 square units",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "8 square units",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "16 square units",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "area",
+        "geometry",
+        "square"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_046",
+      "questionText": "Domain of sqrt(4 - x^2)",
+      "explanation1": "The correct answer is D. For the function $\\sqrt{4 - x^2}$ to be defined in the set of real numbers, the expression under the radical must be non-negative: $4 - x^2 \\geq 0$. This inequality simplifies to $x^2 \\leq 4$, which implies that the absolute value of $x$ must be less than or equal to 2 ($|x| \\leq 2$). Thus, the domain is the closed interval $[-2, 2]$.",
+      "explanation2": "Options A and B are incorrect because they suggest the domain consists of values outside a certain range, which would lead to taking the square root of a negative number. Option C is incorrect because it restricts $x$ to non-negative values, whereas negative values like $x = -1$ also produce a valid real output.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "R - [0, 4]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R - (0, 4)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[0, 4]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "[-2, 2]",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "inequalities",
+        "domain_of_functions",
+        "square_root_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_047",
+      "questionText": "x = a cos t, y = b sin t are parametric equations of",
+      "explanation1": "The correct answer is D. By rearranging the parametric equations to $\\frac{x}{a} = \\cos t$ and $\\frac{y}{b} = \\sin t$, and then applying the Pythagorean identity $\\cos^2 t + \\sin^2 t = 1$, we obtain the Cartesian equation $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$. This is the standard form equation for an ellipse centered at the origin with semi-axes $a$ and $b$.",
+      "explanation2": "Option A is incorrect because a circle requires $a=b$. Option B is incorrect as a parabola's parametric form involves a squared parameter for one variable (e.g., $x = at^2$). Option C is incorrect because a hyperbola corresponds to the identity $\\sec^2 t - \\tan^2 t = 1$, leading to a subtraction in the Cartesian equation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ellipse",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "conic_sections",
+        "parametric_equations",
+        "ellipse"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_048",
+      "questionText": "If $x$ is the side length of the square, then the area of the shaded region (square with inscribed circle) is:",
+      "explanation1": "The correct answer is B. For a square with side length $x$, the area is $x^2$. If a circle is inscribed in the square, its diameter equals the side length $x$, so the radius is $\\frac{x}{2}$. The area of the circle is $\\pi\\left(\\frac{x}{2}\\right)^2 = \\frac{\\pi x^2}{4}$. The shaded region (area between square and circle) is $x^2 - \\frac{\\pi x^2}{4} = x^2\\left(1 - \\frac{\\pi}{4}\\right)$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(4 - \\pi)x^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x^2\\left(1 - \\frac{\\pi}{4}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$2(4 - \\pi)x^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4(4 - \\pi)x^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "area_of_shaded_regions",
+        "circle_and_square"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_049",
+      "questionText": "In logarithmic form cosh^-1 x can be written as",
+      "explanation1": "The correct answer is B. The inverse hyperbolic cosine function, $\\cosh^{-1} x$, is expressed in logarithmic form as $\\ln(x + \\sqrt{x^2 - 1})$ for $x \\geq 1$. This is derived by solving $x = \\frac{e^y + e^{-y}}{2}$ for $y$. Multiplying by $2e^y$ forms a quadratic equation $(e^y)^2 - 2x(e^y) + 1 = 0$. Applying the quadratic formula and choosing the positive root yields the logarithmic expression.",
+      "explanation2": "Option A is incorrect because it represents $\\sinh^{-1} x$. Option C is incorrect because the subtraction inside the logarithm would result in a negative or fractional value whose logarithm behaves differently and does not match the $\\cosh$ inverse. Option D is mathematically inconsistent with the derivation from the exponential definition.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln(x + sqrt(x^2 + 1))",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "ln(x + sqrt(x^2 - 1))",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "ln(x - sqrt(x^2 + 1))",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "ln(x - sqrt(x^2 - 1))",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "exponential_forms",
+        "inverse_hyperbolic_functions",
+        "logarithmic_forms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_050",
+      "questionText": "The function f(x) = (x + 2)^2 is",
+      "explanation1": "The correct answer is D. A function is even if $f(-x) = f(x)$ and odd if $f(-x) = -f(x)$. For $f(x) = (x+2)^2 = x^2 + 4x + 4$, we evaluate $f(-x) = (-x+2)^2 = x^2 - 4x + 4$. Since $f(-x)$ is neither equal to $f(x)$ nor to $-f(x) = -(x^2 + 4x + 4)$, the function satisfies neither symmetry condition. Therefore, it is neither even nor odd.",
+      "explanation2": "Option A is incorrect because the $4x$ term changes sign, breaking even symmetry. Option B is incorrect because $f(-x)$ does not equal the negation of the entire original function. Option C is impossible for this non-zero function, as only the constant function $f(x)=0$ can be both even and odd simultaneously.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Even function",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Odd function",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both even and odd",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Neither even nor odd",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "symmetry",
+        "polynomials",
+        "even_and_odd_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_051",
+      "questionText": "The domain of the function f(x) = sqrt(x-1) / (x-3) is given by",
+      "explanation1": "The correct answer is A. The domain of $f(x) = \\frac{\\sqrt{x-1}}{x-3}$ is determined by two conditions: the radicand of the square root must be non-negative ($x-1 \\geq 0 \\Rightarrow x \\geq 1$) and the denominator must not be zero ($x-3 \\neq 0 \\Rightarrow x \\neq 3$). Combining these requirements, $x$ must be in the interval $[1, \\infty)$ but cannot be 3. This is expressed as $[1, 3) \\cup (3, \\infty)$.",
+      "explanation2": "Option B is incorrect because it includes negative values where the square root is undefined. Option C is incorrect as it uses notation that does not properly reflect the excluded point or the restricted range of the square root. Any set including values less than 1 violates the real-valued nature of the numerator.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 3) U (3, inf)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(-1, 2) U (3, inf)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(-1, 2) - {inf}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rational_functions",
+        "radical_functions",
+        "domain_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_052",
+      "questionText": "The domain of the function f(x) = sqrt(x-1) / sqrt(5-x) is",
+      "explanation1": "The correct answer is B. For the numerator $\\sqrt{x-1}$, we require $x-1 \\geq 0 \\Rightarrow x \\geq 1$. For the denominator $\\sqrt{5-x}$, the radicand must be strictly positive to avoid division by zero: $5-x > 0 \\Rightarrow x < 5$. Combining these two inequalities, we obtain $1 \\leq x < 5$. In interval notation, this corresponds to the half-open interval $[1, 5)$.",
+      "explanation2": "Option A is incorrect because it includes $x=5$, which makes the denominator zero and the function undefined. Option C is incorrect because it fails to account for the upper bound imposed by the denominator's radicand, leading to imaginary results for $x \\geq 5$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 5]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "[1, 5)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "[1, inf)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rational_functions",
+        "radical_functions",
+        "domain_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_053",
+      "questionText": "The range of the function y = x / (1 + x^2) is",
+      "explanation1": "The correct answer is B. To find the range of $y = \\frac{x}{1+x^2}$, we can use calculus to find absolute extrema. The derivative $y' = \\frac{1-x^2}{(1+x^2)^2}$ is zero at $x = \\pm 1$. Evaluating the function at these critical points, we find $y(1) = 1/2$ and $y(-1) = -1/2$. Since the function is continuous and $\\lim_{x \\to \\pm \\infty} y = 0$, the values of $y$ are bounded within the closed interval $[-1/2, 1/2]$.",
+      "explanation2": "Option A is incorrect because the function never reaches values as large as 1 or as small as -1. Option C is incorrect because it omits negative values; the function is odd, so it must attain negative values for negative $x$. The range must account for the local maximum at $1/2$ and the local minimum at $-1/2$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-1, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "[-1/2, 1/2]",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "[0, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rational_functions",
+        "range_of_functions",
+        "maxima_and_minima"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_054",
+      "questionText": "The range of the function y = x^2 / (1 + x^2) is",
+      "explanation1": "The correct answer is A. For $y = \\frac{x^2}{1+x^2}$, note that $x^2 \\geq 0$ for all real $x$, and $1+x^2 > x^2$. This implies that $0 \\leq y < 1$. Specifically, at $x=0$, $y=0$. As $|x|$ becomes very large, the ratio $\\frac{x^2}{1+x^2}$ approaches 1 but never reaches it because the denominator is always slightly larger than the numerator. Thus, the range is $[0, 1)$.",
+      "explanation2": "Option B is incorrect because the function never actually reaches 1; there is a horizontal asymptote at $y=1$. Option C is incorrect because it excludes 0, which is a valid output when $x=0$. The inclusion of the lower bound and exclusion of the upper bound are critical for the correct range description.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "[0, 1)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "[0, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(0, 1)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rational_functions",
+        "asymptotes",
+        "range_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_055",
+      "questionText": "If $f: \\mathbb{R} \\to \\mathbb{R}$ is a function satisfying the property $f(x) = f(x + 5)$, $x \\in \\mathbb{R}$, then the period of $f(x)$ is:",
+      "explanation1": "The correct answer is B. A function $f(x)$ is periodic with period $T$ if $f(x + T) = f(x)$ for all $x$ in the domain. The given condition $f(x) = f(x + 5)$ directly matches this definition with $T = 5$. Therefore, 5 is the period of the function. This means the function values repeat every 5 units along the x-axis.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "periodic_functions",
+        "functional_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_056",
+      "questionText": "Let the function f: R -> R be defined by f(x) = 2x + sin x, x in R. Then f is",
+      "explanation1": "The correct answer is A. To check if $f(x) = 2x + \\sin x$ is one-to-one, we examine its derivative $f'(x) = 2 + \\cos x$. Since $|\\cos x| \\leq 1$, $f'(x)$ is always between 1 and 3, meaning the function is strictly increasing. A strictly monotonic function is always one-to-one. Furthermore, as $x \\to \\infty, f(x) \\to \\infty$ and as $x \\to -\\infty, f(x) \\to -\\infty$. Being continuous, it covers all real numbers, so it is onto.",
+      "explanation2": "Option B is incorrect because the function is onto, as its range is $(-\\infty, \\infty)$. Option C is incorrect because it is one-to-one due to its strictly positive derivative. Option D is incorrect as the function satisfies both the injective (one-to-one) and surjective (onto) properties, making it a bijection.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "One-to-one and onto",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "One-to-one but not onto",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Onto but not one-to-one",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Neither one-to-one nor onto",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "derivatives",
+        "one_to_one_functions",
+        "onto_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_057",
+      "questionText": "The period of the function f(x) = sin x / x is",
+      "explanation1": "The correct answer is D. The function $f(x) = \\frac{\\sin x}{x}$ is not periodic. While the numerator $\\sin x$ is periodic with $2\\pi$, the denominator $x$ increases linearly, which causes the amplitude of the oscillations to decay as $|x|$ increases ($\\lim_{x \\to \\infty} \\frac{\\sin x}{x} = 0$). For a function to be periodic, its values must repeat exactly at regular intervals, which is impossible for a function with a vanishing amplitude.",
+      "explanation2": "Options A, B, and C provide common trigonometric periods like $\\pi$ or $2\\pi$. These are incorrect because they fail to account for the dampening effect of the $1/x$ factor. The function $f(x+2\\pi) = \\frac{\\sin(x+2\\pi)}{x+2\\pi} = \\frac{\\sin x}{x+2\\pi} \\neq f(x)$, proving the lack of periodicity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "pi",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2pi",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "pi / 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "periodic_functions",
+        "sinc_function",
+        "limit_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_058",
+      "questionText": "The period of the function f(x) = 2 sin x + cos 2x is",
+      "explanation1": "The correct answer is B. The period of a sum of periodic functions is the Least Common Multiple (LCM) of their individual periods. The period of $2 \\sin x$ is $2\\pi$. The period of $\\cos 2x$ is $\\frac{2\\pi}{2} = \\pi$. The LCM of $2\\pi$ and $\\pi$ is $2\\pi$. Therefore, the combined function $f(x) = 2 \\sin x + \\cos 2x$ repeats every $2\\pi$ units.",
+      "explanation2": "Option A is incorrect because $\\pi$ is not a period for the $\\sin x$ term, even though it works for $\\cos 2x$. Option C is incorrect as $\\pi/2$ is too small to be a period for either component. A period must satisfy the repetition condition for every term in the expression simultaneously.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "pi",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2pi",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "pi / 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "periodic_functions",
+        "lcm_of_periods"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_059",
+      "questionText": "The period of the function f(x) = 2 sin (pi x / 3) is",
+      "explanation1": "The correct answer is B. The period $T$ of a function $\\sin(kx)$ is calculated as $T = \\frac{2\\pi}{k}$. For $f(x) = 2 \\sin(\\frac{\\pi x}{3})$, the coefficient $k$ is $\\pi/3$. Applying the formula, $T = \\frac{2\\pi}{\\pi/3} = 2\\pi \\times \\frac{3}{\\pi} = 6$. Thus, the function completes one full oscillation every 6 units of $x$.",
+      "explanation2": "Options A and C are incorrect because they result from misapplying the formula or failing to invert the fraction $\\pi/3$ correctly. Option D is incorrect as a well-defined period exists for this sine function. Calculation errors in the division of $\\pi$ are the common source of these incorrect results.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "periodic_functions",
+        "sine_wave_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_14_060",
+      "questionText": "The period of the function f(x) = { 1, when x is rational; 0, when x is irrational } is",
+      "explanation1": "The correct answer is D. The given function is the Dirichlet function. While every positive rational number $q$ is a period for this function (since $x+q$ is rational if $x$ is rational, and irrational if $x$ is irrational), there is no 'smallest' positive rational number. Since the fundamental period is defined as the smallest positive period, and none exists for this function, the standard answer is 'None of these'.",
+      "explanation2": "Options A, B, and C provide specific integers like 1, 2, or 3. While these are technically periods of the function, they are not 'the' period in the sense of a unique primitive period. Mathematical convention for such pathologically periodic functions usually dictates that they have no fundamental period.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "rational_numbers",
+        "periodic_functions",
+        "dirichlet_function"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 60
+  }
+}

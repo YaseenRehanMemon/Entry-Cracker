@@ -1,0 +1,782 @@
+{
+  "name": "Vectors and Equilibrium",
+  "slug": "1y-ch02-vectors-equilibrium",
+  "sortOrder": 2,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_1_012_1y-ch02-vectors-equilibrium",
+      "questionText": "The scalar triple product $\\hat{i} \\cdot (\\hat{j} \\times \\hat{k})$ is equal to:",
+      "explanation1": "First, evaluate the cross product: $\\hat{j} \\times \\hat{k} = \\hat{i}$. Then, perform the dot product: $\\hat{i} \\cdot \\hat{i} = |\\hat{i}|^2 = 1$. This confirms the cyclic property of unit vectors in a scalar triple product.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "unit_vectors",
+        "scalar_product",
+        "vector_triple_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_001_1y-ch02-vectors-equilibrium",
+      "questionText": "Two vectors are of magnitude 50 and 31, the resultant might be?",
+      "explanation1": "The correct answer is C because the magnitude of the resultant $R$ of two vectors $A$ and $B$ must lie within the range $|A - B| \\le R \\le A + B$. For magnitudes 50 and 31, the minimum possible resultant is $|50 - 31| = 19$ and the maximum is $50 + 31 = 81$. Among the given options, only 78 falls within this interval $[19, 81]$.",
+      "explanation2": "Option A (82) and D (91) are incorrect because they exceed the maximum possible resultant of 81, which occurs only when vectors are perfectly parallel. Option B (15) is incorrect because it is less than the minimum possible resultant of 19, which occurs only when vectors are anti-parallel ($180^\\circ$ apart). Any value outside the range $[19, 81]$ is physically impossible for these two magnitudes.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "82",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "15",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "78",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "91",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vector_addition",
+        "triangle_law",
+        "resultant_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_002_1y-ch02-vectors-equilibrium",
+      "questionText": "If a force of $2$ N acting through a moment arm of $\\sqrt{2}$ m produces a torque of $\\sqrt{6}$ Nm, what is the angle between $F$ and $r$?",
+      "explanation1": "The magnitude of torque is given by $\\tau = rF \\sin \\theta$. Substituting the given values: $\\sqrt{6} = (\\sqrt{2})(2) \\sin \\theta$. Solving for $\\sin \\theta$: $\\sin \\theta = \\frac{\\sqrt{6}}{2\\sqrt{2}} = \\frac{\\sqrt{3}}{2}$. The angle $\\theta$ whose sine is $\\frac{\\sqrt{3}}{2}$ is $60^\\circ$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$30^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$45^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$60^\\circ$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "torque",
+        "angular_mechanics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_003_1y-ch02-vectors-equilibrium",
+      "questionText": "The vector product $(\\hat{i} \\times \\hat{j}) \\times \\hat{k}$ equals:",
+      "explanation1": "Following the cyclic rule of unit vectors, $\\hat{i} \\times \\hat{j} = \\hat{k}$. Substituting this into the expression, we get $\\hat{k} \\times \\hat{k}$. Since the cross product of any vector with itself is the null vector (zero), the result is $0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Infinite",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "unit_vectors",
+        "vector_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_004_1y-ch02-vectors-equilibrium",
+      "questionText": "$(\\hat{j} \\times \\hat{j}) \\cdot \\hat{i} =$",
+      "explanation1": "The cross product of a vector with itself is always zero, so $\\hat{j} \\times \\hat{j} = 0$. The dot product of the zero vector with any vector (including $\\hat{i}$) is always $0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "cross_product",
+        "vector_algebra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_005_1y-ch02-vectors-equilibrium",
+      "questionText": "The dimensions of torque are:",
+      "explanation1": "Torque is defined as the product of force and distance (lever arm). The dimensions of force are $[MLT^{-2}]$ and the dimension of distance is $[L]$. Multiplying them gives $[MLT^{-2}] \\cdot [L] = [ML^2T^{-2}]$. This is dimensionally equivalent to energy and work.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$[M L T^{-2}]$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$[M L^2 T^{-2}]$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$[M L^2 T^2]$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$[M L^{-2} T^{-2}]$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "torque",
+        "physical_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_006_1y-ch02-vectors-equilibrium",
+      "questionText": "Rain is falling vertically downwards at $30\\text{ m/s}$. A wind starts blowing from North to South at $10\\text{ m/s}$. At what angle $\\theta$ with the vertical should an umbrella be held to stay dry?",
+      "explanation1": "The velocity of the rain relative to the ground has a vertical component ($30\\text{ m/s}$) and a horizontal component ($10\\text{ m/s}$ South). To an observer, the rain appears to come from the North. The angle $\\theta$ with the vertical is found using $\\tan \\theta = \\frac{v_{\\text{horizontal}}}{v_{\\text{vertical}}} = \\frac{10}{30} = 1/3$. Thus, $\\theta = \\tan^{-1}(1/3)$ tilted towards the North.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\tan^{-1}(1/3)$ towards the North",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\tan^{-1}(1/3)$ towards the South",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\cos^{-1}(1/3)$ towards the North",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\cos^{-1}(1/3)$ towards the South",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinematics",
+        "vector_addition",
+        "relative_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_007_1y-ch02-vectors-equilibrium",
+      "questionText": "Three books A, B, C are place on each other with A on top, B in mid and C at bottom. If weight of A is 2N, B is 5N and that of C is 4N, what is the total force being exerted on book B?",
+      "explanation1": "The correct answer is C. Book B is in equilibrium, supported by book C. The force exerted by book C on book B (the normal force) must counteract both the weight of book B ($5$ N) and the weight of book A ($2$ N) which is resting on top of B. Therefore, the total upward force from C is $5 + 2 = 7$ N. This satisfies Newton's third law and the condition for static equilibrium.",
+      "explanation2": "Option A (11 N) is incorrect as it represents the sum of all weights in the stack, but book C's weight does not exert a force on book B. Option B (5 N) only accounts for the weight of B itself, ignoring the load from book A. Option D (6 N) does not correspond to any logical combination of the given weights in this equilibrium setup.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "11 N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5 N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7 N",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "6 N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium",
+        "statics",
+        "normal_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_008_1y-ch02-vectors-equilibrium",
+      "questionText": "What angle does the vector $2\\hat{i} + 3\\hat{j}$ make with the y-axis?",
+      "explanation1": "Let the angle with the x-axis be $\\theta_x$. $\\tan \\theta_x = \\frac{A_y}{A_x} = 3/2 = 1.5$. So, $\\theta_x = \\tan^{-1}(1.5) \\approx 56.3^\\circ$. The angle with the y-axis is the complement: $\\theta_y = 90^\\circ - 56.3^\\circ = 33.7^\\circ$, which rounds to $34^\\circ$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$50^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$34^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$60^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$75^\\circ$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "rectangular_components",
+        "vector_direction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_009_1y-ch02-vectors-equilibrium",
+      "questionText": "A vector having magnitude equal to one is called",
+      "explanation1": "The correct answer is B. By definition, a unit vector is a vector that has a magnitude of exactly one and is used primarily to indicate direction. It is often denoted with a 'hat' symbol, such as $\\hat{a}$, and is calculated by dividing a vector by its own magnitude: $\\hat{a} = \\frac{\\vec{A}}{|A|}$.",
+      "explanation2": "Option A is incorrect because a position vector specifies the location of a point relative to an origin and can have any magnitude. Option C is incorrect because a null vector (or zero vector) has a magnitude of zero, not one. Option D is incorrect as the term 'unit vector' specifically describes the property mentioned.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Position vector",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Unit vector",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Null vector",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_vector",
+        "basics",
+        "vector_types"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_010_1y-ch02-vectors-equilibrium",
+      "questionText": "If the velocity v being a vector quantity is multiplied to scaler quantity mass, the result will be:",
+      "explanation1": "The correct answer is A. When a vector quantity (such as velocity $\\vec{v}$) is multiplied by a scalar quantity (such as mass $m$), the product is a new vector quantity (momentum $\\vec{p} = m\\vec{v}$). The direction of the resulting vector remains the same as the original vector (assuming the scalar is positive), while its magnitude is scaled.",
+      "explanation2": "Option B is incorrect because the multiplication of a vector by a scalar never results in a scalar; only dot products of two vectors produce scalars. Option C is incorrect because vectors and scalars can always be multiplied (scaling). Option D is incorrect as 'Vector' is the established physical result.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vector",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Scaler",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "These two cannot be multiplied",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "momentum",
+        "vector_multiplication",
+        "scalar_vector_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_011_1y-ch02-vectors-equilibrium",
+      "questionText": "If y-component of a force acting in y direction is 6N the x-component will be",
+      "explanation1": "The correct answer is C. If a force is stated to be acting 'in the y-direction', it means its vector orientation is perfectly parallel to the y-axis. By definition, any vector directed along one axis of a Cartesian coordinate system has zero components along all orthogonal axes. Therefore, the x-component must be zero.",
+      "explanation2": "Option A is incorrect as it would imply the force is acting at a $45^\\circ$ angle. Option B is incorrect as there is no physical basis for the x-component to be double the y-component in this context. Option D is incorrect because 'Zero' is the specific and correct physical requirement for a purely vertical vector.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "6N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "12N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "statics",
+        "components",
+        "vector_resolution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_013_1y-ch02-vectors-equilibrium",
+      "questionText": "If the dot product of two vectors is equal to the product of their magnitudes, the angle between them is:",
+      "explanation1": "The dot product is $\\vec{A} \\cdot \\vec{B} = AB \\cos \\theta$. We are given $\\vec{A} \\cdot \\vec{B} = AB$. Therefore, $AB \\cos \\theta = AB$, which means $\\cos \\theta = 1$. This occurs when $\\theta = 0^\\circ$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$90^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$180^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$270^\\circ$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "vector_angle",
+        "parallel_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_014_1y-ch02-vectors-equilibrium",
+      "questionText": "Vector components in space are:",
+      "explanation1": "The correct answer is D. While a vector in 3D space has exactly three 'rectangular' components (along the x, y, and z axes), a vector can be resolved into an infinite number of components if the requirement for orthogonality is removed. One can decompose a single vector into the sum of any number of arbitrary vectors in space, provided their vector sum equals the original.",
+      "explanation2": "Option C (3) is often chosen because it refers to the standard Cartesian basis, but the question does not specify 'rectangular' components. Options A and B are incorrect as they do not provide enough dimensions to uniquely define a vector in 3D space. Option D correctly identifies the mathematical flexibility of vector decomposition.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infinite",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "vector_components",
+        "resolution",
+        "space_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_015_1y-ch02-vectors-equilibrium",
+      "questionText": "Two vectors have magnitudes $10\\text{ m}$ and $20\\text{ m}$ with an angle of $30^\\circ$ between them. The component of the shorter vector parallel to the longer vector is:",
+      "explanation1": "The component of vector $\\vec{A}$ parallel to vector $\\vec{B}$ is given by $A \\cos \\theta$. Here $A = 10\\text{ m}$ and $\\theta = 30^\\circ$. Component $= 10 \\times \\cos 30^\\circ = 10 \\times \\frac{\\sqrt{3}}{2} = 5\\sqrt{3} \\approx 8.66\\text{ m}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5\\text{ m}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$8.66\\text{ m}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$10\\text{ m}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$17.32\\text{ m}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "components",
+        "vector_projection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_016_1y-ch02-vectors-equilibrium",
+      "questionText": "Two vectors $\\vec{A}$ and $\\vec{B}$ both have magnitudes of $5\\text{ N}$. If the angle between them is $135^\\circ$, the magnitude of their cross product $|\\vec{A} \\times \\vec{B}|$ is:",
+      "explanation1": "The magnitude of a cross product is $|\\vec{A} \\times \\vec{B}| = AB \\sin \\theta$. Given $A=5, B=5, \\theta=135^\\circ$: Magnitude $= 5 \\times 5 \\times \\sin 135^\\circ = 25 \\times \\frac{1}{\\sqrt{2}} \\approx 25 \\times 0.707 = 17.678$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$25$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$17.678$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-17.678$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-25$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "cross_product",
+        "vector_magnitude"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_017_1y-ch02-vectors-equilibrium",
+      "questionText": "If the magnitude of vectors A, B and C is 12, 5 and 13 units respectively and $A + B = C$. What will be the angle between vectors A and B?",
+      "explanation1": "The correct answer is A. The vectors $A$, $B$, and their resultant $C$ satisfy the Pythagorean triplet $12^2 + 5^2 = 144 + 25 = 169 = 13^2$. According to the Pythagorean theorem, if $A^2 + B^2 = C^2$, then the vectors $A$ and $B$ must be orthogonal to each other. Thus, the angle between them is $90^\\circ$.",
+      "explanation2": "Option B is incorrect as $0^\\circ$ would mean $A+B=C$ (scalar addition), giving $12+5=17 \neq 13$. Option C is incorrect as $60^\\circ$ would result in $C = \\sqrt{12^2+5^2+2(12)(5)\\cos 60^\\circ} = \\sqrt{169+60} = \\sqrt{229} \\approx 15.1$. Option D is similarly incorrect as it does not satisfy the geometric relationship given by the magnitudes.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "90",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "60",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "15",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pythagorean_theorem",
+        "vector_addition",
+        "vector_angle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_018_1y-ch02-vectors-equilibrium",
+      "questionText": "Which of the following physical quantities represented by these units is a vector quantity?",
+      "explanation1": "The correct answer is D. The units $\\text{kg}\\cdot\\text{m}\\cdot\\text{s}^{-1}$ represent momentum ($\\vec{p} = m\\vec{v}$), which is a vector quantity requiring both magnitude and direction. The units $\\text{kg}\\cdot\\text{m}\\cdot\\text{s}^{-2}$ represent force ($\\vec{F} = m\\vec{a}$), which is also a vector quantity. Both momentum and force require direction for complete physical description. Option C ($\\text{kg}$) represents mass, which is a scalar quantity with magnitude only. Since both A and B represent vector quantities, option D is the comprehensive correct answer.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{kg}\\cdot\\text{m}\\cdot\\text{s}^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\text{kg}\\cdot\\text{m}\\cdot\\text{s}^{-2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\text{kg}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both A and B",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "momentum",
+        "physical_units",
+        "vector_quantities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_019_1y-ch02-vectors-equilibrium",
+      "questionText": "What is the angle made by the vector $-\\hat{i} - 5\\hat{j}$ with x-axis?",
+      "explanation1": "The correct answer is D. The vector $-\\hat{i} - 5\\hat{j}$ lies in the third quadrant (both components negative). The reference angle with the negative x-axis is $\\tan^{-1}(5/1) = \\tan^{-1}(5)$. The total angle from the positive x-axis is $180^\\circ + \\tan^{-1}(5)$. Using the identity $\\tan^{-1}(x) = 90^\\circ - \\tan^{-1}(1/x)$, we substitute to get $180^\\circ + (90^\\circ - \\tan^{-1}(1/5)) = 270^\\circ - \\tan^{-1}(1/5)$. Option C would correspond to the vector $-5\\hat{i} - \\hat{j}$. Options A and B place the vector in incorrect quadrants.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\tan^{-1}\\left(\\frac{1}{5}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$90 + \\tan^{-1}\\left(\\frac{1}{5}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$180 + \\tan^{-1}\\left(\\frac{1}{5}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$270 - \\tan^{-1}\\left(\\frac{1}{5}\\right)$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "vector_angle",
+        "direction_sense",
+        "rectangular_coordinates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_020_1y-ch02-vectors-equilibrium",
+      "questionText": "If A and B are two vectors, area of parallelogram formed by these vectors will be?",
+      "explanation1": "The correct answer is D. Geometrically, the magnitude of the cross product of two vectors, $|\\vec{A} \\times \\vec{B}| = AB \\sin\\theta$, equals the area of a parallelogram where $\\vec{A}$ and $\\vec{B}$ form adjacent sides. This follows from Area = base $\\times$ height, where base is $A$ and height is $B \\sin\\theta$. Option A ($AB$) only represents the area if the vectors are perpendicular ($\\theta = 90^\\circ$). Option B is incorrect as the dot product is a scalar representing $AB \\cos\\theta$. Option C represents the product of magnitudes with cosine, related to work/energy, not spatial area.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$AB$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\vec{A} \\cdot \\vec{B}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$AB \\cos\\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$|\\vec{A} \\times \\vec{B}|$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometry",
+        "cross_product",
+        "area_parallelogram"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_021_1y-ch02-vectors-equilibrium",
+      "questionText": "$(1, 1, 1) \\cdot (2, 2, 2) =$",
+      "explanation1": "The correct answer is C. The dot product of two vectors in component form $(x_1, y_1, z_1) \\cdot (x_2, y_2, z_2)$ is calculated by summing the products of their corresponding components: $x_1x_2 + y_1y_2 + z_1z_2$. Applying this: $(1)(2) + (1)(2) + (1)(2) = 2 + 2 + 2 = 6$.",
+      "explanation2": "Options A, B, and D are incorrect as they do not match the arithmetic sum of the component products. A common error is only multiplying the first components (yielding 2) or summing all components before multiplying. The scalar product property requires the sum of individual dimension-wise products.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "8",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "scalar_product",
+        "cartesian_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_022_1y-ch02-vectors-equilibrium",
+      "questionText": "If a Force F of magnitude 5N makes an angle of 60° with x-axis, the x-component of the vector will be:",
+      "explanation1": "The correct answer is A. The x-component ($F_x$) of a force vector $F$ making an angle $\\theta$ with the x-axis is given by $F \\cos\\theta$. Substituting $F = 5$ N and $\\theta = 60^\\circ$, we obtain $F_x = F \\cos 60^\\circ$. Since $\\cos 60^\\circ = 0.5$, the component is $F \\cdot (1/2)$, or $F/2$. Numerically, this is $2.5$ N. Option B represents the y-component ($F \\sin 60^\\circ = \\frac{\\sqrt{3}F}{2}$). Option C uses the ratio for a $45^\\circ$ angle. Option D would only be correct if the angle were $0^\\circ$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$F/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\sqrt{3}F}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{F}{\\sqrt{2}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$F$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "components",
+        "vector_resolution",
+        "force_vectors"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 22
+  }
+}

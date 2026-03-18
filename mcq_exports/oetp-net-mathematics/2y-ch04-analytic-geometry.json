@@ -1,0 +1,957 @@
+{
+  "name": "Introduction to Analytic Geometry",
+  "slug": "2y-ch04-analytic-geometry",
+  "sortOrder": 13,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_2_001_2y-ch04-analytic-geometry",
+      "questionText": "The two lines: $7x + 2y + 3 = 0$ and $6y + 21x + 9 = 0$ are:",
+      "explanation1": "The correct answer is D because the two given equations represent the same line. The first equation is $7x + 2y + 3 = 0$. Multiplying this entire equation by 3 yields $21x + 6y + 9 = 0$, which is identical to the second equation $6y + 21x + 9 = 0$. Since one equation is a scalar multiple of the other, they represent the same set of points in the Cartesian plane. By definition, lines that share all points are termed coinciding lines.",
+      "explanation2": "Option A is incorrect because intersecting lines must have different slopes, whereas these have the same slope $m = -7/2$. Option B is incorrect because perpendicular lines require the product of their slopes to be $-1$, but here the slopes are identical. Option C is incorrect because while parallel lines share the same slope, coinciding lines are a specific case of parallelism where the constant terms (after normalization) are also equal, making 'coinciding' the more precise description.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intersecting",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Perpendicular",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Parallel",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Coinciding",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_equations",
+        "coinciding_lines",
+        "slope_intercept_form"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_002_2y-ch04-analytic-geometry",
+      "questionText": "Which of the following is the point slope form of the equation",
+      "explanation1": "The correct answer is B because the point-slope form is derived directly from the definition of slope. For a line passing through a fixed point $(x_1, y_1)$ with a given slope $m$, the slope between any arbitrary point $(x, y)$ on the line and the fixed point is $m = \\frac{y - y_1}{x - x_1}$. Rearranging this expression by multiplying both sides by $(x - x_1)$ yields the standard point-slope equation: $y - y_1 = m(x - x_1)$.",
+      "explanation2": "Option A is incorrect because $Ax + By = C$ represents the general linear form (or standard form) of a line. Option C is incorrect because $y = mx + b$ is the slope-intercept form, where $m$ is the slope and $b$ is the $y$-intercept. These forms are algebraically equivalent but are categorized based on the specific geometric parameters they explicitly display.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Ax + By = C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$y - y_1 = m(x - x_1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$y = mx + b$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "line_equations",
+        "point_slope_form"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_003_2y-ch04-analytic-geometry",
+      "questionText": "A line with point $(1, 1)$ is perpendicular to a line having slope $-3/4$. What is the equation of the line?",
+      "explanation1": "The correct answer is B. Given that the line is perpendicular to a line with slope $m' = -3/4$, its slope $m$ must satisfy the condition $m \\cdot m' = -1$. Solving for $m$, we obtain $m = -1/(-3/4) = 4/3$. Using the point-slope form $y - y_1 = m(x - x_1)$ with the point $(1, 1)$, the equation becomes $y - 1 = \\frac{4}{3}(x - 1)$. Multiplying by 3 gives $3y - 3 = 4x - 4$, which simplifies to $4x - 3y - 1 = 0$.",
+      "explanation2": "Option A is incorrect because it represents a line with slope $3/4$, which is not perpendicular to the given slope. Option C is incorrect as it simplifies to $3x - 4y + 1 = 0$, representing a different line. Option D is incorrect because the sign of the constant and the slope do not align with the constraints provided for the point $(1, 1)$ and the required perpendicularity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3x - 4y - 1 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4x - 3y - 1 = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$4y - 3x - 1 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4y + 3x + 1 = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "line_equations",
+        "perpendicular_lines",
+        "slope_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_004_2y-ch04-analytic-geometry",
+      "questionText": "Shortest distance of the point $(1, 2)$ from the line $3x - 4y + 10 = 0$ is:",
+      "explanation1": "The correct answer is C. The shortest distance $d$ from a point $(x_1, y_1)$ to a line $Ax + By + C = 0$ is calculated using the formula $d = \\frac{|Ax_1 + By_1 + C|}{\\sqrt{A^2 + B^2}}$. Substituting the point $(1, 2)$ and the line $3x - 4y + 10 = 0$, we get $d = \\frac{|3(1) - 4(2) + 10|}{\\sqrt{3^2 + (-4)^2}} = \\frac{|3 - 8 + 10|}{\\sqrt{9 + 16}} = \\frac{5}{5} = 1$. This distance represents the length of the perpendicular segment from the point to the line.",
+      "explanation2": "Options A, B, and D are incorrect because they result from errors in applying the distance formula. For instance, failing to take the absolute value or incorrectly calculating the denominator $\\sqrt{A^2 + B^2}$ would lead to these values. Specifically, a distance of 5 or 2 does not satisfy the geometric relationship defined by the coordinates and the linear equation provided.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "point_to_line_distance",
+        "perpendicular_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_005_2y-ch04-analytic-geometry",
+      "questionText": "Which of the following is the correct formula for Rotation of axis?",
+      "explanation1": "The correct answer is B. When the coordinate axes are rotated through an angle $\\theta$ about the origin, the relationship between the old coordinates $(x, y)$ and the new coordinates $(X, Y)$ is given by the rotation matrix transformation. The equations are $X = x\\cos\\theta + y\\sin\\theta$ and $Y = y\\cos\\theta - x\\sin\\theta$. This is often expressed as the vector $(x\\cos\\theta + y\\sin\\theta, -x\\sin\\theta + y\\cos\\theta)$, which corresponds exactly to option B.",
+      "explanation2": "Options A, C, and D are incorrect because they violate the trigonometric identities required for a rigid rotation. Specifically, a rotation must preserve the distance from the origin ($x^2 + y^2 = X^2 + Y^2$). Option A swaps the sine and cosine components incorrectly, while Option C and D use incorrect signs or combinations of functions that do not result in an orthogonal transformation.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(x\\sin\\theta + y\\cos\\theta, -x\\sin\\theta + y\\cos\\theta)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(x\\cos\\theta + y\\sin\\theta, -x\\sin\\theta + y\\cos\\theta)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$(x\\sin\\theta + y\\sin\\theta, -x\\cos\\theta + y\\cos\\theta)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(x\\cos\\theta + y\\cos\\theta, -x\\sin\\theta + y\\sin\\theta)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "rotation_of_axes",
+        "coordinate_transformation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_006_2y-ch04-analytic-geometry",
+      "questionText": "Points $P(2, 2)$, $Q(-2, 2)$ and $R(k, 4)$ represent the vertices of a Right-Angled Triangle with right angle at P. Find the value of $k$",
+      "explanation1": "The correct answer is A. For a right-angled triangle with the right angle at $P(2, 2)$, the line segments $PQ$ and $PR$ must be perpendicular. The slope of $PQ$ is $m_1 = \\frac{2 - 2}{-2 - 2} = 0$, indicating that $PQ$ is a horizontal line. For $PR$ to be perpendicular to $PQ$, $PR$ must be a vertical line. A vertical line passing through $P(2, 2)$ has the equation $x = 2$. Therefore, the $x$-coordinate of point $R(k, 4)$ must be 2, which implies $k = 2$.",
+      "explanation2": "Option B is incorrect because $k = -2$ would result in a line $PR$ with a defined non-infinite slope, meaning the angle at $P$ would not be $90^\\circ$. Options C and D are incorrect as they would likewise fail the perpendicularity condition; specifically, any value of $k$ other than 2 prevents the line segment $PR$ from being perfectly vertical, which is required since $PQ$ is horizontal.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "triangle_vertices",
+        "right_angled_triangle",
+        "perpendicular_slopes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_007_2y-ch04-analytic-geometry",
+      "questionText": "Which of the following equations represent a horizontal line?",
+      "explanation1": "The correct answer is B because a horizontal line is characterized by having a constant $y$-coordinate for all values of $x$. This implies the slope of the line is zero. In the Cartesian plane, such a line is parallel to the $x$-axis and is expressed by the equation $y = c$, where $c$ is the $y$-intercept. This follows from the general form $Ax + By + C = 0$ where $A = 0$ and $B \\neq 0$.",
+      "explanation2": "Option A is incorrect because $x = c$ represents a vertical line, which has an undefined slope and is parallel to the $y$-axis. Options C and D are incorrect because $x = -y$ and $x = y$ represent oblique lines passing through the origin at angles of $135^\\circ$ and $45^\\circ$ respectively, neither of which is horizontal.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = c$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$y = c$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$x = -y$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x = y$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "horizontal_lines",
+        "line_types",
+        "slope_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_008_2y-ch04-analytic-geometry",
+      "questionText": "$ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$ represents a pair of straight lines if:",
+      "explanation1": "The general condition for $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$ to represent a pair of straight lines is $\\Delta = abc + 2fgh - af^2 - bg^2 - ch^2 = 0$. Within this framework, $h^2 - ab = 0$ is the specific condition for the lines to be parallel or coincident. When $h^2 = ab$, the homogeneous part $ax^2 + 2hxy + by^2$ becomes a perfect square, yielding parallel lines. Option A ($ab = 0$) is not a general requirement. Option B ($a + b = 0$) indicates perpendicular lines specifically, not the existence condition.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$ab = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$a + b = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$h^2 - ab = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "homogeneous_equations",
+        "pair_of_straight_lines",
+        "discriminant_condition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_009_2y-ch04-analytic-geometry",
+      "questionText": "If two lines are parallel then:",
+      "explanation1": "For two lines to be parallel, their slopes must be equal: $m_1 = m_2$. This ensures the lines maintain constant separation and never intersect. Option B is incorrect because opposite slopes ($m_1 = -m_2$) describe lines symmetric about an axis, not parallel lines. Option C is incorrect as $m_1 \\cdot m_2 = -1$ characterizes perpendicular lines. Option D is incorrect since A and B are mutually exclusive conditions.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Their slopes are equal",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Slopes are opposite",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Product of slopes is $-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "analytic_geometry",
+        "parallel_lines",
+        "slope_equality"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_010_2y-ch04-analytic-geometry",
+      "questionText": "The slope of a line parallel to x-axis is",
+      "explanation1": "The correct answer is C. The $x$-axis is defined by the equation $y = 0$. Any line parallel to the $x$-axis has the form $y = k$, where $k$ is a constant. By applying the slope formula $m = \\frac{y_2 - y_1}{x_2 - x_1}$, and noting that for a horizontal line $y_2 = y_1$, the numerator becomes zero. Consequently, the slope $m$ is $0/ (x_2 - x_1) = 0$. This indicates there is no vertical change as the $x$-coordinate varies.",
+      "explanation2": "Options A and B are incorrect because slopes of $1$ and $-1$ correspond to lines inclined at $45^\\circ$ and $135^\\circ$ to the $x$-axis. Option D is incorrect because an undefined slope is the property of a vertical line (parallel to the $y$-axis), where the change in $x$ is zero, causing division by zero in the slope formula.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Undefined",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "slope_of_horizontal_line",
+        "x_axis",
+        "linear_graphs"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_011_2y-ch04-analytic-geometry",
+      "questionText": "The points $(4, -2)$, $(-2, 4)$, $(4, 4)$ are vertices of a triangle. Find the centroid of the triangle",
+      "explanation1": "The correct answer is B. The centroid $G(x, y)$ of a triangle with vertices $(x_1, y_1)$, $(x_2, y_2)$, and $(x_3, y_3)$ is the arithmetic mean of the coordinates of its vertices. Applying the formula $G = (\\frac{x_1 + x_2 + x_3}{3}, \\frac{y_1 + y_2 + y_3}{3})$, we substitute the given points $(4, -2)$, $(-2, 4)$, and $(4, 4)$: $G = (\\frac{4 - 2 + 4}{3}, \\frac{-2 + 4 + 4}{3}) = (\\frac{6}{3}, \\frac{6}{3}) = (2, 2)$.",
+      "explanation2": "Options A, C, and D are incorrect because they do not match the calculated mean coordinates. Errors in summing the signed integers or dividing by a number other than 3 (the number of vertices) would lead to these incorrect values. For example, $(3, 3)$ would imply the sum of coordinates was 9 instead of 6.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(3, 3)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(2, 2)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$(2, 3)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(3, 2)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "triangle_geometry",
+        "centroid_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_012_2y-ch04-analytic-geometry",
+      "questionText": "Find the distance AB between the two points: $A(3, 1)$ and $B(-2, -4)$.",
+      "explanation1": "The correct answer is A. To find the distance $AB$ between points $A(3, 1)$ and $B(-2, -4)$, we apply the distance formula derived from the Pythagorean theorem: $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. Substituting the coordinates, we obtain $d = \\sqrt{(-2 - 3)^2 + (-4 - 1)^2} = \\sqrt{(-5)^2 + (-5)^2} = \\sqrt{25 + 25} = \\sqrt{50}$. This can be further simplified to $5\\sqrt{2}$, but $\\sqrt{50}$ is the form provided in the options.",
+      "explanation2": "Options B, C, and D are incorrect because they result from miscalculations of the coordinate differences or errors in squaring. For instance, $\\sqrt{26}$ might result from calculating $(3-2)^2 + (1-4)^2$ incorrectly, while $\\sqrt{34}$ and $\\sqrt{10}$ do not correspond to the sum of the squares of the differences $5$ and $5$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sqrt{50}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{26}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{34}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\sqrt{10}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "pythagorean_theorem",
+        "distance_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_013_2y-ch04-analytic-geometry",
+      "questionText": "If slope of two lines is equal, the lines would be:",
+      "explanation1": "The correct answer is D. In Euclidean geometry, the slope of a line represents its inclination relative to the $x$-axis. If two lines have the same slope, they maintain a constant distance from each other and never intersect, provided they are not the same line. Such lines are defined as parallel. If they also share at least one point, they are coinciding, which is a specific subset of parallel lines in this context.",
+      "explanation2": "Option A is incorrect because intersecting lines must have distinct slopes. Option B is incorrect because perpendicular lines require slopes that are negative reciprocals ($m_1 \\cdot m_2 = -1$). Option C is incorrect because 'skewed' lines exist only in three-dimensional space and are neither parallel nor intersecting; in a 2D plane, lines must be parallel or intersecting.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intersecting",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Perpendicular",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Skewed",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Parallel",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "slope_properties",
+        "parallel_lines",
+        "geometric_definitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_014_2y-ch04-analytic-geometry",
+      "questionText": "What is the slope of the line having an equation $y = 0$",
+      "explanation1": "The correct answer is A. The equation $y = 0$ represents the $x$-axis. Since it is a horizontal line, its vertical change ($\\Delta y$) is zero for any horizontal change ($\\Delta x$). Using the slope definition $m = \\frac{\\Delta y}{\\Delta x}$, we find $m = 0 / \\Delta x = 0$. This is consistent with the slope-intercept form $y = mx + b$, where $m=0$ and $b=0$ yields $y = 0 \\cdot x + 0 = 0$.",
+      "explanation2": "Option B is incorrect because a slope of 1 corresponds to the line $y = x$. Option C is incorrect because an undefined slope corresponds to vertical lines (e.g., $x = 0$). Option D is incorrect as a slope of $-1$ corresponds to the line $y = -x$, which bisects the second and fourth quadrants.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Undefined",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_equations",
+        "slope_intercept_form",
+        "x_axis_slope"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_015_2y-ch04-analytic-geometry",
+      "questionText": "Product of slopes of 2 perpendicular lines is always:",
+      "explanation1": "The correct answer is C. This follows directly from the geometric principle that two lines are perpendicular if and only if the product of their slopes is $-1$. If the first line has an inclination $\\alpha$, its slope is $m_1 = \\tan\\alpha$. A line perpendicular to it will have an inclination $\\alpha + 90^\\circ$, with slope $m_2 = \\tan(\\alpha + 90^\\circ) = -\\cot\\alpha$. Thus, $m_1 \\cdot m_2 = \\tan\\alpha \\cdot (-\\cot\\alpha) = -1$.",
+      "explanation2": "Option A is incorrect because a product of 1 implies the slopes are reciprocals but have the same sign, which does not result in perpendicularity. Option B is incorrect because a product of 0 would require one of the slopes to be zero (horizontal), meaning the other would have to be undefined (vertical) for perpendicularity, making the product undefined rather than zero. Option D is incorrect as the product is well-defined as $-1$ for non-axial lines.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Undefined",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "perpendicular_lines",
+        "slope_product",
+        "trigonometric_slopes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_016_2y-ch04-analytic-geometry",
+      "questionText": "If $l_1$ is $x - y + 3 = 0$ and $l_2$ is $x + y + 9 = 0$, find the angle between two lines.",
+      "explanation1": "The correct answer is A. To find the angle between the lines, we first determine their slopes. For $l_1: x - y + 3 = 0$, the slope $m_1$ is $1$. For $l_2: x + y + 9 = 0$, the slope $m_2$ is $-1$. Since the product of the slopes $m_1 \\cdot m_2 = (1)(-1) = -1$, the lines satisfy the condition for perpendicularity. Consequently, the angle between them is $90^\\circ$.",
+      "explanation2": "Option B is incorrect because an angle of $0^\\circ$ would imply the lines are parallel (equal slopes). Option C is incorrect as an angle of $30^\\circ$ would require the slopes to satisfy the formula $\\tan\\theta = |\\frac{m_1 - m_2}{1 + m_1m_2}|$, but here the denominator $1 + m_1m_2$ is zero, which corresponds to $\\theta = 90^\\circ$. Option D is incorrect because $90^\\circ$ is the standard result.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$90$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$30$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "perpendicular_lines",
+        "slope_calculation",
+        "angle_between_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_017_2y-ch04-analytic-geometry",
+      "questionText": "Calculate the slope of line formed by joining the points $(2, 5)$ and $(6, 7)$",
+      "explanation1": "The correct answer is B. Applying the slope formula $m = \\frac{y_2 - y_1}{x_2 - x_1}$ for the points $(2, 5)$ and $(6, 7)$, we obtain $m = \\frac{7 - 5}{6 - 2} = \\frac{2}{4} = \\frac{1}{2}$. This represents a positive gradient, meaning the line rises 1 unit vertically for every 2 units of horizontal movement. The calculation follows the basic definition of slope as the ratio of 'rise' to 'run'.",
+      "explanation2": "Option A is incorrect because it is the reciprocal of the correct slope, likely resulting from a 'run over rise' error. Option C and D are incorrect because they have negative signs; since both $x$ and $y$ coordinates increase from the first point to the second, the slope must be positive. Specifically, $-2$ and $-1/2$ would describe lines sloping downwards.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-1/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "slope_formula",
+        "gradient_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_018_2y-ch04-analytic-geometry",
+      "questionText": "The slope of line formed by $(-1, 8)$ and $(7, 9)$ is:",
+      "explanation1": "The correct answer is B. Given the points $(-1, 8)$ and $(7, 9)$, the slope $m$ is calculated as $m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{9 - 8}{7 - (-1)} = \\frac{1}{8}$. Converting this fraction to a decimal, we obtain $0.125$. This indicates a very shallow upward inclination. The calculation requires careful attention to the subtraction of the negative $x$-coordinate in the denominator.",
+      "explanation2": "Option A is incorrect as it is the reciprocal of the slope ($8/1$). Option C is incorrect as 4 does not relate to the coordinates provided. Option D is incorrect because $1/6$ would result from an arithmetic error in the denominator, such as calculating $7 - 1$ instead of $7 - (-1)$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.125$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/6$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "slope_calculation",
+        "decimal_slope"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_019_2y-ch04-analytic-geometry",
+      "questionText": "A line perpendicular to $y$-axis is drawn whose $y$-intercept is 4. Which of the following will represent the equation of the line?",
+      "explanation1": "A line perpendicular to the $y$-axis is horizontal with general equation $y = k$. Given the $y$-intercept is 4, the line crosses the $y$-axis at $(0, 4)$, so $k = 4$ and the equation is $y = 4$. Option A ($x = 4$) represents a vertical line parallel to the $y$-axis. Options C and D represent oblique lines with slopes $-1$ and $1$ respectively, neither perpendicular to the $y$-axis.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = 4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$y = 4$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$x + y = 4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x - y = 4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "line_equations",
+        "perpendicular_lines",
+        "horizontal_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_020_2y-ch04-analytic-geometry",
+      "questionText": "Find the equation of the line parallel to line $x = 6$ and passing through the point $(5, 7)$",
+      "explanation1": "The correct answer is B. The line $x = 6$ is a vertical line. Any line parallel to a vertical line must also be vertical and thus take the form $x = k$. Since the line passes through the point $(5, 7)$, we substitute the $x$-coordinate of the point into the general form, obtaining $x = 5$. This line consists of all points where the $x$-coordinate is 5, satisfying both the parallelism and the point constraint.",
+      "explanation2": "Option A is incorrect because it uses the $y$-coordinate of the point as the $x$-constant. Option C and D are incorrect because $y = 5$ and $y = 7$ represent horizontal lines, which are perpendicular (not parallel) to the vertical line $x = 6$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = 7$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x = 5$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$y = 5$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$y = 7$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "parallel_lines",
+        "vertical_lines",
+        "point_intercept"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_021_2y-ch04-analytic-geometry",
+      "questionText": "If $\\alpha$ is the inclination of a line with positive $x$ axis, what will be the slope of the line:",
+      "explanation1": "The correct answer is B. By definition, the slope $m$ of a line is the tangent of its angle of inclination $\\alpha$ with the positive $x$-axis, measured in the counter-clockwise direction. This relationship $m = \\tan\\alpha$ connects the geometric concept of slope (ratio of change in $y$ to change in $x$) with the trigonometric representation of a right-angled triangle formed by the line and the axes.",
+      "explanation2": "Option A and C are incorrect because $\\sin\\alpha$ and $\\cos\\alpha$ represent the vertical and horizontal components of a unit vector along the line, respectively, but their ratio (tangent) is required to define the slope. Option D is incorrect as $\\tan\\alpha$ is the standard definition of slope.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sin(\\alpha)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\tan(\\alpha)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\cos(\\alpha)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_slopes",
+        "inclination",
+        "slope_definition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_022_2y-ch04-analytic-geometry",
+      "questionText": "If the slope of line AB is $m_1$ and slope of line CD is $m_2$, they would be perpendicular if:",
+      "explanation1": "The correct answer is B. Two lines with slopes $m_1$ and $m_2$ are perpendicular if and only if their product is $-1$, which is written as $m_1 \\cdot m_2 = -1$. Rearranging this equation by adding 1 to both sides gives $1 + m_1m_2 = 0$. This is the standard algebraic condition derived from the property that the slope of a perpendicular line is the negative reciprocal of the original slope.",
+      "explanation2": "Option A is incorrect as it implies $m_1m_2 = 1$, which corresponds to lines whose slopes are reciprocals but not negative reciprocals. Option C is similarly incorrect for the same reason. Option D represents a different ratio that does not consistently identify perpendicular lines.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1 - m_1m_2 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1 + m_1m_2 = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$m_1m_2 = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1 + \\frac{m_1}{m_2} = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_algebra",
+        "perpendicular_slopes",
+        "geometric_conditions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_023_2y-ch04-analytic-geometry",
+      "questionText": "The points $(1, 2)$, $(4, 6)$, $(8, 5)$ and $(a, b)$ are the vertices of a parallelogram. Find the value of $a$ and $b$.",
+      "explanation1": "In a parallelogram, the diagonals bisect each other, meaning they share the same midpoint. Let the vertices be $A(1, 2)$, $B(4, 6)$, $C(8, 5)$, and $D(a, b)$. The midpoint of diagonal $AC$ is $\\left(\\frac{1+8}{2}, \\frac{2+5}{2}\\right) = (4.5, 3.5)$. The midpoint of diagonal $BD$ must be the same: $\\left(\\frac{4+a}{2}, \\frac{6+b}{2}\\right) = (4.5, 3.5)$. Solving: $4+a = 9 \\implies a=5$ and $6+b = 7 \\implies b=1$. Thus, the point is $(5, 1)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(2, 3)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(3, 2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(5, 1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$(1, 5)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "midpoint_formula",
+        "parallelogram_vertices"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_024_2y-ch04-analytic-geometry",
+      "questionText": "Find the distance between the points $(2, -2)$ and $(2, 3)$:",
+      "explanation1": "The correct answer is B. To find the distance between $(2, -2)$ and $(2, 3)$, we observe that both points share the same $x$-coordinate. This indicates the points lie on a vertical line. The distance between two points on a vertical line is simply the absolute difference of their $y$-coordinates: $d = |3 - (-2)| = |3 + 2| = 5$. Alternatively, the distance formula yields $\\sqrt{(2-2)^2 + (3-(-2))^2} = \\sqrt{0^2 + 5^2} = 5$.",
+      "explanation2": "Option A is incorrect as it implies a distance of 1. Option C is incorrect because distance is a scalar magnitude and cannot be negative. Option D is incorrect as it confuses the $x$-coordinate value with the distance between the points.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "distance_formula",
+        "vertical_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_025_2y-ch04-analytic-geometry",
+      "questionText": "Which of the following point lies of the line $3x - 4y = 11$",
+      "explanation1": "The correct answer is C because the point $(5, 1)$ satisfies the linear equation $3x - 4y = 11$. Substituting $x = 5$ and $y = 1$ into the left-hand side, we obtain $3(5) - 4(1) = 15 - 4 = 11$. Since the result matches the right-hand side, the point lies on the line. Verification is performed by checking if the coordinate pair acts as a solution to the algebraic equation representing the line.",
+      "explanation2": "Option A is incorrect because $3(2) - 4(-1) = 6 + 4 = 10 \\neq 11$. Option B is incorrect because $3(3) - 4(5) = 9 - 20 = -11 \\neq 11$. Option D is incorrect because a valid point was found in option C, making 'None of these' an incorrect assertion.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(2, -1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(3, 5)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(5, 1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_equations",
+        "substitution_method",
+        "point_on_a_line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_026_2y-ch04-analytic-geometry",
+      "questionText": "Every homogenous second-degree equation $ax^2 + 2hxy + by^2 = 0$ represents a distinct pair of lines through the origin if and only if:",
+      "explanation1": "The correct answer is C. The homogeneous second-degree equation $ax^2 + 2hxy + by^2 = 0$ represents two straight lines passing through the origin. The nature of these lines depends on the value of $h^2 - ab$. If $h^2 > ab$, the expression can be factored into two distinct real linear factors, representing two distinct real lines. If $h^2 = ab$, the lines are coincident, and if $h^2 < ab$, the lines are imaginary.",
+      "explanation2": "Option A ($a+b=0$) is the condition for the lines to be perpendicular, not necessarily distinct. Option B ($h^2 < ab$) describes imaginary lines. Option D ($h^2 = ab$) describes coincident (identical) lines. Therefore, only $h^2 > ab$ ensures the lines are both real and distinct.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a + b = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$h^2 < ab$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$h^2 > ab$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$h^2 = ab$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "homogeneous_equations",
+        "pair_of_straight_lines",
+        "real_and_distinct_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_027_2y-ch04-analytic-geometry",
+      "questionText": "Which of the following can represent the slope of a line whose one point lies on negative $x$-axis and one point lies on negative $y$-axis?",
+      "explanation1": "Let the point on the negative $x$-axis be $(-x, 0)$ and on the negative $y$-axis be $(0, -y)$, where $x, y > 0$ represent intercept magnitudes. Using $m = \\frac{y_2 - y_1}{x_2 - x_1}$: $m = \\frac{-y - 0}{0 - (-x)} = \\frac{-y}{x} = -\\frac{y}{x}$. Since $x, y > 0$, the slope is negative, consistent with a line descending from left to right through the third quadrant. Option A gives positive slope (incorrect). Options C and D invert the rise-over-run ratio.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$y/x$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-y/x$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$x/y$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-x/y$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_graphs",
+        "slope_intercept",
+        "coordinate_signs"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 27
+  }
+}

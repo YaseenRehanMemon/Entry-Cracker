@@ -1,0 +1,467 @@
+{
+  "name": "Vectors",
+  "slug": "2y-ch07-vectors",
+  "sortOrder": 16,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_2_001_2y-ch07-vectors",
+      "questionText": "Find a unit vector in direction of the vector $\\mathbf{v} = 3\\mathbf{i} - 4\\mathbf{j}$",
+      "explanation1": "The unit vector in the direction of a vector $\\mathbf{v}$ is defined as $\\hat{\\mathbf{v}} = \\frac{\\mathbf{v}}{|\\mathbf{v}|}$. For the given vector $\\mathbf{v} = 3\\mathbf{i} - 4\\mathbf{j}$, the magnitude is calculated as $|\\mathbf{v}| = \\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = 5$. Dividing each component of the vector by its magnitude yields $\\frac{3}{5}\\mathbf{i} - \\frac{4}{5}\\mathbf{j}$. This vector retains the original direction but has a normalized magnitude of unity.",
+      "explanation2": "Option A is incorrect as it represents a vector with magnitude $\\sqrt{2}$, which is not unity. Option C is erroneous because it simply takes the reciprocal of the coefficients, a process that does not correspond to normalization. Option D utilizes a divisor of 12, which is not the magnitude of the vector; the magnitude must be computed using the Pythagorean theorem in the Cartesian coordinate system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\mathbf{i} - \\mathbf{j}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{3}{5}\\mathbf{i} - \\frac{4}{5}\\mathbf{j}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{3}\\mathbf{i} - \\frac{1}{4}\\mathbf{j}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{3}{12}\\mathbf{i} - \\frac{4}{12}\\mathbf{j}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cartesian_coordinates",
+        "magnitude",
+        "unit_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_002_2y-ch07-vectors",
+      "questionText": "If $\\mathbf{u}$, $\\mathbf{v}$ and $\\mathbf{w}$ are three vectors, then $(\\mathbf{u} \\times \\mathbf{v}) \\cdot \\mathbf{w}$ can represent the volume of:",
+      "explanation1": "The scalar triple product $(\\mathbf{u} \\times \\mathbf{v}) \\cdot \\mathbf{w}$ represents the signed volume of a parallelepiped whose adjacent edges are defined by the vectors $\\mathbf{u}$, $\\mathbf{v}$, and $\\mathbf{w}$. The cross product $\\mathbf{u} \\times \\mathbf{v}$ produces a vector whose magnitude equals the area of the parallelogram base, and the dot product with $\\mathbf{w}$ incorporates the height component perpendicular to that base. This relationship is a fundamental geometric interpretation of the determinant of a $3 \\times 3$ matrix formed by the vector components.",
+      "explanation2": "Option A is incorrect because a triangle is a two-dimensional figure with zero volume. Option B refers to a specific type of parallelepiped where all sides are equal and orthogonal, but the general expression applies to any parallelepiped. Option C is incorrect as the volume of a cylinder involves a circular base and height, which cannot be directly represented by a simple scalar triple product of three linear vectors without additional geometric constraints.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Triangle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Cube",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Cylinder",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Parallelepiped",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "scalar_triple_product",
+        "vector_geometry",
+        "volume_of_parallelepiped"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_009_2y-ch07-vectors",
+      "questionText": "Compute the value of: $\\mathbf{i} \\cdot (\\mathbf{k} \\times \\mathbf{j})$",
+      "explanation1": "The cross product of unit vectors is anti-commutative, meaning the order of operation determines the sign. In the cyclic order $(\\mathbf{i}, \\mathbf{j}, \\mathbf{k})$, we know $\\mathbf{j} \\times \\mathbf{k} = \\mathbf{i}$, hence $\\mathbf{k} \\times \\mathbf{j} = -\\mathbf{i}$. Substituting this into the original expression gives $\\mathbf{i} \\cdot (-\\mathbf{i})$. Applying the linearity of the dot product, this equals $-(\\mathbf{i} \\cdot \\mathbf{i})$. Since $\\mathbf{i} \\cdot \\mathbf{i} = 1$, the final result is $-1$.",
+      "explanation2": "Option A is incorrect as it neglects the sign change associated with the reversed order of the cross product. Option C is incorrect because the vectors $\\mathbf{i}$ and $-\\mathbf{i}$ are collinear (parallel), not orthogonal; their dot product is the product of their magnitudes times $\\cos(180^\\circ)$, which is $-1$. Option D is incorrect because the result is a standard integer value derived from fundamental vector identities.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "cross_product",
+        "anti_commutativity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_003_2y-ch07-vectors",
+      "questionText": "If $\\mathbf{a} = 2\\mathbf{i} + 3\\mathbf{j} - 4\\mathbf{k}$ and $\\mathbf{b} = \\alpha\\mathbf{i} + 9\\mathbf{j} + 5\\mathbf{k}$ are perpendicular vectors, find the value of $\\alpha$.",
+      "explanation1": "Two vectors $\\mathbf{a}$ and $\\mathbf{b}$ are perpendicular if and only if their dot product vanishes, i.e., $\\mathbf{a} \\cdot \\mathbf{b} = 0$. For $\\mathbf{a} = 2\\mathbf{i} + 3\\mathbf{j} - 4\\mathbf{k}$ and $\\mathbf{b} = \\alpha\\mathbf{i} + 9\\mathbf{j} + 5\\mathbf{k}$, the dot product is calculated as $(2)(\\alpha) + (3)(9) + (-4)(5) = 2\\alpha + 27 - 20 = 2\\alpha + 7$. Setting this equal to zero, we obtain $2\\alpha = -7$, which leads to $\\alpha = -7/2$. This condition ensures the vectors are orthogonal in three-dimensional space.",
+      "explanation2": "Option A is incorrect because substituting $\\alpha = 7$ yields a dot product of $14 + 7 = 21$, which is non-zero. Option C is incorrect as it neglects the coefficient of 2 from the $\\mathbf{i}$ component during the solving process. Option D is incorrect as it results in a positive sum $7 + 7 = 14$, failing the orthogonality condition. Precise arithmetic in component-wise multiplication is required to determine the correct scalar value.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$7$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-7/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-7$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$7/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "vector_components",
+        "orthogonality"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_004_2y-ch07-vectors",
+      "questionText": "Find the volume of parallelepiped formed by following 3 vectors:\n$\\mathbf{u} = \\mathbf{i} + 2\\mathbf{j} - \\mathbf{k}$, $\\mathbf{v} = \\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k}$, $\\mathbf{w} = \\mathbf{i} - 7\\mathbf{j} - 4\\mathbf{k}$",
+      "explanation1": "The volume of a parallelepiped is determined by the absolute value of the scalar triple product of its defining edge vectors. This is calculated using the determinant of a matrix composed of the components of $\\mathbf{u}$, $\\mathbf{v}$, and $\\mathbf{w}$. For the given vectors, the determinant is evaluated as $|(1)(-2)(-4) + (2)(3)(1) + (-1)(1)(-7) - (-1)(-2)(1) - (2)(1)(-4) - (1)(3)(-7)|$. Simplifying these terms gives $8 + 6 + 7 - 2 + 8 + 21 = 48$. Thus, the volume is exactly 48 cubic units.",
+      "explanation2": "Options A, B, and C are incorrect as they result from arithmetic errors during the expansion of the $3 \\times 3$ determinant. For instance, miscalculating the minor of the first row or incorrectly applying the alternating signs in Laplace expansion leads to these erroneous values. It is essential to carefully track the signs of the components, particularly when dealing with negative coefficients in the vector expressions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$27$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$32$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$56$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$48$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "scalar_triple_product",
+        "determinant",
+        "volume_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_005_2y-ch07-vectors",
+      "questionText": "Compute the value of: $(\\mathbf{i} \\cdot \\mathbf{j})(\\mathbf{j} \\cdot \\mathbf{j})(\\mathbf{k} \\cdot \\mathbf{k})$",
+      "explanation1": "In the standard orthonormal basis for $\\mathbb{R}^3$, the dot product of any two distinct unit vectors $\\mathbf{i}, \\mathbf{j}, \\mathbf{k}$ is zero because they are mutually orthogonal. Consequently, $\\mathbf{i} \\cdot \\mathbf{j} = 0$. The given expression is a product of three scalar quantities: $(\\mathbf{i} \\cdot \\mathbf{j})$, $(\\mathbf{j} \\cdot \\mathbf{j})$, and $(\\mathbf{k} \\cdot \\mathbf{k})$. Since the first term $(\\mathbf{i} \\cdot \\mathbf{j})$ is zero, the entire product vanishes regardless of the values of the other terms, although $\\mathbf{j} \\cdot \\mathbf{j} = 1$ and $\\mathbf{k} \\cdot \\mathbf{k} = 1$.",
+      "explanation2": "Option A is incorrect as it assumes all dot products in the expression are equal to one, which only occurs for identical unit vectors. Option B is incorrect as there are no negative signs or complex phases involved that would produce a result of $-1$. Option D is incorrect because the dot product of vectors is a well-defined operation in vector algebra, and the product of finite scalars is always defined.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Undefined",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "unit_vectors",
+        "orthonormal_basis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_006_2y-ch07-vectors",
+      "questionText": "If the volume of parallelepiped formed by vectors $\\mathbf{u} = 2\\mathbf{i} - \\alpha\\mathbf{j} + 6\\mathbf{k}$, $\\mathbf{v} = \\mathbf{i} + 2\\mathbf{j} - \\mathbf{k}$ and $\\mathbf{w} = \\alpha\\mathbf{i} + 3\\mathbf{j} + \\mathbf{k}$ is 4, which of the following can be a possible value of $\\alpha$?",
+      "explanation1": "The volume of a parallelepiped is given by $| \\mathbf{u} \\cdot (\\mathbf{v} \\times \\mathbf{w}) |$. Expanding the determinant for the vectors $\\mathbf{u}, \\mathbf{v}, \\mathbf{w}$, we obtain $\\alpha^2 - 11\\alpha + 28$. Setting the absolute value of this expression to 4 results in two quadratic equations: $\\alpha^2 - 11\\alpha + 28 = 4$ and $\\alpha^2 - 11\\alpha + 28 = -4$. The first equation simplifies to $\\alpha^2 - 11\\alpha + 24 = 0$, which factors into $(\\alpha - 3)(\\alpha - 8) = 0$. Thus, $\\alpha = 3$ is a valid solution.",
+      "explanation2": "Option A is incorrect as substituting $\\alpha = 4$ into the determinant yields $|16 - 44 + 28| = 0$, representing coplanar vectors. Option B is incorrect as it does not satisfy either quadratic equation derived from the volume condition. Option D is incorrect because -8 is not a root of the equations; the positive root 8 would satisfy the condition, but the sign is crucial in the quadratic formula.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-7$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-8$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "scalar_triple_product",
+        "volume_of_parallelepiped"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_007_2y-ch07-vectors",
+      "questionText": "Compute the value of: $\\mathbf{i} \\times (\\mathbf{j} \\times \\mathbf{k}) = ?$",
+      "explanation1": "Following the right-hand rule for cross products of unit vectors, $\\mathbf{j} \\times \\mathbf{k} = \\mathbf{i}$. The expression then simplifies to $\\mathbf{i} \\times \\mathbf{i}$. By the definition of the cross product, the vector product of any vector with itself is the zero vector, $\\mathbf{0}$, because the sine of the angle between them ($0^\\circ$) is zero. Formally, $\\mathbf{a} \\times \\mathbf{a} = |\\mathbf{a}||\\mathbf{a}|\\sin(0)\\mathbf{n} = \\mathbf{0}$. Therefore, the resulting value is 0.",
+      "explanation2": "Option A is incorrect as it confuses the cross product with the dot product; $\\mathbf{i} \\cdot \\mathbf{i} = 1$, but the cross product is a vector operation. Option B is incorrect as there is no spatial inversion or negative orientation involved. Option D is incorrect because 'None of these' is invalid given that the zero vector is a standard result represented by the scalar 0 in most contexts.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "unit_vectors",
+        "vector_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_008_2y-ch07-vectors",
+      "questionText": "Compute the value of: $\\mathbf{i} \\cdot (\\mathbf{j} \\times \\mathbf{k})$",
+      "explanation1": "The expression represents a scalar triple product of the unit vectors $\\mathbf{i}, \\mathbf{j}$, and $\\mathbf{k}$. Evaluating the cross product inside the parentheses first, we have $\\mathbf{j} \\times \\mathbf{k} = \\mathbf{i}$ according to the cyclic order of the Cartesian basis. The expression then becomes $\\mathbf{i} \\cdot \\mathbf{i}$. Since $\\mathbf{i}$ is a unit vector, its dot product with itself is $|\\mathbf{i}|^2 = 1^2 = 1$. This confirms the result is unity.",
+      "explanation2": "Option B is incorrect because a negative result would require an anti-cyclic permutation, such as $\\mathbf{k} \\times \\mathbf{j}$. Option C is incorrect as it would imply orthogonality between the resulting vector $\\mathbf{i}$ and the first vector $\\mathbf{i}$, which is impossible for a non-zero vector. Option D is incorrect as the operation is standard and produces a well-defined scalar result of 1.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "scalar_triple_product",
+        "unit_vectors",
+        "cyclic_permutation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_010_2y-ch07-vectors",
+      "questionText": "What will be the volume of parallelepiped represented by the vectors\n$\\mathbf{u} = 9\\mathbf{i} - 5\\mathbf{j}$, $\\mathbf{v} = 6\\mathbf{i} - 7\\mathbf{j} + \\mathbf{k}$, $\\mathbf{w} = \\mathbf{i} - \\mathbf{k}$",
+      "explanation1": "The volume is found by calculating the determinant of the matrix formed by vectors $\\mathbf{u}, \\mathbf{v}$, and $\\mathbf{w}$. The matrix components are: row 1 $(9, -5, 0)$, row 2 $(6, -7, 1)$, and row 3 $(1, 0, -1)$. Expanding along the first row: $9((-7)(-1) - (0)(1)) - (-5)((6)(-1) - (1)(1)) + 0$. This simplifies to $9(7) + 5(-7) = 63 - 35 = 28$. The absolute value of the scalar triple product confirms the volume is 28 cubic units.",
+      "explanation2": "Option B is incorrect as it might result from an error in calculating the cofactor of the second element in the first row. Option C is incorrect as it is double the correct value, possibly due to a calculation error in the determinant expansion. Option D is incorrect as it does not follow from any standard evaluation of the scalar triple product for the given vector components.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$28$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$33$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$56$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$38$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "scalar_triple_product",
+        "volume_of_parallelepiped",
+        "determinant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_011_2y-ch07-vectors",
+      "questionText": "Find a unit vector in the direction of vector $\\mathbf{A} = -\\mathbf{i} + 2\\mathbf{j} - 4\\mathbf{k}$",
+      "explanation1": "A unit vector is obtained by dividing a vector by its magnitude. For $\\mathbf{A} = -\\mathbf{i} + 2\\mathbf{j} - 4\\mathbf{k}$ the magnitude $|\\mathbf{A}|$ is calculated as $\\sqrt{(-1)^2 + 2^2 + (-4)^2} = \\sqrt{1 + 4 + 16} = \\sqrt{21}$. Consequently, the unit vector is $\\frac{1}{\\sqrt{21}}(-\\mathbf{i} + 2\\mathbf{j} - 4\\mathbf{k})$. Distributing the scalar yields $-\\frac{\\mathbf{i}}{\\sqrt{21}} + \\frac{2\\mathbf{j}}{\\sqrt{21}} - \\frac{4\\mathbf{k}}{\\sqrt{21}}$, which satisfies the requirement of having a magnitude of 1.",
+      "explanation2": "Option A is incorrect because the denominator $\\sqrt{7}$ does not represent the correct magnitude of the vector $\\mathbf{A}$. Option C is incorrect as it uses a magnitude of 3, which would only be correct if the components were different (e.g., $1, 2, 2$). Option D is incorrect because $\\sqrt{19}$ is not the result of the sum of the squares of the components $(-1, 2, -4)$, which equals 21.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\frac{\\mathbf{i}}{\\sqrt{7}} + \\frac{2\\mathbf{j}}{\\sqrt{7}} - \\frac{4\\mathbf{k}}{\\sqrt{7}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-\\frac{\\mathbf{i}}{\\sqrt{21}} + \\frac{2\\mathbf{j}}{\\sqrt{21}} - \\frac{4\\mathbf{k}}{\\sqrt{21}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-\\frac{\\mathbf{i}}{3} + \\frac{2\\mathbf{j}}{3} - \\frac{4\\mathbf{k}}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\frac{\\mathbf{i}}{\\sqrt{19}} + \\frac{2\\mathbf{j}}{\\sqrt{19}} - \\frac{4\\mathbf{k}}{\\sqrt{19}}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnitude",
+        "unit_vector",
+        "normalization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_012_2y-ch07-vectors",
+      "questionText": "Which of the following set can be the direction angles of a vector?",
+      "explanation1": "The direction angles $\\alpha, \\beta, \\gamma$ of a vector must satisfy the fundamental identity $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$. Testing option D: $\\cos^2 60^\\circ + \\cos^2 60^\\circ + \\cos^2 45^\\circ = (1/2)^2 + (1/2)^2 + (1/\\sqrt{2})^2 = 1/4 + 1/4 + 1/2 = 1$. Since the sum equals exactly 1, these angles are valid direction angles for a vector in three-dimensional space. This identity is derived from the normalization of the direction cosine vector.",
+      "explanation2": "Option A is incorrect because $1/4 + 1/2 + 0 = 3/4 \\neq 1$. Option B is incorrect as $1/2 + 1/2 + 1/2 = 1.5$, exceeding the required sum. Option C is incorrect because $1/4 + 3/4 + 3/4 = 7/4$, which also fails the identity. For any set of angles to be valid direction angles, the sum of the squares of their cosines must be exactly unity, which is only satisfied by option D.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$60, 45, 90$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$45, 45, 45$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$60, 30, 30$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$60, 60, 45$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "direction_cosines",
+        "direction_angles",
+        "vector_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_013_2y-ch07-vectors",
+      "questionText": "If $\\mathbf{a} = 2\\mathbf{i} - \\mathbf{j} + \\mathbf{k}$ and $\\mathbf{b} = -\\mathbf{i} + \\mathbf{j}$, find the angle between the vectors",
+      "explanation1": "The angle $\\theta$ between two vectors $\\mathbf{a}$ and $\\mathbf{b}$ is determined by the formula $\\cos\\theta = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{|\\mathbf{a}||\\mathbf{b}|}$. For the given vectors, $\\mathbf{a} \\cdot \\mathbf{b} = (2)(-1) + (-1)(1) + (1)(0) = -3$. The magnitudes are $|\\mathbf{a}| = \\sqrt{6}$ and $|\\mathbf{b}| = \\sqrt{2}$. Thus, $\\cos\\theta = \\frac{-3}{\\sqrt{6}\\sqrt{2}} = \\frac{-3}{\\sqrt{12}} = \\frac{-3}{2\\sqrt{3}} = -\\frac{\\sqrt{3}}{2}$. The angle whose cosine is $-\\frac{\\sqrt{3}}{2}$ in the range $[0, \\pi]$ is $150^\\circ$, or $\\frac{5\\pi}{6}$.",
+      "explanation2": "Option A is incorrect as it represents $120^\\circ$, which would require a cosine value of $-1/2$. Option B is incorrect as it corresponds to $135^\\circ$, requiring a cosine value of $-1/\\sqrt{2}$. Option D is incorrect because an angle of $\\pi/2$ (90 degrees) would imply that the dot product is zero, which is not the case here as the dot product is $-3$. Correct evaluation of both the dot product and magnitudes is essential.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\pi/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3\\pi/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$5\\pi/6$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dot_product",
+        "vector_magnitudes",
+        "angle_between_vectors"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 13
+  }
+}

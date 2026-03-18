@@ -1,0 +1,750 @@
+{
+  "name": "Functions and Limits",
+  "slug": "2y-ch01-functions-limits",
+  "sortOrder": 10,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_2_001",
+      "questionText": "If $f(x) = g(x)$ and $g(x)$ is inverse of $f(x)$, what will be the value of $g'(1)$?",
+      "explanation1": "The condition $f(x) = g(x)$ where $g(x)$ is the inverse of $f(x)$ implies $f(x) = f^{-1}(x)$, which means the function is its own inverse (an involution). The simplest example of such a function is the identity function $f(x) = x$. For $f(x) = x$, we have $g(x) = x$, and thus $g'(x) = 1$ for all $x$, including $x=1$. More generally, the property $f(f(x)) = x$ implies $f'(f(x)) \\cdot f'(x) = 1$ by the chain rule. If $f(1)=1$, then $(f'(1))^2 = 1$, giving $f'(1) = 1$ as a valid solution.",
+      "explanation2": "Option A is incorrect because a derivative of $0$ would imply a constant function, but a constant function (except for $y=x$) cannot be its own inverse across its entire domain. Option B ($e$) and Option D ($\\ln 1 = 0$) are incorrect as they do not satisfy the inverse derivative relationship $g'(f(x)) = 1/f'(x)$ under the constraint $f(x)=g(x)$, which requires $(g'(x))^2 = 1$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$e$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\ln 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "derivatives",
+        "involution",
+        "inverse_functions",
+        "identity_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_011",
+      "questionText": "If Domain of a function $f(x) = x^2$ is $\\{1, -1, 0, 2, -2\\}$, find its range",
+      "explanation1": "The correct answer is A. The range is found by calculating the output $f(x) = x^2$ for each element in the domain $\\{1, -1, 0, 2, -2\\}$. We get $f(1)=1, f(-1)=1, f(0)=0, f(2)=4, f(-2)=4$. The set of unique output values is $\\{0, 1, 4\\}$.",
+      "explanation2": "Options B and D are incorrect because the square of a real number cannot be negative, so $-4$ cannot be in the range. Option C is mathematically correct but contains redundant elements, which is non-standard for set notation compared to the simplified Option A.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{1, 0, 4\\}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\{1, 0, -4\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\{1, 1, 0, 4, 4\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\{1, 1, 0, -4, -4\\}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_notation",
+        "range",
+        "quadratic_functions",
+        "domain"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_002",
+      "questionText": "If $f(x) = \\frac{1}{x^2}$, find the value of $f^{-1}(1)$",
+      "explanation1": "The correct answer is C because finding $f^{-1}(1)$ is equivalent to solving the equation $f(x) = 1$ for $x$. Given $f(x) = \\frac{1}{x^2}$, we set $\\frac{1}{x^2} = 1$. Multiplying both sides by $x^2$ yields $x^2 = 1$, which gives $x = \\pm 1$. Among the provided options, $1$ is the correct choice. Alternatively, the inverse function is $f^{-1}(x) = \\frac{1}{\\sqrt{x}}$, and substituting $x=1$ gives $1/\\sqrt{1} = 1$.",
+      "explanation2": "Option A ($\\sqrt{2}$) and Option B ($1/\\sqrt{2}$) are incorrect as they would correspond to $f(x)$ values of $1/2$ and $2$ respectively, rather than the target value of $1$. Option D is incorrect because $f(x)$ approaches infinity as $x$ approaches $0$, so $0$ cannot be the pre-image of $1$ for this function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sqrt{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{\\sqrt{2}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_functions",
+        "algebraic_functions",
+        "root_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_003",
+      "questionText": "If $f(x) = (x + 1)^2$ and $g(x) = x - 1$, find $f(g(4))$",
+      "explanation1": "The correct answer is B. To evaluate the composite function $f(g(4))$, we first find the value of the inner function $g(x)$ at $x=4$. Given $g(x) = x - 1$, substituting $4$ yields $g(4) = 4 - 1 = 3$. Next, we substitute this result into the outer function $f(x) = (x + 1)^2$. Thus, $f(g(4)) = f(3) = (3 + 1)^2 = 4^2 = 16$. This follows the standard definition of function composition $(f \\circ g)(x) = f(g(x))$.",
+      "explanation2": "Option A is incorrect because $4$ is the original input value. Option C ($25$) is the result of $f(4)$, which ignores the effect of $g(x)$. Option D ($9$) is the result of $3^2$, which fails to add the $1$ inside the parenthesis of $f(x)$ after applying $g(x)$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$16$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$25$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$9$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "composite_functions",
+        "algebraic_evaluation",
+        "composition_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_004",
+      "questionText": "Evaluate: $\\lim_{x \\to 6} \\left( \\frac{\\sqrt{x} - \\sqrt{6}}{x - 6} \\right)$",
+      "explanation1": "The correct answer is B. This limit represents the definition of the derivative of $f(x) = \\sqrt{x}$ at $x = 6$. Using the power rule, $f'(x) = \\frac{1}{2\\sqrt{x}}$, so $f'(6) = \\frac{1}{2\\sqrt{6}}$. Alternatively, rationalizing the numerator gives $\\frac{\\sqrt{x} - \\sqrt{6}}{x - 6} \\cdot \\frac{\\sqrt{x} + \\sqrt{6}}{\\sqrt{x} + \\sqrt{6}} = \\frac{x - 6}{(x - 6)(\\sqrt{x} + \\sqrt{6})} = \\frac{1}{\\sqrt{x} + \\sqrt{6}}$. As $x \\to 6$, the expression becomes $\\frac{1}{\\sqrt{6} + \\sqrt{6}} = \\frac{1}{2\\sqrt{6}}$.",
+      "explanation2": "Option A is incorrect because it is the function value $f(6)$ rather than the limit of the difference quotient. Option C is incorrect as the limit is non-zero. Option D is incorrect because the function is continuous and differentiable at $x=6$, so the limit exists.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sqrt{6}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{2\\sqrt{6}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Limit does not exist",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rationalization",
+        "derivatives",
+        "limits",
+        "power_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_005",
+      "questionText": "Evaluate: $\\lim_{n \\to \\infty} \\left(1 - \\frac{1}{n}\\right)^{2n}$",
+      "explanation1": "The correct answer is D. This follows from the limit identity $\\lim_{n \\to \\infty} (1 + \\frac{k}{n})^n = e^k$. The expression can be rewritten as $[\\lim_{n \\to \\infty} (1 - \\frac{1}{n})^n]^2$. By setting $k = -1$, the limit inside the brackets becomes $e^{-1}$. Squaring this result yields $(e^{-1})^2 = e^{-2}$. This is a standard application of the definition of the transcendental number $e$.",
+      "explanation2": "Option A corresponds to the limit $\\lim_{n \\to \\infty} (1 + 1/n)^n$. Option B would be correct if the exponent was $n$ instead of $2n$. Option C would result from a positive term inside the parenthesis, i.e., $(1 + 1/n)^{2n}$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$e$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$e^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$e^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$e^{-2}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "limits",
+        "exponential_constant",
+        "limit_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_006",
+      "questionText": "A function is said to be even when:",
+      "explanation1": "The correct answer is B because $f(-x) = f(x)$ is the formal algebraic definition of an even function. Even functions exhibit symmetry across the $y$-axis, meaning that for every point $(x, y)$ on the graph, the point $(-x, y)$ is also present. Examples of even functions include $f(x) = x^2$, $f(x) = |x|$, and $f(x) = \\cos x$.",
+      "explanation2": "Option A is a trivial statement of equality that applies to all functions and defines no specific symmetry. Option C is the definition of an odd function, which is symmetric about the origin. Option D is a product of terms that does not represent any standard parity property.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f(x) = f(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f(-x) = f(x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$f(-x) = -f(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f(-x) \\cdot f(-x)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "symmetry",
+        "even_functions",
+        "function_parity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_007",
+      "questionText": "Evaluate: $\\lim_{x \\to \\infty} \\left( \\frac{\\ln(x)}{x} \\right)$",
+      "explanation1": "The correct answer is A. As $x \\to \\infty$, the expression $\\frac{\\ln x}{x}$ takes the indeterminate form $\\frac{\\infty}{\\infty}$. Applying L'Hôpital's Rule, we differentiate the numerator and denominator: $\\lim_{x \\to \\infty} \\frac{1/x}{1} = \\lim_{x \\to \\infty} \\frac{1}{x}$. As $x$ grows without bound, the fraction $1/x$ approaches $0$. This result confirms that linear growth is faster than logarithmic growth.",
+      "explanation2": "Option B is incorrect because it implies the numerator and denominator grow at the same rate. Option C is impossible since both $\\ln x$ and $x$ are positive for $x > 1$. Option D is incorrect as the limit is a well-known convergent value in calculus.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits",
+        "logarithmic_functions",
+        "l_hopitals_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_008",
+      "questionText": "If $f(x) = 2x + 3$, $g(x) = x^3$, find $g \\circ f$",
+      "explanation1": "The correct answer is B. The notation $g \\circ f$ refers to the composition $g(f(x))$, which is obtained by substituting the expression for $f(x)$ into the variable of $g(x)$. Given $f(x) = 2x + 3$ and $g(x) = x^3$, we replace $x$ in $g(x)$ with $(2x + 3)$ to get $(2x + 3)^3$.",
+      "explanation2": "Option A is the result of $f(g(x)) = 2(x^3) + 3$, which is the reverse composition. Option C incorrectly ignores the constant term $+3$ from $f(x)$. Option D is incorrect because the composite function is accurately described by B.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2x^3 + 3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(2x + 3)^3$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$2x^3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "composite_functions",
+        "composition_rule",
+        "polynomial_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_009",
+      "questionText": "Domain of the function: $\\frac{1}{\\sqrt{x^2 + 3x + 2}}$ is:",
+      "explanation1": "The correct answer is A. For the function to be defined, the expression under the square root in the denominator must be strictly positive: $x^2 + 3x + 2 > 0$. Factoring the quadratic gives $(x + 1)(x + 2) > 0$. The roots are $-1$ and $-2$. The parabola opens upward, so it is positive outside the interval between the roots, which is $(-\\infty, -2) \\cup (-1, \\infty)$.",
+      "explanation2": "Option B is the interval where the quadratic is negative, leading to imaginary values. Option C is incorrect because it includes $x = -1$ (where the denominator is zero) and excludes $x < -2$ where the function is perfectly well-defined. Option D incorrectly includes values that make the radicand negative or zero.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(-\\infty, -2) \\cup (-1, \\infty)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$(-2, -1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x \\geq -1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(-\\infty, \\infty)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rational_functions",
+        "domain",
+        "quadratic_inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_010",
+      "questionText": "Find $f^{-1}(x)$ of $f(x) = x^3$",
+      "explanation1": "The correct answer is D. To find the inverse of $f(x) = x^3$, we solve $y = x^3$ for $x$, obtaining $x = y^{1/3}$, so $f^{-1}(x) = x^{1/3}$. This is Option A. Option C, $(x^{2/3})^{0.5}$, simplifies to $x^{(2/3) \\cdot (1/2)} = x^{1/3}$ according to the rules of exponents. Since both A and C are mathematically identical and correct, Option D is the appropriate choice.",
+      "explanation2": "Option B is incorrect as it represents an exponential function, while the inverse of a power function is a root function. Choosing only A or only C would be incomplete as the question specifically provides an option that covers both correct representations.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x^{\\frac{1}{3}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3^x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\left(x^{\\frac{2}{3}}\\right)^{0.5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "inverse_functions",
+        "algebraic_manipulation",
+        "power_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_012",
+      "questionText": "Determine if the following function is even or odd: $\\frac{f(x) - f(-x)}{2}$",
+      "explanation1": "The correct answer is B. Let $h(x) = \\frac{f(x) - f(-x)}{2}$. To check parity, we evaluate $h(-x) = \\frac{f(-x) - f(-(-x))}{2} = \\frac{f(-x) - f(x)}{2} = -\\frac{f(x) - f(-x)}{2} = -h(x)$. Since $h(-x) = -h(x)$, the function is odd. This construction is known as the odd component of any general function $f(x)$.",
+      "explanation2": "Option A is incorrect because $h(-x)$ is the negative of $h(x)$, not equal to it. Options C and D are incorrect as the algebraic result definitively proves the function is odd regardless of the specific nature of $f(x)$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Even",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Odd",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Either even or odd",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "function_parity",
+        "odd_functions",
+        "algebraic_proof"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_013",
+      "questionText": "If $x$ is a real number, which of the following function is odd?",
+      "explanation1": "The correct answer is A. A function $g(x)$ is odd if $g(-x) = -g(x)$. For $g(x) = -\\sin x$, we have $g(-x) = -\\sin(-x)$. Since $\\sin(-x) = -\\sin x$, this becomes $g(-x) = -(-\\sin x) = \\sin x$. Comparing this to $-g(x) = -(-\\sin x) = \\sin x$, we see that $g(-x) = -g(x)$ holds.",
+      "explanation2": "Option B is even because $-\\cos(-x) = -\\cos x$. Option C is even because $|-x| = |x|$. Option D is neither even nor odd because $e^{-x} - 1$ is neither $(e^x - 1)$ nor $-(e^x - 1)$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\sin(x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-\\cos(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$|x|$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$e^x - 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "function_parity",
+        "odd_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_014",
+      "questionText": "If $f(x) = 2$, find the value of $f(x + 2)$",
+      "explanation1": "The correct answer is C. The function $f(x) = 2$ is a constant function. A constant function returns the same value for any input. Therefore, $f(x + 2)$ is still $2$, as the output does not depend on the value of the argument $x$.",
+      "explanation2": "Option A is incorrect as it incorrectly adds $2$ to the output. Options B and D are incorrect as they do not reflect the constant nature of the function $f(x) = 2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$8$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_evaluation",
+        "function_notation",
+        "constant_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_015",
+      "questionText": "Vertical asymptotes of the graph $f(x) = \\frac{x - 2}{x^2 - 4}$ occur at:",
+      "explanation1": "The correct answer is A. Factoring the function gives $f(x) = \\frac{x-2}{(x-2)(x+2)}$. For $x \\neq 2$, the function simplifies to $1/(x+2)$. At $x=2$, there is a removable discontinuity (a hole) because the $(x-2)$ term cancels. However, at $x=-2$, the denominator is zero while the numerator is non-zero, creating a vertical asymptote.",
+      "explanation2": "Option B is incorrect because $x=2$ is a hole, not an asymptote. Option C is incorrect as vertical asymptotes are vertical lines ($x = \\text{constant}$). Option D is incorrect for failing to distinguish between the two types of discontinuities.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = -2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$x = 2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$y = 2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rational_functions",
+        "vertical_asymptotes",
+        "removable_discontinuity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_016",
+      "questionText": "Evaluate: $\\lim_{x \\to 0} \\frac{\\sin(6x)}{x}$",
+      "explanation1": "The correct answer is B. We use the fundamental limit $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$. By multiplying the numerator and denominator by $6$, we get $\\lim_{x \\to 0} 6 \\cdot \\frac{\\sin 6x}{6x} = 6 \\cdot 1 = 6$. Alternatively, L'Hôpital's Rule gives $\\lim_{x \\to 0} \\frac{6 \\cos 6x}{1} = 6$.",
+      "explanation2": "Option A is incorrect because the limit is determined by the ratio of the coefficients of $x$. Option C is the reciprocal. Option D is incorrect as the limit is a standard finite result in calculus.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1/6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Does not exist",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits",
+        "trigonometric_limits",
+        "fundamental_limits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_017",
+      "questionText": "If $\\lim_{x \\to 3} \\left( \\frac{x^2 + ax - 33}{x - 3} \\right) = 14$, find the value of $a$.",
+      "explanation1": "The correct answer is B. Since the limit is a finite number ($14$) and the denominator approaches $0$ as $x \\to 3$, the numerator must also approach $0$. Thus, $3^2 + 3a - 33 = 0 \\implies 3a = 24 \\implies a = 8$. Substituting $a=8$, we get $\\lim_{x \\to 3} \\frac{(x+11)(x-3)}{x-3} = 3+11 = 14$, which verifies the result.",
+      "explanation2": "Option A ($a=-8$) would not make the numerator zero at $x=3$, resulting in an infinite limit. Options C and D are incorrect as they do not satisfy the condition for resolving the $0/0$ indeterminate form to the value $14$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$8$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-12$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$12$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits",
+        "algebraic_limits",
+        "indeterminate_forms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_018",
+      "questionText": "$\\lim_{x \\to 0} \\left( \\frac{1 - \\cos x}{x} \\right) =$",
+      "explanation1": "The correct answer is A. Applying L'Hôpital's Rule to the $0/0$ form $\\frac{1 - \\cos x}{x}$, we differentiate to get $\\lim_{x \\to 0} \\frac{\\sin x}{1} = \\sin 0 = 0$. This is a fundamental limit used to prove the derivative of trigonometric functions.",
+      "explanation2": "Option B is incorrect as it confuses this limit with $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$. Options C and D are incorrect because the limit is finite and equal to zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\infty$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Does not exist",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits",
+        "l_hopitals_rule",
+        "trigonometric_limits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_019",
+      "questionText": "If $f(x)$ is continuous, find the values of $a$ and $b$.\n$f(x) = ax^2 + 2x + 1, x \\leq 2$\n$f(x) = 2x + b, x > 2$",
+      "explanation1": "The correct answer is B. For continuity at $x=2$, the left-hand limit ($4a + 5$) must equal the right-hand limit ($4 + b$). This gives the relation $4a + 1 = b$. Substituting the values from Option B ($a=0, b=1$), we get $4(0) + 1 = 1$, which is correct. No other option satisfies this equation.",
+      "explanation2": "Option A is incorrect as $4(2)+1 = 9 \\neq 4$. Option C is incorrect as $4(1)+1 = 5 \\neq 3$. Option D is incorrect as $4(-1)+1 = -3 \\neq 5$. Only Option B maintains the equality required for continuity.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a = 2, b = 4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$a = 0, b = 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$a = 1, b = 3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$a = -1, b = 5$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits",
+        "continuity",
+        "piecewise_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_020",
+      "questionText": "If $f(x) = x^2 + 1$, $g(x) = 5x + 1$, find $f(g(x))$",
+      "explanation1": "The correct answer is A. To find $f(g(x))$, we substitute $5x+1$ into $f(x) = x^2+1$. This yields $(5x+1)^2 + 1$. Expanding the square gives $25x^2 + 10x + 1$, and adding the constant $1$ results in $25x^2 + 10x + 2$.",
+      "explanation2": "Option B is the composition $g(f(x)) = 5(x^2+1)+1 = 5x^2+6$. Option C is the product $f(x)g(x)$. Option D is an incorrect algebraic form not following standard composition rules.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$25x^2 + 10x + 2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$5x^2 + 6$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$5x^3 + x^2 + 5x + 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(x^2 + 1)^2(5x + 1)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "polynomial_expansion",
+        "composite_functions",
+        "algebraic_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_021",
+      "questionText": "$\\lim_{\\theta \\to 0} \\left( \\frac{\\sin(6\\theta)}{\\theta} \\right) =$",
+      "explanation1": "The correct answer is B. Applying the standard trigonometric limit $\\lim_{\\theta \\to 0} \\frac{\\sin(k\\theta)}{\\theta} = k$, with $k = 6$, we immediately obtain $6$. This can be confirmed by L'Hôpital's Rule: $\\lim_{\\theta \\to 0} \\frac{6 \\cos 6\\theta}{1} = 6$.",
+      "explanation2": "Option A is incorrect as the ratio does not go to zero. Option C is the reciprocal. Option D is incorrect because the limit is well-defined and finite.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1/6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Does not exist",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "limits",
+        "trigonometric_limits",
+        "fundamental_limits"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 21
+  }
+}

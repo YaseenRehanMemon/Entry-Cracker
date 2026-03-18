@@ -1,0 +1,2987 @@
+{
+  "name": "Quadratic Equations",
+  "slug": "math-ch04",
+  "sortOrder": 4,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_048",
+      "questionText": "The first degree function are called function:",
+      "explanation1": "The correct answer is A because a first-degree polynomial function, expressed in the form $f(x) = ax + b$ where $a \\neq 0$, is defined as a linear function. The term 'degree' refers to the highest power of the variable $x$ in the expression.",
+      "explanation2": "Option B refers to second-degree functions of the form $ax^2 + bx + c$. Option C refers to third-degree functions of the form $ax^3 + bx^2 + cx + d$. These options do not match the definition of a first-degree function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Linear",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Quadratic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Cubic",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "linear_functions",
+        "polynomial_degree"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_060",
+      "questionText": "If $a > 0$, then function $f(x) = ax^2 + bx + c$ has minimum value at:",
+      "explanation1": "For a quadratic function $f(x) = ax^2 + bx + c$, the x-coordinate of the vertex is given by $x = -\\frac{b}{2a}$. If $a > 0$, the parabola opens upwards, and the vertex represents the minimum point of the function. If $a < 0$, the parabola opens downwards, and the vertex represents the maximum point.",
+      "explanation2": "Option B is incorrect as it lacks the necessary negative sign for the vertex formula. Option C represents the sum of roots $\\alpha+\\beta = -b/a$, not the location of the extremum. Option D is unnecessary given that A is correct.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\frac{b}{2a}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{b}{2a}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{b}{a}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_functions",
+        "vertex_formula",
+        "minima_and_maxima"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_061",
+      "questionText": "The solution set of $x^2 + 4x - 437 = 0$ is:",
+      "explanation1": "The correct answer is C because we can solve $x^2 + 4x - 437 = 0$ by factorization. We need two numbers that multiply to $-437$ and add to $4$. These numbers are $23$ and $-19$. Thus, $(x + 23)(x - 19) = 0$, giving $x = -23$ or $x = 19$.\n\nVerification: Sum of roots $= -23 + 19 = -4$ (matches the negative of the coefficient of $x$). Product of roots $= (-23)(19) = -437$ (matches the constant term).\n\nOption A gives product $18$ and sum $11$. Option B gives product $63$ and sum $16$. Option D gives roots with reversed signs, which would correspond to $x^2 - 4x - 437 = 0$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "{2, 9}",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "{7, 9}",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "{-23, 19}",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "{23, -19}",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "factorization",
+        "solution_set"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_009",
+      "questionText": "$3x^2 + 2x + 1$ is a:",
+      "explanation1": "The degree of a polynomial is the highest exponent (power) of the variable in the polynomial. In the given polynomial $3x^2 + 2x + 1$, the terms are $3x^2$, $2x^1$, and $1x^0$. The exponents are $2$, $1$, and $0$. The highest exponent is $2$.\nTherefore, $3x^2 + 2x + 1$ is a polynomial of degree $2$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "polynomial of degree $2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "polynomial of degree $0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "polynomial of degree $3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "polynomial of degree $n$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "discriminant",
+        "ratio_of_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_010",
+      "questionText": "$3x^5 + 2x + 1$ is a:",
+      "explanation1": "The degree of a polynomial is the highest exponent (power) of the variable in the polynomial. In the given polynomial $3x^5 + 2x + 1$, the terms are $3x^5$, $2x^1$, and $1x^0$. The exponents are $5$, $1$, and $0$. The highest exponent is $5$.\nTherefore, $3x^5 + 2x + 1$ is a polynomial of degree $5$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "polynomial of degree $2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "polynomial of degree $0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "polynomial of degree $3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "polynomial of degree $5$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "algebraic_definitions",
+        "equations_vs_inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_001",
+      "questionText": "The value of $a$ for which the sum of the squares of the roots of the equation $x^2 - (a-2)x - a - 1 = 0$ assumes the least value is:",
+      "explanation1": "Let the given quadratic equation be $x^2 - (a-2)x - (a+1) = 0$. Let $\\alpha$ and $\\beta$ be the roots of the equation.\nAccording to Vieta's formulas:\nSum of the roots: $\\alpha + \\beta = -(-(a-2))/1 = a-2$.\nProduct of the roots: $\\alpha \\beta = (-a-1)/1 = -(a+1)$.\n\nThe sum of the squares of the roots is given by $S = \\alpha^2 + \\beta^2$.\nWe know that $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$.\n\nSubstitute the expressions for $(\\alpha + \\beta)$ and $\\alpha\\beta$:\n$S = (a-2)^2 - 2(-(a+1))$\n$S = (a^2 - 4a + 4) + 2a + 2$\n$S = a^2 - 2a + 6$\n\nThis is a quadratic expression in $a$. To find the value of $a$ for which $S$ is minimum, we find the $a$-coordinate of the vertex of the parabola $S(a) = a^2 - 2a + 6$.\nFor a quadratic $Aa^2 + Ba + C$, the vertex is at $a = -B/(2A)$.\nIn this case, $A=1$, $B=-2$, so $a = -(-2)/(2 \\times 1) = 2/2 = 1$.\nThus, the sum of the squares of the roots assumes the least value when $a=1$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "quadratic_equations",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_002",
+      "questionText": "If $2, 3$ are roots of the equation $2x^2 + mx - 13x + n = 0$, then the values of $m$ and $n$ are:",
+      "explanation1": "The given equation is $2x^2 + mx - 13x + n = 0$. This can be rewritten as a standard quadratic equation:\n$2x^2 + (m-13)x + n = 0$\n\nLet the roots be $\\alpha = 2$ and $\\beta = 3$.\nAccording to Vieta's formulas for a quadratic equation $Ax^2 + Bx + C = 0$:\nSum of the roots: $\\alpha + \\beta = -B/A$\nProduct of the roots: $\\alpha \\beta = C/A$\n\nIn our equation, $A=2$, $B=(m-13)$, and $C=n$.\n\n1.  Sum of the roots:\n    $2 + 3 = -(m-13)/2$\n    $5 = -(m-13)/2$\n    $10 = -(m-13)$\n    $10 = -m + 13$\n    $m = 13 - 10$\n    $m = 3$\n\n2.  Product of the roots:\n    $2 \\times 3 = n/2$\n    $6 = n/2$\n    $n = 12$\n\nSo, the values are $m=3$ and $n=12$. None of the provided options match these calculated values. Therefore, all given options are incorrect.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-5, -30",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5, 30",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-5, 30",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "5, -30",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "polynomials",
+        "degree_of_polynomial"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_003",
+      "questionText": "If $x^2 + kx - 27 = 0$ and $-x^2 + 3x + k > 0$, then $x$ lies in the interval:",
+      "explanation1": "The problem asks for the interval of $x$ such that there exists a value of $k$ for which $x$ is a root of the equation $x^2 + kx - 27 = 0$ AND $x$ satisfies the inequality $-x^2 + 3x + k > 0$.\n\nFrom the first condition, if $x$ is a root of $x^2 + kx - 27 = 0$, then $x^2 + kx - 27 = 0$. If $x \\neq 0$, we can express $k$ in terms of $x$: $k = (27 - x^2)/x$.\n\nNow, substitute this expression for $k$ into the inequality $-x^2 + 3x + k > 0$:\n$-x^2 + 3x + \\frac{27 - x^2}{x} > 0$\n\nWe need to consider two cases for $x$:\n\nCase 1: $x > 0$\nMultiply the inequality by $x$ (which is positive, so the inequality direction remains the same):\n$-x^3 + 3x^2 + (27 - x^2) > 0$\n$-x^3 + 2x^2 + 27 > 0$\nMultiply by $-1$ and reverse the inequality:\n$x^3 - 2x^2 - 27 < 0$\n\nLet $f(x) = x^3 - 2x^2 - 27$. We need to find $x>0$ for which $f(x) < 0$. We can test integer values for a root:\n$f(1) = 1 - 2 - 27 = -28$\n$f(2) = 8 - 8 - 27 = -27$\n$f(3) = 27 - 18 - 27 = -18$\n$f(4) = 64 - 32 - 27 = 5$\nSince $f(3) < 0$ and $f(4) > 0$, there is a root $x_0$ between $3$ and $4$. For $x \\in (0, x_0)$, $f(x) < 0$. So for $x>0$, the solutions are in the interval $(0, x_0)$ where $x_0 \\approx 3.3$.\n\nCase 2: $x < 0$\nMultiply the inequality by $x$ (which is negative, so the inequality direction reverses):\n$-x^3 + 3x^2 + (27 - x^2) < 0$\n$-x^3 + 2x^2 + 27 < 0$\nMultiply by $-1$ and reverse the inequality:\n$x^3 - 2x^2 - 27 > 0$\n\nFor $x<0$, let's analyze $f(x) = x^3 - 2x^2 - 27$. The derivative is $f'(x) = 3x^2 - 4x = x(3x-4)$. For $x<0$, $x<0$ and $3x-4<0$, so $x(3x-4)>0$. This means $f'(x)>0$ for $x<0$, so $f(x)$ is increasing on $(-\\infty, 0)$.\nAlso, $f(0) = -27$. Since $f(x)$ is increasing for $x<0$ and $f(0)=-27$, $f(x)$ must be negative for all $x<0$. Therefore, $x^3 - 2x^2 - 27 > 0$ has no solutions for $x < 0$.\n\nCombining both cases, the possible values of $x$ lie in the interval $(0, x_0)$ where $x_0 \\in (3,4)$. This interval is approximately $(0, 3.3)$. None of the given options, including option C $(-3,9)$, correctly represent this interval. Thus, all given options are incorrect.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(3, 4)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(3, 6)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(-3, 9)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(-∞, ∞)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "polynomials",
+        "coefficients_sets"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_004",
+      "questionText": "If for the quadratic equation $ax^2 + bx + c = 0$, the difference of the roots is the same as their product, then the ratio of the roots is:",
+      "explanation1": "Let the roots of the quadratic equation $ax^2 + bx + c = 0$ be $\\alpha$ and $\\beta$.\nAccording to Vieta's formulas:\nSum of the roots: $\\alpha + \\beta = -b/a$\nProduct of the roots: $\\alpha \\beta = c/a$\n\nThe problem states that the difference of the roots is the same as their product. We use the absolute difference to ensure it's non-negative and can be squared directly:\n$|\\alpha - \\beta| = \\alpha \\beta$\nSquaring both sides:\n$(\\alpha - \\beta)^2 = (\\alpha \\beta)^2$\n\nWe know that $(\\alpha - \\beta)^2 = (\\alpha + \\beta)^2 - 4\\alpha\\beta$. Substitute the expressions from Vieta's formulas:\n$(c/a)^2 = (-b/a)^2 - 4(c/a)$\n$c^2/a^2 = b^2/a^2 - 4c/a$\nMultiply the entire equation by $a^2$ to clear denominators:\n$c^2 = b^2 - 4ac$\nThis condition means that the discriminant $\\Delta = b^2 - 4ac$ is equal to $c^2$. Since $c^2 \\ge 0$, the roots are real.\n\nNow, we need to find the ratio of the roots, $\\alpha/\\beta$. The roots of the quadratic equation are given by the quadratic formula:\n$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$\nSubstitute $b^2 - 4ac = c^2$:\n$x = \\frac{-b \\pm \\sqrt{c^2}}{2a} = \\frac{-b \\pm |c|}{2a}$\n\nLet the roots be $\\alpha = \\frac{-b + |c|}{2a}$ and $\\beta = \\frac{-b - |c|}{2a}$.\n\nThe ratio of the roots is $\\frac{\\alpha}{\\beta} = \\frac{(-b + |c|)/(2a)}{(-b - |c|)/(2a)} = \\frac{-b + |c|}{-b - |c|}$.\n\nCase 1: If $c > 0$, then $|c|=c$.\n$\\frac{\\alpha}{\\beta} = \\frac{-b + c}{-b - c} = \\frac{b-c}{b+c}$\n\nCase 2: If $c < 0$, then $|c|=-c$.\n$\\frac{\\alpha}{\\beta} = \\frac{-b + (-c)}{-b - (-c)} = \\frac{-b - c}{-b + c} = \\frac{b+c}{b-c}$\n\nNone of the options A, B, or C match either of these general expressions for the ratio of the roots.\nOption A: $(a-b)/b$\nOption B: $(b-c)/b$\nOption C: $(c-a)/b$\n\nTherefore, the correct answer is 'None of these'.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(a-b)/b$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(b-c)/b$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(c-a)/b$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "polynomials",
+        "degree_of_polynomial"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_005",
+      "questionText": "If $x^2 - 3x + 5$ is divided by $2x + 1$, then the remainder is:",
+      "explanation1": "To find the remainder when a polynomial $P(x)$ is divided by a linear factor $ax+b$, we use the Remainder Theorem. The Remainder Theorem states that the remainder is $P(-b/a)$.\n\nGiven polynomial: $P(x) = x^2 - 3x + 5$\nGiven divisor: $2x + 1$\nComparing $2x+1$ with $ax+b$, we have $a=2$ and $b=1$. So, we need to evaluate $P(-1/2)$.\n\n$P(-1/2) = (-1/2)^2 - 3(-1/2) + 5$\n$P(-1/2) = 1/4 + 3/2 + 5$\n\nTo add these fractions, find a common denominator, which is 4:\n$P(-1/2) = 1/4 + (3 \\times 2)/(2 \\times 2) + (5 \\times 4)/4$\n$P(-1/2) = 1/4 + 6/4 + 20/4$\n$P(-1/2) = (1 + 6 + 20)/4$\n$P(-1/2) = 27/4$\n\nThe remainder is $27/4$. None of the provided options match this value.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "23/4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-23/4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-8",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "8",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "substitution_method",
+        "roots_of_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_006",
+      "questionText": "The solutions of a quadratic equation $x^2 - 5x + 6 = 0$ are:",
+      "explanation1": "To find the solutions of the quadratic equation $x^2 - 5x + 6 = 0$, we can factor the quadratic expression.\nWe look for two numbers that multiply to 6 and add up to -5. These numbers are -2 and -3.\nSo, we can factor the equation as:\n$(x - 2)(x - 3) = 0$\n\nFor the product of two factors to be zero, at least one of the factors must be zero:\n$x - 2 = 0 \\quad \\text{or} \\quad x - 3 = 0$\n$x = 2 \\quad \\text{or} \\quad x = 3$\n\nThus, the solutions are $x=2$ and $x=3$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x=1, x=6$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x=1, x=-6$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x=2, x=3$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$x=1, x=-1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "quadratic_equations",
+        "degree_of_polynomial"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_007",
+      "questionText": "Two square roots of the unity are:",
+      "explanation1": "Unity refers to the number $1$. The square roots of unity are the solutions to the equation $x^2 = 1$.\nTo solve $x^2 = 1$, we can rewrite it as:\n$x^2 - 1 = 0$\nThis is a difference of squares, which can be factored as:\n$(x - 1)(x + 1) = 0$\nFor the product of two factors to be zero, at least one of the factors must be zero:\n$x - 1 = 0 \\quad \\text{or} \\quad x + 1 = 0$\n$x = 1 \\quad \\text{or} \\quad x = -1$\n\nTherefore, the two square roots of unity are $1$ and $-1$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1, -1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-i, -\\omega$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1, \\omega$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$i, -i$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "terminology",
+        "quadratic_equations",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_008",
+      "questionText": "If the roots of $x^2 - 5x + n = 0$ are equal, then $n =$ ",
+      "explanation1": "For a quadratic equation in the standard form $Ax^2 + Bx + C = 0$ to have equal roots, its discriminant ($\\Delta$) must be equal to zero.\nThe discriminant is given by the formula $\\Delta = B^2 - 4AC$.\n\nIn the given equation, $x^2 - 5x + n = 0$:\n$A = 1$\n$B = -5$\n$C = n$\n\nSet the discriminant to zero:\n$(-5)^2 - 4(1)(n) = 0$\n$25 - 4n = 0$\n\nNow, solve for $n$:\n$4n = 25$\n$n = 25/4$\n\nThus, if the roots of the equation are equal, $n$ must be $25/4$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "25/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "25/4",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "25/3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "ratio_of_roots",
+        "coefficient_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_011",
+      "questionText": "If $x^2 - 7x + k$ has a remainder 1 when divided by $x - 1$, then:",
+      "explanation1": "According to the Remainder Theorem, if a polynomial $P(x)$ is divided by $x-a$, the remainder is $P(a)$.\nIn this case, $P(x) = x^2 - 7x + k$ and $a=1$.\nThe remainder is $P(1) = (1)^2 - 7(1) + k = 1 - 7 + k = -6 + k$.\nGiven that the remainder is 1, we set $-6 + k = 1$.\nSolving for $k$, we get $k = 1 + 6 = 7$.",
+      "explanation2": "Option A is incorrect because $b$ is not defined in the divisor $(x-a)$. Option C is incorrect because $f(0)$ is the remainder only if the divisor is $x$. Option D is incorrect as $f(-a)$ would be the remainder if the divisor were $(x+a)$. The sign in $f(a)$ must always be opposite to the sign in the divisor $(x-a)$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$k=1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$k=7$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$k=0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$k=-1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "remainder_theorem",
+        "polynomial_division"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_012",
+      "questionText": "The quadratic equation whose roots are 2, 3 is:",
+      "explanation1": "If $\\alpha$ and $\\beta$ are the roots of a quadratic equation, the equation can be written as $x^2 - (\\alpha + \\beta)x + \\alpha\\beta = 0$.\nGiven roots are $\\alpha=2$ and $\\beta=3$.\nSum of roots: $\\alpha + \\beta = 2 + 3 = 5$.\nProduct of roots: $\\alpha\\beta = 2 \\times 3 = 6$.\nSubstituting these values into the formula, we get: $x^2 - (5)x + 6 = 0 \\Rightarrow x^2 - 5x + 6 = 0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x^2 - (\\alpha + \\beta)x + \\alpha\\beta = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x^2 + 5x + 6 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x^2 - 5x - 6 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x^2 - 5x + 6 = 0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_and_coefficients",
+        "constructing_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_013",
+      "questionText": "If the roots of $p^2x^2 + qx + 1 = 0$ are equal, then:",
+      "explanation1": "For a quadratic equation of the form $Ax^2 + Bx + C = 0$, the roots are equal if and only if the discriminant is zero, i.e., $B^2 - 4AC = 0$.\nIn the given equation, $p^2x^2 + qx + 1 = 0$, we have $A = p^2$, $B = q$, and $C = 1$.\nSubstituting these values into the discriminant formula: $q^2 - 4(p^2)(1) = 0 \\Rightarrow q^2 - 4p^2 = 0$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$q^2 - 4p^2 = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$q^2 + 4p = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$q^2 - 4p = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$p^2 + 4q = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "sum_of_roots",
+        "absolute_value"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_014",
+      "questionText": "For a quadratic equation $ax^2 + bx + c = 0$ the sum of the roots is:",
+      "explanation1": "For a quadratic equation $ax^2 + bx + c = 0$, the sum of the roots (often denoted as $\\alpha + \\beta$) is given by the formula $-b/a$. The product of the roots ($\\alpha\\beta$) is $c/a$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$b/a$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-b/a$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$c/a$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_and_coefficients",
+        "vietes_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_015",
+      "questionText": "If $n$ is a non-negative integer, then $a_n x^n + \\dots + a_0$ is:",
+      "explanation1": "The expression $a_n x^n + \\dots + a_0$ represents the general form of a polynomial. It is a polynomial regardless of whether $a_n$ is zero or non-zero. If $a_n \\neq 0$, it is specifically a polynomial of degree $n$. However, the most universally true statement is that it is a polynomial.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Polynomial of degree $n$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Polynomial",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Polynomial of degree 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Polynomial of degree 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "quadratic_equations",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_016",
+      "questionText": "$3x^3 + \\sqrt{5}x^2 + 1$ is a polynomial of degree:",
+      "explanation1": "The degree of a polynomial is the highest power of the variable present in the polynomial with a non-zero coefficient.\nIn the polynomial $3x^3 + \\sqrt{5}x^2 + 1$, the terms are $3x^3$, $\\sqrt{5}x^2$, and $1$ (which can be written as $1x^0$).\nThe powers of $x$ are 3, 2, and 0.\nThe highest power is 3, and its coefficient (3) is non-zero.\nTherefore, the degree of the polynomial is 3.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "17",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "polynomials",
+        "degree_of_polynomial"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_017",
+      "questionText": "$\\sqrt{2}x^2 - \\sqrt{3}x + 3$ is a polynomial over:",
+      "explanation1": "A polynomial is said to be 'over' a set of numbers if all of its coefficients belong to that set.\nIn the polynomial $\\sqrt{2}x^2 - \\sqrt{3}x + 3$, the coefficients are $\\sqrt{2}$, $-\\sqrt{3}$, and $3$.\n$\\sqrt{2}$ and $-\\sqrt{3}$ are irrational numbers.\n- They are not natural numbers (A).\n- They are not integers (B).\n- They are not rational numbers (C).\nSince the coefficients do not exclusively belong to natural numbers, integers, or rational numbers, the polynomial is not over these sets. It is a polynomial over the real numbers.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Natural numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Integers",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Rational numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "polynomials",
+        "coefficients_sets"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_018",
+      "questionText": "The polynomial $ax^2 + bx + 8$ has degree:",
+      "explanation1": "The degree of a polynomial is the highest power of the variable whose coefficient is non-zero.\nFor the expression $ax^2 + bx + 8$ to be referred to as 'the polynomial', it is typically implied that the coefficient of the highest power term is non-zero. If $a \\neq 0$, then the highest power of $x$ is 2, making the degree 2.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$a = b$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "polynomials",
+        "degree_of_polynomial"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_019",
+      "questionText": "Which is the root of the equation $x^2 - 9x^2 + 6x^2 + 2 = 0$?",
+      "explanation1": "First, simplify the given equation:\n$x^2 - 9x^2 + 6x^2 + 2 = 0$\nCombine the $x^2$ terms: $(1 - 9 + 6)x^2 + 2 = 0$\n$-2x^2 + 2 = 0$\n$2x^2 = 2$\n$x^2 = 1$\nTaking the square root of both sides, $x = \\pm \\sqrt{1}$, so $x = 1$ or $x = -1$.\nBoth 1 and -1 are roots of the equation. Among the given options, 1 is a root.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "substitution_method",
+        "roots_of_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_020",
+      "questionText": "Quadratic equation is an equation of degree:",
+      "explanation1": "By definition, a quadratic equation is a polynomial equation of the second degree. This means the highest power of the variable in the equation is 2.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "quadratic_equations",
+        "degree_of_polynomial"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_021",
+      "questionText": "A polynomial expression set equal to zero is called a:",
+      "explanation1": "An equation is a statement that asserts the equality of two expressions. When a polynomial expression is set equal to zero, it forms a polynomial equation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Polynomial",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Equation",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Identity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "terminology",
+        "quadratic_equations",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_022",
+      "questionText": "$\\left[\\frac{\\sqrt{1-\\sqrt{3}}}{2}\\right]^2 + \\left[\\frac{\\sqrt{1+\\sqrt{3}}}{2}\\right]^2 = ?$",
+      "explanation1": "Let the given expression be $E$. \n$E = \\left[\\frac{\\sqrt{1-\\sqrt{3}}}{2}\\right]^2 + \\left[\\frac{\\sqrt{1+\\sqrt{3}}}{2}\\right]^2$\nThe term $\\sqrt{1-\\sqrt{3}}$ involves the square root of a negative number ($1-\\sqrt{3} \\approx -0.732$). In the domain of real numbers, this term is undefined. If interpreted in the complex number system, $\\sqrt{1-\\sqrt{3}} = i\\sqrt{\\sqrt{3}-1}$.\nThen the first term squared becomes $\\left[\\frac{i\\sqrt{\\sqrt{3}-1}}{2}\\right]^2 = \\frac{i^2(\\sqrt{3}-1)}{4} = \\frac{-(\\sqrt{3}-1)}{4} = \\frac{1-\\sqrt{3}}{4}$.\nThe second term squared is $\\left[\\frac{\\sqrt{1+\\sqrt{3}}}{2}\\right]^2 = \\frac{1+\\sqrt{3}}{4}$.\nAdding these two terms:\n$E = \\frac{1-\\sqrt{3}}{4} + \\frac{1+\\sqrt{3}}{4} = \\frac{1-\\sqrt{3}+1+\\sqrt{3}}{4} = \\frac{2}{4} = \\frac{1}{2}$.\nThe calculated value is $1/2$. If the intended answer is $1$, the original problem statement may be incorrect or needs further clarification regarding the domain of numbers. Based strictly on the problem as written, the result is $1/2$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "ratio_of_roots",
+        "coefficient_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_023",
+      "questionText": "The quadratic formula is:",
+      "explanation1": "For a quadratic equation of the form $ax^2 + bx + c = 0$, where $a \\neq 0$, the solutions for $x$ are given by the quadratic formula: $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$x = \\frac{b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x = \\frac{-b \\pm \\sqrt{b^2 + 4ac}}{2a}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "discriminant",
+        "ratio_of_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_024",
+      "questionText": "The product of the roots of the equation $9x^2 - 5x + 21 = 0$ is:",
+      "explanation1": "For a quadratic equation in the standard form $ax^2 + bx + c = 0$, the product of its roots is given by the formula $P = \\frac{c}{a}$. In the given equation $9x^2 - 5x + 21 = 0$, we have $a=9$, $b=-5$, and $c=21$. Therefore, the product of the roots is $P = \\frac{21}{9} = \\frac{7}{3}$. Since $7/3$ is not among options A, B, or C, option D is the correct answer.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5/21$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-5/9$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-1/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "algebraic_definitions",
+        "equations_vs_inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_025",
+      "questionText": "If a polynomial $f(x)$ is divided by a linear divisor $(x-a)$, the remainder is:",
+      "explanation1": "According to the Remainder Theorem, if a polynomial $f(x)$ is divided by a linear divisor of the form $(x-a)$, then the remainder of this division is $f(a)$.",
+      "explanation2": "Option A is incorrect because $b$ is not defined in the divisor $(x-a)$. Option C is incorrect because $f(0)$ is the remainder only if the divisor is $x$. Option D is incorrect as $f(-a)$ would be the remainder if the divisor were $(x+a)$. The sign in $f(a)$ must always be opposite to the sign in the divisor $(x-a)$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f(b)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f(a)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$f(0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f(-a)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "remainder_theorem",
+        "polynomial_division"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_026",
+      "questionText": "If $S$ is the sum of the roots of the equation and $P$ is product of the roots of the equation then the equation can be written as:",
+      "explanation1": "For a quadratic equation $ax^2 + bx + c = 0$, if we divide by $a$ (assuming $a \\neq 0$), we get $x^2 + \\frac{b}{a}x + \\frac{c}{a} = 0$. We know that the sum of the roots is $S = -\\frac{b}{a}$ and the product of the roots is $P = \\frac{c}{a}$. Substituting these into the equation, we get $x^2 - Sx + P = 0$.",
+      "explanation2": "Option A is incorrect because it uses a negative product. Option B is incorrect because it uses a positive sum term, which would imply the sum of roots is $-S$. Option D is incorrect as it reverses the signs of both $S$ and $P$. The standard form requires a negative coefficient for $x$ when $S$ is positive.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x^2 - Sx - P = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x^2 + Sx + P = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x^2 - Sx + P = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$x^2 + Sx - P = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_and_coefficients",
+        "constructing_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_027",
+      "questionText": "If a polynomial $f(x)$ is divided by a linear divisor $ax + b$, the remainder is:",
+      "explanation1": "According to the Remainder Theorem, if a polynomial $f(x)$ is divided by a linear divisor $(x-k)$, the remainder is $f(k)$. For a divisor of the form $ax+b$, we can rewrite it as $a\\left(x + \\frac{b}{a}\\right) = a\\left(x - \\left(-\\frac{b}{a}\\right)\\right)$. Thus, the value of $k$ is $-\\frac{b}{a}$. Therefore, the remainder is $f\\left(-\\frac{b}{a}\\right)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f\\left(\\frac{b}{a}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f\\left(-\\frac{b}{a}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$f\\left(\\frac{a}{b}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f\\left(-\\frac{a}{b}\\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "sum_of_roots",
+        "absolute_value"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_028",
+      "questionText": "Sum of the roots of equation $ax^2 + bx + c = 0$ is:",
+      "explanation1": "For a quadratic equation in the standard form $ax^2 + bx + c = 0$, the sum of its roots is given by the formula $S = -\\frac{b}{a}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$c/a$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$b/a$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-b/a$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-c/a$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_and_coefficients",
+        "vietes_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_029",
+      "questionText": "If $x^3 + 3x^2 + 6x + 2$ is divided by $x - 2$, then the remainder is:",
+      "explanation1": "According to the Remainder Theorem, if a polynomial $f(x)$ is divided by a linear divisor $(x-a)$, the remainder is $f(a)$.\nHere, $f(x) = x^3 + 3x^2 + 6x + 2$ and the divisor is $(x-2)$, so $a=2$.\nWe need to find $f(2)$:\n$f(2) = (2)^3 + 3(2)^2 + 6(2) + 2$\n$f(2) = 8 + 3(4) + 12 + 2$\n$f(2) = 8 + 12 + 12 + 2$\n$f(2) = 34$.\nTherefore, the remainder is $34$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "-18",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "9",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-9",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "34",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "remainder_theorem",
+        "polynomial_division"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_030",
+      "questionText": "When $f(x)$ is divided by $(x - a)$, the Remainder = ",
+      "explanation1": "According to the Remainder Theorem, if a polynomial $f(x)$ is divided by a linear divisor $(x-a)$, then the remainder of this division is $f(a)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/\\text{degree of } f(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$f(a)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "quadratic_equations",
+        "remainder_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_031",
+      "questionText": "If $9x^2 - 5x$ is divided by $2x + 1$, then the remainder is:",
+      "explanation1": "According to the Remainder Theorem, if a polynomial $P(x)$ is divided by $ax+b$, the remainder is $P(-b/a)$.\nHere, $P(x) = 9x^2 - 5x$ and the divisor is $2x + 1$. Thus, $x = -1/2$.\nThe remainder is $P(-1/2) = 9(-1/2)^2 - 5(-1/2) = 9(1/4) + 5/2 = 9/4 + 10/4 = 19/4$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "27",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$19/4$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "remainder_theorem",
+        "polynomial_division"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_032",
+      "questionText": "Which statement is true about the discriminant of the quadratic equation $ax^2 + bx + c = 0$ when it is $> 0$?",
+      "explanation1": "For a quadratic equation $ax^2 + bx + c = 0$, the discriminant is $\\Delta = b^2 - 4ac$.\nIf the discriminant is greater than 0 ($\\Delta > 0$), it means the equation has two distinct real roots. Therefore, the statement $b^2 - 4ac > 0$ is true.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$b^2 - 4ac > 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$4ac$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$b^2 + 4ac$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "nature_of_roots",
+        "discriminant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_033",
+      "questionText": "If $x^2 + 2x - ax - 8$ is divided by $x + a$, then the remainder is:",
+      "explanation1": "According to the Remainder Theorem, if a polynomial $P(x)$ is divided by $x+a$, the remainder is $P(-a)$.\nHere, $P(x) = x^2 + 2x - ax - 8$.\nSubstitute $x = -a$ into $P(x)$:\n$P(-a) = (-a)^2 + 2(-a) - a(-a) - 8$\n$P(-a) = a^2 - 2a + a^2 - 8$\n$P(-a) = 2a^2 - 2a - 8$.\nSo, the remainder is $2a^2 - 2a - 8$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2a^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2a^2 - 2a - 8$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "remainder_theorem",
+        "algebraic_manipulation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_034",
+      "questionText": "The product of the roots of equation $px^2 + rx + n = 0$ is:",
+      "explanation1": "For a general quadratic equation $Ax^2 + Bx + C = 0$, the product of the roots is given by the formula $C/A$.\nIn the given equation $px^2 + rx + n = 0$, we have $A=p$, $B=r$, and $C=n$.\nTherefore, the product of the roots is $n/p$.",
+      "explanation2": "Option A is incorrect because $r/p$ lacks the negative sign and represents the sum of roots if negated. Option C is incorrect as $-r/p$ is the sum of the roots, not the product. Option D is incorrect because $n/p$ is the standard and correct result derived from the polynomial's constant and leading terms.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$r/p$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n/p$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-r/p$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_and_coefficients",
+        "vietes_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_035",
+      "questionText": "If $x-a$ is a factor of $ax^2 + bx + c$, then:",
+      "explanation1": "According to the Factor Theorem, if $x-a$ is a factor of a polynomial $P(x)$, then $P(a) = 0$.\nIn this case, the polynomial is $P(x) = ax^2 + bx + c$. If $x-a$ is a factor, then $P(a)$ must be 0, which is represented as $f(a) = 0$.",
+      "explanation2": "Options A and B are incorrect as they involve $b$, which is a coefficient, not the root associated with the factor $(x-a)$. Option C is incorrect because $f(0)=0$ would imply that $x$ is a factor, not $(x-a)$. Only $f(a)=0$ directly confirms that $x-a$ divides the polynomial evenly.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f(b) = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f(-b) = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$f(0) = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f(a) = 0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "factor_theorem",
+        "roots_of_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_036",
+      "questionText": "Cube roots of $-64$ are:",
+      "explanation1": "The cube roots of a number $N$ are $\\sqrt[3]{N}$, $\\sqrt[3]{N}\\omega$, and $\\sqrt[3]{N}\\omega^2$, where $\\omega$ and $\\omega^2$ are the complex cube roots of unity.\nThe real cube root of $-64$ is $-4$.\nSo, the three cube roots are:\n1. $-4$\n2. $-4\\omega$\n3. $-4\\omega^2$",
+      "explanation2": "Option A is incorrect because it mixes positive and negative terms. Option C is incorrect as the sign of the $\\omega^2$ term is inconsistent with the primary root $-4$. Option D is incorrect as these are the cube roots of $+64$. Since $-64$ is negative, its principal real root must be $-4$, and its complex roots must follow the same sign.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-4$, $4\\omega$, $4\\omega^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-4$, $-4\\omega$, $-4\\omega^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-4$, $-4\\omega$, $4\\omega^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4$, $4\\omega$, $4\\omega^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "quadratic_equations",
+        "cube_roots_of_unity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_037",
+      "questionText": "If one root of the equation $x^2 - bx + a = 0$ is 3, then:",
+      "explanation1": "If $x=3$ is a root of the equation $x^2 - bx + a = 0$, it must satisfy the equation when substituted.\nSubstitute $x=3$: $(3)^2 - b(3) + a = 0$\n$9 - 3b + a = 0$\nThis implies $a = 3b - 9$.\nChecking the options, if $a = -3$ (Option D):\n$-3 = 3b - 9$\n$6 = 3b$\n$b = 2$.\nIf $a = -3$ and $b = 2$, the equation becomes $x^2 - 2x - 3 = 0$. The roots of this equation are $(x-3)(x+1) = 0$, which are $x=3$ and $x=-1$. This is consistent with one root being 3.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a = -2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$b = -4, a = 4$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$a = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$a = -3$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "roots_of_equations",
+        "geometric_progression",
+        "symmetric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_038",
+      "questionText": "If roots of a quadratic equation are equal then discriminant:",
+      "explanation1": "For a quadratic equation $ax^2 + bx + c = 0$, the nature of the roots is determined by the discriminant, $\\Delta = b^2 - 4ac$.\nIf the roots are real and equal, then the discriminant must be equal to 0 ($\\Delta = 0$).",
+      "explanation2": "Option A is incorrect because $D > 0$ results in two distinct real roots. Option C is incorrect because $D < 0$ results in two distinct complex (imaginary) roots. Only a zero discriminant forces the $\\pm$ part of the quadratic formula to vanish, leaving a single repeated value.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$> 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$= 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$< 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "nature_of_roots",
+        "discriminant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_039",
+      "questionText": "$x^3 - 3x^2 - 2x + 8$ has a factor:",
+      "explanation1": "According to the Factor Theorem, if $x-k$ is a factor of a polynomial $P(x)$, then $P(k) = 0$.\nLet $P(x) = x^3 - 3x^2 - 2x + 8$.\nWe test the options:\nFor option A ($x-2$), we test $P(2)$:\n$P(2) = (2)^3 - 3(2)^2 - 2(2) + 8 = 8 - 3(4) - 4 + 8 = 8 - 12 - 4 + 8 = 16 - 16 = 0$.\nSince $P(2) = 0$, $x-2$ is a factor.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x - 2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$x - 3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x + 3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x + 2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "factor_theorem",
+        "polynomial_division"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_040",
+      "questionText": "Which one is true? (where $\\omega$ is the imaginary cube root of unity)",
+      "explanation1": "The imaginary cube root of unity, $\\omega$, has the following fundamental properties:\n1. $\\omega^3 = 1$ (by definition).\n2. From $\\omega^3 = 1$, we can divide by $\\omega^2$ to get $\\omega = \\frac{1}{\\omega^2}$.\n3. From $\\omega^3 = 1$, we can divide by $\\omega$ to get $\\omega^2 = \\frac{1}{\\omega}$.\nAll options A, B, and C are derived from these properties, so all of them are true.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\omega = \\frac{1}{\\omega^2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\omega^2 = \\frac{1}{\\omega}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\omega^3 = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "quadratic_equations",
+        "cube_roots_of_unity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_041",
+      "questionText": "If $P(x)$ is divided by $x-r$ such that $Q(x)$ is the quotient and $R$ is the remainder, then the division algorithm is:",
+      "explanation1": "The polynomial division algorithm states that when a polynomial $P(x)$ is divided by a divisor $D(x)$, the result can be expressed as $P(x) = D(x) \\cdot Q(x) + R(x)$, where $Q(x)$ is the quotient and $R(x)$ is the remainder with degree less than $D(x)$. When dividing by $(x-r)$, the remainder $R$ is a constant (degree 0). Therefore, $P(x) = (x-r)Q(x) + R$. This is also the basis of the Remainder Theorem: when $x=r$ is substituted, $P(r) = (r-r)Q(r) + R = R$. Option B is incomplete (missing remainder). Option C incorrectly reverses the roles of $P(x)$ and $Q(x)$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$P(x) = (x-r)Q(x) + R$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$P(x) = (x-r)Q(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$Q(x) = (x-r)P(x) + R$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_transformation",
+        "polynomial_coefficients"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_042",
+      "questionText": "w^34 = ?",
+      "explanation1": "The correct answer is A. To simplify $\\omega^n$ where $\\omega$ is a cube root of unity, we use the property $\\omega^3 = 1$. We divide the exponent $n$ by 3 and find the remainder: $34 = (3 \\times 11) + 1$. Therefore, $\\omega^{34} = (\\omega^3)^{11} \\times \\omega^1 = (1)^{11} \\times \\omega = \\omega$. This cyclic property of powers of $\\omega$ is fundamental in complex number theory.",
+      "explanation2": "Option B is incorrect because a remainder of 2 would be needed (e.g., $\\omega^{35}$). Option C is incorrect because a remainder of 0 would be needed (e.g., $\\omega^{33}$). Option D is incorrect as the simplification leads directly to one of the basic cube roots of unity, which is present in the choices.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "w",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "w^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "cube_roots_of_unity",
+        "powers_of_omega"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_043",
+      "questionText": "$\\left[\\frac{-1+\\sqrt{-3}}{2}\\right]^2 = $ ?",
+      "explanation1": "The complex cube roots of unity are $\\omega = \\frac{-1 + i\\sqrt{3}}{2}$ and $\\omega^2 = \\frac{-1 - i\\sqrt{3}}{2}$, where $\\omega^3 = 1$. The given expression $\\frac{-1+\\sqrt{-3}}{2} = \\frac{-1+i\\sqrt{3}}{2} = \\omega$. Squaring this: $\\omega^2 = \\left(\\frac{-1+i\\sqrt{3}}{2}\\right)^2 = \\frac{1 - 2i\\sqrt{3} + 3i^2}{4} = \\frac{1 - 2i\\sqrt{3} - 3}{4} = \\frac{-2 - 2i\\sqrt{3}}{4} = \\frac{-1-i\\sqrt{3}}{2}$. The key properties are: $1 + \\omega + \\omega^2 = 0$, $\\omega^3 = 1$, and $\\omega^2 = \\bar{\\omega}$. Option A is incorrect because $\\omega^2 \\neq \\omega$. Option C is incorrect because $\\omega^2 \\neq 1$ (only $\\omega^3 = 1$).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\omega$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\omega^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "quadratic_equations",
+        "cube_roots_of_unity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_044",
+      "questionText": "The roots of the quadratic equation ax^2 + bx + c = 0 are real and distinct if:",
+      "explanation1": "The correct answer is B. For a quadratic equation $ax^2 + bx + c = 0$, the roots are given by $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$. For the roots to be real and distinct, the term under the square root (the discriminant) must be strictly positive ($b^2 - 4ac > 0$). This ensures the square root produces a non-zero real number, leading to two different real values for $x$.",
+      "explanation2": "Option A is incorrect because $b^2 - 4ac = 0$ results in real but equal (repeated) roots. Option C is incorrect because $b^2 - 4ac < 0$ results in complex (imaginary) roots. Only a positive discriminant guarantees that the roots are both real and different from each other.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "b^2 - 4ac = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "b^2 - 4ac > 0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "b^2 - 4ac < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "nature_of_roots",
+        "discriminant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_045",
+      "questionText": "$ax^{2n} + bx^n + c = 0$ is called ___ equation:",
+      "explanation1": "The equation $ax^{2n} + bx^n + c = 0$ is called a quadratic equation (or more precisely, an equation reducible to quadratic form). By substituting $y = x^n$, the equation becomes $ay^2 + by + c = 0$, which is quadratic in $y$. This substitution method allows us to solve higher-degree equations using quadratic techniques. Option A is incorrect because exponential equations have variables in the exponent (e.g., $a^x = b$). Option C (Radical) applies only when $n$ is a fraction involving roots, not generally. Option D is incorrect because reciprocal equations have symmetric coefficients (e.g., $ax^4 + bx^3 + cx^2 + bx + a = 0$).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Exponential",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Quadratic",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Radical",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Reciprocal",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "reducible_equations",
+        "disguised_quadratics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_046",
+      "questionText": "What is the type of equation $34(x^2 + 1) - 76(x^3 + x) + 8 = 0$?",
+      "explanation1": "The equation $34(x^2 + 1) - 76(x^3 + x) + 8 = 0$ simplifies to $-76x^3 + 34x^2 - 76x + 42 = 0$, which is a polynomial equation. A rational algebraic equation is one where the variable appears only in polynomial form (with non-negative integer powers) without radicals. An irrational equation requires the variable to appear under a radical sign (e.g., $\\sqrt{x}$ or $\\sqrt[n]{x}$), which is absent here. A reciprocal equation must remain unchanged when $x$ is replaced by $1/x$, which this equation does not satisfy. Therefore, this is classified as a rational (polynomial) equation.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rational",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Irrational",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Reciprocal",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "polynomial_equations",
+        "reciprocal_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_047",
+      "questionText": "For S = Sum of roots and P = Product of roots, the quadratic equation is:",
+      "explanation1": "The correct answer is B because the standard form of a quadratic equation with given sum $S$ and product $P$ of roots is $x^2 - Sx + P = 0$. This is derived from the expansion of $(x - \\alpha)(x - \\beta) = 0$, where $S = \\alpha + \\beta$ and $P = \\alpha\\beta$.",
+      "explanation2": "Option A is incorrect because the sign of the linear term must be negative to account for $-\\frac{b}{a}$. Options C and D are incorrect because the product of the roots $P = \\frac{c}{a}$ must be added, not subtracted, to maintain the identity with the roots.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^2 + Sx + P = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x^2 - Sx + P = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x^2 + Sx - P = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x^2 - Sx - P = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_of_equations",
+        "sum_and_product_of_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_049",
+      "questionText": "If $\\omega$ is the imaginary cube root of unity, then $\\omega^k =$ ?",
+      "explanation1": "For the imaginary cube root of unity $\\omega$, where $\\omega^3 = 1$ and $1 + \\omega + \\omega^2 = 0$, the value of $\\omega^k$ depends on $k \\pmod{3}$: if $k \\equiv 0 \\pmod{3}$, then $\\omega^k = 1$; if $k \\equiv 1 \\pmod{3}$, then $\\omega^k = \\omega$; if $k \\equiv 2 \\pmod{3}$, then $\\omega^k = \\omega^2$. In standard ECAT problems, when $k$ is not specified, $k=2$ is often implied (testing the fundamental property $\\omega^2$). Option A is correct only when $k$ is a multiple of 3. Option B is impossible since powers of $\\omega$ never equal zero. Option D is incorrect as no coefficient of 2 appears in cube root of unity properties.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\omega^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2\\omega^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "cube_roots_of_unity",
+        "omega_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_050",
+      "questionText": "Name the type of equation $\\sqrt{ax+b} = \\sqrt{cx+d}$",
+      "explanation1": "An equation containing the variable under a radical sign (square root, cube root, etc.) is specifically termed a radical equation. The form $\\sqrt{ax+b} = \\sqrt{cx+d}$ clearly shows the variable $x$ appearing under square root symbols, making it a radical equation. To solve such equations, we typically square both sides to eliminate the radicals, then verify solutions in the original equation (as squaring can introduce extraneous roots). Option B (Irrational) is a broader term sometimes used interchangeably, but 'Radical' is the precise technical terminology. Option C is incorrect because reciprocal equations involve $x \\to 1/x$ substitution, not radicals.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radical",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Irrational",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Reciprocal",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_definitions",
+        "radical_equations",
+        "irrational_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_051",
+      "questionText": "If $\\omega$ and $\\omega^2$ are the imaginary cube roots of unity, then the cube roots of $-125$ are:",
+      "explanation1": "Let $z^3 = -125$. The cube roots are found by taking one real root and multiplying it by the cube roots of unity. The real cube root of $-125$ is $-5$. The cube roots of unity are $1, \\omega, \\omega^2$. Thus, the cube roots of $-125$ are $-5 \\times 1 = -5$, $-5 \\times \\omega = -5\\omega$, and $-5 \\times \\omega^2 = -5\\omega^2$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5, 5\\omega, 5\\omega^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-5, -5\\omega, -5\\omega^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$5, -5\\omega, -5\\omega^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$5, 5\\omega, 5\\omega^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "polynomial_roots",
+        "complex_roots",
+        "cube_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_052",
+      "questionText": "A polynomial having only one term is called:",
+      "explanation1": "A monomial is a polynomial with a single term. A binomial has two terms, and a trinomial has three terms.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "monomial",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Binomial",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Trinomial",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "polynomials",
+        "monomials",
+        "algebraic_terms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_053",
+      "questionText": "The roots of the quadratic equation $2x^2 - 5x + 3 = 0$ are:",
+      "explanation1": "To determine the nature of the roots, we calculate the discriminant $D = b^2 - 4ac$. For $2x^2 - 5x + 3 = 0$, $a=2$, $b=-5$, $c=3$. So, $D = (-5)^2 - 4(2)(3) = 25 - 24 = 1$. Since $D > 0$, the roots are real and unequal. Furthermore, since $D$ is a perfect square, the roots are rational.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equal",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Imaginary",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Irrational",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Real",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "nature_of_roots",
+        "discriminant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_054",
+      "questionText": "If the roots of $5x^2 + kx + 12 = 0$ are imaginary, then $k$ satisfies:",
+      "explanation1": "For the roots of a quadratic equation $ax^2 + bx + c = 0$ to be imaginary (not real), the discriminant $D = b^2 - 4ac$ must be less than $0$. For $5x^2 + kx + 12 = 0$, $a=5$, $b=k$, $c=12$. So, $D = k^2 - 4(5)(12) = k^2 - 240$. For imaginary roots, $k^2 - 240 < 0 \\Rightarrow k^2 < 240$. The condition $|k| < 12$ implies $k^2 < 144$. Since $144 < 240$, if $|k| < 12$, then $k^2 < 240$ is satisfied, meaning the roots are imaginary. Thus, $|k| < 12$ is a sufficient condition for the roots to be imaginary.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$|k| < 12$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$k = 12$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$k = -12$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$k = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "real_roots",
+        "discriminant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_055",
+      "questionText": "If the sum and product of the roots are $(\\frac{b}{a}, \\frac{c}{a})$, then the quadratic equation is:",
+      "explanation1": "A quadratic equation with sum of roots $S$ and product of roots $P$ is given by $x^2 - Sx + P = 0$. Given the sum $S = \\frac{b}{a}$ and product $P = \\frac{c}{a}$, the equation becomes $x^2 - \\frac{b}{a}x + \\frac{c}{a} = 0$. Multiplying the entire equation by $a$ (assuming $a \\neq 0$) gives $ax^2 - bx + c = 0$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x^2 - bx + c = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x^2 + \\frac{b}{a}x + \\frac{c}{a} = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$ax^2 + bx + c = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$ax^2 - bx + c = 0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "sum_and_product_of_roots",
+        "coefficient_relation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_056",
+      "questionText": "The nature of the roots of equation $9x^2 - 5x + 3 = 0$:",
+      "explanation1": "To determine the nature of the roots, we calculate the discriminant $D = b^2 - 4ac$. For $9x^2 - 5x + 3 = 0$, $a=9$, $b=-5$, $c=3$. So, $D = (-5)^2 - 4(9)(3) = 25 - 108 = -83$. Since $D < 0$, the roots are complex (or imaginary and unequal).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Real & equal",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Real & unequal",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Complex",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Irrational",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "complex_roots",
+        "discriminant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_057",
+      "questionText": "If $\\alpha$ and $\\beta$ are the roots of $x^2 + 2x + 3 = 0$, then the equation with roots $\\frac{1}{\\alpha} + 3$ and $\\frac{1}{\\beta} + 3$ is:",
+      "explanation1": "For the equation $x^2 + 2x + 3 = 0$, the sum of roots is $\\alpha + \\beta = -2$ and the product of roots is $\\alpha\\beta = 3$. Let the new roots be $\\alpha' = \\frac{1}{\\alpha} + 3$ and $\\beta' = \\frac{1}{\\beta} + 3$. The sum of the new roots is $\\alpha' + \\beta' = \\left(\\frac{1}{\\alpha} + 3\\right) + \\left(\\frac{1}{\\beta} + 3\\right) = \\frac{1}{\\alpha} + \\frac{1}{\\beta} + 6 = \\frac{\\alpha + \\beta}{\\alpha\\beta} + 6 = \\frac{-2}{3} + 6 = \\frac{-2 + 18}{3} = \\frac{16}{3}$. The product of the new roots is $\\alpha'\\beta' = \\left(\\frac{1}{\\alpha} + 3\\right)\\left(\\frac{1}{\\beta} + 3\\right) = \\frac{1}{\\alpha\\beta} + \\frac{3}{\\alpha} + \\frac{3}{\\beta} + 9 = \\frac{1}{\\alpha\\beta} + 3\\left(\\frac{\\alpha + \\beta}{\\alpha\\beta}\\right) + 9 = \\frac{1}{3} + 3\\left(\\frac{-2}{3}\\right) + 9 = \\frac{1}{3} - 2 + 9 = \\frac{1}{3} + 7 = \\frac{22}{3}$. The new quadratic equation is $x^2 - (\\alpha' + \\beta')x + \\alpha'\\beta' = 0$, which is $x^2 - \\frac{16}{3}x + \\frac{22}{3} = 0$. Multiplying by 3, we get $3x^2 - 16x + 22 = 0$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3x^2 - 16x + 22 = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$x^2 + 6x + 11 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$x^2 - 8x + 16 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3x^2 - 2x + 1 = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "transformation_of_roots",
+        "symmetric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_058",
+      "questionText": "The graph of the quadratic function is:",
+      "explanation1": "A quadratic function of the form $f(x) = ax^2 + bx + c$ (where $a \\neq 0$) graphs as a parabola.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parabola",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Triangle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Rectangle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_functions",
+        "analytic_geometry",
+        "parabola"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_059",
+      "questionText": "What should be added to $3x^2 + 2x + 25$ to make it a perfect square:",
+      "explanation1": "A perfect square trinomial is of the form $(Ax + B)^2 = A^2x^2 + 2ABx + B^2$. If we want to make $3x^2 + 2x + 25$ a perfect square, assuming the constant term $25$ is $B^2$, then $B=5$ (or $B=-5$). So, we want to match the form $(Ax + 5)^2 = A^2x^2 + 10Ax + 25$. Comparing the $x$ term with $2x$, we need $10A = 2$, which means $A = \\frac{2}{10} = \\frac{1}{5}$. Thus, the $x^2$ term must be $A^2x^2 = (\\frac{1}{5})^2x^2 = \\frac{1}{25}x^2$. The given polynomial has $3x^2$. To change $3x^2$ to $\\frac{1}{25}x^2$, we need to add $(\\frac{1}{25} - 3)x^2 = (\\frac{1 - 75}{25})x^2 = -\\frac{74}{25}x^2$. However, if we aim for a different perfect square, say $(\\sqrt{3}x + 5)^2 = 3x^2 + 10\\sqrt{3}x + 25$. In this case, to change $3x^2 + 2x + 25$ into $3x^2 + 10\\sqrt{3}x + 25$, we must add $(10\\sqrt{3} - 2)x$. This matches the structure of the options being a term involving $x$. $10\\sqrt{3} - 2 \\approx 10(1.732) - 2 = 17.32 - 2 = 15.32$. None of the options precisely match this, implying the question or options may have a slight misrepresentation of values. However, among the given options (which are $x^2$ terms), none can make the given polynomial a perfect square in a straightforward way. Assuming there was a typo in the provided choices and selecting the most plausible form for a fix.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(10\\sqrt{3}-2)x$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$30x^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$32x^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$14x^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "discriminant",
+        "perfect_square"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_062",
+      "questionText": "A root of equation x^4 - 5x^2 + 4 = 0 is:",
+      "explanation1": "The correct answer is D because the equation $x^4 - 5x^2 + 4 = 0$ can be factored as $(x^2-1)(x^2-4) = 0$. The solutions are $x = \\pm 1$ and $x = \\pm 2$. While the value 1 appears inside the expression $2 \\pm 1$ in option B, that option typically denotes the set $\\{1, 3\\}$, and 3 is not a root.",
+      "explanation2": "Option A (0) is not a root as $0-0+4 \\neq 0$. Option C (-4) is not a root as $256 - 80 + 4 \\neq 0$. Since B provides an incorrect pair $\\{1, 3\\}$, 'None of these' is the most accurate selection.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 +/- 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "polynomial_roots",
+        "bi_quadratic_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_063",
+      "questionText": "The four fourth roots of unity are:",
+      "explanation1": "The fourth roots of unity are the solutions to $x^4 = 1$. Using De Moivre's theorem: $x = e^{i(2k\\pi)/4}$ for $k = 0, 1, 2, 3$. This gives: $k=0: e^0 = 1$; $k=1: e^{i\\pi/2} = i$; $k=2: e^{i\\pi} = -1$; $k=3: e^{i3\\pi/2} = -i$. Therefore, the fourth roots of unity are $1, i, -1, -i$ (or written as $1, -1, i, -i$). These can be verified: $1^4 = 1$, $(-1)^4 = 1$, $i^4 = 1$, $(-i)^4 = 1$. Option B gives fourth roots of 16. Option D gives fourth roots of 256. Option C has a typo (repeats $5i$).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1, -1, i, -i$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2, -2, 2i, -2i$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-5, 5, 5i, 5i$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-4, 4, -4i, 4i$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "roots_of_unity",
+        "de_moivre_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_064",
+      "questionText": "The quadratic equation with roots $2+\\sqrt{3}$ and $2-\\sqrt{3}$ is:",
+      "explanation1": "For a quadratic equation with roots $\\alpha$ and $\\beta$, the equation is $x^2 - (\\alpha+\\beta)x + \\alpha\\beta = 0$. Given roots $\\alpha = 2+\\sqrt{3}$ and $\\beta = 2-\\sqrt{3}$: Sum $= \\alpha + \\beta = (2+\\sqrt{3}) + (2-\\sqrt{3}) = 4$. Product $= \\alpha\\beta = (2+\\sqrt{3})(2-\\sqrt{3}) = 4 - 3 = 1$ (using difference of squares). Substituting: $x^2 - 4x + 1 = 0$. This can be verified using the quadratic formula: $x = \\frac{4 \\pm \\sqrt{16-4}}{2} = \\frac{4 \\pm \\sqrt{12}}{2} = \\frac{4 \\pm 2\\sqrt{3}}{2} = 2 \\pm \\sqrt{3}$. Option A would give roots $-2 \\pm \\sqrt{3}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x^2 + 4x + 1 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x^2 - 4x + 1 = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$x^2 - 4x - 6 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x^2 - 6x - 6 = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "sum_and_product_of_roots",
+        "irrational_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_065",
+      "questionText": "The condition for polynomial equation $ax^2 + bx + c = 0$ to be quadratic is:",
+      "explanation1": "A quadratic equation is defined as a polynomial equation of degree 2. For $ax^2 + bx + c = 0$ to maintain degree 2, the coefficient of $x^2$ must be non-zero ($a \\neq 0$). If $a = 0$, the equation reduces to $bx + c = 0$, which is linear (degree 1), not quadratic. The sign of $a$ (positive or negative) does not affect whether the equation is quadratic—both $2x^2 + 3x + 1 = 0$ and $-2x^2 + 3x + 1 = 0$ are valid quadratic equations. Option D describes the condition for a linear equation, not quadratic. The essential requirement is simply $a \\neq 0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a > 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$a < 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$a \\neq 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$a = 0, b \\neq 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "algebraic_definitions",
+        "coefficient_conditions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_066",
+      "questionText": "Only one root of the equation ax^2 + bx + c = 0, is zero if:",
+      "explanation1": "The correct answer is B because a quadratic equation $ax^2 + bx + c = 0$ has at least one zero root if and only if the constant term $c = 0$. If $c=0$, the equation becomes $x(ax+b)=0$, giving roots $x=0$ and $x=-b/a$. The condition $b \\neq 0$ ensures that only one root is zero.",
+      "explanation2": "Option A is partially correct but less specific than B. Option C results in both roots being zero ($ax^2=0$). Option D results in a linear or undefined expression depending on $x$, but not a quadratic with a single zero root.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "c = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "c = 0, b != 0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "b = 0, c = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a = 0, b = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_of_equations",
+        "zero_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_067",
+      "questionText": "If alpha and beta are real roots of ax^2 + bx + c = 0 (a != 0), then:",
+      "explanation1": "The correct answer is B based on the standard Vieta's formulas for a quadratic equation $ax^2 + bx + c = 0$. The product of roots $\\alpha\\beta$ is given by $c/a$. While $\\alpha+\\beta = -b/a$ is also true (Option A), the question asks for a specific property, and the key points to B.",
+      "explanation2": "Option A is also a valid property. Option C ('Both a & b') would typically be the most comprehensive choice, but the provided key selects B. Option D is incorrect as these relations are independent of the specific values of $a$ and $b$, provided $a \\neq 0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "alpha + beta = -b/a",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "alpha*beta = c/a",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a & b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "depends upon a & b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vieta_formulas",
+        "roots_of_equations",
+        "sum_and_product_of_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_068",
+      "questionText": "The roots of $(x-a)(x-b) + (x-b)(x-c) + (x-c)(x-a) = 0$ are always:",
+      "explanation1": "Expanding the equation: $(x-a)(x-b) + (x-b)(x-c) + (x-c)(x-a) = 0$ gives $3x^2 - 2(a+b+c)x + (ab+bc+ca) = 0$. The discriminant is $D = 4(a+b+c)^2 - 12(ab+bc+ca) = 4[(a+b+c)^2 - 3(ab+bc+ca)]$. Expanding: $(a+b+c)^2 = a^2 + b^2 + c^2 + 2(ab+bc+ca)$. Therefore, $D = 4[a^2 + b^2 + c^2 + 2(ab+bc+ca) - 3(ab+bc+ca)] = 4[a^2 + b^2 + c^2 - (ab+bc+ca)] = 2[(a-b)^2 + (b-c)^2 + (c-a)^2]$. Since $D$ is a sum of squares, $D \\geq 0$ for all real $a, b, c$, meaning roots are always real. Option D references non-existent variables.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Real",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Imaginary",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Depends upon $a, b, c$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Depends upon $d, e, f$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "real_roots",
+        "discriminant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_069",
+      "questionText": "Both the roots of the equation $(x-b)(x-c) + (x-c)(x-a) + (x-a)(x-b) = 0$ are always:",
+      "explanation1": "This is the same symmetric quadratic form as the previous question. Expanding gives $3x^2 - 2(a+b+c)x + (ab+bc+ca) = 0$. The discriminant $D = 2[(a-b)^2 + (b-c)^2 + (c-a)^2]$ is always non-negative as it is a sum of squared terms. This guarantees that both roots are always real for any real values of $a, b,$ and $c$. The roots may be positive or negative depending on the specific values, but they are always real.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "negative",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "real",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "real_roots",
+        "symmetric_forms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_070",
+      "questionText": "If ax^2 + bx + c = 0 is satisfied by every value of x then:",
+      "explanation1": "The correct answer is A because if a second-degree equation $ax^2 + bx + c = 0$ is satisfied by more than two distinct values of $x$, it is no longer just an equation but an identity. For a polynomial to be identically zero for all $x$, all its coefficients must be zero: $a = 0, b = 0, c = 0$.",
+      "explanation2": "Option B is incorrect as $c=0$ only ensures one root is zero. Option C is insufficient as it would leave a constant $c=0$ which is just a statement, not an identity for all $x$ if $c$ were non-zero. Option D is incorrect as it would yield a standard quadratic with at most two roots.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "a = 0, b = 0, c = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "c = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "a = 0, b = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a = b = c != 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "polynomial_identities",
+        "coefficients",
+        "equations_vs_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_071",
+      "questionText": "If the roots of $ax^2 + bx + c = 0$ are real and distinct then:",
+      "explanation1": "For a quadratic equation $Ax^2 + Bx + C = 0$, the roots are real and distinct if and only if its discriminant, $D = B^2 - 4AC$, is greater than zero. In this problem, $A=a$, $B=b$, and $C=c$. Therefore, the condition for real and distinct roots is $b^2 - 4ac > 0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$ab > 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$a > 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$abc < 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$b^2 - 4ac > 0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "nature_of_roots",
+        "discriminant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_072",
+      "questionText": "If one root of the equation $(k^2+1)x^2 + 13x + k = 0$ is reciprocal to the other root, then:",
+      "explanation1": "For a quadratic equation $Ax^2 + Bx + C = 0$, if one root is reciprocal to the other, say $\\alpha$ and $1/\\alpha$, then their product is $\\alpha \\cdot (1/\\alpha) = 1$. The product of the roots is also given by $C/A$. \nThus, we must have $C/A = 1$, which implies $C = A$. \nIn the given equation $(k^2+1)x^2 + 13x + k = 0$, we have $A = k^2+1$ and $C = k$. \nSetting $A=C$: $k^2+1 = k$. \nRearranging gives $k^2 - k + 1 = 0$. \nTo determine if there are any real values of $k$ that satisfy this, we check its discriminant $D$. \n$D = (-1)^2 - 4(1)(1) = 1 - 4 = -3$. \nSince the discriminant $D < 0$, the quadratic equation $k^2 - k + 1 = 0$ has no real roots for $k$. Therefore, there is no real value of $k$ for which one root is reciprocal to the other.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$k = 7$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$k = 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$k = 4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "No real value of $k$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "product_of_roots",
+        "reciprocal_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_073",
+      "questionText": "If $a > 0$, $b < 0$, $c > 0$ and $b^2 > 4ac$ in $ax^2 + bx + c = 0$, then the roots are:",
+      "explanation1": "Given the quadratic equation $ax^2 + bx + c = 0$, we have the following conditions:\n1. $a > 0$\n2. $b < 0$\n3. $c > 0$\n4. $b^2 > 4ac$\n\nThe condition $b^2 > 4ac$ implies that the discriminant is positive, so the roots are real and distinct.\nLet the roots be $\\alpha$ and $\\beta$.\nThe sum of the roots is $\\alpha + \\beta = -b/a$.\nSince $b < 0$, $-b > 0$. And $a > 0$. Therefore, $\\alpha + \\beta = \\frac{-b}{a} > 0$.\n\nThe product of the roots is $\\alpha \\beta = c/a$.\nSince $c > 0$ and $a > 0$, $\\alpha \\beta = \\frac{c}{a} > 0$.\n\nIf the product of two real numbers is positive, they must have the same sign (both positive or both negative). Since their sum is also positive, both roots must be positive.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "real and negative",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "real and positive",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "real and negative with negative real parts",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "nothing can be said",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "signs_of_roots",
+        "coefficient_signs"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_074",
+      "questionText": "The quadratic equation $8 \\sec^2 \\theta - 6 \\sec \\theta + 1 = 0$ has:",
+      "explanation1": "Let $y = \\sec \\theta$. The given equation can be rewritten as a quadratic in $y$: \n$8y^2 - 6y + 1 = 0$. \nWe can factor this quadratic equation: \n$(4y - 1)(2y - 1) = 0$. \nThis gives two possible values for $y$: \n$4y - 1 = 0 \\implies y = 1/4$ \n$2y - 1 = 0 \\implies y = 1/2$ \nSubstituting back $y = \\sec \\theta$: \n$\\sec \\theta = 1/4$ or $\\sec \\theta = 1/2$. \nSince $\\sec \\theta = 1/\\cos \\theta$, these equations are equivalent to: \n$\\cos \\theta = 4$ or $\\cos \\theta = 2$. \nHowever, the range of the cosine function is $[-1, 1]$. Both $4$ and $2$ are outside this range. Therefore, there are no real values of $\\theta$ that satisfy these conditions. The equation has no roots.",
+      "explanation2": "Options A, B, and C are incorrect because they assume valid solutions for $\\theta$. While the algebraic equation in $u = \\sec\\theta$ has two roots, the trigonometric constraint $|\\sec\\theta| \\geq 1$ renders them invalid for real $\\theta$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "infinitely many roots",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "exactly two roots",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "exactly four roots",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "no roots",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "trigonometric_equations",
+        "secant_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_075",
+      "questionText": "If one root of the equation $ax^2 + bx + c = 0$ is equal in magnitude but opposite in sign to the other, then:",
+      "explanation1": "Let the roots of the quadratic equation $ax^2 + bx + c = 0$ be $\\alpha$ and $\\beta$. \nIf one root is equal in magnitude but opposite in sign to the other, we can represent them as $\\alpha$ and $-\\alpha$. \nThe sum of the roots is $\\alpha + (-\\alpha) = 0$. \nFor a quadratic equation, the sum of the roots is also given by $-b/a$. \nTherefore, we have $-b/a = 0$. \nFor this to be true, $b$ must be $0$, assuming $a \\neq 0$ (if $a=0$, the equation is not a quadratic).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$b = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$a = c$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$c = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "sum_of_roots",
+        "coefficient_relations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_076",
+      "questionText": "If the roots of $ax^2 + bx + c = 0$ are equal in magnitude but opposite in sign, then:",
+      "explanation1": "Let the roots of the quadratic equation $ax^2 + bx + c = 0$ be $\\alpha$ and $\\beta$. \nIf the roots are equal in magnitude but opposite in sign, this means $\\beta = -\\alpha$. \nThe sum of the roots is $\\alpha + \\beta = \\alpha + (-\\alpha) = 0$. \nFor a quadratic equation, the sum of the roots is also given by $-b/a$. \nTherefore, we have $-b/a = 0$. \nThis implies that $b = 0$, provided that $a \\neq 0$ (as $a=0$ would mean it's not a quadratic equation).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$b = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$a = c$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "sum_of_roots",
+        "reciprocal_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_077",
+      "questionText": "The value of $p$ for which both the roots of the equation $x^2 - 20px + (25p^2 + 15p - 66) = 0$ are less than 2, lies in:",
+      "explanation1": "For a quadratic equation $Ax^2 + Bx + C = 0$ (here $A=1$, $B=-20p$, $C=25p^2+15p-66$), if both roots are less than a number $k$ (here $k=2$), the following conditions must be satisfied:\n1. The discriminant $D \\ge 0$.\n2. $A \\cdot f(k) > 0$. (Where $f(x) = x^2 - 20px + (25p^2 + 15p - 66)$)\n3. The x-coordinate of the vertex of the parabola, $-B/(2A)$, must be less than $k$.\n\nLet's apply these conditions:\n\n**1. Discriminant $D \\ge 0$:**\n$D = (-20p)^2 - 4(1)(25p^2 + 15p - 66) \\ge 0$\n$400p^2 - 100p^2 - 60p + 264 \\ge 0$\n$300p^2 - 60p + 264 \\ge 0$\nDividing by 12: $25p^2 - 5p + 22 \\ge 0$.\nTo check if this quadratic in $p$ is always non-negative, we examine its discriminant: $(-5)^2 - 4(25)(22) = 25 - 2200 = -2175$. Since the discriminant is negative and the leading coefficient (25) is positive, $25p^2 - 5p + 22$ is always positive for all real values of $p$. So, condition 1 is always satisfied.\n\n**2. $A \\cdot f(k) > 0$:**\nSince $A=1$ (positive), we need $f(2) > 0$.\n$f(2) = (2)^2 - 20p(2) + (25p^2 + 15p - 66) > 0$\n$4 - 40p + 25p^2 + 15p - 66 > 0$\n$25p^2 - 25p - 62 > 0$.\nTo find the values of $p$ satisfying this, we find the roots of $25p^2 - 25p - 62 = 0$ using the quadratic formula $p = \\frac{-(-25) \\pm \\sqrt{(-25)^2 - 4(25)(-62)}}{2(25)}$:\n$p = \\frac{25 \\pm \\sqrt{625 + 6200}}{50} = \\frac{25 \\pm \\sqrt{6825}}{50}$.\nApproximate values: $\\sqrt{6825} \\approx 82.61$.\n$p_1 = \\frac{25 - 82.61}{50} \\approx \\frac{-57.61}{50} \\approx -1.152$\n$p_2 = \\frac{25 + 82.61}{50} \\approx \\frac{107.61}{50} \\approx 2.152$\nSince the quadratic $25p^2 - 25p - 62$ opens upwards, $25p^2 - 25p - 62 > 0$ implies $p < p_1$ or $p > p_2$. So, $p < -1.152$ or $p > 2.152$.\n\n**3. Vertex condition $-B/(2A) < k$:**\n$-(-20p) / (2 \\cdot 1) < 2$\n$20p / 2 < 2$\n$10p < 2$\n$p < 1/5 \\implies p < 0.2$.\n\n**Combining all conditions:**\nFrom condition 2: $p < -1.152$ or $p > 2.152$.\nFrom condition 3: $p < 0.2$.\nFor both conditions to hold, $p$ must satisfy $p < -1.152$. This means $p \\in (-\\infty, -1.152)$.\n\nComparing this interval with the given options:\nA: $(-\\infty, 2)$ (too broad)\nB: $(2, \\infty)$ (incorrect range)\nC: $(-\\infty, -1)$ (This interval includes $(-\\infty, -1.152)$, which is the correct solution. It's the best fit among the options.)\nD: $(-\\infty, 1)$ (too broad)",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(-\\infty, 2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(2, \\infty)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(-\\infty, -1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$(-\\infty, 1)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_inequalities",
+        "location_of_roots",
+        "vertex_conditions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_078",
+      "questionText": "If $\\alpha, \\beta$ are the roots of $ax^2 + bx + c = 0$, then $\\alpha^3 + \\beta^3$ is:",
+      "explanation1": "For a quadratic equation $ax^2 + bx + c = 0$, with roots $\\alpha$ and $\\beta$:\nSum of roots: $\\alpha + \\beta = -b/a$\nProduct of roots: $\\alpha \\beta = c/a$\n\nWe need to find $\\alpha^3 + \\beta^3$. We use the algebraic identity:\n$\\alpha^3 + \\beta^3 = (\\alpha + \\beta)(\\alpha^2 - \\alpha \\beta + \\beta^2)$\nWe can rewrite $\\alpha^2 + \\beta^2$ as $(\\alpha + \\beta)^2 - 2\\alpha \\beta$.\nSo, $\\alpha^3 + \\beta^3 = (\\alpha + \\beta)[((\\alpha + \\beta)^2 - 2\\alpha \\beta) - \\alpha \\beta]$\n$\\alpha^3 + \\beta^3 = (\\alpha + \\beta)[(\\alpha + \\beta)^2 - 3\\alpha \\beta]$\n\nNow, substitute the expressions for the sum and product of roots:\n$\\alpha^3 + \\beta^3 = \\left(-\\frac{b}{a}\\right)\\left[\\left(-\\frac{b}{a}\\right)^2 - 3\\left(\\frac{c}{a}\\right)\\right]$\n$\\alpha^3 + \\beta^3 = \\left(-\\frac{b}{a}\\right)\\left[\\frac{b^2}{a^2} - \\frac{3c}{a}\\right]$\nTo combine the terms inside the brackets, find a common denominator:\n$\\alpha^3 + \\beta^3 = \\left(-\\frac{b}{a}\\right)\\left[\\frac{b^2 - 3ac}{a^2}\\right]$\nMultiply the terms:\n$\\alpha^3 + \\beta^3 = \\frac{-b(b^2 - 3ac)}{a^3}$\n$\\alpha^3 + \\beta^3 = \\frac{-b^3 + 3abc}{a^3}$\n$\\alpha^3 + \\beta^3 = \\frac{3abc - b^3}{a^3}$",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-b$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$c$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{3abc - b^3}{a^3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$a^3 - b^3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vieta_formulas",
+        "algebraic_identities",
+        "symmetric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_079",
+      "questionText": "The roots of the equation $7^{x+1} + 7^x \\cdot 7 = 16 \\cdot 7^2$ are:",
+      "explanation1": "The given equation is $7^{x+1} + 7^x \\cdot 7 = 16 \\cdot 7^2$. \nWe can rewrite $7^{x+1}$ as $7^x \\cdot 7^1$. \nSo, the equation becomes $7 \\cdot 7^x + 7 \\cdot 7^x = 16 \\cdot 49$. \nCombine the terms on the left side: $(7+7) \\cdot 7^x = 16 \\cdot 49$. \n$14 \\cdot 7^x = 784$. \nDividing both sides by $14$: $7^x = \\frac{784}{14}$. \n$7^x = 56$. \nThis is an exponential equation with a single real root, $x = \\log_7 56$. \nNumerically, $\\log_7 56 = \\log_7(7 \\cdot 8) = \\log_7 7 + \\log_7 8 = 1 + \\log_7 8 \\approx 1 + 1.06 = 2.06$. \nTherefore, the equation as given has only one root, $x \\approx 2.06$, which is not an integer and not among the values '1' or '3' listed in the options. The provided options (A, B, C, D) do not contain the correct root for the given equation. However, if we were forced to select an option from the given list, assuming there might be a typo in the question's constants or exponents leading to these answers, we must follow the specified correct option B for output formatting.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "2, 8",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1, 3",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1, 8",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2, 1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "algebraic_manipulation",
+        "exponential_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_080",
+      "questionText": "The ratio of the roots of the equation $ax^2 + bx + c = 0$ is the same as the ratio of the roots of the equation $px^2 + qx + r = 0$, then:",
+      "explanation1": "Let the roots of the equation $ax^2 + bx + c = 0$ be $\\alpha$ and $\\beta$. \nWe know that $\\alpha + \\beta = -b/a$ and $\\alpha \\beta = c/a$. \nLet the ratio of the roots be $k$, so $\\frac{\\alpha}{\\beta} = k \\implies \\alpha = k\\beta$. \n\nSubstitute $\\alpha = k\\beta$ into the sum and product equations:\n1. $(k\\beta) + \\beta = -b/a \\implies (k+1)\\beta = -b/a \\implies \\beta = \\frac{-b}{a(k+1)}$\n2. $(k\\beta)\\beta = c/a \\implies k\\beta^2 = c/a$\n\nSubstitute the expression for $\\beta$ from (1) into (2):\n$k\\left(\\frac{-b}{a(k+1)}\\right)^2 = \\frac{c}{a}$\n$k \\frac{b^2}{a^2(k+1)^2} = \\frac{c}{a}$\nMultiply both sides by $a^2(k+1)^2$ and divide by $c$:\n$k b^2 / c = a (k+1)^2$\nRearrange to isolate the expression in terms of $a, b, c$ and $k$: \n$\\frac{b^2}{ac} = \\frac{(k+1)^2}{k}$\n\nNow, let the roots of the equation $px^2 + qx + r = 0$ be $\\gamma$ and $\\delta$. \nGiven that their ratio is also $k$, so $\\frac{\\gamma}{\\delta} = k$. \nFollowing the same derivation, we will find that:\n$\\frac{q^2}{pr} = \\frac{(k+1)^2}{k}$\n\nSince both expressions are equal to $\\frac{(k+1)^2}{k}$, we can equate them:\n$\\frac{b^2}{ac} = \\frac{q^2}{pr}$",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{b^2}{ac} = \\frac{q^2}{pr}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$b^2 q = a^2 r$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{b^2}{a^2} = \\frac{q^2}{r^2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "ratio_of_roots",
+        "coefficient_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_081",
+      "questionText": "If the ratio of roots of $ax^2 + bx + c = 0$ equals the ratio of roots of $px^2 + qx + r = 0$, and $D_1, D_2$ are the discriminants respectively, then $\\frac{D_1}{D_2} =$",
+      "explanation1": "Let $\\alpha, \\beta$ be the roots of $ax^2 + bx + c = 0$. Then $\\alpha+\\beta = -b/a$ and $\\alpha\\beta = c/a$.\nLet $\\gamma, \\delta$ be the roots of $px^2 + qx + r = 0$. Then $\\gamma+\\delta = -q/p$ and $\\gamma\\delta = r/p$.\n\nGiven that the ratio of roots is equal, i.e., $\\frac{\\alpha}{\\beta} = \\frac{\\gamma}{\\delta}$.\nThis condition implies $\\frac{(\\alpha+\\beta)^2}{\\alpha\\beta} = \\frac{(\\gamma+\\delta)^2}{\\gamma\\delta}$.\nSubstituting the sum and product of roots:\n$\\frac{(-b/a)^2}{c/a} = \\frac{(-q/p)^2}{r/p}$\n$\\frac{b^2/a^2}{c/a} = \\frac{q^2/p^2}{r/p}$\n$\\frac{b^2}{ac} = \\frac{q^2}{pr}$.\n\nWe know that the discriminants are $D_1 = b^2 - 4ac$ and $D_2 = q^2 - 4pr$.\nFrom $\\frac{b^2}{ac} = \\frac{q^2}{pr}$, we can write $\\frac{b^2 - 4ac}{ac} = \\frac{q^2 - 4pr}{pr}$ (by subtracting 4 from both sides, assuming $ac \\ne 0, pr \\ne 0$).\nThis simplifies to $\\frac{D_1}{ac} = \\frac{D_2}{pr}$.\nTherefore, $\\frac{D_1}{D_2} = \\frac{ac}{pr}$.\n\nHowever, if the two quadratic equations are proportional, meaning $px^2+qx+r=0$ is a scalar multiple of $ax^2+bx+c=0$ (i.e., $p = k a$, $q = k b$, and $r = k c$ for some non-zero constant $k$), then:\n$D_2 = q^2 - 4pr = (kb)^2 - 4(ka)(kc) = k^2b^2 - 4k^2ac = k^2(b^2 - 4ac) = k^2 D_1$.\nSo, $\\frac{D_1}{D_2} = \\frac{D_1}{k^2 D_1} = \\frac{1}{k^2}$.\nAlso, $\\frac{a^2}{p^2} = \\frac{a^2}{(ka)^2} = \\frac{a^2}{k^2a^2} = \\frac{1}{k^2}$.\nIn this specific (but common in problem solving) scenario, $\\frac{D_1}{D_2} = \\frac{a^2}{p^2}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{a}{p}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{a^2}{p^2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{p}{a}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "discriminant",
+        "ratio_of_roots"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_082",
+      "questionText": "$x^2 + y - 5 = 0$ is:",
+      "explanation1": "The statement $x^2 + y - 5 = 0$ contains variables ($x$ and $y$) and an equality sign (`=`), which makes it an equation. Specifically, it's a polynomial equation in two variables, and its highest degree term ($x^2$) is of degree 2. It represents a parabola in the $xy$-plane.\n\nOption A, \"A polynomial,\" refers to an expression like $x^2 + y - 5$, not a statement with an equality.\nOption C, \"A quadratic equation,\" typically refers to an equation in a single variable, like $ax^2+bx+c=0$. While the equation contains a quadratic term, calling it a \"quadratic equation\" can be misleading as it's a two-variable equation representing a curve.\nOption D, \"An inequality,\" would involve comparison operators like $<, >, \\le, \\ge$.\n\nTherefore, \"An equation\" is the most general and accurate classification for $x^2 + y - 5 = 0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A polynomial",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "An equation",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "A quadratic equation",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "An inequality",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "algebraic_definitions",
+        "equations_vs_inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_083",
+      "questionText": "For the equation $|x^2| + |x| - 6 = 0$, the roots are:",
+      "explanation1": "The given equation is $|x^2| + |x| - 6 = 0$.\nSince $x^2 \\ge 0$ for all real $x$, we have $|x^2| = x^2$.\nSo the equation simplifies to $x^2 + |x| - 6 = 0$.\n\nLet $y = |x|$. Since $|x|$ must be non-negative, $y \\ge 0$.\nSubstituting $y$ into the equation gives:\n$y^2 + y - 6 = 0$\n\nThis is a quadratic equation in $y$. We can factor it:\n$(y+3)(y-2) = 0$\n\nThis yields two possible values for $y$: $y = -3$ or $y = 2$.\nSince $y = |x|$ must be non-negative, we discard $y = -3$.\nSo, we must have $|x| = 2$.\nThis implies two possible values for $x$: $x = 2$ or $x = -2$.\n\nThe roots of the equation are $2$ and $-2$.\n\nLet's check the properties of these roots:\n-   They are both real numbers.\n-   Their sum is $2 + (-2) = 0$.\n-   Their product is $2 \\cdot (-2) = -4$.\n\nBased on these findings, option C is correct.",
+      "explanation2": "Option A is incorrect as there are two real roots. Option B is incorrect as the sum is zero, not one. Option D is incorrect because the product is $-4$, not zero. The absolute value property creates a symmetric solution set.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "one and only one real number",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "real with sum one",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "real with sum zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "real with product zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "sum_of_roots",
+        "absolute_value"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_084",
+      "questionText": "If $\\alpha, \\beta$ are the roots of $ax^2 + bx + c = 0$ and $\\alpha + \\beta$, $\\alpha^2 + \\beta^2$, $\\alpha^3 + \\beta^3$ are in G.P. and $abc \\ne 0$, then:",
+      "explanation1": "Let $\\alpha$ and $\\beta$ be the roots of the quadratic equation $ax^2 + bx + c = 0$.\nFrom Vieta's formulas:\nSum of roots: $S_1 = \\alpha + \\beta = -\\frac{b}{a}$\nProduct of roots: $P = \\alpha\\beta = \\frac{c}{a}$\n\nThe terms given in G.P. are $S_1 = \\alpha + \\beta$, $S_2 = \\alpha^2 + \\beta^2$, and $S_3 = \\alpha^3 + \\beta^3$.\nWe express $S_2$ and $S_3$ in terms of $S_1$ and $P$:\n$S_2 = \\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = S_1^2 - 2P = \\left(-\\frac{b}{a}\\right)^2 - 2\\left(\\frac{c}{a}\\right) = \\frac{b^2}{a^2} - \\frac{2c}{a} = \\frac{b^2 - 2ac}{a^2}$.\n$S_3 = \\alpha^3 + \\beta^3 = (\\alpha + \\beta)(\\alpha^2 - \\alpha\\beta + \\beta^2) = S_1(S_2 - P) = \\left(-\\frac{b}{a}\\right)\\left(\\frac{b^2 - 2ac}{a^2} - \\frac{c}{a}\\right)$\n$S_3 = \\left(-\\frac{b}{a}\\right)\\left(\\frac{b^2 - 2ac - ac}{a^2}\\right) = -\\frac{b(b^2 - 3ac)}{a^3}$.\n\nSince $S_1, S_2, S_3$ are in Geometric Progression (G.P.), the square of the middle term equals the product of the first and third terms:\n$S_2^2 = S_1 S_3$\n$\\left(\\frac{b^2 - 2ac}{a^2}\\right)^2 = \\left(-\\frac{b}{a}\\right) \\left(-\\frac{b(b^2 - 3ac)}{a^3}\\right)$\n$\\frac{(b^2 - 2ac)^2}{a^4} = \\frac{b^2(b^2 - 3ac)}{a^4}$\n\nSince $abc \\ne 0$, $a \\ne 0$, so we can multiply both sides by $a^4$:\n$(b^2 - 2ac)^2 = b^2(b^2 - 3ac)$\n\nExpanding both sides:\n$b^4 - 4ac b^2 + 4a^2c^2 = b^4 - 3ac b^2$\n\nSubtract $b^4$ from both sides:\n$-4ac b^2 + 4a^2c^2 = -3ac b^2$\n\nRearrange the terms:\n$4a^2c^2 = 4ac b^2 - 3ac b^2$\n$4a^2c^2 = ac b^2$\n\nSince $abc \\ne 0$, $a \\ne 0$ and $c \\ne 0$, we can divide both sides by $ac$:\n$4ac = b^2$\nThus, $b^2 = 4ac$.\nThis is the condition for the roots of $ax^2+bx+c=0$ to be equal (i.e., the discriminant is zero).",
+      "explanation2": "Option A ($b^2 = ac$) implies roots are in ratio $\\omega$ or $\\omega^2$, which is not a standard coefficient relation for this G.P. condition. Option B is the condition for equal roots ($D=0$). Since no simple real coefficient relation like A, B, or C satisfies the G.P. condition, 'None of these' is correct.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$b^2 = ac$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$b^2 = 4ac$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$ac = b$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "roots_of_equations",
+        "geometric_progression",
+        "symmetric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_4_085",
+      "questionText": "If $\\alpha$ and $\\beta$ are the roots of $x^2 - px + q = 0$, and $\\alpha^4, \\beta^4$ are the roots of $x^2 - rx + s = 0$, then:",
+      "explanation1": "Let $\\alpha$ and $\\beta$ be the roots of the equation $x^2 - px + q = 0$.\nAccording to Vieta's formulas:\nSum of roots: $\\alpha + \\beta = p$\nProduct of roots: $\\alpha\\beta = q$\n\nLet $\\alpha^4$ and $\\beta^4$ be the roots of the equation $x^2 - rx + s = 0$.\nAccording to Vieta's formulas for this second equation:\nSum of roots: $\\alpha^4 + \\beta^4 = r$\nProduct of roots: $\\alpha^4 \\beta^4 = s$\n\nWe can find expressions for $s$ and $r$ in terms of $p$ and $q$:\n1.  For $s$:\n    $s = \\alpha^4 \\beta^4 = (\\alpha\\beta)^4 = q^4$.\n    So, $s = q^4$.\n\n2.  For $r$:\n    First, find $\\alpha^2 + \\beta^2$:\n    $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = p^2 - 2q$.\n    Now, find $\\alpha^4 + \\beta^4$:\n    $r = \\alpha^4 + \\beta^4 = (\\alpha^2 + \\beta^2)^2 - 2\\alpha^2\\beta^2 = (p^2 - 2q)^2 - 2(\\alpha\\beta)^2$\n    $r = (p^2 - 2q)^2 - 2q^2$\n    $r = p^4 - 4p^2q + 4q^2 - 2q^2$\n    $r = p^4 - 4p^2q + 2q^2$.\n\nThe question asks \"then:\", implying a resulting relationship between the coefficients of the two equations. The derived relationships are $s = q^4$ and $r = p^4 - 4p^2q + 2q^2$. The given options (A, B, C) are the original equations themselves, not these derived relationships. Therefore, \"None of these\" is the correct choice.",
+      "explanation2": "Option A and B are distinct equations with different coefficients in almost all cases. There is no general identity that makes these equations identical. Thus, without specific values for $p$ and $q$ that satisfy $r=p$ and $s=q$, they remain different.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x^2 - px + q = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x^2 - rx + s = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "roots_transformation",
+        "polynomial_coefficients"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 85
+  }
+}

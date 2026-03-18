@@ -1,0 +1,2602 @@
+{
+  "name": "Trigonometry (Chapters 9-14)",
+  "slug": "1y-ch09-trigonometry",
+  "sortOrder": 9,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_1_056",
+      "questionText": "$\\tan(-x) =$",
+      "explanation1": "The tangent function is an odd function, meaning $f(-x) = -f(x)$. This can be proven using the properties of sine (odd) and cosine (even): $\\tan(-x) = \\frac{\\sin(-x)}{\\cos(-x)} = \\frac{-\\sin x}{\\cos x} = -\\tan x$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cot x$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-\\cot x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-\\tan x$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\tan x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "tangent_function",
+        "even_odd_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_005_1y-ch09-trigonometry",
+      "questionText": "The period of $\\sin(3x)$ is:",
+      "explanation1": "The period of the basic sine function $\\sin(x)$ is $2\\pi$. For a function $\\sin(kx)$, the period is given by $\\frac{2\\pi}{|k|}$. Here, $k = 3$, so the period is $\\frac{2\\pi}{3}$. Options A, B, and C represent periods for different coefficients of $x$ (2, 1, and 4 respectively).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{2\\pi}{3}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "sine_function",
+        "trigonometric_graphs"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_015_1y-ch09-trigonometry",
+      "questionText": "$\\sin(\\frac{\\pi}{3})$ is equal to:",
+      "explanation1": "The angle $\\frac{\\pi}{3}$ radians is equivalent to $60^\\circ$. The exact value of $\\sin(60^\\circ)$ is $\\frac{\\sqrt{3}}{2}$. Calculating the decimal value: $\\frac{1.732}{2} \\approx 0.866$. Option B is $\\sin(30^\\circ)$ and Option C is $\\sin(45^\\circ)$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.866",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0.500",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.707",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.966",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "trigonometric_values",
+        "exact_values"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_004_1y-ch09-trigonometry",
+      "questionText": "The value of cosine of an angle is -0.5. What will be the value for half of that angle for sine?",
+      "explanation1": "The correct answer is C. Using the half-angle formula for sine, $\\sin(\\theta/2) = \\pm \\sqrt{(1 - \\cos\\theta)/2}$. Substituting $\\cos\\theta = -0.5$, we get $\\sin(\\theta/2) = \\pm \\sqrt{(1 - (-0.5))/2} = \\pm \\sqrt{1.5/2} = \\pm \\sqrt{0.75}$. Calculating the square root of $0.75$ yields $\\sqrt{3}/2$, which is approximately $0.866$. Regardless of whether $\\theta$ is $120^\\circ$ or $240^\\circ$, the magnitude of the sine of the half-angle is $0.866$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-0.5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.866",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.707",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "half_angle_formulas",
+        "cosine_values"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_001_1y-ch09-trigonometry",
+      "questionText": "$\\sin(3x)\\cos(x) + \\cos(3x)\\sin(x) = ?$",
+      "explanation1": "The correct answer is C because the expression matches the fundamental sum identity for the sine function. The identity states that $\\sin(A+B) = \\sin A \\cos B + \\cos A \\sin B$. By substituting $A = 3x$ and $B = x$, the expression $\\sin(3x)\\cos(x) + \\cos(3x)\\sin(x)$ simplifies directly to $\\sin(3x + x)$, which is $\\sin 4x$. This is a standard application of compound angle formulas in trigonometry.",
+      "explanation2": "Options A and B are incorrect as they represent the double angle formulas $\\sin 2x$ and $\\cos 2x$ respectively, which do not match the structure of the given sum. Option D is incorrect because the expansion of $\\cos 4x$ or $\\cos(3x+x)$ would involve terms like $\\cos(3x)\\cos(x) - \\sin(3x)\\sin(x)$, which differs significantly from the provided sum-of-products form.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sin 2x$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\cos 2x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sin 4x$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\cos 4x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "compound_angles",
+        "sum_and_difference_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_002_1y-ch09-trigonometry",
+      "questionText": "If $\\sin(x) = 0.5$ where $x$ is in 1st quadrant, find the values of $\\tan(2x)$:",
+      "explanation1": "The correct answer is C. Given $\\sin(x) = 0.5$ in the first quadrant, we determine that $x = 30^\\circ$ or $\\pi/6$ radians. The question asks for $\\tan(2x)$, which corresponds to $\\tan(60^\\circ)$. Using the standard trigonometric values, $\\tan(60^\\circ) = \\sqrt{3}$. The numerical approximation of $\\sqrt{3}$ is approximately $1.732$, making option C the accurate evaluation.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1.732",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "-1.732",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tangent_function",
+        "trigonometric_values",
+        "double_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_003_1y-ch09-trigonometry",
+      "questionText": "The value of $\\sin 13 \\cos 77 + \\cos 13 \\sin 77 = ?$",
+      "explanation1": "The correct answer is B. Applying the sine sum identity $\\sin A \\cos B + \\cos A \\sin B = \\sin(A+B)$, where $A = 13^\\circ$ and $B = 77^\\circ$, we obtain $\\sin(13^\\circ + 77^\\circ) = \\sin(90^\\circ)$. By definition, the sine of a right angle is exactly $1$. Therefore, the entire expression evaluates to unity.",
+      "explanation2": "Option A is incorrect because the sum of the angles does not lead to a zero value for the sine function. Options C and D are incorrect as they suggest the result remains a trigonometric function of $26^\\circ$, which would only occur if the operation involved subtraction or different identities; here, the angles sum to a quadrantal angle with a known integer value.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\cos 26$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\sin 26$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "exact_values",
+        "complementary_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_006_1y-ch09-trigonometry",
+      "questionText": "What is the sine inverse of $\\sin(\\pi/2)$?",
+      "explanation1": "The correct answer is D. First, we evaluate the inner function: $\\sin(\\pi/2) = 1$. The expression then becomes $\\sin^{-1}(1)$. By definition of the principal inverse sine function, $\\sin^{-1}(1)$ is the angle whose sine is $1$ within the range $[-\\pi/2, \\pi/2]$. This angle is $\\pi/2$ radians, which is equivalent to $90^\\circ$. Since both options B and C represent this same value in different units, D is the correct choice.",
+      "explanation2": "Option A is incorrect because $1$ is the value of $\\sin(\\pi/2)$, not the result of the inverse sine operation. Options B and C are technically correct individually but incomplete, as the question provides an option that encompasses both valid representations of the angle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi/2$ radians",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "90 degrees",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both b and c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "inverse_trigonometric_functions",
+        "principal_values"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_007_1y-ch09-trigonometry",
+      "questionText": "What is the domain of the inverse cosecant function?",
+      "explanation1": "The correct answer is C. The domain of an inverse function is the range of the original function (restricted to its principal domain). The range of $f(x) = \\csc(x)$ is $(-\\infty, -1] \\cup [1, \\infty)$, which can be expressed in set notation as $\\mathbb{R} \\setminus (-1, 1)$. This indicates that the cosecant function only takes values with a magnitude of $1$ or greater, and thus its inverse is only defined for such inputs.",
+      "explanation2": "Option A is incorrect because $[-1, 1]$ is the domain of $\\sin^{-1}(x)$ and $\\cos^{-1}(x)$. Option B is incorrect as it would imply the function is defined for all real numbers, which is not the case for inverse secant or cosecant. Option D is incorrect as it represents the interior of the interval where the function is specifically undefined.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-1, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R - (-1, 1)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "(-1, 1)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "domain_and_range",
+        "cosecant_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_008_1y-ch09-trigonometry",
+      "questionText": "$\\cos(-\\theta) =$",
+      "explanation1": "The cosine function is an even function, which is defined by the identity $f(-x) = f(x)$. Therefore, $\\cos(-\\theta) = \\cos\\theta$. Geometrically, this occurs because the $x$-coordinate on the unit circle remains the same whether the rotation is clockwise or counter-clockwise by the same angle $\\theta$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos(-\\theta)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-\\cos\\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\cos\\theta$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-\\cos(-\\theta)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "even_odd_functions",
+        "symmetry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_009_1y-ch09-trigonometry",
+      "questionText": "Evaluate: $(\\cos x)(\\sin x)(\\tan x)(\\cot x)(\\csc x)$",
+      "explanation1": "The correct answer is C. Simplifying the expression $(\\cos x)(\\sin x)(\\tan x)(\\cot x)(\\csc x)$, we note that $\\tan x \\cdot \\cot x = 1$ and $\\sin x \\cdot \\csc x = 1$ due to reciprocal identities. The expression thus reduces to $\\cos x \\cdot 1 \\cdot 1 = \\cos x$. Since $\\cos x$ is also equivalent to $1/\\sec x$ by definition, both options A and B are mathematically identical and correct.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos x$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/\\sec x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\sin x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "simplification",
+        "reciprocal_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_010_1y-ch09-trigonometry",
+      "questionText": "$x < 0, y < 0$ defines which quadrant?",
+      "explanation1": "The correct answer is C. In the Cartesian coordinate system, the third quadrant (III) is defined by the region where both the $x$-coordinate and $y$-coordinate are negative. This is the region to the left of the $y$-axis and below the $x$-axis. Trigonometrically, this is where both sine and cosine are negative, while tangent is positive.",
+      "explanation2": "Option A (Quadrant I) is where $x > 0, y > 0$. Option B (Quadrant II) is where $x < 0, y > 0$. Option D (Quadrant IV) is where $x > 0, y < 0$. None of these satisfy the condition that both variables must be strictly less than zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "I",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "II",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "III",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "IV",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "cartesian_coordinates",
+        "trigonometric_signs"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_011_1y-ch09-trigonometry",
+      "questionText": "Which of the following is the same as $\\sin(-a)$?",
+      "explanation1": "The correct answer is D. Since sine is an odd function, $\\sin(-a) = -\\sin(a)$. Furthermore, evaluating the expression in option C: $-\\tan(a)/\\sec(a) = -(\\sin a / \\cos a) / (1 / \\cos a) = -\\sin a$. Since both A and C simplify to the same expression, they are both equivalent to $\\sin(-a)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\sin(a)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sin(a)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-\\tan(a)/\\sec(a)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "even_odd_functions",
+        "simplification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_012_1y-ch09-trigonometry",
+      "questionText": "If in a triangle, $a=200, b=120$ and $\\gamma=150$ degrees, what is the area of the triangle?",
+      "explanation1": "The correct answer is B. The area of a triangle given two sides and the included angle is calculated using the formula $Area = \\frac{1}{2}ab \\sin \\gamma$. Substituting the given values $a = 200$, $b = 120$, and $\\gamma = 150^\\circ$: $Area = \\frac{1}{2}(200)(120) \\sin(150^\\circ)$. Since $\\sin(150^\\circ) = \\sin(180^\\circ - 30^\\circ) = \\sin(30^\\circ) = 0.5$, the calculation becomes $0.5 \\times 24000 \\times 0.5 = 6000$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "10932",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6000",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "7050",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be determined",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "area_of_triangle",
+        "trigonometric_formulas",
+        "solution_of_triangles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_013_1y-ch09-trigonometry",
+      "questionText": "Evaluate: $(\\sin x - 1)^2 + (\\sin x + 1)^2$",
+      "explanation1": "The correct answer is A. Expanding the expression $(\\sin x - 1)^2 + (\\sin x + 1)^2$ using the algebraic identity $(A-B)^2 + (A+B)^2 = 2(A^2 + B^2)$, we let $A = \\sin x$ and $B = 1$. The sum becomes $2(\\sin^2 x + 1^2) = 2(\\sin^2 x + 1)$. This simplification avoids tedious expansion and regrouping of terms.",
+      "explanation2": "Option B is incorrect because it misses the factor of $2$ resulting from the addition of the squared terms. Option C is incorrect as it assumes the terms cancel out entirely, which only happens in subtraction. Option D is incorrect due to a misplacement of the constant factor within the expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2(\\sin^2 x + 1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1 + \\sin^2 x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2 + \\sin^2 x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_identities",
+        "simplification",
+        "trigonometric_expressions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_014_1y-ch09-trigonometry",
+      "questionText": "If a side length of an equilateral triangle is 10, what will be the area of the triangle?",
+      "explanation1": "The correct answer is C. The area of an equilateral triangle with side $s$ is given by $Area = \\frac{\\sqrt{3}}{4}s^2$. Substituting $s = 10$, we get $\\frac{\\sqrt{3}}{4}(100) = 25\\sqrt{3}$. Using the approximation $\\sqrt{3} \\approx 1.732$, the area is $25 \\times 1.732 = 43.3$. Since both the exact radical form (Option A) and the decimal approximation (Option B) are provided, C is the most comprehensive choice.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$25\\sqrt{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "43.30",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Missing information",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilateral_triangle",
+        "area_formulas",
+        "radical_expressions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_016_1y-ch09-trigonometry",
+      "questionText": "What is the formula for $\\tan \\theta$?",
+      "explanation1": "The correct answer is D because all three provided options are valid identities for the tangent function. Option A is the basic quotient identity. Option B is the reciprocal identity. Option C, $\\tan(180^\\circ + \\theta)$, is valid because the tangent function has a period of $180^\\circ$ (or $\\pi$ radians), meaning $\\tan(180^\\circ + \\theta) = \\tan\\theta$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sin \\theta / \\cos \\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/\\cot \\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan(180 + \\theta)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "trigonometric_identities",
+        "tangent_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_017_1y-ch09-trigonometry",
+      "questionText": "What is the formula for $\\cos 2\\theta$?",
+      "explanation1": "The correct answer is C. Both A and B are standard double angle identities. $\\cos 2\\theta = 1 - 2\\sin^2\\theta$ is derived from the Pythagorean identity, and $\\cos 2\\theta = \\frac{1-\\tan^2\\theta}{1+\\tan^2\\theta}$ is the tangent representation of the double angle formula.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1-\\tan^2 \\theta}{1+\\tan^2 \\theta}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1 - 2 \\sin^2 \\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "double_angle_formulas",
+        "cosine_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_018_1y-ch09-trigonometry",
+      "questionText": "What is the formula of $\\cos 3\\alpha$?",
+      "explanation1": "The correct answer is B. The triple angle formula for cosine is $\\cos 3\\alpha = 4\\cos^3 \\alpha - 3\\cos \\alpha$. This is a standard identity derived by expanding $\\cos(2\\alpha + \\alpha)$ using the sum formula and then substituting the double angle identities for $\\cos 2\\alpha$ and $\\sin 2\\alpha$ in terms of $\\cos \\alpha$.",
+      "explanation2": "Option A is merely a partial step in an expansion and not a completed formula. Option C is related to half-angle identities or cotangent representations and does not represent $\\cos 3\\alpha$. Option D is incorrect because it includes non-equivalent expressions.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos 2\\alpha \\times \\cos \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4\\cos^3\\alpha - 3\\cos \\alpha$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$(1+\\cos \\alpha)/\\sin \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "expansion",
+        "trigonometric_identities",
+        "triple_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_019_1y-ch09-trigonometry",
+      "questionText": "Which one of the following pairs has the same period?",
+      "explanation1": "The correct answer is A. The functions $\\tan x$ and $\\cot x$ both have a fundamental period of $\\pi$. In contrast, the sine, cosine, secant, and cosecant functions have a fundamental period of $2\\pi$. Since tangent and cotangent share the same periodicity, they form a consistent pair in this regard.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tangent function and cotangent function",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Sine function and tangent function",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Cosine function and cotangent function",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cosecant function and tangent function",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "graphs",
+        "trigonometric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_020_1y-ch09-trigonometry",
+      "questionText": "What is the cosine inverse of $\\cos(0.5)$?",
+      "explanation1": "The correct answer is B. By the property of inverse functions, $f^{-1}(f(x)) = x$ provided that $x$ falls within the principal range of the inverse function. For $\\cos^{-1}(x)$, the principal range is $[0, \\pi]$. Since $0.5$ radians (approximately $28.6^\\circ$) is within this interval, $\\cos^{-1}(\\cos 0.5)$ simplifies directly to $0.5$, which equals $1/2$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{6}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{4}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "principal_values",
+        "identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_021_1y-ch09-trigonometry",
+      "questionText": "Find the value of $\\cos[\\tan^{-1}(-1)]$.",
+      "explanation1": "The correct answer is B. Let $\\theta = \\tan^{-1}(-1)$. Since the principal range of $\\tan^{-1}$ is $(-\\pi/2, \\pi/2)$, we find $\\theta = -\\pi/4$ (or $-45^\\circ$). The question then asks for $\\cos(-\\pi/4)$. Since cosine is an even function, $\\cos(-\\pi/4) = \\cos(\\pi/4) = 1/\\sqrt{2} \\approx 0.707$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.766",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.707",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0.500",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.087",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_values",
+        "inverse_trigonometric_functions",
+        "composition_of_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_022_1y-ch09-trigonometry",
+      "questionText": "Which of the following is equal to $\\tan(\\theta/2)$, where $\\theta$ is in 1st quadrant:",
+      "explanation1": "The correct answer is D. All provided options are valid expressions for $\\tan(\\theta/2)$. Option A is the standard half-angle formula for tangent. Option B is the reciprocal definition. Option C utilizes the periodicity of the tangent function, as $\\tan(x) = \\tan(\\pi + x)$, allowing the addition of $\\pi$ to the half-angle without changing the functional value.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sqrt{\\frac{1-\\cos\\theta}{1+\\cos\\theta}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{\\cot(\\theta/2)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan(\\pi + \\theta/2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "trigonometric_identities",
+        "half_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_023_1y-ch09-trigonometry",
+      "questionText": "Evaluate: $\\tan^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right)$:",
+      "explanation1": "The correct answer is A. The inverse tangent function $\\tan^{-1}(x)$ has a principal range of $(-\\pi/2, \\pi/2)$. Since $\\tan(\\pi/6) = 1/\\sqrt{3}$ and $\\pi/6$ lies within the principal range, $\\tan^{-1}(1/\\sqrt{3}) = \\pi/6$. Option C ($13\\pi/6$) is NOT a valid output of the inverse tangent function, as it falls outside the principal range. While $13\\pi/6$ satisfies $\\tan\\theta = 1/\\sqrt{3}$, it is not the value of $\\tan^{-1}(1/\\sqrt{3})$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi/6$ radians",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\pi/3$ radians",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$13\\pi/6$ radians",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "trigonometric_equations",
+        "general_solutions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_024_1y-ch09-trigonometry",
+      "questionText": "What is the domain of $\\tan x$?",
+      "explanation1": "The correct answer is B. The function $\\tan x$ is defined as $\\sin x / \\cos x$. It is undefined wherever $\\cos x = 0$. The zeros of the cosine function occur at odd multiples of $\\pi/2$, which can be expressed as $(2n+1)\\pi/2$ for any integer $n$. This includes $n=0$ (yielding $\\pi/2$). Thus, the domain is the set of all real numbers excluding these points.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\mathbb{R} - (2n + 1)\\frac{\\pi}{2}$ where 'n' cannot be zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\mathbb{R} - (2n + 1)\\frac{\\pi}{2}$ where 'n' can be zero",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\mathbb{R} - n\\pi$ where 'n' cannot be zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\mathbb{R}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tangent_function",
+        "domain_and_range",
+        "asymptotes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_025_1y-ch09-trigonometry",
+      "questionText": "How many radians are there in a degree?",
+      "explanation1": "The correct answer is A. By definition, $180^\\circ = \\pi$ radians. Therefore, $1^\\circ = \\pi/180$ radians. Calculating this gives approximately $3.14159 / 180 \\approx 0.01745$ radians. This is the exact conversion factor from degrees to radians.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.01745",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0.06250",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.06145",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.07135",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "radian_measure",
+        "angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_026_1y-ch09-trigonometry",
+      "questionText": "$30$ degrees, $45$ minutes, and $47$ seconds are equal to ____ degrees:",
+      "explanation1": "To convert degrees, minutes, and seconds (DMS) to decimal degrees, we use the formula: $D + \\frac{M}{60} + \\frac{S}{3600}$. Plugging in the values: $30 + \\frac{45}{60} + \\frac{47}{3600} = 30 + 0.75 + 0.01305 = 30.76305$. Rounding to two decimal places, we get $30.76$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "30.56",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "30.66",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "30.67",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "30.76",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "angles",
+        "degree_minutes_seconds"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_027_1y-ch09-trigonometry",
+      "questionText": "If $\\cos x = 1$, which of the following can be a possible value of $x$?",
+      "explanation1": "The correct answer is D. The cosine function $\\cos x = 1$ has solutions at $x = 0^\\circ, 360^\\circ, 720^\\circ, ...$ and generally at $360^\\circ n$ for any integer $n$. Among the given options, only $360$ corresponds to a point on the unit circle where the horizontal displacement ($x$-coordinate) is exactly $1$, which occurs at the start/end of a full revolution.",
+      "explanation2": "Option A ($180^\\circ$) is incorrect because $\\cos(180^\\circ) = -1$. Options B ($90^\\circ$) and C ($270^\\circ$) are incorrect because the cosine of these quadrantal angles is $0$. These values represent the intersections of the unit circle with the $y$-axis, not the positive $x$-axis.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "180",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "90",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "270",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "360",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "trigonometric_equations",
+        "quadrantal_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_028_1y-ch09-trigonometry",
+      "questionText": "Solution set of $2\\sin^2(x) - 1 = 0$ in I and II quadrants [0, 180] is:",
+      "explanation1": "The correct answer is B. Solving $2\\sin^2 x - 1 = 0$ leads to $\\sin^2 x = 1/2$, which implies $\\sin x = \\pm 1/\\sqrt{2}$. In the first and second quadrants ($[0, 180^\\circ]$), the sine function is non-negative, so we only consider $\\sin x = 1/\\sqrt{2}$. The angles with this sine value are $45^\\circ$ ($\\pi/4$) and $135^\\circ$ ($3\\pi/4$).",
+      "explanation2": "Option A includes angles from the third and fourth quadrants ($5\\pi/4, 7\\pi/4$), which are outside the specified range. Option C includes the third quadrant angle $5\\pi/4$. Option D is a general solution form that does not specify the discrete values required within the requested interval.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi/4, 3\\pi/4, 5\\pi/4, 7\\pi/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi/4, 3\\pi/4$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3\\pi/4, 5\\pi/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/4 + n\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "trigonometric_equations",
+        "solution_sets"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_029_1y-ch09-trigonometry",
+      "questionText": "$\\sin^{-1}\\left(\\frac{3}{4}\\right) + \\sin^{-1}\\left(\\frac{\\sqrt{7}}{4}\\right) =$",
+      "explanation1": "Let $\\alpha = \\sin^{-1}(3/4)$. Then $\\sin \\alpha = 3/4$. Using $\\cos \\alpha = \\sqrt{1 - \\sin^2 \\alpha} = \\sqrt{1 - 9/16} = \\sqrt{7}/4$. Thus $\\alpha = \\cos^{-1}(\\sqrt{7}/4)$, which means $\\sin^{-1}(3/4) = \\cos^{-1}(\\sqrt{7}/4)$. The expression becomes $\\cos^{-1}(\\sqrt{7}/4) + \\sin^{-1}(\\sqrt{7}/4) = 90^\\circ$ by the identity $\\sin^{-1} x + \\cos^{-1} x = 90^\\circ$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$180^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$270^\\circ$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$90^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "simplification",
+        "identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_030_1y-ch09-trigonometry",
+      "questionText": "$\\sin^{-1}\\left(\\frac{3}{4}\\right) + \\sin^{-1}\\left(\\frac{\\sqrt{7}}{4}\\right) =$",
+      "explanation1": "The sum equals $90^\\circ$ (or $\\pi/2$ radians). Since $\\cos(90^\\circ) = 0$, we have $\\cos^{-1}(0) = 90^\\circ$. Since $\\sin(90^\\circ) = 1$, we have $\\sin^{-1}(1) = 90^\\circ$. As $x \\to 90^\\circ$, $\\tan x \\to \\infty$, so $\\tan^{-1}(\\infty) = 90^\\circ$. All three expressions represent the same angle.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos^{-1}(0)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sin^{-1}(1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan^{-1}(\\infty)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "principal_values",
+        "quadrantal_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_031_1y-ch09-trigonometry",
+      "questionText": "How many minutes are there in 360 degree?",
+      "explanation1": "In the sexagesimal system, 1 degree = 60 minutes. To convert 360 degrees to minutes: $360 \\times 60 = 21600$ minutes. This is a basic angular measurement conversion.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "36 minutes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3600 minutes",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "21600 minutes",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "216000 minutes",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "angles",
+        "sexagesimal_system"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_032_1y-ch09-trigonometry",
+      "questionText": "If $\\tan x = -3/4$, where angle $x$ is in the 4th quadrant. What will be the value of cosine and sine for this angle?",
+      "explanation1": "Given $\\tan x = -3/4$ in the 4th quadrant, where $\\cos x > 0$ and $\\sin x < 0$. Using a reference triangle with opposite = 3, adjacent = 4, hypotenuse = 5. Thus $|\\cos x| = 4/5$ and $|\\sin x| = 3/5$. Applying quadrant signs: $\\cos x = 4/5$ and $\\sin x = -3/5$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\frac{5}{4}, -\\frac{3}{5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{3}{5}, -\\frac{5}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{4}{5}, -\\frac{3}{5}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-\\frac{3}{5}, -\\frac{5}{4}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadrants",
+        "trigonometric_ratios",
+        "pythagorean_triples"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_033_1y-ch09-trigonometry",
+      "questionText": "$\\tan^{-1} x + \\tan^{-1}\\left(\\frac{1}{x}\\right) =$",
+      "explanation1": "For $x > 0$, $\\tan^{-1}(1/x) = \\cot^{-1} x$. Using the identity $\\tan^{-1} x + \\cot^{-1} x = \\pi/2$, the sum equals $\\pi/2$. For $x < 0$, the sum equals $-\\pi/2$. Assuming $x > 0$ as is standard, the answer is $\\pi/2$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\pi/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Undefined",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "simplification",
+        "identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_034_1y-ch09-trigonometry",
+      "questionText": "Value of $\\sin 30^\\circ$ is:",
+      "explanation1": "The correct answer is A. The value of $\\sin 30^\\circ$ is a fundamental constant in trigonometry, equal to exactly $1/2$. In decimal form, this is $0.5$. This value is derived from the properties of a $30-60-90$ triangle where the side opposite the $30^\\circ$ angle is half the length of the hypotenuse.",
+      "explanation2": "Option B ($0.866$) is $\\sin 60^\\circ$ or $\\cos 30^\\circ$. Option C ($1$) is $\\sin 90^\\circ$. Option D ($0.707$) is $\\sin 45^\\circ$. These are standard values for other key angles on the unit circle and do not apply to a $30^\\circ$ sine calculation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0.866",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.707",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "trigonometric_values",
+        "exact_values"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_045",
+      "questionText": "If two angles of triangle are $40^\\circ$ and $80^\\circ$ then third angle is?",
+      "explanation1": "The correct answer is A. By the Triangle Angle Sum Theorem, the interior angles of any Euclidean triangle must sum to exactly $180^\\circ$. Given two angles as $40^\\circ$ and $80^\\circ$, the third angle is calculated as $180^\\circ - (40^\\circ + 80^\\circ) = 180^\\circ - 120^\\circ = 60^\\circ$.",
+      "explanation2": "Options B, C, and D ($70, 80, 100$) are incorrect because they would result in a total sum other than $180^\\circ$. For example, $40+80+100 = 220^\\circ$, which violates the fundamental geometric property of triangles in a plane.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "60",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "70",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "80",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "100",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "triangle_properties",
+        "angle_sum_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_035_1y-ch09-trigonometry",
+      "questionText": "$(\\sin^2 x + \\cos^2 x)(\\sin^2 x - \\cos^2 x)$",
+      "explanation1": "The correct answer is C. Using the Pythagorean identity, $\\sin^2 x + \\cos^2 x = 1$. The expression thus simplifies to $1 \\cdot (\\sin^2 x - \\cos^2 x)$. By factoring out a negative sign, we get $-(\\cos^2 x - \\sin^2 x)$. Recognizing the double angle identity $\\cos 2x = \\cos^2 x - \\sin^2 x$, the final simplified form is $-\\cos 2x$.",
+      "explanation2": "Options A, B, and D are incorrect because they involve different trigonometric functions (tangent, sine, cotangent) that do not arise from the subtraction of squared sine and cosine terms. These options fail to account for the specific structure of the double angle formula for cosine.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cot 2x$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sin 2x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-\\cos 2x$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-\\tan 2x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "double_angle_formulas",
+        "simplification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_036_1y-ch09-trigonometry",
+      "questionText": "If $\\cos^{-1}(-1/2) = x$, what will be the value of $\\sin(x/2)$?",
+      "explanation1": "The correct answer is A. First, we find $x = \\cos^{-1}(-1/2)$. Within the principal range $[0, \\pi]$, this value is $120^\\circ$ (or $2\\pi/3$ radians). The question then requires $\\sin(x/2)$, which is $\\sin(60^\\circ)$. The exact value of $\\sin 60^\\circ$ is $\\sqrt{3}/2$, which is approximately $0.866$.",
+      "explanation2": "Option B ($0.5$) is $\\sin 30^\\circ$. Option C ($0.707$) is $\\sin 45^\\circ$. Option D ($0$) is $\\sin 0^\\circ$. None of these are the result of the sine of half of $120^\\circ$. These values correspond to different angles or incorrect evaluations of the inverse cosine function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.866",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0.5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.707",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_values",
+        "inverse_trigonometric_functions",
+        "half_angle_calculations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_037_1y-ch09-trigonometry",
+      "questionText": "$\\frac{1+\\tan x}{1-\\tan x}$ is the expansion of:",
+      "explanation1": "Using the tangent sum formula $\\tan(A+B) = \\frac{\\tan A + \\tan B}{1 - \\tan A \\tan B}$. Let $A = 45^\\circ$ and $B = x$. Since $\\tan 45^\\circ = 1$, the formula becomes $\\frac{1 + \\tan x}{1 - (1)\\tan x} = \\frac{1+\\tan x}{1-\\tan x}$. This confirms the expression equals $\\tan(45^\\circ + x)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\tan(45 + x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\tan(x + 1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan(45 - x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "tangent_function",
+        "sum_and_difference_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_038_1y-ch09-trigonometry",
+      "questionText": "$\\cos^{-1}(-1/2)$",
+      "explanation1": "The correct answer is A. The principal range of the inverse cosine function is $[0^\\circ, 180^\\circ]$. We seek an angle $\theta$ in this range such that $\\cos \theta = -0.5$. Since cosine is negative in the second quadrant, we use the reference angle $\\cos^{-1}(0.5) = 60^\\circ$. The angle in the second quadrant is $180^\\circ - 60^\\circ = 120^\\circ$.",
+      "explanation2": "Option B ($180^\\circ$) is incorrect because $\\cos 180^\\circ = -1$. Option C ($90^\\circ$) is incorrect because $\\cos 90^\\circ = 0$. Option D ($270^\\circ$) is outside the principal range of the inverse cosine function and its cosine is $0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "120 degrees",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "180 degrees",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "90 degrees",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "270 degrees",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "inverse_trigonometric_functions",
+        "principal_values"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_039_1y-ch09-trigonometry",
+      "questionText": "The period of Cotangent function is:",
+      "explanation1": "The correct answer is A. The cotangent function, like the tangent function, has a fundamental period of $\\pi$. This means that $\\cot(x + \\pi) = \\cot x$ for all $x$ in its domain. This is because the slopes of lines through the origin repeat every half-revolution ($180^\\circ$), which defines the behavior of both tangent and cotangent.",
+      "explanation2": "Option B ($2\\pi$) is the period for sine and cosine but is not the *fundamental* period for cotangent. Option C is incorrect as $\\pi/2$ does not represent a full cycle for the cotangent function. Option D is incorrect since the period is a well-known constant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\pi/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "graphs",
+        "trigonometric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_040",
+      "questionText": "If tangent for an angle is square root 3. Find the tangent for double of that angle.",
+      "explanation1": "Let $\\tan \\theta = \\sqrt{3}$, so $\\theta = 60^\\circ$. We need $\\tan(2\\theta) = \\tan(120^\\circ)$. In the second quadrant, $\\tan(120^\\circ) = \\tan(180^\\circ - 60^\\circ) = -\\tan 60^\\circ = -\\sqrt{3}$. Alternatively, using the double angle formula: $\\tan 2\\theta = \\frac{2\\tan \\theta}{1-\\tan^2 \\theta} = \\frac{2\\sqrt{3}}{1-3} = \\frac{2\\sqrt{3}}{-2} = -\\sqrt{3}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "-square root 3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "square root 3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/square root 3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-1/square root 3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_values",
+        "double_angle_formulas",
+        "quadrants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_041",
+      "questionText": "Which of the following is equal to $\\sin^{-1}\\left(\\frac{3}{5}\\right)$:",
+      "explanation1": "Let $\\theta = \\sin^{-1}(3/5)$, representing a right triangle with opposite = 3, hypotenuse = 5, and adjacent = 4. Then $\\cos \\theta = 4/5$, $\\sec \\theta = 5/4$, and $\\csc \\theta = 5/3$. Therefore $\\theta = \\cos^{-1}(4/5) = \\sec^{-1}(5/4) = \\csc^{-1}(5/3)$. All three expressions are equivalent.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos^{-1}\\left(\\frac{4}{5}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sec^{-1}\\left(\\frac{5}{4}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\csc^{-1}\\left(\\frac{5}{3}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "trigonometric_ratios",
+        "right_triangles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_042",
+      "questionText": "$\\sin 2\\alpha$ equals:",
+      "explanation1": "The correct answer is C. This is the standard double angle identity for the sine function. It is derived from the sum formula $\\sin(A+B) = \\sin A \\cos B + \\cos A \\sin B$ by setting $A = B = \\alpha$, resulting in $\\sin(\\alpha + \\alpha) = \\sin \\alpha \\cos \\alpha + \\cos \\alpha \\sin \\alpha = 2\\sin \\alpha \\cos \\alpha$.",
+      "explanation2": "Option A is incorrect because it misses the necessary coefficient of $2$. Option B is incorrect as it removes the sine term entirely. Option D is mathematically unrelated to the expansion of the double angle sine function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sin \\alpha \\cos \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2\\cos \\alpha$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2\\sin \\alpha \\cos \\alpha$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\tan 2\\alpha - \\sec 2\\alpha$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "sine_function",
+        "double_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_043",
+      "questionText": "$(1 + \\tan^2 x)(1 - \\sin^2 x) =$",
+      "explanation1": "Using Pythagorean identities: $1 + \\tan^2 x = \\sec^2 x$ and $1 - \\sin^2 x = \\cos^2 x$. Substituting: $\\sec^2 x \\cdot \\cos^2 x = (1/\\cos^2 x) \\cdot \\cos^2 x = 1$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Undefined",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be simplified any further",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "simplification",
+        "pythagorean_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_044",
+      "questionText": "If $\\sin t - \\cos t = 0$, the possible value of t can be:",
+      "explanation1": "The equation $\\sin t - \\cos t = 0$ implies $\\sin t = \\cos t$. Dividing by $\\cos t$ (where $\\cos t \\neq 0$) gives $\\tan t = 1$. The fundamental solution is $t = 45^\\circ = \\pi/4$ radians, where both sine and cosine equal $1/\\sqrt{2}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/4$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "tangent_function",
+        "exact_values",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_046",
+      "questionText": "$f(x) - f(-x)$ is:",
+      "explanation1": "The correct answer is B. Let $g(x) = f(x) - f(-x)$. To test for parity, we evaluate $g(-x) = f(-x) - f(-(-x)) = f(-x) - f(x)$. Factoring out a negative sign, we obtain $-(f(x) - f(-x)) = -g(x)$. Since $g(-x) = -g(x)$, the function satisfies the definition of an odd function, regardless of the nature of $f(x)$.",
+      "explanation2": "Option A is incorrect because an even function requires $g(-x) = g(x)$, which is not satisfied here. Option C is impossible as a non-zero function cannot be both even and odd (except for the zero function). Option D is incorrect because the specific structure of $f(x) - f(-x)$ always results in odd symmetry.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Even",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Odd",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Neither a nor b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "even_odd_functions",
+        "symmetry",
+        "function_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_047",
+      "questionText": "$\\cot^2 x + 1 =$",
+      "explanation1": "The correct answer is C. This is one of the three fundamental Pythagorean identities in trigonometry. It is derived from $\\sin^2 x + \\cos^2 x = 1$ by dividing every term by $\\sin^2 x$, which yields $1 + \\cot^2 x = \\csc^2 x$. This identity is essential for simplifying expressions involving cotangent and cosecant functions.",
+      "explanation2": "Option A and B are incorrect as they correspond to different identities; $1 + \tan^2 x = \\sec^2 x$ is the related identity for tangent. Option D is incorrect as the squared trigonometric terms in Pythagorean identities are always related by addition with positive coefficients in their standard forms.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\tan^2 x$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sec^2 x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\csc^2 x$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-\\tan^2 x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "simplification",
+        "pythagorean_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_048",
+      "questionText": "Evaluate the expression: $\\cos(180) + 4\\sin(270) + 3\\cos(270) + \\sec(180) + 4\\csc(270)$:",
+      "explanation1": "The correct answer is B. Evaluating each term: $\\cos 180^\\circ = -1$, $4\\sin 270^\\circ = 4(-1) = -4$, $3\\cos 270^\\circ = 3(0) = 0$, $\\sec 180^\\circ = 1/\\cos 180^\\circ = -1$, and $4\\csc 270^\\circ = 4/\\sin 270^\\circ = 4(-1) = -4$. Summing these results: $-1 - 4 + 0 - 1 - 4 = -10$. Careful attention to the signs of quadrantal angles is required.",
+      "explanation2": "Option A (0) is incorrect as the negative terms do not cancel out. Option C is incorrect as it likely results from sign errors. Option D is incorrect because all functions (secant and cosecant) are well-defined at these specific quadrantal angles since their respective denominators (cosine and sine) are non-zero.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-10",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "15",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Undefined",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_values",
+        "simplification",
+        "quadrantal_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_049",
+      "questionText": "The angle subtended at the center of a circle by an arc whose length is equal to the radius of the circle is:",
+      "explanation1": "By definition, one radian is the measure of a central angle subtended by an arc equal in length to the radius of the circle. Using the arc length formula $s = r\\theta$, if arc length $s = r$, then $r = r\\theta \\implies \\theta = 1$ radian.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 degree",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 radian",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1 minute",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1 second",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "radian_measure",
+        "arc_length"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_050",
+      "questionText": "Two sides of a triangle have measures of 7 and 9. If the angle between them is $120^\\circ$, find the measure of the third side.",
+      "explanation1": "Using the Law of Cosines: $c^2 = a^2 + b^2 - 2ab \\cos \\gamma$. Substituting the values $a = 7, b = 9, \\gamma = 120^\\circ$: $c^2 = 7^2 + 9^2 - 2(7)(9) \\cos(120^\\circ) = 49 + 81 - 126(-0.5) = 130 + 63 = 193$. Taking the square root: $c = \\sqrt{193} \\approx 13.89$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "14.05",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "15.56",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "13.89",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_formulas",
+        "solution_of_triangles",
+        "law_of_cosines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_051",
+      "questionText": "$\\frac{1-\\tan^2 x}{1+\\tan^2 x} =$",
+      "explanation1": "The correct answer is A. The expression $\\frac{1-\\tan^2 x}{1+\\tan^2 x}$ is the standard double angle identity for $\\cos 2x$ in terms of tangent. This can be verified by substituting $\\tan x = \\sin x / \\cos x$ and simplifying: $\\frac{1 - \\sin^2 x / \\cos^2 x}{1 + \\sin^2 x / \\cos^2 x} = \\frac{\\cos^2 x - \\sin^2 x}{\\cos^2 x + \\sin^2 x} = \\frac{\\cos 2x}{1} = \\cos 2x$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos(2x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\sin(2x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\cos^2 x + \\sin^2 x$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "double_angle_formulas",
+        "simplification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_052",
+      "questionText": "A circle touching all 3 vertices of a triangle is termed as:",
+      "explanation1": "The correct answer is C. By definition, a circle that passes through all three vertices of a triangle is called a circumcircle. The center of this circle is the circumcenter, which is the point where the perpendicular bisectors of the triangle's sides intersect. This is a fundamental concept in the study of triangle centers and circles.",
+      "explanation2": "Option A (Incircle) is incorrect because it describes a circle that is tangent to the *sides* of the triangle from the inside. Option B (Inscribed) is a general term often synonymous with incircle. Option D is incorrect because 'circumcircle' is the universally accepted mathematical term.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Incircle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Inscribed",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Circumcircle",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "triangle_centers",
+        "circumcircle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_053",
+      "questionText": "If Cosine of an angle is 0.88, what is the measure of that angle?",
+      "explanation1": "The correct answer is C. To find the angle whose cosine is $0.88$, we calculate $\\cos^{-1}(0.88)$. Using a calculator or trigonometric tables, we find that $\\cos^{-1}(0.88) \\approx 28.36^\\circ$. Among the given whole-number options, $28$ is the correct approximation. This represents the angle in the first quadrant where the horizontal ratio is $0.88$.",
+      "explanation2": "Options A, B, and D ($88, 55, 3$) are incorrect because their cosines are significantly different ($0.035, 0.574, 0.999$ respectively). These choices do not correspond to the requested ratio of $0.88$ for the cosine function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "88",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "55",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "28",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_values",
+        "inverse_trigonometric_functions",
+        "angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_054",
+      "questionText": "Period of $\\tan(x)$ is:",
+      "explanation1": "The correct answer is B. The period of the tangent function is $\\pi$. This means that $\\tan(x + \\pi) = \\tan x$ for all $x$ in its domain. This periodicity occurs because the tangent represents the slope of a line passing through the origin, and this slope repeats every half-rotation ($180^\\circ$) of the line.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\pi/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "tangent_function",
+        "graphs"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_055",
+      "questionText": "Find the values of $x$ in radians that satisfy the equation $\\sin(x) = \\cos(x)$ in $(0, 2\\pi)$:",
+      "explanation1": "The correct answer is B. The equation $\\sin x = \\cos x$ simplifies to $\\tan x = 1$. In the interval $(0, 2\\pi)$, the tangent function is $1$ in the first quadrant ($45^\\circ$ or $\\pi/4$) and the third quadrant ($180^\\circ + 45^\\circ = 225^\\circ$ or $5\\pi/4$). These are the two points where the sine and cosine functions have equal magnitude and sign.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{3\\pi}{4}, \\frac{5\\pi}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{4}, \\frac{5\\pi}{4}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{4}, \\frac{3\\pi}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{\\pi}{4}, \\frac{7\\pi}{4}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "exact_values",
+        "quadrants",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_057",
+      "questionText": "If $\\sec^{-1}(2) = x$, find the value of $x$:",
+      "explanation1": "The correct answer is C. The equation $\\sec^{-1}(2) = x$ is equivalent to $\\sec x = 2$, which means $\\cos x = 1/2$. In a full revolution $[0, 2\\pi]$, the cosine is $1/2$ at $60^\\circ$ ($\\pi/3$) and $300^\\circ$ ($5\\pi/3$). While the principal value of $\\sec^{-1}(2)$ is $\\pi/3$, the set of values that satisfy the equivalent trigonometric equation in a standard interval includes both angles.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "60, 120",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{3}, \\frac{4\\pi}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\pi}{3}, \\frac{5\\pi}{3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "60, 240",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "quadrants",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_058",
+      "questionText": "Find the value of $\\sin(210)$:",
+      "explanation1": "The correct answer is B. The angle $210^\\circ$ lies in the third quadrant, where the sine function is negative. Using the reference angle $\\alpha = 210^\\circ - 180^\\circ = 30^\\circ$, we evaluate $\\sin 210^\\circ = -\\sin 30^\\circ = -0.5$. This follows directly from the symmetry of the sine function across the axes.",
+      "explanation2": "Option A ($0.5$) is incorrect because it ignores the sign in the third quadrant. Option C and D ($0.866, -0.866$) are incorrect as they correspond to the sine of $60^\\circ$ or $120^\\circ$, not $30^\\circ$. The value must be negative and have a magnitude of $1/2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-0.5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0.866",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-0.866",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_values",
+        "quadrants",
+        "reference_angles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_059",
+      "questionText": "$\\frac{\\sec(\\theta)}{1 + \\sec(\\theta)} + \\frac{\\sec(\\theta)}{1 - \\sec(\\theta)} =$",
+      "explanation1": "The correct answer is C. To simplify $\\frac{\\sec\\theta}{1 + \\sec\\theta} + \\frac{\\sec\\theta}{1 - \\sec\\theta}$, we find a common denominator: $(1 + \\sec\\theta)(1 - \\sec\\theta) = 1 - \\sec^2\\theta = -\\tan^2\\theta$. The numerator becomes $\\sec\\theta(1 - \\sec\\theta) + \\sec\\theta(1 + \\sec\\theta) = 2\\sec\\theta$. The expression is thus $\\frac{2\\sec\\theta}{-\\tan^2\\theta} = \\frac{2}{\\cos\\theta} \\cdot \\frac{-\\cos^2\\theta}{\\sin^2\\theta} = \\frac{-2\\cos\\theta}{\\sin^2\\theta} = -2\\cot\\theta\\csc\\theta$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-2\\sec(\\theta)\\tan^2(\\theta)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-2\\cot(\\theta)\\csc^2(\\theta)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-2\\cot(\\theta)\\csc(\\theta)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-2\\cos(\\theta)\\sin^2(\\theta)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "simplification",
+        "algebraic_trigonometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_060",
+      "questionText": "What is the period of $\\sin(4\\theta)$?",
+      "explanation1": "The correct answer is D. The period of $\\sin(ax)$ is calculated as $2\\pi / |a|$. For $\\sin(4\\theta)$, $a = 4$, so the period is $2\\pi / 4$, which simplifies to $\\pi / 2$. This indicates that the sine wave completes one full cycle every $90^\\circ$, reflecting a horizontal compression by a factor of $4$.\n\nOption A ($\\pi$) is the period for $a=2$. Option B ($4\\pi$) is the period for $a=0.5$. Option C ($2\\pi$) is the fundamental period for $a=1$. These choices fail to correctly divide the fundamental period by the frequency coefficient $4$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/2$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "graphs",
+        "trigonometric_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_061",
+      "questionText": "$\\sin^{-1}(x) + \\cos^{-1}(x) = ?$",
+      "explanation1": "The correct answer is D. This is a fundamental identity for inverse trigonometric functions: $\\sin^{-1} x + \\cos^{-1} x = \\pi/2$. It stems from the fact that sine and cosine are co-functions; the angle whose sine is $x$ and the angle whose cosine is $x$ are complementary in a right-angled triangle. This identity holds for all $x$ in the domain $[-1, 1]$.",
+      "explanation2": "Options A, B, and C are incorrect because they suggest different angular sums. A sum of $\\pi$ or $2\\pi$ would not reflect the complementary nature of the sine and cosine ratios for a given value $x$ within the unit circle geometry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/2$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "identities",
+        "co-functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_062",
+      "questionText": "If a line intersects two sides of a triangle in such a way that it divides two sides proportionally then the line will be ____ to the 3rd side.",
+      "explanation1": "The correct answer is C. This is the converse of the Basic Proportionality Theorem (also known as Thales's Theorem). It states that if a line divides any two sides of a triangle in the same ratio, then the line must be parallel to the third side. This is a foundational theorem in triangle geometry and similarity.",
+      "explanation2": "Option A and B are incorrect because intersection or perpendicularity are not necessary consequences of proportional division. Proportionality in Euclidean geometry specifically implies parallelism in this configuration, ensuring the smaller triangle formed is similar to the original.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intersect",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Perpendicular",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Parallel",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "proportionality",
+        "triangle_theorems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_063",
+      "questionText": "$\\sin(4x) =$",
+      "explanation1": "The correct answer is B. Expanding $\\sin(4x)$ as $\\sin(2 \\cdot 2x) = 2\\sin 2x \\cos 2x$. Substituting double angle formulas: $2(2\\sin x \\cos x)(\\cos^2 x - \\sin^2 x) = 4\\sin x \\cos x(\\cos^2 x - \\sin^2 x) = 4\\sin x \\cos^3 x - 4\\sin^3 x \\cos x$. This correctly expands the quadruple angle into terms of the base angle $x$.",
+      "explanation2": "Option A is incorrect as it represents part of a squared identity. Option C is just a partial expansion and not in terms of $x$. Option D is incorrect due to a misplacement of powers and coefficients that does not satisfy the double angle product.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4\\sin^2(x)\\cos^2(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4\\sin(x)\\cos^3(x) - 4\\sin^3(x)\\cos(x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$4\\sin(2x)\\cos(2x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4\\sin^2(x)\\cos^3(x) - 4\\sin^3(x)\\cos^2(x)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "expansion",
+        "trigonometric_identities",
+        "multiple_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_064",
+      "questionText": "Simplify the following expression: $\\frac{\\sin(4x) - \\cos(4x)}{\\sin(4x) + \\cos(4x)}$:",
+      "explanation1": "The correct answer is D. We can verify this by expanding the expression in D: $\\frac{-\\cos(8x)}{1 + \\sin(8x)} = \\frac{-(\\cos^2(4x) - \\sin^2(4x))}{(\\cos(4x) + \\sin(4x))^2} = \\frac{-(\\cos(4x) - \\sin(4x))(\\cos(4x) + \\sin(4x))}{(\\cos(4x) + \\sin(4x))^2} = \\frac{-(\\cos(4x) - \\sin(4x))}{\\cos(4x) + \\sin(4x)} = \\frac{\\sin(4x) - \\cos(4x)}{\\sin(4x) + \\cos(4x)}$. This matches the original expression.\n\nOptions A and B are incorrect as they result in completely different trigonometric forms that do not simplify to the given ratio. Option C is incorrect because it involves cotangent squared terms, which are not equivalent to the linear combination of sine and cosine provided in the question.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\sin(4x)\\cos(4x)}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\sin(8x)}{\\cos(8x)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\cos^2(8x)}{\\sin^2(8x)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{-\\cos(8x)}{1 + \\sin(8x)}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "double_angle_formulas",
+        "simplification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_065",
+      "questionText": "$\\sin(P) + \\sin(Q) =$",
+      "explanation1": "The correct answer is A. This is the standard Sum-to-Product formula for sine. It states that $\\sin P + \\sin Q = 2\\sin((P+Q)/2)\\cos((P-Q)/2)$. These formulas are derived from the sum and difference identities and are used to transform a sum of trigonometric functions into a product, which is often easier for solving equations or integrating.",
+      "explanation2": "Option B is the formula for $\\sin P - \\sin Q$. Option C is the formula for $\\cos P + \\cos Q$. Option D is related to $\\cos Q - \\cos P$. Each of these product-to-sum identities has a specific combination of sine and cosine functions that must be strictly followed.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\sin\\left(\\frac{P+Q}{2}\\right)\\cos\\left(\\frac{P-Q}{2}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2\\cos\\left(\\frac{P+Q}{2}\\right)\\sin\\left(\\frac{P-Q}{2}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2\\cos\\left(\\frac{P+Q}{2}\\right)\\cos\\left(\\frac{P-Q}{2}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2\\sin\\left(\\frac{P+Q}{2}\\right)\\sin\\left(\\frac{P-Q}{2}\\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "sine_function",
+        "sum_to_product_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_066",
+      "questionText": "Find the period of: $f(x) = \\tan(x) + \\sin(x/2)$:",
+      "explanation1": "The correct answer is C. The period of a sum of periodic functions is the Least Common Multiple (LCM) of their individual periods. The period of $\\tan x$ is $\\pi$. The period of $\\sin(x/2)$ is $2\\pi / (1/2) = 4\\pi$. The LCM of $\\pi$ and $4\\pi$ is $4\\pi$. Therefore, the function $f(x)$ completes one full cycle every $4\\pi$ units.\n\nOptions A, B, and D are incorrect because they are either not common multiples of the two individual periods or they are not the *least* common multiple. For instance, $2\\pi$ is not a multiple of $4\\pi$, and $8\\pi$ is a multiple but not the smallest one.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$8\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "composite_functions",
+        "least_common_multiple"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_067",
+      "questionText": "Find the solution of $\\tan(x) = \\cot(x)$ for interval [0, 360]:",
+      "explanation1": "The correct answer is C. The equation $\\tan x = \\cot x$ implies $\\tan x = 1/\\tan x$, so $\\tan^2 x = 1$, which gives $\\tan x = \\pm 1$. In the interval $[0, 360^\\circ]$, $\\tan x = 1$ at $45^\\circ$ and $225^\\circ$, and $\\tan x = -1$ at $135^\\circ$ and $315^\\circ$. All four angles satisfy the original equality where the slope equals its reciprocal.\n\nOptions A and B are incomplete as they miss one or more of the valid solutions within the specified $360^\\circ$ range. Accurate solution sets for such quadratic-like trigonometric equations must include all relevant quadrants.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0, 45, 225, 315",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "45, 225, 315",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "45, 135, 225, 315",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tangent_function",
+        "exact_values",
+        "trigonometric_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_068",
+      "questionText": "Which of the following is incorrect?",
+      "explanation1": "The correct answer is B because it incorrectly states the Pythagorean identity. The correct identity is $1 + \\tan^2 x = \\sec^2 x$. The expression $1 - \\tan^2 x = \\sec^2 x$ is mathematically false for non-zero tangent values. Options A and C are correct restatements of the fundamental Pythagorean identities for cosine and cotangent respectively.\n\nThere is no 'incorrect' aspect to options A and C as they are mathematically sound. Option D is incorrect because option B provides a clear example of an invalid trigonometric relationship, making 'None of these' an invalid choice.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos^2(x) = 1 - \\sin^2(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1 - \\tan^2(x) = \\sec^2(x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\cot^2(x) = \\csc^2(x) - 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "pythagorean_identities",
+        "verification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_069",
+      "questionText": "If hypotenuse of a Right-Angled Triangle measures 34 units, then circumradius of circumcircle formed will be?",
+      "explanation1": "The correct answer is A. For any right-angled triangle, the circumcenter is located exactly at the midpoint of the hypotenuse. Consequently, the circumradius $R$ is equal to half the length of the hypotenuse. Given a hypotenuse of $34$ units, the circumradius is $34/2 = 17$ units.",
+      "explanation2": "Option B is incorrect as it doubles the hypotenuse. Option C is incorrect as it suggests the radius equals the full diameter (hypotenuse). Option D is incorrect because a definitive geometric relationship exists that allows for the calculation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "17",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "68",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "34",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "right_triangles",
+        "circumradius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_070",
+      "questionText": "If Area of a triangle measures 400 square units, sides a and b measure 20 and 80 units respectively, find the value of angle $\\gamma$.",
+      "explanation1": "The correct answer is B. Using the area formula $Area = \\frac{1}{2}ab \\sin \\gamma$, we substitute the knowns: $400 = \\frac{1}{2}(20)(80) \\sin \\gamma$. This simplifies to $400 = 800 \\sin \\gamma$, which means $\\sin \\gamma = 400/800 = 0.5$. The angle whose sine is $0.5$ is $30^\\circ$.",
+      "explanation2": "Options A, C, and D ($15, 45, 60$) are incorrect because their sines are not $0.5$. Specifically, $\\sin 45^\\circ \\approx 0.707$ and $\\sin 60^\\circ \\approx 0.866$, which would yield areas of approximately $565.6$ and $692.8$ respectively, rather than $400$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "15",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "30",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "45",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "60",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "area_of_triangle",
+        "trigonometric_formulas",
+        "inverse_sine"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_071",
+      "questionText": "In which of the following shapes can a circle generally NOT be inscribed?",
+      "explanation1": "A circle can be inscribed in a quadrilateral (making it a tangential quadrilateral) if the sums of its opposite sides are equal. While all triangles and squares have incircles, a generic parallelogram (that is not a rhombus) and a generic rectangle (that is not a square) do not satisfy this condition. Among the choices, B and D are technically correct for the general case, but 'Parallelogram' is the standard answer in geometry curricula to contrast with the square and rhombus.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Square",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parallelogram",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Triangle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Rectangle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "quadrilaterals",
+        "inscribed_circles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_072",
+      "questionText": "Range of $y = \\sec^{-1}(x)$ is:",
+      "explanation1": "The correct answer is A. The range of the inverse secant function $y = \\sec^{-1} x$ corresponds to the restricted domain of the secant function used to make it invertible. By convention, this range is defined as $[0, \\pi]$ excluding the value where secant is undefined, which is $\\pi/2$. This ensures the function is monotonic and well-defined.\n\nOption B and D describe the domain of the inverse secant function ($|x| \\geq 1$), not its range. Option C describes the range of the inverse cosecant function, which is centered around zero rather than the first and second quadrants.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$[0, \\pi], y \\neq \\pi/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$y \\geq 1, \\text{ or } y \\leq -1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$[-\\pi/2, \\pi/2], y \\neq 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$y \\leq -1 \\text{ or } y \\geq 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "domain_and_range",
+        "secant_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_073",
+      "questionText": "A ladder is laying against a wall making an angle of 60 degrees. If height of the wall is 30m, find the length of the ladder?",
+      "explanation1": "The correct answer is B. Let $L$ be the length of the ladder. Using the sine ratio for the right triangle formed by the ladder and the wall, $\\sin 60^\\circ = \\text{Opposite} / \\text{Hypotenuse} = 30 / L$. Since $\\sin 60^\\circ = \\sqrt{3}/2$, we have $\\sqrt{3}/2 = 30/L$. Solving for $L$ gives $L = 60 / \\sqrt{3} = 20\\sqrt{3}$ meters.\n\nOption A ($30$) is incorrect as the hypotenuse must be longer than the legs. Option C and D involve $\\sqrt{2}$, which arises in $45^\\circ$ triangles but not in the $30-60-90$ geometry described in this problem.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "30",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$20\\sqrt{3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$30\\sqrt{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$60\\sqrt{2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "exact_values",
+        "right_triangles",
+        "trigonometry_applications"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_074",
+      "questionText": "Which of the following is not periodic?",
+      "explanation1": "The correct answer is C. The function $\\cos(\\sqrt{x})$ is not periodic because the rate of change of the argument $\\sqrt{x}$ decreases as $x$ increases. This means the 'distance' between successive peaks of the cosine wave grows larger and larger, preventing the function from repeating itself at a constant interval $T$.",
+      "explanation2": "Options A, B, and D are all periodic. $\\sin^2 x$ has a period of $\\pi$. $4\\sin x$ has a period of $2\\pi$. $\\cos 2x$ has a period of $\\pi$. These functions all satisfy the condition $f(x+T) = f(x)$ for a constant $T$, unlike the square root variant.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sin^2(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4\\sin(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\cos(\\sqrt{x})$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\cos(2x)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "periodicity",
+        "graphs",
+        "function_properties"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 74
+  }
+}

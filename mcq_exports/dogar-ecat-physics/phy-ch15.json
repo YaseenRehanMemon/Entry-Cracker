@@ -1,0 +1,1164 @@
+{
+  "name": "Alternating Current",
+  "slug": "phy-ch15",
+  "sortOrder": 15,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_001",
+      "questionText": "An alternating current or voltage",
+      "explanation1": "Alternating current (AC) or voltage is characterized by two key features: (1) its magnitude varies continuously with time, typically following a sinusoidal pattern ($V = V_0 \\sin(2\\pi ft)$), and (2) its direction reverses periodically at regular time intervals determined by the frequency. Option D completely captures both aspects, while other options describe only partial characteristics of AC.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "fluctuates oft and on",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "varies in magnitude alone",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "changes its direction again and again",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "changes its magnitude harmonically and reverses its direction of flow after regularly recurring intervals.",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "impedance",
+        "ac_circuits",
+        "parallel_resonance",
+        "lc_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_002",
+      "questionText": "To find the r.m.s value of an alternating current mathematically we need to have",
+      "explanation1": "The correct answer is B because in one complete cycle of a sine wave, the magnitude reaches its maximum value (peak) twice. Specifically, it reaches the positive peak $+V_0$ at the $90^\\circ$ phase and the negative peak $-V_0$ at the $270^\\circ$ phase. Although the directions are opposite, both are 'peak' values representing the maximum displacement from the zero-equilibrium position.",
+      "explanation2": "Option A is incorrect because the signal must oscillate through both positive and negative phases. Option C is incorrect because the value reaches the peak exactly twice, not four times. Option D is incorrect because the number of times the peak is reached per cycle is a geometric property of the wave shape and is independent of the frequency itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mean value of I^2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Square root of mean value of I^2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Square root of I^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Square of I/2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sinusoidal_waves",
+        "ac_fundamentals",
+        "peak_voltage",
+        "wave_period"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_003",
+      "questionText": "A pure variable resistor is connected in series with a pure capacitor of fixed capacitance: the impedance of the circuit",
+      "explanation1": "In a series RC circuit, the impedance is given by $Z = \\sqrt{R^2 + X_C^2}$, where $X_C = \\frac{1}{2\\pi fC}$ is the capacitive reactance. Since the capacitance is fixed, $X_C$ remains constant. When the variable resistance R increases, the term $R^2$ increases, causing the overall impedance Z to increase. The impedance is directly dependent on the resistance value in this configuration.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remains",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Becomes infinite",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Becomes zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Increases",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "impedance",
+        "ac_circuits",
+        "parallel_resonance",
+        "lc_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_004",
+      "questionText": "An ammeter connected in an AC circuit measures",
+      "explanation1": "The correct answer is B because in one complete cycle of a sine wave, the magnitude reaches its maximum value (peak) twice. Specifically, it reaches the positive peak $+V_0$ at the $90^\\circ$ phase and the negative peak $-V_0$ at the $270^\\circ$ phase. Although the directions are opposite, both are 'peak' values representing the maximum displacement from the zero-equilibrium position.",
+      "explanation2": "Option A is incorrect because the signal must oscillate through both positive and negative phases. Option C is incorrect because the value reaches the peak exactly twice, not four times. Option D is incorrect because the number of times the peak is reached per cycle is a geometric property of the wave shape and is independent of the frequency itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Exact value of current",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "rms value of current",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Average value of current",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Peak value of current",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sinusoidal_waves",
+        "ac_fundamentals",
+        "peak_voltage",
+        "wave_period"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_005",
+      "questionText": "You could increase the time constant of an RC circuit by",
+      "explanation1": "The time constant of an RC circuit is $\\tau = RC$. Adding a capacitor in parallel increases the total capacitance ($C_{total} = C_1 + C_2$), which directly increases $\\tau$. Adding a resistor in parallel would decrease the total resistance, reducing $\\tau$. Changing voltage amplitude or component positions does not affect the time constant, which depends only on R and C values.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "adding a resistor in parallel with the circuit resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "adding a capacitor in parallel with the circuit capacitance",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "increasing the amplitude of the input voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "exchanging the positions of the resistor and capacitor in the circuit",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "eddy_currents",
+        "magnetic_materials",
+        "soft_iron"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_021",
+      "questionText": "An inductor coil when consume no energy, is called",
+      "explanation1": "The correct answer is B because a choke coil (or simply a 'choke') is an inductor used in AC circuits to limit current without the significant energy loss associated with a resistor. An ideal choke has high inductance and negligible resistance, meaning its power factor is nearly zero. This allows it to control the current while consuming almost no real electrical energy, hence being called 'wattless'.",
+      "explanation2": "Option A is a general term; not all coils are designed to have zero energy consumption. Option C refers to a specific donut-shaped geometry of a coil but does not imply the functional property of zero energy consumption. Option D is incorrect because 'choke' is the standard technical term for this specific application of an inductor.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A coil",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Choke",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Toroid",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inductance",
+        "ac_circuits",
+        "choke_coil",
+        "energy_efficiency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_006",
+      "questionText": "What is the total opposition to current in a series RC circuit called?",
+      "explanation1": "Impedance (Z) is the total opposition to current flow in an AC circuit, combining both resistance (R) and reactance (X). In a series RC circuit, $Z = \\sqrt{R^2 + X_C^2}$. Resistance opposes current in both AC and DC circuits, reactance is the opposition due to capacitors or inductors alone, and inductance is a property of inductors. Only impedance represents the combined total opposition in AC circuits.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "impedance",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "inductance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "reactance",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "resistance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_waves",
+        "maxwell_equations",
+        "hertz_experiment",
+        "physics_history"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_007",
+      "questionText": "What is the reactance value for a capacitor installed in a DC circuit?",
+      "explanation1": "Capacitive reactance is given by $X_C = \\frac{1}{2\\pi fC}$. For DC circuits, the frequency $f = 0$, which makes $X_C = \\frac{1}{0} = \\infty$. This means a capacitor blocks DC current completely after it becomes fully charged. The capacitor acts as an open circuit to steady DC, allowing only transient current during the charging phase.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "moderate",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "infinite",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "cannot tell",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "sinusoidal_waves",
+        "ac_fundamentals",
+        "instantaneous_voltage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_008",
+      "questionText": "In an rc circuit, a capacitor and an input resistor are connected in series with an ac signal. What filter action will result?",
+      "explanation1": "The correct answer is C because in an RC series configuration where the output is typically taken across the resistor, the capacitor acts as a frequency-dependent impedance. At low frequencies, $X_C$ is very high, blocking the signal. At high frequencies, $X_C$ is very low, allowing the signal to pass to the resistor. This behavior defines a high-pass filter, which favors high-frequency components while attenuating low ones.",
+      "explanation2": "Option A is incorrect because a low-pass filter would require the output to be taken across the capacitor. Options B and D are incorrect because simple RC circuits produce first-order frequency responses that are either high-pass or low-pass; band-pass and band-stop filters generally require the addition of an inductive component (RLC) or multiple stages.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "low-pass",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "band-pass",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "high-pass",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "band-stop",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rc_circuit",
+        "ac_circuits",
+        "high_pass_filter",
+        "frequency_response"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_009",
+      "questionText": "How is ac current related to ac voltage in a purely capacitive circuit?",
+      "explanation1": "The correct answer is A because in a purely capacitive AC circuit, the current and voltage are not in phase. Due to the charging and discharging mechanism, the current reaches its peak value a quarter of a cycle before the voltage does. This translates to a phase lead of $90^\\circ$ ($\\pi/2$ radians). A common mnemonic used to remember this is 'CIVIL', where Current (I) comes before Voltage (V) in a Capacitor (C).",
+      "explanation2": "Option B is incorrect because current lags voltage in an inductive circuit, not a capacitive one. Option C is incorrect because $0.707$ ($\\frac{1}{\\sqrt{2}}$) relates the peak and RMS values, not the phase relationship between current and voltage. Option D is correct in direction but lacks the specific phase angle of $90^\\circ$ required for a 'purely' capacitive circuit.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "AC current leads AC voltage by 90°.",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "AC current lags ac voltage.",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "AC current is 0.707 of the ac voltage.",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "AC current leads ac voltage.",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "phase_relationship",
+        "ac_fundamentals",
+        "phasor_diagram"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_010",
+      "questionText": "What is the impedance of an ac RC parallel circuit if the resistance is 12 ohms and the capacitive reactance equals 5 ohms?",
+      "explanation1": "The correct answer is C. For a parallel RC circuit, the impedance $Z$ is calculated using the reciprocal formula: $\\frac{1}{Z} = \\sqrt{(\\frac{1}{R})^2 + (\\frac{1}{X_C})^2}$. Substituting $R=12$ and $X_C=5$, we obtain $\\frac{1}{Z} = \\sqrt{\\frac{1}{144} + \\frac{1}{25}} = \\sqrt{\\frac{25+144}{3600}} = \\frac{13}{60}$. Therefore, $Z = \\frac{60}{13} \\approx 4.6\\text{ ohms}$. This shows that the total impedance in parallel is less than any individual branch resistance.",
+      "explanation2": "Options A, B, and D are incorrect because they result from misapplying the series formula or algebraic mistakes. Option D (13 ohms) specifically comes from incorrectly using the series impedance formula $Z = \\sqrt{12^2 + 5^2}$. In a parallel circuit, the total opposition must be smaller than the smallest branch resistance (5 ohms in this case).",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "4.6 ohms",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3.5 ohms",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4.6 ohms",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "13 ohms",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ac_circuits",
+        "parallel_rc_circuit",
+        "impedance_calculation",
+        "phasor_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_011",
+      "questionText": "The instantaneous value of A.C voltage is given by",
+      "explanation1": "The instantaneous value of AC voltage follows a sinusoidal variation: $V = V_0 \\sin(2\\pi ft)$, where $V_0$ is the peak voltage, $f$ is the frequency in Hz, and $t$ is time in seconds. The argument $2\\pi ft = \\omega t$ represents the phase angle in radians. Option A has an incorrect $f/t$ term (frequency divided by time instead of multiplied).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "V = Vo sin 2π f/t",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "V = Vo sin 2π ft",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "V = sin 2π ft / Vo",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Vo sin f / sin 2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "impedance",
+        "ac_circuits",
+        "parallel_resonance",
+        "lc_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_012",
+      "questionText": "During each cycle, alternating voltage reaches a peak value:",
+      "explanation1": "The correct answer is B because in one complete cycle of a sine wave, the magnitude reaches its maximum value (peak) twice. Specifically, it reaches the positive peak $+V_0$ at the $90^\\circ$ phase and the negative peak $-V_0$ at the $270^\\circ$ phase. Although the directions are opposite, both are 'peak' values representing the maximum displacement from the zero-equilibrium position.",
+      "explanation2": "Option A is incorrect because the signal must oscillate through both positive and negative phases. Option C is incorrect because the value reaches the peak exactly twice, not four times. Option D is incorrect because the number of times the peak is reached per cycle is a geometric property of the wave shape and is independent of the frequency itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "One time",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Two times",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Four times",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A number of times depending on the frequency",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sinusoidal_waves",
+        "ac_fundamentals",
+        "peak_voltage",
+        "wave_period"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_013",
+      "questionText": "In alternating current, the average power delivered during a cycle is",
+      "explanation1": "The correct answer is A because eddy currents are circulating currents induced within a bulk conductor by a varying magnetic field. To reduce these currents and the resulting heat loss, the core is constructed from thin, insulated laminations of soft iron. Soft iron is preferred due to its high magnetic permeability and low hysteresis loss. Lamination restricts the currents to small loops within each sheet, drastically reducing their magnitude and energy dissipation.",
+      "explanation2": "Option B is essentially a repeat of A but less specific regarding the iron properties. Option C and D are incorrect because thick pieces of cobalt or nickel would facilitate larger eddy currents due to their bulk volume and lack of lamination. Furthermore, while cobalt and nickel are ferromagnetic, soft iron is the standard material for transformer cores due to its superior magnetic properties and cost-effectiveness in engineering applications.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "One",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "I^2 R",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "R^2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "eddy_currents",
+        "magnetic_materials",
+        "soft_iron"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_014",
+      "questionText": "A.C. ammeter measures alternating current as",
+      "explanation1": "AC ammeters are calibrated to display the root mean square (RMS) value of alternating current. The RMS value ($I_{rms} = \\frac{I_0}{\\sqrt{2}}$ for sinusoidal AC) represents the equivalent DC current that would produce the same heating effect in a resistor. This is the most useful measure for practical applications since it directly relates to power dissipation ($P = I_{rms}^2 R$).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Instantaneous value",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Root mean square value",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Peak to peak value",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Average value",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_waves",
+        "maxwell_equations",
+        "hertz_experiment",
+        "physics_history"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_015",
+      "questionText": "The angle θ in equation V = Vo sin θ specifies:",
+      "explanation1": "The correct answer is B because in the equation $V = V_0 \\sin \\theta$, the angle $\\theta$ (often expressed as $\\omega t$) represents the phase of the wave at a specific moment in time. By plugging a specific $\\theta$ into the sine function, we determine the voltage $V$ at that exact instant. Thus, the equation serves to calculate the instantaneous value of the alternating voltage.",
+      "explanation2": "Options A and C are incorrect because the average and RMS values are statistical constants derived over a full cycle and do not depend on the specific instantaneous angle $\\theta$. These values characterize the entire waveform rather than its value at a single point in the cycle. Option D is incorrect as the relationship is a fundamental definition of sinusoidal signals.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Average value",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Instantaneous value",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Root mean square value",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "sinusoidal_waves",
+        "ac_fundamentals",
+        "instantaneous_voltage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_016",
+      "questionText": "The r.m.s value of alternating current is equal to its maximum value at angle of",
+      "explanation1": "The correct answer is B. The relationship between RMS current $I_{rms}$ and peak current $I_0$ is $I_{rms} = \\frac{I_0}{\\sqrt{2}}$. The instantaneous current is given by $I = I_0 \\sin\\theta$. For $I = I_{rms}$, we must have $I_0 \\sin\\theta = \\frac{I_0}{\\sqrt{2}}$, which simplifies to $\\sin\\theta = \\frac{1}{\\sqrt{2}}$. This condition is met when the phase angle $\\theta$ is $45^\\circ$.",
+      "explanation2": "Options A, C, and D are incorrect because the sine values for $30^\\circ$, $60^\\circ$, and $90^\\circ$ are $0.5$, $\\frac{\\sqrt{3}}{2}$, and $1$, respectively. None of these match the required $\\frac{1}{\\sqrt{2}}$ ($\\approx 0.707$) ratio that defines the relationship between the peak value and the root-mean-square value of a sinusoidal function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "30°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "45°",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "60°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "90°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "trigonometry_in_physics",
+        "ac_fundamentals",
+        "rms_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_017",
+      "questionText": "In A.C. through capacitor, current leads the voltage by",
+      "explanation1": "The correct answer is B because in an AC circuit with a pure capacitor, the current leads the voltage by $90^\\circ$, which is equivalent to $\\pi/2$ radians. This phase difference occurs because the current is the rate of change of charge ($I = C \\frac{dV}{dt}$); the current is maximum when the voltage is changing most rapidly (at the zero crossing), and zero when the voltage is at its peak.",
+      "explanation2": "Option A is incorrect because a $\\pi$ phase difference represents an inversion, not a capacitive lead. Option C is incorrect as $\\pi/4$ would occur in an RC circuit where resistance and reactance are equal, but not in a pure capacitor. Option D is incorrect because the $\\pi/2$ lead is a well-established fundamental property of capacitive reactance.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "π rads",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "π/2 rads",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "π/4 rads",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "ac_fundamentals",
+        "phasor_diagram",
+        "phase_lead"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_018",
+      "questionText": "The power factor of resonance series circuit is",
+      "explanation1": "The correct answer is A because at resonance in a series RLC circuit, the inductive reactance $X_L$ and capacitive reactance $X_C$ cancel each other out ($X_L = X_C$). This results in a purely resistive circuit where the phase difference $\\phi$ between voltage and current is zero. Since the power factor is defined as $\\cos \\phi$, and $\\cos 0^\\circ = 1$, the power factor at resonance is unity.",
+      "explanation2": "Option B is incorrect because a power factor of zero occurs in purely reactive circuits where $\\phi = 90^\\circ$. Options C and D are incorrect because at resonance, the alignment of voltage and current ensures the maximum possible power factor, which is 1. This represents the condition where real power is maximized for a given RMS current.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_factor",
+        "resonance",
+        "rlc_circuit",
+        "ac_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_019",
+      "questionText": "At resonance, the impedance of RLC series circuit is",
+      "explanation1": "The correct answer is C because alternating current allows for the efficient use of transformers to step up voltage for long-distance transmission. By transmitting power at very high voltages, the current $I$ is significantly reduced for a given power level $P = VI$. Since power loss in transmission lines is governed by the relation $P_{loss} = I^2 R$, reducing the current leads to a quadratic decrease in energy dissipation, making AC superior for grid distribution.",
+      "explanation2": "Option A is incorrect because while AC generators are efficient, the primary reason for transmission choice is loss reduction, not just ease of generation. Option B is incorrect because rectification (converting AC to DC) is actually a disadvantage in the context of transmission cost, though it is used in HVDC systems. Option D is incorrect as AC is not inherently safer than DC; both can cause fatal accidents depending on the voltage and current levels.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Minimum",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Determinate",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformers",
+        "power_loss",
+        "alternating_current",
+        "electric_transmission"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_020",
+      "questionText": "In pure inductor the power dissipation is",
+      "explanation1": "The correct answer is C because in a pure inductor, the current lags the voltage by exactly $90^\\circ$. The average power is $P = V_{rms}I_{rms}\\cos\\phi$. Since $\\phi = 90^\\circ$ and $\\cos 90^\\circ = 0$, no real power is dissipated as heat. The energy is temporarily stored in the magnetic field and then returned to the source, making the net energy consumption over a full cycle zero.",
+      "explanation2": "Options A and B are incorrect because they fail to account for the phase-shifting nature of reactive components. Only resistance consumes real power; ideal inductors and capacitors only 'borrow' and 'return' energy, resulting in zero power dissipation. Option D is incorrect because the zero-power result is a fundamental theorem in AC analysis.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_dissipation",
+        "inductor",
+        "ac_fundamentals",
+        "reactive_power"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_022",
+      "questionText": "The impedance of the RL series circuit is",
+      "explanation1": "The impedance $Z$ of an RL series circuit represents the total opposition to alternating current. It is the phasor sum of resistance $R$ and inductive reactance $X_L$. Using the impedance triangle, where $R$ is on the real axis and $X_L = \\omega L$ is on the imaginary axis, the magnitude is $Z = \\sqrt{R^2 + X_L^2} = \\sqrt{R^2 + (\\omega L)^2}$. Option B gives the square of impedance. Option C includes capacitive reactance, which applies to RC or RLC circuits, not pure RL circuits.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Z = \\sqrt{R^2 + (\\omega L)^2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$Z = R^2 + (\\omega L)^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$Z = \\sqrt{R^2 + (1/\\omega C)^2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inductive_reactance",
+        "impedance",
+        "alternating_current",
+        "rl_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_023",
+      "questionText": "In a three phase AC generator, three coils are connected and inclined at an angle",
+      "explanation1": "In a three-phase AC generator, three identical coils are mounted on the same rotor but displaced from each other by 120° mechanically. This arrangement produces three sinusoidal voltages that are 120° out of phase with each other electrically. The 120° separation ensures balanced three-phase power delivery and is fundamental to three-phase system operation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "60°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "120°",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "180°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_storage",
+        "ac_circuits",
+        "average_power",
+        "inductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_024",
+      "questionText": "The peak voltage in a 220 Volt A.C. supply is nearly:",
+      "explanation1": "The stated 220V AC supply refers to the RMS (root mean square) voltage. The relationship between peak voltage and RMS voltage for sinusoidal AC is $V_0 = V_{rms} \\times \\sqrt{2}$. Therefore, $V_0 = 220 \\times \\sqrt{2} = 220 \\times 1.414 \\approx 311$ volts. The peak voltage represents the maximum instantaneous value reached during each cycle.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "220 volt",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "353 volt",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "311 volt",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "440 volt",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformers",
+        "efficiency",
+        "magnetic_induction",
+        "eddy_currents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_025",
+      "questionText": "A wire is bent into a ring of radius R is given a charge q. The magnitude of the electrical field at its center is",
+      "explanation1": "For a uniformly charged ring, the electric field at the center is zero due to symmetry. Every charge element $dq$ on the ring produces an electric field at the center, but for each such element, there exists an identical charge element on the opposite side of the ring producing an equal and opposite field. All contributions cancel out vectorially, resulting in a net electric field of zero at the center.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "3/2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "impedance",
+        "ac_circuits",
+        "parallel_resonance",
+        "lc_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_026",
+      "questionText": "Which scientist experimentally proved the existence of electromagnetic waves?",
+      "explanation1": "The correct answer is D because Heinrich Hertz was the physicist who first experimentally demonstrated the existence of electromagnetic waves in 1887. Using a spark-gap transmitter and a simple loop receiver, he confirmed that these waves possessed the properties of reflection, refraction, and interference, as predicted by Maxwell's equations. His work provided the empirical foundation for the entire field of wireless communication and electromagnetism.",
+      "explanation2": "Option A is incorrect; although J.C. Bose made significant contributions to microwave research, he was not the first to prove the existence of EM waves. Option B is incorrect because James Clerk Maxwell formulated the theoretical mathematical framework but did not perform the experimental verification. Option C is incorrect as Guglielmo Marconi focused on the practical application and commercialization of radio telegraphy rather than the initial discovery of the waves themselves.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sir J.C. Bose",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Maxwell",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Marconi",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hertz.",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetic_waves",
+        "maxwell_equations",
+        "hertz_experiment",
+        "physics_history"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_027",
+      "questionText": "Alternating current instead of direct current is used in long distance electric transmission because",
+      "explanation1": "The correct answer is C because alternating current allows for the efficient use of transformers to step up voltage for long-distance transmission. By transmitting power at very high voltages, the current $I$ is significantly reduced for a given power level $P = VI$. Since power loss in transmission lines is governed by the relation $P_{loss} = I^2 R$, reducing the current leads to a quadratic decrease in energy dissipation, making AC superior for grid distribution.",
+      "explanation2": "Option A is incorrect because while AC generators are efficient, the primary reason for transmission choice is loss reduction, not just ease of generation. Option B is incorrect because rectification (converting AC to DC) is actually a disadvantage in the context of transmission cost, though it is used in HVDC systems. Option D is incorrect as AC is not inherently safer than DC; both can cause fatal accidents depending on the voltage and current levels.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is easy to generate",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Rectification is possible",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Energy losses are minimum",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "It causes fewer accidents",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformers",
+        "power_loss",
+        "alternating_current",
+        "electric_transmission"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_028",
+      "questionText": "The core of any transformer is laminated so as to:",
+      "explanation1": "The correct answer is B because laminating the core of a transformer involves using thin sheets of soft iron insulated from each other. This construction breaks the continuous paths for eddy currents that are induced in the core due to the changing magnetic flux. By increasing the effective resistance to these circulating currents, the energy loss dissipated as heat ($I^2 R$ loss) is significantly minimized, thereby increasing the overall efficiency of the transformer.",
+      "explanation2": "Option A is incorrect because the secondary voltage is determined by the turns ratio, not the lamination of the core. Option C is incorrect; while lamination uses thin sheets, its primary purpose is electrical efficiency rather than weight reduction. Option D is incorrect because lamination can actually make the core slightly more complex to assemble compared to a solid block, though it does not necessarily compromise structural robustness.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the secondary voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Reduce the energy loss due to eddy currents",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Make it light weight",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Make it robust and strong",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformers",
+        "efficiency",
+        "magnetic_induction",
+        "eddy_currents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_029",
+      "questionText": "For a parallel resonant circuit at resonance, current from supply is:",
+      "explanation1": "The correct answer is A because at the resonance frequency in a parallel LC circuit (also known as an antiresonant circuit), the inductive reactance $X_L$ and capacitive reactance $X_C$ are equal in magnitude but opposite in phase. This leads to a theoretical infinite impedance in an ideal circuit, or a very high maximum impedance in a real circuit. Consequently, according to Ohm's Law $I = V/Z$, the current drawn from the external supply is minimized.",
+      "explanation2": "Option B is incorrect because maximum current is a characteristic of series resonance, where impedance is minimum. Option C is incorrect as the current is only zero in a purely ideal, lossless LC circuit; in practical circuits, a small current always flows to compensate for resistance. Option D is invalid because the behavior of current in a parallel resonant circuit is well-defined and predictable within the framework of AC circuit theory.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "minimum",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "impedance",
+        "ac_circuits",
+        "parallel_resonance",
+        "lc_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_030",
+      "questionText": "Eddy currents may be reduced by using:",
+      "explanation1": "The correct answer is A because eddy currents are circulating currents induced within a bulk conductor by a varying magnetic field. To reduce these currents and the resulting heat loss, the core is constructed from thin, insulated laminations of soft iron. Soft iron is preferred due to its high magnetic permeability and low hysteresis loss. Lamination restricts the currents to small loops within each sheet, drastically reducing their magnitude and energy dissipation.",
+      "explanation2": "Option B is essentially a repeat of A but less specific regarding the iron properties. Option C and D are incorrect because thick pieces of cobalt or nickel would facilitate larger eddy currents due to their bulk volume and lack of lamination. Furthermore, while cobalt and nickel are ferromagnetic, soft iron is the standard material for transformer cores due to its superior magnetic properties and cost-effectiveness in engineering applications.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Laminated core of soft iron",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Laminate core of soft iron",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Thick piece of cobalt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Thick piece of nickel",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "eddy_currents",
+        "magnetic_materials",
+        "soft_iron"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_031",
+      "questionText": "The power dissipation in a pure inductive or capacitance circuit is:",
+      "explanation1": "The correct answer is C because in a pure inductive or pure capacitive circuit, the phase difference $\\phi$ between the voltage and the current is exactly $90^\\circ$ ($\\pi/2$ radians). The average power dissipation is given by the formula $P = V_{rms} I_{rms} \\cos\\phi$. Since $\\cos(90^\\circ) = 0$, the power factor is zero, and no energy is dissipated as heat. The energy simply oscillates between the source and the reactive component.",
+      "explanation2": "Option A is incorrect because maximum power dissipation occurs in purely resistive circuits where the phase angle is zero. Option B is incorrect as power dissipation cannot be positive in a purely reactive component; the net work done over a complete cycle is zero. Option D is incorrect because the zero-power dissipation property is a fundamental theoretical result for ideal inductors and capacitors in alternating current circuits.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "positive",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_factor",
+        "phase_difference",
+        "ac_circuits",
+        "inductors_capacitors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_15_032",
+      "questionText": "The average power dissipated in a pure inductor of inductance L is:",
+      "explanation1": "The correct answer is D because an ideal inductor is a purely reactive component that stores energy in its magnetic field during one half of the AC cycle and returns it to the source during the next half. Since the voltage leads the current by $90^\\circ$, the average power $P_{avg} = V_{rms} I_{rms} \\cos(90^\\circ)$ equals zero. This implies that no electrical energy is permanently converted into heat or other forms of energy within the inductor.",
+      "explanation2": "Option A is incorrect because $1/2 LI^2$ represents the instantaneous energy stored in the magnetic field of the inductor, not the power dissipated over time. Options B and C are incorrect as they suggest non-zero power dissipation, which contradicts the fundamental property of an ideal inductor. In real-world applications, minor dissipation occurs only due to the internal resistance of the wire, which is ignored in 'pure' inductor problems.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/2 LI^2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "LI^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "LI^2/4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "energy_storage",
+        "ac_circuits",
+        "average_power",
+        "inductors"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:42:15.523Z",
+    "totalQuestions": 32
+  }
+}

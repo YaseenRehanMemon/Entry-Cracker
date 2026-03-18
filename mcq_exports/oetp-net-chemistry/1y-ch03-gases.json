@@ -1,0 +1,537 @@
+{
+  "name": "Gases",
+  "slug": "1y-ch03-gases",
+  "sortOrder": 3,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_CHEM_1_001_1y-ch03-gases",
+      "questionText": "2 gases at STP, with equal volume and equal pressure will have same",
+      "explanation1": "The correct answer is C based on Avogadro's Law, which states that equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules. At STP (Standard Temperature and Pressure), two gas samples with identical volumes must contain the same number of particles, independent of their molecular identity or molar mass. This principle is fundamental to the kinetic molecular theory of gases. Option A is incorrect because while average kinetic energy depends only on temperature ($K.E = \\frac{3}{2}kT$), the question emphasizes the equal volume condition, which directly relates to molecular count. Options B and D are incorrect because mass and weight depend on the molar mass of each gas; for example, 1 L of $H_2$ has much less mass than 1 L of $O_2$ despite containing the same number of molecules.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "K.E",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mass",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Number of molecules",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Weight",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ideal_gas_law",
+        "stp_conditions",
+        "avogadros_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_002_1y-ch03-gases",
+      "questionText": "Which of the following is constant during an isothermal process?",
+      "explanation1": "The correct answer is C because an isothermal process is defined by constant temperature ($\\Delta T = 0$) throughout the thermodynamic change. The system maintains thermal equilibrium with a heat reservoir, exchanging heat as needed to keep temperature unchanged. For an ideal gas, internal energy depends solely on temperature, so $\\Delta U = 0$ during isothermal processes. By the first law of thermodynamics, all heat absorbed is converted to work done by the system. Option A is incorrect because volume changes to accommodate pressure variations per Boyle's Law ($P \\propto \\frac{1}{V}$). Option B is incorrect because pressure varies inversely with volume. Option D is incorrect as constant pressure defines an isobaric process, not isothermal.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Volume",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Both b and c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "isothermal_process",
+        "boyles_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_003_1y-ch03-gases",
+      "questionText": "According to Charles Law, when temperature is reduced to half the volume will be",
+      "explanation1": "The correct answer is B based on Charles's Law, which states that the volume of a fixed mass of gas is directly proportional to its absolute temperature at constant pressure ($V \\propto T$). Mathematically, $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$. If the absolute temperature is halved ($T_2 = 0.5 T_1$), the volume must also halve ($V_2 = 0.5 V_1$) to maintain the constant ratio. This relationship requires temperature in Kelvin, not Celsius. Option A is incorrect because doubling volume requires doubling the absolute temperature. Option C is incorrect as quarter volume would need temperature reduced to one-fourth. Option D is incorrect because volume must change when temperature changes at constant pressure.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Half",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Quarter",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Same as original",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gas_laws",
+        "charles_law",
+        "absolute_temperature"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_004_1y-ch03-gases",
+      "questionText": "Gases behave ideal at",
+      "explanation1": "The correct answer is A because gases approach ideal behavior under conditions where intermolecular forces are negligible and the volume of the gas molecules is insignificant compared to the total container volume. At low pressure, molecules are widely separated, minimizing attractions. At high temperature, the increased kinetic energy allows molecules to overcome any remaining attractive forces. These specific conditions minimize the deviations described by the van der Waals equation, aligning real gas behavior with the Ideal Gas Law ($PV = nRT$).",
+      "explanation2": "Option B provides the same conditions but is often listed second in standard nomenclature. Option C is incorrect because low temperature reduces kinetic energy, allowing intermolecular forces to become dominant and causing significant deviation from ideality. Option D is incorrect because high pressure forces molecules into close proximity, making their finite volume non-negligible and increasing the impact of attractive forces, which leads to the non-ideal behavior observed in real gases.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low pressure and High temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "High temperature and Low pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Low pressure and Low temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "High temperature and High pressure",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_gases",
+        "ideal_gas_behavior",
+        "kinetic_molecular_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_005_1y-ch03-gases",
+      "questionText": "Statement of Graham's Law is",
+      "explanation1": "The correct answer is B. Graham's Law of Diffusion/Effusion states that the rate of diffusion or effusion of a gas is inversely proportional to the square root of its density (or molar mass) at constant temperature and pressure: $r \\propto \\frac{1}{\\sqrt{d}}$ or $r \\propto \\frac{1}{\\sqrt{M}}$. This relationship arises because at a given temperature, all gas molecules have the same average kinetic energy; lighter molecules must move faster to maintain this energy, resulting in higher diffusion rates. Option A is incorrect because it states direct proportionality, which contradicts experimental observations. Option C is incorrect because it omits the square root. Option D is incorrect because it incorrectly states direct (rather than inverse) proportionality to molar mass.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The rate of diffusion is directly proportional to the square root of its density",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The rate of diffusion is inversely proportional to the square root of its density",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "The rate of diffusion is inversely proportional to its density",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The rate of effusion is directly proportional to the square root of its molar mass",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_molecular_theory",
+        "diffusion",
+        "grahams_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_006_1y-ch03-gases",
+      "questionText": "Real gases deviate significantly from ideal gas behavior at",
+      "explanation1": "The correct answer is A because real gases deviate from ideality when the assumptions of negligible molecular volume and zero intermolecular forces fail. At high pressure, molecules are forced together, and their finite volume becomes a significant fraction of the total space. At low temperature, molecular kinetic energy decreases, allowing van der Waals forces to pull molecules together. These combined effects cause the gas to exert less pressure and occupy different volumes than the Ideal Gas Law predicts.",
+      "explanation2": "Option B is incorrect because high temperature and low pressure are the specific conditions under which real gases behave most ideally, as intermolecular forces are minimized and molecules are far apart. Option C is incorrect because it includes the ideal conditions from Option B. Option D is incorrect as the conditions described in A are the primary physical causes for the deviation of real gases, such as $CO_2$ or $NH_3$, from theoretical behavior.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low temperature and high pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "High temperature and low pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_gases",
+        "van_der_waals_forces",
+        "non_ideal_behavior"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_007_1y-ch03-gases",
+      "questionText": "Liquid crystals are used for:",
+      "explanation1": "The correct answer is D because liquid crystals possess unique optical and physical properties that make them suitable for a variety of technological applications. They are the fundamental component of Liquid Crystal Displays (LCDs) due to their ability to rotate the plane of polarized light under an electric field. Furthermore, their sensitivity to temperature changes allows them to be used in thermography and specialized thermometers. They are also employed in medical imaging to detect thermal gradients in the human body.",
+      "explanation2": "While Options A, B, and C identify valid uses of liquid crystals, none of them encompass the full range of modern applications. Choosing only one would be incomplete, as liquid crystals are simultaneously used in electronics, medicine, and engineering. The 'All of these' option correctly reflects the versatile nature of these substances, which exist in a mesophase state between solid crystals and isotropic liquids.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Making LCD",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Optical Imaging",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Making thermometers",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "states_of_matter",
+        "liquid_crystals",
+        "applications_of_matter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_008_1y-ch03-gases",
+      "questionText": "Excluded volume is not equal to the actual volume of gas molecules and is represented by:",
+      "explanation1": "The correct answer is A. In the van der Waals equation of state for real gases, the constant $b$ represents the excluded volume (co-volume), accounting for the finite size of gas molecules. This correction reduces the effective volume available for molecular motion from $V$ to $(V - nb)$, where $n$ is the number of moles. The excluded volume $b$ is approximately four times the actual volume of the gas molecules, derived from the distance of closest approach between molecular centers. Option B ($x$) is not a standard van der Waals constant. Option C ($n$) represents the number of moles. Option D ($a$) is the van der Waals constant for intermolecular attractive forces, which corrects the pressure term.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "b",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "n",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_gases",
+        "van_der_waals_equation",
+        "excluded_volume"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_009_1y-ch03-gases",
+      "questionText": "All the gases at 212.44 $cm^3$ have",
+      "explanation1": "According to Avogadro's Law, equal volumes of different gases at the same temperature and pressure contain the same number of molecules (or moles). However, mass depends on molar mass: $m = n \\times M$. Since different gases ($H_2$, $N_2$, $CO_2$, etc.) have different molar masses, the same volume will contain different masses. Using the Ideal Gas Law: $m = \\frac{MPV}{RT}$, where $M$ varies for each gas species.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same mass",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Different mass",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Can't be predicted",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stoichiometry",
+        "molar_mass",
+        "avogadros_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_010_1y-ch03-gases",
+      "questionText": "Statement of Charles Law:",
+      "explanation1": "The correct answer is C because Charles's Law defines the relationship between volume and absolute temperature for a fixed mass of gas at constant pressure. It states that the volume is directly proportional to the temperature ($V \\propto T$). This means that if the absolute temperature (in Kelvin) increases, the volume occupied by the gas also increases linearly. This behavior is a direct result of increased molecular kinetic energy causing more frequent and forceful collisions with the container walls.",
+      "explanation2": "Option A is incorrect because volume is not directly proportional to pressure; they are inversely related. Option B correctly describes Boyle's Law ($PV = k$), which applies at constant temperature, not Charles's Law. Since only Option C accurately states the law, Option D is logically excluded. Each gas law specifically isolates the relationship between two variables while keeping other parameters, such as pressure or temperature, constant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "V is directly proportional to P",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "P is inversely proportional to V",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "V is directly proportional to T",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gas_laws",
+        "charles_law",
+        "temperature_volume_relationship"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_011_1y-ch03-gases",
+      "questionText": "Choose the correct equation:",
+      "explanation1": "The van der Waals equation for $n$ moles of a real gas is: $(P + \\frac{n^2a}{V^2})(V - nb) = nRT$. The term $\\frac{n^2a}{V^2}$ corrects for intermolecular attractions (which reduce observed pressure), and $nb$ corrects for the finite volume occupied by gas molecules. These corrections account for deviations from ideal behavior at high pressures and low temperatures.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(P + \\frac{n^2a}{V^2})(V - nb) = nRT$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$(P - \\frac{n^2a}{V^2})(V + nb) = nRT$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$PV = nRT$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ideal_gas_law",
+        "real_gases",
+        "van_der_waals_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_012_1y-ch03-gases",
+      "questionText": "The Vander Waal's constant 'b' of a gas is four times the:",
+      "explanation1": "The correct answer is A because the van der Waals constant $b$, or excluded volume, is mathematically defined as approximately four times the actual volume of the gas molecules ($b = 4V_m$). This factor of four arises from the geometry of molecular collisions; when two spherical molecules collide, they exclude a volume equal to eight times the volume of one molecule, and this exclusion is distributed as four times the volume per mole when considering the free space available.",
+      "explanation2": "Option B is incorrect because free volume is the total volume minus the excluded volume ($V - b$), not a multiplier for the actual molecular size. Option C is incorrect because the vessel volume is an external parameter independent of the molecular properties of the gas. Option D is too general and fails to distinguish between the macroscopic volume of the gas and the microscopic volume of the individual particles comprising the gas sample.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Actual volume",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Free volume",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Volume of vessel",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Volume",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "excluded_volume",
+        "kinetic_theory",
+        "van_der_waals_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_013_1y-ch03-gases",
+      "questionText": "1 atmospheric pressure is equal to",
+      "explanation1": "The correct answer is B because 1 atmospheric pressure is equivalent to $1.033 kg/cm^2$. This conversion is derived from the definition of 1 atm as 101,325 Pascals (Newtons per square meter). When converted to gravitational units, the pressure exerted by the atmosphere at sea level is approximately $1.03323 kg$ of force per square centimeter. This value is essential for engineering calculations, pressure gauge calibrations, and understanding fluid mechanics in chemical systems.",
+      "explanation2": "Option A is a simplified approximation often used in non-scientific contexts but lacks the precision required for chemical thermodynamics. Options C and D are incorrect numerical values that do not correspond to the standard conversion of 760 torr or 101.325 kPa into $kg/cm^2$ units. Using these incorrect values would lead to significant errors in calculations involving gas pressure, density, and the work done during gas expansion or compression.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 $kg/cm^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1.033 $kg/cm^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1.1 $kg/cm^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1.133 $kg/cm^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "atmospheric_pressure",
+        "pressure_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_014_1y-ch03-gases",
+      "questionText": "When gases expand, this causes:",
+      "explanation1": "The correct answer is A because the expansion of a real gas usually results in cooling, a phenomenon known as the Joule-Thomson effect. When a gas expands into a region of lower pressure, the molecules move further apart. To do this, they must overcome intermolecular attractive forces (van der Waals forces). The energy for this work is drawn from the internal kinetic energy of the gas, causing a decrease in molecular velocity and a subsequent drop in temperature.",
+      "explanation2": "Option B is incorrect because expansion typically consumes internal energy to overcome attractions, rather than generating heat. Heating only occurs during expansion for gases like $H_2$ or $He$ if they are above their specific inversion temperatures. Option C is incorrect because an expansion involves work being done, which must change the internal energy and temperature. Option D is incorrect as cooling is the standard observed effect for most gases under these conditions, utilized in gas liquefaction.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cooling",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Heating",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remain constant",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "gas_expansion",
+        "joule_thomson_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_CHEM_1_015_1y-ch03-gases",
+      "questionText": "Gases can be converted into liquid by:",
+      "explanation1": "Gas liquefaction requires molecules to come close enough for intermolecular forces to become effective. Decreasing temperature reduces molecular kinetic energy, while increasing pressure forces molecules into closer proximity. Both changes favor the transition from gas to liquid phase. Increasing temperature (options A and D) provides energy that keeps molecules apart, preventing liquefaction.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increasing temperature and decreasing pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decreasing temperature and increasing pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Same temperature and pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Increasing pressure and temperature",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_change",
+        "intermolecular_forces",
+        "liquefaction_of_gases"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:36:45.273Z",
+    "totalQuestions": 15
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "name": "Physics of Solids",
+  "slug": "2y-ch17-physics-of-solids",
+  "sortOrder": 17,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_2_001_2y-ch17-physics-of-solids",
+      "questionText": "In a simplified model of material compression where stress is treated as external pressure, if the applied stress is doubled, the volume of the substance is expected to be:",
+      "explanation1": "In many entry-level physics contexts, the relationship between volume and stress (pressure) is modeled using inverse proportionality, similar to Boyle's Law for gases ($V \\propto 1/P$). Under this assumption, doubling the stress would result in the volume being reduced to half its original value. Note that for actual solids, the change is governed by the Bulk Modulus and is typically much smaller.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Halved",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Four times",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "properties_of_solids",
+        "bulk_modulus",
+        "stress_and_strain"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_002_2y-ch17-physics-of-solids",
+      "questionText": "Young modulus for the perfectly rigid body is",
+      "explanation1": "The correct answer is C because a perfectly rigid body, by definition, does not undergo any deformation regardless of the magnitude of the applied stress. Since the strain ($\\epsilon$) is defined as the ratio of change in dimension to the original dimension, a rigid body has $\\epsilon = 0$. Applying the formula for Young's Modulus, $Y = \\frac{\\text{stress}}{\\text{strain}} = \\frac{\\text{stress}}{0}$, the value becomes mathematically infinite, representing absolute resistance to deformation.",
+      "explanation2": "Options A and D are incorrect as they provide finite non-zero values, which would imply the body undergoes some measurable deformation under stress. Option B is incorrect because a Young's Modulus of zero would describe a substance that offers no resistance to deformation (like an ideal liquid), whereas a rigid body offers the maximum possible resistance.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Infinity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "40",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "elasticity",
+        "rigid_body",
+        "youngs_modulus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_003_2y-ch17-physics-of-solids",
+      "questionText": "Semiconductors have conductivity of the order",
+      "explanation1": "The correct answer is C because semiconductors possess electrical conductivity that is intermediate between that of conductors and insulators. While conductors like copper have conductivities around $10^7 \\, (\\Omega \\cdot \\text{m})^{-1}$ and insulators like glass range from $10^{-10}$ to $10^{-20} \\, (\\Omega \\cdot \\text{m})^{-1}$, semiconductors typically fall within the range of $10^{-6}$ to $10^{-4} \\, (\\Omega \\cdot \\text{m})^{-1}$ at room temperature, depending on the specific material and purity level.",
+      "explanation2": "Option A is incorrect because $10^7$ corresponds to the high conductivity characteristic of metallic conductors. Option B is incorrect because it represents the extremely low conductivity range associated with insulators. Option D is incorrect as the range provided in option C is the standard textbook value used to distinguish semiconductors from other classes of solids.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10^7$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$10^{-10}$ to $10^{-20}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10^{-6}$ to $10^{-4}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conductivity",
+        "electrical_properties",
+        "semiconductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_004_2y-ch17-physics-of-solids",
+      "questionText": "Aluminum is a",
+      "explanation1": "The correct answer is A because Aluminum ($Z = 13$) is a chemical element characterized by high electrical and thermal conductivity, malleability, and the presence of a 'sea' of delocalized valence electrons. In solid-state physics, it is classified as a metal due to its overlapping conduction and valence bands, which allow for the free movement of electrons even at low temperatures.",
+      "explanation2": "Option B is incorrect because aluminum exhibits metallic bonding and high conductivity, properties not found in non-metals. Option C is incorrect as aluminum does not significantly change its conductivity in response to light, a property unique to photoconductors like Selenium. Option D is incorrect because aluminum lacks the forbidden energy gap characteristic of semiconductors.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Metal",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Non Metal",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Photo conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Semiconductor",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "classification_of_solids",
+        "metals",
+        "conductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_005_2y-ch17-physics-of-solids",
+      "questionText": "Negative strain indicates that",
+      "explanation1": "The correct answer is B because tensile strain is defined as the ratio of the change in length ($\\Delta L$) to the original length ($L_i$). The formula is $\\epsilon = \\frac{L_f - L_i}{L_i}$. A negative value for $\\epsilon$ implies that the final length $L_f$ is less than the initial length $L_i$. This indicates that the material has undergone compressive stress, resulting in a decrease in its longitudinal dimension.",
+      "explanation2": "Option A is incorrect because an increase in length results in a positive change ($\\Delta L > 0$), leading to positive strain. Option C is incorrect because if the length remains the same, the change $\\Delta L$ is zero, resulting in zero strain. Option D is incorrect since the physical interpretation of negative strain is uniquely and exclusively tied to compression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Length is increased",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Length is decreased",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Length remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "compression",
+        "strain",
+        "tensile_stress"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_006_2y-ch17-physics-of-solids",
+      "questionText": "In an extrinsic semi-conductor charge carriers are",
+      "explanation1": "The correct answer is D because extrinsic semiconductors are created by doping intrinsic materials with trivalent or pentavalent impurities. In n-type semiconductors, the majority charge carriers are free electrons, while in p-type semiconductors, the majority carriers are holes (vacancies in the valence band). Since the term 'extrinsic' encompasses both types, current flow in these materials is attributed to both electrons and holes.",
+      "explanation2": "Options A and B are incomplete because they only identify one type of carrier, ignoring the presence of the other in different types of extrinsic materials (p-type vs n-type). Option C is incorrect as extrinsic semiconductors are specifically engineered to have a high concentration of mobile charge carriers to enhance conductivity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Holes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electron",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No charge carriers",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "charge_carriers",
+        "doping",
+        "extrinsic_semiconductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_007_2y-ch17-physics-of-solids",
+      "questionText": "Dimension of modulus of elasticity:",
+      "explanation1": "The correct answer is A because the modulus of elasticity is defined as the ratio of stress to strain. Since strain is a dimensionless ratio, the dimensions of the modulus are identical to those of stress. Stress is force per unit area ($F/A$). Substituting the dimensions of force ($[MLT^{-2}]$) and area ($[L^2]$), we obtain $[MLT^{-2}][L^{-2}] = [ML^{-1}T^{-2}]$.",
+      "explanation2": "Options B, C, and D are dimensionally inconsistent with the units of pressure or stress. Option B incorrectly includes a cubic length term, while Option C suggests a dimension consisting only of time, and Option D represents an inverse mass and length relationship that has no basis in the definition of elasticity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$[ML^{-1}T^{-2}]$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$[ML^{-3}T]$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$[ML^0T^1]$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$[M^{-2}L^{-2}T^{-1}]$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensions",
+        "physics_units",
+        "elasticity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_008_2y-ch17-physics-of-solids",
+      "questionText": "Which type of current passes through extrinsic semiconductors diode?",
+      "explanation1": "The correct answer is A because a semiconductor diode, formed by an extrinsic p-n junction, acts as a directional valve for electric current. Due to the formation of a depletion region at the junction, the diode allows significant current flow only when forward-biased (p-side positive) and effectively blocks current when reverse-biased. This fundamental property results in unidirectional current flow.",
+      "explanation2": "Option B is incorrect because bidirectional flow is characteristic of passive components like resistors, whereas diodes are non-ohmic and asymmetric. Option C is incorrect as the primary function of a diode is its ability to rectify current, which specifically prevents bidirectional flow. Option D is incorrect because current does flow through the diode under appropriate forward-bias conditions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Unidirectional",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Bidirectional",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rectification",
+        "p_n_junction",
+        "semiconductor_diode"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_009_2y-ch17-physics-of-solids",
+      "questionText": "Pascal is equal to:",
+      "explanation1": "The correct answer is B because the Pascal ($Pa$) is the SI derived unit of pressure and stress. By definition, one Pascal is the pressure exerted by a force of one Newton ($N$) applied perpendicularly to an area of one square meter ($m^2$). This relationship is derived from the fundamental formula $P = \\frac{F}{A}$, which yields the unit Newton per meter squared ($N/m^2$).",
+      "explanation2": "Option A is incorrect because Newton meter squared ($N \\cdot m^2$) does not correspond to any standard unit of pressure. Options C and D are incorrect as they involve cubic meters ($m^3$), which are units of volume, making them dimensionally incompatible with the definition of pressure (force/area).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Newton meter squared",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Newton per meter squared",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Newton per meter cubed",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Newton meter cubed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units_of_measurement",
+        "pressure",
+        "pascal"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 9
+  }
+}

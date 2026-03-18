@@ -1,0 +1,264 @@
+{
+  "name": "Fluid Dynamics",
+  "slug": "1y-ch06-fluid-dynamics",
+  "sortOrder": 6,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_1_001_1y-ch06-fluid-dynamics",
+      "questionText": "What is dimension of coefficient of viscosity?",
+      "explanation1": "The correct answer is C because the coefficient of viscosity ($\\eta$) is derived from Stokes' Law, $F = 6\\pi\\eta rv$. Rearranging this expression for $\\eta$ gives $\\eta = \\frac{F}{6\\pi rv}$. Substituting the fundamental dimensions for force $[MLT^{-2}]$, radius $[L]$, and velocity $[LT^{-1}]$, we obtain $\\frac{[MLT^{-2}]}{[L][LT^{-1}]} = [ML^{-1}T^{-1}]$. This result is consistent with the SI unit of viscosity, the Poiseuille ($\\text{kg m}^{-1}\\text{s}^{-1}$).",
+      "explanation2": "Option A is incorrect because $[MLT]$ does not correspond to any standard physical quantity in fluid dynamics. Option B ($[ML^{-1}T]$) is dimensionally inconsistent with the ratio of force to the product of length and velocity. Option D ($[MLT^{-1}]$) represents the dimensions of linear momentum ($p = mv$). Only Option C correctly satisfies the dimensional analysis of the viscous force equation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "MLT",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$ML^{-1}T$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$ML^{-1}T^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$MLT^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "fluid_dynamics",
+        "stokes_law",
+        "viscosity_coefficient"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_002_1y-ch06-fluid-dynamics",
+      "questionText": "Terminal velocity of a water droplet is dependent on:",
+      "explanation1": "The correct answer is B because the terminal velocity ($v_t$) of a spherical droplet falling through a viscous medium is governed by the equation $v_t = \\frac{2gr^2(\\rho - \\sigma)}{9\\eta}$. In this expression, $g$, $\\rho$ (density of the droplet), $\\sigma$ (density of the medium), and $\\eta$ are constants for a given system. Consequently, the terminal velocity is directly proportional to the square of the radius ($v_t \\propto r^2$), making radius the primary independent variable.",
+      "explanation2": "Option A is incorrect because while mass is related to radius through density ($m = \\rho \\cdot \\frac{4}{3}\\pi r^3$), terminal velocity is fundamentally derived and expressed as a function of the object's geometry (radius) in fluid mechanics. Option C is rejected because standard textbook definitions emphasize the $r^2$ dependence as the defining characteristic of terminal velocity for small droplets in the laminar flow regime.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mass",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Radius",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stokes_law",
+        "fluid_mechanics",
+        "terminal_velocity",
+        "viscous_drag"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_003_1y-ch06-fluid-dynamics",
+      "questionText": "Speed and Pressure relation of a fluid is given by:",
+      "explanation1": "The correct answer is A because the Venturi relation is the specific application of Bernoulli's principle that quantifies the relationship between fluid speed and pressure. It demonstrates that as the speed of a fluid increases through a constriction, its pressure decreases. Applying Bernoulli's equation to a horizontal pipe where $\\Delta h = 0$, we obtain the relation $P_1 - P_2 = \\frac{1}{2}\\rho v_2^2$, which specifically correlates pressure change with velocity.",
+      "explanation2": "Option B is incorrect because Stokes' Law relates viscous drag force to velocity and radius, not internal fluid pressure. Option C is incorrect because the Equation of Continuity relates flow speed to cross-sectional area ($\\text{A}_1v_1 = \\text{A}_2v_2$) but does not involve pressure. Option D is the general principle of energy conservation in fluids; however, the 'Venturi relation' is the specialized term for the speed-pressure correlation in practice.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Venturi relation",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Stoke's Law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equation of Continuity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Bernoulli's Equation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bernoulli_principle",
+        "fluid_pressure",
+        "venturi_effect",
+        "velocity_relation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_004_1y-ch06-fluid-dynamics",
+      "questionText": "Blood pressure of a healthy person is _______ mm Hg.",
+      "explanation1": "The correct answer is B because the standard blood pressure for a healthy adult is $120/80\\text{ mm Hg}$. This measurement is expressed as Systolic pressure over Diastolic pressure. The systolic value ($120\\text{ mm Hg}$) represents the maximum arterial pressure during the contraction of the left ventricle, while the diastolic value ($80\\text{ mm Hg}$) represents the minimum pressure when the heart is in a state of relaxation.",
+      "explanation2": "Option C is incorrect because $80/120$ inverts the standard medical convention of reporting systolic pressure first. Option A ($140/60$) indicates a high pulse pressure which may suggest medical anomalies. Option D ($90/60$) is indicative of hypotension. Only Option B aligns with the clinically accepted range for a healthy, normotensive individual.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "140 / 60",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "120 / 80",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "80 / 120",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "90 / 60",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "physiology",
+        "blood_pressure",
+        "systolic_diastolic",
+        "fluid_flow_biology"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_005_1y-ch06-fluid-dynamics",
+      "questionText": "In a river flow of water is maximum at",
+      "explanation1": "The correct answer is A because of the velocity gradient created by fluid viscosity and boundary conditions. Fluid layers in direct contact with the river banks or bed experience maximum friction (the no-slip condition), resulting in minimal velocity. As the distance from these boundaries increases, the resistive forces decrease, leading to maximum flow velocity at the center or middle of the river.",
+      "explanation2": "Options B and C are incorrect because the flow at the corners or banks is restricted by the significant drag force exerted by the stationary boundaries. Option D is incorrect because it ignores the internal friction (viscosity) between fluid layers and the external friction against the river's physical boundaries, which prevents a uniform velocity distribution across the cross-section.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Middle",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Top right corner",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Top left corner",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Same flow throughout",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "laminar_flow",
+        "velocity_profile",
+        "boundary_layers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_006_1y-ch06-fluid-dynamics",
+      "questionText": "If an object sinks in the water, then",
+      "explanation1": "The correct answer is A because sinking is determined by the relationship between an object's weight and the buoyant force it experiences. According to Archimedes' Principle, an object sinks if its weight ($W = \\rho_{\\text{object}}Vg$) is greater than the weight of the displaced fluid ($F_b = \\rho_{\\text{water}}Vg$). This condition is satisfied when the density of the object is greater than the density of the water ($\\rho_{\\text{object}} > \\rho_{\\text{water}}$).",
+      "explanation2": "Option B is incorrect because if the water were denser than the object, the buoyant force would exceed the weight, causing the object to float or rise. Option C is logically inconsistent because the sinking condition is exclusive to the higher relative density of the object. Option D is incorrect as the sinking behavior is fully explained by the principles of buoyancy and relative density.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Object is denser than water",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Water is denser than object",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Either a or b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "density",
+        "fluid_statics",
+        "buoyancy",
+        "archimedes_principle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_007_1y-ch06-fluid-dynamics",
+      "questionText": "If the radii of two droplets are in the ratio 2:3, what will be the ratio of their Terminal velocities?",
+      "explanation1": "The correct answer is C because terminal velocity ($v_t$) is proportional to the square of the radius ($v_t \\propto r^2$) according to Stokes' Law. Given the ratio of the radii $r_1:r_2 = 2:3$, the ratio of their terminal velocities is calculated by squaring the ratio of their radii: $\\frac{v_{t1}}{v_{t2}} = \\left(\\frac{r_1}{r_2}\\right)^2 = \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$.",
+      "explanation2": "Option A is incorrect because it assumes a linear relationship between terminal velocity and radius ($v_t \\propto r$). Option B ($4:6$) is mathematically equivalent to $2:3$ and fails for the same reason. Option D ($2:6$ or $1:3$) has no physical basis in the derivation of terminal velocity for spherical particles in the low Reynolds number regime.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2:3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4:6",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4:9",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2:6",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "terminal_velocity_ratio",
+        "stokes_law_application",
+        "radius_dependence",
+        "fluid_resistance"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 7
+  }
+}

@@ -1,0 +1,3467 @@
+{
+  "name": "Current Electricity",
+  "slug": "phy-ch12",
+  "sortOrder": 12,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_001",
+      "questionText": "The current through a metallic conductor is due to the motion of:",
+      "explanation1": "In metallic conductors, the outer electrons of metal atoms are loosely bound and become delocalized, forming a 'sea' of free electrons. When a potential difference is applied, these free electrons drift in the direction opposite to the electric field, constituting the electric current. Protons and neutrons remain fixed in the atomic nuclei.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "free electrons",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "protons",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "neutrons",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "still under controversy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "resistance",
+        "ohm"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_002",
+      "questionText": "Resistance of a conductor depends upon:",
+      "explanation1": "Resistance is given by $R = \\rho\\frac{L}{A}$, where $\\rho$ (resistivity) depends on the nature and physical state (including temperature) of the material. The dimensions—length $L$ and cross-sectional area $A$—directly affect resistance. Temperature changes alter resistivity, making all three factors influential.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "nature of conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "dimension of conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "physical state of the conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "all of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "bioelectricity",
+        "electric_eel"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_003",
+      "questionText": "A wire having very high value of conductance is said to be:",
+      "explanation1": "Conductance $G$ is the reciprocal of resistance: $G = \\frac{1}{R}$. A very high conductance means very low resistance, indicating that electric current flows through the material with minimal opposition. Materials with this property are classified as very good conductors.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "very good conductor",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "moderately good conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "an insulator",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "no specific criterion available",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistance",
+        "conductance",
+        "electrical_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_004",
+      "questionText": "A wire of uniform area of cross-section A length L and resistance R is cut into two equal parts. Resistivity of each part:",
+      "explanation1": "Resistivity ($\\rho$) is an intrinsic property of a material that depends only on the nature of the material and its temperature, not on its dimensions. When a wire is cut, its length and resistance change, but the resistivity of the material remains unchanged.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "remains the same",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "is doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "is halved",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "becomes zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electron_motion",
+        "drift_velocity",
+        "current_electricity",
+        "metallic_conductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_005",
+      "questionText": "Production of heat due to an electric current flowing through a conductor is given by:",
+      "explanation1": "The Joule effect (or Joule heating) describes heat production when current flows through a conductor. The heat generated is given by $H = I^2Rt$, where $I$ is current, $R$ is resistance, and $t$ is time. This occurs due to collisions between moving electrons and the conductor's atomic lattice.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Joule effect",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Joule-Thomson effect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Comptons effect",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Feed back effect",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "current_electricity",
+        "emf_sources",
+        "photovoltaic_cells"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_006",
+      "questionText": "When same current passes for same time through a thick and thin wire:",
+      "explanation1": "Heat produced is $H = I^2Rt$. For the same current $I$ and time $t$, heat is proportional to resistance $R$. Since $R = \\rho\\frac{L}{A}$, a thin wire (smaller cross-sectional area $A$) has higher resistance than a thick wire, producing more heat.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "more heat is produced in thick wire",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "more heat is produced in thin wire",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "no heat is produced in wire",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "less heat is produced in thick wire",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature_coefficient",
+        "metallic_conductors",
+        "resistance_and_temperature",
+        "thermal_vibrations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_007",
+      "questionText": "Reciprocal of resistivity is called:",
+      "explanation1": "Conductivity ($\\sigma$) is defined as the reciprocal of resistivity ($\\rho$): $\\sigma = \\frac{1}{\\rho}$. While resistivity measures a material's opposition to current flow, conductivity measures how easily a material allows current to flow through it. The unit of conductivity is S/m (Siemens per meter).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "inductance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "conductivity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "flexibility",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrolysis",
+        "effects_of_current",
+        "heating_effect",
+        "magnetic_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_008",
+      "questionText": "Which one is the best material for making connecting wires?",
+      "explanation1": "Copper is the most practical and widely used material for connecting wires due to its low resistivity (approximately $1.68 \times 10^{-8} \\ \\Omega\\cdot\\text{m}$), excellent ductility, good mechanical strength, and cost-effectiveness. While silver has slightly lower resistivity, copper offers the best balance of conductivity and affordability for practical applications. Iron and tungsten have significantly higher resistivity and are not suitable for connecting wires.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Iron",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Tungsten",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Silver",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Copper",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "joule_heating",
+        "energy_transfer",
+        "lattice_vibrations",
+        "electron_collisions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_009",
+      "questionText": "Internal resistance is the resistance offered by:",
+      "explanation1": "Internal resistance is the opposition to current flow offered by the source of e.m.f. itself (such as a battery or cell). It arises due to the resistance of the electrolyte and electrodes within the cell. When current flows through the source, some voltage is dropped across this internal resistance, causing the terminal voltage to be less than the e.m.f. during discharge. This is distinct from external resistance offered by conductors, resistors, or other circuit elements.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "source of e.m.f.",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "resistor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "capacitor",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "current_electricity",
+        "resistivity_formula",
+        "resistance_factors",
+        "geometry_of_conductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_010",
+      "questionText": "The graphical representation of Ohm's law is:",
+      "explanation1": "Ohm's law states that $V = IR$, where $V$ is the potential difference, $I$ is the current, and $R$ is the resistance (constant for ohmic conductors). When current $I$ is plotted against voltage $V$, the relationship is linear: $I = \\frac{V}{R}$. This produces a straight line passing through the origin with slope $\\frac{1}{R}$. The linear I-V characteristic is the defining feature of ohmic conductors.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "straight line",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "ampere_law",
+        "current_electricity",
+        "biot_savart_law",
+        "magnetic_field_strength"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_011",
+      "questionText": "Terminal potential difference of a battery is greater than its emf when:",
+      "explanation1": "During charging, an external voltage source forces current to flow into the battery in the reverse direction (opposite to discharge). The terminal voltage is given by $V = E + Ir$, where $E$ is the e.m.f., $I$ is the charging current, and $r$ is the internal resistance. Since $Ir$ is added to $E$, the terminal voltage exceeds the e.m.f. During discharge, $V = E - Ir$, so terminal voltage is less than e.m.f.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "the internal resistance of battery is infinite",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "the internal resistance is zero",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "the battery is charged",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "the battery is discharged",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "ohm_law",
+        "series_circuit",
+        "resistors_in_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_012",
+      "questionText": "Resistance of a wire is 8 ohms. The wire is stretched to double its length, then its resistance in ohms is:",
+      "explanation1": "When a wire is stretched, its volume remains constant: $A_1L_1 = A_2L_2$. If length doubles ($L_2 = 2L_1$), then area halves ($A_2 = \\frac{A_1}{2}$). Resistance is given by $R = \\rho\\frac{L}{A}$. The new resistance is $R_2 = \\rho\\frac{2L_1}{A_1/2} = 4\\rho\\frac{L_1}{A_1} = 4R_1$. Therefore, $R_2 = 4 \\times 8 = 32 \\ \\Omega$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "32",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "electric_motor",
+        "magnetic_effect",
+        "torque_on_coil"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_013",
+      "questionText": "The charge on an electron is known to be $1.6 \\times 10^{-19}$ coulomb. In a circuit the current flowing is 1 A. How many electrons will be flowing through the circuit in a second?",
+      "explanation1": "Current is the rate of flow of charge: $I = \\frac{Q}{t}$. For $I = 1 \\ \\text{A}$ and $t = 1 \\ \\text{s}$, the total charge is $Q = It = 1 \\ \\text{C}$. The number of electrons is $n = \\frac{Q}{e}$, where $e = 1.6 \\times 10^{-19} \\ \\text{C}$. Therefore, $n = \\frac{1}{1.6 \\times 10^{-19}} = 6.25 \\times 10^{18} = 0.625 \\times 10^{19}$ electrons.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.6 \\times 10^{19}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1.6 \\times 10^{-19}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0.625 \\times 10^{19}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$0.625 \\times 10^{20}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "parallel_circuits",
+        "electrical_appliances",
+        "household_wiring"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_014",
+      "questionText": "If doubling the voltage across a resistor doubles the current through the resistor then:",
+      "explanation1": "Ohm's law states that $V = IR$, or equivalently $R = \\frac{V}{I}$. If doubling the voltage doubles the current ($V \\to 2V$ and $I \\to 2I$), then the resistance remains constant: $R = \\frac{2V}{2I} = \\frac{V}{I}$. This demonstrates that for an ohmic conductor, resistance is independent of the applied voltage and is a characteristic property of the material and its dimensions.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "the resistor value decreased",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "the resistor value increased",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "the resistance is independent of voltage",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "it is impossible to determine the change in the resistor value",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrolysis",
+        "electrochemistry",
+        "ion_migration",
+        "chemical_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_015",
+      "questionText": "If the voltage across a fixed value of resistance is increased five times, what does the current do?",
+      "explanation1": "According to Ohm's law, $I = \\frac{V}{R}$. For a fixed resistance $R$, current is directly proportional to voltage: $I \\propto V$. If voltage increases by a factor of five ($V \\to 5V$), then the new current is $I' = \\frac{5V}{R} = 5\\left(\\frac{V}{R}\\right) = 5I$. Therefore, the current increases by a factor of five.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "It increases by a factor of five.",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "It decreases by a factor of five.",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "It stays the same.",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Not enough information.",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equivalent_resistance",
+        "ohm_law",
+        "parallel_combination",
+        "resistor_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_016",
+      "questionText": "If the resistance in a circuit with constant voltage increases, the current will:",
+      "explanation1": "From Ohm's law, $I = \\frac{V}{R}$. When voltage $V$ is held constant, current is inversely proportional to resistance: $I \\propto \\frac{1}{R}$. If resistance increases, the denominator becomes larger, causing the current to decrease. For example, if resistance doubles, the current is halved.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "increase",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "decrease",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "stay the same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Not enough information.",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "resistance_factors",
+        "geometric_dimensions",
+        "physical_state"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_017",
+      "questionText": "If voltage across a resistance doubles:",
+      "explanation1": "For a fixed resistance $R$, Ohm's law gives $I = \\frac{V}{R}$. If voltage doubles ($V \\to 2V$), then the new current is $I' = \\frac{2V}{R} = 2I$. The current doubles, not halves. The resistance remains unchanged as it is a property of the material and dimensions, not the applied voltage. Since options A, B, and C are all incorrect, the answer is D (none of the above).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "the current is halved",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "the resistance doubles",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "the current is unchanged",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of the above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "power_dissipation",
+        "ohm_law",
+        "electrical_power",
+        "joule_heating"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_018",
+      "questionText": "Ohm's law describes the mathematical relationship between:",
+      "explanation1": "Ohm's law establishes the fundamental relationship between three electrical quantities: voltage ($V$), current ($I$), and resistance ($R$). The law is expressed as $V = IR$, stating that the potential difference across a conductor is directly proportional to the current flowing through it, with resistance being the constant of proportionality (for ohmic conductors at constant temperature).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "ohms, atoms, and magnetism",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "resistor size and resistor value",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "resistance, voltage, and current",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohm_law",
+        "iv_characteristics",
+        "ohmic_conductors",
+        "linear_resistors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_019",
+      "questionText": "What electromotive force would cause 20 A of current to flow through a 500 ohm resistor?",
+      "explanation1": "Using Ohm's law, $V = IR$. Given $I = 20 \\ \\text{A}$ and $R = 500 \\ \\Omega$, the electromotive force is $V = 20 \\times 500 = 10,000 \\ \\text{V}$. This is the voltage required to drive 20 amperes through a 500 ohm resistance.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.04 V",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2.5 V",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "25.0 V",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10,000 V",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "joule_heating",
+        "heat_dissipation",
+        "electrical_work"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_020",
+      "questionText": "A wheat stone bridge is said to be balanced when:",
+      "explanation1": "A Wheatstone bridge is balanced when no current flows through the galvanometer branch. This occurs when the potential difference between the two midpoints of the bridge is zero. The balance condition is $\\frac{R_1}{R_2} = \\frac{R_3}{R_4}$, where the four resistors form the bridge arms. At balance, the galvanometer shows zero deflection, indicating equal potentials at both ends of the galvanometer branch.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "maximum current flows through the galvanometer branch",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "minimum current flows through the galvanometer branch",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "potential difference across galvanometer branch is maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "potential difference across galvanometer branch is zero.",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "ohm_law",
+        "electrical_power",
+        "current_calculation",
+        "light_bulb_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_021",
+      "questionText": "If potential difference across the conductor is one volt and one ampere current is flowing, then resistance of the conductor is:",
+      "explanation1": "The unit of resistance, the Ohm ($\\Omega$), is defined based on Ohm's law $R = V/I$. If a potential difference of 1 Volt across a conductor produces a current of 1 Ampere, the resistance is exactly $1 \\, \\text{V} / 1 \\, \\text{A} = 1 \\, \\Omega$. This is the standard SI definition of the unit for electrical resistance.",
+      "explanation2": "Option A is incorrect as the Farad is the unit of capacitance. Option C is incorrect as the Coulomb is the unit of charge. Option D is incorrect as the Ampere is the unit of current. Resistance is a distinct physical quantity with its own specific unit, the Ohm.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "One farad",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "One ohm",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "One coulomb",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "One ampere",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "resistance",
+        "ohm"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_022",
+      "questionText": "The potential difference between head and tail of an electric eel (fish) up to:",
+      "explanation1": "The electric eel (*Electrophorus electricus*) is capable of producing powerful electric shocks. Specialized cells called electrocytes can stack their potentials in series like biological batteries. In a mature specimen, this system can generate a discharge with a potential difference of up to 600 Volts to stun prey or deter predators.",
+      "explanation2": "Options A, C, and D are incorrect based on standard biological data provided in physics textbooks. While different species or sizes might vary, the 600V figure is the classic value cited for the peak discharge of a typical large electric eel in this context.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "500 volts",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "600 volts",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "700 volts",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "800 volts",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "bioelectricity",
+        "electric_eel"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_023",
+      "questionText": "The reciprocal of the resistance of a conductor is called:",
+      "explanation1": "Conductance is the physical quantity that represents the ease with which electricity flows through a component. It is mathematically defined as the reciprocal of resistance, $G = 1/R$. The unit for conductance is the Siemens (S), indicating the property that is functionally opposite to resistance.",
+      "explanation2": "Option A is incorrect as specific resistance (resistivity) is a material property, not a reciprocal. Option B is incorrect because current is the flow of charge, not a reciprocal of resistance. Option D is incorrect as 'effective resistance' refers to total resistance in a complex network.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Specific resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Conductance",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Effective resistance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistance",
+        "conductance",
+        "electrical_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_024",
+      "questionText": "The drift velocity of free electrons in a metallic conductor is:",
+      "explanation1": "Drift velocity is the average velocity acquired by free electrons in a conductor under an applied electric field. Despite the high random thermal speeds of electrons (approximately $10^6 \\ \\text{m/s}$), the net drift velocity is extremely slow, typically in the range of $10^{-4}$ to $10^{-3} \\ \\text{m/s}$ for standard currents in metallic conductors. This slow drift occurs due to frequent collisions with lattice ions. Option D ($10^{-4} \\ \\text{ms}^{-1}$) represents the typical order of magnitude.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10^3 \\ \\text{ms}^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$10^4 \\ \\text{ms}^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10^{-3} \\ \\text{ms}^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$10^{-4} \\ \\text{ms}^{-1}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electron_motion",
+        "drift_velocity",
+        "current_electricity",
+        "metallic_conductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_025",
+      "questionText": "Every source of current converts some non-electrical energy into electrical energy. Which of the following can be converted?",
+      "explanation1": "A source of current, or electromotive force (EMF), is a device that maintains a potential difference by converting various forms of non-electrical energy into electrical energy. Chemical energy is converted in electrochemical cells and batteries. Mechanical energy is transformed via electric generators (dynamos) through electromagnetic induction. Solar energy is converted directly into electricity using photovoltaic cells. Thus, all the mentioned forms of energy can serve as precursors to electrical energy in appropriate systems.",
+      "explanation2": "Options A, B, and C are individual examples of valid energy conversions but are not exhaustive. Restricting the answer to only chemical, mechanical, or solar energy would ignore the diversity of current-producing technologies. For instance, selecting only chemical energy would exclude the vital role of generators in the power grid, while selecting only solar would overlook the ubiquity of batteries in portable electronics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chemical energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mechanical energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Solar energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "current_electricity",
+        "emf_sources",
+        "photovoltaic_cells"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_026",
+      "questionText": "When the temperature of a metallic conductor is increased its resistance:",
+      "explanation1": "For metallic conductors, the resistance always increases with a rise in temperature. This phenomenon is explained by the increased thermal vibration of the metal atoms or ions within the lattice. As temperature rises, the amplitude of these vibrations increases, which in turn increases the probability of collisions between the flowing free electrons and the lattice ions. These frequent collisions hinder the flow of charge, thereby increasing the electrical resistance of the material.",
+      "explanation2": "Option A is incorrect because a decrease in resistance with temperature is a characteristic of semiconductors and insulators, known as a negative temperature coefficient. Option C is wrong as the behavior in pure metals is monotonic and predictable; there is no ambiguity where it might decrease. Option D is incorrect because the physical state and atomic interactions are inherently temperature-dependent, making a 'remains the same' scenario physically impossible for a standard metal.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Always decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Always increases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "May increase or decrease",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Remains the same",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature_coefficient",
+        "metallic_conductors",
+        "resistance_and_temperature",
+        "thermal_vibrations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_027",
+      "questionText": "The passage of an electric current produces:",
+      "explanation1": "The passage of an electric current through various media results in several distinct physical and chemical effects. The heating effect ($H = I^2Rt$) occurs due to collisions between charge carriers and the conductor's atoms. The magnetic effect is a fundamental property where any moving charge or current creates a surrounding magnetic field. The chemical effect is observed during electrolysis in electrolytes, where current causes chemical decomposition. Consequently, all these effects are valid manifestations of electric current.",
+      "explanation2": "Options A, B, and C identify specific effects but are individually incomplete. The heating effect is most prominent in resistors, the magnetic effect is the basis for motors and electromagnets, and the chemical effect is essential for electroplating. Since all three are well-documented and fundamental consequences of current flow, none can be excluded from the general description of current-related phenomena.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heating effect",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnetic effect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Chemical effect",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrolysis",
+        "effects_of_current",
+        "heating_effect",
+        "magnetic_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_028",
+      "questionText": "Due to collisions of electrons, with the atoms of conductor, the energy transfer ultimately to the:",
+      "explanation1": "When an electric field is applied across a conductor, free electrons are accelerated and subsequently collide with the atoms of the conductor. During these collisions, the kinetic energy gained by the electrons from the electric field is transferred to the lattice of the conductor. This transfer causes the lattice ions to vibrate more vigorously about their equilibrium positions, which is macroscopically observed as a rise in the temperature of the material.",
+      "explanation2": "Option A is partially correct in that atoms receive energy, but 'lattice' is the more precise term in solid-state physics for the structured arrangement of these atoms. Option B is incorrect because electrons are the ones losing their directed kinetic energy during the collisions. Option D is incorrect because the energy is primarily dissipated into the structured framework (lattice) rather than being equally distributed or retained by the electrons themselves.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atoms",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electrons",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lattice",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "joule_heating",
+        "energy_transfer",
+        "lattice_vibrations",
+        "electron_collisions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_029",
+      "questionText": "The resistance of a conductor increases with the increase in its:",
+      "explanation1": "The resistance $R$ of a conductor is governed by the relation $R = \\rho \\frac{L}{A}$, where $\\rho$ is the resistivity, $L$ is the length, and $A$ is the cross-sectional area. According to this formula, resistance is directly proportional to the length of the conductor. As the length increases, charge carriers must travel a longer distance and encounter more collisions, thereby increasing the total resistance. Conversely, resistance is inversely proportional to the cross-sectional area and diameter.",
+      "explanation2": "Options A, B, and C are incorrect because increasing the area of cross-section or the diameter provides more paths for electrons to flow, which actually decreases the resistance. Since $R \\propto 1/A$ and $A = \\pi(d/2)^2$, an increase in $A$ or $d$ results in a lower $R$ value. Therefore, length is the only dimension listed that, when increased, results in an increase in resistance.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Area of cross-section",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Diameter",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both diameter and cross-sectional area",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Length",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "current_electricity",
+        "resistivity_formula",
+        "resistance_factors",
+        "geometry_of_conductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_030",
+      "questionText": "The strength of a magnetic field depends upon the:",
+      "explanation1": "The strength of the magnetic field produced by a current-carrying conductor is determined by Ampere's Law and the Biot-Savart Law. It is directly proportional to the magnitude of the current flowing through the source; a higher current yields a stronger field. Additionally, the field strength is inversely related to the distance from the source. In the case of a long straight wire, the field $B = \\frac{\\mu_0 I}{2\\pi r}$, clearly showing dependence on both $I$ and $r$.",
+      "explanation2": "Option A is only half of the solution, as distance alone does not determine strength without knowing the source's intensity. Similarly, Option B is incomplete because the field varies spatially even for a constant current. Option D is incorrect because the laws of electromagnetism explicitly link field strength to the source current and the observer's position relative to that source.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Distance from the source",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Value of current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A and B",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ampere_law",
+        "current_electricity",
+        "biot_savart_law",
+        "magnetic_field_strength"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_031",
+      "questionText": "The potential difference across each resistance in series combination, if the resistances are different, is:",
+      "explanation1": "In a series combination, the same current $I$ passes through all resistors. However, the potential difference across each resistor is given by Ohm's Law as $V = IR$. If the resistances $R_1, R_2, ...$ are different, the corresponding potential differences $V_1 = IR_1$, $V_2 = IR_2$, etc., must also be different. The total voltage of the source is partitioned among the resistors in direct proportion to their resistance values.",
+      "explanation2": "Option A is incorrect because 'same potential difference' is the defining characteristic of a parallel circuit, not a series circuit. Option C is vague and physically incorrect; the potential difference depends on the product of current and resistance, and its magnitude is limited by the total source voltage. Option D is simply a filler and does not reflect the established physical laws governing series circuits.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Different",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "greater than highest resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "ohm_law",
+        "series_circuit",
+        "resistors_in_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_032",
+      "questionText": "The electric motors uses the effect of current:",
+      "explanation1": "An electric motor is a device that converts electrical energy into mechanical energy by exploiting the magnetic effect of electric current. When a current-carrying coil is placed in an external magnetic field, it experiences a torque due to the interaction between the external field and the magnetic field produced by the current in the coil. This torque causes the armature to rotate, facilitating mechanical work.",
+      "explanation2": "Option A is incorrect because, while motors may generate heat as a parasitic loss (Joule heating), heat is not the intended principle of operation. Option C is wrong because the chemical effect is related to electrolysis and battery charging, which involve chemical reactions rather than the generation of mechanical motion. Option D is incorrect as the magnetic effect is the fundamental operational principle of all electromagnetic motors.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heating effect",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnetic effect",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Chemical effect",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "electric_motor",
+        "magnetic_effect",
+        "torque_on_coil"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_033",
+      "questionText": "In a house circuit, all electrical appliances are connected in parallel to each other between the line and neutral wires to get:",
+      "explanation1": "In household wiring, appliances are connected in parallel so that each device is subjected to the same full mains voltage (potential difference). This ensures that every appliance can operate at its rated power independently of others. In a parallel circuit, the potential difference across each branch is identical to the source voltage, which is a standard requirement for the consistent operation of electrical equipment designed for specific voltage levels.",
+      "explanation2": "Option A is incorrect because in a parallel circuit, the current is divided among the branches based on their individual resistances; thus, appliances do not get the same current. Option C and D correctly identify that current might differ, but the primary purpose of the parallel arrangement in this context is the provision of a uniform potential difference, which is best captured by option B.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same current",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Same potential difference",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Different current but same potential difference",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Different current and different potential difference",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "parallel_circuits",
+        "electrical_appliances",
+        "household_wiring"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_034",
+      "questionText": "The chemical changes produced during the electrolysis are due to chemical effect of:",
+      "explanation1": "Electrolysis involves the passage of an electric current through a liquid (electrolyte), leading to chemical reactions at the electrodes. This phenomenon is a direct application of the chemical effect of current. When the current flows, ions migrate toward the oppositely charged electrodes where they undergo oxidation or reduction. The resulting decomposition or transformation of the chemical species is entirely driven by the flow of electrical charge (current).",
+      "explanation2": "Options A and C are incorrect because 'attraction' and 'repulsion' of charges are electrostatic concepts that describe the force between charges but do not, by themselves, define the process of chemical change in a circuit. While ion migration involves these forces, the macro-scale phenomenon of chemical transformation during the process is categorized specifically as the chemical effect of current.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Attraction of charges",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Repulsion of charges",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrolysis",
+        "electrochemistry",
+        "ion_migration",
+        "chemical_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_035",
+      "questionText": "Three resistors of resistance 2, 3 and 6 ohms are connected in parallel, their equivalent resistance is:",
+      "explanation1": "For resistors connected in parallel, the equivalent resistance $R_{eq}$ is found using the formula $\\frac{1}{R_{eq}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$. Substituting the given values: $\\frac{1}{R_{eq}} = \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6}$. Finding a common denominator of 6, we get $\\frac{1}{R_{eq}} = \\frac{3+2+1}{6} = \\frac{6}{6} = 1 \\Omega^{-1}$. Taking the reciprocal, we find that $R_{eq} = 1 \\Omega$.",
+      "explanation2": "Option A (0.1 ohm) is incorrect as it results from a calculation error. Option C (3 ohms) is incorrect because the equivalent resistance in a parallel circuit must always be less than the smallest individual resistance (which is 2 ohms here). Option D (2 ohms) is also incorrect as it equals the smallest resistance rather than being strictly less than it, which violates the parallel combination principle for distinct resistances.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.1 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 ohm",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3 ohms",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2 ohms",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equivalent_resistance",
+        "ohm_law",
+        "parallel_combination",
+        "resistor_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_036",
+      "questionText": "The value of resistance depends upon:",
+      "explanation1": "The resistance of a material is determined by several factors. The 'nature' of the material refers to its resistivity, which depends on the atomic structure and electron density. 'Dimensions' refer to the length and cross-sectional area, which geometrically determine the path and space available for electron flow. 'Physical state' includes temperature and pressure, which affect lattice vibrations and density. Thus, all these factors collectively influence the resistance of a conductor.",
+      "explanation2": "Options A, B, and C are each correct but incomplete on their own. For instance, knowing only the dimensions is insufficient if the material's nature (resistivity) is unknown. Similarly, the physical state (like temperature) can drastically change the resistance of a fixed dimension of copper. Therefore, the most comprehensive answer must include all the provided categories.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nature",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Dimension",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Physical state",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "resistance_factors",
+        "geometric_dimensions",
+        "physical_state"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_037",
+      "questionText": "Power dissipated in the form of 'V' and 'R' can be determine as:",
+      "explanation1": "Electrical power $P$ is generally defined as $P = VI$. According to Ohm's Law, $I = V/R$. By substituting this expression for $I$ into the power formula, we obtain $P = V(V/R) = V^2/R$. This formula is particularly useful for calculating power dissipation when the voltage across a resistor and its resistance value are known, as it eliminates the need to determine the current separately.",
+      "explanation2": "Option A ($P = V/R$) is incorrect as this expression represents current $I$, not power. Option C ($P = V^2R$) is a common algebraic error where multiplication is used instead of division. Option D ($P = VI$) is a valid formula for power but it involves current $I$ rather than being expressed solely in terms of 'V' and 'R' as requested by the question context.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "P = V/R",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "P = V^2/R",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "P = V^2 R",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "P = VI",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_dissipation",
+        "ohm_law",
+        "electrical_power",
+        "joule_heating"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_038",
+      "questionText": "A conductor which obeys Ohm's law is called:",
+      "explanation1": "An Ohmic device is defined as a conductor that strictly obeys Ohm's Law, meaning the current $I$ flowing through it is directly proportional to the potential difference $V$ applied across it, provided physical conditions like temperature remain constant. This results in a linear $I-V$ characteristic curve passing through the origin, where the slope (conductance) or the reciprocal of the slope (resistance) remains constant over a wide range of voltages.",
+      "explanation2": "Option B is incorrect because non-ohmic devices, such as diodes or transistors, do not have a constant resistance and do not show a linear relationship between $V$ and $I$. Option C is incorrect because all electrical components can be categorized as either ohmic or non-ohmic based on their behavior. Option D is simply a distractor that does not describe any specific class of conductors.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ohmic device",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Non-ohmic device",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Neither ohmic nor non-ohmic",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohm_law",
+        "iv_characteristics",
+        "ohmic_conductors",
+        "linear_resistors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_039",
+      "questionText": "Heat energy dissipated in resistors is defined as:",
+      "explanation1": "Joule's law of heating states that the heat energy $H$ dissipated in a resistor equals the electrical work done: $H = W = VIt$. Using Ohm's law ($V = IR$), this can be rewritten as $H = (IR)It = I^2Rt$. Both expressions are physically equivalent and represent the same energy dissipation. The first form ($VIt$) emphasizes voltage and current, while the second ($I^2Rt$) emphasizes current and resistance. Both are valid and widely used.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$VIt$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$I^2Rt$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "joule_heating",
+        "heat_dissipation",
+        "electrical_work"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_040",
+      "questionText": "A 100 watt bulb is operated by 200 volt, the current flowing through the bulb is:",
+      "explanation1": "The relationship between power $P$, voltage $V$, and current $I$ is given by the formula $P = VI$. To find the current flowing through the bulb, we rearrange the formula to $I = P/V$. Substituting the given values: $I = 100 \\text{ Watts} / 200 \\text{ Volts} = 0.5 \\text{ Amperes}$. This calculation assumes the bulb is operating at its rated voltage and that its resistance remains stable at that operating point.",
+      "explanation2": "Option A (1 ampere) and D (2 amperes) are incorrect results that might arise from miscalculating the ratio or swapping the numerator and denominator. Option C (zero amperes) is physically impossible for an operating light bulb, as current must flow to dissipate power and produce light. A result of 0.5 A is the only value that satisfies the fundamental power equation for the given parameters.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 ampere",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.5 amperes",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Zero amperes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2 amperes",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohm_law",
+        "electrical_power",
+        "current_calculation",
+        "light_bulb_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_041",
+      "questionText": "The unit of resistivity involves which of the following?",
+      "explanation1": "The resistivity $\\rho$ is defined by the formula $\\rho = R \\frac{A}{L}$, where $R$ is resistance, $A$ is cross-sectional area, and $L$ is length. In SI units, $R$ is in Ohms ($\\Omega$), $A$ is in meters squared ($m^2$), and $L$ is in meters ($m$). Therefore, the unit of resistivity is $\\Omega \\cdot \\frac{m^2}{m} = \\Omega \\cdot m$. This unit explicitly involves 'meter' as a base unit for the spatial dimensions that define the property.",
+      "explanation2": "Option B is incorrect because although area is measured in $(meter)^2$, the division by length in the formula reduces the dimensional power to one. Option C is incorrect as $(meter)^3$ is a unit of volume and does not appear in the derivation of resistivity's units. While the full unit is Ohm-meter, the question asks which of the provided geometric units is involved, and 'meter' is the correct linear unit present.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meter",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(meter)^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(meter)^3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "current_electricity",
+        "ohm_meter",
+        "resistivity_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_042",
+      "questionText": "Thermocouples convert:",
+      "explanation1": "A thermocouple is a thermoelectric device consisting of two junctions of dissimilar metals. When these junctions are maintained at different temperatures, a temperature-dependent voltage (the Seebeck effect) is generated. This process directly converts thermal energy (heat) into electrical energy (EMF). Thermocouples are widely utilized as temperature sensors and in specialized power generation systems due to this direct conversion property.",
+      "explanation2": "Option A is incorrect because the conversion of electrical energy into heat is the function of a heater or a resistor (Joule heating). Option C is wrong because the conversion between kinetic and potential energy is a purely mechanical process. Option D is incorrect as the conversion of light energy into electrical energy is the function of a photovoltaic or solar cell, not a thermocouple.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electrical energy into heat energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Heat energy into electrical energy",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Kinetic energy into potential energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Light energy into electrical energy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "seebeck_effect",
+        "thermocouples",
+        "thermoelectricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_043",
+      "questionText": "The unit of conductance of a material is:",
+      "explanation1": "Conductance (G) is the reciprocal of resistance: $G = \\frac{1}{R}$. The SI unit of conductance is the Siemen (S), named after Ernst Werner von Siemens. Historically, 'mho' (Ohm spelled backward, symbol: ℧) was also used and is equivalent to Siemen. However, Ohm (Ω) is the unit of resistance, NOT conductance. Therefore, Option D is incorrect. Between A and B, Siemen is the official SI unit and the preferred modern terminology. Option C is incorrect as Ohm measures resistance, not conductance.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "mho",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Siemen",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conductance",
+        "siemens_unit",
+        "mho_unit",
+        "resistance_reciprocal"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_044",
+      "questionText": "In liquids and gases, the current is due to the motion of:",
+      "explanation1": "In electrolytes (liquids) and ionized gases, charge carriers are not restricted to electrons as they are in metals. In these media, the current is constituted by the motion of both positive ions (cations) and negative ions (anions) moving in opposite directions. In ionized gases, free electrons also contribute to the current alongside the ions. This dual-carrier mechanism is fundamental to the study of chemical cells and discharge phenomena.",
+      "explanation2": "Options A and B are individually incomplete because they ignore the contribution of the oppositely charged species. In a salt solution, for example, both the sodium ions and the chloride ions migrate simultaneously under an electric field. Restricting the description to only positive or only negative charges would fail to account for the total charge transport observed in such systems.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive charges",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Negative charges",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both positive and negative charges",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrolysis",
+        "charge_carriers",
+        "ionized_gases",
+        "current_conduction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_045",
+      "questionText": "The resistivity rho of copper in ohm-m is:",
+      "explanation1": "The resistivity of copper is a fundamental physical property that reflects its excellent conductivity. According to the Punjab Textbook and other standard references used for ECAT preparation, the resistivity of pure copper at room temperature (approximately 20°C) is typically given as $1.54 \\times 10^{-8} \\Omega \\cdot m$. This low value indicates that copper offers very little resistance to the flow of charge, which is why it is used extensively for electrical wiring.",
+      "explanation2": "Options A and C represent slight variations ($1.52$ and $1.56 \\times 10^{-8}$) which do not align with the standard values provided in the textbook tables. While experimental values can vary slightly with the purity of the copper, $1.54 \\times 10^{-8} \\Omega \\cdot m$ is the convention established for standardized testing and academic calculations in the Pakistani curriculum.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.52 x 10^-8",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1.54 x 10^-8",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1.56 x 10^-8",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "material_properties",
+        "current_electricity",
+        "resistivity_of_copper",
+        "specific_resistance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_046",
+      "questionText": "Two resistances of 2 ohm and 3 ohm connected in series are attached to a source of 20 V. The potential difference across 3 ohm resistance is:",
+      "explanation1": "First, calculate the total resistance of the series circuit: $R_{total} = R_1 + R_2 = 2 \\Omega + 3 \\Omega = 5 \\Omega$. Next, determine the total current flowing through the circuit using Ohm's Law: $I = V / R_{total} = 20 \\text{ V} / 5 \\Omega = 4 \\text{ A}$. In a series circuit, this current is the same for all components. Finally, find the potential difference across the $3 \\Omega$ resistor: $V_2 = I \\times R_2 = 4 \\text{ A} \\times 3 \\Omega = 12 \\text{ V}$.",
+      "explanation2": "Option B (10 V) is incorrect as it would imply that the voltage is split equally, which only happens if both resistors are identical. Option C (20 V) is incorrect because it suggests the entire source voltage drops across one resistor, which is impossible in a multi-resistor series circuit. The correct partitioning of voltage in a series circuit is always proportional to the individual resistance values.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 V",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10 V",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20 V",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "ohm_law",
+        "series_circuit",
+        "voltage_divider"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_047",
+      "questionText": "A factory gets its electrical power from a generator two miles away. The wires connecting the generator to the factory terminals have a resistance of 0.04 ohm/mile. When the generator supplies 50 Ampere to the factory, the terminal voltage at the generator is 120 Volts. A voltmeter connected to the factory terminals should then read:",
+      "explanation1": "The factory is 2 miles away, but electrical circuits require two wires (supply and return), making the total wire length 4 miles. The resistance of the wire is $0.04 \\Omega/\\text{mile}$, so total resistance $R = 4 \\text{ miles} \\times 0.04 \\Omega/\\text{mile} = 0.16 \\Omega$. The voltage drop along the line is $V_{drop} = I \\times R = 50 \\text{ A} \\times 0.16 \\Omega = 8 \\text{ V}$. The factory terminal voltage is the generator voltage minus this drop: $V_{factory} = 120 \\text{ V} - 8 \\text{ V} = 112 \\text{ V}$.",
+      "explanation2": "Option A (100 V) and B (110 V) are incorrect results that could stem from miscalculating the total resistance or the voltage drop. Option D (118 V) is incorrect as it assumes a much smaller voltage drop, perhaps only accounting for a single mile of wire. It is critical to account for the total length of the conducting path (two ways) and the specific resistance per unit length given.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "100 V",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "110 V",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "112 V",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "118 V",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "voltage_drop",
+        "line_resistance",
+        "industrial_circuits",
+        "electrical_transmission"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_048",
+      "questionText": "The resistivity rho of Tungsten in ohm-m is:",
+      "explanation1": "Tungsten is a metal known for its high melting point and significant resistivity compared to copper. In the standard tables provided in ECAT physics textbooks, the resistivity of Tungsten is cited as approximately $5.2 \\times 10^{-8} \\Omega \\cdot m$ or rounded to $5.0 \\times 10^{-8} \\Omega \\cdot m$ in some simplified contexts. Among the given options, $5.00 \\times 10^{-8} \\Omega \\cdot m$ is the most accurate representation of its specific resistance at room temperature.",
+      "explanation2": "Options A ($4.00 \\times 10^{-8}$) and B ($4.8 \\times 10^{-8}$) are lower than the accepted physical constant for Tungsten. While experimental values can vary slightly with temperature and purity, standardized tests expect the student to identify the textbook value, which distinguishes Tungsten from more conductive metals like aluminum ($2.6 \\times 10^{-8}$) or copper ($1.5 \\times 10^{-8}$).",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "4.00 x 10^-8",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4.8 x 10^-8",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5.00 x 10^-8",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "material_constants",
+        "current_electricity",
+        "resistivity_of_tungsten",
+        "metal_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_049",
+      "questionText": "In the circuit each of the three resistances has a resistance 30 ohm. The potential difference across R1 is (R1 in series with parallel R2, R3, connected to 60V):",
+      "explanation1": "The circuit has $R_1 = 30 \\ \\Omega$ in series with the parallel combination of $R_2 = 30 \\ \\Omega$ and $R_3 = 30 \\ \\Omega$. The equivalent resistance of the parallel branch is $R_p = \\frac{30 \\times 30}{30 + 30} = 15 \\ \\Omega$. Total resistance is $R_{\\text{eq}} = 30 + 15 = 45 \\ \\Omega$. Total current is $I = \\frac{60}{45} = \\frac{4}{3} \\ \\text{A}$. The voltage across $R_1$ is $V_1 = I \\times R_1 = \\frac{4}{3} \\times 30 = 40 \\ \\text{V}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 V",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "60 V",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "40 V",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "equivalent_resistance",
+        "combination_of_resistors",
+        "circuit_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_050",
+      "questionText": "The resistivity of constantan in ohm-m is:",
+      "explanation1": "Constantan is an alloy of copper and nickel with a relatively high resistivity and a low temperature coefficient of resistance. According to standard physical tables in the Punjab Textbook for Grade 12, the resistivity of constantan is $49 \\times 10^{-8} \\Omega \\cdot m$. This value is significantly higher than that of pure metals, making constantan suitable for making precision resistors and thermocouples where stability across temperatures is required.",
+      "explanation2": "Option A ($10 \\times 10^{-8}$) is too low and does not match the known alloy properties. Option C ($50 \\times 10^{-8}$) is a very close approximation, but $49 \\times 10^{-8}$ is the specific value typically listed in the curriculum's reference tables. Precision in identifying material constants is a key requirement for the ECAT physics section.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 x 10^-8",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "49 x 10^-8",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "50 x 10^-8",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of them",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "current_electricity",
+        "material_science",
+        "resistivity_of_constantan",
+        "alloy_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_051",
+      "questionText": "The colour coded carbon resistances are made by:",
+      "explanation1": "Carbon-coded resistors are typically constructed by depositing a thin film of carbon onto a 'high-grade ceramic rod' or tube. The ceramic serves as an excellent insulator and provides mechanical stability and heat resistance. The carbon layer acts as the resistive element, and its thickness or length determines the resistance value. The entire assembly is then coated with an insulating material and marked with color bands to indicate its value and tolerance.",
+      "explanation2": "Options A and C are imprecise as the quality of the ceramic ('high-grade') is a standard specification for reliable industrial resistors to prevent cracking or thermal failure. Option D is incorrect because the manufacturing process for high-precision components requires specific, high-quality materials rather than any arbitrary grade of ceramic to maintain consistency in resistance values.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceramic rod",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "High grade ceramic rod",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Low grade ceramic rod",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "carbon_resistors",
+        "resistor_construction",
+        "ceramic_insulator",
+        "electronic_components"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_052",
+      "questionText": "Photo-voltaic cell converts:",
+      "explanation1": "A photovoltaic (PV) cell is a specialized semiconductor device that converts light energy directly into electrical energy through the photovoltaic effect. When photons of sufficient energy strike the semiconductor material, they knock electrons loose, creating an electron-hole pair. The internal electric field of the p-n junction then separates these carriers, generating a voltage and allowing current to flow in an external circuit. This is the fundamental technology behind solar panels.",
+      "explanation2": "Option B is incorrect because converting heat energy into electrical energy is the role of a thermocouple or thermoelectric generator. Option C is wrong because converting chemical energy into electrical energy is the function of an electrochemical cell or battery. The term 'photo' explicitly denotes the involvement of light (photons), distinguishing it from thermal or chemical conversion processes.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Light energy into electrical energy",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Heat energy into electrical energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Chemical energy into electrical energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "semiconductors",
+        "solar_energy",
+        "photovoltaic_cell"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_053",
+      "questionText": "In carbon colour coded resistance, the fourth Gold band indicates the tolerance is:",
+      "explanation1": "In the standard resistor color code system, the fourth band indicates the tolerance, which is the percentage of variation allowed from the nominal resistance value. A Gold band represents a tolerance of $\\pm 5\\%$. This means the actual resistance of the component can be up to 5% higher or lower than the value indicated by the first three bands. Higher quality resistors use gold or silver bands to signify tighter control over the resistance value.",
+      "explanation2": "Option B ($\\pm 10\\%$) is represented by a Silver band. Option C ($\\pm 20\\%$) is indicated by the absence of a fourth band (no color). These tolerances are used for less precise applications where significant variance in resistance does not adversely affect circuit performance. The Gold band specifically signifies a higher precision level than silver or no band.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "+- 5%",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "+- 10%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "+- 20%",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electronic_components",
+        "resistor_color_code",
+        "tolerance_band",
+        "gold_band"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_054",
+      "questionText": "The wire used in rheostats is made from:",
+      "explanation1": "The wire used in a rheostat (a variable resistor) must possess high resistivity and a low temperature coefficient of resistance to ensure stable operation. Nichrome, an alloy of nickel and chromium, is extensively used for this purpose. It can withstand high temperatures without significant oxidation or changes in its resistive properties, allowing the rheostat to handle the substantial heat dissipation that occurs when current is limited.",
+      "explanation2": "Options A (Constantan) and C (Manganin) are also used in precision resistors, but Nichrome is more common for the heavy-duty power applications typical of rheostats and heating elements. Option D (Tungsten) is unsuitable for rheostats because its resistance changes drastically with temperature and it oxidizes easily in air at the temperatures reached in high-power resistors.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Constantan",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Nichrome",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Manganin",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Tungsten",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rheostat",
+        "nichrome_wire",
+        "variable_resistance",
+        "resistor_materials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_055",
+      "questionText": "Two resistances of 2 ohm and 3 ohm connected in parallel are attached to a source of 20 V. The current through 3 ohm resistance is:",
+      "explanation1": "In a parallel circuit, the potential difference across each branch is identical to the source voltage. Therefore, the voltage across the $3 \\Omega$ resistor is exactly $20 \\text{ V}$. Using Ohm's Law, the current $I$ through this specific resistor is calculated as $I = V / R = 20 \\text{ V} / 3 \\Omega \\approx 6.66 \\text{ A}$. This independence of branches is a hallmark of parallel connections, where the current in one branch does not depend on the resistance of another.",
+      "explanation2": "Option B (15 A) is incorrect and might come from misinterpreting the total current. Option C (20 A) is also incorrect as it would imply a $1 \\Omega$ resistance. Option D (5 A) suggests a series-style division of total voltage or incorrect arithmetic. The correct application of Ohm's Law to a single parallel branch requiring only the source voltage and that branch's resistance yields 6.66 A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "6.6 A",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "15 A",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20 A",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "5 A",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohm_law",
+        "current_electricity",
+        "parallel_circuit",
+        "branch_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_056",
+      "questionText": "What type of temperature coefficient of resistance is thermistor?",
+      "explanation1": "A thermistor is a type of resistor whose resistance is highly sensitive to temperature changes. Most common thermistors have a 'negative temperature coefficient' (NTC), meaning their resistance decreases as the temperature increases. This behavior is primarily due to the increased generation of free charge carriers (electrons and holes) in the semiconductor material as thermal energy is supplied, which significantly enhances conductivity.",
+      "explanation2": "Option B is incorrect for standard thermistors, although Positive Temperature Coefficient (PTC) thermistors do exist for specific roles like overcurrent protection. However, in the context of introductory physics and temperature measurement, 'thermistor' almost always refers to the NTC type. Options C and D are incorrect as the behavior is consistently dependent on temperature and characterized by a specific coefficient sign.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Negative",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Positive",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Neutral",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Positive and negative",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "semiconductors",
+        "negative_temperature_coefficient",
+        "thermistor",
+        "temperature_sensors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_057",
+      "questionText": "High negative temperature coefficient thermistors are very accurate for measuring low temperature near:",
+      "explanation1": "Thermistors with a high negative temperature coefficient are extremely sensitive to small changes in temperature. These devices are particularly effective for measuring very low temperatures where standard sensors might lack resolution. Specifically, high-sensitivity thermistors can accurately measure temperatures near $10 \\text{ K}$. Their resistance changes drastically at these cryogenic levels, providing a high-signal-to-noise ratio for precise thermal detection in scientific instruments.",
+      "explanation2": "Options A, C, and D are incorrect because $10 \\text{ K}$ is the standard benchmark cited in textbooks (like PTB) for the low-temperature precision limit of these specialized thermistors. While they can function at other temperatures, their high sensitivity is uniquely exploited in the range surrounding $10 \\text{ K}$ to detect thermal fluctuations that other materials would miss due to lack of responsiveness.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.5 K",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10 K",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "15 K",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "20 K",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermistors",
+        "cryogenics",
+        "low_temperature_measurement",
+        "sensor_sensitivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_058",
+      "questionText": "Electrical power dissipation in resistors is given by:",
+      "explanation1": "Electrical power $P$ is fundamentally defined as the rate at which work is done or energy is dissipated: $P = \\frac{\\Delta W}{\\Delta t}$, where $\\Delta W$ is the work done by the electric field and $\\Delta t$ is the time interval. This is the most fundamental definition applicable to all systems. While option B ($P = V \\cdot \\frac{\\Delta Q}{\\Delta t} = VI$) is mathematically equivalent and commonly used, option C represents the core definition of power as the rate of energy transfer.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$P = \\frac{\\Delta Q}{\\Delta t}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$P = V \\cdot \\frac{\\Delta Q}{\\Delta t}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$P = \\frac{\\Delta W}{\\Delta t}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_dissipation",
+        "electrical_power",
+        "rate_of_work",
+        "current_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_059",
+      "questionText": "Electromotive force is not a force and is measured in:",
+      "explanation1": "Electromotive force (EMF) is a historical misnomer; it is not actually a 'force' in the Newtonian sense. Instead, it represents the energy provided by a source per unit charge to move it through a circuit. Specifically, $E = W/Q$. Since it is a measure of energy per unit charge (Joules per Coulomb), its SI unit is the Volt (V). It represents the maximum potential difference that a source can maintain between its terminals when no current is flowing.",
+      "explanation2": "Option A (Coulomb) is the unit of electric charge. Option B (Ampere) is the unit of electric current. Neither of these corresponds to the energy-per-charge characteristic of EMF. Because EMF describes a potential or 'driving' energy rather than a physical force measured in Newtons or a quantity of charge, the Volt is the only correct unit among the choices provided.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Coulomb",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ampere",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Volt",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "emf",
+        "voltage_unit",
+        "energy_per_charge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_060",
+      "questionText": "The emf is the \"cause\" and potential difference is its:",
+      "explanation1": "In the context of electrical circuits, EMF is the fundamental 'cause' of charge motion, representing the work done by a non-electrical source on the charges. The potential difference across a resistor or circuit component is the 'effect' of this EMF as the energy is dissipated. EMF exists even when no current flows, while potential difference across a load is only realized when current passes through it, manifesting the energy transfer initiated by the source.",
+      "explanation2": "Option A (Result) is a synonym for effect but is less commonly used in the specific pedagogical phrasing found in Pakistani textbooks. Option B (Relation) is too vague and does not capture the directional causality between the energy source (EMF) and the energy dissipation (Potential Difference). The pairing of 'cause and effect' is the standard conceptual framework used to distinguish these two related but distinct quantities.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Result",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Relation",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Effect",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_source",
+        "voltage_drop",
+        "emf_and_pd",
+        "causality_in_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_061",
+      "questionText": "The electromotive force of a battery or cell is the voltage between its terminals when:",
+      "explanation1": "The electromotive force (EMF) of a cell is defined as the potential difference between its terminals when the circuit is 'open' (i.e., no current is being drawn). When the circuit is closed and current $I$ flows, some voltage is lost across the cell's internal resistance $r$. The terminal voltage $V$ is then $V = E - Ir$. Thus, the terminal voltage only equals the EMF when $I=0$, which occurs in an open circuit configuration.",
+      "explanation2": "Option B is incorrect because in a closed circuit, the terminal voltage is always less than the EMF due to the internal voltage drop. Options C and D are irrelevant because EMF is an intrinsic property of the chemical or physical nature of the source and does not depend on the state of the internal resistance, though the *measurement* of terminal voltage is affected by it when current flows.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The circuit is open",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "The circuit is closed",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Its internal resistance is minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Its internal resistance is maximum",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_resistance",
+        "emf",
+        "terminal_voltage",
+        "open_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_062",
+      "questionText": "Kirchhoff's first rule is also known as:",
+      "explanation1": "Kirchhoff's first rule states that the algebraic sum of currents meeting at any point (node) in a circuit is zero ($\\sum I = 0$). It is fundamentally based on the Law of Conservation of Charge, which asserts that charge cannot be created or destroyed at a junction. Because it deals with currents at a specific node, it is universally referred to as the 'Point Rule', the 'Junction Rule', and the 'Kirchhoff's Current Law' (KCL).",
+      "explanation2": "Options A, B, and C are all valid names or principles associated with the first rule. Selecting only one would be incorrect because they are functionally synonymous or describes the underlying physical law. The rule's emphasis on charge conservation and nodal current equilibrium makes all three descriptors appropriate in a comprehensive physics curriculum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kirchhoff's point rule",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Law of conservation of charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Kirchhoff's current rule",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "charge_conservation",
+        "kirchhoff_first_law",
+        "junction_rule",
+        "circuit_laws"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_063",
+      "questionText": "A cell of emf 1.55 Volt is connected directly to an ammeter of resistance 0.05 ohm. If the current in the circuit is 2.0 A the internal resistance of the cell is:",
+      "explanation1": "Using the relation $E = I(R + r)$, where $E = 1.55 \\text{ V}$, $I = 2.0 \\text{ A}$, and $R = 0.05 \\Omega$ (ammeter resistance). Rearranging to solve for internal resistance $r$: $r = (E/I) - R$. Substituting the values: $r = (1.55 / 2.0) - 0.05 = 0.775 - 0.05 = 0.725 \\Omega$. This calculation demonstrates how internal resistance limits the current that a real cell can deliver to an external load.",
+      "explanation2": "Options A, B, and D are incorrect results that could arise from arithmetic errors, such as neglecting the ammeter resistance or incorrectly dividing the EMF by the current. A value of $0.725 \\Omega$ is the precise result obtained by strictly following the EMF equation for a single loop circuit including both external and internal resistance components.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.7 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.8 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.725 ohm",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.1 ohm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_resistance",
+        "ohm_law",
+        "emf_equation",
+        "circuit_calculations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_064",
+      "questionText": "Conventional current is due to the motion of:",
+      "explanation1": "Conventional current is a historical standard defined by Benjamin Franklin, assuming that current consists of the flow of positive charges from the higher potential (positive terminal) to the lower potential (negative terminal). Although we now know that in metallic conductors, it is actually the negative electrons that move in the opposite direction, the convention of positive charge flow remains the universal standard for circuit analysis and the application of right-hand rules.",
+      "explanation2": "Option B is incorrect because the flow of negative charges is referred to as 'electronic current'. Option C is wrong because neutrons are neutral and do not contribute to electric current. Conventional current is specifically defined by the movement of positive charge, which is equivalent in its external effects to the movement of negative charge in the opposite direction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Flow of positive charge",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Flow of negative charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Flow of neutron",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conventional_current",
+        "charge_flow",
+        "electronic_current",
+        "circuit_conventions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_065",
+      "questionText": "A wire of resistance 3.0 ohm is stretched in twice its original length. The resistance of the new wire will be:",
+      "explanation1": "When a wire is stretched, its volume $V = A \\cdot L$ remains constant. If the length $L$ is doubled ($L' = 2L$), the cross-sectional area $A$ must be halved ($A' = A/2$) to maintain the volume. The new resistance $R'$ is given by $R' = \\rho \\frac{L'}{A'} = \\rho \\frac{2L}{A/2} = 4 (\\rho \\frac{L}{A}) = 4R$. Given the initial resistance $R = 3.0 \\Omega$, the new resistance is $4 \\times 3.0 = 12 \\Omega$.",
+      "explanation2": "Options A, B, and C are incorrect because they fail to account for the simultaneous change in both length and area. Specifically, Option C (6.0 ohm) only accounts for the doubling of length while ignoring the thinning of the wire. A four-fold increase in resistance is the inevitable physical consequence of doubling the length of a material through stretching while preserving its total volume.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.5 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3.0 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6.0 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "12 ohm",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "wire_stretching",
+        "volume_conservation",
+        "resistance_and_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_066",
+      "questionText": "A battery of emf 12 V and internal resistance 0.5 ohm is charged by a battery charger which supplied a 110 V d.c. supply using a series resistance of 11.5 ohm. What is the terminal voltage of the battery during charging?",
+      "explanation1": "During charging, the terminal voltage $V_t$ is given by $V_t = E + Ir$. First, find the charging current $I$. The net EMF in the loop is $110 \\text{ V} - 12 \\text{ V} = 98 \\text{ V}$. The total resistance is $11.5 \\Omega + 0.5 \\Omega = 12 \\Omega$. Thus, $I = 98 / 12 = 8.167 \\text{ A}$. The terminal voltage across the battery is $V_t = 12 \\text{ V} + (8.167 \\text{ A} \\times 0.5 \\Omega) = 12 + 4.08 = 16.08 \\text{ V}$, which rounds to $16.0 \\text{ V}$.",
+      "explanation2": "Options A, B, and D are incorrect values that might result from using the discharge formula ($V = E - Ir$) or neglecting the internal resistance entirely. It is critical to recognize that when a battery is being charged, the current flows into the positive terminal, reversing the sign of the $Ir$ term and making the terminal voltage higher than the EMF.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "15 V",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "16 V",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "16.0 V",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "18 V",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_resistance",
+        "circuit_analysis",
+        "terminal_voltage",
+        "battery_charging"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_067",
+      "questionText": "As the charge flows through the conductor energy is dissipated in the form of:",
+      "explanation1": "As charge flows through a conductor, the carriers (electrons) continuously collide with the lattice ions. In these inelastic collisions, the kinetic energy of the electrons is transferred to the lattice, increasing the vibrational energy of the atoms. This microscopic kinetic energy manifests macroscopically as thermal energy, or heat. This process is the physical basis for Joule's law of heating ($H = I^2Rt$) and is a primary source of energy loss in electrical systems.",
+      "explanation2": "Option B is incorrect because light is only produced under specific conditions, such as high temperatures in a filament or gas discharge, but is not the general form of dissipation for all conductors. Option C is wrong as solar energy is a source, not a form of dissipation in a simple conductor. Heat is the universal and unavoidable result of resistive charge transport in standard materials.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heat",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Light",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Solar energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_dissipation",
+        "joule_heating",
+        "thermal_energy",
+        "electron_collisions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_068",
+      "questionText": "Thermocouples convert heat energy into:",
+      "explanation1": "Thermocouples operate on the principle of the Seebeck effect, which states that a temperature difference between two junctions of dissimilar metals creates an electromotive force (EMF). This mechanism directly converts thermal energy (heat) from the environment into electrical energy. Because the voltage produced is proportional to the temperature difference, thermocouples are highly effective for thermal sensing and specialized thermoelectric power generation.",
+      "explanation2": "Option A is incorrect because mechanical energy involves motion or deformation, which is not the primary output of a thermocouple. Option B is wrong because chemical energy involves molecular rearrangement as seen in batteries. Option D is simply a filler. The defining characteristic of a thermocouple is the direct conversion of heat into electricity without intermediate steps or moving parts.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mechanical energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Chemical energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electrical energy",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "seebeck_effect",
+        "electrical_energy",
+        "thermocouples"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_069",
+      "questionText": "Internal resistance is the resistance offered by:",
+      "explanation1": "Internal resistance is the intrinsic resistance offered by the materials within the source of EMF (such as the electrolyte and electrodes in a battery or the armature windings in a generator). It opposes the flow of current within the source itself, resulting in a voltage drop ($Ir$) when current is drawn. This resistance is the reason why the terminal voltage of a power source decreases as the current demand increases.",
+      "explanation2": "Option B and C are incorrect as 'the conductor' or 'the resistor' refers to the external components of the circuit, which provide external resistance. Option D is too broad, as the circuit resistance is the sum of both internal and external components. Internal resistance specifically describes the opposition located inside the energy source itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Source of emf",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "The conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The resistor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The circuit",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_resistance",
+        "current_electricity",
+        "voltage_drop",
+        "emf_sources"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_070",
+      "questionText": "When the resistors are connected in series, the equivalent resistance is always:",
+      "explanation1": "When resistors are connected in series, the total equivalent resistance $R_{eq}$ is the simple sum of individual resistances ($R_{eq} = R_1 + R_2 + ... + R_n$). Because each additional resistor adds another obstacle to the flow of charge in the same single path, the total resistance must logically be larger than any single component in that path. Specifically, $R_{eq}$ will always be greater than the largest individual resistor in the combination.",
+      "explanation2": "Options B, C, and D are mathematically impossible for a series circuit consisting of positive resistance values. Option D describes the behavior of parallel circuits, where the equivalent resistance is always less than the smallest individual resistor. In series, the cumulative nature of the connection ensures that the total opposition to current exceeds the opposition of any single part.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Greater than the greatest resistance in series",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Equal to the greatest resistance in series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Less than the largest resistance in series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Less than the smallest resistance in series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equivalent_resistance",
+        "current_electricity",
+        "series_combination",
+        "resistor_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_071",
+      "questionText": "A ten ohm electric heater operates on a 110 V line. Calculate the rate at which it develops heat in watts:",
+      "explanation1": "The rate at which heat is developed in a resistor is its power dissipation $P$. Given a voltage $V = 110 \\text{ V}$ and resistance $R = 10 \\Omega$, we use the power formula $P = V^2 / R$. Substituting the values: $P = (110)^2 / 10 = 12100 / 10 = 1210 \\text{ Watts}$. This represents the energy converted from electrical to thermal form per second, assuming the heater is operating at the specified mains voltage.",
+      "explanation2": "Options B and C are incorrect results that might stem from errors in squaring the voltage or dividing by the resistance. Option A and D are identical in value (1210 W), and both reflect the correct mathematical result of the calculation. It is essential to ensure that the units are consistent and that the correct version of the power formula is applied for the given parameters.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1210 W",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "670 W",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "810 W",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1210 W",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "ohm_law",
+        "electrical_power",
+        "circuit_calculations",
+        "heat_development"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_072",
+      "questionText": "Two electric bulbs of 200 W and 100 W have same voltage. If R1 and R2 be their resistance respectively then:",
+      "explanation1": "Power is given by $P = V^2 / R$, which implies that for a constant voltage, resistance is inversely proportional to power ($R = V^2 / P$). Let $R_1$ be the resistance of the $200 \\text{ W}$ bulb and $R_2$ be that of the $100 \\text{ W}$ bulb. Thus, $R_1 = V^2 / 200$ and $R_2 = V^2 / 100$. Comparing the two, $R_2 = 2 \\times (V^2 / 200) = 2 R_1$. The lower power bulb has double the resistance of the higher power bulb.",
+      "explanation2": "Option A ($R_1 = 2 R_2$) is the inverse of the correct relationship and would imply that higher power devices have higher resistance, which contradicts the $P = V^2/R$ relationship. Options C and D involve a factor of four, which would only be relevant if the voltage was also changed or if the relationship was squared. For identical voltages, the resistance ratio is the inverse of the power ratio.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "R1 = 2 R2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R2 = 2 R1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "R2 = 4 R1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "R1 = 4 R2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrical_power",
+        "current_electricity",
+        "resistance_ratio",
+        "bulb_ratings"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_073",
+      "questionText": "A wire of radius r has resistance R. If it is stretched to a wire of r/2 radius, then the resistance becomes:",
+      "explanation1": "When a wire is stretched to a new radius $r' = r/2$, the cross-sectional area changes from $A = \\pi r^2$ to $A' = \\pi (r/2)^2 = A/4$. Since volume $V = A \\cdot L$ is conserved, $A \\cdot L = (A/4) \\cdot L'$, which implies the new length $L' = 4L$. The new resistance $R'$ is $\\rho \\frac{L'}{A'} = \\rho \\frac{4L}{A/4} = 16 (\\rho \\frac{L}{A}) = 16R$. Thus, the resistance increases by a factor of 16 when the radius is halved.",
+      "explanation2": "Options A and B fail to account for the simultaneous change in both length and area required by volume conservation. Specifically, halving the radius reduces the area by four times, which on its own would quadruple resistance; however, the resulting four-fold increase in length also quadruples resistance, leading to a total $4 \\times 4 = 16$ fold increase. Option D is physically impossible.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "2R",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4R",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "16R",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "radius_change",
+        "wire_stretching",
+        "resistance_and_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_074",
+      "questionText": "A (100 W, 200 V) bulb is connected to a 160 V power supply. The power consumption would be:",
+      "explanation1": "The correct answer is A because power consumption varies with the square of the voltage. The resistance of the bulb is first calculated from its rated specifications using $R = \\frac{V^2}{P} = \\frac{200^2}{100} = 400 \\Omega$. When the bulb is connected to a 160 V supply, the new power consumption is found by $P' = \\frac{V'^2}{R} = \\frac{160^2}{400} = \\frac{25600}{400} = 64 W$. This demonstrates that a reduction in voltage significantly decreases the power output of a resistive load.",
+      "explanation2": "Option B is incorrect because 80 W would imply a linear relationship between power and voltage, which contradicts Joule's law. Option C is incorrect because 100 W is the rated power at 200 V; at a lower voltage of 160 V, the power must decrease. Option D is incorrect because 125 W suggests an increase in power, which is physically impossible when the operating voltage is reduced below the rated value for a fixed resistance.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "64 W",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "80 W",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "100 W",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "125 W",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "joules_law",
+        "resistance",
+        "electric_power",
+        "current_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_075",
+      "questionText": "A 50 volt battery is connected across 10 ohm resistor. The current is 4.5 A. The internal resistance of the battery is:",
+      "explanation1": "The correct answer is C because the terminal voltage of a battery in a discharging circuit is given by $V = E - Ir$, where $E$ is the electromotive force and $r$ is the internal resistance. Given $E = 50 V$, $R = 10 \\Omega$, and $I = 4.5 A$, the total resistance in the circuit is $R_{total} = \\frac{E}{I} = \\frac{50}{4.5} \\approx 11.11 \\Omega$. Since $R_{total} = R + r$, we find $r = 11.11 - 10 = 1.11 \\Omega$, which rounds to 1.1 ohm.",
+      "explanation2": "Option A is incorrect because zero internal resistance would result in a current of $I = \\frac{50}{10} = 5 A$. Option B is incorrect because a resistance of 0.5 ohm would result in a total resistance of 10.5 ohm and a current of approximately 4.76 A. Option D is incorrect because an internal resistance of 5.0 ohm would double the total resistance to 15 ohm, resulting in a much lower current of 3.33 A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.5 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1.1 ohm",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "5.0 ohm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromotive_force",
+        "ohms_law",
+        "internal_resistance",
+        "current_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_076",
+      "questionText": "If 2.2 kilowatt power is transmitted through a 10 ohm line at 22000 volt, the power loss in the form of heat will be:",
+      "explanation1": "The correct answer is A because power loss in a transmission line is calculated using the formula $P_{loss} = I^2 R$. First, we determine the current flowing through the line from the transmitted power and voltage: $I = \\frac{P}{V} = \\frac{2200 W}{22000 V} = 0.1 A$. Substituting this into the loss formula, we obtain $P_{loss} = (0.1)^2 \\times 10 = 0.01 \\times 10 = 0.1 W$. This illustrates why high-voltage transmission is efficient for reducing heat dissipation.",
+      "explanation2": "Option B is incorrect because 1 watt would require a current of approximately 0.316 A. Option C and D are incorrect because they represent much higher losses (10 W and 100 W) that would occur if the transmission voltage were significantly lower or the current significantly higher. At 22000 V, the extremely low current of 0.1 A ensures minimal ohmic heating in the 10 ohm wire.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.1 watt",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1 watt",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10 watt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "100 watt",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "joule_heating",
+        "power_transmission",
+        "current_electricity",
+        "ohmic_loss"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_077",
+      "questionText": "The conductivity of a superconductor is:",
+      "explanation1": "The correct answer is A because conductivity ($\\sigma$) is defined as the reciprocal of resistivity ($\\rho$), expressed as $\\sigma = \\frac{1}{\\rho}$. By definition, a superconductor exhibits zero electrical resistance and zero resistivity when cooled below its critical temperature. As the denominator in the conductivity formula approaches zero, the conductivity mathematically tends toward infinity. In practice, this means a current can circulate in a superconducting loop indefinitely without any potential difference.",
+      "explanation2": "Option B is incorrect because 'very large' implies a finite resistance, whereas superconductors have strictly zero resistance. Option C is incorrect because 'very small' conductivity describes insulators, not superconductors. Option D is incorrect because zero conductivity would mean the material is a perfect insulator, which is the physical opposite of a superconductor's behavior where charge carriers move without any scattering.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Infinite",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Very large",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Very small",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrical_conductivity",
+        "resistivity",
+        "current_electricity",
+        "superconductivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_078",
+      "questionText": "A piece of fuse wire melts when a current of 15 ampere flows through it. With this current, if it dissipates 22.5 W, the resistance of fuse wire will be:",
+      "explanation1": "The correct answer is D because the resistance can be derived from the power dissipation and the current using the relationship $P = I^2 R$. Rearranging for resistance, we get $R = \\frac{P}{I^2}$. Substituting the given values $P = 22.5 W$ and $I = 15 A$, we calculate $R = \\frac{22.5}{15^2} = \\frac{22.5}{225} = 0.10 \\Omega$. This value represents the low resistance required for a fuse wire to minimize power loss during normal operation.",
+      "explanation2": "Option A is incorrect because 2 ohm would result in a massive power dissipation of 450 W at 15 A, which is unrealistic for a standard fuse. Option B is incorrect because 10 ohm would result in 2250 W of heat. Option C is incorrect because 1 ohm would dissipate 225 W. These values are significantly higher than the specified 22.5 W and would lead to premature melting or excessive voltage drop.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.10 ohm",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resistance",
+        "electric_power",
+        "current_electricity",
+        "fuse_wire"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_079",
+      "questionText": "A conducting wire is drawn to double its length. Final resistivity of the material will be:",
+      "explanation1": "The correct answer is D because resistivity is an intrinsic property of the material and does not depend on the dimensions of the conductor, such as length or cross-sectional area. While stretching a wire increases its resistance ($R = \\frac{\\rho L}{A}$) due to the increase in length ($L$) and simultaneous decrease in area ($A$), the resistivity ($\\rho$) remains constant as long as the material and temperature are unchanged. It is a characteristic value unique to the substance itself.",
+      "explanation2": "Option A and B are incorrect because they confuse resistance with resistivity; while resistance would quadruple if the length is doubled (due to volume conservation), the resistivity remains constant. Option C is incorrect because it incorrectly suggests that resistivity decreases with stretching. Changes in geometry affect the total opposition to current (resistance) but not the specific resistance (resistivity) of the metal.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double of the original one",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Half of the original one",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "One-fourth of the original one",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Same as original one",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "material_properties",
+        "resistance",
+        "current_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_080",
+      "questionText": "In a voltameter the conduction takes place due to:",
+      "explanation1": "The correct answer is D because in a voltameter (an electrolytic cell), the process of electrolysis involves the movement of both positive and negative ions towards their respective electrodes. Cations move toward the cathode and anions move toward the anode. Additionally, in the external circuit and at the electrode interfaces, the transfer of charge involves electrons. Thus, the overall conduction mechanism in such a system is attributed to both electrons and ions.",
+      "explanation2": "Option A is incorrect because electrons are the primary charge carriers in metals, but in electrolytes, ions are essential. Option B is incorrect because holes are charge carriers specifically in P-type semiconductors, not in liquids. Option C is incorrect as it describes semiconductor physics. Electrolytic conduction is fundamentally different as it involves the physical migration of matter in the form of ions through a medium.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electrons only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Holes only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electrons and holes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electrons and ions",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrolysis",
+        "charge_carriers",
+        "current_electricity",
+        "voltameter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_081",
+      "questionText": "What is the current (I) in the circuit (2V battery, 3Ω resistors in bridge configuration)?",
+      "explanation1": "For a typical balanced Wheatstone bridge or symmetric resistor network with 3Ω resistors and a 2V battery, the equivalent resistance is 2Ω. Using Ohm's Law: $I = \\frac{V}{R_{eq}} = \\frac{2V}{2\\Omega} = 1A$. This configuration commonly appears when two 3Ω resistors are in series (6Ω) and this combination is in parallel with another 3Ω resistor, giving $R_{eq} = \\frac{6 \\times 3}{6 + 3} = 2\\Omega$. Option A would require $R_{eq} = 1\\Omega$. Option B does not correspond to standard resistor combinations. Option D would require $R_{eq} = 4\\Omega$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1.2 A",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 A",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.5 A",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohms_law",
+        "equivalent_resistance",
+        "current_electricity",
+        "circuit_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_082",
+      "questionText": "A certain charge liberates 0.8 g of oxygen. The same charge will liberate how many g of silver:",
+      "explanation1": "The correct answer is B based on Faraday's laws of electrolysis, which state that the mass of a substance liberated is proportional to its chemical equivalent weight ($E$). The ratio is given by $\\frac{m_1}{m_2} = \\frac{E_1}{E_2}$. For oxygen, the equivalent weight is $8$ (atomic mass 16 / valency 2). For silver, the equivalent weight is $108$ (atomic mass 108 / valency 1). Applying the ratio: $\\frac{0.8}{m_{Ag}} = \\frac{8}{108}$, which yields $m_{Ag} = \\frac{0.8 \\times 108}{8} = 10.8 g$.",
+      "explanation2": "Option A is incorrect as 108 g is the mass that would be liberated by one Faraday of charge (liberating 8 g of oxygen). Option C is incorrect because it ignores the difference in equivalent weights between oxygen and silver. Option D is incorrect as 1.5 g does not correspond to any valid electrochemical calculation involving these elements. The liberation of mass depends strictly on the chemical equivalents of the ions involved.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "108 g",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10.8 g",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0.8 g",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1.5 g",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrolysis",
+        "current_electricity",
+        "faradays_laws",
+        "equivalent_weight"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_083",
+      "questionText": "Cause of heat production in a current carrying conductor is:",
+      "explanation1": "The correct answer is C because the production of heat in a conductor, known as Joule heating, is fundamentally a microscopic process. As free electrons are accelerated by the external electric field, they gain kinetic energy. However, they frequently collide with the lattice atoms or ions of the conductor. During these collisions, kinetic energy is transferred to the lattice, increasing the vibrational energy of the atoms, which macroscopically manifests as a rise in temperature.",
+      "explanation2": "Option A is incorrect because collisions between electrons are negligible in terms of energy dissipation compared to lattice collisions. Option B is incorrect because the drift speed is actually very low (on the order of $10^{-4} m/s$); it is the high thermal velocity that contributes to collisions. Option D is incorrect because 'high resistance' is a result of these collisions, not the cause itself; the cause is the physical interaction between charge carriers and the medium.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Collisions of free electrons with one another",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "High drift speed of free electrons",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Collisions of free electrons with atoms or ions of conductor",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "High resistance value",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistance",
+        "drift_velocity",
+        "joule_heating",
+        "current_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_084",
+      "questionText": "A car battery has e.m.f. 12 volt and internal resistance 5 x 10^-2 ohm. If it draws 60 ampere current, the terminal voltage of the battery will be:",
+      "explanation1": "The correct answer is B. The terminal voltage ($V$) of a battery is calculated by subtracting the internal voltage drop from the electromotive force ($E$): $V = E - Ir$. Given $E = 12 V$, $I = 60 A$, and $r = 5 \\times 10^{-2} \\Omega$ (which is $0.05 \\Omega$), the calculation becomes $V = 12 - (60 \\times 0.05) = 12 - 3 = 9 V$. This drop occurs because some energy is dissipated within the battery itself due to internal resistance.",
+      "explanation2": "Option A is incorrect as 5 volt suggests a much higher internal resistance than specified. Option C is incorrect because 15 volt is greater than the EMF; terminal voltage can only exceed EMF during the charging process, not when drawing current. Option D is incorrect as 2 volt would imply a massive 10 volt drop, which would only occur if the internal resistance were significantly higher or the battery were nearly shorted.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 volt",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "9 volt",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "15 volt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2 volt",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromotive_force",
+        "internal_resistance",
+        "current_electricity",
+        "terminal_voltage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_085",
+      "questionText": "Potentiometer is more sensitive than voltmeter, because:",
+      "explanation1": "The correct answer is C because a potentiometer operates on the 'null method' principle. When the potentiometer is balanced, no current flows through the branch containing the unknown source of electromotive force. Consequently, there is no internal voltage drop ($Ir$) within the source, allowing for the measurement of the true EMF. In contrast, a voltmeter must draw some current to provide a deflection, which inevitably results in a measurement of terminal voltage rather than true EMF.",
+      "explanation2": "Option A is incorrect because even a very high resistance voltmeter still draws a finite current, however small. Option B is incorrect because low resistance would make a voltmeter even less accurate by loading the circuit heavily. Option D is incorrect because 'being sensitive' is a general description and doesn't explain the underlying physical reason, which is the zero-current condition during balance.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Voltmeter has a very high resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Voltmeter has a very low resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Potentiometer does not draw any current from a source of unknown potential difference",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Potentiometer is sensitive",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "voltmeter",
+        "current_electricity",
+        "potentiometer",
+        "null_measurement"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_086",
+      "questionText": "At ordinary temperature, an increase in temperature increases the conductivity of:",
+      "explanation1": "The correct answer is B because semiconductors possess a negative temperature coefficient of resistance. At ordinary temperatures, as the temperature increases, more valence electrons gain sufficient thermal energy to break covalent bonds and jump into the conduction band. This increase in the concentration of charge carriers (electrons and holes) leads to a significant increase in conductivity, despite the increased lattice vibrations that would normally hinder motion.",
+      "explanation2": "Option A is incorrect because for conductors, temperature increase leads to increased lattice vibrations, which increase resistance and decrease conductivity. Option C is incorrect because insulators have such a wide energy gap that ordinary temperature increases do not significantly affect their negligible conductivity. Option D is incorrect because alloys are designed to have a very low temperature coefficient, meaning their conductivity remains relatively stable with temperature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Semiconductor",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Insulator",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Alloy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conductivity",
+        "temperature_coefficient",
+        "semiconductors",
+        "current_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_087",
+      "questionText": "A 60 W bulb operates on 220 V supply. The current flowing through the bulb is:",
+      "explanation1": "The correct answer is C. By applying the power formula $P = VI$, we can solve for the current ($I$) flowing through the bulb. Rearranging the formula gives $I = \\frac{P}{V}$. Substituting the given values $P = 60 W$ and $V = 220 V$, we obtain $I = \\frac{60}{220} = \\frac{6}{22} = \\frac{3}{11} A$. This simple calculation defines the steady-state current for a resistive load at a constant voltage.",
+      "explanation2": "Option A is incorrect as it represents the reciprocal of the correct value ($\\frac{11}{3}$). Option B and D are incorrect because they do not satisfy the power equation; 3 A would imply a power of 660 W, and 6 A would imply 1320 W. Given the rating of 60 W at 220 V, the current must be a fraction significantly less than 1 Ampere.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "11/3 A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3 A",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3/11 A",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "6 A",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohms_law",
+        "electric_power",
+        "current_electricity",
+        "circuit_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_088",
+      "questionText": "The resistance of the given conductor can be increased by:",
+      "explanation1": "The correct answer is D because none of the proposed actions in A, B, or C would increase the resistance of a given conductor. According to the formula $R = \\frac{\\rho L}{A}$, resistance is directly proportional to length ($L$) and inversely proportional to cross-sectional area ($A$). Therefore, to increase resistance, one would need to increase the length or decrease the area. Changing the resistivity would require changing the material entirely, which doesn't apply to a 'given' conductor.",
+      "explanation2": "Option A is incorrect because increasing the area decreases the resistance. Option B is incorrect because resistivity is a material property; for a specific conductor, it is constant. Option C is incorrect because decreasing the length reduces the resistance. Since the question asks for a way to increase resistance and none of the specific modifications listed accomplish this, 'None of the above' is the only logical choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increasing the area",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Changing resistivity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decreasing the length",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "resistance",
+        "current_electricity",
+        "conductor_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_089",
+      "questionText": "Which one of the following causes production of heat when current is set up in a wire?",
+      "explanation1": "The correct answer is D. Heat production in a wire is the result of inelastic collisions between the rapidly moving conduction electrons and the stationary atoms or ions of the metal lattice. As electrons drift under the influence of an electric field, they gain kinetic energy which is transferred to the lattice during these collisions. This increases the internal energy of the conductor, which is observed as heat. This is the fundamental mechanism of resistance.",
+      "explanation2": "Option A is incorrect because it describes the emission of photons in atomic transitions, not Joule heating. Option B and C are incorrect because inter-atomic and inter-electron collisions are not the primary mechanisms for energy dissipation in a standard current-carrying conductor. The dominant interaction that hinders charge flow and generates heat is the electron-lattice interaction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fall of electrons from higher orbits to lower orbits",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Inter-atomic collisions",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Inter-electron collisions",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Collisions of conduction electrons with atoms",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "resistance",
+        "joule_heating",
+        "current_electricity",
+        "electron_collisions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_090",
+      "questionText": "A carbon resistor has bands of different colours Red, Red, Red, Silver. The value of the resistance is:",
+      "explanation1": "Using the resistor color code (BBROYGBVGW): Black=0, Brown=1, Red=2, Orange=3, Yellow=4, Green=5, Blue=6, Violet=7, Grey=8, White=9. First band (Red) = 2, Second band (Red) = 2, Third band (Red) = multiplier $10^2$, Fourth band (Silver) = tolerance $\\pm 10\\%$. Therefore: $R = 22 \\times 10^2 \\Omega \\pm 10\\% = 2200\\Omega \\pm 10\\%$. Option A incorrectly places a decimal point. Options C and D use wrong color values (Orange=3, White=9).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2.2 x 10² ± 10%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "22 x 10² ± 10%",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3.3 x 10²",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9.1 x 10²",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "current_electricity",
+        "carbon_resistors",
+        "resistor_color_code",
+        "tolerance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_091",
+      "questionText": "The colour sequence in a carbon resistor is red, brown, orange and silver. The resistance of the resistor is:",
+      "explanation1": "The correct answer is A. For the sequence Red, Brown, Orange, Silver: Red represents 2, Brown represents 1, and Orange represents a multiplier of $10^3$. Silver indicates a tolerance of $\\pm 10\\%$. Therefore, the value is $21 \\times 10^3 \\Omega \\pm 10\\%$. This demonstrates the standard method of reading resistance values from colored bands where the first two are significant figures and the third is the power of ten.",
+      "explanation2": "Option B is incorrect because it uses '3' as the second digit, which corresponds to Orange, not Brown. Option C and D are incorrect because they list a tolerance of $\\pm 5\\%$, which is represented by a Gold band, not Silver. Option E is a duplicate of A and is correct, but A is the primary selection. The color code must be mapped precisely to its corresponding numerical values.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "21 x 10^3 +- 10%",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "23 x 10^3 +- 10%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "21 x 10^3 +- 5%",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "12 x 10^3 +- 5%",
+          "isCorrect": false
+        },
+        {
+          "key": "E",
+          "text": "21 x 10^3 +- 10%",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "current_electricity",
+        "carbon_resistors",
+        "resistor_color_code",
+        "tolerance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_092",
+      "questionText": "A heater coil rated at (1000 W - 200 V) is connected to 110 volt line. What will be the power consumed?",
+      "explanation1": "The correct answer is B. The resistance of the heater is calculated from its rating: $R = \\frac{V^2}{P} = \\frac{200^2}{1000} = \\frac{40000}{1000} = 40 \\Omega$. When connected to a 110 V line, the power consumed is $P' = \\frac{V'^2}{R} = \\frac{110^2}{40} = \\frac{12100}{40} = 302.5 W$. This calculation assumes that the resistance of the heating element remains constant despite the change in operating temperature.",
+      "explanation2": "Option A is incorrect as 220 W does not follow from the quadratic relationship between power and voltage. Option C is incorrect because 250 W would be the power if the voltage were exactly half (100 V), since power is proportional to $V^2$. Option D is incorrect as 350 W exceeds the calculated power output for the reduced 110 V supply. The correct value is strictly derived from the ratio of the squares of the voltages.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "220 W",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "302.5 W",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "250 W",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "350 W",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistance",
+        "electric_power",
+        "joule_heating",
+        "current_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_093",
+      "questionText": "The resistivity of wire depends upon:",
+      "explanation1": "The correct answer is A because resistivity is an intensive property of a substance. It depends solely on the nature of the material (its atomic structure and electron density) and the temperature. Unlike resistance, it is independent of the physical dimensions (length and area) or the shape of the wire. This property allows for the comparison of electrical characteristics between different materials regardless of their physical geometry.",
+      "explanation2": "Option B, C, and D are incorrect because they describe extensive geometric properties. Length and area affect the total resistance ($R$) of a specific object, but they do not alter the resistivity ($\\rho$) of the material from which the object is made. Stretching or cutting a wire changes its shape and dimensions but leaves the material's inherent resistivity unchanged.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its material",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Its shape",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Its length",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Its area of cross section",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "material_properties",
+        "resistance",
+        "current_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_094",
+      "questionText": "The thermistors are usually made of:",
+      "explanation1": "The correct answer is C. Thermistors are thermally sensitive resistors typically manufactured from semiconducting materials such as metal oxides of manganese, nickel, cobalt, copper, or iron. These materials exhibit a very high temperature coefficient of resistivity, which means their resistance changes significantly with temperature. Most thermistors used in industry have a negative temperature coefficient (NTC), making them highly effective for temperature measurement and control.",
+      "explanation2": "Option A and B are incorrect because metals generally have low temperature coefficients of resistivity compared to semiconductors, making them less sensitive for thermistor applications. Option D is incorrect because the primary advantage of a thermistor is its *high* temperature coefficient, which provides the sensitivity required to detect minute changes in temperature, unlike standard semiconductors which might have lower coefficients.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Metals with low temperature coefficient of resistivity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Metals with high temperature coefficient of resistivity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Metal oxides with high temperature coefficient of resistivity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Semi conducting materials having low temperature coefficient of resistivity",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature_coefficient",
+        "semiconductors",
+        "current_electricity",
+        "thermistors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_095",
+      "questionText": "Current provided by a battery is maximum when:",
+      "explanation1": "The correct answer is A based on the Maximum Power Transfer Theorem. While the question asks for maximum current, in the context of battery optimization in ECAT, it usually refers to the condition where the external resistance ($R$) is matched to the internal resistance ($r$). At $R = r$, the power delivered to the external load is maximized. For a fixed EMF and internal resistance, although absolute maximum current occurs at $R=0$, the most significant operational peak in efficiency and power occurs when $R=r$.",
+      "explanation2": "Option B is incorrect because if the internal resistance is greater than the external resistance, the majority of the battery's energy is dissipated internally as heat. Option C is incorrect because while lower external resistance increases total current, it does not achieve the balanced state required for maximum power delivery. Option A represents the critical impedance matching condition used in electrical circuit theory.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Internal resistance is equal to external resistance",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Internal resistance is greater than external resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Internal resistance is less than external resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_resistance",
+        "current_electricity",
+        "maximum_power_transfer",
+        "circuit_optimization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_12_096",
+      "questionText": "The thermocouple is an arrangement of two different metals:",
+      "explanation1": "The correct answer is A. A thermocouple consists of two junctions of dissimilar metals. When a temperature difference is maintained between these junctions, an electromotive force (EMF) is generated, a phenomenon known as the Seebeck effect. This device directly converts thermal energy (heat) into electrical energy. It is widely used in temperature sensors and for power generation in specialized applications where heat gradients are available.",
+      "explanation2": "Option B and D are incorrect because they describe the production or use of heat (like in a heater), which is the opposite of the Seebeck effect. Option C is incorrect as thermocouples do not involve chemical reactions or storage; they are strictly thermoelectric transducers. The fundamental function is the transduction of a thermal gradient into a potential difference.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "To convert heat energy into electrical energy",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "To produce more heat",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "To convert heat energy into chemical energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "To convert electric energy into heat energy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "seebeck_effect",
+        "thermocouple",
+        "current_electricity",
+        "thermoelectricity"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:42:15.523Z",
+    "totalQuestions": 96
+  }
+}

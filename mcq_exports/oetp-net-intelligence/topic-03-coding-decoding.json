@@ -1,0 +1,397 @@
+{
+  "name": "Coding - Decoding",
+  "slug": "topic-03-coding-decoding",
+  "sortOrder": 3,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_IQ_3_001",
+      "questionText": "If FASHION stands for ECUKMQP then DISEASE stands for:",
+      "explanation1": "The correct answer is A because the coding pattern involves a non-uniform shift for each letter of the word. Analyzing 'FASHION' to 'ECUKMQP', we observe that F shifts by -1 to E, A shifts by +2 to C, S shifts by +2 to U, H shifts by +3 to K, I shifts by +4 to M, and both O and N shift by +2 to Q and P respectively. Applying this sequence (-1, +2, +2, +3, +4, +2, +2) to 'DISEASE' yields D-1=C, I+2=K, S+2=U, E+3=H, A+4=E, S+2=U, and E+2=G, resulting in 'CKUHEUG'.",
+      "explanation2": "Option B is incorrect as it assumes a different shift pattern that does not align with the provided example. Option C is incorrect because it fails to maintain the specific incremental shifts for the middle letters 'E' and 'A'. Option D is incorrect as it incorrectly identifies the shift for 'I' and 'S' as +4 and +2 but fails on the subsequent letters, producing an inconsistent string that does not follow the established logic of the coding sequence.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "CKUHEUG",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "EMUBMTC",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "EIQHFQG",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "CMUEMTC",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pattern_recognition",
+        "coding_decoding",
+        "alphabet_shift"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_002",
+      "questionText": "If BEYOND is coded as AFXPME, then code FALCON using same sequence.",
+      "explanation1": "The code uses an alternating shift of $-1$ and $+1$. For 'BEYOND': $B-1=A$, $E+1=F$, $Y-1=X$, $O+1=P$, $N-1=M$, $D+1=E$. Applying this $(-1, +1, -1, +1, -1, +1)$ pattern to 'FALCON': $F-1=E$, $A+1=B$, $L-1=K$, $C+1=D$, $O-1=N$, $N+1=O$. The result is 'EBKDNO'.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "EBKNMO",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "EBKDNO",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "EZKOMD",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "EZKOND",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logical_reasoning",
+        "coding_decoding",
+        "alternating_shift"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_003",
+      "questionText": "If RTTHHX encodes for Purify, then code for Blanch will be:",
+      "explanation1": "The correct answer is C because the code 'RTTHHX' represents the word 'Purify' through a specific alternating shift pattern. Specifically, P+2=R, u-1=T, r+2=T, i-1=H, f+2=H, and y-1=X. The pattern is a sequence of (+2, -1) applied repeatedly to each letter. To find the code for 'Blanch', we apply the same logic: B+2=D, l-1=K, a+2=C, n-1=M, c+2=E, and h-1=G. This yields 'DKCMEG'. Option A is incorrect because the third letter is 'D' instead of 'C', violating the +2 shift required for the letter 'a'. Option B is incorrect as it starts with 'A', which would imply a -1 shift rather than the +2 shift required for the first letter. Option D is incorrect because it uses 'E' as the starting letter and fails to follow the (+2, -1) alternating sequence, resulting in an entirely different set of characters.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "DKDSHG",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "AOCGTY",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "DKCMEG",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "EMGCKD",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "alternating_pattern",
+        "alphabet_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_004",
+      "questionText": "If SHELNXR stands for TEDIOUS, in the same way how would GLAMOUR be coded?",
+      "explanation1": "The correct answer is C because the relationship between 'SHELNXR' and 'TEDIOUS' is based on a specific shift pattern applied to each letter position. Analyzing the transformation: S→T (+1), H→E (-3), E→D (-1), L→I (-3), N→O (+1), X→U (-3), R→S (+1). The pattern is (+1, -3, -1, -3, +1, -3, +1). To encode 'GLAMOUR' using this same pattern: G-1=F, L+3=O, A+1=B, M+3=P, O-1=N, U+3=X, R-1=Q. This results in the code 'FOBPNXQ'. Option A is incorrect because the third and seventh letters 'D' and 'U' do not follow the required +1 and -1 shifts for those positions. Option B is incorrect as the seventh letter is 'S', whereas the correct logic dictates a -1 shift for 'R' to produce 'Q'. Option D is incorrect because it fails at multiple positions, including the third letter 'D' and seventh letter 'S', indicating a failure to apply the consistent shift logic.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "FODPNUQ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "FOBPNXS",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "FOBPNXQ",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "FODPNUS",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "complex_shift",
+        "logical_deduction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_005",
+      "questionText": "If 1,2,3,4,5,6,7,8,9,10,11,12 be coded as BAHAWALNAGAR then how can you code NAGAR?",
+      "explanation1": "The correct answer is C because the word 'BAHAWALNAGAR' is mapped to the numbers 1 through 12 in direct sequential order. B is 1, A is 2, H is 3, A is 4, W is 5, A is 6, L is 7, N is 8, A is 9, G is 10, A is 11, and R is 12. To code the word 'NAGAR', we simply pick the numbers corresponding to its constituent letters as they appear at the end of the original word. Thus, N=8, A=9, G=10, A=11, and R=12, forming the sequence 8, 9, 10, 11, 12.",
+      "explanation2": "Option A is incorrect because it uses the numbers 6, 8, 1, 3, 4 which correspond to A, N, B, H, A, failing to represent 'NAGAR'. Option B is incorrect because it includes an extra number (10) at the end, making it a 6-digit code for a 5-letter word. Option D is incorrect because it uses number 2 for the second letter 'A' and 4 for the fourth letter 'A', while the correct sequence uses the specific positions 9 and 11 from the latter part of the string.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "6, 8, 1, 3, 4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "8, 9, 10, 11, 12, 10",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "8, 9, 10, 11, 12",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "8, 2, 10, 4, 12",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "numerical_substitution",
+        "direct_mapping"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_006",
+      "questionText": "If ANNJ is for BOOK, then what will be the code for LOOK?",
+      "explanation1": "Each letter in the code is shifted one position backward in the alphabet ($-1$). For 'BOOK': $B-1=A$, $O-1=N$, $O-1=N$, $K-1=J$. Applying the same shift to 'LOOK': $L-1=K$, $O-1=N$, $O-1=N$, $K-1=J$. The final code is 'KNNJ'.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "KNNJ",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "CNNJ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "LNNJ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "alphabet_shift",
+        "simple_substitution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_007",
+      "questionText": "If LCMHN represents MANGO, then how will BOUTS be represented?",
+      "explanation1": "The coding pattern from 'MANGO' to 'LCMHN' uses the shifts: $M-1=L$, $A+2=C$, $N-1=M$, $G+1=H$, and $O-1=N$. The shift sequence is $(-1, +2, -1, +1, -1)$. Applying this to 'BOUTS': $B-1=A$, $O+2=Q$, $U-1=T$, $T+1=U$, and $S-1=R$, resulting in 'AQTUR'.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "AWPAK",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "AQTUR",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "AQVRU",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "AZSHD",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "variable_shift",
+        "pattern_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_008",
+      "questionText": "If CBKPDG stands for BALOCH what stands for ORDERS?",
+      "explanation1": "The pattern for 'BALOCH' to 'CBKPDG' is $(+1, +1, -1, +1, +1, -1)$. Specifically: $B+1=C$, $A+1=B$, $L-1=K$, $O+1=P$, $C+1=D$, $H-1=G$. Applying this same pattern to 'ORDERS': $O+1=P$, $R+1=S$, $D-1=C$, $E+1=F$, $R+1=S$, $S-1=R$. This gives 'PSCFSR'.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "PSCFSR",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "NRBFRS",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "PTDFTS",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "OSEDFG",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "alternating_shift",
+        "sequence_recognition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_009",
+      "questionText": "The coding for READING is 1234567, find the coding for RING",
+      "explanation1": "The correct answer is A because the problem uses a direct digit-to-letter mapping based on the word 'READING'. Each letter is assigned a number according to its position in the word: R=1, E=2, A=3, D=4, I=5, N=6, and G=7. To find the code for 'RING', we extract the digits corresponding to these specific letters: R is 1, I is 5, N is 6, and G is 7. Concatenating these digits gives the final code '1567'.",
+      "explanation2": "Option B is incorrect because it uses 4 for 'I' and 9 for 'G', which do not match the values assigned in 'READING'. Option C is incorrect as it introduces the digit 9 and repeats 1, which are inconsistent with the 'I' and 'N' mappings. Option D is incorrect because it incorrectly maps 'I' to 9 and 'N' to 4, whereas the provided example clearly maps 'I' to 5 and 'N' to 6.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1567",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1479",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1917",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1947",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "numerical_substitution",
+        "direct_mapping"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_010",
+      "questionText": "If PXWR is coded for RAIN then using this logic, how should PAIN be coded?",
+      "explanation1": "The correct answer is C because the coding of 'RAIN' as 'PXWR' establishes a direct substitution cipher: R→P, A→X, I→W, and N→R. The word 'PAIN' shares the last three letters 'AIN' with 'RAIN', so its code must end with 'XWR'. To determine the code for 'P', we examine the relationship R(18) to P(16), which is a -2 shift. Applying the same -2 shift to P(16) gives N(14). Thus, 'P' is coded as 'N', making the full code 'NXWR'. Option A is incorrect because it codes 'P' as 'O', which would be a -1 shift, inconsistent with the -2 shift observed in the letter 'R'. Option B is incorrect because the last letter is 'S', but the established substitution shows N→R. Option D is incorrect as it also ends in 'S', failing to maintain the substitution N→R that is required by the logic of the first word.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "OXWR",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "OXWS",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "NXWR",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "NXWS",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "mixed_substitution",
+        "shift_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_3_011",
+      "questionText": "If 74312 represents word SWEAT then 712 represents:",
+      "explanation1": "The correct answer is B because the word 'SWEAT' is represented by the digits 7, 4, 3, 1, 2. This implies a direct mapping: S=7, W=4, E=3, A=1, and T=2. To find what the digits '712' represent, we simply look up the letters corresponding to these numbers in the established map. 7 corresponds to 'S', 1 corresponds to 'A', and 2 corresponds to 'T'. Therefore, '712' spells the word 'SAT'.",
+      "explanation2": "Option A is incorrect because 'SIG' would require different digits for 'I' and 'G' that are not present in the original mapping. Option C is incorrect because 'SIN' would require a digit for 'N', which is not defined in the code for 'SWEAT'. Option D is incorrect because 'SET' corresponds to the digits 7, 3, and 2, whereas the question asks for the representation of the digits 7, 1, and 2.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "SIG",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "SAT",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "SIN",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "SET",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coding_decoding",
+        "numerical_substitution",
+        "direct_mapping"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:37:51.229Z",
+    "totalQuestions": 11
+  }
+}

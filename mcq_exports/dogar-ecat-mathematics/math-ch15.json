@@ -1,0 +1,2077 @@
+{
+  "name": "Differentiation",
+  "slug": "math-ch15",
+  "sortOrder": 15,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_001",
+      "questionText": "If y = f(x), then dy is nearly equal to:",
+      "explanation1": "The correct answer is B. In differential calculus, the differential $dy$ of a function $y = f(x)$ is defined as $dy = f'(x) dx$. While the increment $\\Delta y$ is the actual change in the function, $dy$ represents the linear approximation along the tangent line. For small changes in $x$, $dy$ is nearly equal to $\\Delta y$, but its formal definition is the product of the derivative and the differential of the independent variable.",
+      "explanation2": "Option A is incorrect because it uses $\\delta x$ (the increment) instead of $dx$ (the differential). While often used interchangeably in physics, mathematically $dx$ is the correct formal term for the differential. Options C and D are incorrect as they represent additions of increments to the function value, which does not define the differential $dy$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "f'(x) δx",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "f'(x) dx",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "f(x) + δy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "y + f(x)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "differentials",
+        "calculus_notation",
+        "linear_approximation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_002",
+      "questionText": "The integration is the reverse process of:",
+      "explanation1": "The correct answer is D because integration is fundamentally defined as the process of finding a function whose derivative is given. This relationship is formalized by the Fundamental Theorem of Calculus. If $\\frac{d}{dx}F(x) = f(x)$, then $\\int f(x) dx = F(x) + C$. Thus, integration is the inverse operation of differentiation.",
+      "explanation2": "Options A, B, and C are unrelated mathematical or statistical processes. Tabulation involves organizing data in tables, subtraction is a basic arithmetic operation, and classification is the sorting of objects. None of these serve as the inverse operation to the infinitesimal processes of calculus.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tabulation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Subtraction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Classification",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Differentiation",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "calculus_fundamentals",
+        "differentiation",
+        "integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_003",
+      "questionText": "If y = f(x), then y'(x) is called:",
+      "explanation1": "The correct answer is A. The notation $y'(x)$ or $f'(x)$ is used to represent the derivative of a function $y = f(x)$ with respect to its independent variable $x$. It signifies the instantaneous rate of change of the function at any point. This is a standard notation introduced by Joseph-Louis Lagrange.",
+      "explanation2": "Option B is incorrect because an anti-derivative refers to the result of integration, denoted by $\\int f(x) dx$. Option C is incorrect because the derivative of $y'(x)$ would be the second derivative, $y''(x)$, not $y'(x)$ itself. Option D is a filler and does not apply to this basic definition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Derivative of f(x)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Anti-derivatives",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Derivatives of y'(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "derivatives",
+        "calculus_notation",
+        "lagrange_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_004",
+      "questionText": "d/dx [(2x + 1)(x - 1) / x] =",
+      "explanation1": "The correct answer is A. First, simplify the function: $y = \\frac{(2x+1)(x-1)}{x} = \\frac{2x^2 - x - 1}{x} = 2x - 1 - \\frac{1}{x}$. Now, differentiate term by term: $\\frac{d}{dx}(2x) = 2$, $\\frac{d}{dx}(-1) = 0$, and $\\frac{d}{dx}(-\\frac{1}{x}) = \\frac{1}{x^2}$. Summing these gives $2 + \\frac{1}{x^2} = \\frac{2x^2 + 1}{x^2}$.",
+      "explanation2": "Options B, C, and D are incorrect due to errors in algebraic simplification or differentiation. Option B ignores the denominator completely. Option C results from a failure to correctly expand the numerator. Option D fails to maintain the correct constant coefficients during the differentiation of the polynomial terms.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(2x^2 + 1) / x^2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2x + 3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x + 1/x^2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x^2 + 1/x^2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "power_rule",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_005",
+      "questionText": "Suitable substitution to integrate √(a^2 - x^2) is:",
+      "explanation1": "The correct answer is D. To integrate expressions involving $\\sqrt{a^2 - x^2}$, the standard trigonometric substitutions are $x = a \\sin \\theta$ or $x = a \\cos \\theta$. Both choices utilize the identity $1 - \\sin^2 \\theta = \\cos^2 \\theta$ or $1 - \\cos^2 \\theta = \\sin^2 \\theta$ to eliminate the radical, simplifying the integrand into a trigonometric form that is easier to evaluate.",
+      "explanation2": "Option C is incorrect because $x = a \\tan \\theta$ is the suitable substitution for expressions involving $\\sqrt{a^2 + x^2}$ due to the identity $1 + \\tan^2 \\theta = \\sec^2 \\theta$. Using tangent for a subtraction sign would lead to $\\sqrt{a^2(1 - \\tan^2 \\theta)}$, which does not simplify to a single square term.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x = a sin θ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x = a cos θ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x = a tan θ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both A & B",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "calculus_identities",
+        "integration_by_substitution",
+        "trigonometric_substitution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_006",
+      "questionText": "$\\int \\sin(ax) \\, dx =$",
+      "explanation1": "The correct answer is B. To integrate $\\sin(ax)$, we use the fact that $\\frac{d}{dx}[\\cos(ax)] = -a\\sin(ax)$. Therefore, $\\int \\sin(ax) \\, dx = -\\frac{1}{a}\\cos(ax) + C = -\\frac{\\cos(ax)}{a} + C$. The constant of integration $C$ is essential for indefinite integrals as it represents the family of all antiderivatives.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\cos(ax)}{a} + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-\\frac{\\cos(ax)}{a} + C$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$a\\cos(ax)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\frac{\\cos(ax)}{a}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_integration",
+        "integration",
+        "antiderivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_007",
+      "questionText": "∫ [1 / √(a^2 - x^2)] dx =",
+      "explanation1": "The correct answer is A. The integral $\\int \\frac{1}{\\sqrt{a^2 - x^2}} dx$ is a standard integral whose result is $\\sin^{-1}(x/a) + C$. This follows from the derivative formula $\\frac{d}{dx} \\sin^{-1}(x/a) = \\frac{1}{\\sqrt{1-(x/a)^2}} \\cdot \\frac{1}{a} = \\frac{1}{\\sqrt{\\frac{a^2-x^2}{a^2}}} \\cdot \\frac{1}{a} = \\frac{1}{\\sqrt{a^2-x^2}}$.",
+      "explanation2": "Option B is incorrect because $\\cos^{-1}(x/a)$ would require a negative sign in the integrand. Option C is the result for $\\int \\frac{1}{a^2 + x^2} dx$, which involves no square root. Option D is incorrect as these inverse functions are distinct and correspond to different integrands.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "sin⁻¹(x/a) + C",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "cos⁻¹(x/a) + C",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan⁻¹(x/a) + C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All A, B, C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "integration",
+        "standard_integrals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_008",
+      "questionText": "∫ -2 cosec² 2x dx =",
+      "explanation1": "The correct answer is C. Recalling the derivative of the cotangent function, $\\frac{d}{dx} \\cot(ax) = -a \\csc^2(ax)$. For $a=2$, we have $\\frac{d}{dx} \\cot(2x) = -2 \\csc^2(2x)$. Therefore, the integral $\\int -2 \\csc^2(2x) dx$ is simply $\\cot(2x) + C$. This is a direct application of the basic differentiation rules in reverse.",
+      "explanation2": "Option A and B are incorrect as they involve the cosecant function; the derivative of cosecant is $-\\csc x \\cot x$, which does not match the integrand. Option D is incorrect because the derivative of $\\tan 2x$ is $2 \\sec^2 2x$, which is also different from the given expression.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "cosec 2x + C",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-cosec 2x + C",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "cot 2x + C",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "tan 2x + C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "integration",
+        "antiderivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_009",
+      "questionText": "d/dx (a^x) =",
+      "explanation1": "The correct answer is B. The derivative of an exponential function with an arbitrary base $a$ is given by $\\frac{d}{dx} a^x = a^x \\ln a$. This formula is derived by rewriting $a^x$ as $e^{x \\ln a}$ and applying the chain rule. This distinguishes it from the derivative of $e^x$, where $\\ln e = 1$.",
+      "explanation2": "Option A is only correct for base $e$. Option C is the formula for the integral of $a^x$, not the derivative. Option D incorrectly applies the power rule, which is only valid for functions of the form $x^n$ where the exponent is constant and the base is variable.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "a^x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a^x ln a",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "a^x / ln a",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x a^(x-1)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "exponential_functions",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_010",
+      "questionText": "∫ -3 cosec² 3x dx =",
+      "explanation1": "The correct answer is D. Using the fundamental identity $\\frac{d}{dx} \\cot(ux) = -u \\csc^2(ux)$, we identify $u=3$. Thus, $\\frac{d}{dx} \\cot(3x) = -3 \\csc^2(3x)$. Integrating both sides with respect to $x$ yields $\\int -3 \\csc^2(3x) dx = \\cot(3x) + C$. This is a standard indefinite integral involving trigonometric functions.",
+      "explanation2": "Option A is incorrect due to the extra negative sign. Option B incorrectly identifies the antiderivative as a cosecant function. Option C is incorrect because the tangent function's derivative involves $\\sec^2$ rather than $\\csc^2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-cot 3x + C",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-cosec 3x + C",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan 3x + C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "cot 3x + C",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "integration",
+        "antiderivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_011",
+      "questionText": "∫ (tan³ x + tan x) dx =",
+      "explanation1": "The correct answer is B. Factoring the integrand, we get $\\int \\tan x (\\tan^2 x + 1) dx$. Using the trigonometric identity $\\tan^2 x + 1 = \\sec^2 x$, the integral becomes $\\int \\tan x \\sec^2 x dx$. Applying the substitution $u = \\tan x$, with $du = \\sec^2 x dx$, the integral transforms to $\\int u du = \\frac{u^2}{2} + C = \\frac{\\tan^2 x}{2} + C$.",
+      "explanation2": "Option A is incorrect as it assumes a power rule application without the correct derivative factor. Option C is a non-standard form that does not correspond to the integration of trigonometric polynomials. The key is recognizing the $\\sec^2 x$ identity which simplifies the substitution process.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(tan³ x) / 3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(tan² x) / 2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "tan x / x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "integration_by_substitution",
+        "calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_012",
+      "questionText": "If s = 9t - 49t², the velocity at time t=2 is:",
+      "explanation1": "The correct answer is D. Velocity is the first derivative of the displacement function with respect to time: $v(t) = \\frac{ds}{dt} = \\frac{d}{dt}(9t - 49t^2) = 9 - 98t$. To find the velocity at $t=2$, we substitute the value: $v(2) = 9 - 98(2) = 9 - 196 = -187$ m/sec. Since -187 is not among the options A, B, or C, the correct choice is None.",
+      "explanation2": "Options A, B, and C are incorrect as they do not match the calculated value of -187. Option C might be a distractor if one makes a calculation error related to the factor of 49. Precise differentiation of the displacement function and correct arithmetic substitution are required to reach the conclusion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "490 m/sec",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1090 m/sec",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-490 m/sec",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "derivatives",
+        "kinematics",
+        "velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_013",
+      "questionText": "d/dx [ln(ln x)] =",
+      "explanation1": "The correct answer is B. Applying the chain rule to the function $y = \\ln(\\ln x)$, we first differentiate the outer logarithm to get $\\frac{1}{\\ln x}$ and then multiply by the derivative of the inner function $\\ln x$. Since $\\frac{d}{dx} \\ln x = \\frac{1}{x}$, the final derivative is $\\frac{1}{\\ln x} \\cdot \\frac{1}{x} = \\frac{1}{x \\ln x}$.",
+      "explanation2": "Option A is incorrect because it misses the derivative of the internal $\\ln x$ term. Option C is incorrect as it places the terms in the numerator. Option D is incorrect because it squares the $x$ term, which does not occur in the standard application of the logarithmic derivative rule.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 / ln x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 / (x ln x)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x ln x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1 / (x² ln x)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "logarithmic_differentiation",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_014",
+      "questionText": "d/dx [ln(ln(ln x))] =",
+      "explanation1": "The correct answer is A. This requires a double application of the chain rule. For $f(x) = \\ln(\\ln(\\ln x))$, the derivative is $\\frac{1}{\\ln(\\ln x)} \\cdot \\frac{d}{dx} \\ln(\\ln x)$. We know from the previous problem that $\\frac{d}{dx} \\ln(\\ln x) = \\frac{1}{x \\ln x}$. Multiplying these factors yields $\\frac{1}{\\ln(\\ln x)} \\cdot \\frac{1}{x \\ln x} = \\frac{1}{x \\ln x \\ln(\\ln x)}$.",
+      "explanation2": "Options B and C are incorrect as they provide simplified forms that ignore the layers of the nested logarithmic functions. Every nested 'ln' adds a corresponding factor to the denominator of the derivative according to the chain rule.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 / (x ln x ln(ln x))",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1 / ln x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 / x²",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "differentiation",
+        "nested_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_015",
+      "questionText": "$f(x) = 3x^2 + 5x + 2$, then which one is true:",
+      "explanation1": "The correct answer is A. For $f(x) = 3x^2 + 5x + 2$: $y_1 = 6x + 5$, $y_2 = 6$, and $y_3 = 0$. For any polynomial of degree $n$, all derivatives of order greater than $n$ equal zero. Since this is a quadratic (degree 2), the third derivative $y_3$ is the first derivative that equals zero. Note: $y_4 = 0$ is also true, but $y_3 = 0$ is the first vanishing derivative.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$y_3 = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$y_4 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$y_1 = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$y_2 = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "higher_order_derivatives",
+        "polynomials",
+        "successive_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_016",
+      "questionText": "If y = t² + 2t + 4, then which one is true:",
+      "explanation1": "The correct answer is C. The function $y = t^2 + 2t + 4$ is a second-degree polynomial. Its first derivative is $y_1 = 2t + 2$, and its second derivative is $y_2 = 2$. Consequently, the third derivative $y_3$ is the derivative of the constant 2, which equals 0. This follows the rule that the $(n+1)$-th derivative of a polynomial of degree $n$ is always zero.",
+      "explanation2": "Options A, B, and D are incorrect because $y_1$ and $y_2$ are non-zero expressions and constants respectively. Specifically, $y_1 = 2t+2$ and $y_2 = 2$. Only the third derivative and higher will result in a value of zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "y₁ = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "y₂ = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "y₃ = 0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "y₁ = 1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "higher_order_derivatives",
+        "differentiation",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_017",
+      "questionText": "If f(x) = sin² x, then f'(0) =",
+      "explanation1": "The correct answer is A. Using the chain rule on $f(x) = \\sin^2 x$, we obtain $f'(x) = 2 \\sin x \\cos x$, which can also be written as $\\sin 2x$. Evaluating this derivative at $x = 0$, we get $f'(0) = \\sin(2 \\times 0) = \\sin 0 = 0$. This indicates that the function has a horizontal tangent at the origin.",
+      "explanation2": "Options B, C, and D are incorrect as they provide non-zero values. These might result from confusing the derivative of $\\sin^2 x$ with other trigonometric derivatives or from failing to correctly evaluate $\\sin 0$. The product $2(0)(1)$ clearly yields zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "chain_rule",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_018",
+      "questionText": "d/dx (x^x) =",
+      "explanation1": "The correct answer is A. To differentiate $x^x$, we use logarithmic differentiation. Let $y = x^x$, so $\\ln y = x \\ln x$. Differentiating both sides with respect to $x$ gives $\\frac{1}{y} \\frac{dy}{dx} = \\ln x + x(\\frac{1}{x}) = \\ln x + 1$. Multiplying by $y$ yields $\\frac{dy}{dx} = y(1 + \\ln x) = x^x(1 + \\ln x)$.",
+      "explanation2": "Option B is incorrect because it ignores the variable exponent. Option C is incorrect as it incorrectly applies the power rule, which only works when the exponent is a constant. In $x^x$, both the base and the exponent are variables, necessitating the use of logarithms or the $e^{x \\ln x}$ identity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^x (1 + ln x)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x^x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x^(x-1)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logarithmic_differentiation",
+        "exponential_functions",
+        "calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_019",
+      "questionText": "d/dx (logₐ x) =",
+      "explanation1": "The correct answer is A. Using the change of base formula for logarithms, $\\log_a x = \\frac{\\ln x}{\\ln a}$. Since $\\ln a$ is a constant, the derivative is $\\frac{d}{dx} (\\frac{1}{\\ln a} \\cdot \\ln x) = \\frac{1}{\\ln a} \\cdot \\frac{1}{x} = \\frac{1}{x \\ln a}$. This is the standard general derivative for a logarithm with any positive base $a \\neq 1$.",
+      "explanation2": "Option B is incorrect because it is only the derivative for the natural logarithm ($\\ln x$), where $a=e$ and $\\ln e = 1$. Option C incorrectly places $\\ln a$ in the numerator, which would be the derivative of a different functional form. Option D is a filler.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 / (x ln a)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1 / x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(ln a) / x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logarithmic_functions",
+        "change_of_base",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_020",
+      "questionText": "If $y = \\cos(ax) + \\sin(ax)$, then $y_2 =$",
+      "explanation1": "The correct answer is C. For $y = \\cos(ax) + \\sin(ax)$, the first derivative is $y_1 = -a\\sin(ax) + a\\cos(ax)$. Differentiating again: $y_2 = -a^2\\cos(ax) - a^2\\sin(ax) = -a^2(\\cos(ax) + \\sin(ax))$. This shows that the second derivative of a sinusoidal function equals the negative of the original function multiplied by $a^2$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a^2(\\cos(ax) + \\sin(ax))$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$a^2(\\cos(ax) - \\sin(ax))$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-a^2(\\cos(ax) + \\sin(ax))$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-a^2(\\cos(ax) - \\sin(ax))$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "chain_rule",
+        "successive_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_021",
+      "questionText": "d/dx (a^(sin x)) =",
+      "explanation1": "The correct answer is B. To differentiate $a^{\\sin x}$, we apply the chain rule to an exponential function of the form $a^u$. The derivative is $a^u (\\ln a) \\frac{du}{dx}$. Here, $u = \\sin x$ and $\\frac{du}{dx} = \\cos x$. Therefore, the derivative is $a^{\\sin x} (\\ln a) \\cos x$. This combines the rule for base-$a$ exponents with the trigonometric chain rule.",
+      "explanation2": "Option A is incorrect as it misses the $\\ln a$ factor required for bases other than $e$. Option C is incorrect because it omits the $\\cos x$ factor from the derivative of the exponent. Both factors are essential for a complete and correct application of the chain rule.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "a^(sin x) cos x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a^(sin x) ln a cos x",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "a^(sin x) ln a",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "exponential_functions",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_022",
+      "questionText": "d/dx [5f(x)] =",
+      "explanation1": "The correct answer is A. According to the constant multiple rule in differentiation, the derivative of a constant times a function is equal to the constant times the derivative of the function: $\\frac{d}{dx}[c \\cdot f(x)] = c \\cdot f'(x)$. For the given expression $5f(x)$, the derivative is $5f'(x)$.",
+      "explanation2": "Option B is incorrect as it discards the constant coefficient. Option C is incorrect as it simply restates the original function. Option D incorrectly suggests that the constant is added to the derivative rather than multiplied. These errors reflect a misunderstanding of the linearity of the derivative operator.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "5f'(x)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "f'(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5f(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "5 + f(x)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "calculus_notation",
+        "differentiation_rules",
+        "constant_multiple_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_023",
+      "questionText": "d/dx (sin² 2x) =",
+      "explanation1": "The derivative of $\\sin^2 2x$ involves the power rule and the chain rule. Applying the power rule yields $2 \\sin 2x$. Subsequently, multiplying by the derivative of $\\sin 2x$ gives $2 \\cos 2x \\cdot 2$. The expression simplifies to $4 \\sin 2x \\cos 2x$. Using the double angle identity $2 \\sin \\theta \\cos \\theta = \\sin 2\\theta$, the result is $2 \\sin 4x$.",
+      "explanation2": "Option A is incorrect because it fails to include the derivative of the inner function $2x$ as required by the chain rule. Option B is incorrect as it only represents the first step of the power rule without any chain rule application. Option D is incorrect because it incorrectly doubles the coefficient without applying the double angle identity correctly to the trigonometric argument.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 sin 2x cos 2x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 sin 2x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 sin 4x",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "4 sin 4x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "chain_rule",
+        "differentiation",
+        "double_angle_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_024",
+      "questionText": "∫ (sin 2x / cos⁴ x) dx =",
+      "explanation1": "The integral $\\int \\frac{\\sin 2x}{\\cos^4 x} dx$ is evaluated by substituting $\\sin 2x = 2 \\sin x \\cos x$. This results in $\\int \\frac{2 \\sin x \\cos x}{\\cos^4 x} dx = 2 \\int \\frac{\\sin x}{\\cos^3 x} dx$. Setting $u = \\cos x$ leads to $du = -\\sin x dx$. The integral becomes $-2 \\int u^{-3} du = -2 \\frac{u^{-2}}{-2} = \\frac{1}{u^2} = \\sec^2 x$.",
+      "explanation2": "Option B is incorrect because the constant $2$ is cancelled out during the integration process. Option C is incorrect because while $\\tan^2 x$ results from a different substitution and differs from $\\sec^2 x$ by a constant, the direct evaluation leads to $\\sec^2 x$. Option D is incorrect as a valid solution exists.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "sec² x",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2 sec² x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan² x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "trigonometric_integration",
+        "integration",
+        "calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_025",
+      "questionText": "∫ (eˣ - aˣ) dx =",
+      "explanation1": "The integral of a difference is the difference of the integrals. The integral of $e^x$ is $e^x$. For $a^x$, the rule $\\int a^x dx = \\frac{a^x}{\\ln a}$ is applied. Thus, $\\int (e^x - a^x) dx = e^x - \\frac{a^x}{\\ln a} + C$.",
+      "explanation2": "Option B is incorrect because it multiplies by $\\ln a$ instead of dividing, which is the rule for differentiation, not integration. Option C is incorrect as it omits the $\\ln a$ factor entirely. Option D is incorrect because the standard formula for exponential integration is well-defined.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "eˣ - aˣ/ln a + C",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "eˣ - aˣ ln a + C",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "eˣ - aˣ + C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "indefinite_integral",
+        "exponential_functions",
+        "integration_formulas",
+        "basic_calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_026",
+      "questionText": "$\\frac{d}{dx}\\sqrt{x^2 - 9} =$",
+      "explanation1": "The correct answer is B. Using the chain rule on $\\sqrt{x^2 - 9}$: let $u = x^2 - 9$, then $\\frac{d}{dx}\\sqrt{u} = \\frac{1}{2\\sqrt{u}} \\cdot \\frac{du}{dx} = \\frac{1}{2\\sqrt{x^2 - 9}} \\cdot 2x = \\frac{x}{\\sqrt{x^2 - 9}}$. The factor of 2 cancels, leaving the final result.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{\\sqrt{x^2 - 9}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{x}{\\sqrt{x^2 - 9}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{2x}{\\sqrt{x^2 - 9}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "chain_rule",
+        "differentiation",
+        "radical_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_027",
+      "questionText": "In case of strictly decreasing function, the derivative is:",
+      "explanation1": "By definition, a function $f(x)$ is strictly decreasing on an interval if for any $x_1 < x_2$, $f(x_1) > f(x_2)$. For a differentiable function, this property corresponds to the derivative $f'(x)$ being strictly less than zero throughout the interval. This ensures a consistent downward slope.",
+      "explanation2": "Option A is incorrect because a positive derivative indicates a strictly increasing function. Option C is incorrect as a zero derivative suggests a stationary point or a constant function. Option D is incorrect because the inclusion of zero allows for non-strict decrease, which contradicts the strictly decreasing requirement.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Negative",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Either negative or zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "derivatives",
+        "calculus_theorems",
+        "function_behavior",
+        "monotonic_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_028",
+      "questionText": "d/dx (tan 3x) =",
+      "explanation1": "The derivative of $\\tan(ax)$ is $a \\sec^2(ax)$. Applying the chain rule to $\\tan 3x$, the derivative of the outer tangent function is $\\sec^2 3x$. Multiplying this by the derivative of the inner function $3x$, which is 3, yields $3 \\sec^2 3x$.",
+      "explanation2": "Option B is incorrect because it uses $\\sec 3x$ instead of $\\sec^2 3x$. Option C is incorrect as it fails to account for the derivative of the inner function $3x$. Option D is incorrect because it uses the variable $x$ in the trigonometric function instead of the original argument $3x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 sec² 3x",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3 sec 3x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sec² 3x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sec² x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "chain_rule",
+        "transcendental_functions",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_029",
+      "questionText": "d/dx [ln(xⁿ)] =",
+      "explanation1": "The derivative of $\\ln(x^n)$ can be found by first applying the logarithmic property $\\ln(x^n) = n \\ln x$. Differentiating $n \\ln x$ with respect to $x$ gives $n \\cdot \\frac{1}{x} = \\frac{n}{x}$. Alternatively, using the chain rule directly yields $\\frac{1}{x^n} \\cdot nx^{n-1} = \\frac{n}{x}$.",
+      "explanation2": "Option A is incorrect as it suggests a logarithmic function of a product, which is not the derivative of a logarithm. Option C is incorrect because it presents a power function. Option D is incorrect because it confuses the derivative with another form involving $\\ln x$ in the numerator.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln(nx)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "n / x",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "xⁿ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(n ln x) / x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "chain_rule",
+        "logarithmic_properties",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_030",
+      "questionText": "d/dx (cosec x) =",
+      "explanation1": "The derivative of the cosecant function is a standard result in calculus derived from the quotient rule or the chain rule applied to $(\\sin x)^{-1}$. The formula is $\\frac{d}{dx}(\\csc x) = -\\csc x \\cot x$. This is obtained by differentiating $1/\\sin x$ as $-\\cos x / \\sin^2 x$.",
+      "explanation2": "Option A is incorrect because it describes the derivative of $\\sec x$. Option B is incorrect as it represents the negative of the derivative of $\\cot x$ without the negative sign. Option D is incorrect because it incorrectly pairs $\\csc x$ with $\\tan x$ instead of $\\cot x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "sec x tan x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "cosec² x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-cosec x cot x",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "-cosec x tan x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "differentiation",
+        "basic_calculus",
+        "derivative_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_031",
+      "questionText": "The derivative of an even function is always:",
+      "explanation1": "For an even function $f(x)$, the condition $f(-x) = f(x)$ holds. Differentiating both sides with respect to $x$ using the chain rule gives $f'(-x) \\cdot (-1) = f'(x)$, which simplifies to $f'(-x) = -f'(x)$. This relationship defines an odd function, establishing that the derivative of an even function is always odd.",
+      "explanation2": "Option B is incorrect because it suggests the parity remains the same, which is only true for higher-order derivatives like the second derivative. Option C is incorrect as the derivative exists for differentiable even functions. Option D is incorrect because parity is mutually exclusive for non-zero functions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Odd function",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Even function",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Does not exist",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both A & B",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "function_properties",
+        "differentiation",
+        "even_and_odd_functions",
+        "calculus_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_032",
+      "questionText": "d/dx [f(x)/g(x)] =",
+      "explanation1": "The quotient rule for differentiation states that the derivative of $f(x)/g(x)$ is given by the denominator times the derivative of the numerator minus the numerator times the derivative of the denominator, all divided by the square of the denominator. Mathematically, this is expressed as $\\frac{g(x)f'(x) - f(x)g'(x)}{[g(x)]^2}$.",
+      "explanation2": "Option B is incorrect because it uses addition in the numerator, which is the product rule. Option C is incorrect because it uses the square of the numerator in the denominator. Option D is incorrect because only the standard quotient rule formula is correct.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[g(x)f'(x) - f(x)g'(x)] / [g(x)]²",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "[g(x)f'(x) + f(x)g'(x)] / [g(x)]²",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[f'(x)g(x) - f(x)g'(x)] / [f(x)]²",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both A & B",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "calculus_fundamentals",
+        "quotient_rule",
+        "differentiation",
+        "basic_differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_033",
+      "questionText": "If y = c sin x, then d²y/dx² + y =",
+      "explanation1": "Given $y = c \\sin x$, the first derivative is $y' = c \\cos x$. The second derivative is $y'' = -c \\sin x$. Substituting these into the differential expression $y'' + y$, we get $-c \\sin x + c \\sin x = 0$. This identifies the function as a solution to the given homogeneous linear differential equation.",
+      "explanation2": "Option A is incorrect as it introduces a quadratic term not present in the trigonometric relationship. Option C and Option D are incorrect because they provide non-zero algebraic expressions that do not satisfy the equation for all $x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 - x²",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x + 2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "verification",
+        "differential_equations",
+        "second_order_derivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_034",
+      "questionText": "d/dx [sin²√x + cos²√x] =",
+      "explanation1": "The expression $\\sin^2\\sqrt{x} + \\cos^2\\sqrt{x}$ simplifies to 1 for all $x$ in the domain, according to the fundamental Pythagorean identity $\\sin^2 \\theta + \\cos^2 \\theta = 1$. Since the derivative of a constant value is always zero, the derivative of the entire expression is 0.",
+      "explanation2": "Option A is incorrect because it attempts to differentiate the terms individually without recognizing the identity first. Option B is incorrect as it introduces $\\pi$ and $x^2$, which are irrelevant to this derivative. Option D is incorrect because zero is a valid and correct numerical result.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 sin cos √x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 π cos x²",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "constant_rule",
+        "differentiation",
+        "pythagorean_identity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_035",
+      "questionText": "The maximum value of function f(x) = sin x + cos x is:",
+      "explanation1": "The function $f(x) = \\sin x + \\cos x$ can be rewritten in the form $R \\sin(x + \\alpha)$, where $R = \\sqrt{1^2 + 1^2} = \\sqrt{2}$. The maximum value of the sine function is 1, so the maximum value of $f(x)$ is $\\sqrt{2}$. Since $\\sqrt{2}$ is not listed in options A, B, or C, the correct choice is None of these.",
+      "explanation2": "Option A is incorrect because 1 is the maximum of $\\sin x$ or $\\cos x$ individually, not their sum. Option B is incorrect as 2 would require both functions to be 1 simultaneously, which is impossible. Option C is incorrect because 1/2 is smaller than the maximum of either individual function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "optimization",
+        "periodic_functions",
+        "maximum_value"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_036",
+      "questionText": "If f(x) = sin 2x, then f'(x) =",
+      "explanation1": "Applying the chain rule to $f(x) = \\sin 2x$, the derivative of the sine function is the cosine function, and the derivative of the internal function $2x$ is 2. Therefore, $f'(x) = \\cos 2x \\cdot 2 = 2 \\cos 2x$. This is a standard application of basic differentiation rules.",
+      "explanation2": "Option B is incorrect because it misses the multiplier 2 from the internal function's derivative. Option C and Option D are incorrect as they involve square roots and power functions, which are completely unrelated to the differentiation of trigonometric functions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 cos 2x",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "cos 2x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "√x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/√x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "chain_rule",
+        "differentiation",
+        "basic_calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_037",
+      "questionText": "f(x) = 3x² + 5x + 7, then f'(x) =",
+      "explanation1": "To differentiate $f(x) = 3x^2 + 5x + 7$, the power rule is applied to each term. The derivative of $3x^2$ is $3(2x) = 6x$, the derivative of $5x$ is 5, and the derivative of the constant 7 is 0. Summing these results yields $f'(x) = 6x + 5$.",
+      "explanation2": "Option A is incorrect because it fails to reduce the power of $x$ in the first term. Option C is incorrect because it incorrectly includes the constant 7 instead of its derivative, which is 0. Option D is incorrect as it retains the original $3x^2$ term.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "6x² + 5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6x + 5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "6x + 7",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3x² + 5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "differentiation",
+        "polynomials",
+        "basic_calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_038",
+      "questionText": "d/dx (3x² + 5x) =",
+      "explanation1": "The derivative of the polynomial expression $3x^2 + 5x$ is found by differentiating each term independently. Using the power rule, $d/dx(3x^2) = 6x$ and $d/dx(5x) = 5$. Thus, the derivative is $6x + 5$, which matches the linear result of the power rule application.",
+      "explanation2": "Option A is incorrect because it does not decrease the exponent of $x$ correctly in the first term. Option C and Option D are incorrect because they involve trigonometric functions ($\\sec^2 x$), which do not arise from differentiating algebraic polynomial terms.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "6x² + 5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6x + 5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "sec² x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3 sec² x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_functions",
+        "power_rule",
+        "differentiation",
+        "polynomials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_039",
+      "questionText": "3(x - y) + 7 = 0 ⇒ dy/dx =",
+      "explanation1": "The equation $3(x - y) + 7 = 0$ is a linear equation in two variables. Solving for $y$ gives $3x - 3y + 7 = 0$, which implies $3y = 3x + 7$ or $y = x + 7/3$. Differentiating $y$ with respect to $x$ yields $dy/dx = 1$, as the derivative of $x$ is 1 and the constant is 0.",
+      "explanation2": "Option B is incorrect as it implies a negative slope, which contradicts the equation's structure. Option C is incorrect because the function is not constant. Option D is incorrect because it uses the constant value from the equation rather than the coefficient of $x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "7",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_equations",
+        "implicit_differentiation",
+        "slope",
+        "basic_calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_040",
+      "questionText": "(1 - x²)^(1/2) d/dx (cos⁻¹ x) =",
+      "explanation1": "The derivative of $\\cos^{-1} x$ is given by the formula $\\frac{-1}{\\sqrt{1 - x^2}}$. Multiplying this derivative by the term $(1 - x^2)^{1/2}$, which is equivalent to $\\sqrt{1 - x^2}$, results in $\\sqrt{1 - x^2} \\cdot \\frac{-1}{\\sqrt{1 - x^2}}$. The radical terms cancel out, leaving the result $-1$.",
+      "explanation2": "Option B is incorrect because it omits the negative sign associated with the derivative of the inverse cosine function. Option C and Option D are incorrect because the $x$ and $x^2$ terms do not remain after the cancellation of the square root terms.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "-1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x²",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "differentiation",
+        "calculus",
+        "inverse_trigonometric_derivatives"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_041",
+      "questionText": "Differentiate x² w.r.t. x³, we get:",
+      "explanation1": "To differentiate $x^2$ with respect to $x^3$, we use the ratio of their differentials: $\\frac{d(x^2)}{d(x^3)} = \\frac{\\frac{d}{dx}(x^2)}{\\frac{d}{dx}(x^3)}$. This gives $\\frac{2x}{3x^2}$. Simplifying the fraction by dividing both the numerator and the denominator by $x$ yields $\\frac{2}{3x}$.",
+      "explanation2": "Option B is incorrect as it fails to account for the correct power of $x$ in the denominator. Option C is incorrect because it does not simplify the powers of $x$ correctly. Option D is incorrect as it represents only the derivative of $x^3$ with respect to $x$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 / (3x)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x² / 3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2x / 3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3x²",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "differentiation_by_parts",
+        "differential_calculus",
+        "ratio_of_differentials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_042",
+      "questionText": "2√tan x d/dx (√tan x) =",
+      "explanation1": "Let $u = \\sqrt{\\tan x}$. The expression $2\\sqrt{\\tan x} \\frac{d}{dx}(\\sqrt{\\tan x})$ is equivalent to $2u \\frac{du}{dx}$, which is the derivative of $u^2$ with respect to $x$. Since $u^2 = \\tan x$, the derivative is $\\frac{d}{dx}(\\tan x) = \\sec^2 x$. This simplification utilizes the chain rule in reverse.",
+      "explanation2": "Option B is incorrect as the derivative is non-zero. Option C is incorrect as it provides the original function rather than its derivative. Option D is incorrect because it provides the square root of the tangent function, which is not the derivative.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "sec² x",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "tan x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "√tan x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "chain_rule",
+        "differentiation",
+        "identity_simplification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_043",
+      "questionText": "d/dx (ln 5ˣ) =",
+      "explanation1": "Using the property of logarithms $\\ln(a^b) = b \\ln a$, the expression $\\ln 5^x$ simplifies to $x \\ln 5$. Since $\\ln 5$ is a constant, differentiating $x \\ln 5$ with respect to $x$ yields $\\ln 5$. This approach avoids the more complex chain rule by simplifying the expression first.",
+      "explanation2": "Option B is incorrect because it omits the natural log. Option C is incorrect as it retains the variable $x$. Option D is incorrect because it assumes the derivative is unity, which only occurs if the base was $e$ and the expression was $\\ln e^x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "ln 5",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transcendental_functions",
+        "logarithmic_properties",
+        "differentiation",
+        "constant_multiple_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_044",
+      "questionText": "If f(x) = sin x, then f'(0) =",
+      "explanation1": "The derivative of $f(x) = \\sin x$ is $f'(x) = \\cos x$. To find $f'(0)$, we evaluate the cosine function at $x = 0$. Since $\\cos(0) = 1$, the derivative of the sine function at the origin is exactly 1.",
+      "explanation2": "Option B is incorrect because 0 is the value of the function itself, $f(0)$, not its derivative. Option C is incorrect as 0.5 is not a value associated with the cosine of zero. Option D is incorrect as the derivative is a well-known finite value.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.5",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "differentiation",
+        "evaluation, basic_calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_045",
+      "questionText": "$\\frac{d}{dx}(\\ln(\\ln x)) =$",
+      "explanation1": "The correct answer is B. Using the chain rule on $\\ln(\\ln x)$: the derivative of the outer function is $\\frac{1}{\\ln x}$, multiplied by the derivative of the inner function $\\ln x$, which is $\\frac{1}{x}$. Therefore, $\\frac{d}{dx}(\\ln(\\ln x)) = \\frac{1}{\\ln x} \\cdot \\frac{1}{x} = \\frac{1}{x \\ln x}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{\\ln x}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{x \\ln x}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{x}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\ln x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "transcendental_functions",
+        "logarithmic_differentiation",
+        "basic_calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_046",
+      "questionText": "If f(x) = sec² x, then f'(x) =",
+      "explanation1": "The function $f(x) = \\sec^2 x$ is differentiated using the power rule and the chain rule. The power rule gives $2 \\sec x$. Multiplying by the derivative of the base function $\\sec x$, which is $\\sec x \\tan x$, results in $2 \\sec x \\cdot (\\sec x \\tan x) = 2 \\sec^2 x \\tan x$.",
+      "explanation2": "Option A is incorrect as it misses the $\\tan x$ term from the chain rule. Option B is incorrect because it uses cosecant and cotangent. Option D is incorrect because it misplaces the power on the tangent function instead of the secant function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 sec x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 cosec² x cot x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 sec² x tan x",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2 sec x tan² x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "power_rule",
+        "chain_rule",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_047",
+      "questionText": "d/dx (e^(ln 2x)) =",
+      "explanation1": "The expression $e^{\\ln 2x}$ simplifies directly to $2x$ because the exponential and natural logarithm functions are inverses of each other. Differentiating the simplified expression $2x$ with respect to $x$ yields a constant value of 2.",
+      "explanation2": "Option B is incorrect because it mistakenly retains the exponential form. Option C is incorrect as it represents a power function. Option D is incorrect as it involves a squared natural logarithm which is not the derivative of $2x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2eˣ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2ˣ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "ln² x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_functions",
+        "logarithmic_properties",
+        "differentiation",
+        "exponential_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_048",
+      "questionText": "If $f(x) = \\cos x$, then $f'(270^\\circ) =$",
+      "explanation1": "The correct answer is A. The derivative of $f(x) = \\cos x$ is $f'(x) = -\\sin x$. Evaluating at $270^\\circ$: $f'(270^\\circ) = -\\sin(270^\\circ)$. Since $270^\\circ$ is in the third quadrant where sine is negative, $\\sin(270^\\circ) = -1$. Therefore, $f'(270^\\circ) = -(-1) = 1$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_circle",
+        "trigonometric_functions",
+        "differentiation",
+        "evaluation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_049",
+      "questionText": "If $y = \\tan^{-1}\\left[\\frac{x}{\\sqrt{1 - x^2}}\\right]$, then $y_1 =$",
+      "explanation1": "The correct answer is A. Using the substitution $x = \\sin\\theta$, we get $\\frac{x}{\\sqrt{1 - x^2}} = \\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$. Thus, $y = \\tan^{-1}(\\tan\\theta) = \\theta = \\sin^{-1}x$. Differentiating: $y_1 = \\frac{d}{dx}(\\sin^{-1}x) = \\frac{1}{\\sqrt{1 - x^2}}$. This trigonometric substitution simplifies the differentiation significantly.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{\\sqrt{1 - x^2}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{x}{\\sqrt{1 - x^2}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{1 - x^2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{1 - x^2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "differentiation",
+        "trigonometric_substitution",
+        "calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_050",
+      "questionText": "d/dx [ln f(x)] =",
+      "explanation1": "The derivative of the natural logarithm of a function $f(x)$ is found using the chain rule. The derivative of $\\ln(u)$ is $1/u$, so $\\frac{d}{dx}[\\ln f(x)] = \\frac{1}{f(x)} \\cdot f'(x)$. This yields the standard formula $\\frac{f'(x)}{f(x)}$, which is fundamental in logarithmic differentiation.",
+      "explanation2": "Option B is incorrect as it lacks the $f'(x)$ term from the chain rule. Option C is incorrect because it assumes $f(x) = x$. Option D is incorrect as it multiplies the derivative by the function instead of dividing by it.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "f'(x) / f(x)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1 / f(x)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 / x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "f'(x) f(x)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "logarithmic_differentiation",
+        "calculus",
+        "derivative_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_051",
+      "questionText": "d/dx (x^(1/2)) =",
+      "explanation1": "Applying the power rule $\\frac{d}{dx}(x^n) = nx^{n-1}$ with $n = 1/2$, the derivative is $\\frac{1}{2} x^{1/2 - 1} = \\frac{1}{2} x^{-1/2}$. This expression is equivalent to $\\frac{1}{2\\sqrt{x}}$, which is the standard derivative for the square root function.",
+      "explanation2": "Option B is incorrect because it places the $x$ in the denominator without the square root. Option C is incorrect as it represents $x/2$. Option D is incorrect because it represents the derivative of $-1/x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 / (2√x)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1 / (2x)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x / 2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1 / x²",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_functions",
+        "power_rule",
+        "square_root_derivative",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_052",
+      "questionText": "$\\frac{d}{dx}(1 + \\cos x) =$",
+      "explanation1": "The correct answer is A. Using the sum rule: $\\frac{d}{dx}(1 + \\cos x) = \\frac{d}{dx}(1) + \\frac{d}{dx}(\\cos x)$. The derivative of a constant is 0, and the derivative of $\\cos x$ is $-\\sin x$. Therefore, the result is $0 + (-\\sin x) = -\\sin x$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-\\sin x$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\sin x$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\cos x$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\cos x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "constant_rule",
+        "differentiation",
+        "sum_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_053",
+      "questionText": "y = e^(sin x + x²), then y₁ =",
+      "explanation1": "The derivative of $y = e^{u(x)}$ is $e^{u(x)} \\cdot u'(x)$. Here, $u(x) = \\sin x + x^2$. Differentiating $u(x)$ gives $\\cos x + 2x$. Thus, the derivative $y_1$ is $e^{\\sin x + x^2} (\\cos x + 2x)$. This is a direct application of the chain rule to an exponential function.",
+      "explanation2": "Option B is incorrect as it omits the $2x$ term. Option C is incorrect because it changes the exponent to $x$ and uses an incorrect sum inside the parenthesis. Option D is incorrect as it provides a trigonometric product unrelated to the exponential derivative.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "e^(sin x + x²) (cos x + 2x)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "y cos x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "eˣ (cos x + x)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "sin x cos x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "chain_rule",
+        "exponential_functions",
+        "differentiation",
+        "sum_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_054",
+      "questionText": "If y = axⁿ, then dy/dx =",
+      "explanation1": "For the function $y = ax^n$, where $a$ is a constant, the power rule for differentiation states that $dy/dx = a \\cdot n \\cdot x^{n-1}$. This is a foundational rule in calculus used for differentiating any power of $x$ multiplied by a coefficient.",
+      "explanation2": "Option B is incorrect because it introduces complex algebraic terms involving $y$ and $y'$. Option C is incorrect as it provides a ratio. Option D is incorrect because the standard power rule result is present in Option A.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "naxⁿ⁻¹",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(1 - xy) / (1 - xy')",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "y / x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "differentiation",
+        "polynomials",
+        "basic_calculus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_055",
+      "questionText": "If y = tan⁻¹[sin x / (1 + cos x)], then dy/dx =",
+      "explanation1": "Using the trigonometric identities $\\sin x = 2 \\sin(x/2) \\cos(x/2)$ and $1 + \\cos x = 2 \\cos^2(x/2)$, the expression inside the inverse tangent becomes $\\frac{2 \\sin(x/2) \\cos(x/2)}{2 \\cos^2(x/2)} = \\tan(x/2)$. Thus, $y = \\tan^{-1}(\\tan(x/2)) = x/2$. Differentiating $x/2$ with respect to $x$ yields $1/2$.",
+      "explanation2": "Option A is incorrect as it assumes the derivative is 1. Option C is incorrect because the function is not constant. Option D is incorrect as the calculated derivative $1/2$ is available as an option.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "half_angle_formulas",
+        "inverse_trigonometric_functions",
+        "differentiation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_056",
+      "questionText": "The derivative of $\\tan^{-1}\\left[\\frac{\\sin x + \\cos x}{\\cos x - \\sin x}\\right]$ is:",
+      "explanation1": "The correct answer is B. Divide numerator and denominator by $\\cos x$: $\\frac{\\sin x + \\cos x}{\\cos x - \\sin x} = \\frac{\\tan x + 1}{1 - \\tan x} = \\tan\\left(x + \\frac{\\pi}{4}\\right)$. Thus, $y = \\tan^{-1}\\left(\\tan\\left(x + \\frac{\\pi}{4}\\right)\\right) = x + \\frac{\\pi}{4}$. The derivative of $x + \\frac{\\pi}{4}$ is 1.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_identities",
+        "inverse_trigonometric_functions",
+        "differentiation",
+        "compound_angle_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_057",
+      "questionText": "If y = tan⁻¹[(√(1 + x²) - 1) / x], then y' =",
+      "explanation1": "Using the substitution $x = \\tan \\theta$, we find that $\\sqrt{1 + x^2} = \\sec \\theta$. The expression becomes $\\frac{\\sec \\theta - 1}{\\tan \\theta} = \\frac{1 - \\cos \\theta}{\\sin \\theta} = \\tan(\\theta/2)$. Thus, $y = \\tan^{-1}(\\tan(\\theta/2)) = \\theta/2 = \\frac{1}{2} \\tan^{-1} x$. Differentiating this with respect to $x$ yields $\\frac{1}{2(1 + x^2)}$.",
+      "explanation2": "Option A is incorrect because it omits the factor of 1/2. Option C is incorrect because it introduces an $x$ in the numerator. Option D is incorrect as the result is found in Option B.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 / (1 + x²)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 / [2(1 + x²)]",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x / (1 + x²)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "half_angle_formulas",
+        "inverse_trigonometric_functions",
+        "differentiation",
+        "trigonometric_substitution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_15_058",
+      "questionText": "If y = (sin x)^(cos x), then dy/dx =",
+      "explanation1": "To differentiate $y = (\\sin x)^{\\cos x}$, logarithmic differentiation is employed. Taking the natural log of both sides gives $\\ln y = \\cos x \\ln \\sin x$. Differentiating with respect to $x$ yields $\\frac{1}{y} y' = -\\sin x \\ln \\sin x + \\cos x \\cdot \\frac{\\cos x}{\\sin x}$. Solving for $y'$ gives $y' = (\\sin x)^{\\cos x} [\\cos x \\cot x - \\sin x \\ln \\sin x]$.",
+      "explanation2": "Option A is incorrect because it uses $\\cos^2 x$ instead of $\\cos x \\cot x$ in the simplified result. Option B is incorrect as it only shows a log term. Option D is incorrect because the expression in Option C is the correct derivative.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "(sin x)^(cos x) [cos² x cot x - sin x ln sin x]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "log sin x",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(sin x)^(cos x) [cot x cos x - sin x ln sin x]",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_functions",
+        "power_functions",
+        "logarithmic_differentiation",
+        "product_rule"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 58
+  }
+}

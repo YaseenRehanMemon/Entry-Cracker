@@ -1,0 +1,467 @@
+{
+  "name": "Waves",
+  "slug": "1y-ch08-waves",
+  "sortOrder": 8,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_1_001_1y-ch08-waves",
+      "questionText": "The frequency of a wave as the source approaches the observer with speed $v$",
+      "explanation1": "The correct answer is A because of the Doppler Effect. When a source of sound waves approaches a stationary observer with speed $v_s$, the wavefronts are compressed in the direction of motion, leading to a reduction in the observed wavelength. According to the formula $f' = f \\left( \\frac{v}{v - v_s} \\right)$, where $v$ is the speed of sound and $f$ is the source frequency, the denominator $v - v_s$ is smaller than the numerator $v$. Consequently, the apparent frequency $f'$ is greater than the actual frequency $f$.",
+      "explanation2": "Option B is incorrect because a decrease in frequency occurs only when the source moves away from the observer, increasing the observed wavelength. Option C is incorrect because the frequency remains constant at its higher shifted value as long as the approach speed is constant; it does not fluctuate during the approach. Option D is incorrect because the relative motion between the source and observer necessitates a shift in the perceived frequency according to the Doppler principle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "First increases then decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Remains same",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_motion",
+        "doppler_effect",
+        "apparent_frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_002_1y-ch08-waves",
+      "questionText": "In an organ pipe if one side is closed, then it is proved that harmonics released will be",
+      "explanation1": "The correct answer is B because of the boundary conditions in an organ pipe closed at one end. In such a system, a displacement node forms at the closed end and an antinode forms at the open end. This configuration only allows standing wave patterns where the length of the pipe $L$ is an odd multiple of a quarter wavelength, i.e., $L = \\frac{n\\lambda}{4}$ for $n = 1, 3, 5, \\dots$. Therefore, the frequencies of the harmonics are given by $f_n = \\frac{nv}{4L}$, which restricts the production to only odd-numbered harmonics.",
+      "explanation2": "Option A is incorrect because even harmonics require a node at both ends or an antinode at both ends, which is characteristic of pipes open at both ends or strings fixed at both ends. Option C is incorrect as the asymmetrical boundary conditions of a closed-end pipe physically prevent the formation of even harmonics. Option D is incorrect because harmonics, by definition, are integer multiples of the fundamental frequency, not fractional values.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Even numbers",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Odd numbers",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Odd and even both",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Fractional numbers",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "harmonics",
+        "organ_pipes",
+        "standing_waves"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_003_1y-ch08-waves",
+      "questionText": "If particles are displaced in direction perpendicular to waves then waves are?",
+      "explanation1": "The correct answer is B because it defines the fundamental characteristic of transverse waves. In a transverse wave, the displacement of the medium particles occurs in a direction perpendicular to the direction of wave propagation. For example, in a string wave moving horizontally, the particles move vertically. This distinguishes them from longitudinal waves where the displacement is parallel to the direction of energy transfer.",
+      "explanation2": "Option A is incorrect because longitudinal waves involve particle displacement parallel to the direction of wave travel, creating regions of compression and rarefaction. Option C is incorrect because 'stationary' describes the state of the wave pattern rather than the orientation of particle displacement relative to propagation. Option D is incorrect as the condition of perpendicular displacement is specific only to transverse wave motion.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Longitudinal waves",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Transverse Waves",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Stationary Waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transverse_waves",
+        "wave_types",
+        "particle_displacement"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_004_1y-ch08-waves",
+      "questionText": "Blue colored source is seen Red if",
+      "explanation1": "The correct answer is A because of the relativistic Doppler Effect. When a light source moves away from an observer, the observed wavelength increases, a phenomenon known as redshift. Blue light has a shorter wavelength than red light. If a blue source moves away with sufficient velocity, its apparent wavelength shifts toward the longer-wavelength end of the visible spectrum, potentially appearing red. This follows the relation $\\lambda_{obs} = \\lambda_{source} \\sqrt{\\frac{1+\\beta}{1-\\beta}}$, where $\\beta = v/c$.",
+      "explanation2": "Option B is incorrect because while an observer moving away from a source also experiences a redshift, the primary context of 'Blue colored source is seen Red' typically refers to the source's motion (astronomical redshift). However, Option A specifically addresses the source motion. Option C is incorrect as Gamma rays are high-energy electromagnetic radiation and do not cause the visible shift from blue to red light. Option D is incorrect because the scenario is a classic example of the Doppler redshift effect.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Source is moving away from observer",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Observer is moving away from source",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Gamma rays' effect is observed",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "doppler_effect",
+        "redshift",
+        "light_waves"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_005_1y-ch08-waves",
+      "questionText": "When a source of sound moves towards a stationary observer, the frequency perceived by the observer:",
+      "explanation1": "According to the Doppler Effect, when a source moves toward an observer, the wave fronts are compressed, resulting in a shorter observed wavelength and a higher observed frequency (higher pitch). In light, this increase in frequency is known as a blueshift, while a decrease is a redshift.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains constant",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "doppler_effect",
+        "apparent_frequency",
+        "relative_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_006_1y-ch08-waves",
+      "questionText": "Speed of sound is greatest in",
+      "explanation1": "The correct answer is A. The speed of sound in a medium is determined by the formula $v = \\sqrt{\\frac{E}{\\rho}}$, where $E$ represents the elastic modulus (Young's modulus for solids, Bulk modulus for fluids) and $\\rho$ is the density. Although solids like glass are denser than water or gases, their elastic moduli are several orders of magnitude higher. Glass, being a rigid solid, has a significantly higher ratio of elasticity to density compared to liquids like water and methanol or gases like helium, resulting in a higher speed of sound.",
+      "explanation2": "Option B is incorrect because water is less elastic than glass, resulting in a sound speed of approximately $1480 \\text{ m/s}$, compared to over $4000 \\text{ m/s}$ in glass. Option C is incorrect because methanol is a liquid with even lower bulk modulus than water. Option D is incorrect because helium is a gas; despite its low density, its extremely low bulk modulus leads to the lowest speed of sound among the given options.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Glass",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Water",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Methanol",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Helium",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "elasticity",
+        "medium_properties",
+        "speed_of_sound"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_007_1y-ch08-waves",
+      "questionText": "Speed of sound in vacuum is:",
+      "explanation1": "The correct answer is D because sound waves are mechanical waves that require a material medium for propagation. Sound travels via the vibration of particles in a medium (solid, liquid, or gas). In a vacuum, there are no particles to transmit these vibrations or pressure variations. Consequently, sound cannot propagate through a vacuum, and its speed is effectively zero. None of the numerical values provided in the options correctly represent this physical impossibility.",
+      "explanation2": "Option A is incorrect as $340 \\text{ m/s}$ is the approximate speed of sound in air at room temperature. Option B is incorrect because $3 \\times 10^8 \\text{ m/s}$ is the speed of electromagnetic waves (light) in a vacuum, which do not require a medium. Option C is incorrect as $4000 \\text{ ft/s}$ is a typical speed for sound in some solids or liquids, but not in a vacuum where propagation is zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$340\\\\text{ m/s}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3 \\\\times 10^8\\\\text{ m/s}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4000\\\\text{ ft/s}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "speed_of_sound",
+        "vacuum_propagation",
+        "mechanical_waves"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_008_1y-ch08-waves",
+      "questionText": "Ratio of velocity of sound in oxygen as compared to hydrogen is",
+      "explanation1": "The correct answer is C. Applying the formula for the speed of sound in a gas, $v = \\sqrt{\\frac{\\gamma RT}{M}}$, it is observed that for gases with the same adiabatic index $\\gamma$ (both oxygen and hydrogen are diatomic) and at the same temperature $T$, the speed is inversely proportional to the square root of the molar mass, $v \\propto \\frac{1}{\\sqrt{M}}$. The molar mass of oxygen $M_{O_2}$ is $32 \\text{ g/mol}$ and for hydrogen $M_{H_2}$ is $2 \\text{ g/mol}$. Thus, $\\frac{v_O}{v_H} = \\sqrt{\\frac{M_H}{M_O}} = \\sqrt{\\frac{2}{32}} = \\sqrt{\\frac{1}{16}} = \\frac{1}{4}$.",
+      "explanation2": "Option A is incorrect because it suggests the speed in oxygen is higher, which contradicts the inverse relationship with molar mass. Option B is incorrect because it fails to account for the square root in the velocity formula. Option D is incorrect because it assumes a direct inverse relationship with molar mass ($1/32$ vs $1/2$) without applying the square root required by the wave speed equation in gases.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4:1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$16:1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1:4$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$1:16$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gas_laws",
+        "speed_of_sound",
+        "molar_mass_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_009_1y-ch08-waves",
+      "questionText": "In which of the following medium will the speed of sound be maximum?",
+      "explanation1": "The correct answer is A. Speed of sound is highest in solids due to their high Young's modulus. Among the listed materials, glass typically exhibits a speed of sound ranging from $4000 \\text{ m/s}$ to $5500 \\text{ m/s}$. Copper has a speed of approximately $3700 \\text{ m/s}$ to $4600 \\text{ m/s}$, and wood varies greatly but is generally lower than glass. Water, being a liquid, has a much lower speed of approximately $1500 \\text{ m/s}$. The superior stiffness-to-density ratio of glass makes it the medium with the maximum speed here.",
+      "explanation2": "Option B is incorrect because liquids like water have much lower bulk moduli than the elastic moduli of solids, leading to slower sound propagation. Option C is incorrect as copper, while a solid, generally has a lower Young's modulus or a higher density-to-stiffness ratio than glass. Option D is incorrect because wood is a porous and less rigid material compared to glass, resulting in lower wave speeds.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Glass",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Water",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Copper",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Wood",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "speed_of_sound",
+        "solid_mediums",
+        "elastic_modulus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_010_1y-ch08-waves",
+      "questionText": "Energy of sound waves is proportional to:",
+      "explanation1": "The correct answer is A. For a mechanical wave, the intensity $I$, which is the energy transported per unit area per unit time, is given by $I = 2\\pi^2 f^2 A^2 \\rho v$. This equation demonstrates that the energy (or intensity) of the wave is directly proportional to the square of the frequency $f^2$. While the relationship is with the square of the frequency, among the given parameters, frequency is the primary determinant of the energy carried by the sound wave according to classical wave theory.",
+      "explanation2": "Option B is incorrect because energy is inversely proportional to the square of the wavelength ($\\lambda \\propto 1/f$). Option C is incorrect as velocity is a property of the medium and does not define the energy carried by the wave itself. Option D is incorrect because the phase angle describes the position in the cycle at a given time and does not determine the total energy content of the wave.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frequency",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Wavelength",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Phase Angle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "intensity",
+        "wave_energy",
+        "frequency_proportionality"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_011_1y-ch08-waves",
+      "questionText": "When out of phase waves meet at a point ________ occurs:",
+      "explanation1": "The correct answer is C. By the principle of superposition, when two waves of the same frequency and amplitude meet 'out of phase' (meaning a phase difference of $180^\\circ$ or $\\pi$ radians), the crest of one wave coincides with the trough of the other. The resulting displacement at every point is the algebraic sum of the individual displacements, which in this case is zero. This phenomenon is defined as full destructive interference, where the waves effectively cancel each other out.",
+      "explanation2": "Option A is incorrect because constructive interference requires waves to be 'in phase' (phase difference of $0$ or $2\\pi$), where crests align with crests. Option B is incorrect because the meeting of waves always produces an interference effect through superposition. Option D is incorrect as it describes the condition for constructive interference, which is the opposite of being 'out of phase'.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Full constructive interference",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "No effect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Full destructive interference",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Same phase",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "interference",
+        "superposition_principle",
+        "destructive_interference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_012_1y-ch08-waves",
+      "questionText": "A wave of light having the wave equation $r = r_0 \\\\sin(\\\\omega t)$ reflects from the water surface. After reflection, the equation of the wave will be:",
+      "explanation1": "The correct answer is C. When a wave reflects from the surface of a denser medium (water is denser than air), it undergoes a phase reversal of $\\pi$ radians ($180^\\circ$). Mathematically, the original wave equation $r = r_0 \\sin(\\omega t)$ becomes $r' = r_0 \\sin(\\omega t + \\pi)$ upon reflection. Using the trigonometric identity $\\sin(\\theta + \\pi) = -\\sin\\theta$, the reflected wave equation is expressed as $r = -r_0 \\sin(\\omega t)$. This phase shift is a fundamental boundary condition for waves at fixed or denser boundaries.",
+      "explanation2": "Option A is incorrect because a cosine function represents a phase shift of $\\pi/2$, which does not occur upon reflection. Option B is incorrect as it combines a sign change with a cosine shift, which is not physically supported. Option D is incorrect because it implies no phase change, which would only occur if the wave reflected from a less dense (rarer) medium, known as a free boundary reflection.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$r = r_0 \\\\cos(\\\\omega t)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$r = -r_0 \\\\cos(\\\\omega t)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$r = -r_0 \\\\sin(\\\\omega t)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$r = r_0 \\\\sin(\\\\omega t)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_change",
+        "wave_reflection",
+        "boundary_conditions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_013_1y-ch08-waves",
+      "questionText": "Standing pattern of Nodes and Antinodes form:",
+      "explanation1": "The correct answer is A. Stationary (or standing) waves are formed by the superposition of two progressive waves of the same frequency and amplitude traveling in opposite directions. This interference produces a wave pattern that does not appear to move through the medium. It is characterized by fixed positions called nodes, where the displacement is always zero, and antinodes, where the displacement is at its maximum. The presence of these nodes and antinodes is the defining structural feature of stationary waves.",
+      "explanation2": "Option B is incorrect because progressive waves transfer energy from one point to another and do not have fixed nodes or antinodes. Option C is incorrect as 'travelling wave' is a synonym for progressive wave, characterized by a continuously moving phase. Option D is incorrect because the specific pattern of stationary nodes and antinodes is unique to stationary waves and does not occur in travelling or progressive waves.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stationary Waves",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Progressive Waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Travelling Waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "superposition",
+        "stationary_waves",
+        "nodes_and_antinodes"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 13
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "name": "Direction Sense Test",
+  "slug": "topic-04-direction-sense-test",
+  "sortOrder": 4,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_IQ_4_001",
+      "questionText": "Sultan traveled 320m south, took a U-turn and traveled 520m north then he turned right and traveled 200m distance, again turned right and traveled 200m what is his position with respect to his starting position?",
+      "explanation1": "The correct answer is B because the net displacement analysis reveals the final position relative to the starting point. Initially, the traveler moves 320m South, then reverses direction to move 520m North, resulting in a displacement of 200m North of the origin. A right turn from a North-facing position leads East for 200m. A subsequent right turn while facing East leads South for 200m. Since the traveler was 200m North and then moved 200m South, the vertical displacement becomes zero, leaving only the horizontal displacement of 200m East of the starting position.",
+      "explanation2": "Option A is incorrect because the final 200m southward movement cancels out the previous 200m northward position. Option C is incorrect as it ignores the 520m northward movement which overshot the initial 320m southward path. Option D is incorrect because a right turn from a North-facing position is East, not West; the traveler never moves into the western quadrants during the final stages of the journey.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "North",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "East",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "South",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "West",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "displacement_analysis",
+        "cardinal_directions",
+        "relative_position"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_002",
+      "questionText": "Absar, Kamran, Imran, Hameed and Sami all are facing north. Imran is 75 km at the right of Absar while Imran is to the North of Hameed. Sami is to the East of Hameed. Kamran is 50 km to the North of Imran, then who is at the position of Northwest of Hameed?",
+      "explanation1": "Let Hameed be at $(0, 0)$. Imran is North of Hameed, so Imran is at $(0, y)$ where $y > 0$. Since Imran is to the right of Absar, Absar must be to the left of Imran at $(-75, y)$. In a coordinate system, $(-75, y)$ where $y$ is positive is in the Northwest direction relative to $(0,0)$. Thus, Absar is Northwest of Hameed.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kamran",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Absar",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Sami",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Imran",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "relative_position",
+        "spatial_reasoning",
+        "quadrant_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_003",
+      "questionText": "A, B, C, D, E are all facing north. If A is in front of B, B is west to C, D is south of C and E is on left of D. Which letter is northeast to the letter left to D?",
+      "explanation1": "Let's map the positions on a grid: If $E$ is at $(0,0)$ and is to the left of $D$, then $D$ is at $(1,0)$. $D$ is South of $C$, so $C$ is at $(1,1)$. $B$ is West of $C$, so $B$ is at $(0,1)$. $A$ is in front of (North of) $B$, so $A$ is at $(0,2)$. The question asks for the letter Northeast of 'the letter left to D'. The letter left of $D$ is $E$ $(0,0)$. The position Northeast of $(0,0)$ is $(1,1)$, which is occupied by $C$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "B",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "C",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "E",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "relative_position",
+        "grid_mapping",
+        "diagonal_directions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_004",
+      "questionText": "A man is facing north. He turns 45 degree in the clockwise direction and then another 180 degree in the same direction and then 45 degree in the anticlockwise direction. Find which direction he is facing now?",
+      "explanation1": "The correct answer is B. The net rotation is calculated by summing the angular displacements: $+45^\\circ$ (clockwise) $+ 180^\\circ$ (clockwise) $- 45^\\circ$ (anticlockwise). This results in a net rotation of $180^\\circ$ clockwise from the initial North-facing position. A $180^\\circ$ turn from any direction results in facing the opposite direction. Therefore, the man is now facing South.",
+      "explanation2": "Option A is incorrect because it implies zero net rotation. Option C is incorrect as a $90^\\circ$ clockwise turn would be required to face East. Option D is incorrect because a $270^\\circ$ clockwise or $90^\\circ$ anticlockwise turn would be needed to face West. The $45^\\circ$ clockwise and $45^\\circ$ anticlockwise turns effectively cancel each other out, leaving only the $180^\\circ$ reversal.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "North",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "South",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "East",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "West",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular_displacement",
+        "compass_rotation",
+        "net_rotation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_005",
+      "questionText": "One morning Umer and Waqas were talking to each other face to face at a field. If Waqas's shadow was exactly to the left of Umer, which direction was Umer facing?",
+      "explanation1": "The correct answer is A. In the morning, the Sun is in the East, causing all shadows to fall directly West. If Waqas's shadow is to the left of Umer, then Umer's left-hand side must be facing West. According to the standard compass, if an individual faces North, West is to their left and East is to their right. Consequently, Umer must be facing North.",
+      "explanation2": "Option D is incorrect because if Umer were facing South, West would be to his right, which contradicts the given condition. Options B and C are incorrect because if Umer were facing East or West, the shadow (falling West) would be either behind him or in front of him, not to his side.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "North",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "East",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "West",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "South",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cardinal_directions",
+        "shadow_logic",
+        "sun_position"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_006",
+      "questionText": "In morning, Ali and Farhan are standing in front of each other. Ali's shadow is to the right of Farhan. In which direction is Farhan standing?",
+      "explanation1": "The correct answer is D. During the morning, the Sun's position in the East dictates that shadows fall towards the West. The problem states that Ali's shadow is to the right of Farhan. This implies that the West direction is to Farhan's right. In the standard cardinal system, the West is to the right only when an individual is facing South. Thus, Farhan is standing and facing South.",
+      "explanation2": "Option B is incorrect because if Farhan faced North, West would be to his left. Option A and C are incorrect because facing East or West would place the shadow in front of or behind Farhan, rather than to his right. The orientation relative to the shadow's invariant westward direction in the morning is the deciding factor.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "East",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "North",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "West",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "South",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "shadow_logic",
+        "sun_position",
+        "relative_orientation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_007",
+      "questionText": "A man went 15 km to the west of his house, then turned left and walked 20 km. He then turned east and walked 25 km and finally turning left covered 20 km. How far was he from his house?",
+      "explanation1": "The correct answer is B. Tracking the path mathematically: Start at (0,0). 15 km West reaches (-15, 0). A left turn (facing West) leads South for 20 km to (-15, -20). A turn to the East for 25 km moves the position to $( -15 + 25, -20 ) = (10, -20)$. A final left turn (facing East) leads North for 20 km to $( 10, -20 + 20 ) = (10, 0)$. The distance from the starting house at (0,0) to the final position (10, 0) is $|10 - 0| = 10$ km.",
+      "explanation2": "Option A is incorrect, likely due to a calculation error in the East-West displacement $(25 - 15)$. Option C is incorrect as it might represent the total North-South travel distance rather than the net displacement. Option D is incorrect as it represents the total distance traveled $(15 + 20 + 25 + 20 = 80)$ rather than the distance from the starting point.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 km",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10 km",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "40 km",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "80 km",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "displacement",
+        "coordinate_geometry",
+        "path_tracking"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_008",
+      "questionText": "If north is northwest, west is southwest then what is south?",
+      "explanation1": "The correct answer is A. This problem involves a uniform rotation of the compass. The transformation 'North becomes Northwest' indicates a $45^\\circ$ anticlockwise rotation. Similarly, 'West becomes Southwest' confirms this $45^\\circ$ anticlockwise shift. Applying the same transformation to South, we rotate the South vector by $45^\\circ$ anticlockwise, which aligns it with the Southeast direction.",
+      "explanation2": "Option B is incorrect because Northeast would represent a $45^\\circ$ anticlockwise shift from East, not South. Option C is incorrect as Southwest is the result of shifting West, not South. The logic requires applying a consistent $45^\\circ$ anticlockwise rotation to the standard cardinal point in question.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "South-east",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "North-east",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "South-west",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "compass_transformation",
+        "rotation_logic",
+        "relative_directions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_009",
+      "questionText": "If Sarah and Habiba are talking face to face at the time of sunset and shadow of Sarah is towards the left of Sarah then face of Habiba is in which direction?",
+      "explanation1": "The correct answer is A. At sunset, the Sun is in the West, so shadows fall toward the East. The problem states Sarah's shadow is to her left, meaning East is to Sarah's left. For East to be on the left, Sarah must be facing South. Since Sarah and Habiba are talking face-to-face, Habiba must be facing the opposite direction of Sarah. Therefore, Habiba is facing North.",
+      "explanation2": "Option B is incorrect because that is the direction Sarah is facing. Option C and D are incorrect because face-to-face conversations in this shadow context must occur along the North-South axis for shadows to appear on the left or right sides. If they were facing East or West, the shadows would be in front or behind them.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "North",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "South",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "East",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "West",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "shadow_logic",
+        "relative_orientation",
+        "sunset_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_010",
+      "questionText": "Farhan starting from his house, goes 4 km in the East, then he turns to his right and goes 3 km. What minimum distance will be covered by him to come back to his house?",
+      "explanation1": "The correct answer is C. The minimum distance back to the house is the hypotenuse of a right-angled triangle formed by the two legs of the journey. The journey consists of 4 km East and 3 km South. Applying the Pythagorean theorem: $d = \\sqrt{4^2 + 3^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5$ km. This represents the straight-line displacement from the starting point.",
+      "explanation2": "Option A is incorrect as it only accounts for one leg of the journey. Option B is incorrect as it is not a derived value from the geometric properties of the path. Option D is incorrect because it is the square of the distance $(5^2 = 25)$, failing to take the final square root required by the theorem.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "24",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "25",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "displacement",
+        "pythagoras_theorem",
+        "minimum_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_4_011",
+      "questionText": "A person is facing South-West direction. He turns 225 degrees in clockwise direction and then turns by 135 degrees in anticlockwise direction. Which direction is the person facing now?",
+      "explanation1": "The correct answer is B. To find the final direction, we calculate the net rotation: $225^\\circ$ (clockwise) $- 135^\\circ$ (anticlockwise) $= 90^\\circ$ clockwise. The person initially faces South-West. Rotating $90^\\circ$ clockwise from South-West involves moving through West (at $45^\\circ$) to reach North-West (at $90^\\circ$). Thus, the final direction is North-West.",
+      "explanation2": "Option A is incorrect because North-East is $180^\\circ$ from South-West, not $90^\\circ$. Option C is incorrect as South-East is a $90^\\circ$ anticlockwise turn from South-West. Option D is incorrect as it implies no net movement. The calculation $225 - 135 = 90$ clearly dictates a right-angle clockwise shift.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "North-East",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "North-West",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "South-East",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "South-West",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular_displacement",
+        "compass_rotation",
+        "net_rotation"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:37:51.229Z",
+    "totalQuestions": 11
+  }
+}

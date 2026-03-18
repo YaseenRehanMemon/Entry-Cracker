@@ -1,0 +1,537 @@
+{
+  "name": "Physical Optics",
+  "slug": "1y-ch09-physical-optics",
+  "sortOrder": 9,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_1_001_1y-ch09-physical-optics",
+      "questionText": "A mixture of electric fields and magnetic fields is?",
+      "explanation1": "The correct answer is C because unpolarized light consists of a random orientation of electric and magnetic field vectors oscillating in all possible planes perpendicular to the direction of wave propagation. Although every electromagnetic wave is composed of these two fields, the term 'mixture' in this context refers to the stochastic distribution of field orientations. In unpolarized light, no single plane of vibration is preferred over others, distinguishing it from polarized states.",
+      "explanation2": "Option A is incorrect because plane polarized light has its electric field restricted to a single, specific plane. Option B is incorrect as circular polarization involves a constant magnitude field vector that rotates in a circle, requiring a specific phase relationship between components. Option D is incorrect because the fields in an electromagnetic wave are inherently oscillating and cannot be constant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plane polarized light",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Circular polarized light",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Unpolarized light",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Constant",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_waves",
+        "unpolarized_light",
+        "polarization_states"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_002_1y-ch09-physical-optics",
+      "questionText": "The central fringe in a diffraction pattern obtained by using a single slit is?",
+      "explanation1": "The correct answer is A because at the center of the diffraction pattern produced by a single slit, all wavelets originating from the aperture travel an equal distance to reach the screen. This results in a path difference of zero, leading to constructive interference for all components of the incident wave. This region is known as the central maximum and is the brightest part of the diffraction pattern.",
+      "explanation2": "Option B is incorrect because dark fringes, or minima, occur only at positions where the path difference between wavelets leads to destructive interference. Option C is incorrect because diffraction is a wave phenomenon that necessarily produces a pattern of alternating bright and dark regions. Option D is incorrect as the central bright fringe is a fundamental observation in wave optics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bright",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Dark",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No fringes will be formed",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_optics",
+        "single_slit_diffraction",
+        "central_maximum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_003_1y-ch09-physical-optics",
+      "questionText": "Which of the following can be the objective of Polarization:",
+      "explanation1": "The correct answer is A because the process of polarization involves restricting the oscillations of the electric field vector $\\vec{E}$ to a specific plane. When unpolarized light passes through a polarizer, the amplitude of the transmitted electric field is reduced as only the component parallel to the transmission axis is preserved. Consequently, the magnitude of the resultant electric field $E$ in the direction of propagation decreases.",
+      "explanation2": "Option B is incorrect because capacitance is a function of the geometry and dielectric properties of a capacitor and is not affected by the polarization of light. Option C is incorrect because polarization describes the orientation of field vectors rather than the flow of charge. Option D is incorrect as the reduction in the electric field amplitude is a primary physical outcome of the polarization process.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decrease in E",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Decrease in capacitance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decrease in current",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "polarization_of_light",
+        "electric_field_vector",
+        "optical_intensity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_004_1y-ch09-physical-optics",
+      "questionText": "When light enters from air to glass ____ remains constant?",
+      "explanation1": "The correct answer is A because the frequency $f$ of light is a fundamental property determined by the source and does not change when the wave crosses the boundary between different media. According to the wave equation $v = f\\lambda$, as light enters a denser medium like glass, its velocity $v$ decreases, and its wavelength $\\lambda$ decreases proportionally to maintain the constant frequency dictated by the source.",
+      "explanation2": "Option B is incorrect because the wavelength in glass $\\lambda_g$ is related to the vacuum wavelength $\\lambda_0$ by $\\lambda_g = \\lambda_0/n$, where $n$ is the refractive index. Option C is incorrect because the velocity of light changes from $c$ to $c/n$. Option D is incorrect since both velocity and wavelength are modified during the refraction process.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frequency",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Wavelength",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "refractive_index",
+        "wave_frequency",
+        "refraction_of_light"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_005_1y-ch09-physical-optics",
+      "questionText": "The distance between two fringes in double slit experiment is directly proportional to:",
+      "explanation1": "The correct answer is A because fringe spacing $\\Delta y$ in Young's double slit experiment is given by $\\Delta y = \\frac{\\lambda L}{d}$, where $\\lambda$ is the wavelength of light. This equation shows that the distance between consecutive bright or dark fringes is directly proportional to wavelength. Using longer wavelength light (e.g., red) produces wider fringe separation than shorter wavelength light (e.g., blue). Option B is incorrect because fringe spacing is inversely proportional to slit distance $d$. Increasing slit separation causes fringes to move closer together. Option C is incorrect as it falsely claims direct proportionality to both.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wavelength of light",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Distance between the slits",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both A and B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "interference_of_light",
+        "fringe_spacing",
+        "youngs_double_slit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_006_1y-ch09-physical-optics",
+      "questionText": "Confining of wave into one plane is called",
+      "explanation1": "The correct answer is A because polarization is defined as the physical process that restricts the transverse vibrations of a wave to a single plane of oscillation. While unpolarized light contains electric field vectors oscillating in all possible directions perpendicular to propagation, a polarizing mechanism filters these vibrations so that only the components aligned with a specific axis are transmitted.",
+      "explanation2": "Option B is incorrect because depolarization refers to the conversion of polarized light back into an unpolarized state. Option C is incorrect as 'transformation' is a generic term that does not specifically refer to the restriction of wave planes. Option D is incorrect because polarization is the standard scientific term used to describe this wave behavior in classical optics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Polarization",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Depolarization",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Transformation",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transverse_waves",
+        "polarization",
+        "wave_vibrations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_007_1y-ch09-physical-optics",
+      "questionText": "Light rays coming from the tube light are",
+      "explanation1": "The correct answer is C because a tube light functions as a linear source of light. According to the geometry of wave propagation from a line source, the points of constant phase form concentric cylinders around the axis of the tube. Consequently, the wavefronts produced are cylindrical. This is a direct application of Huygens' principle for an extended linear radiator.",
+      "explanation2": "Option A is incorrect because plane wavefronts are generated by sources at an infinite distance or through the use of collimating optics. Option B is incorrect because spherical wavefronts are characteristic of point sources, whereas a tube light is an extended line source. Option D is incorrect as 'cylindrical' is the mathematically accurate description for the wavefront geometry in this scenario.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plane",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Spherical",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Cylindrical",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "huygens_principle",
+        "wavefronts",
+        "linear_source"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_008_1y-ch09-physical-optics",
+      "questionText": "Wave fronts coming from small light bulb",
+      "explanation1": "The correct answer is A because a small light bulb approximates a point source of light. In a three-dimensional isotropic medium, light emitted from a point source travels outward at the same speed in all directions. The locus of points reached by the wave at a given time forms the surface of a sphere, thus producing spherical wavefronts centered on the source.",
+      "explanation2": "Option B is incorrect because cylindrical wavefronts require a line source rather than a point source. Option C is incorrect because plane wavefronts are only observed at very large distances from the source where the curvature of the spherical front becomes negligible. Option D is incorrect because the spherical nature of point-source radiation is a foundational concept in wave optics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spherical",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Cylindrical",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Plane",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_propagation",
+        "point_source",
+        "spherical_wavefronts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_009_1y-ch09-physical-optics",
+      "questionText": "If the grating element is made $1/10$th the resolving power will become",
+      "explanation1": "The correct answer is D because the resolving power of a diffraction grating is given by $R = nN$, where $N$ is the total number of lines. The grating element $d$ is defined as the distance between adjacent lines, which is inversely proportional to the number of lines per unit length. If $d$ is reduced to $1/10$th its value, the number of lines $N$ for the same width increases tenfold, thereby increasing the resolving power by a factor of 10.",
+      "explanation2": "Options A and B are incorrect because reducing the grating element improves the resolution rather than decreasing it. Option C is incorrect because the relationship between the number of lines and the resolving power is linear, not quadratic. Therefore, a tenfold decrease in the grating element results in exactly a tenfold increase in the resolving power.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/100 times",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/10 times",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "100 times",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10 times",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "diffraction_grating",
+        "grating_element",
+        "resolving_power"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_010_1y-ch09-physical-optics",
+      "questionText": "In interference energy ____ destroyed",
+      "explanation1": "The correct answer is D because the phenomenon of interference is governed by the Law of Conservation of Energy. During interference, energy is not destroyed; rather, it is redistributed in space. The energy that is 'missing' from the dark fringes (destructive interference) is exactly accounted for by the increased intensity at the bright fringes (constructive interference). The total energy of the superposed waves remains constant.",
+      "explanation2": "Options A, B, and C are incorrect because they suggest that energy could be lost or destroyed during wave superposition. This would violate the first law of thermodynamics. In a coherent superposition, the energy density fluctuates spatially, but the integral of the energy over the entire pattern is equal to the sum of the individual wave energies.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "May be",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Will be",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Can be",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "conservation_of_energy",
+        "interference",
+        "wave_superposition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_011_1y-ch09-physical-optics",
+      "questionText": "Sky appears blue due to?",
+      "explanation1": "The correct answer is C because the blue color of the sky is a result of Rayleigh scattering. The intensity of scattered light is inversely proportional to the fourth power of the wavelength ($I \\propto 1/\\lambda^4$). Since blue light has a significantly shorter wavelength than red light, it is scattered much more strongly by atmospheric molecules, such as nitrogen and oxygen, directing blue light toward the observer from all parts of the sky.",
+      "explanation2": "Option A is incorrect because interference requires coherent sources and does not explain the wavelength-dependent scattering of sunlight. Option B is incorrect as diffraction involves the bending of light around obstacles and does not typically produce the broad blue appearance of the sky. Option D is incorrect because, although scattering produces partially polarized light, the scattering mechanism itself is the primary cause of the color.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Light Interference",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Light diffraction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Light scattering",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Light polarization",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rayleigh_scattering",
+        "light_scattering",
+        "atmospheric_optics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_012_1y-ch09-physical-optics",
+      "questionText": "Interference is shown by ____ Light",
+      "explanation1": "The correct answer is A because the observation of a stable and distinct interference pattern requires coherent light sources, which are typically monochromatic. Monochromatic light consists of a single wavelength, ensuring that the fringes formed by different components of the light do not overlap and blur. This consistency is essential for measuring fringe width and performing quantitative experiments in physical optics.",
+      "explanation2": "Option B is incorrect because polychromatic light, such as white light, contains multiple wavelengths that produce overlapping interference patterns of different scales, resulting in a colored blur rather than distinct fringes. Option C is incorrect as standard interference experiments specifically avoid polychromatic sources to ensure clarity. Option D is incorrect because the wave nature of monochromatic light is perfectly suited for interference.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Monochromatic",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Polychromatic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "interference_patterns",
+        "coherence",
+        "monochromatic_light"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_013_1y-ch09-physical-optics",
+      "questionText": "If an Electromagnetic wave is plane polarized, then the direction of electric field and magnetic field will be",
+      "explanation1": "The correct answer is A because in all electromagnetic waves, the electric field vector $\\vec{E}$ and the magnetic field vector $\\vec{B}$ are mutually perpendicular. Additionally, both fields are perpendicular to the direction of wave propagation, characterizing light as a transverse wave. Plane polarization specifically restricts the $\\vec{E}$ field to a single plane, but the fundamental $90^\\circ$ relationship between the electric and magnetic components remains unchanged.",
+      "explanation2": "Option B is incorrect because parallel electric and magnetic fields cannot sustain an electromagnetic wave according to Maxwell's equations. Option C is incorrect as electromagnetic waves are transverse, meaning the fields oscillate perpendicular to the propagation vector $\\vec{k}$, not along it. Option D is incorrect because the perpendicularity of the fields is a rigorous requirement for energy transport in a vacuum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Perpendicular",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Parallel",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Along direction of propagation of wave",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transverse_waves",
+        "electromagnetic_waves",
+        "plane_polarization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_014_1y-ch09-physical-optics",
+      "questionText": "In Young's Experiment, central spot in Interference pattern is",
+      "explanation1": "The correct answer is A because the central point on the screen in a Young's double slit setup is equidistant from both slits. This symmetry ensures that the path difference $\\Delta L$ between the two waves is zero. A zero path difference corresponds to a zero phase difference, leading to constructive interference. Therefore, the central fringe is always a bright spot, representing the principal maximum of the interference pattern.",
+      "explanation2": "Option B is incorrect because a dark spot would require a path difference of an odd multiple of $\\lambda/2$. Option C and D are incorrect because the central constructive interference is a geometric property of the center point and does not depend on the slit size or the distance to the screen, provided the setup remains symmetric.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Always bright",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Always dark",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Depends on size of slit",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Depends on distance from screen",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "youngs_double_slit",
+        "constructive_interference",
+        "central_fringe"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_015_1y-ch09-physical-optics",
+      "questionText": "The branch of Physics in which we study the properties of light and its applications on optical instruments is called?",
+      "explanation1": "The correct answer is A because Physical Optics is the specific branch of physics that deals with the wave properties of light, including interference, diffraction, and polarization. These phenomena are critical for understanding the resolution limits and operational principles of various optical instruments. Physical optics provides a more complete description than geometric optics, which relies on ray approximations.",
+      "explanation2": "Option B is incorrect because quantum optics investigates the particle-like nature of light and its interactions with matter at the subatomic level. Option C is incorrect because 'Light optics' is not a standard or formal classification within the field of physics. Option D is incorrect as 'Physical Optics' is the universally accepted term for the study of light as a wave.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Physical Optics",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Quantum optics",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Light optics",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_properties",
+        "optical_instruments",
+        "physical_optics"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 15
+  }
+}

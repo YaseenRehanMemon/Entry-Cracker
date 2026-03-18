@@ -1,0 +1,2462 @@
+{
+  "name": "Permutations Combinations and Probability",
+  "slug": "math-ch07",
+  "sortOrder": 7,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_051",
+      "questionText": "Two balanced dice are tossed once, the sample space when the integers on the faces of two dice are the same is",
+      "explanation1": "When two balanced dice are tossed, the possible outcomes for each die are $1, 2, 3, 4, 5, 6$. We are looking for the sample space where the integers on the faces of the two dice are the same. This means the outcome of the first die must be equal to the outcome of the second die. The possible pairs are $(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)$.",
+      "explanation2": "Options A and B are incomplete subsets of the required sample space. They do not represent all possible outcomes where the dice faces match.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "{(1,1), (1,2), (3,3)}",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "{(4,4), (5,5), (6,6)}",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)}",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dice_problems",
+        "sample_space",
+        "event_identification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_021",
+      "questionText": "$(n+1)n(n-1) = ____$",
+      "explanation1": "To simplify the expression $(n+1)n(n-1)$, we can relate it to factorials. We know that $k! = k \\times (k-1) \\times (k-2) \\times \\dots \\times 1$. The expression resembles the beginning of $(n+1)!$. Specifically, $(n+1)! = (n+1) \\times n \\times (n-1) \\times (n-2)!$. Therefore, $(n+1)n(n-1) = \\frac{(n+1)!}{(n-2)!}$.",
+      "explanation2": "Option B is the reciprocal of the correct expression. Option C is incorrect because $(n+1)!$ includes all terms down to $1$. Option D is incorrect because $\\frac{(n+1)!}{(n+1)}$ simplifies to $n!$, which contains more terms than the original product.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(n+1)! / (n-2)!$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$(n-2)! / (n+1)!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(n+1)!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(n+1)! / (n+1)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "algebraic_manipulation",
+        "factorial_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_046",
+      "questionText": "A die is rolled, what is the probability of getting a number which is even and greater than 2?",
+      "explanation1": "When a standard six-sided die is rolled, the sample space is $S = \\{1, 2, 3, 4, 5, 6\\}$. The numbers that are both even and greater than 2 are $E = \\{4, 6\\}$. There are 2 such numbers. The total number of outcomes is 6. The probability is the number of favorable outcomes divided by the total number of outcomes, which is $2/6 = 1/3$.",
+      "explanation2": "Option B is the probability of just being even. Option C is arbitrary. Option D is the probability of rolling a specific single number.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/3$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/6$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dice_problems",
+        "conditional_probability",
+        "event_intersection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_047",
+      "questionText": "If $A$ and $B$ are mutually exclusive then $P(A \\cup B) = $?",
+      "explanation1": "For any two events $A$ and $B$, the probability of their union is given by the formula $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. If $A$ and $B$ are mutually exclusive, it means they cannot occur at the same time, so their intersection is an empty set, and thus $P(A \\cap B) = 0$. Substituting this into the formula, we get $P(A \\cup B) = P(A) + P(B)$.",
+      "explanation2": "Option B is the multiplication rule for independent events. Option C is the general addition rule for any two events. Option D is an algebraically incorrect variant of the general rule.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$P(A) + P(B)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$P(A) \\cdot P(B)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$P(A) + P(B) - P(A \\cap B)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$P(A) + P(B) - P(A \\cup B)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "addition_law_of_probability",
+        "mutually_exclusive_events"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_048",
+      "questionText": "The sample space for tossing a coin once is",
+      "explanation1": "When a coin is tossed once, there are two possible outcomes: Heads (H) or Tails (T). The sample space is the set of all possible outcomes, which is $\\{H, T\\}$.",
+      "explanation2": "Options A and B represent only a single possible outcome, not the entire sample space. Option C represents the sample space for two coins that both show heads, which is incorrect for a single toss.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{H\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\{T\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\{H, H\\}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\{H, T\\}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sample_space",
+        "probability_basics",
+        "coin_toss_experiments"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_049",
+      "questionText": "If $A$ is an impossible event then $P(A) = $?",
+      "explanation1": "An impossible event is an event that cannot occur. By definition, the probability of an impossible event is 0.",
+      "explanation2": "Option A is the probability of a certain event. Option B is impossible because probability cannot be negative. Option D is incorrect as probability cannot exceed $1$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\infty$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability_basics",
+        "impossible_events",
+        "axiomatic_probability"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_050",
+      "questionText": "The value of $10C8$ is",
+      "explanation1": "The combination $10C8$ (or $\\binom{10}{8}$) is calculated using the formula $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$. So, $10C8 = \\frac{10!}{8!(10-8)!} = \\frac{10!}{8!2!} = \\frac{10 \\times 9}{2 \\times 1} = 5 \\times 9 = 45$. Alternatively, $10C8 = 10C(10-8) = 10C2 = \\frac{10 \\times 9}{2 \\times 1} = 45$.",
+      "explanation2": "Option A and B are incorrect as they underestimate the number of combinations. Option C is incorrect and possibly refers to $nP2/4.5$. The calculation $45$ is uniquely correct.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "45",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "combinations",
+        "selection_principles",
+        "factorial_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_001",
+      "questionText": "Probability theory was introduced by ____",
+      "explanation1": "The foundations of modern probability theory were laid by 17th-century French mathematicians Blaise Pascal and Pierre de Fermat, who corresponded on problems of chance.",
+      "explanation2": "Option A, C, and D are historically inaccurate. While British, German, and American mathematicians made significant contributions later (such as Kolmogorov in Russia or Fisher in the UK), the foundational introduction of the theory as a rigorous mathematical discipline is credited to the French.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "British mathematicians",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "French mathematicians",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "German mathematicians",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "American mathematicians",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "permutations_combinations_and_probability",
+        "mathematical_history"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_002",
+      "questionText": "A function whose domain is the set of natural numbers is called the ____",
+      "explanation1": "A sequence is a function whose domain is the set of natural numbers, often represented as $a_1, a_2, a_3, \\dots$ where $a_n = f(n)$.",
+      "explanation2": "Option B is incorrect as a series is the sum of the terms of a sequence, not the function itself. Option C and D are general types of functions in set theory that do not specifically require the domain to be natural numbers as their defining characteristic.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sequence",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Identity function",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Onto function",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "sequences_and_series",
+        "function_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_003",
+      "questionText": "Events $A$, $B$ and $C$ are equally likely when ____",
+      "explanation1": "Events $A$, $B$, and $C$ are considered equally likely if their probabilities of occurrence are equal, i.e., $P(A) = P(B) = P(C)$.",
+      "explanation2": "Option B, C, and D are incorrect because they describe additive relationships between probabilities (like those found in mutually exclusive events), rather than the equality of the likelihood of each individual event.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$P(A)=P(B)=P(C)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$P(A)+P(B)+P(C)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$P(B)+P(A)=P(C)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$P(A)=P(B)+P(C)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "probability",
+        "permutations_combinations_and_probability"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_004",
+      "questionText": "If $n$ is any positive integer, then $(n+1)! / (n-1)!$ is",
+      "explanation1": "We can expand the factorial terms: $(n+1)! = (n+1) \\cdot n \\cdot (n-1)!$. Therefore, $\\frac{(n+1)!}{(n-1)!} = \\frac{(n+1) \\cdot n \\cdot (n-1)!}{(n-1)!} = (n+1) \\cdot n = n(n+1)$.",
+      "explanation2": "Option A is incorrect because it lacks the middle term $n$. Option C is incorrect as $(n-2)$ is not part of the cancellation process for $(n-1)!$. Option D is just a rearrangement of terms that does not simplify the expression to a polynomial form.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(n+1)(n-1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n(n+1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$n(n-2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(n+1)! / (n+1)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "factorial_notation",
+        "permutations_combinations_and_probability"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_005",
+      "questionText": "The relation between combinations $C(n,r)$ and permutations $P(n,r)$ is",
+      "explanation1": "The number of combinations $C(n,r)$ (selecting $r$ items from $n$ without regard to order) is related to the number of permutations $P(n,r)$ (selecting $r$ items from $n$ with regard to order) by the formula $C(n,r) = \\frac{P(n,r)}{r!}$, where $r!$ accounts for the different orderings of the $r$ selected items.",
+      "explanation2": "Option A is incorrect as it omits the $(n-p)!$ or $r!$ term required in the denominator for combinations. Option B is a scrambled version of the permutation formula. Option D is incorrect because a valid relationship between the two fundamental concepts of combinatorics exists.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$C(n,r) = n! / P(n,r)!$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$C(n,r) = P(n,r)! / (n-P(n,r))!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$C(n,r) = P(n,r) / r!$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "permutations",
+        "permutations_combinations_and_probability"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_006",
+      "questionText": "$0! = ____$",
+      "explanation1": "By definition, $0! = 1$. This convention is adopted to ensure the consistency of mathematical formulas, such as the binomial theorem and permutation/combination formulas.",
+      "explanation2": "Option A is incorrect because if $0!$ were $0$, many fundamental formulas in combinatorics, such as those for combinations and permutations, would involve division by zero and become undefined. Options C and D are incorrect as factorials are defined only for non-negative integers, and $1$ is the unique value that satisfies the recursive property $n! = n \\times (n-1)!$ when $n=1$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "factorial_notation",
+        "zero_factorial",
+        "mathematics_fundamentals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_007",
+      "questionText": "$4! + 5! = ?$",
+      "explanation1": "First, calculate each factorial: $4! = 4 \\times 3 \\times 2 \\times 1 = 24$. And $5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$. Then, add the results: $24 + 120 = 144$.",
+      "explanation2": "Options B, C, and D are incorrect as they result from arithmetic errors or a misunderstanding of factorial notation. For example, simply adding the bases $(4+5)! = 9!$ would yield $362,880$, which is significantly larger than the correct sum. Factorial operations do not follow the distributive property over addition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$144$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$26$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$25$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$23$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "arithmetic_operations",
+        "factorial_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_008",
+      "questionText": "$nPr = ____$",
+      "explanation1": "The number of permutations of $r$ items chosen from a set of $n$ distinct items, denoted as $nPr$, is given by the formula $nPr = \\frac{n!}{(n-r)!}$.",
+      "explanation2": "Option B is incorrect because $\\frac{n!}{r!}$ does not account for the specific number of items left out. Option C is the reciprocal of the correct formula, which would only be valid if the total arrangements were less than $1$. Option D represents $nPn$, which is only a specific case where $r=n$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n! / (n-r)!$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$n! / r!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(n-r)! / n!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n!$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "factorial_notation",
+        "permutation_formula",
+        "arrangements"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_009",
+      "questionText": "$(n-r)! nPr = ____$",
+      "explanation1": "We know the formula for permutations is $nPr = \\frac{n!}{(n-r)!}$. Multiplying both sides by $(n-r)!$ gives $(n-r)! \\cdot nPr = (n-r)! \\cdot \\frac{n!}{(n-r)!} = n!$.",
+      "explanation2": "Option B is incorrect because $r!$ is not a product of these terms. Option C is incorrect as it represents the formula for $\\frac{1}{r!} \\times nPr$, which is equivalent to $nCr$. Option D is incorrect because a definite algebraic simplification exists.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n!$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$r!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n!/r!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_simplification",
+        "permutation_identities",
+        "factorial_manipulation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_010",
+      "questionText": "How many signals can be given with three different flags when any number of them may be used?",
+      "explanation1": "Let the three different flags be $F_1, F_2, F_3$. We can form signals using:\n1. One flag: The number of ways to choose and arrange 1 flag from 3 is $P(3,1) = \\frac{3!}{(3-1)!} = \\frac{3!}{2!} = 3$.\n2. Two flags: The number of ways to choose and arrange 2 flags from 3 is $P(3,2) = \\frac{3!}{(3-2)!} = \\frac{3!}{1!} = 3 \\times 2 = 6$.\n3. Three flags: The number of ways to choose and arrange 3 flags from 3 is $P(3,3) = \\frac{3!}{(3-3)!} = \\frac{3!}{0!} = 3 \\times 2 \\times 1 = 6$.\nThe total number of signals is the sum of signals formed in each case: $3 + 6 + 6 = 15$.",
+      "explanation2": "Option A is incorrect because it likely considers only combinations ($3C1+3C2+3C3 = 7$), ignoring the fact that the order of flags creates different signals. Option C and D are incorrect as they do not correspond to any standard counting method for this scenario.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "15",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "20",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "counting_principles",
+        "signal_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_011",
+      "questionText": "$(n+2)(n+1)(n)$ in factorial form is",
+      "explanation1": "The product of consecutive integers can be expressed in factorial form. $(n+2)(n+1)n$ can be rewritten as $\\frac{(n+2)(n+1)n(n-1)!}{(n-1)!}$. This simplifies to $\\frac{(n+2)!}{(n-1)!}$.",
+      "explanation2": "Option B is incorrect because $(n+2)!$ would include all terms down to $1$. Option C is incorrect as $\\frac{(n+2)!}{n!}$ would only equal $(n+2)(n+1)$. Option D is incorrect because the highest term in the numerator is $(n+2)$, not $(n+1)$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(n+2)! / (n-1)!$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$(n+2)!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(n+2)! / n!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(n+1)! / (n-1)!$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "factorial_notation",
+        "algebraic_representation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_012",
+      "questionText": "$nPr = ?$",
+      "explanation1": "The number of permutations of $n$ distinct objects taken $r$ at a time, denoted as $nPr$, is the product of $r$ consecutive integers starting from $n$ and decreasing by 1. This is $n(n-1)(n-2)...(n-r+1)$. It can also be expressed by the formula $\\frac{n!}{(n-r)!}$. Both are valid representations.",
+      "explanation2": "Option B is incorrect as $\\frac{n!}{r!}$ is not the definition of $nPr$. Option C is the factorial form, but the question specifically asks for the product form in option A. Option D is only correct when $r=n$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n(n-1)(n-2)...(n-r+1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$n!/r!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n!/(n-r)!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n!$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arrangements",
+        "permutation_definition",
+        "factorial_expansion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_013",
+      "questionText": "$nCn = ?$",
+      "explanation1": "The number of combinations of $n$ distinct objects taken $n$ at a time, denoted as $nCn$, is 1. This is because there is only one way to choose all $n$ objects. Using the formula $nCr = \\frac{n!}{r!(n-r)!}$, for $nCn$ we get $\\frac{n!}{n!(n-n)!} = \\frac{n!}{n!0!} = \\frac{n!}{n! \\times 1} = 1$.",
+      "explanation2": "Options A and B are arbitrary numbers with no relevance to the identity. Option D is incorrect because $0$ would imply there are no ways to select the objects, which is logically false.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "18",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "12",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "selection_principles",
+        "factorial_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_014",
+      "questionText": "$nCr = ?$",
+      "explanation1": "The number of combinations of $n$ distinct objects taken $r$ at a time, denoted as $nCr$, is given by the formula $\\frac{n!}{r!(n-r)!}$.",
+      "explanation2": "Option B is the formula for permutations ($nPr$), where order matters. Option C is the reciprocal of a factorial ratio and does not represent selection. Option D represents the total permutations of $n$ items, not a selection of $r$ items.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n! / (r!(n-r)!)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$n! / (n-r)!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(n-r)! / n!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n!$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "selection_principles",
+        "combination_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_015",
+      "questionText": "$nC0 = ?$",
+      "explanation1": "The number of combinations of $n$ distinct objects taken 0 at a time, denoted as $nC0$, is 1. This is because there is only one way to choose no objects (the empty set). Using the formula $nCr = \\frac{n!}{r!(n-r)!}$, for $nC0$ we get $\\frac{n!}{0!(n-0)!} = \\frac{n!}{1 \\times n!} = 1$.",
+      "explanation2": "Option A is incorrect as choosing zero items is a valid action occurring in one way, not zero ways. Option C is incorrect as $n$ represents $nC1$, the number of ways to choose one object. Option D is incorrect since $1$ is a well-defined mathematical result.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$n$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "factorial_notation",
+        "selection_principles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_016",
+      "questionText": "$nCr = ____$",
+      "explanation1": "This is a fundamental property of combinations, known as the symmetry property: choosing $r$ objects from $n$ is equivalent to choosing to leave out $n-r$ objects from $n$. Mathematically, $nCr = \\frac{n!}{r!(n-r)!}$ and $nC(n-r) = \\frac{n!}{(n-r)!(n-(n-r))!} = \\frac{n!}{(n-r)!r!}$. Therefore, $nCr = nC(n-r)$.",
+      "explanation2": "Option B is incorrect because $nCr$ and $nCr-1$ are only equal in very specific cases and do not represent a general identity. Option C is the formula for $\\frac{nPr}{1}$, but lacks the $(n-r)!$ term required for combinations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$nC(n-r)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$nCr-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n! / r!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "selection_principles",
+        "combination_identities",
+        "symmetry_property"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_017",
+      "questionText": "$n$ different objects can be arranged taken all at a time in ____",
+      "explanation1": "The number of ways to arrange $n$ distinct objects (i.e., permutations of all $n$ objects) is given by $n$ factorial, denoted as $n!$. This is because there are $n$ choices for the first position, $n-1$ choices for the second, and so on, down to 1 choice for the last position.",
+      "explanation2": "Option A refers to circular permutations where one position is fixed. Option B and D are incorrect because they use an incorrect number of total objects $(n+1)$ or $(2n)$ for the factorial calculation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(n-1)!$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(n+1)!$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n!$ ways",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$(2n)!$ ways",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arrangements",
+        "linear_permutations",
+        "factorial_application"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_018",
+      "questionText": "Factorial of $0$ is ____",
+      "explanation1": "By definition, the factorial of 0, denoted as $0!$, is equal to 1. This convention is fundamental in combinatorics and probability, ensuring consistency in various mathematical formulas.",
+      "explanation2": "Option A is incorrect because a value of $0$ would lead to mathematical inconsistencies in division and product series. Option C is incorrect as there is no derivation that results in $2$. Option D is incorrect because $1$ is the standard value.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "factorial_notation",
+        "zero_factorial",
+        "mathematical_conventions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_019",
+      "questionText": "The probability that a 3-digit number chosen at random divisible by $5$ is ____",
+      "explanation1": "There are $999 - 100 + 1 = 900$ three-digit numbers (from 100 to 999). A number is divisible by 5 if its last digit is 0 or 5. The first 3-digit number divisible by 5 is 100, and the last is 995. The number of such values is $(\\frac{995-100}{5}) + 1 = \\frac{895}{5} + 1 = 179 + 1 = 180$. The probability is the number of favorable outcomes divided by the total number of outcomes: $\\frac{180}{900} = \\frac{1}{5}$.",
+      "explanation2": "Options A, C, and D are incorrect. A probability of $1/10$ would imply only $90$ such numbers, and $1/3$ would imply $300$ such numbers. Since every fifth number in any sequence is divisible by $5$, the probability of $1/5$ is expected.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/5$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1/7$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/10$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "divisibility_rules",
+        "number_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_020",
+      "questionText": "If probability of bulb being defective is $0.2$, estimate how many defective bulbs there would be in $500$ bulbs?",
+      "explanation1": "To estimate the number of defective bulbs, multiply the total number of bulbs by the probability of a bulb being defective. Estimated number of defective bulbs = $500 \\times 0.2 = 500 \\times \\frac{1}{5} = 100$.",
+      "explanation2": "Option A is incorrect as it represents only half the expected value. Option C is incorrect as it corresponds to a probability of $0.3$. Option D is incorrect as it does not follow from the given product of $500$ and $0.2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "50",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "100",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "150",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "60",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "expected_value",
+        "probability_applications",
+        "statistics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_022",
+      "questionText": "The probability of getting 5, when one dice is rolled is ____",
+      "explanation1": "A standard six-sided die has faces numbered 1, 2, 3, 4, 5, 6. The total number of possible outcomes when rolling one die is 6. The number of favorable outcomes (getting a 5) is 1. The probability is calculated as the number of favorable outcomes divided by the total number of outcomes. So, the probability of getting a 5 is $1/6$.",
+      "explanation2": "Options A, B, and C are incorrect because they suggest a sample space smaller than six or multiple favorable outcomes. For example, $1/2$ would be the probability of an even number, not a specific single digit.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/5$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/6$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "dice_problems",
+        "sample_space",
+        "probability_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_023",
+      "questionText": "In how many ways can 5 boys be seated at a round table?",
+      "explanation1": "For circular permutations of $n$ distinct items, where the arrangements are considered the same if one can be rotated to match another, the number of ways is $(n-1)!$. In this case, $n=5$ boys. So, the number of ways to seat them at a round table is $(5-1)! = 4! = 4 \\times 3 \\times 2 \\times 1 = 24$.",
+      "explanation2": "Option A is incorrect because $120$ ($5!$) represents linear arrangements. Option C is incorrect as $6!$ would be for circular arrangements of 7 people. Option D is incorrect as it represents $6!$ in integer form.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$120$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$24$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$6!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$720$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_permutations",
+        "arrangements",
+        "round_table_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_024",
+      "questionText": "Factorial of $1/2$ is",
+      "explanation1": "The factorial function, $n!$, is strictly defined for non-negative integers. For non-integer values, it is extended by the Gamma function, where $\\Gamma(n+1) = n!$. Thus, $(1/2)!$ is interpreted as $\\Gamma(1/2 + 1) = \\Gamma(3/2)$. We know that $\\Gamma(z+1) = z\\Gamma(z)$ and $\\Gamma(1/2) = \\sqrt{\\pi}$. Therefore, $\\Gamma(3/2) = (1/2)\\Gamma(1/2) = (1/2)\\sqrt{\\pi}$. This value, $\\frac{\\sqrt{\\pi}}{2}$, is not given in options A, B, or C. Hence, 'None' is the correct choice.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi^{1/2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "undefined",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "factorial_notation",
+        "gamma_function",
+        "mathematical_constraints"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_025",
+      "questionText": "The letters of the word LAHORE taken all at a time can be written in ____",
+      "explanation1": "The word LAHORE has 6 distinct letters (L, A, H, O, R, E). The number of ways to arrange $n$ distinct items taken all at a time is given by $n!$. In this case, $n=6$. So, the number of ways to arrange the letters of LAHORE is $6! = 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 = 720$.",
+      "explanation2": "Option B is the number of letters, not the arrangements. Option C represents $5!$, which would be correct for a 5-letter word. Option D represents $4!$, which is relevant for a 4-letter word.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$720$ ways",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$6$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$120$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$24$ ways",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "word_problems",
+        "arrangements",
+        "linear_permutations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_026",
+      "questionText": "$19! / (18! + 19!) = ?$",
+      "explanation1": "To simplify the expression $\\frac{19!}{18! + 19!}$, we can factor out the common term $18!$ from the denominator. \n$18! + 19! = 18! + (19 \\times 18!) = 18!(1 + 19) = 18! \\times 20$. \nNow, substitute this back into the expression: \n$\\frac{19!}{18! \\times 20}$ \nWe also know that $19! = 19 \\times 18!$. So, substitute this into the numerator: \n$\\frac{19 \\times 18!}{18! \\times 20}$ \nThe $18!$ terms cancel out, leaving: \n$\\frac{19}{20}$.",
+      "explanation2": "Option A is incorrect as it assumes a denominator of $19! + 19!$ or similar. Option B is incorrect as the numerator and denominator are not equal. Option C is incorrect because the expression is a ratio of well-defined positive integers.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/20$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Undefined",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$19/20$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "algebraic_manipulation",
+        "arithmetic_operations",
+        "factorial_simplification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_027",
+      "questionText": "The letters of the word JUNE taken all at a time can be written in ____",
+      "explanation1": "The word JUNE has 4 distinct letters (J, U, N, E). The number of ways to arrange $n$ distinct items taken all at a time is given by $n!$. In this case, $n=4$. So, the number of ways to arrange the letters of JUNE is $4! = 4 \\times 3 \\times 2 \\times 1 = 24$.",
+      "explanation2": "Option B is incorrect because $6$ corresponds to $3!$. Option C is incorrect as $12$ is half of $4!$. Option D is $6!$, which is the number of ways to arrange a 6-letter word.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$24$ ways",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$6$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$12$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$720$ ways",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "word_problems",
+        "arrangements",
+        "linear_permutations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_028",
+      "questionText": "In how many ways can 4 keys be arranged in a circular key ring?",
+      "explanation1": "For circular arrangements where items can be flipped over (like a key ring or necklace, where clockwise and anticlockwise arrangements are considered identical), the number of distinct arrangements of $n$ items is $\\frac{(n-1)!}{2}$. In this case, $n=4$ keys. So, the number of ways is $\\frac{(4-1)!}{2} = \\frac{3!}{2} = \\frac{3 \\times 2 \\times 1}{2} = \\frac{6}{2} = 3$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3!$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3$ ways",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$6$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_permutations",
+        "arrangements",
+        "key_ring_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_029",
+      "questionText": "The letters of the word CHORD taken all at a time can be written in ____",
+      "explanation1": "The word CHORD has 5 distinct letters (C, H, O, R, D). The number of ways to arrange $n$ distinct items taken all at a time is given by $n!$. In this case, $n=5$. So, the number of ways to arrange the letters of CHORD is $5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$.",
+      "explanation2": "Option A is only the number of letters. Option B is $3!$. Option D is $720$ ($6!$), which would apply to a 6-letter word. Only $5!$ accurately counts the arrangements of 'CHORD'.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$5!$ ways",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$720$ ways",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "word_problems",
+        "arrangements",
+        "linear_permutations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_030",
+      "questionText": "Two dice are thrown simultaneously. Find the probability that the sum of the dots of the dice is a prime number.",
+      "explanation1": "When two dice are thrown, the total number of possible outcomes is $6 \\times 6 = 36$. We need to find the outcomes where the sum of the dots is a prime number. The possible sums range from $1+1=2$ to $6+6=12$. The prime numbers within this range are 2, 3, 5, 7, 11.\n\nLet's list the pairs for each prime sum:\n*   Sum = 2: (1,1) - 1 way\n*   Sum = 3: (1,2), (2,1) - 2 ways\n*   Sum = 5: (1,4), (2,3), (3,2), (4,1) - 4 ways\n*   Sum = 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) - 6 ways\n*   Sum = 11: (5,6), (6,5) - 2 ways\n\nTotal number of favorable outcomes = $1 + 2 + 4 + 6 + 2 = 15$. \nThe probability is the number of favorable outcomes divided by the total number of outcomes: $\\frac{15}{36}$. \nSimplifying the fraction: $\\frac{15}{36} = \\frac{5 \\times 3}{12 \\times 3} = \\frac{5}{12}$.",
+      "explanation2": "Options A, B, and D are incorrect probabilities. For instance, $7/36$ only counts the sum of $7$ plus one more outcome. $5/12$ is the unique reduced fraction representing all possible prime sums.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4/9$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5/9$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$5/12$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$7/36$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dice_problems",
+        "probability_theory",
+        "prime_numbers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_031",
+      "questionText": "$P(n,r) / r! = ...$",
+      "explanation1": "The permutation formula is $P(n,r) = n! / (n-r)!$. The combination formula is $C(n,r) = n! / (r!(n-r)!)$. \nTherefore, $P(n,r) / r! = (n! / (n-r)!) / r! = n! / (r!(n-r)!) = C(n,r)$.",
+      "explanation2": "Option B is a part of the $nPr$ formula but not the whole result. Option C and D are factorial terms that do not equal the ratio of $nPr$ to $r!$ in general.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$C(n,r)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$(n-r)!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$r!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n!$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "selection_principles",
+        "factorial_identities",
+        "permutation_combination_relationship"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_032",
+      "questionText": "$(n!)^2 / (n! + (n+1)!)$ is equal to ...",
+      "explanation1": "Simplify the expression: \n$ (n!)^2 / (n! + (n+1)!) $ \nWe know that $(n+1)! = (n+1)n!$. \nSubstitute this into the denominator: \n$ n! + (n+1)! = n! + (n+1)n! = n!(1 + (n+1)) = n!(n+2) $ \nNow substitute this back into the original expression: \n$ (n!)^2 / (n!(n+2)) = n! / (n+2) $",
+      "explanation2": "Option A and B are incorrect as they lack the factorial in the numerator. Option D is incorrect as it represents an inverted and modified form of the expression.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1 / (n+2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1 / (n+1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n! / (n+2)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$(n+1) / n!$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_expressions",
+        "factorial_simplification",
+        "mathematics_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_033",
+      "questionText": "There are three dice thrown simultaneously. Find the probability to get the greatest sum of dots.",
+      "explanation1": "The greatest sum possible when three dice are thrown is $6+6+6=18$. There is only one way to obtain this sum: by rolling $(6,6,6)$. \nThe total number of possible outcomes when three dice are thrown is $6 \times 6 \times 6 = 6^3 = 216$. \nTherefore, the probability of getting the greatest sum is the number of favorable outcomes divided by the total number of outcomes: $1/216$.",
+      "explanation2": "Option B is incorrect as it assumes a sample space of $18$. Option C is a decimal variant that is not mathematically conventional. Option D is incorrect since the probability is well-defined.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/216$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1/18$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/21.6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dice_problems",
+        "probability_theory",
+        "sample_space_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_034",
+      "questionText": "The number of permutations of $n$ objects of which $n_1$ are alike of one kind and $n_2$ are alike of the second kind and so on is ...",
+      "explanation1": "This is the formula for permutations with repetitions. If there are $n$ objects in total, and among them, $n_1$ are identical, $n_2$ are identical of another kind, $n_3$ are identical of a third kind, and so on, then the number of distinct permutations is given by $n! / (n_1! n_2! n_3! ...)$.",
+      "explanation2": "Option A only accounts for two types of identical objects. Option B is not a standard permutation formula. Option D is incorrect because the formula in C is the standard general definition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n! / (n_1! n_2!)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n! / (n! n_1!)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n! / (n_1! n_2! n_3!...)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arrangements",
+        "permutations_of_like_objects",
+        "multinomial_coefficients"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_035",
+      "questionText": "What is the probability to get a black Jack from a well-shuffled pack of playing cards?",
+      "explanation1": "A standard deck of playing cards contains 52 cards. There are four Jack cards: Jack of Hearts, Jack of Diamonds, Jack of Spades, and Jack of Clubs. \nTwo of these Jacks are black (Jack of Spades and Jack of Clubs). \nTherefore, the number of favorable outcomes is 2. The total number of outcomes is 52. \nThe probability is $2/52 = 1/26$.",
+      "explanation2": "Option A is the probability of getting any Jack ($4/52$). Option B is a non-standard notation. Option C is the probability of getting a specific single card, like the Jack of Spades.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/13$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2/4$ ways",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/52$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/26$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "probability_theory",
+        "sample_space_analysis",
+        "card_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_036",
+      "questionText": "5 persons can be seated at a round table in how many ways?",
+      "explanation1": "For $n$ distinct persons to be seated at a round table, the number of distinct arrangements is given by the formula $(n-1)!$. \nFor 5 persons, this is $(5-1)! = 4!$. \n$4! = 4 \times 3 \times 2 \times 1 = 24$ ways.",
+      "explanation2": "Option A represents linear arrangements ($5!$). Option B is the reciprocal of the correct answer and does not represent a count. Option D is incorrect as a valid count exists.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$120$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/24$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$24$ ways",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_permutations",
+        "arrangements",
+        "round_table_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_037",
+      "questionText": "If the probability of rain today is $1/3$, what is the probability of no rain today?",
+      "explanation1": "Let $P(E)$ be the probability of an event $E$ occurring. The probability of the event not occurring, denoted $P(E')$, is $1 - P(E)$. \nGiven $P(\\text{rain}) = 1/3$. \nThen $P(\\text{no rain}) = 1 - P(\\text{rain}) = 1 - 1/3 = 2/3$.",
+      "explanation2": "Option A is the probability of the event itself. Option B is arbitrary. Option C is the probability of a certain event, but 'not rain' is not certain given 'rain' has a non-zero probability.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2/3$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "complementary_events",
+        "probability_basics",
+        "event_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_038",
+      "questionText": "$C(n,0)$ has the value equal to ...",
+      "explanation1": "The combination formula is $C(n,k) = n! / (k!(n-k)!)$. \nFor $C(n,0)$, we substitute $k=0$: \n$ C(n,0) = n! / (0!(n-0)!) = n! / (0!n!) $ \nSince $0! = 1$, the expression becomes: \n$ C(n,0) = n! / (1 \times n!) = 1 $",
+      "explanation2": "Option A is an arbitrary value. Option C is incorrect as the empty selection is a single valid outcome, not zero. Option D is incorrect because $1$ is the specific mathematical identity for $nC0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "factorial_notation",
+        "selection_principles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_039",
+      "questionText": "If $P(E_1) = 0.18$, $P(E_2) = 0.4$, and $P(E_1 \\cup E_2) = 0.36$. Find $P(E_1 \\cap E_2)$.",
+      "explanation1": "We use the general addition rule for probabilities: \n$ P(E_1 \\cup E_2) = P(E_1) + P(E_2) - P(E_1 \\cap E_2) $ \nSubstitute the given values into the formula: \n$ 0.36 = 0.18 + 0.4 - P(E_1 \\cap E_2) $ \n$ 0.36 = 0.58 - P(E_1 \\cap E_2) $ \nNow, solve for $P(E_1 \\cap E_2)$: \n$ P(E_1 \\cap E_2) = 0.58 - 0.36 = 0.22 $ \nNote: The problem statement indicates that $E_1$ and $E_2$ are independent. If they were truly independent, then $P(E_1 \\cap E_2) = P(E_1) \\times P(E_2) = 0.18 \\times 0.4 = 0.072$. In this case, $P(E_1 \\cup E_2)$ would be $0.18 + 0.4 - 0.072 = 0.58 - 0.072 = 0.508$. Since the given $P(E_1 \\cup E_2)$ is $0.36$, the events are not independent with the given numbers. We prioritize the values given for $P(E_1)$, $P(E_2)$, and $P(E_1 \\cup E_2)$ to find $P(E_1 \\cap E_2)$ using the general formula.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$22/36$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$11/18$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0.22$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "addition_law_of_probability",
+        "independent_events",
+        "set_theory_applications"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_040",
+      "questionText": "The number of words that can be formed out of the letters of the word MATHEMATICS is ...",
+      "explanation1": "The word MATHEMATICS has 11 letters in total. To find the number of distinct words that can be formed, we need to account for repeated letters. \n- The letter 'M' appears 2 times. \n- The letter 'A' appears 2 times. \n- The letter 'T' appears 2 times. \n- The letters H, E, I, C, S each appear 1 time. \nUsing the formula for permutations with repetitions, $n! / (n_1! n_2! ... n_k!)$, where $n$ is the total number of letters and $n_i$ is the frequency of each repeated letter: \nNumber of words = $11! / (2! \\times 2! \\times 2!)$.",
+      "explanation2": "Option B only accounts for one repeated letter. Option C accounts for a letter repeated three times. Option D ignores all repetitions, which would only be correct if all letters were distinct.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$11! / (2!2!2!)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$11! / (2!)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$11! / (3!)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$11!$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "word_problems",
+        "permutations_of_like_objects",
+        "multinomial_coefficients"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_041",
+      "questionText": "The number of words that can be formed out of the word PHYSICS is",
+      "explanation1": "The word PHYSICS has 7 letters. The letter 'S' is repeated twice. The number of distinct permutations of $n$ objects where there are $n_1$ identical objects of type 1, $n_2$ identical objects of type 2, and so on, is given by $n! / (n_1! n_2! ...)$. In this case, $n=7$ and $n_S=2$. So, the number of words is $7! / 2!$.",
+      "explanation2": "Option B assumes all letters are distinct. Option C would be for a letter repeated three times. Option D is incorrect as the formula in A is the exact solution.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$7! / 2!$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$7!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$7! / 3!$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "word_problems",
+        "arrangements",
+        "permutations_of_like_objects"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_042",
+      "questionText": "If $nP2 = 30$ then $n = $?",
+      "explanation1": "The permutation $nP2$ is defined as $n(n-1)$. So we have the equation $n(n-1) = 30$. This expands to $n^2 - n - 30 = 0$. Factoring the quadratic equation gives $(n-6)(n+5) = 0$. Since $n$ must be a positive integer (number of items), $n=6$.",
+      "explanation2": "Option A would give $12 \\times 11 = 132$. Option B would give $5 \\times 4 = 20$. Option D would give $10 \\times 9 = 90$. None of these satisfy the given equation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "12",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "10",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "counting_principles",
+        "permutation_equations",
+        "algebraic_solving"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_043",
+      "questionText": "The number of words that can be formed out of the letters of the word MURREE is",
+      "explanation1": "The word MURREE has 6 letters. The letter 'R' is repeated twice, and the letter 'E' is repeated twice. Using the formula for permutations with repetitions, the number of words is $6! / (2! \\times 2!) = 720 / (2 \\times 2) = 720 / 4 = 180$.",
+      "explanation2": "Option A is $180/2.5$. Option C assumes only one repetition ($6!/2!$). Option D assumes no repetitions ($6!$). None of these correctly handle the two pairs of identical letters.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "72",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "180",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "360",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "720",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "word_problems",
+        "arrangements",
+        "permutations_of_like_objects"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_044",
+      "questionText": "The number of ways that can be formed out of the letters of the word BANANA is",
+      "explanation1": "The word BANANA has 6 letters. The letter 'A' is repeated 3 times, and the letter 'N' is repeated 2 times. Using the formula for permutations with repetitions, the number of ways is $6! / (3! \\times 2!)$.",
+      "explanation2": "Option A ignores the 'N' repetitions and counts only 5 letters. Option B also uses 5 as total. Option D misses the fact that there are three 'A's, using $2!$ instead of $3!$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5! / 2!$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5! / (2!2!)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$6! / (3!2!)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$6! / (2!2!)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "word_problems",
+        "arrangements",
+        "permutations_of_like_objects"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_045",
+      "questionText": "A number is selected at random from the three digit numbers, the probability that the number is divisible by 4 is:",
+      "explanation1": "The three-digit numbers range from 100 to 999. The total number of three-digit numbers is $999 - 100 + 1 = 900$. To find the count of numbers divisible by 4, we find the first (100) and last (996) three-digit numbers divisible by 4. The count is given by $(996 - 100)/4 + 1 = 896/4 + 1 = 224 + 1 = 225$. The probability is the number of favorable outcomes divided by the total number of outcomes: $225 / 900 = 1/4$.",
+      "explanation2": "Option A would imply $450$ numbers. Option C would imply $180$ numbers. Option D would imply $90$ numbers. Since every fourth integer is divisible by $4$, the probability of $1/4$ is mathematically consistent.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/4$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1/5$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/10$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "divisibility_rules",
+        "probability_theory",
+        "arithmetic_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_052",
+      "questionText": "Three unbiased coins are tossed. Then the probabilities of getting two heads is",
+      "explanation1": "When three unbiased coins are tossed, the total number of possible outcomes is $2^3 = 8$. The sample space $S$ is given by $S = \\{HHH, HHT, HTH, THH, HTT, THT, TTH, TTT\\}$. We are interested in the event of getting exactly two heads. Let $E$ be this event. The outcomes in $E$ are $\\{HHT, HTH, THH\\}$. The number of favorable outcomes is $n(E) = 3$. The total number of outcomes is $n(S) = 8$. Therefore, the probability of getting two heads is $P(E) = n(E) / n(S) = 3/8$.",
+      "explanation2": "Option A ($1/4$) is the probability of exactly two heads if only two coins were tossed. Option C ($1/2$) is the probability of getting at least one head in some cases but not specific to two heads in three tosses.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3/8",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coin_toss_experiments",
+        "probability_theory",
+        "binomial_distribution_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_053",
+      "questionText": "An unbiased die is thrown. Then the probability of getting a prime is",
+      "explanation1": "When an unbiased die is thrown, the total possible outcomes are $1, 2, 3, 4, 5, 6$. So, the total number of outcomes is $n(S) = 6$. The prime numbers among these outcomes are $2, 3, 5$. Note that $1$ is not a prime number. Let $E$ be the event of getting a prime number. The favorable outcomes are $E = \\{2, 3, 5\\}$. The number of favorable outcomes is $n(E) = 3$. The probability of getting a prime number is $P(E) = n(E) / n(S) = 3/6 = 1/2$.",
+      "explanation2": "Option A would be correct if there were only two primes. Option B would be correct if there were four primes. $1/2$ is the correct ratio of primes to total numbers on a die.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2/3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dice_problems",
+        "probability_theory",
+        "prime_numbers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_054",
+      "questionText": "A coin is tossed. If head comes up, a die is thrown but if tail comes up, the coin is tossed again. The probability of obtaining a head and an even number is",
+      "explanation1": "We analyze the two possible initial outcomes of the coin toss:\n1.  **Coin shows Head (H):** The probability of this event is $P(H) = 1/2$. If a head comes up, a die is thrown. The outcomes of throwing a die are $\\{1, 2, 3, 4, 5, 6\\}$. The even numbers are $\\{2, 4, 6\\}$. The probability of getting an even number from a die roll is $3/6 = 1/2$. The probability of obtaining a head AND an even number is $P(\\text{H and Even}) = P(H) \\times P(\\text{Even} | H) = (1/2) \\times (1/2) = 1/4$.\n2.  **Coin shows Tail (T):** The probability of this event is $P(T) = 1/2$. If a tail comes up, the coin is tossed again. This sequence of events (T, then another coin toss) cannot lead to \"obtaining a head and an even number\" because a die is not thrown in this branch.\nTherefore, the total probability of obtaining a head and an even number is $1/4$.",
+      "explanation2": "Option B and C are incorrect as they do not properly account for the sequential nature of the events. Option D is incorrect because $1/4$ is a derived valid probability.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/4",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3/8",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "compound_probability",
+        "tree_diagrams",
+        "event_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_055",
+      "questionText": "A card is drawn from a pack of cards numbered 1 to 52. the probability that the number on the card is a perfect square is",
+      "explanation1": "A pack of cards is numbered from $1$ to $52$. So, the total number of possible outcomes is $n(S) = 52$. We need to find the numbers that are perfect squares within this range. The perfect squares are:\n$1^2 = 1$\n$2^2 = 4$\n$3^2 = 9$\n$4^2 = 16$\n$5^2 = 25$\n$6^2 = 36$\n$7^2 = 49$\nThe next perfect square, $8^2 = 64$, is greater than $52$. So, the set of perfect squares is $E = \\{1, 4, 9, 16, 25, 36, 49\\}$. The number of favorable outcomes is $n(E) = 7$. The probability that the number on the card is a perfect square is $P(E) = n(E) / n(S) = 7/52$.",
+      "explanation2": "Option A and B are incorrect as they assume different counts of perfect squares. For example, $1/13$ corresponds to $4/52$. $7/52$ accurately reflects the 7 square numbers in the range.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/13",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2/13",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7/52",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "perfect_squares",
+        "probability_theory",
+        "card_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_056",
+      "questionText": "A bag contains 3 white, 4 black and 2 red balls. If 2 balls are drawn at random, then the probability that both the balls are white is",
+      "explanation1": "The total number of balls in the bag is $3$ (white) $+ 4$ (black) $+ 2$ (red) $= 9$ balls. We are drawing $2$ balls at random.\nThe total number of ways to choose $2$ balls from $9$ is given by the combination formula $C(n, k) = n! / (k!(n-k)!)$:\n$n(S) = C(9, 2) = 9! / (2!(9-2)!) = 9! / (2!7!) = (9 \\times 8) / (2 \\times 1) = 36$.\nWe want both drawn balls to be white. There are $3$ white balls. The number of ways to choose $2$ white balls from $3$ white balls is:\n$n(E) = C(3, 2) = 3! / (2!(3-2)!) = 3! / (2!1!) = (3 \\times 2) / (2 \\times 1) = 3$.\nThe probability that both balls drawn are white is $P(E) = n(E) / n(S) = 3/36 = 1/12$.",
+      "explanation2": "Option B is incorrect because a probability of $1/18$ would imply only 2 favorable outcomes in a sample space of 36, which does not match the combination of white balls. Option C is incorrect as $1/36$ would mean only 1 favorable outcome, which would be the case if there were only 2 white balls and we were drawing both. The calculation clearly yields $1/12$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/12",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1/18",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/36",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "combinations",
+        "ball_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_057",
+      "questionText": "From a group of 5 men and 3 women, a committee of 4 persons is to be selected randomly. The probability that there is a majority of men is",
+      "explanation1": "Total number of people in the group is $5$ men and $3$ women, so $5 + 3 = 8$ people. A committee of $4$ persons is to be selected.\nThe total number of ways to select $4$ persons from $8$ is given by $C(8, 4)$:\n$n(S) = C(8, 4) = 8! / (4!(8-4)!) = (8 \\times 7 \\times 6 \\times 5) / (4 \\times 3 \\times 2 \\times 1) = 70$.\nWe want the probability that there is a majority of men in the committee. For a committee of $4$ persons, a majority of men means the number of men must be greater than the number of women. Let $M$ be the number of men and $W$ be the number of women in the committee. We require $M > W$ and $M + W = 4$.\nThe possible compositions for a majority of men are:\n1.  **$4$ men and $0$ women:** Number of ways to choose $4$ men from $5$ is $C(5, 4) = 5$. Number of ways to choose $0$ women from $3$ is $C(3, 0) = 1$. So, $5 \\times 1 = 5$ ways.\n2.  **$3$ men and $1$ woman:** Number of ways to choose $3$ men from $5$ is $C(5, 3) = (5 \\times 4 \\times 3) / (3 \\times 2 \\times 1) = 10$. Number of ways to choose $1$ woman from $3$ is $C(3, 1) = 3$. So, $10 \\times 3 = 30$ ways.\nThe case of $2$ men and $2$ women does not result in a majority of men ($M=W$).\nThe total number of favorable ways for a majority of men is $n(E) = 5 + 30 = 35$.\nThe probability that there is a majority of men is $P(E) = n(E) / n(S) = 35/70 = 1/2$.",
+      "explanation2": "Option A is incorrect because $2/3$ overestimates the likelihood of a male majority given the group composition. Option C is incorrect as $1/4$ suggests a much lower frequency of male-dominated committees. Option D is incorrect because $1/6$ is the probability for specific smaller subsets and fails to account for the multiple ways a male majority can be formed from the 5 available men.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2/3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1/4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/6",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "combinations",
+        "committee_selection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_058",
+      "questionText": "Six boys and 3 girls are to be seated at random, in a row, for a photograph. The probability that no two girls will sit together is",
+      "explanation1": "Total number of people to be seated is $6$ boys and $3$ girls, making a total of $9$ people.\nThe total number of ways to arrange $9$ people in a row is $9!$.\n$n(S) = 9! = 362,880$.\nWe want to find the number of arrangements where no two girls sit together. This can be achieved by first seating the boys and then placing the girls in the spaces created between the boys or at the ends.\n1.  **Arrange the boys:** The $6$ boys can be arranged in $6!$ ways.\n    If we represent boys as 'B', the arrangement looks like:\n    \\_ B \\_ B \\_ B \\_ B \\_ B \\_ B \\_\n    There are $7$ possible positions (marked by '\\_') where the girls can be seated so that no two girls are together.\n2.  **Arrange the girls:** We need to choose $3$ of these $7$ positions for the $3$ girls, and then arrange the $3$ girls in those chosen positions. This is a permutation problem.\n    The number of ways to choose $3$ positions from $7$ and arrange $3$ girls in them is $P(7, 3) = 7! / (7-3)! = 7! / 4! = 7 \\times 6 \\times 5 = 210$.\nThe total number of favorable arrangements (where no two girls sit together) is $n(E) = (\\text{ways to arrange boys}) \\times (\\text{ways to arrange girls})$:\n$n(E) = 6! \\times P(7, 3) = 720 \\times 210 = 151,200$.\nThe probability that no two girls will sit together is $P(E) = n(E) / n(S)$:\n$P(E) = (6! \\times P(7, 3)) / 9! = (6! \\times 7!/4!) / 9!$\nWe can simplify this as:\n$P(E) = (6! \\times (7 \\times 6 \\times 5)) / (9 \\times 8 \\times 7 \\times 6!) = (7 \\times 6 \\times 5) / (9 \\times 8 \\times 7)$\n$P(E) = (6 \\times 5) / (9 \\times 8) = 30 / 72 = 5/12$.",
+      "explanation2": "Option A is incorrect because $1/2$ assumes a symmetric distribution that doesn't account for the constraints of non-adjacency. Option B is incorrect as $1/6$ underestimates the favorable seating arrangements. Option D is incorrect because $7/12$ would imply the complement probability, failing to correctly evaluate the specific permutation constraints of the gap method.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/6",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5/12",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "7/12",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "permutations",
+        "gap_method"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_059",
+      "questionText": "Four cards are drawn at random from a pack of 52 playing cards. The probability of getting all the four cards of the same suit is",
+      "explanation1": "The total number of ways to draw $4$ cards from a standard deck of $52$ playing cards is given by the combination formula $C(n, k)$:\n$n(S) = C(52, 4) = 52! / (4! (52-4)!) = (52 \\times 51 \\times 50 \\times 49) / (4 \\times 3 \\times 2 \\times 1) = 270,725$.\nWe want the probability of getting all four cards of the same suit. There are $4$ suits (Spades, Hearts, Diamonds, Clubs), and each suit has $13$ cards.\nTo get $4$ cards of the same suit, we first need to choose one of the $4$ suits. This can be done in $C(4, 1)$ ways.\n$C(4, 1) = 4$.\nThen, from the chosen suit (which has $13$ cards), we need to select $4$ cards. This can be done in $C(13, 4)$ ways.\n$C(13, 4) = 13! / (4! (13-4)!) = (13 \\times 12 \\times 11 \\times 10) / (4 \\times 3 \\times 2 \\times 1) = 13 \\times 11 \\times 5 = 715$.\nThe total number of favorable outcomes (getting all four cards of the same suit) is $n(E) = C(4, 1) \\times C(13, 4) = 4 \\times 715 = 2860$.\nThe probability is $P(E) = n(E) / n(S) = 2860 / 270725$.\nTo simplify the fraction:\nBoth numbers are divisible by $5$: $2860/5 = 572$, $270725/5 = 54145$.\nNow we have $572 / 54145$. Both are divisible by $13$:\n$572 / 13 = 44$.\n$54145 / 13 = 4165$.\nSo, the probability is $44 / 4165$.",
+      "explanation2": "Option B is incorrect because it represents half the actual probability, likely missing two of the four possible suits. Option C is incorrect as it only considers one suit out of the four. Calculations show that the numerator must account for all four suits (Hearts, Diamonds, Clubs, Spades), leading to 44/4165 after simplification.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "44 / 4165",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "22 / 4165",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "11 / 4165",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "combinations",
+        "playing_cards"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_060",
+      "questionText": "5 unbiased coins are tossed simultaneously. The probability of getting at least one head is",
+      "explanation1": "When $5$ unbiased coins are tossed simultaneously, the total number of possible outcomes is $2^5 = 32$.\nWe want to find the probability of getting at least one head. It's often easier to calculate the probability of the complementary event, which is \"getting no heads\" (i.e., all tails).\nThe event \"no heads\" means all $5$ coins show tails ($TTTTT$). There is only $1$ such outcome.\nThe probability of getting no heads (all tails) is $P(\\text{no heads}) = 1 / 32$.\nThe probability of getting at least one head is $1 - P(\\text{no heads})$.\n$P(\\text{at least one head}) = 1 - 1/32 = (32 - 1) / 32 = 31/32$.",
+      "explanation2": "Option A is incorrect because $1/32$ is the probability of the complement event (getting no heads at all). Option C is incorrect as $1/16$ would be the probability of getting exactly 4 heads or exactly 1 head in some contexts, but not the cumulative 'at least one' condition. The correct approach uses the complement rule $1 - P(\\text{None})$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/32",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "31/32",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1/16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "complementary_events",
+        "coin_toss"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_061",
+      "questionText": "Two unbiased dice are thrown. The probability that the total score is > 9 is",
+      "explanation1": "When two unbiased dice are thrown, the total number of possible outcomes is $6 \\times 6 = 36$. The favorable outcomes where the total score is greater than 9 are:\n*   Sum = 10: $(4,6), (5,5), (6,4)$ (3 outcomes)\n*   Sum = 11: $(5,6), (6,5)$ (2 outcomes)\n*   Sum = 12: $(6,6)$ (1 outcome)\n\nTotal number of favorable outcomes = $3 + 2 + 1 = 6$. The probability is the ratio of favorable outcomes to the total possible outcomes: $P(\\text{total score} > 9) = 6 / 36 = 1 / 6$.",
+      "explanation2": "Option A is incorrect as $1/18$ only accounts for 2 outcomes, missing the majority of pairs that sum to 10 or 11. Option B is incorrect because $7/18$ implies 14 favorable outcomes, which overcounts the possibilities for high sums. Option C is incorrect as $13/18$ represents the probability of a sum being less than or equal to a certain threshold, not greater than 9.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/18",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "7/18",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "13/18",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/6",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "probability",
+        "dice_problems",
+        "sample_space"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_062",
+      "questionText": "Two cards are drawn at random from a well shuffled pack of cards. The probability that at least one of them is a face card is",
+      "explanation1": "Total number of cards in a deck = 52. Number of face cards (King, Queen, Jack) = $3 \\times 4 = 12$. Number of non-face cards = $52 - 12 = 40$.\n\nTotal ways to draw 2 cards from 52 = $^{52}C_2 = (52 \\times 51) / (2 \\times 1) = 26 \\times 51 = 1326$.\n\nThe probability of drawing at least one face card can be calculated as 1 minus the probability of drawing no face cards.\n\nNumber of ways to draw 2 non-face cards from 40 = $^{40}C_2 = (40 \\times 39) / (2 \\times 1) = 20 \\times 39 = 780$.\n\nProbability of drawing no face cards = $780 / 1326 = 130 / 221 = 10 / 17$.\n\nProbability of drawing at least one face card = $1 - P(\\text{no face cards}) = 1 - 10 / 17 = (17 - 10) / 17 = 7 / 17$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "9/221",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "8/17",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7/17",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "9/17",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "playing_cards",
+        "face_cards"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_063",
+      "questionText": "Three dice are thrown together. The probability of getting a total of at least 6 is",
+      "explanation1": "When three dice are thrown, the total number of possible outcomes is $6 \\times 6 \\times 6 = 216$.\n\nWe want the probability of getting a total of at least 6 ($P(\\text{sum} \\ge 6)$). It's easier to calculate the complement, which is the probability of getting a total less than 6 ($P(\\text{sum} < 6)$), and then subtract from 1.\n\nFavorable outcomes for sum < 6:\n*   Sum = 3: $(1,1,1)$ (1 outcome)\n*   Sum = 4: $(1,1,2), (1,2,1), (2,1,1)$ (3 outcomes)\n*   Sum = 5: $(1,1,3), (1,3,1), (3,1,1), (1,2,2), (2,1,2), (2,2,1)$ (6 outcomes)\n\nTotal number of outcomes where the sum is less than 6 = $1 + 3 + 6 = 10$.\n\nProbability of sum < 6 = $10 / 216 = 5 / 108$.\n\nProbability of sum $\\ge 6 = 1 - P(\\text{sum} < 6) = 1 - 5 / 108 = (108 - 5) / 108 = 103 / 108$.",
+      "explanation2": "Option B is incorrect because $10/216$ is the probability of the complement event (sum < 6). Option C is incorrect as $93/108$ does not match the simplified ratio of favorable outcomes. The correct calculation requires subtracting all outcomes that result in a sum of 3, 4, or 5 from the total sample space.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "103 / 108",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10 / 216",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "93 / 108",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "dice_problems",
+        "complementary_events"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_064",
+      "questionText": "There are 25 tickets bearing numbers from 1 to 25. One ticket is drawn at random. The probability that the number on it is a multiple of 5 or 6 is",
+      "explanation1": "Total number of tickets = 25.\n\nLet A be the event that the number is a multiple of 5. The multiples of 5 between 1 and 25 are {5, 10, 15, 20, 25}. So, $|A|=5$.\n\nLet B be the event that the number is a multiple of 6. The multiples of 6 between 1 and 25 are {6, 12, 18, 24}. So, $|B|=4$.\n\nLet $A \\cap B$ be the event that the number is a multiple of both 5 and 6 (i.e., a multiple of 30). There are no multiples of 30 between 1 and 25. So, $|A \\cap B|=0$.\n\nThe number of favorable outcomes (multiples of 5 or 6) is given by the formula for the union of two sets: $|A \\cup B| = |A| + |B| - |A \\cap B|$.\n$|A \\cup B| = 5 + 4 - 0 = 9$.\n\nThe probability is the ratio of favorable outcomes to the total number of tickets: $P(A \\cup B) = 9 / 25$.",
+      "explanation2": "Option A is incorrect because $7/25$ misses two of the valid multiples. Option C is incorrect as $11/25$ would imply the existence of more multiples or an overlap that doesn't exist in the range 1-25. The sets of multiples are disjoint in this specific range, so we simply sum their individual counts.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "7/25",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "9/25",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "11/25",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "probability",
+        "addition_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_065",
+      "questionText": "In a class of 100 students, 60 drink tea, 50 drink coffee and 30 drink both. A student from this class is selected at random. The probability that the student takes at least one of 2 drinks is",
+      "explanation1": "Total number of students = 100.\nLet $T$ be the set of students who drink tea, and $C$ be the set of students who drink coffee.\nWe are given:\n*   $|T| = 60$ (students who drink tea)\n*   $|C| = 50$ (students who drink coffee)\n*   $|T \\cap C| = 30$ (students who drink both tea and coffee)\n\nThe number of students who drink at least one of the two drinks is given by the Principle of Inclusion-Exclusion:\n$|T \\cup C| = |T| + |C| - |T \\cap C|$\n$|T \\cup C| = 60 + 50 - 30 = 110 - 30 = 80$.\n\nThe probability that a randomly selected student takes at least one of the two drinks is:\n$P(\\text{at least one drink}) = |T \\cup C| / \\text{Total students} = 80 / 100 = 8 / 10 = 4 / 5$.",
+      "explanation2": "Option A is incorrect because $2/5$ (0.4) is too low and likely represents only one specific subset. Option B is incorrect as $3/5$ (0.6) only accounts for the tea drinkers and ignores the unique coffee drinkers. The sum must subtract the overlap of 30 students to avoid double counting, resulting in 80% or 4/5.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2/5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3/5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4/5",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "probability",
+        "inclusion_exclusion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_066",
+      "questionText": "The value of n, when $^nP_2 = 20$ is",
+      "explanation1": "The formula for permutations is $^nP_r = n! / (n-r)!$. For $r=2$, we have $^nP_2 = n! / (n-2)!$.\n$n! / (n-2)! = n \\times (n-1)$.\n\nGiven $^nP_2 = 20$, we have the equation: $n(n-1) = 20$.\nExpand the equation: $n^2 - n = 20$\nRearrange into a quadratic equation: $n^2 - n - 20 = 0$.\n\nFactor the quadratic equation: $(n-5)(n+4) = 0$.\n\nPossible values for $n$ are $n=5$ or $n=-4$. Since $n$ must be a non-negative integer for permutations (and specifically $n \\ge r$, so $n \\ge 2$), the valid value for $n$ is 5.",
+      "explanation2": "Option A is incorrect because $3P2 = 3 \\times 2 = 6$. Option B is incorrect as $4P2 = 4 \\times 3 = 12$. Option C is incorrect because $6P2 = 6 \\times 5 = 30$. Only $n=5$ satisfies the equation $n(n-1) = 20$ required by the problem definition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "5",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "permutations",
+        "counting_principles",
+        "algebra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_067",
+      "questionText": "Riaz, Saba, Maria, Shehzad are to give speeches in a class. The teacher can arrange the order of their presentation in",
+      "explanation1": "There are 4 distinct individuals (Riaz, Saba, Maria, Shehzad). The number of ways to arrange them in an order is given by the factorial of the number of individuals.\nNumber of ways = $4! = 4 \\times 3 \\times 2 \\times 1 = 24$.",
+      "explanation2": "Option A is incorrect as it only counts the number of individuals, not their possible sequences. Option B is incorrect because 12 is only $4 \\times 3$, failing to account for the remaining positions. Option C is incorrect as $4^4 = 256$ would apply to situations with repetition allowed, which is impossible for distinct human speakers.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 ways",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "12 ways",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "256 ways",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "24 ways",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "permutations",
+        "counting_principles",
+        "factorial"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_068",
+      "questionText": "If $^nP_r = ^nP_{r-1}$ then r is equal to",
+      "explanation1": "The formula for permutations is $^nP_r = n! / (n-r)!$.\nGiven $^nP_r = ^nP_{r-1}$, we can write:\n$n! / (n-r)! = n! / (n-(r-1))!$\n$n! / (n-r)! = n! / (n-r+1)!$\n\nAssuming $n! \\ne 0$ (which is true for $n \\ge r \\ge 1$, the conditions for permutation to be defined), we can divide both sides by $n!$:\n$1 / (n-r)! = 1 / (n-r+1)!$\nThis implies $(n-r+1)! = (n-r)!$.\n\nThis equality holds true if and only if the arguments of the factorials are such that one is 0 and the other is 1 (since $0! = 1! = 1$).\nSo, we must have $n-r = 0$ and $n-r+1 = 1$, both of which simplify to $n=r$.\n\nIf $n=r$, the equation $^nP_r = ^nP_{r-1}$ becomes $^rP_r = ^rP_{r-1}$.\n$^rP_r = r! / (r-r)! = r! / 0! = r! / 1 = r!$.\n$^rP_{r-1} = r! / (r-(r-1))! = r! / 1! = r!$.\nSo, $r! = r!$, which is true for any integer $r \\ge 1$.\n\nThe question asks for a specific value of $r$. The condition $n=r$ means $r$ depends on $n$. However, among the given options, if we consider the smallest possible valid value for $r$ for which the permutations are defined (i.e., $r \\ge 1$), and the identity holds, it would be $r=1$. In this case, $n$ must also be $1$, so $^1P_1 = ^1P_0$, which is $1=1$.",
+      "explanation2": "Options A, B, and C are incorrect because they provide specific values that do not satisfy the general identity unless $n$ matches them. The identity $nPr = nPr-1$ holds generally when the denominator factorials are equal or when $r=n$ (since $0! = 1! = 1$). If $r=1$ is the intended answer, it assumes the simplest non-trivial case $n=1$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "permutations",
+        "algebra",
+        "factorial_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_069",
+      "questionText": "All letters of the word 'AGAIN' are permuted in all possible ways and the words so formed (with or without meaning) are written as in dictionary, then the 50th word is",
+      "explanation1": "The word is 'AGAIN'. The letters in alphabetical order are A, A, G, I, N.\nTotal distinct permutations of the letters = $5! / 2! = 120 / 2 = 60$. (Since 'A' appears twice)\n\nLet's list the words in dictionary order:\n\n1.  **Words starting with A:** Fix one 'A' at the beginning. The remaining letters are A, G, I, N. These can be arranged in $4! = 24$ ways. (Words 1-24)\n\n2.  **Words starting with G:** Fix 'G' at the beginning. The remaining letters are A, A, I, N. These can be arranged in $4! / 2! = 24 / 2 = 12$ ways. (Words 25-36)\n\n3.  **Words starting with I:** Fix 'I' at the beginning. The remaining letters are A, A, G, N. These can be arranged in $4! / 2! = 24 / 2 = 12$ ways. (Words 37-48)\n\nWe need the 50th word. So far, we have counted $24 + 12 + 12 = 48$ words. The 49th and 50th words must start with 'N'.\n\n4.  **Words starting with N:** Fix 'N' at the beginning. The remaining letters are A, A, G, I. We arrange these alphabetically:\n    *   The 49th word (first starting with N) will be N + (alphabetical arrangement of AAGI): N A A G I.\n    *   The 50th word (second starting with N) will be N + (next alphabetical arrangement of AAGI): N A A I G.",
+      "explanation2": "Option A is incorrect as NAAGI is the 49th word in dictionary order. Option C is incorrect because words starting with I occupy the range 37-48. Option D is incorrect as INAGA would appear much earlier in the I-section. Dictionary order requires exhausting all prefixes alphabetically.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "NAAGI",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "NAAIG",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "IAANG",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "INAGA",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "lexicographical_order",
+        "dictionary_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_7_070",
+      "questionText": "The number of significant numbers which can be formed by using any number of the digits 0, 1, 2, 3, 4 but using each not more than once in each number is",
+      "explanation1": "The digits available are {0, 1, 2, 3, 4}. A 'significant number' means it cannot start with 0.\nWe can form 1-digit, 2-digit, 3-digit, 4-digit, or 5-digit numbers.\n\n*   **1-digit numbers:** The non-zero digits are {1, 2, 3, 4}. There are 4 such numbers.\n\n*   **2-digit numbers:**\n    *   First digit (tens place) cannot be 0: 4 choices (1, 2, 3, 4).\n    *   Second digit (units place) can be any of the remaining 4 digits (including 0). So, 4 choices.\n    *   Number of 2-digit numbers = $4 \\times 4 = 16$.\n\n*   **3-digit numbers:**\n    *   First digit: 4 choices.\n    *   Second digit: 4 choices.\n    *   Third digit: 3 choices.\n    *   Number of 3-digit numbers = $4 \\times 4 \\times 3 = 48$.\n\n*   **4-digit numbers:**\n    *   First digit: 4 choices.\n    *   Second digit: 4 choices.\n    *   Third digit: 3 choices.\n    *   Fourth digit: 2 choices.\n    *   Number of 4-digit numbers = $4 \\times 4 \\times 3 \\times 2 = 96$.\n\n*   **5-digit numbers:**\n    *   First digit: 4 choices (cannot be 0).\n    *   The remaining 4 digits can be arranged in $4!$ ways.\n    *   Number of 5-digit numbers = $4 \\times 4! = 4 \\times 24 = 96$.\n\nTotal number of significant numbers = $4 + 16 + 48 + 96 + 96 = 260$.",
+      "explanation2": "Option B is incorrect because it likely overcounts by allowing leading zeros or repeating digits. Option C is incorrect as 410 exceeds the possible permutations of a 5-digit set without repetition. Option D is incorrect because 96 only represents the count for a single category (like 4-digit or 5-digit numbers) rather than the total sum.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "260",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "356",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "410",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "96",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "permutations",
+        "digit_problems",
+        "counting"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 70
+  }
+}

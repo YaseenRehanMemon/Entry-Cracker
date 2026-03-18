@@ -1,0 +1,2357 @@
+{
+  "name": "Fluid Dynamics",
+  "slug": "phy-ch05",
+  "sortOrder": 5,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_001",
+      "questionText": "The equation of continuity of fluid is based on the:",
+      "explanation1": "The equation of continuity ($A_1v_1 = A_2v_2$ for incompressible fluids) is derived from the principle of conservation of mass. It states that the mass flow rate must remain constant throughout a pipe, meaning the product of cross-sectional area and velocity remains constant.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Law of conservation of energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Law of conservation of mass",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Law of conservation of momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrostatic_pressure",
+        "fluid_dynamics",
+        "fluid_statics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_002",
+      "questionText": "Bernoulli's equation is based on the:",
+      "explanation1": "Bernoulli's equation ($P + \\frac{1}{2}\\rho v^2 + \\rho gh = \\text{constant}$) is derived from the principle of conservation of energy for flowing fluids. It states that the sum of pressure energy, kinetic energy per unit volume, and potential energy per unit volume remains constant along a streamline.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Law of conservation of energy",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Law of conservation of mass",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Law of conservation of momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure",
+        "fluid_dynamics",
+        "hydraulic_press"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_003",
+      "questionText": "Raindrops falling from the sky reach the ground with:",
+      "explanation1": "As raindrops fall, air resistance (drag force) increases with velocity until it balances the gravitational force. At this point, the net force becomes zero and the drop falls with constant terminal velocity. This is why raindrops don't continue accelerating throughout their fall.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Constant terminal velocity",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Constant acceleration (g)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Variable acceleration",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Variable speed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinematics",
+        "conservation_of_energy",
+        "fluid_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_004",
+      "questionText": "If 'v' is the velocity of flow of liquid through a tube of area of cross-section A, then according to equation of continuity:",
+      "explanation1": "The equation of continuity for incompressible fluids states that $vA = \\text{constant}$, where $v$ is the flow velocity and $A$ is the cross-sectional area. This means that when the area decreases, velocity increases proportionally, and vice versa, to maintain constant volumetric flow rate.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$vA = \\text{constant}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$A/v = \\text{constant}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$A+v = \\text{constant}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "precision",
+        "significant_figures",
+        "fluid_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_005",
+      "questionText": "Which of the following substances has high resistance to flow?",
+      "explanation1": "Resistance to flow is called viscosity. Honey has a very high viscosity (approximately 10 Pa·s at room temperature) due to strong intermolecular forces and complex molecular structure. This makes it flow much more slowly compared to water, motor oil, or ethanol.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Honey",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Water",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Motor oil",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ethanol",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "fluid_dynamics",
+        "error_propagation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_006",
+      "questionText": "Substance which flows easily are:",
+      "explanation1": "Fluids with low viscosity experience minimal internal friction and thus flow easily. Water, kerosene oil, and petrol are examples of 'thin' liquids that move rapidly through pipes or over surfaces. The molecular structures of these substances allow layers to slide past each other with little resistance, making them highly mobile compared to substances like glycerin or tar.",
+      "explanation2": "Options A, B, and C are correct examples of low-viscosity fluids. Water (A), kerosene (B), and petrol (C) all have relatively low coefficients of viscosity at room temperature. Because each of these flows with ease, option D is the correct selection as it encompasses all the valid examples provided.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Water",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Kerosene oil",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Petrol",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "fluid_flow",
+        "properties_of_fluids"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_007",
+      "questionText": "A flowing liquid possesses:",
+      "explanation1": "A flowing liquid possesses three distinct types of energy. Kinetic Energy (K.E) is present due to its velocity ($v$). Potential Energy (P.E) is present due to its elevation ($h$) above a reference level. Pressure Energy is present due to the work done by the pressure ($P$) of the fluid. Bernoulli's equation formally sums these energies as $P + \\frac{1}{2}\\rho v^2 + \\rho gh$.",
+      "explanation2": "Options A, B, and C represent only partial components of the total energy of a flowing fluid. While a moving fluid certainly has K.E (A), it also possesses P.E (B) if there is a height difference, and Pressure Energy (C) which facilitates the flow. Since all three forms are present in a typical flow scenario, option D is correct.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "K.E",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "P.E",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Pressure Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "bernoulli_equation",
+        "fluid_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_008",
+      "questionText": "Even the small viscosity of the air causes a retarding force on car as it high speed is:",
+      "explanation1": "Viscosity in air is relatively small, but its effects become significant as the speed of an object increases. For a car moving at high speed, the air resistance or drag force becomes quite large. This is because the drag force is proportional to the square of the velocity ($F_d \\propto v^2$) at high speeds, requiring the engine to work significantly harder to overcome this retarding force.",
+      "explanation2": "Option A is incorrect because a small force would not significantly affect a car's performance or fuel efficiency. Option C is incorrect because while the force is large, 'very large' usually describes extreme aerodynamic conditions like those faced by aircraft. Option D is incorrect because the force is definitely measurable and significant at high speeds.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Small",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Large",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Very large",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "air_resistance",
+        "drag_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_009",
+      "questionText": "The Drag force increases as the speed of the object:",
+      "explanation1": "The drag force ($F_d$) exerted by a fluid on an object is directly dependent on the speed of that object. According to Stoke's Law for spherical bodies, $F_d = 6\\pi\\eta rv$, showing a linear relationship at low speeds. At higher speeds, the dependence becomes quadratic ($v^2$). In both regimes, an increase in velocity leads to a corresponding increase in the drag force.",
+      "explanation2": "Option A is incorrect because a decrease in speed results in a reduction of the drag force. Option C is incorrect as a rapid decrease in speed would cause the drag force to drop quickly, not increase. Option D is incorrect because there is a well-defined physical relationship between speed and drag force.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Increases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Decreases rapidly",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "stokes_law",
+        "drag_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_010",
+      "questionText": "Fire fighters have a jet attached to the head of their water pipes in order to:",
+      "explanation1": "Applying the equation of continuity, $A_1 v_1 = A_2 v_2$, it is observed that the velocity of fluid flow is inversely proportional to the cross-sectional area ($v \\propto \\frac{1}{A}$). Firefighters use a narrow jet or nozzle to significantly reduce the area ($A$) through which water exits. This reduction in area results in a dramatic increase in the velocity of the water, allowing it to reach higher altitudes or distances.",
+      "explanation2": "Option A is incorrect because the mass flow rate ($\\rho Av$) remains constant for a steady flow; the nozzle does not increase mass. Option B is incorrect as the volume flow rate ($Av$) is also constant. Option D is incorrect because while nozzles might help aim better, their primary physical purpose in this context is to gain speed, not just prevent waste.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the mass of water flowing per second",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Increase the volume of water flowing per second",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Increase the velocity of water flowing out",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Avoid wastage of water",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "equation_of_continuity",
+        "practical_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_011",
+      "questionText": "At high speed the force is no longer:",
+      "explanation1": "At low speeds, the drag force experienced by an object in a fluid is 'simply proportional' to its velocity ($F \\propto v$), as described by Stoke's Law. However, as the velocity increases, the flow becomes turbulent, and the drag force begins to depend on the square of the velocity ($F \\propto v^2$). Thus, at high speeds, the simple linear proportionality no longer holds.",
+      "explanation2": "Option A is incorrect because there is still a mathematical relationship (proportion), but it is no longer a simple linear one. Option C is incorrect because there is always a relationship between speed and force; it doesn't become 'no proportion'. Option D is incorrect as the term 'simply proportional' correctly identifies the transition from linear to non-linear dependence.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proportional",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Simply proportional",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "No proportion",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "stokes_law",
+        "drag_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_012",
+      "questionText": "Viscosity of acetone at $30^\\circ$C in Nsm$^{-2}$:",
+      "explanation1": "The coefficient of viscosity for acetone at $30^\\circ$C is approximately $0.295 \\times 10^{-3}$ Nsm$^{-2}$. Acetone has relatively low viscosity compared to water, which explains why it evaporates quickly and flows very easily. This value is recorded in standard Physics reference tables.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.199 \\times 10^{-3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.224 \\times 10^{-3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0.295 \\times 10^{-3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$0.301 \\times 10^{-3}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "fluid_dynamics",
+        "properties_of_matter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_013",
+      "questionText": "Viscosity of water at $30^\\circ$C in Nsm$^{-2}$:",
+      "explanation1": "The viscosity of water decreases with increasing temperature. At $20^\\circ$C, water's viscosity is $1.002 \\times 10^{-3}$ Nsm$^{-2}$, and at $30^\\circ$C it drops to approximately $0.801 \\times 10^{-3}$ Nsm$^{-2}$. This is the standard accepted value in physics reference tables.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.510 \\times 10^{-3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.801 \\times 10^{-3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0.584 \\times 10^{-3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0.599 \\times 10^{-3}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "water_properties",
+        "fluid_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_014",
+      "questionText": "At terminal velocity, fluid friction is:",
+      "explanation1": "Fluid friction (drag force) is directly proportional to the velocity of the object. Terminal velocity is the maximum velocity an object reaches while falling through a fluid. Since the velocity is at its maximum possible value at this stage, the corresponding drag force must also be at its maximum, where it exactly balances the downward force of gravity.",
+      "explanation2": "Option B is incorrect because fluid friction increases with speed; it is minimum at zero velocity. Option C is incorrect as fluid friction is not zero; it is precisely equal to the weight of the object, which is why acceleration becomes zero. Option D is incorrect because 'maximum' is the correct physical description of the force at terminal speed.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maximum",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "terminal_velocity",
+        "fluid_friction",
+        "drag_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_015",
+      "questionText": "Viscosity of ethanol at $30^\\circ$C in Nsm$^{-2}$:",
+      "explanation1": "The coefficient of viscosity for ethanol at $30^\\circ$C is approximately $0.506 \\times 10^{-3}$ Nsm$^{-2}$. Ethanol is less viscous than water at the same temperature. At $20^\\circ$C, ethanol's viscosity is around $1.2 \\times 10^{-3}$ Nsm$^{-2}$, decreasing to about $0.506 \\times 10^{-3}$ Nsm$^{-2}$ at $30^\\circ$C.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.354 \\times 10^{-3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.506 \\times 10^{-3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1.012 \\times 10^{-3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1.014 \\times 10^{-3}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "ethanol",
+        "fluid_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_044",
+      "questionText": "The terminal velocity of a small size spherical body of radius R moving in a fluid varies as:",
+      "explanation1": "The terminal velocity ($v_t$) of a spherical body falling through a fluid is given by the formula $v_t = \\frac{2gr^2(\\rho - \\sigma)}{9\\eta}$. From this expression, it is evident that $v_t$ is directly proportional to the square of the radius ($r^2$). Thus, larger spheres fall significantly faster than smaller ones of the same material.",
+      "explanation2": "Option A is incorrect as the dependence is quadratic, not linear. Options C and D are incorrect because they suggest an inverse relationship, which would mean smaller objects fall faster, contradicting both physical law and observation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "R",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R²",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1/R",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/R²",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "stokes_law",
+        "terminal_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_016",
+      "questionText": "Viscosity of glycerin at $30^\\circ$C in Nsm$^{-2}$:",
+      "explanation1": "Glycerin is highly viscous due to strong intermolecular hydrogen bonding. At $30^\\circ$C, its viscosity is approximately 0.629 Nsm$^{-2}$ (or 629 $\\times 10^{-3}$ Nsm$^{-2}$), which is about 600 times more viscous than water at the same temperature. This high viscosity makes glycerin flow very slowly.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.42 \\times 10^{-3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.629$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$6.29 \\times 10^{-3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$6.49 \\times 10^{-3}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "fluid_dynamics",
+        "glycerin"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_017",
+      "questionText": "As the droplet accelerates the net force acting on it is:",
+      "explanation1": "As a droplet accelerates, its speed ($v$) increases. The upward drag force, given by $F_d = 6\\pi\\eta rv$, increases with this speed. The net force acting on the droplet is $F_{net} = W - F_d$. Since the weight ($W$) is constant and the drag force ($F_d$) is increasing, the net force must decrease until it eventually reaches zero at terminal velocity.",
+      "explanation2": "Option A is incorrect because the drag force is what increases, not the net force. Option C is only true once terminal velocity is reached, but the question asks about the phase 'as the droplet accelerates'. Option D is incorrect as the decrease in net force is a fundamental aspect of reaching terminal equilibrium.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "newtons_laws",
+        "terminal_velocity",
+        "drag_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_018",
+      "questionText": "With increase of temperature, the viscosity of liquid and gases:",
+      "explanation1": "Viscosity in liquids is primarily due to cohesive forces between molecules. As temperature increases, these cohesive forces weaken, causing the viscosity to decrease. Conversely, in gases, viscosity arises from the diffusion of momentum through molecular collisions. Higher temperatures increase the kinetic energy and collision frequency of gas molecules, thereby increasing the viscosity of gases.",
+      "explanation2": "Option A and B are incorrect because liquids and gases show opposite trends with temperature. Option C is incorrect as it reverses the actual physical behavior. The correct physical law states that liquids become 'thinner' when heated, while gases become 'thicker' due to increased molecular interaction.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases for both",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decreases for both",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Increases for liquids and decreases for gases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Decreases for liquids and increases for gases",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinetic_molecular_theory",
+        "temperature_effects",
+        "viscosity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_019",
+      "questionText": "The flow is said to be streamline or laminar when every particle:",
+      "explanation1": "Streamline flow, also known as laminar flow, is characterized by the steady and smooth motion of fluid particles. In this regime, every particle of the fluid that passes a particular point follows the exact same path as the particles that passed that point previously. This results in organized layers (laminae) that do not cross or mix turbulently.",
+      "explanation2": "Option A describes turbulent flow where particles move in chaotic, varying directions. Option C is the definition of turbulence. Since laminar flow is by definition regular and consistent in pathing, option D is incorrect. The defining feature is the consistency of the particle path.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Moves in different direction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Moves along the same path as followed by particles in one direction",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Irregular",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "laminar_flow",
+        "streamlines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_020",
+      "questionText": "Above a certain velocity the fluid flow, the motion of the fluid becomes:",
+      "explanation1": "The transition from laminar to turbulent flow occurs when the fluid exceeds a certain critical velocity. At this point, the motion becomes unsteady and irregular. Particles no longer follow smooth streamlines but instead form eddies and vortices, leading to a chaotic flow pattern. Both 'unsteady' and 'irregular' are accurate descriptors of this state.",
+      "explanation2": "Option A is incorrect because steady flow is characteristic of laminar motion below the critical velocity. Options B and C are both correct individually, which is why option D (b and c) is the best choice. Turbulence is defined by its lack of steadiness and its irregular fluctuations in velocity and pressure.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Steady",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Unsteady",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Irregular",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "b and c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "critical_velocity",
+        "turbulent_flow"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_021",
+      "questionText": "When the fluid is incompressible, for which the density is:",
+      "explanation1": "By definition, an incompressible fluid is one whose volume does not change when subjected to external pressure. Since density is defined as mass per unit volume ($\\rho = m/V$), and both mass and volume remain constant for such a fluid, the density must remain constant throughout the flow. Most liquids are treated as incompressible in fluid dynamics.",
+      "explanation2": "Option B is incorrect because a change in density defines a compressible fluid (like a gas). Option C is impossible by the definition of 'incompressible'. Option D is incorrect as 'constant' is the defining characteristic required for the standard application of the continuity equation in its simplest form.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Constant",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Change",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "density",
+        "properties_of_fluids",
+        "incompressible_flow"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_022",
+      "questionText": "In equation of continuity, if the fluid is incompressible and the flow is steady, the mass of the fluid is:",
+      "explanation1": "In the context of the equation of continuity, if the fluid is incompressible and the flow is steady, it means that the mass entering a section of the pipe must equal the mass leaving it. This is a direct application of the principle of conservation of mass. Therefore, the mass of the fluid within the system is conserved.",
+      "explanation2": "Option A is vague and scientifically inaccurate; conservation is an exact law, not a 'somewhat' occurrence. Option C is incorrect because it would violate the fundamental laws of physics for a closed flow system. Option D is incorrect as 'conserved' is the precise term required by physical laws.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Some What conserved",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Conserved",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Not conserved",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "conservation_of_mass",
+        "equation_of_continuity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_023",
+      "questionText": "Venturi meter is used to measure:",
+      "explanation1": "A Venturi meter is a practical application of the Venturi effect, which is derived from Bernoulli's principle. It consists of a pipe with a constricted throat. By measuring the pressure difference between the wide part and the throat, one can calculate the speed of the liquid flow using the relation $v = \\sqrt{\\frac{2(P_1 - P_2)}{\\rho}}$.",
+      "explanation2": "Option B is incorrect because pipe height is measured with a simple ruler or gauge, not a Venturi meter. Option C is incorrect because while it uses pressure differences, its *primary purpose* is to determine flow speed. Option D is incorrect as density is typically known or measured using a hydrometer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Speed of liquid flow",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Height of the pipe",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Pressure of the liquid",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Density of the liquid",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_flow",
+        "venturi_meter",
+        "bernoulli_applications"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_024",
+      "questionText": "The maximum velocity of an object falling freely through air is called:",
+      "explanation1": "When an object falls through a fluid like air, it is acted upon by gravity (downward) and drag force (upward). As the speed increases, the drag force also increases. Eventually, the drag force equals the weight of the object, resulting in zero net force and zero acceleration. The constant maximum velocity attained at this stage is called the terminal velocity.",
+      "explanation2": "Option A refers to the speed at $t=0$, which is zero for a free fall. Option B is a general term and doesn't specify the constant velocity state reached in a fluid. Option D refers to speed at a specific moment in time, whereas terminal velocity is a unique, limiting value.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Initial velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Final velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Terminal velocity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Instantaneous velocity",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "free_fall",
+        "terminal_velocity",
+        "fluid_friction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_025",
+      "questionText": "In deriving Bernoulli's equation, it is assumed that the fluid is:",
+      "explanation1": "Bernoulli's equation describes an ideal fluid. The derivation assumes three key conditions: 1) The fluid is non-viscous (no internal friction), 2) The fluid is incompressible (constant density), and 3) The flow is in a steady state (velocity at any point does not change with time). These assumptions allow for the simplification of the work-energy theorem into the standard Bernoulli form.",
+      "explanation2": "Options A, B, and C are all necessary assumptions. If the fluid were viscous (B), energy would be lost as heat. If it were compressible (A), the density term would vary. If it were unsteady (C), the pathlines would change. Since all are required, option D is the correct choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Incompressible",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Non-viscous",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "In a steady state",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "bernoulli_equation",
+        "ideal_fluid"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_026",
+      "questionText": "The pressure will be low where the speed of the fluid is:",
+      "explanation1": "According to Bernoulli's principle, for a horizontal flow, the sum of pressure and kinetic energy per unit volume is constant ($P + \\frac{1}{2}\\rho v^2 = \\text{constant}$). This implies that if the velocity ($v$) of the fluid increases, the pressure ($P$) must decrease to maintain the constant sum. Therefore, pressure is low where the speed is high.",
+      "explanation2": "Option A is incorrect because zero speed often corresponds to maximum static pressure. Option C is incorrect as low speed results in higher pressure according to the Bernoulli relation. Option D is incorrect because a constant speed would imply a constant pressure, not necessarily a low one.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "High",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Low",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Constant",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "bernoulli_principle",
+        "fluid_pressure"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_027",
+      "questionText": "A chimney works best when it is:",
+      "explanation1": "Chimneys utilize the Bernoulli effect to extract smoke. When wind (air currents) blows across the top of the chimney, the speed of the air at the exit is high, which creates a region of low pressure compared to the pressure inside the house. This pressure difference ($P_{inside} > P_{outside}$) effectively 'sucks' the smoke up and out of the chimney.",
+      "explanation2": "Option A and B are helpful for reaching faster winds, but height alone doesn't work without the presence of air currents. Option D is incorrect because a wide chimney without air currents would simply allow smoke to linger. The active physical mechanism is the pressure drop caused by external air motion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tall",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "High",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Exposed to air currents",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Not tall but wide",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_pressure",
+        "practical_physics",
+        "bernoulli_applications"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_028",
+      "questionText": "Force of friction is present in:",
+      "explanation1": "Friction is a universal force that opposes relative motion. In solids, it is known as dry friction. In liquids and gases (fluids), it is referred to as viscosity or fluid friction. Since all three states of matter consist of particles that interact and resist relative displacement, frictional forces are present in solids, liquids, and gases alike.",
+      "explanation2": "Options A, B, and C are correct but limited to single phases. Liquids (A) have viscosity, solids (B) have surface friction, and gases (C) also exhibit viscous resistance (e.g., air drag). Therefore, the comprehensive answer must be all of these (Option D).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Liquid",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Solid",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Gases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "friction",
+        "properties_of_matter"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_029",
+      "questionText": "Torricelli theorem: $v = \\sqrt{2g(h_1-h_2)}$ shows the:",
+      "explanation1": "Torricelli's theorem is a specific application of Bernoulli's equation. It states that the speed of efflux ($v$) of a fluid through an orifice at depth $h$ below the free surface is $v = \\sqrt{2g(h_1-h_2)}$. This equals the speed an object would acquire falling freely through the same vertical distance.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equation of continuity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Bernoulli's theorem",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Torricelli's theorem",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bernoulli_applications",
+        "torricelli_theorem",
+        "speed_of_efflux"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_030",
+      "questionText": "In Torricelli's theorem, the speed of efflux is equal to:",
+      "explanation1": "Torricelli's theorem demonstrates that the speed of efflux ($v$) depends solely on the vertical distance ($h_1-h_2$) between the top surface of the liquid and the orifice. The mathematical form $v = \\sqrt{2g\\Delta h}$ confirms that the fluid particles exit with the same speed as any object falling under the action of gravity from the same height.",
+      "explanation2": "Option A is incomplete as it only mentions the height difference without the gravitational factor. Option B is incomplete as it lacks the height component. Option C correctly combines both factors: the displacement $(h_1-h_2)$ and the acceleration due to gravity ($g$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "h1-h2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Action of gravity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(h1-h2) and falling under gravity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gravity",
+        "fluid_dynamics",
+        "torricelli_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_031",
+      "questionText": "The relation P1 - P2 = 1/2 ρ v2² shows the:",
+      "explanation1": "The relation $P_1 - P_2 = \\frac{1}{2} \\rho v_2^2$ is derived from Bernoulli's equation for a Venturi meter, assuming that the pipe is horizontal ($h_1 = h_2$) and the initial velocity $v_1$ is negligibly small compared to the throat velocity $v_2$. This formula allows for the calculation of the pressure drop that occurs in the constricted region of a Venturi tube.",
+      "explanation2": "Option A is the general equation from which this is derived. Option B (Torricelli) deals with efflux velocity from an opening. Option C is the specific name for the application involving pressure differences in pipes. Since this relation is the standard 'Venturi relation', option C is correct.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bernoulli's equation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Torricelli's theorem",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Venturi relation",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_pressure",
+        "venturi_meter",
+        "bernoulli_applications"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_032",
+      "questionText": "The maximum drag force on a falling sphere is 9.8 N, its weight is:",
+      "explanation1": "At terminal velocity, an object is in dynamic equilibrium. This means the net force acting on it is zero. For a falling sphere, the downward force is its weight ($W$), and the upward force is the drag force ($F_d$). When the sphere reaches its maximum speed, $F_d = W$. If the maximum drag force is $9.8 \\text{ N}$, the weight of the sphere must also be $9.8 \\text{ N}$.",
+      "explanation2": "Option A is incorrect because a $1 \\text{ N}$ weight would be balanced by a $1 \\text{ N}$ drag force at a much lower speed. Option C is incorrect as it represents half the weight. Option D is incorrect because the calculation is straightforward based on the definition of terminal velocity where $F_{drag} = Weight$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "9.8 N",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4.9 N",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be calculated",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium",
+        "terminal_velocity",
+        "fluid_friction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_033",
+      "questionText": "The concentration of red blood cells in blood is:",
+      "explanation1": "The hematocrit (volume percentage of red blood cells in blood) for healthy adults is approximately 40-45%. For men, it is typically 40-50% (average ~45%), and for women, it is 36-48% (average ~42%). The most accurate general value for normal human blood is approximately 45%. Option A is incorrect as it represents anemic conditions. Option B is at the lower end of normal range. Option D is slightly elevated and represents the upper limit for males, not the general average.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "~30%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "~40%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "~45%",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "~50%",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "blood_flow",
+        "biophysics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_034",
+      "questionText": "The blood vessels are inflated even in:",
+      "explanation1": "Blood vessels, particularly the larger arteries, remain inflated even during the relaxed state between heartbeats (diastole). This is due to the diastolic pressure, which maintains a minimum pressure (typically $80 \\text{ torr}$) in the circulatory system. This continuous pressure ensures that the blood continues to flow and the vessels do not collapse between contractions.",
+      "explanation2": "Option B is redundant as 'working state' usually refers to the heartbeat itself (systole). Option C is incorrect because the inflation must be continuous for healthy circulation. Option D is incorrect because the phenomenon is well-explained by diastolic pressure maintenance.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Relaxed states between heart beat",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Working state between heart beat",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Occasionally",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "blood_pressure",
+        "diastole"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_035",
+      "questionText": "The high blood pressure is:",
+      "explanation1": "In a healthy human adult, the high blood pressure recorded during the contraction of the heart (ventricular systole) is known as the systolic pressure. The standard normal value for this pressure is $120 \\text{ torr}$ (or $\\text{mmHg}$). This pressure is sufficient to surge blood through the arterial system and into the capillaries.",
+      "explanation2": "Options A and B represent values lower than the normal systolic range. Option D ($130 \\text{ torr}$) is often considered the threshold for pre-hypertension. The standard 'normal' high blood pressure cited in Physics and Biology textbooks is $120 \\text{ torr}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "100 torr",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "110 torr",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "120 torr",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "130 torr",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "blood_pressure",
+        "biophysics",
+        "systolic_pressure"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_036",
+      "questionText": "The low blood pressure is known as:",
+      "explanation1": "Blood pressure measurements consist of two values. The lower value occurs when the heart is in a state of relaxation between beats, allowing the chambers to fill with blood. This phase and its corresponding pressure are termed 'diastolic'. It represents the baseline pressure maintained in the arteries by their elasticity.",
+      "explanation2": "Option B refers to the high pressure during contraction. Option C is a general description of the condition (hypotension) rather than the technical name for the pressure phase. Option D is incorrect as 'diastolic' is the standard medical and physical term.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diastolic",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Systolic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Low blood pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "blood_pressure",
+        "diastole",
+        "biophysics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_037",
+      "questionText": "The low blood pressure is:",
+      "explanation1": "The normal range for diastolic blood pressure in a healthy resting adult is approximately $75 \\text{ to } 80 \\text{ torr}$. This pressure ensures that blood flow remains continuous even when the heart is not actively pumping. Values significantly above or below this range can indicate underlying cardiovascular issues.",
+      "explanation2": "Option A is slightly lower than the ideal standard. Option C contains a typographical error ($850 \\text{ torr}$ is impossible). Option D is too narrow. Option B represents the standard range found in medical and physics literature for ECAT preparation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "70-80 torr",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "75-80 torr",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "78-850 torr",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "79-80 torr",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "blood_pressure",
+        "diastole",
+        "biophysics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_038",
+      "questionText": "The mass of fluid passing through any cross-section per unit time is called:",
+      "explanation1": "Mass flux, or mass flow rate, is defined as the mass of fluid passing through a given cross-sectional area per unit time. Mathematically, it is expressed as $\\frac{dm}{dt} = \\rho Av$, where $\\rho$ is density, $A$ is area, and $v$ is velocity. This is a fundamental concept used in the derivation of the equation of continuity.",
+      "explanation2": "Option A refers to the number of electric field lines passing through an area. Option B refers to magnetic field lines. Option C is incorrect as both are electromagnetic concepts. Mass flux is the correct fluid mechanical term for mass transport per unit time.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric flux",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnetic flux",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Mass flux",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "equation_of_continuity",
+        "mass_flux"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_039",
+      "questionText": "An instrument called a sphygmomanometer measure:",
+      "explanation1": "A sphygmomanometer is a medical instrument used to measure arterial blood pressure. It consists of an inflatable cuff to restrict blood flow and a mercury or mechanical manometer to measure the pressure. It typically measures both the systolic and diastolic pressures in units of $\\text{torr}$ or $\\text{mmHg}$.",
+      "explanation2": "Option A is incorrect as density is measured by hydrometers. Option C is irrelevant. Option D is incorrect because the instrument is specifically designed and named for the purpose of blood pressure monitoring.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Density of water",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Blood pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Max density",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "blood_pressure",
+        "instrumentation",
+        "sphygmomanometer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_040",
+      "questionText": "The systolic blood pressure comes when:",
+      "explanation1": "Systolic blood pressure is the maximum pressure in arteries during ventricular contraction (systole). During blood pressure measurement with a sphygmomanometer, the cuff is inflated until it cuts off blood flow completely. As the cuff deflates, the first audible sound (Korotkoff sound) occurs when cuff pressure equals systolic pressure and blood begins flowing through the compressed artery. Thus, systolic pressure is measured at the point where blood flow resumes after being cut off. Option A is incorrect as vessel collapse describes excessive cuff pressure. Options C and D are irrelevant to systolic pressure measurement.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vessel collapse",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Cutting off the flow of blood",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "The pressure of oxygen in the air increase",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The density of blood decreases at high altitudes",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "blood_pressure",
+        "systolic_pressure",
+        "sphygmomanometer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_041",
+      "questionText": "At high altitude the blood oozes out of the nose and ear because:",
+      "explanation1": "At high altitudes, the atmospheric pressure decreases significantly. The internal blood pressure of the human body remains relatively constant. This creates a large pressure gradient between the inside of the body and the external environment. If the delicate membranes in the nose or ears cannot withstand this difference, blood is forced out to equalize the pressure.",
+      "explanation2": "Option A is incorrect because blood pressure doesn't necessarily increase; rather, the *external* pressure decreases. Option B is incorrect as oxygen percentage is lower, but this affects respiration, not direct bleeding. Option D is incorrect as blood density does not change significantly enough to cause such effects.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The blood pressure increase at high altitudes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The percentage of oxygen in the air increase",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The atmospheric pressure decreases there",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The density of blood decreases at high altitudes",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atmospheric_pressure",
+        "fluid_pressure",
+        "blood_pressure"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_042",
+      "questionText": "At systolic pressure, at the point the first surges of blood flow through the narrow stricture produces:",
+      "explanation1": "When the cuff pressure in a sphygmomanometer is lowered to the systolic level, blood surges through the narrowed artery at high speed. This sudden high-velocity flow is turbulent rather than laminar, which produces audible vibrations known as Korotkoff sounds. Therefore, the process involves high speed, sound production, and turbulent flow.",
+      "explanation2": "Options A, B, and C are all individual physical characteristics of the blood surge during systolic measurement. Because all three phenomena occur simultaneously as the artery begins to reopen, option D is the correct comprehensive answer.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "high flow speed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "sound",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "initially turbulent",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "blood_pressure",
+        "turbulent_flow",
+        "sphygmomanometer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_043",
+      "questionText": "The velocity of falling raindrops attains limited value because of:",
+      "explanation1": "Raindrops falling through the atmosphere do not accelerate indefinitely. As their velocity increases, the viscous drag force exerted by the air also increases. When this viscous force becomes equal to the weight of the raindrop, the net force becomes zero, and the raindrop reaches a constant terminal velocity. This prevents raindrops from causing damage due to extreme speeds.",
+      "explanation2": "Option A (up-thrust) exists but is negligible compared to the weight and drag for a dense liquid like water in air. Option B refers to horizontal motion which doesn't limit vertical speed. Option C (surface tension) keeps the drop spherical but does not provide a retarding force against gravity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Up-thrust of air",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Air currents of the earth atmosphere",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Surface tension effect",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Viscous force exerted by air",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "terminal_velocity",
+        "drag_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_045",
+      "questionText": "Ball pen functions on the principle of:",
+      "explanation1": "A ballpoint pen functions primarily due to the principle of surface tension and capillarity. The ink is held in the reservoir and flows onto the rotating ball. Surface tension allows the ink to adhere to the ball and be transferred smoothly to the paper. While gravity and viscosity play roles, surface tension is the primary mechanism cited in most Pakistani ECAT textbooks for this specific question.",
+      "explanation2": "Option A (viscosity) is a property of the ink but not the primary functional principle. Option B (Boyle's law) relates to gas pressure and volume, which is irrelevant here. Option C (gravity) helps the ink move down but doesn't explain how it coats the ball and paper interface. Surface tension (D) is the standard curriculum answer.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Viscosity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Boyle's law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Gravitational force",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Surface tension",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "surface_tension",
+        "practical_physics",
+        "capillarity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_046",
+      "questionText": "With the increase of temperature viscosity:",
+      "explanation1": "For liquids, viscosity is largely determined by the strength of intermolecular forces. As the temperature of a liquid increases, the kinetic energy of its molecules also increases, which overcomes the attractive cohesive forces. This allows the layers of the liquid to slide past each other more easily, resulting in a decrease in viscosity.",
+      "explanation2": "Option A is incorrect for liquids, though it would be true for gases. Option C is incorrect as viscosity is highly sensitive to thermal changes. Option D is incorrect as the relationship is not a simple doubling but typically follows an exponential decay trend with temperature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decrease",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Doubles",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature_effects",
+        "viscosity",
+        "fluids"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_047",
+      "questionText": "According to Stoke's law, drag force depends on:",
+      "explanation1": "Stoke's Law states that the drag force $F$ acting on a sphere of radius $r$ moving through a fluid of viscosity $\\eta$ is $F = 6\\pi\\eta rv$. While the force depends on any instantaneous velocity $v$, the question typically appears in the context of terminal velocity ($v_t$) in ECAT exams. When the sphere reaches $v_t$, the drag force is maximized and equal to the weight, which is the primary focus of Stoke's Law applications in the syllabus.",
+      "explanation2": "Option A and B are incorrect as drag force is a dynamic force that changes with velocity, unlike 'initial' or 'final' which are point-in-time values. Option D is technically correct in a general sense, but the standard curriculum answer in Dogar's and similar guides is 'Terminal velocity' (C) because it defines the equilibrium state analyzed using Stoke's Law.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Initial velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Final velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Terminal velocity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Instantaneous velocity",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stokes_law",
+        "terminal_velocity",
+        "drag_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_048",
+      "questionText": "The smooth or steady streamline flow line is know as:",
+      "explanation1": "Laminar flow, also called streamline flow, occurs when a fluid flows in parallel layers with no disruption between them. In this type of flow, every particle of the fluid following a particular path does so smoothly and steadily. This is the opposite of turbulent flow, where motion is chaotic.",
+      "explanation2": "Option B is incorrect as it refers to irregular and chaotic flow. Option C is incorrect because flow cannot be both laminar and turbulent simultaneously at the same point. Option D is incorrect as 'Laminar' is the specific technical term for steady, smooth flow lines.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Laminar flow",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Turbulent flow",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "laminar_flow",
+        "streamlines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_049",
+      "questionText": "Blood has a density:",
+      "explanation1": "Blood is composed of plasma, which is mostly water, and cellular components like red blood cells, white blood cells, and platelets. Because of these solid components and dissolved proteins, blood has a higher density than pure water. The density of human blood is approximately $1060 \\text{ kg/m}^3$, whereas the density of water is $1000 \\text{ kg/m}^3$.",
+      "explanation2": "Option A is incorrect as the addition of cells and solutes increases the mass per unit volume. Option C is incorrect as there is no biological mechanism that would make blood less dense than water. Option D is incorrect because the comparison is a well-established physical fact.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equal to water",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Greater than water",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Lesser than water",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "density",
+        "blood_properties",
+        "fluid_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_050",
+      "questionText": "The pressure will be low where the speed of the fluid is:",
+      "explanation1": "Bernoulli's principle establishes an inverse relationship between the speed of a fluid and its internal pressure. In a region where the fluid particles move faster, they exert less pressure on the surroundings. This is mathematically expressed as $P + \\frac{1}{2}\\rho v^2 = \\text{constant}$ for horizontal flow. Thus, high speed leads to low pressure.",
+      "explanation2": "Option A is incorrect because stagnant fluid (zero speed) usually exerts maximum static pressure. Option C is incorrect because low speed corresponds to higher pressure according to the conservation of energy in the fluid. Option D is incorrect as it does not address the relationship between speed and pressure magnitude.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "High",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Low",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Constant",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "bernoulli_principle",
+        "fluid_pressure"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_051",
+      "questionText": "At high altitude the blood oozes out of the nose and ear because:",
+      "explanation1": "At high altitudes, atmospheric pressure drops significantly while internal blood pressure remains relatively constant (approximately 120/80 mmHg). This creates a pressure differential where internal blood pressure exceeds external atmospheric pressure. The thin-walled capillaries in the nose and ears cannot withstand this pressure difference and may rupture, causing blood to ooze out. Option A is incorrect because blood pressure does not inherently increase at altitude; rather, external pressure decreases. Option B is incorrect as oxygen percentage actually decreases at altitude. Option D is incorrect because blood density does not change significantly enough to cause this effect.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The blood pressure increase at high altitudes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The percentage of oxygen in the air increase",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The atmospheric pressure decreases there",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The density of blood decreases at high altitudes",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atmospheric_pressure",
+        "fluid_dynamics",
+        "blood_pressure"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_052",
+      "questionText": "The maximum drag force on a falling sphere is 9.8 N, its weight is:",
+      "explanation1": "When a sphere falls through a fluid, drag force increases with velocity until it reaches terminal velocity. At terminal velocity, the upward drag force exactly balances the downward weight: $F_d = W$. The maximum drag force occurs at terminal velocity. Given maximum drag force = 9.8 N, therefore weight = 9.8 N (equilibrium condition). Option A is incorrect as it does not satisfy the equilibrium condition. Option C is incorrect as it represents half the required weight. Option D is incorrect because terminal velocity physics provides a direct relationship between maximum drag and weight.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "9.8 N",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4.9 N",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be calculated",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "terminal_velocity",
+        "drag_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_053",
+      "questionText": "Internal friction of fluid is called:",
+      "explanation1": "The correct answer is B because viscosity is the property of a fluid that characterizes its internal resistance to flow. It arises from the frictional forces between adjacent layers of fluid that are in relative motion. This internal friction converts kinetic energy into heat as the layers slide past one another, hindering the overall flow.",
+      "explanation2": "Option A is incorrect because surface tension relates to the cohesive forces at the surface of a liquid. Option C is a general term, whereas viscosity is the specific technical term for fluid friction. Option D is incorrect as cohesive forces are the underlying cause of viscosity but do not name the friction effect itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Surface tension",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Viscosity",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cohesive force",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "viscosity",
+        "fluid_dynamics",
+        "fluid_friction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_054",
+      "questionText": "When the velocity of a liquid flowing steadily in a tube increases, its pressure:",
+      "explanation1": "The correct answer is A according to Bernoulli's principle. For a steady flow of a non-viscous, incompressible fluid, the sum of static pressure, kinetic energy per unit volume, and potential energy per unit volume is constant along a streamline. Consequently, where the speed of the fluid increases, the internal pressure must decrease to maintain the total energy balance.",
+      "explanation2": "Option B is incorrect because it contradicts the law of conservation of energy in fluid flow. Option C is wrong as pressure must change if velocity changes in a confined tube to satisfy Bernoulli's equation. Option D is incorrect because pressure cannot be zero in a flowing fluid under standard physical conditions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "bernoulli_principle",
+        "fluid_pressure"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_055",
+      "questionText": "The electrical forces between the molecules of a liquid are:",
+      "explanation1": "The correct answer is B because liquids are held together by intermolecular forces, which are primarily attractive electrical forces such as van der Waals forces or dipole-dipole interactions. These attractive forces prevent the molecules from flying apart, giving the liquid its characteristic definite volume and fluidity.",
+      "explanation2": "Option A is incorrect because if the forces were purely repulsive, the liquid would expand indefinitely like a gas. Option C is incorrect in this context as the dominant force maintaining the liquid state is attraction, although repulsion exists at very short distances to prevent molecular collapse.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repulsive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Attractive",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both A and B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "intermolecular_forces",
+        "fluid_dynamics",
+        "molecular_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_056",
+      "questionText": "In case of streamlined flow of liquid, the loss of energy is:",
+      "explanation1": "The correct answer is B because streamlined or laminar flow is characterized by smooth, orderly paths of fluid particles. In this regime, there is minimal mixing between layers and lower internal friction compared to turbulent flow, leading to the least possible dissipation of kinetic energy into heat energy.",
+      "explanation2": "Option A is incorrect as maximum energy loss occurs in turbulent flow where eddies and vortices dissipate energy. Option C is physically impossible in any real fluid system. Option D is incorrect because streamlined and turbulent flows have fundamentally different energy dissipation profiles due to the nature of their flow lines.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Minimum",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Infinite",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Equal to what is in turbulent flow",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "laminar_flow",
+        "streamlined_flow"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_057",
+      "questionText": "Water is filled up to a height 'H' in a tank. A hole is made at depth 'h' below the water level. The velocity of efflux of the fluid is:",
+      "explanation1": "The correct answer is C based on Torricelli's theorem. By applying Bernoulli's equation to the top surface and the orifice, it is derived that the speed of efflux is $v = \\sqrt{2gh}$. This formula indicates that the speed is identical to that acquired by an object falling freely from a height $h$.",
+      "explanation2": "Option A is incorrect as it lacks the square root required by the energy conservation derivation. Option B and D are incorrect because they do not account for the factor of 2 that arises from the kinetic energy term $\\frac{1}{2}\\rho v^2$ in Bernoulli's equation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2gh",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "gh",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "sqrt(2gh)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "sqrt(gh)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluid_dynamics",
+        "torricelli_theorem",
+        "velocity_of_efflux"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_058",
+      "questionText": "A ball of mass $m_1$ and another ball of mass $m_2$ are dropped from equal heights. If time taken by the balls are $t_1$ and $t_2$ respectively then:",
+      "explanation1": "In free fall (neglecting air resistance), all objects accelerate at the same rate $g$ regardless of mass. The time to fall from height $h$ is given by $t = \\sqrt{\\frac{2h}{g}}$, which is independent of mass. Therefore, both balls reach the ground in equal time: $t_1 = t_2$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$t_1 > t_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$t_1 = t_2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$t_1 < t_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$t_1 = \\frac{1}{2}t_2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrostatic_pressure",
+        "fluid_dynamics",
+        "fluid_statics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_059",
+      "questionText": "If a body starts from rest and travels 120 cm in the 5th second then what is the acceleration?",
+      "explanation1": "The distance traveled in the nth second is given by $s_n = u + \\frac{a}{2}(2n-1)$. Given: $u = 0$ (from rest), $n = 5$, $s_5 = 120\\text{ cm} = 1.2\\text{ m}$. Substituting: $1.2 = 0 + \\frac{a}{2}(2 \\times 5 - 1) = \\frac{a}{2}(9) = 4.5a$. Therefore, $a = \\frac{1.2}{4.5} = 0.267\\text{ m/s}^2 \\approx 0.27\\text{ m/s}^2$. Option A is incorrect as it underestimates the acceleration. Option C is incorrect due to calculation error. Option D is incorrect as it results from wrong unit conversion or formula application.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.20 m/s²",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.27 m/s²",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0.218 m/s²",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.03 m/s²",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure",
+        "fluid_dynamics",
+        "hydraulic_press"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_060",
+      "questionText": "If unit of length, mass and time each be doubled, the unit of work done is increased by:",
+      "explanation1": "Work has dimensions $[ML^2T^{-2}]$. If the base units of mass (M), length (L), and time (T) are each doubled, the new unit of work becomes: $(2M)(2L)^2(2T)^{-2} = 2M \\times 4L^2 \\times \\frac{1}{4}T^{-2} = 2 \\times [ML^2T^{-2}]$. Thus, the unit of work increases by 2 times. Option A is incorrect as it would require only length to double. Option C is incorrect as it would require mass and length to double without time consideration. Option D is incorrect since 2 times is a valid answer among the choices.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 times",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 times",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "8 times",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinematics",
+        "conservation_of_energy",
+        "fluid_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_061",
+      "questionText": "The length breadth and thickness of a block are given by l = 12 cm, b = 6 cm and l = 2.45 cm. the volume of the block according to the idea of significant figures should be:",
+      "explanation1": "The correct answer is B because the rules for significant figures in multiplication dictate that the result must have the same number of significant figures as the factor with the fewest. Here, the breadth $b = 6\\text{ cm}$ has only one significant figure. The calculated volume $12 \\times 6 \\times 2.45 = 176.4\\text{ cm}^3$ must be rounded to one significant figure, yielding $2 \\times 10^2\\text{ cm}^3$.",
+      "explanation2": "Option A is incorrect because rounding $176.4$ to one significant figure yields $200$, not $100$. Option C is incorrect because it retains four significant figures, ignoring the precision limits defined by the input measurements. Option D is incorrect as B correctly applies the standard rules of significant figures.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 x 10² cm³",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 x 10² cm³",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1.763 x 10² cm³",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "precision",
+        "significant_figures",
+        "fluid_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_062",
+      "questionText": "The percentage errors in the measurement of mass and speed are 2% and 3% respectively. The maximum error in the measurement of kinetic energy is:",
+      "explanation1": "The correct answer is B. The kinetic energy is given by $K.E. = \\frac{1}{2}mv^2$. The percentage error in a product is the sum of the individual percentage errors, multiplied by their powers: $\\frac{\\Delta K}{K} = \\frac{\\Delta m}{m} + 2\\frac{\\Delta v}{v}$. Substituting the given values: $2\\% + 2(3\\%) = 8\\%$.",
+      "explanation2": "Option A is incorrect as it likely results from an incorrect power rule application. Option C is wrong because it simply adds the percentage errors without accounting for the squared dependence on speed. Option D is incorrect because error propagates cumulatively in derived quantities and cannot decrease.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "11%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "8%",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "5%",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1%",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "fluid_dynamics",
+        "error_propagation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_063",
+      "questionText": "Deep water almost runs still when surface water flow is more. What does it explain?",
+      "explanation1": "The equation of continuity states that for incompressible fluid flow, $A_1v_1 = A_2v_2$, where A is cross-sectional area and v is velocity. In a river or stream, the effective cross-sectional area is larger at deeper levels, resulting in slower velocity. Near the surface, the effective flow area is smaller, causing higher velocity. This explains why deep water appears still while surface water flows faster. Option A is incorrect as the Magnus effect relates to spinning objects in fluid. Option C is incorrect as surface energy relates to surface tension phenomena. Option D is related but the velocity variation with depth is more directly explained by the continuity equation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnus effect",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Equation of continuity",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Surface energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Bernoulli's equation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrostatic_pressure",
+        "fluid_dynamics",
+        "fluid_statics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_064",
+      "questionText": "When the velocity of a liquid flowing steadily in a tube increases, its pressure?",
+      "explanation1": "According to Bernoulli's principle, for a fluid flowing steadily in a horizontal tube: $P + \\frac{1}{2}\\rho v^2 = \\text{constant}$, where P is pressure, $\\rho$ is density, and v is velocity. This equation shows that pressure and velocity are inversely related. When velocity increases, the kinetic energy term $\\frac{1}{2}\\rho v^2$ increases, which must be compensated by a decrease in pressure P to maintain the constant sum. Option B is incorrect as it contradicts Bernoulli's principle. Option C is incorrect because pressure must change when velocity changes in steady flow. Option D is incorrect as pressure cannot become zero in normal fluid flow conditions.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure",
+        "fluid_dynamics",
+        "hydraulic_press"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_065",
+      "questionText": "A body is thrown from a height 'h' with speed u, it hits the ground with speed V.",
+      "explanation1": "By conservation of mechanical energy, the total energy at height h equals the total energy at ground level: $\\frac{1}{2}mu^2 + mgh = \\frac{1}{2}mV^2$. Solving for V: $V = \\sqrt{u^2 + 2gh}$. Since energy is a scalar quantity, the final speed depends only on the initial speed magnitude (u) and height (h), not on the direction of projection. Whether thrown upward, downward, or horizontally, the speed V upon reaching the ground remains the same (though velocity direction differs). Options A, B, and C are all incorrect because they assume direction affects the final speed magnitude, which violates energy conservation.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The value of V is maximum if the body is thrown vertically downward",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The value of V is maximum if the body is thrown vertically upwards",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The value of V is minimum if the body is thrown horizontally",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The value of V does not depend on the direction in which it is thrown",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinematics",
+        "conservation_of_energy",
+        "fluid_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_066",
+      "questionText": "The density of water is 10³ kg/m³. The water pressure on a submarine is 2.0 x 10⁶ N/m². The depth of the submarine below the surface of the water, in meters, is approximately:",
+      "explanation1": "The correct answer is A. The hydrostatic pressure exerted by a fluid at a depth $h$ is given by $P = \\rho gh$. By rearranging the formula to solve for depth, $h = P / (\\rho g)$, and substituting the values $P = 2.0 \\times 10^6\\text{ N/m}^2$, $\\rho = 10^3\\text{ kg/m}^3$, and $g \\approx 10\\text{ m/s}^2$, we obtain $h = 200\\text{ m}$.",
+      "explanation2": "Option B, C, and D are incorrect as they result from arithmetic errors or incorrect powers of ten during the calculation. Specifically, values like 2000m or 8000m do not satisfy the hydrostatic pressure relationship for the given density and pressure values.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "200 m",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "11000 m",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2000 m",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "8000 m",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hydrostatic_pressure",
+        "fluid_dynamics",
+        "fluid_statics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_5_067",
+      "questionText": "The force exerted by the fluid in a hydraulic press on the piston is 2500 N. If the area of the piston is 10 cm², the fluid pressure on the piston is, in N/cm²:",
+      "explanation1": "The correct answer is B. Pressure is defined as the force applied per unit area, expressed by the formula $P = F / A$. Given a force of $2500\\text{ N}$ acting on an area of $10\\text{ cm}^2$, the pressure is calculated as $P = 2500 / 10 = 250\\text{ N/cm}^2$.",
+      "explanation2": "Option A is incorrect due to a division error. Option C is incorrect because it equates the numerical value of pressure with force, ignoring the area factor. Option D is incorrect as it results from multiplying the force and area instead of dividing them.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "25",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "250",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2500",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "25,000",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure",
+        "fluid_dynamics",
+        "hydraulic_press"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:42:15.523Z",
+    "totalQuestions": 67
+  }
+}

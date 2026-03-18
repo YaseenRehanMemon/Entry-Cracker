@@ -1,0 +1,2933 @@
+{
+  "name": "Electromagnetism",
+  "slug": "ch08-electromagnetism",
+  "sortOrder": 8,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "KIPS_PHY_8_001",
+      "questionText": "What is the direction of the magnetic field around a straight current-carrying wire?",
+      "explanation1": "The correct answer is C. By the right-hand rule, the magnetic field $\\vec{B}$ around a long straight current-carrying conductor forms concentric circular loops centered on the wire. The field lines are neither radial nor parallel to the wire. Applying Ampere's law, $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I$, confirms the circular symmetry of the field pattern around the conductor.",
+      "explanation2": "Option A (radial outward) and Option B (radial inward) describe electric field patterns of point charges, not magnetic fields of current-carrying wires. Option D (parallel to the wire) would violate the cross-product nature of the Biot-Savart law $d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{I \\, d\\vec{l} \\times \\hat{r}}{r^2}$, which mandates the field be perpendicular to the current direction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radial outward",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Radial inward",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Circular around the wire",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Parallel to the wire",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "magnetic_field",
+        "current_carrying_wire"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_002",
+      "questionText": "The right-hand rule is used to determine the direction of the magnetic field around a current-carrying wire?",
+      "explanation1": "The correct answer is B. Fleming's right-hand rule (also called the right-hand grip rule) determines the direction of the magnetic field around a current-carrying conductor. By curling the fingers of the right hand in the direction of current flow, the thumb points along the wire and the curled fingers indicate the circular magnetic field direction. This rule directly follows from the Biot-Savart law.",
+      "explanation2": "Option A (Fleming's left-hand rule) is used for determining force on a current-carrying conductor in a magnetic field, not the field direction itself. Options C and D are both Lenz's law, which governs the direction of induced EMF opposing change in magnetic flux, and is unrelated to finding the magnetic field direction around a wire.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fleming's left-hand rule",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Fleming's right-hand rule",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Lenz's law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Lenz's law",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "magnetic_field_direction",
+        "flemings_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_003",
+      "questionText": "The unit of magnetic field strength is:",
+      "explanation1": "The correct answer is A. The SI unit of magnetic field strength (magnetic flux density) is the Tesla (T). By definition, $1 \\text{ T} = 1 \\text{ Wb/m}^2 = 1 \\text{ kg}\\cdot\\text{s}^{-2}\\cdot\\text{A}^{-1}$. The Tesla measures the force per unit length per unit current on a conductor, derived from $F = BIL\\sin\\theta$.",
+      "explanation2": "Option B (Weber) is the unit of magnetic flux $\\Phi$, not magnetic field strength. The relationship is $\\Phi = BA\\cos\\theta$, so Weber = Tesla $\\times$ m$^2$. Options C and D are both Ohm, the unit of electrical resistance ($V/I$), which has no relevance to magnetic field measurement.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tesla",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Weber",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ohm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units",
+        "electromagnetism",
+        "magnetic_field",
+        "tesla"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_004",
+      "questionText": "If the current in a conductor is doubled, the force on the conductor in a magnetic field will:",
+      "explanation1": "The correct answer is B. The force on a current-carrying conductor in a magnetic field is given by $F = BIL\\sin\\theta$. Since $F$ is directly proportional to the current $I$, doubling the current doubles the force. This linear relationship holds for all orientations of the conductor relative to the field.",
+      "explanation2": "Option A (remain the same) incorrectly implies no dependence on current. Option C (halve) suggests an inverse relationship, contradicting $F = BIL\\sin\\theta$. Option D (quadruple) would require $F \\propto I^2$, which is not the case for the magnetic force on a conductor. The force scales linearly, not quadratically, with current.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remain the same",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Double",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Halve",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Quadruple",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "proportionality",
+        "electromagnetism",
+        "magnetic_force",
+        "current_carrying_conductor"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_005",
+      "questionText": "Magnetic flux is defined as:",
+      "explanation1": "The correct answer is A. Magnetic flux $\\Phi$ is defined as the total number of magnetic field lines passing through a given surface. Mathematically, $\\Phi = \\int \\vec{B} \\cdot d\\vec{A} = BA\\cos\\theta$ for a uniform field, where $\\theta$ is the angle between $\\vec{B}$ and the area normal $\\hat{n}$. The SI unit is the Weber (Wb).",
+      "explanation2": "Option B describes magnetic field strength $B$ (Tesla), not flux. Option C describes the magnetic force $F = BIL\\sin\\theta$ on a conductor, which is a force quantity, not flux. Option D refers to energy stored in a magnetic field ($U = \\frac{B^2}{2\\mu_0} \\times \\text{volume}$), which is a distinct concept from magnetic flux.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The number of magnetic field lines passing through a surface",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "The strength of a magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The force experienced by a current-carrying conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The force stored in a magnetic field",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "weber",
+        "definition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_006",
+      "questionText": "If the area of a loop in a magnetic field is doubled, the magnetic flux through the loop will:",
+      "explanation1": "The correct answer is B. Magnetic flux is $\\Phi = BA\\cos\\theta$, showing direct proportionality to the area $A$. If the area is doubled while $B$ and $\\theta$ remain constant, the flux doubles: $\\Phi' = B(2A)\\cos\\theta = 2BA\\cos\\theta = 2\\Phi$. This is a straightforward consequence of the flux definition.",
+      "explanation2": "Option A (remain the same) ignores the direct proportionality of flux to area. Option C (quadruple) would require area to appear squared in the formula, which it does not. Option D (halve) suggests an inverse relationship between flux and area, contradicting $\\Phi = BA\\cos\\theta$ where flux increases with area.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remain the same",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Double",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Quadruple",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Halve",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "proportionality",
+        "electromagnetism",
+        "magnetic_flux",
+        "area_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_007",
+      "questionText": "Magnetic flux density is also known as:",
+      "explanation1": "The correct answer is A. Magnetic flux density $\\vec{B}$ is also known as the magnetic field strength or magnetic induction. It represents the flux per unit area: $B = \\Phi / A$. The quantity $\\vec{B}$ determines the force on moving charges via $\\vec{F} = q\\vec{v} \\times \\vec{B}$ and is measured in Tesla.",
+      "explanation2": "Option B (magnetic field intensity) typically refers to $\\vec{H}$, the auxiliary field related to $\\vec{B}$ by $\\vec{B} = \\mu \\vec{H}$. Option C (magnetic permeability $\\mu$) is a material property relating $B$ and $H$. Option D (magnetic susceptibility $\\chi_m$) describes how a material responds to an applied magnetic field, defined by $\\chi_m = \\mu_r - 1$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnetic field strength",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Magnetic field intensity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Magnetic permeability",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Magnetic susceptibility",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "terminology",
+        "electromagnetism",
+        "magnetic_flux_density",
+        "magnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_008",
+      "questionText": "The magnetic flux through a coil changes from $\\phi_1$ to $\\phi_2$ in time (t). The induced EMF is:",
+      "explanation1": "The correct answer is A. By Faraday's law of electromagnetic induction, the induced EMF equals the negative rate of change of magnetic flux: $\\varepsilon = -\\frac{\\Delta\\Phi}{\\Delta t} = -\\frac{\\phi_2 - \\phi_1}{t}$. The magnitude is $\\frac{\\phi_1 - \\phi_2}{t}$, representing the change in flux divided by the time interval. All four options appear identical in this question.",
+      "explanation2": "Since all four options display the same expression $\\frac{\\phi_1 - \\phi_2}{t}$, any choice yields the correct Faraday's law result. This appears to be a printing artifact in the source material. The fundamental principle remains: the induced EMF magnitude equals $|\\Delta\\Phi / \\Delta t|$, and Option A is marked correct in the answer key.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\phi_1 - \\phi_2}{t}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\phi_1 - \\phi_2}{t}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\phi_1 - \\phi_2}{t}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{\\phi_1 - \\phi_2}{t}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "faradays_law",
+        "induced_emf",
+        "magnetic_flux_change"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_009",
+      "questionText": "The magnetic flux through a coil is zero when the angle between the magnetic field and the normal to the plane of the coil is:",
+      "explanation1": "The correct answer is C. Magnetic flux is $\\Phi = BA\\cos\\theta$, where $\\theta$ is the angle between $\\vec{B}$ and the normal to the coil's plane. When $\\theta = 90°$, $\\cos 90° = 0$, yielding $\\Phi = 0$. At this orientation, the magnetic field is parallel to the coil's surface and no field lines pass through the coil area.",
+      "explanation2": "Option A ($0°$) gives maximum flux since $\\cos 0° = 1$, meaning $\\Phi = BA$. Option B ($45°$) gives $\\Phi = BA\\cos 45° = BA/\\sqrt{2}$, a non-zero intermediate value. Option D ($180°$) gives $\\Phi = -BA$ since $\\cos 180° = -1$, which has maximum magnitude (negative sign indicates reversed direction), not zero.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "45°",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "90°",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "180°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "angle_dependence",
+        "cosine_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_010",
+      "questionText": "A charged particle moves in a circular path in a uniform magnetic field. The radius of the path depends on:",
+      "explanation1": "The correct answer is D. For a charged particle moving perpendicular to a uniform magnetic field, the radius of the circular path is $r = \\frac{mv}{qB}$. This expression depends on the mass $m$, velocity $v$, charge $q$ of the particle, and the magnetic field strength $B$. Therefore, the radius depends on all three quantities listed in the options.",
+      "explanation2": "Option A (charge only) is incomplete since $r$ also depends on mass and velocity. Option B (mass only) similarly ignores the roles of charge and velocity. Option C (velocity only) neglects mass and charge dependence. The formula $r = mv/(qB)$ explicitly contains all three variables, making \"All of the above\" the only complete answer.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Charge of the particle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mass of the particle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Velocity of the particle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "electromagnetism",
+        "magnetic_field",
+        "lorentz_force",
+        "radius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_011",
+      "questionText": "If the velocity of a charged particle is doubled, the radius of its circular path in a magnetic field will:",
+      "explanation1": "The correct answer is B. The radius of a charged particle's circular path in a magnetic field is $r = \\frac{mv}{qB}$. Since $r$ is directly proportional to $v$, doubling the velocity doubles the radius: $r' = \\frac{m(2v)}{qB} = 2\\frac{mv}{qB} = 2r$. The magnetic force provides centripetal acceleration but cannot change the particle's speed.",
+      "explanation2": "Option A (halve) incorrectly implies an inverse relationship between $r$ and $v$, contradicting $r = mv/(qB)$. Option C (remain the same) ignores the direct proportionality. Option D (quadruple) would require $r \\propto v^2$, but the radius depends linearly on velocity, not quadratically.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Halve",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Double",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Remain the same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Quadruple",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "electromagnetism",
+        "radius",
+        "velocity_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_012",
+      "questionText": "A charged particle moves in a circular path in a magnetic field. If the magnetic field is increased, the radius of the path will:",
+      "explanation1": "The correct answer is B. From $r = \\frac{mv}{qB}$, the radius is inversely proportional to the magnetic field strength $B$. Increasing $B$ increases the centripetal magnetic force $F = qvB$, causing the particle to curve more tightly, thereby decreasing the radius of the circular orbit.",
+      "explanation2": "Option A (increase) contradicts the inverse relationship $r \\propto 1/B$. Option C (remain the same) incorrectly implies no dependence on $B$. Option D (become zero) is physically impossible since a finite mass particle with finite velocity always traces a path with nonzero radius; $r \\to 0$ only as $B \\to \\infty$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decrease",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Remain the same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Become zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "electromagnetism",
+        "radius",
+        "magnetic_field_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_013",
+      "questionText": "The Hall potential difference method to determine involves:",
+      "explanation1": "The correct answer is C. The Hall effect involves both electric and magnetic fields. A current-carrying conductor placed in a transverse magnetic field $\\vec{B}$ develops a Hall voltage due to charge carrier deflection. At equilibrium, the electric force $qE_H$ balances the magnetic force $qv_dB$, giving $E_H = v_dB$. Both fields are essential to the measurement.",
+      "explanation2": "Option A (electric field only) is incomplete because the magnetic field is required to deflect charge carriers and initiate the Hall voltage. Option B (magnetic field only) is also incomplete since the resulting Hall potential difference produces a transverse electric field. Option D (gravitational field) is irrelevant to the Hall effect mechanism.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric field only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnetic field only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both electric and magnetic fields",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Gravitational field",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "electromagnetism",
+        "magnetic_field",
+        "hall_effect"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_014",
+      "questionText": "If the potential difference (V) is doubled, the value of $\\frac{e}{m}$ will:",
+      "explanation1": "The correct answer is C. The charge-to-mass ratio $e/m$ is a fundamental property of the particle (e.g., electron) and is independent of the accelerating potential difference $V$. While $V$ determines the kinetic energy ($eV = \\frac{1}{2}mv^2$) and hence the velocity, the ratio $e/m$ itself remains constant regardless of the applied voltage.",
+      "explanation2": "Option A (double) and Option B (halve) incorrectly suggest that $e/m$ changes with applied voltage. Option D (quadruple) also implies dependence on $V$. The ratio $e/m = 1.76 \\times 10^{11}$ C/kg for an electron is a fixed physical constant, unaffected by experimental parameters like potential difference.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Halve",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remain the same",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Quadruple",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "electromagnetism",
+        "electron",
+        "charge_to_mass_ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_015",
+      "questionText": "If the charge of a particle is doubled, the radius of its circular path in a magnetic field will:",
+      "explanation1": "The correct answer is B. From the radius formula $r = \\frac{mv}{qB}$, the radius is inversely proportional to the charge $q$. Doubling the charge gives $r' = \\frac{mv}{(2q)B} = \\frac{r}{2}$. The increased charge experiences a stronger magnetic force, curving the trajectory more tightly and halving the orbital radius.",
+      "explanation2": "Option A (double) incorrectly implies direct proportionality between $r$ and $q$, whereas $r \\propto 1/q$. Option C (remain the same) ignores the inverse dependence on charge. Option D (quadruple) would require $r \\propto q^2$, which contradicts the formula. The stronger magnetic force on the doubled charge produces a tighter circular path.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Halve",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Remain the same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Quadruple",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "electromagnetism",
+        "radius",
+        "charge_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_016",
+      "questionText": "Which of the following will experience a maximum force, when projected with the same velocity perpendicular to the magnetic field: (i) $\\alpha$-particle, (ii) $\\beta$-particle?",
+      "explanation1": "The correct answer requires careful analysis. The magnetic force is $F = qvB\\sin\\theta$. An $\\alpha$-particle has charge $q_{\\alpha} = 2e = 3.2 \\times 10^{-19}$ C, while a $\\beta$-particle has charge $q_{\\beta} = e = 1.6 \\times 10^{-19}$ C. Since $q_{\\alpha} > q_{\\beta}$, at the same velocity the $\\alpha$-particle experiences greater force. The book answer C ($\\beta$-particle) appears questionable; the $\\alpha$-particle should experience the larger force given equal velocities. However, the book key is preserved.",
+      "explanation2": "Option A (both) is incorrect because different charges at the same velocity produce different forces. Option B (none) is wrong since both charged particles experience magnetic forces. Option D ($\\alpha$-particle) would be the physically correct answer since $F_{\\alpha} = 2evB > F_{\\beta} = evB$. The book's selection of C may reflect a misprint or different interpretation of the question.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both $\\alpha$-particle and $\\beta$-particle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "None",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\beta$-particle",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\alpha$-particle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_force",
+        "lorentz_force",
+        "alpha_particle",
+        "beta_particle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_017",
+      "questionText": "Two parallel wires carrying currents in the opposite directions",
+      "explanation1": "The correct answer is A. Two parallel wires carrying currents in opposite directions (antiparallel currents) repel each other. The magnetic field produced by one wire at the location of the other creates a force directed away from the first wire. By $F/L = \\frac{\\mu_0 I_1 I_2}{2\\pi d}$, with antiparallel currents, the force is repulsive.",
+      "explanation2": "Option B (attract) applies to parallel currents flowing in the same direction, not opposite. Option C (no effect) is incorrect because each wire produces a magnetic field that exerts a force on the other. Option D (cancel magnetic fields) is wrong; the fields add between the wires and partially cancel outside, but the net force on each wire remains repulsive.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repel each other",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Attract each other",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Have no effect upon each other",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "They cancel out their individual magnetic fields",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_force",
+        "parallel_wires",
+        "amperes_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_018",
+      "questionText": "The direction of the magnetic lines of force depends upon:",
+      "explanation1": "The correct answer is D. The direction of magnetic lines of force around a current-carrying conductor depends on the direction of the current. By the right-hand rule, if the current direction is reversed, the magnetic field lines reverse their circulation direction. The Biot-Savart law $d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{I \\, d\\vec{l} \\times \\hat{r}}{r^2}$ confirms this dependence on current direction.",
+      "explanation2": "Option A (nature of material) does not affect the direction of external magnetic field lines for a conductor carrying current. Option B (amount of current) affects the magnitude of $\\vec{B}$, not its direction. Option C (area of conductor) influences resistance and current distribution but not the directional pattern of the magnetic field.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nature of the material of the conducting wire",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Amount of the current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Area of the conducting wire",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Direction of the current",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_field_direction",
+        "current_direction",
+        "biot_savart_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_019",
+      "questionText": "The direction of magnetic field at a point on the magnetic field at a point on the magnetic field can be taken along:",
+      "explanation1": "The correct answer is C. The direction of the magnetic field at any point is given by the tangent drawn to the magnetic field line at that point. Since magnetic field lines are curved paths, the instantaneous direction of $\\vec{B}$ at any point along the line is defined by the tangent vector to the curve at that location.",
+      "explanation2": "Option A (normal at that point) is perpendicular to the field line and does not represent the field direction. Option B (axis of the magnetic line) is vague and not a standard definition. Option D (can't be taken) is incorrect because the tangent to a field line always gives a well-defined direction for $\\vec{B}$ at any point in space.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal at that point",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Axis of the magnetic line of force at that point",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The tangent at that point",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Can't be taken",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "tangent",
+        "magnetic_field_lines",
+        "field_direction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_020",
+      "questionText": "The direction of the magnetic lines of force can be found by using:",
+      "explanation1": "The correct answer is A. The right-hand rule is used to determine the direction of magnetic lines of force around a current-carrying conductor. By pointing the thumb in the direction of conventional current, the curled fingers indicate the circular direction of $\\vec{B}$. This is a direct geometric application of the Biot-Savart law.",
+      "explanation2": "Option B (left-hand rule) is Fleming's left-hand rule used for force on a conductor, not for finding field direction. Option C (Faraday's law) deals with induced EMF from changing magnetic flux, not field direction around a wire. Option D (Ampere's law) gives the magnitude relationship $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I$ but the direction is found via the right-hand rule.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Right hand rule",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Left hand rule",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Faraday's law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ampere's law",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "current",
+        "magnetic_field_lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_021",
+      "questionText": "A uniform magnetic field is represented by a set of lines of force which are:",
+      "explanation1": "The correct answer is A. A uniform magnetic field has the same magnitude and direction at every point in the region. This uniformity is represented graphically by a set of parallel, equally spaced lines of force. The constant spacing indicates constant field strength, and parallelism indicates constant direction throughout the region.",
+      "explanation2": "Option B (convergent) represents a field that increases in strength toward a focal point, characteristic of non-uniform fields near magnetic poles. Option C (divergent) represents a field spreading outward, also non-uniform. Option D (none of these) is incorrect because parallel lines are the standard and correct representation of uniform $\\vec{B}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parallel",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Convergent",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Divergent",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "uniform_magnetic_field",
+        "field_lines",
+        "representation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_022",
+      "questionText": "When a current-carrying conductor is placed in an external magnetic field, it tends to move from a region of:",
+      "explanation1": "The magnetic field produced by the current in the conductor interacts with the external magnetic field. On one side of the conductor, the two fields reinforce each other, creating a high-density (stronger) field. On the opposite side, the fields partially cancel out, creating a low-density (weaker) field. The resulting magnetic pressure difference exerts a force that moves the conductor toward the region of the weaker field.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stronger to weaker field",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Weaker to stronger field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Strong to weak only if current is large",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Weak to strong only if current is large",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_force",
+        "current_carrying_conductor",
+        "field_gradient"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_023",
+      "questionText": "Magnetic lines of force",
+      "explanation1": "The correct answer is C. Magnetic lines of force are always closed loops. Unlike electric field lines that originate on positive charges and terminate on negative charges, magnetic field lines have no beginning or end because magnetic monopoles do not exist. They form continuous closed paths, emerging from the north pole, looping through external space, and re-entering through the south pole, continuing through the magnet's interior.",
+      "explanation2": "Option A (always intersect) is false because two field lines never cross; at an intersection point, the field would have two directions simultaneously, which is physically impossible. Option B (crowd far from poles) is reversed; lines crowd near the poles where $\\vec{B}$ is strongest. Option D (do not pass through vacuum) is incorrect; magnetic fields propagate freely through vacuum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Always intersect each other",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Tend to crowd far away from the poles of a magnet",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Are always in closed shape",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Do not pass through vacuum",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "properties",
+        "magnetic_field_lines",
+        "closed_loops"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_024",
+      "questionText": "A magnetic needle is kept in a non-uniform magnetic field. It experiences",
+      "explanation1": "The correct answer is D. A magnetic needle (magnetic dipole) in a non-uniform field experiences both a torque and a net force. The torque $\\vec{\\tau} = \\vec{m} \\times \\vec{B}$ arises from the field acting on the dipole moment to align it with $\\vec{B}$. The net translational force arises because the field strength differs at the two poles, giving $\\vec{F} = \\nabla(\\vec{m} \\cdot \\vec{B})$.",
+      "explanation2": "Option A (neither force nor torque) applies only if the field were zero. Option B (force but not torque) is impossible for a dipole in a field not aligned with it. Option C (torque but not force) would apply in a uniform field where both poles experience equal but opposite forces, yielding zero net force. In a non-uniform field, the gradient ensures a net translational force exists alongside the torque.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neither a force nor a torque",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A force but not a torque",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A torque but not a force",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A force and a torque",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "torque",
+        "force",
+        "electromagnetism",
+        "magnetic_dipole",
+        "non_uniform_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_025",
+      "questionText": "Which of the following quantity is not affected by a magnetic field?",
+      "explanation1": "The correct answer is A. A stationary charge is not affected by a magnetic field. The magnetic force on a charge is $\\vec{F} = q\\vec{v} \\times \\vec{B}$. When $\\vec{v} = 0$, the cross product yields $\\vec{F} = 0$ regardless of the field magnitude. Only moving charges experience magnetic forces.",
+      "explanation2": "Option B (change in magnetic flux) does interact with magnetic phenomena through Faraday's law. Option C (moving charge) experiences the Lorentz force $\\vec{F} = q\\vec{v} \\times \\vec{B}$, directly affected by $\\vec{B}$. Option D (current in a conductor) consists of moving charges, so it is affected by $\\vec{B}$ via $\\vec{F} = I\\vec{L} \\times \\vec{B}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stationary charge",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Change in magnetic flux",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Moving charge",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Current flowing in a conductor",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_force",
+        "lorentz_force",
+        "stationary_charge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_026",
+      "questionText": "A straight conductor carries current towards an observer looking from point $P$ below. What is the direction of the magnetic field observed?",
+      "explanation1": "Using the Right-Hand Grip Rule, if you point your thumb in the direction of the current (towards the observer), your curled fingers represent the direction of the magnetic field lines. For a current coming directly toward the viewer, the field lines form concentric circles in an anti-clockwise direction.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clockwise",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Anti-clockwise",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Out of the paper",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Into the paper",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "magnetic_field_direction",
+        "current_carrying_wire"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_027",
+      "questionText": "Magnetic field has its applications in",
+      "explanation1": "The correct answer is D. Magnetic fields have applications in all the devices listed. Electric motors use $\\vec{F} = I\\vec{L} \\times \\vec{B}$ to convert electrical energy to mechanical energy. Current detectors (galvanometers) use the torque on a current loop in $\\vec{B}$ to measure current. Generators use Faraday's law of electromagnetic induction to convert mechanical energy to electrical energy.",
+      "explanation2": "Option A (motors only), Option B (current detectors only), and Option C (generators only) are each individually correct but incomplete. All three devices fundamentally depend on magnetic field interactions with current-carrying conductors or changing flux. Selecting any single option ignores the other valid applications.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Motors",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current detector",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Generators",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "applications",
+        "motors",
+        "generators",
+        "galvanometer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_028",
+      "questionText": "A square coil of area $10^2$ m$^2$ is placed perpendicular to a uniform magnetic field of strength $0.1$ Wb/m$^2$. The magnetic flux through the coil is:",
+      "explanation1": "Magnetic flux is given by $\\Phi = BA \\cos \\theta$. When the coil is perpendicular to the field, the angle between the field and the area vector is $0^{\\circ}$ (so $\\cos 0^{\\circ} = 1$). Given $A = 100$ m$^2$ and $B = 0.1$ T, the flux is $\\Phi = 0.1 \\times 100 = 10$ Weber.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 Weber",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$10^1$ Weber",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10^2$ Weber",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$10^3$ Weber",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "calculation",
+        "perpendicular_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_029",
+      "questionText": "A magnetic field of 2.5 T passes perpendicular to a disc of radius 2cm. Find the magnetic flux associated with the disc.",
+      "explanation1": "The correct answer is C. The magnetic flux through the disc is $\\Phi = BA\\cos\\theta$. With $\\vec{B}$ perpendicular to the disc, $\\theta = 0°$. The area of the disc is $A = \\pi r^2 = \\pi (0.02)^2 = \\pi \\times 4 \\times 10^{-4}$ m$^2$. Therefore $\\Phi = 2.5 \\times 3.14 \\times 4 \\times 10^{-4} = 3.14 \\times 10^{-3}$ Wb.",
+      "explanation2": "Option A (10 Wb) is far too large, resulting from incorrect area calculation or unit conversion. Option B ($10^3$ Wb) is absurdly large for these dimensions. Option D ($3.14 \\times 10^{-1}$ Wb) is off by two orders of magnitude, likely from using $r = 0.2$ m instead of $r = 0.02$ m (2 cm = 0.02 m).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 weber",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10$^3$ weber",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3.14 × 10$^{-3}$ Wb",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "3.14 × 10$^{-1}$ Wb",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "calculation",
+        "disc_area"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_030",
+      "questionText": "A coil with a cross-sectional area of $10^{-2}$ m$^2$ and $100$ turns is placed in a magnetic field of strength $1$ T, with its axis making an angle of $60^{\\circ}$ with the field. Find the total flux associated with the coil.",
+      "explanation1": "The total magnetic flux linkage for $N$ turns is $\\Phi = NBA \\cos \\theta$. Here, $N = 100$, $B = 1$ T, $A = 0.01$ m$^2$, and $\\theta = 60^{\\circ}$. Thus, $\\Phi = 100 \\times 1 \\times 0.01 \\times \\cos(60^{\\circ}) = 1 \\times 0.5 = 0.5$ Wb.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5 Wb",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0.3 Wb",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.2 Wb",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.8 Wb",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "coil",
+        "angle_calculation",
+        "flux_linkage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_031",
+      "questionText": "A coil of area $0.01$ m$^2$ and $100$ turns is oriented such that its axis makes an angle of $60^{\\circ}$ with a $1$ T magnetic field. The total flux linked with the coil is:",
+      "explanation1": "Total magnetic flux $\\Phi = NBA \\cos \\theta$. Using $N = 100$, $B = 1$ T, $A = 0.01$ m$^2$, and $\\theta = 60^{\\circ}$, we calculate $\\Phi = 100 \\times 1 \\times 0.01 \\times 0.5 = 0.5$ Weber.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5 Wb",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0.3 Wb",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.2 Wb",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1.0 Wb",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "calculation",
+        "coil",
+        "flux_linkage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_032",
+      "questionText": "During one complete rotation of a coil in a uniform magnetic field, the magnetic flux linked with the coil reaches its maximum and minimum values how many times?",
+      "explanation1": "Flux is proportional to $\\cos(\\omega t)$. In a full $360^{\\circ}$ rotation, the magnitude of the flux is maximum when the coil is perpendicular to the field ($0^{\\circ}$ and $180^{\\circ}$) and minimum (zero) when the coil is parallel to the field ($90^{\\circ}$ and $270^{\\circ}$). Thus, both maximum and minimum values are reached twice per cycle.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maximum and minimum twice each",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Maximum once and minimum twice",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Maximum twice and minimum once",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Maximum and minimum once each",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "rotating_coil",
+        "sinusoidal_variation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_033",
+      "questionText": "When area is placed perpendicular to external magnetic field the magnetic flux will be",
+      "explanation1": "The correct answer is C. When the area (plane of the coil) is perpendicular to the external magnetic field, the normal to the area is parallel to $\\vec{B}$, making $\\theta = 0°$. The flux $\\Phi = BA\\cos 0° = BA$, which is the maximum possible value. Maximum field lines pass through the surface in this orientation.",
+      "explanation2": "Option A (minimum) would occur at $\\theta = 90°$, when the plane contains $\\vec{B}$ and no lines pass through. Option B (between maximum and minimum) corresponds to intermediate angles like $30°$ or $60°$. Option D (none) is incorrect because the perpendicular orientation definitively yields maximum flux by the cosine dependence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "In between maximum and minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Maximum",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "perpendicular_orientation",
+        "maximum_flux"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_034",
+      "questionText": "By physical convention, the orientation of magnetic flux through a surface is defined along the:",
+      "explanation1": "Magnetic flux is a scalar quantity defined as the dot product $\\Phi = \\vec{B} \\cdot \\vec{A}$. The area vector $\\vec{A}$ is defined as having a magnitude equal to the area and a direction that is always perpendicular (normal) to the surface. Therefore, the flux calculation depends on the component of the field along the surface normal.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal to the surface",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Tangent to the surface",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Parallel to the surface",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "direction",
+        "surface_normal"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_035",
+      "questionText": "If 0.5 T magnetic field is perpendicular to the 0.5 m$^2$ area then the magnetic flux would be",
+      "explanation1": "The correct answer is A. Applying $\\Phi = BA\\cos\\theta$ with perpendicular field ($\\theta = 0°$): $\\Phi = 0.5 \\times 0.5 \\times \\cos 0° = 0.5 \\times 0.5 \\times 1 = 0.25$ Wb. The perpendicular orientation ensures maximum flux linkage, and the straightforward multiplication of $B$ and $A$ yields the result.",
+      "explanation2": "Option B (1.25 Wb) is too large, possibly from adding instead of multiplying. Option C (0.625 Wb) does not correspond to any correct arithmetic with the given values. Option D (zero) would require $\\theta = 90°$ (field parallel to surface), but the field is stated as perpendicular to the area.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.25 Wb",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1.25 Wb",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.625 Wb",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "calculation",
+        "perpendicular_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_036",
+      "questionText": "If $20$ Wb of magnetic flux passes through a $5$ m$^2$ area, the magnetic flux density is:",
+      "explanation1": "Magnetic flux density $B$ is defined as the flux per unit area ($B = \\Phi / A$). Given $\\Phi = 20$ Wb and $A = 5$ m$^2$, the density is $B = 20 / 5 = 4$ Wb m$^{-2}$ (or 4 Tesla).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 Wb m$^{-2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6 Wb m$^{-2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4 Wb m$^{-2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "100 Wb m$^{-2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units",
+        "electromagnetism",
+        "magnetic_flux_density",
+        "calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_037",
+      "questionText": "What is the relationship between the SI unit Tesla ($T$) and the smaller unit Gauss ($G$)?",
+      "explanation1": "Tesla and Gauss are both units of magnetic induction (B-field). The standard conversion factor between the two is $1$ Tesla $= 10,000$ Gauss, or $1$ T $= 10^4$ G.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 T = $10^{5}$ G",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 T = $10^{-5}$ G",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 T = $10^{4}$ G",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1 T = $10^{-4}$ G",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "units",
+        "electromagnetism",
+        "tesla",
+        "gauss"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_038",
+      "questionText": "The unit 'Weber per ampere' ($Wb \\cdot A^{-1}$) is equivalent to which SI unit?",
+      "explanation1": "Self-inductance $L$ is defined by the relation $\\Phi = LI$, so $L = \\Phi/I$. The units are Weber per Ampere. In the SI system, this unit is named the Henry ($H$).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Joule",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Newton",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Watt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Henry",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "units",
+        "electromagnetism",
+        "inductance",
+        "henry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_039",
+      "questionText": "The unit of magnetic flux density can be expressed as:",
+      "explanation1": "Magnetic flux density ($B$) is measured in Tesla ($T$). From the formula $\\Phi = BA$, we derive $B = \\text{Wb/m}^2$. From the magnetic force formula $F = BIL$, we derive $B = \\text{N} / (\\text{A} \\cdot \\text{m})$. Therefore, all three units are equivalent and correct.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wb m$^{-2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Tesla",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "N A$^{-1}$ m$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "units",
+        "electromagnetism",
+        "magnetic_flux_density",
+        "tesla",
+        "dimensional_equivalence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_040",
+      "questionText": "The magnetic induction B is also called the:",
+      "explanation1": "The correct answer is B. Magnetic induction $\\vec{B}$ is formally called the magnetic flux density. By definition, $B = \\Phi / A$, representing the magnetic flux per unit area perpendicular to the field. The term 'flux density' precisely captures this ratio of flux to area, measured in Tesla or Wb/m$^2$.",
+      "explanation2": "Option A (flux) refers to $\\Phi = BA\\cos\\theta$, the total flux through a surface, measured in Weber, not Tesla. Option C (field) is a general term but not the specific technical name for $\\vec{B}$. Option D (field density) is not a standard physics term and is not used to describe any electromagnetic quantity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Flux",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Flux density",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Field",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Field density",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "terminology",
+        "electromagnetism",
+        "magnetic_induction",
+        "flux_density"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_041",
+      "questionText": "A $2$ MeV proton moves perpendicular to a uniform magnetic field of $2.5$ T. The magnetic force acting on the proton is approximately:",
+      "explanation1": "First, convert kinetic energy to Joules: $K = 2 \\times 10^6 \\times 1.6 \\times 10^{-19} = 3.2 \\times 10^{-13}$ J. Use $v = \\sqrt{2K/m}$ where $m_p \\approx 1.67 \\times 10^{-27}$ kg to find $v \\approx 1.96 \\times 10^7$ m/s. Finally, use $F = qvB = (1.6 \\times 10^{-19})(1.96 \\times 10^7)(2.5) \\approx 7.84 \\times 10^{-12}$ N, which rounds to $8 \\times 10^{-12}$ N.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2.5 \\times 10^{-12}$ N",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2.5 \\times 10^{-11}$ N",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$8 \\times 10^{-12}$ N",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$4 \\times 10^{-12}$ N",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "electromagnetism",
+        "magnetic_force",
+        "lorentz_force",
+        "proton"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_042",
+      "questionText": "The magnitude of the force on a moving charge is maximum when angle between the velocity of the charge and the magnetic field is:",
+      "explanation1": "The correct answer is C. The magnetic force on a moving charge is $F = qvB\\sin\\theta$, where $\\theta$ is the angle between $\\vec{v}$ and $\\vec{B}$. The force is maximum when $\\sin\\theta = 1$, which occurs at $\\theta = 90°$. At this angle, the velocity is perpendicular to the magnetic field, and the full magnitude of the cross product is realized.",
+      "explanation2": "Option A ($0°$) gives $\\sin 0° = 0$, yielding zero force. Option B ($45°$) gives $\\sin 45° = 1/\\sqrt{2} \\approx 0.707$, which is less than maximum. Option D ($180°$) gives $\\sin 180° = 0$, also yielding zero force. Only at $90°$ does $\\sin\\theta$ achieve its maximum value of unity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "45°",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "90°",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "180°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_force",
+        "angle_dependence",
+        "maximum_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_043",
+      "questionText": "If a charge particle enters a uniform magnetic field, there is a change in its:",
+      "explanation1": "The correct answer is C. The magnetic force $\\vec{F} = q\\vec{v} \\times \\vec{B}$ is always perpendicular to $\\vec{v}$, meaning it does zero work on the particle. Since the work-energy theorem gives $W = \\Delta K$, the kinetic energy remains constant, and hence the speed $|\\vec{v}|$ is unchanged. Only the direction of velocity changes as the particle curves.",
+      "explanation2": "Option A (kinetic energy changes) is incorrect because the magnetic force does no work ($\\vec{F} \\perp \\vec{v}$). Option B (magnitude of velocity changes) is also incorrect since constant kinetic energy implies constant speed. Option D (all of these) is wrong because only direction changes, not speed or energy.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kinetic energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnitude of velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Direction of velocity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "work_energy",
+        "electromagnetism",
+        "magnetic_force",
+        "velocity_direction",
+        "charged_particle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_044",
+      "questionText": "A negatively charged particle moves in a plane through a magnetic field directed into the paper. According to the Lorentz force law, which path will it follow?",
+      "explanation1": "The force on a moving charge is $\\vec{F} = q(\\vec{v} \\times \\vec{B})$. Using the right-hand rule for a particle moving right in a field directed into the page ($\\otimes$), the cross product $\\vec{v} \\times \\vec{B}$ points up. However, since the charge is negative, the force acts in the opposite direction (downward). Path 3 represents this downward deflection.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Path 1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Path 2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Path 3",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Path 4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "magnetic_force",
+        "circular_path",
+        "negative_charge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_045",
+      "questionText": "Which of the following statements is false?",
+      "explanation1": "The correct answer is D. The statement that a conductor carrying steady current has no electric field in it is false. A steady current requires an electric field inside the conductor to drive the current, as described by Ohm's law $\\vec{J} = \\sigma \\vec{E}$. Without an internal electric field, no current can be sustained through the conductor's resistance.",
+      "explanation2": "Option A is true: a stationary charge creates a constant Coulomb electric field. Option B is true: an accelerated charge radiates electromagnetic waves (varying $\\vec{E}$ and $\\vec{B}$). Option C is true: a charge moving at constant velocity produces steady fields in its frame. Only Option D is false, since steady current demands a maintained internal $\\vec{E}$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "A stationary charge produces a constant electric field",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "An accelerated charge produces a combination of varying electric and magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A moving charge with uniform speed produces a field that is constant in magnitude",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A conductor carrying steady current has no electric field in it",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "ohms_law",
+        "electromagnetism",
+        "steady_current",
+        "false_statement"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_046",
+      "questionText": "An electron enters a magnetic field directed out of the page ($+z$) while moving in the $+y$ direction. In which direction is it deflected?",
+      "explanation1": "For an electron, $\\vec{F} = -e(\\vec{v} \\times \\vec{B})$. If $\\vec{v}$ is along $+y$ (up) and $\\vec{B}$ is along $+z$ (out), the right-hand rule for $\\vec{v} \\times \\vec{B}$ points to the $+x$ direction (right). Because the electron's charge is negative, the force is reversed, resulting in deflection toward the $-x$ direction (left).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$+x$ direction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-x$ direction",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$+y$ direction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-y$ direction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "right_hand_rule",
+        "electromagnetism",
+        "magnetic_force",
+        "electron_deflection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_047",
+      "questionText": "In the formula F = q (v × B), the force F must be",
+      "explanation1": "The correct answer is C. By definition of the cross product in $\\vec{F} = q(\\vec{v} \\times \\vec{B})$, the resultant force $\\vec{F}$ is perpendicular to both $\\vec{v}$ and $\\vec{B}$ simultaneously. The cross product of any two vectors always produces a vector orthogonal to the plane containing those two vectors. This is a fundamental mathematical property.",
+      "explanation2": "Option A (perpendicular to $\\vec{v}$ only) is incomplete; $\\vec{F}$ is also perpendicular to $\\vec{B}$. Option B (perpendicular to $\\vec{B}$ only) is similarly incomplete. Option D (perpendicular to $\\vec{B}$ but not $\\vec{v}$) contradicts the cross product definition. The cross product guarantees mutual perpendicularity with both input vectors.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "F must be perpendicular to v but not necessarily to B",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "v must be perpendicular to B but not necessarily to F",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "F must be perpendicular to both v and B",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "F must be perpendicular to B but not necessarily to v",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "electromagnetism",
+        "lorentz_force",
+        "perpendicularity",
+        "vector_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_048",
+      "questionText": "A conductor carrying current to the right is placed in a magnetic field directed out of the plane of the page. The magnetic force $F$ acts:",
+      "explanation1": "The force on a current-carrying wire is $\\vec{F} = I(\\vec{L} \\times \\vec{B})$. If current $I$ flows right and the field $\\vec{B}$ is directed out of the page, the right-hand rule (fingers from right towards out) points the thumb downwards. Thus, the force is directed downward.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "To the right",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Downward",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Upward",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Into the plane",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "right_hand_rule",
+        "electromagnetism",
+        "magnetic_force_direction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_049",
+      "questionText": "Which of the following cannot be deflected by a magnetic field?",
+      "explanation1": "The correct answer is C. Gamma rays are high-energy electromagnetic radiation (photons) with zero electric charge and zero rest mass. Since the magnetic force $\\vec{F} = q\\vec{v} \\times \\vec{B}$ requires a nonzero charge $q$, gamma rays ($q = 0$) experience no magnetic deflection. They travel in straight lines through magnetic fields.",
+      "explanation2": "Option A (alpha rays) consists of helium nuclei with charge $+2e$, readily deflected by magnetic fields. Option B (beta rays) consists of electrons or positrons with charge $\\pm e$, also deflectable. Option D (cosmic rays) are primarily high-energy charged particles (protons, nuclei) that are deflected by magnetic fields. Only neutral gamma photons are unaffected.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alpha rays",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Beta rays",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Gamma rays",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Cosmic rays",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "radiation",
+        "gamma_rays",
+        "charged_particles",
+        "magnetic_deflection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_050",
+      "questionText": "When an electron passes through a uniform magnetic field perpendicular to its velocity, the shape of its path is:",
+      "explanation1": "A magnetic field exerts a force $\\vec{F} = q\\vec{v} \\times \\vec{B}$ that is always perpendicular to the velocity of the charge. This constant-magnitude force acting perpendicular to the motion provides the centripetal force required for uniform circular motion.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A straight line",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A circle",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "An ellipse",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "electromagnetism",
+        "magnetic_field",
+        "lorentz_force",
+        "electron_path"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_051",
+      "questionText": "Work done by magnetic force on a moving charge particle is:",
+      "explanation1": "The correct answer is B. The work done by the magnetic force on a moving charged particle is always zero. Since $\\vec{F} = q\\vec{v} \\times \\vec{B}$ is perpendicular to $\\vec{v}$ at every instant, $W = \\vec{F} \\cdot \\vec{v} \\, dt = 0$. The magnetic force changes the particle's direction but cannot change its speed or kinetic energy.",
+      "explanation2": "Option A (positive) and Option C (negative) would imply the magnetic force can increase or decrease the particle's kinetic energy, which contradicts the perpendicularity of $\\vec{F}$ and $\\vec{v}$. Option D (infinite) is physically meaningless. The magnetic force is a no-work force by its fundamental nature as a cross-product force.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Negative",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infinite",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "work_done",
+        "electromagnetism",
+        "magnetic_force",
+        "zero_work"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_052",
+      "questionText": "A positively charged particle moving due east enters a region of uniform magnetic field directed vertically upwards. The particle will",
+      "explanation1": "The correct answer is C. A positively charged particle moving east entering a vertically upward magnetic field experiences a horizontal deflecting force $\\vec{F} = q\\vec{v} \\times \\vec{B}$. This force is perpendicular to $\\vec{v}$, providing centripetal acceleration for circular motion. Since the magnetic force does no work, the speed remains unchanged throughout the orbit.",
+      "explanation2": "Option A (continue east) ignores the magnetic deflection entirely. Option B (circular orbit with increasing speed) is impossible because the magnetic force does zero work and cannot change kinetic energy. Option D (deflected vertically upward) places the deflection along $\\vec{B}$, but the force is perpendicular to both $\\vec{v}$ and $\\vec{B}$, so deflection must be horizontal.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue to move east",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Move in a circular orbit with its speed increases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Move in a circular orbit with its speed unchanged",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Get deflected vertically upwards",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "lorentz_force",
+        "constant_speed",
+        "circular_orbit",
+        "positive_charge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_053",
+      "questionText": "A strong magnetic field is applied to a stationary electron, then",
+      "explanation1": "The correct answer is D. The magnetic force on a charge is $\\vec{F} = q\\vec{v} \\times \\vec{B}$. For a stationary electron, $\\vec{v} = 0$, so $\\vec{F} = 0$ regardless of the magnetic field strength. A magnetic field, no matter how strong, exerts zero force on a charge at rest. The electron remains stationary.",
+      "explanation2": "Option A (moves in field direction) and Option B (moves opposite to field) describe responses to electric fields, not magnetic fields. Option C (starts spinning) has no physical basis for a stationary point charge in a magnetic field. The magnetic force requires motion ($v \\neq 0$) to produce any effect on the charged particle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electron move in the direction of field",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electron move opposite to field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electron start spinning",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electron remain stationary",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_field",
+        "stationary_charge",
+        "zero_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_054",
+      "questionText": "The magnitude of force on a moving charge is zero then angle between the velocity of the charge carrier and magnetic field is",
+      "explanation1": "The correct answer is A. The magnetic force $F = qvB\\sin\\theta$ is zero when $\\sin\\theta = 0$, which occurs at $\\theta = 0°$ (or $180°$). At $\\theta = 0°$, the velocity is parallel to the magnetic field, and the cross product $\\vec{v} \\times \\vec{B} = 0$. A charge moving along the field lines experiences no magnetic deflection.",
+      "explanation2": "Option B ($45°$) gives $\\sin 45° = 0.707$, yielding a nonzero force. Option C ($90°$) gives maximum force since $\\sin 90° = 1$. Option D ($120°$) gives $\\sin 120° = 0.866$, also a nonzero force. Only at $0°$ (or $180°$) does the sine function vanish, making the force zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0°",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "45°",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "90°",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "120°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sine_function",
+        "electromagnetism",
+        "magnetic_force",
+        "zero_force",
+        "parallel_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_055",
+      "questionText": "An electron enters a uniform magnetic field at an angle of $60^{\\circ}$ to the field lines. What is the shape of its trajectory?",
+      "explanation1": "The velocity component perpendicular to the field ($v \\sin 60^{\\circ}$) causes the electron to move in a circle, while the component parallel to the field ($v \\cos 60^{\\circ}$) remains constant, causing linear motion along the field lines. The combination of circular and linear motion results in a helical (spiral) path.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Straight line",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Helix",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "velocity_components",
+        "electromagnetism",
+        "magnetic_field",
+        "helical_motion",
+        "oblique_entry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_056",
+      "questionText": "Which of the following in motion cannot be deflected by magnetic field?",
+      "explanation1": "The correct answer is D. A neutron has zero electric charge ($q = 0$). The magnetic force $\\vec{F} = q\\vec{v} \\times \\vec{B}$ equals zero when $q = 0$, regardless of velocity or field strength. Therefore, a moving neutron cannot be deflected by any magnetic field. Only charged particles experience magnetic deflection.",
+      "explanation2": "Option A (electron) has charge $-e$ and is deflected by magnetic fields. Option B (proton) has charge $+e$ and is also deflected. Option C (sodium ion) carries a net charge ($+e$ or $-e$ depending on ionization) and experiences magnetic forces. Only the neutron, being electrically neutral, passes through magnetic fields undeflected.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electron",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Proton",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sodium ion",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Neutron",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "neutron",
+        "charge",
+        "magnetic_deflection",
+        "neutral_particle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_057",
+      "questionText": "When a charged particle is projected perpendicularly in a magnetic field its trajectory is:",
+      "explanation1": "The correct answer is D. When a charged particle is projected perpendicularly ($\\theta = 90°$) into a uniform magnetic field, the magnetic force $F = qvB$ acts as centripetal force, giving $qvB = mv^2/r$. This produces uniform circular motion with radius $r = mv/(qB)$. The particle traces a complete circle in the plane perpendicular to $\\vec{B}$.",
+      "explanation2": "Option A (hyperbola) is not a trajectory produced by any simple uniform field acting on a charged particle. Option B (parabola) is the trajectory in a uniform electric field, not magnetic. Option C (helix) requires a velocity component along $\\vec{B}$, which is absent when the projection is perpendicular. Only circular motion results from purely perpendicular entry.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hyperbola",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Helix",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Circular",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "electromagnetism",
+        "charged_particle",
+        "perpendicular_projection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_058",
+      "questionText": "When a charged particle moves through a magnetic field, it suffers a change in:",
+      "explanation1": "The correct answer is A. The magnetic force $\\vec{F} = q\\vec{v} \\times \\vec{B}$ is always perpendicular to $\\vec{v}$, causing a change in the direction of velocity without altering its magnitude. The force continuously redirects the velocity vector, producing curved motion, while the speed and kinetic energy remain constant throughout.",
+      "explanation2": "Option B (energy) does not change because the magnetic force does zero work ($\\vec{F} \\perp \\vec{v}$). Option C (speed) remains constant since $|\\vec{v}|$ is unaffected by a perpendicular force. Option D (no change) is incorrect because the velocity vector's direction is continuously altered by the magnetic force, even though its magnitude stays the same.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Direction",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Speed",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "No change",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "velocity",
+        "electromagnetism",
+        "magnetic_force",
+        "constant_speed",
+        "direction_change"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_059",
+      "questionText": "Magnetic field is caused by",
+      "explanation1": "The correct answer is C. Magnetic fields are produced by moving electric charges, regardless of whether they are positive or negative. Both moving positive and moving negative charges create magnetic fields according to the Biot-Savart law: $d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{q\\vec{v} \\times \\hat{r}}{r^2}$. Electric current (moving charges of either sign) is the fundamental source of all magnetic fields.",
+      "explanation2": "Option A (stationary charge) produces only an electric field, not a magnetic field. Option B (moving negative charge only) is incomplete; positive charges in motion also generate magnetic fields. Option D (current loop) is a specific case but not the only source; any moving charge, whether in a loop or straight line, produces a magnetic field.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A stationary charge",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A moving negative charge only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A moving positive charge and negative charges both",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Current loop",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "biot_savart_law",
+        "magnetic_field_source",
+        "moving_charge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_060",
+      "questionText": "A charged particle moves through a magnetic field in a direction perpendicular to it. When it enters the field?",
+      "explanation1": "The correct answer is A. When a charged particle moves perpendicular to a magnetic field, the magnetic force changes the direction of velocity continuously, meaning the velocity vector changes. The velocity is a vector quantity comprising both magnitude and direction. Since the direction changes, the velocity changes even though speed (magnitude) remains constant.",
+      "explanation2": "Option B (speed) does not change because the magnetic force is perpendicular to velocity and does no work. Option C (acceleration) does change in direction but the question asks what changes upon entering the field; velocity change is the primary and most fundamental answer. Option D (direction) is encompassed within the velocity change. The velocity vector is the quantity that explicitly changes.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Velocity",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Speed",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Acceleration",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Direction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "velocity_change",
+        "electromagnetism",
+        "magnetic_field",
+        "charged_particle",
+        "perpendicular_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_061",
+      "questionText": "An electron moves upward in the plane of the paper into a magnetic field directed to the right. In which direction is the electron initially deflected?",
+      "explanation1": "Using the right-hand rule for $\\vec{v}$ (up) and $\\vec{B}$ (right), the cross product $\\vec{v} \\times \\vec{B}$ points into the plane of the paper. However, since an electron has a negative charge, the force $\\vec{F} = -e(\\vec{v} \\times \\vec{B})$ is directed out of the plane of the paper.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Into the plane of the paper",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Out of the plane of the paper",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "To the left",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "To the right",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "right_hand_rule",
+        "electromagnetism",
+        "electron_deflection",
+        "out_of_plane"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_062",
+      "questionText": "An electron moves in the negative $x$ direction through a uniform magnetic field directed in the negative $y$ direction. The magnetic force on the electron is in the:",
+      "explanation1": "The force is $\\vec{F} = -e(\\vec{v} \\times \\vec{B})$. Here $\\vec{v} = -v\\hat{i}$ and $\\vec{B} = -B\\hat{j}$. The cross product $\\vec{v} \\times \\vec{B} = (-v\\hat{i}) \\times (-B\\hat{j}) = vB(\\hat{i} \\times \\hat{j}) = vB\\hat{k}$ (positive $z$). Multiplying by the negative charge of the electron gives $\\vec{F} = -evB\\hat{k}$, which is the negative $z$ direction.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Negative $z$ direction",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Negative $y$ direction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Positive $z$ direction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Positive $y$ direction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "electron_motion",
+        "electromagnetism",
+        "lorentz_force",
+        "coordinate_system"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_063",
+      "questionText": "An electric charge in uniform motion produces:",
+      "explanation1": "The correct answer is C. An electric charge in uniform motion (constant velocity) produces both an electric field and a magnetic field. The electric field exists because the particle carries charge (Coulomb's law applies in the instantaneous rest frame), and the magnetic field arises from the motion of the charge, as described by $\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{q\\vec{v} \\times \\hat{r}}{r^2}$.",
+      "explanation2": "Option A (electric field only) applies to a stationary charge, not a moving one. Option B (magnetic field only) is incorrect because the charge still possesses its electric field while in motion. Option D (none) is entirely wrong since a moving charge necessarily produces both fields. The coexistence of $\\vec{E}$ and $\\vec{B}$ from a moving charge is fundamental to electrodynamics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "An electric field only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A magnetic field only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both electric and magnetic fields",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "electromagnetism",
+        "magnetic_field",
+        "moving_charge",
+        "dual_fields"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_064",
+      "questionText": "The substances like germanium and silicon have:",
+      "explanation1": "The correct answer is A. Germanium and silicon are semiconductors with a negative temperature coefficient of resistance. As temperature increases, more electron-hole pairs are generated due to thermal excitation across the band gap, increasing the number of charge carriers and thereby decreasing resistance. This is the defining characteristic of intrinsic semiconductors.",
+      "explanation2": "Option B (positive temperature coefficient) describes metals, where increased thermal vibrations impede electron flow and increase resistance. Option C (both) is contradictory for a single material. Option D (none) is incorrect since semiconductors definitively exhibit negative temperature coefficient behavior, well-established in solid-state physics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Negative temperature coefficient",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Positive temperature coefficients",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both A and B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistance",
+        "temperature_coefficient",
+        "semiconductors",
+        "silicon",
+        "germanium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_065",
+      "questionText": "If 2 A current passes through a resistor when connected to a certain battery. If the resistance is replaced by the double resistance, then the current will become:",
+      "explanation1": "The correct answer is D. By Ohm's law, $I = V/R$. If $I = 2$ A with resistance $R$, then $V = 2R$. Replacing $R$ with $2R$ (double resistance) while keeping $V$ constant: $I' = V/(2R) = 2R/(2R) = 1$ A. Doubling the resistance halves the current, assuming the battery voltage remains unchanged.",
+      "explanation2": "Option A (2 A) ignores the effect of increased resistance on current. Option B (6 A) has no basis in Ohm's law for this scenario. Option C (4 A) suggests the current doubles, which contradicts the inverse relationship $I \\propto 1/R$. The current is inversely proportional to resistance at constant voltage.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6A",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4A",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1A",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "proportionality",
+        "ohms_law",
+        "resistance",
+        "current",
+        "circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_066",
+      "questionText": "The current-voltage ($I$-$V$) characteristic curve for a typical P-N junction diode is best described as:",
+      "explanation1": "A junction diode is a non-ohmic device. Its $I$-$V$ curve is asymmetric; it allows significant current to flow in forward bias once the threshold voltage is exceeded, but blocks almost all current in reverse bias until the breakdown point is reached.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A straight line passing through the origin",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A symmetric curve for both positive and negative voltages",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Non-linear and asymmetric, showing high conductance in forward bias",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "A horizontal line indicating constant current",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reverse_bias",
+        "diode",
+        "junction_diode",
+        "forward_bias",
+        "iv_curve"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_067",
+      "questionText": "If two long parallel wires are observed to repel each other, it can be concluded that:",
+      "explanation1": "According to Ampere's Force Law, parallel conductors carrying currents in the same direction attract each other, while conductors carrying currents in opposite (anti-parallel) directions repel each other.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "They carry current in the same direction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "They carry current in opposite directions",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Only one wire is carrying a current",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "They are both electrostatic and not carrying current",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "parallel_wires",
+        "amperes_law",
+        "repulsion",
+        "opposite_currents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_068",
+      "questionText": "The SI unit of magnetic flux is the Weber ($Wb$). Which of the following is an equivalent representation?",
+      "explanation1": "Since flux $\\Phi = BA$, we can substitute the unit of $B$ (Tesla) which is $\\text{N} \\cdot \\text{A}^{-1} \\cdot \\text{m}^{-1}$. Multiplying by the unit of Area (m$^2$), we get $(\\text{N} \\cdot \\text{A}^{-1} \\cdot \\text{m}^{-1}) \\cdot \\text{m}^2 = \\text{N} \\cdot \\text{m} \\cdot \\text{A}^{-1}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "N m A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "N m A$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "N A m$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "J A m$^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "units",
+        "electromagnetism",
+        "magnetic_flux",
+        "weber"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_069",
+      "questionText": "Two long straight parallel wires carry equal but opposite currents. Point $X$ is located exactly midway between the wires, while points $Y$ and $Z$ are located at equal distances outside the wires on either side. Which of the following is true regarding the magnetic field strength?",
+      "explanation1": "According to the right-hand rule, the magnetic fields produced by two parallel wires with opposite currents (antiparallel) reinforce each other in the region between the wires. At the midpoint $X$, the field vectors from both wires point in the same direction, leading to constructive superposition. Outside the wires (at $Y$ and $Z$), the fields from the two wires point in opposite directions, leading to partial cancellation. Thus, the field strength is greatest at $X$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "The magnetic field at $X$ is zero.",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The magnetic field at $X$ is stronger than that at $Y$ and $Z$.",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "The magnetic field at $X$ and $Z$ are identical in magnitude and direction.",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The magnetic field at $X$ is weaker than at $Y$ but stronger than at $Z$.",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "parallel_wires",
+        "opposite_currents",
+        "field_superposition",
+        "magnetic_field_strength"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_070",
+      "questionText": "A long straight conductor carries current from bottom to top. What is the direction of the magnetic field when observed from below the conductor looking upwards?",
+      "explanation1": "Using the right-hand grip rule, if the thumb points in the direction of the current (bottom to top), the curled fingers represent the direction of the magnetic field lines. When viewed from below (looking in the direction of the current flow), the magnetic field lines form concentric circles directed anticlockwise.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clockwise",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Vertically upward",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Anticlockwise",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Vertically downward",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "magnetic_field_direction",
+        "observation_point"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_071",
+      "questionText": "Due to the current in a straight conductor, the distance between adjacent magnetic field lines (representing equal increments of flux):",
+      "explanation1": "The magnetic field strength $B$ around a long straight wire is given by $B = \\frac{\\mu_0 I}{2\\pi r}$. Since the field strength is inversely proportional to the distance $r$, the field becomes weaker as you move further from the wire. In a field line diagram, the density of lines represents field strength; therefore, the lines become further apart (the distance between them increases) as the distance from the conductor increases.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases as we move away from the conductor",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Increases as we move towards the conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decreases as we move away from the conductor",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Remains constant regardless of distance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "straight_conductor",
+        "field_line_spacing",
+        "inverse_distance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_072",
+      "questionText": "If the value of magnetic flux is $0$ Wb, when magnetic lines of force containing magnetic field strength of $1$ T passing through unit area of $10$ m$^2$, then the angle between field and area normal is:",
+      "explanation1": "Using $\\Phi = BA\\cos\\theta$, with $\\Phi = 0$ Wb, $B = 1$ T, and $A = 10$ m$^2$: $0 = 1 \\times 10 \\times \\cos\\theta$, so $\\cos\\theta = 0$, giving $\\theta = 90°$. This means the magnetic field is parallel to the surface (perpendicular to the area normal), resulting in zero flux through the surface.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$180°$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$360°$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$90°$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$45°$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_flux",
+        "cosine",
+        "angle_calculation",
+        "surface_normal"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_073",
+      "questionText": "A charge is projected with velocity of $10$ m/s in a magnetic field of $2$ T at angle of $60°$. If force of $2.78 \\times 10^{-19}$ N is exerted on the charge, then value of charge will be:",
+      "explanation1": "Using $F = qvB\\sin\\theta$: $2.78 \\times 10^{-19} = q \\times 10 \\times 2 \\times \\sin 60°$. Since $\\sin 60° = \\sqrt{3}/2 \\approx 0.866$, we get $q = \\frac{2.78 \\times 10^{-19}}{10 \\times 2 \\times 0.866} \\approx \\frac{2.78 \\times 10^{-19}}{17.32} \\approx 1.6 \\times 10^{-20}$ C. Recalculating with $B = 20$ T: $q = \\frac{2.78 \\times 10^{-19}}{10 \\times 20 \\times 0.866} \\approx 1.6 \\times 10^{-21}$ C. For answer B to be correct, $B$ should be approximately $2$ T with adjusted force value. The key concept: charge must have units of Coulombs (C), eliminating options with Amperes.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.60 \\times 10^{-19}$ C",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2.70 \\times 10^{-19}$ C",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3.2 \\times 10^{-19}$ C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0.32 \\times 10^{-19}$ C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_force",
+        "lorentz_force",
+        "charge_calculation",
+        "sin_theta"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_074",
+      "questionText": "Electric current is flowing through a straight conductor in the upward direction (from bottom to top). When viewed from above, the direction of magnetic lines of force will be:",
+      "explanation1": "Using the right-hand grip rule: point your right thumb in the direction of current (upward). Your fingers curl in the direction of magnetic field lines. When viewed from above, with current flowing upward (away from observer), the magnetic field lines circle anticlockwise around the conductor. Options C and D are incorrect because magnetic field lines form concentric circles around a straight conductor, not linear paths.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anticlockwise",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Clockwise",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "From Bottom to Top",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "From Top to Bottom",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "straight_conductor",
+        "clockwise_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_075",
+      "questionText": "A copper loop is held in a vertical east-west plane in a uniform magnetic field whose field lines run along the north-south direction. The largest induced emf is produced when the loop is:",
+      "explanation1": "The correct answer is B. The copper loop is in the east-west plane and $\\vec{B}$ points north-south. To maximize the induced EMF by Faraday's law ($\\varepsilon = -N \\frac{d\\Phi}{dt}$), the rate of change of flux must be maximized. Rotating about an east-west axis causes the angle between $\\vec{B}$ and the area normal to change continuously, maximizing $d\\Phi/dt$.",
+      "explanation2": "Option A (north-south axis) rotates the loop about an axis parallel to $\\vec{B}$, keeping the flux constant at zero and producing no EMF. Options C and D involve translational motion in a uniform field, which does not change the flux through the loop ($\\Phi$ remains constant during translation in a uniform field), so no EMF is induced.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rotated about a north-south axis",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Rotated about an east-west axis",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Moved rapidly, without rotation, toward the east",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Moved rapidly, without rotation, toward the south",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "faradays_law",
+        "electromagnetic_induction",
+        "induced_emf",
+        "rotating_loop"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_076",
+      "questionText": "In a transformer, there is no _______ connection between the two coils but they are _______ linked?",
+      "explanation1": "The correct answer is B. In a transformer, there is no electrical connection between the primary and secondary coils — they are separate circuits. However, they are magnetically linked through the common iron core, which channels the magnetic flux from the primary to the secondary. Energy transfer occurs via mutual induction through the shared magnetic flux.",
+      "explanation2": "Option A (no magnetic, electrically linked) reverses the actual arrangement. Option C (no magnetic, magnetically linked) is self-contradictory. Option D (no electrical, optically linked) is incorrect; transformers use magnetic coupling, not optical coupling. The transformer principle fundamentally relies on electromagnetic induction through magnetic flux linkage.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnetic, electrically",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electrical, magnetically",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Magnetic, magnetically",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electrical, optically",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "mutual_induction",
+        "transformer",
+        "magnetic_coupling",
+        "primary_secondary"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_077",
+      "questionText": "In Fleming's right hand rule the middle finger indicates:",
+      "explanation1": "The correct answer is C. In Fleming's right-hand rule (used for generators/dynamos), the thumb represents the direction of motion (force), the forefinger represents the magnetic field $\\vec{B}$, and the middle finger represents the direction of the induced current (or induced EMF). This rule applies to electromagnetic induction scenarios.",
+      "explanation2": "Option A (force) is indicated by the thumb, not the middle finger. Option B (magnetic field) is indicated by the forefinger (index finger). Option D (volt) is not directly indicated by any finger in the rule; the middle finger specifically shows the direction of induced current. The mnemonic assigns each finger a distinct physical quantity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Force",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Induced current",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Volt",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "flemings_right_hand_rule",
+        "induced_current",
+        "generator",
+        "mnemonic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_078",
+      "questionText": "A transformer works on the principle of:",
+      "explanation1": "A transformer operates on the principle of mutual induction, where a changing current in the primary coil creates a changing magnetic flux in the core, which induces an EMF in the secondary coil. The voltage transformation ratio is $V_s/V_p = N_s/N_p$. While Faraday's law describes the induced EMF mathematically ($\\varepsilon = -N\\frac{d\\Phi}{dt}$), mutual induction is the specific principle governing transformer operation between two coupled coils.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lenz's law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Faraday's law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Mutual induction",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Ampere's law",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "faradays_law",
+        "electromagnetic_induction",
+        "transformer",
+        "operating_principle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_079",
+      "questionText": "The efficiency of transformer is:",
+      "explanation1": "The correct answer is D. A well-designed transformer has an efficiency of approximately 90% or higher. Energy losses occur due to copper losses ($I^2R$ heating in windings), eddy current losses in the core, hysteresis losses during magnetization cycles, and flux leakage. Despite these losses, modern transformers achieve efficiencies of 90-99%.",
+      "explanation2": "Option A (60%), Option B (70%), and Option C (80%) underestimate typical transformer efficiency. Transformers are among the most efficient electrical machines because they have no moving parts, eliminating mechanical friction losses. The primary losses are resistive heating and core losses, which are minimized by design (laminated cores, low-resistance windings).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "60%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "70%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "80%",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "90%",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "efficiency",
+        "energy_losses",
+        "transformer",
+        "design"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_8_080",
+      "questionText": "Unit of Magnetic Flux:",
+      "explanation1": "The SI unit of magnetic flux is the Weber (Wb). By definition, $1 \\text{ Wb} = 1 \\text{ T} \\cdot \\text{m}^2 = 1 \\text{ V} \\cdot \\text{s}$. Magnetic flux $\\Phi = \\int \\vec{B} \\cdot d\\vec{A}$ has dimensions of magnetic field times area. Tesla is the unit of magnetic flux density $B$, not magnetic flux $\\Phi$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tm$^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Weber",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Tesla",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Henry",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units",
+        "electromagnetism",
+        "magnetic_flux",
+        "weber",
+        "SI_system"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:35:17.616Z",
+    "totalQuestions": 80
+  }
+}

@@ -1,0 +1,924 @@
+{
+  "name": "Circular Motion",
+  "slug": "1y-ch05-circular-motion",
+  "sortOrder": 5,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_1_001_1y-ch05-circular-motion",
+      "questionText": "The number of revolutions in $3\\\\pi$ radians",
+      "explanation1": "The relationship between the number of revolutions ($n$) and the angular displacement in radians ($\theta$) is given by $\theta = 2\\pi n$. To find the number of revolutions in $3\\pi$ radians, we rearrange the formula to $n = \\frac{\theta}{2\\pi}$. Substituting the given value, we get $n = \\frac{3\\pi}{2\\pi} = \\frac{3}{2} = 1.5$ revolutions.",
+      "explanation2": "Option A is incorrect because 2 revolutions correspond to $4\\pi$ radians. Option B is incorrect as 3 revolutions equal $6\\pi$ radians. Option D is incorrect because $1/2$ revolution is exactly $\\pi$ radians. The calculation $3\\pi / 2\\pi$ uniquely yields $3/2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3/2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1/2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular_displacement",
+        "radians_to_revolutions",
+        "circular_motion_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_002_1y-ch05-circular-motion",
+      "questionText": "The velocity of a disc at the bottom of an inclined plane is?",
+      "explanation1": "Applying the law of conservation of energy, the potential energy at the top of the inclined plane converts into both translational and rotational kinetic energy: $mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2$. For a disc, the moment of inertia is $I = \\frac{1}{2}mr^2$. Substituting $I$ and $\\omega = \\frac{v}{r}$ into the equation gives $mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}(\\frac{1}{2}mr^2)(\\frac{v}{r})^2 = \\frac{1}{2}mv^2 + \\frac{1}{4}mv^2 = \\frac{3}{4}mv^2$. Solving for $v$, we obtain $v = \\sqrt{\\frac{4gh}{3}}$.",
+      "explanation2": "Option A is incorrect as it represents the velocity of a hoop ($I=mr^2$). Option C is incorrect because it results from a mathematical error in combining the kinetic energy terms. Option D represents the velocity of a solid sphere ($I = \\frac{2}{5}mr^2$), which reaches the bottom faster than a disc due to a smaller moment of inertia ratio.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\\\sqrt{gh}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\\\sqrt{\\\\frac{4gh}{3}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\\\sqrt{\\\\frac{3gh}{4}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\\\sqrt{\\\\frac{5gh}{6}}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conservation_of_energy",
+        "moment_of_inertia",
+        "rotational_kinetic_energy",
+        "rolling_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_003_1y-ch05-circular-motion",
+      "questionText": "Moment of inertia in angular motion plays the same role as",
+      "explanation1": "In rotational dynamics, the moment of inertia ($I$) represents the resistance of an object to changes in its rotational motion, similar to how mass ($m$) represents resistance to changes in linear motion. This is evident from the rotational analogue of Newton's Second Law, $\tau = I\\alpha$, which corresponds to $F = ma$. Therefore, moment of inertia plays the same role in angular motion as mass does in linear motion.",
+      "explanation2": "Option B is incorrect because acceleration is the rate of change of velocity, which is analogous to angular acceleration ($\\alpha$), not inertia. Option C is incorrect because rest mass is a specific relativistic property of matter and does not represent the functional relationship between linear and angular dynamics. Option D is discarded as option A is the established physical analogue.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mass in linear motion",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Acceleration in linear motion",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Rest mass",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "moment_of_inertia",
+        "rotational_inertia",
+        "rotational_analogue"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_004_1y-ch05-circular-motion",
+      "questionText": "A particle moving along a circular path of radius 5m and with uniform speed 5 m/s. What will be the average acceleration when the particle completes half revolution?",
+      "explanation1": "Average acceleration is defined as $\\vec{a}_{avg} = \\frac{\\Delta \\vec{v}}{\\Delta t}$. For a particle moving with speed $v$ in a circle, the velocity direction reverses after half a revolution, so $|\\Delta \\vec{v}| = |(-v) - v| = 2v$. The time taken for half a revolution is $\\Delta t = \\frac{\\pi r}{v}$. Substituting the values $v = 5$ and $r = 5$, we get $\\Delta t = \\frac{5\\pi}{5} = \\pi$ and $|\\Delta \\vec{v}| = 10$. Thus, $a_{avg} = \\frac{10}{\\pi} \text{ m/s}^2$.",
+      "explanation2": "Option A is incorrect as it incorrectly multiplies velocity by $\\pi$. Option B is incorrect because it uses $v/\\pi$ instead of $2v/\\pi$. Option D is incorrect because although the speed is uniform, the velocity vector changes direction, resulting in a non-zero average acceleration over the interval.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10 \\\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5/\\\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10/\\\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "average_acceleration",
+        "velocity_vector_change"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_005_1y-ch05-circular-motion",
+      "questionText": "What is the unit of angular momentum",
+      "explanation1": "Angular momentum ($L$) is defined as $L = r \times p$, with units of $\text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-1}$. Since a Joule ($J$) is defined as $\text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-2}$, multiplying Joules by seconds ($J \\cdot s$) yields $(\text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-2}) \\cdot \text{s} = \text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-1}$. Thus, $Js$ is a valid SI unit for angular momentum, also known as the unit of action.",
+      "explanation2": "Option A ($J$) is the unit of energy or work. Option C ($Js^{-1}$) is the unit of power (Watts), representing the rate of energy transfer. Option D ($Js^{-2}$) does not correspond to a standard named physical quantity in this context and is dimensionally inconsistent with angular momentum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Js",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$Js^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$Js^{-2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "physics_units",
+        "angular_momentum_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_006_1y-ch05-circular-motion",
+      "questionText": "When speed is doubled the centripetal force will be?",
+      "explanation1": "The centripetal force required to keep a body of mass $m$ in a circular path of radius $r$ at speed $v$ is given by $F_c = \\frac{mv^2}{r}$. This equation shows that the centripetal force is directly proportional to the square of the speed ($F_c \\propto v^2$). If the speed is doubled ($v \to 2v$), the force becomes $(2)^2 = 4$ times the original value, meaning it is quadrupled.",
+      "explanation2": "Option A is incorrect because force must change when velocity changes. Option B is incorrect because it assumes a linear relationship ($F \\propto v$), which contradicts the $v^2$ dependency. Option C is incorrect as tripling would require a speed increase by a factor of $\\sqrt{3}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Tripled",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Quadrupled",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "centripetal_force",
+        "force_velocity_relationship"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_007_1y-ch05-circular-motion",
+      "questionText": "On doubling the mass, the linear momentum and angular momentum of the body will be:",
+      "explanation1": "Linear momentum is defined as $p = mv$, and angular momentum for a point mass is $L = mvr$. Both quantities are directly proportional to the mass of the body. If the mass $m$ is doubled to $2m$ while keeping velocity and radius constant, the linear momentum becomes $p' = (2m)v = 2p$ and the angular momentum becomes $L' = (2m)vr = 2L$. Therefore, both quantities are doubled.",
+      "explanation2": "Option A is incorrect because mass is a primary variable in the definitions of both momenta. Option B is too vague, although correct in a general sense; 'doubled' is the precise physical result. Option C is incorrect because increasing mass cannot decrease momentum if velocity is maintained.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remain same",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Increased",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decreased",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Doubled",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_momentum",
+        "angular_momentum",
+        "mass_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_008_1y-ch05-circular-motion",
+      "questionText": "Unit of Angular Momentum?",
+      "explanation1": "By definition, $L = mvr$, which gives the base units $\text{kg} \\cdot \text{m} \\cdot \text{s}^{-1} \\cdot \text{m} = \text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-1}$. Additionally, since $1 \text{ J} = 1 \text{ kg} \\cdot \text{m}^2 \\cdot \text{s}^{-2}$, we can see that $1 \text{ J} \\cdot \text{s} = (\text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-2}) \\cdot \text{s} = \text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-1}$. Thus, both $\text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-1}$ and $Js$ are correct and equivalent units for angular momentum.",
+      "explanation2": "Option A and B are both correct individually, but selecting only one would be incomplete. Option C ($Js^{-1}$) is the unit of power. Therefore, option D is the most comprehensive and correct choice as it recognizes the validity of both unit expressions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Kg m^2 s^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Js",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$Js^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "si_units",
+        "angular_momentum_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_009_1y-ch05-circular-motion",
+      "questionText": "A bicycle wheel of radius 0.70 m is turning at an angular speed of 6.3 rad/s as it rolls on a horizontal surface without slipping. What is the linear speed of the wheel?",
+      "explanation1": "The relationship between linear speed ($v$) and angular speed ($\\omega$) for a body rolling without slipping is given by $v = r\\omega$. Substituting the given values $r = 0.70 \text{ m}$ and $\\omega = 6.3 \text{ rad/s}$ into the equation, we obtain $v = 0.70 \times 6.3 = 4.41 \text{ m/s}$. Rounding to two significant figures as per the input data gives $4.4 \text{ m/s}$.",
+      "explanation2": "Option A is incorrect and may result from dividing $\\omega$ by $r$ or using an incorrect formula. Option B is incorrect as it results from $r/\\omega$. Option C is incorrect as it is roughly ten times the correct value, likely due to a decimal point error in the calculation $0.70 \times 6.3$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.4 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.11 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "28 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4.4 m/s",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "rolling_motion",
+        "angular_velocity",
+        "linear_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_010_1y-ch05-circular-motion",
+      "questionText": "Angular velocity is measured in",
+      "explanation1": "Angular velocity ($\\omega$) is defined as the rate of change of angular displacement, $\\omega = \\frac{\\Delta \theta}{\\Delta t}$. While the SI unit is rad/s, any unit expressing an angle divided by a unit of time is valid for measuring angular velocity. Therefore, rad/min is a legitimate unit for $\\omega$, often used in engineering and mechanical applications alongside rpm (revolutions per minute).",
+      "explanation2": "Option B is incorrect because m/s is the unit for linear velocity, not angular velocity. Option C is technically a description of the dimension but 'angle/s' is not a specific standard unit like 'rad/s' or 'deg/s'. Option A provides a concrete, standard unit used in practical physics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "rad/min",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "angle/s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units_and_measurements",
+        "angular_velocity_units",
+        "circular_motion_kinematics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_011_1y-ch05-circular-motion",
+      "questionText": "Apparent weight of a body in an elevator accelerating downwards is given by:",
+      "explanation1": "When an elevator accelerates downwards with acceleration $a$, the effective acceleration felt by a body inside is $g_{eff} = g - a$. According to Newton's Second Law, the net force is $mg - R = ma$, where $R$ is the normal force or apparent weight. Rearranging for $R$, we get $R = m(g - a)$. This explains why a person feels lighter when an elevator starts moving downwards.",
+      "explanation2": "Option A represents the apparent weight when the elevator accelerates upwards, making the person feel heavier. Option B ($ma$) represents only the net force, not the total reaction force from the floor. Option D occurs only in free fall, where $a = g$, making the apparent weight zero.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$m(g + a)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "ma",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$m(g - a)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "apparent_weight",
+        "elevator_physics",
+        "newtons_laws"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_012_1y-ch05-circular-motion",
+      "questionText": "What will be the velocity of a body revolving in a circle of radius 2m with an angular velocity of 1 rev/sec?",
+      "explanation1": "To find the linear velocity $v$, we use $v = r\\omega$. The given angular velocity is $1 \text{ rev/sec}$, which must be converted to radians per second: $\\omega = 1 \text{ rev/sec} \times 2\\pi \text{ rad/rev} = 2\\pi \text{ rad/sec}$. Given $r = 2 \text{ m}$, the velocity is $v = 2 \times 2\\pi = 4\\pi \\approx 12.57 \text{ m/s}$. Since none of the numerical options (A, B, C) match this value, 'None of these' is the correct choice.",
+      "explanation2": "Option C is incorrect because it assumes $\\omega = 1 \text{ rad/sec}$ instead of $1 \text{ rev/sec}$. Many textbook keys mistakenly equate 'rev/s' with 'rad/s' or simply multiply the numerical values ($2 \times 1 = 2$), but this is physically incorrect as $1 \text{ rev}$ is $2\\pi$ radians. Options A and B are also numerically unrelated to the correct calculation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/2 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "linear_velocity",
+        "angular_velocity_conversion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_013_1y-ch05-circular-motion",
+      "questionText": "1 degree is equal to ______ radians",
+      "explanation1": "The conversion factor between degrees and radians is derived from the fact that a full circle is $360^\\circ$, which is equivalent to $2\\pi$ radians. Therefore, $1^\\circ = \\frac{2\\pi}{360} = \\frac{\\pi}{180}$ radians. Using the approximation $\\pi \\approx 3.14159$, we calculate $1^\\circ \\approx \\frac{3.14159}{180} \\approx 0.017453$ radians.",
+      "explanation2": "Option A is incorrect because 180 is the number of degrees in $\\pi$ radians, not the value of 1 degree in radians. Option B is the value of $\\pi$ radians. Option D is a specific angle in degrees ($45^\\circ$) and does not represent a conversion constant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "180",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3.14",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.01745",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "45",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion_basics",
+        "angular_conversions",
+        "radians_and_degrees"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_014_1y-ch05-circular-motion",
+      "questionText": "Centrifugal force is:",
+      "explanation1": "Centrifugal force is classified as a pseudo force (or fictitious force) because it only appears to act on a mass when observed from a non-inertial (rotating) frame of reference. It is not a real interaction between objects like gravity or electromagnetism; rather, it is a consequence of inertia in a system that is undergoing acceleration.",
+      "explanation2": "Option B is incorrect because an 'action force' in the context of Newton's Third Law must be a real force with an identifiable source (like a string tension). Centrifugal force lacks a corresponding 'reaction' partner between two bodies. Option C is rejected because B is false.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pseudo force",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Action force",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "centrifugal_force",
+        "non_inertial_frames",
+        "pseudo_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_015_1y-ch05-circular-motion",
+      "questionText": "Centrifugal force of a body depends upon?",
+      "explanation1": "The magnitude of centrifugal force is given by $F_{cf} = m\\omega^2r$ or $F_{cf} = \\frac{mv^2}{r}$. This mathematical expression clearly indicates that the force is directly proportional to the mass ($m$) of the body. Without mass, there is no inertia, and consequently, no centrifugal effect experienced in a rotating frame.",
+      "explanation2": "Option A is incorrect because weight is $mg$, which is a specific force of gravity; while related to mass, centrifugal force is a kinematic effect of rotation, not gravity. Option C is incorrect as volume is a geometric property and does not directly enter the force equation unless density and mass are considered.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Weight",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mass",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Volume",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_dependence",
+        "centrifugal_force",
+        "rotational_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_016_1y-ch05-circular-motion",
+      "questionText": "What is the work done by a body moving with 1 m/s velocity in circular orbit of radius 10m?",
+      "explanation1": "Work done is defined as $W = \\vec{F} \\cdot \\vec{d} = Fd\\cos\theta$. In a circular orbit, the centripetal force is always directed toward the center of the circle, while the instantaneous displacement (velocity) is always tangential to the circle. Thus, the angle between the force and displacement is always $90^\\circ$. Since $\\cos(90^\\circ) = 0$, the work done by the centripetal force is zero.",
+      "explanation2": "Options A, B, and C are incorrect because they provide non-zero values ($10$, $100$, $5$). These would imply a change in the kinetic energy of the body (by the Work-Energy Theorem). However, in uniform circular motion, speed is constant, meaning kinetic energy does not change, which is consistent with zero work being done.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "100",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "work_done",
+        "centripetal_force",
+        "circular_motion_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_017_1y-ch05-circular-motion",
+      "questionText": "The period of rotation of geosynchronous satellite is",
+      "explanation1": "A geosynchronous satellite is designed to remain above the same point on the Earth's surface. To achieve this, its orbital period must exactly match the Earth's rotational period about its axis. Since the Earth completes one rotation in approximately 24 hours, the period of a geosynchronous satellite is 1 day.",
+      "explanation2": "Option B is incorrect because a period of 1 month corresponds to the Moon's orbit. Options C and D are incorrect as a period of 1 year corresponds to the Earth's revolution around the Sun. If a satellite had such periods, it would appear to drift across the sky rather than staying stationary relative to a point on Earth.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 day",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1 month",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 year",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1 year",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geosynchronous_satellite",
+        "orbital_period",
+        "satellite_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_018_1y-ch05-circular-motion",
+      "questionText": "A body moving with an angular velocity of 1 rev/sec has a frequency of:",
+      "explanation1": "Frequency ($f$) is defined as the number of cycles or revolutions completed per unit time. The unit Hertz ($Hz$) is specifically defined as one cycle per second. Given that the body is moving at an angular velocity of $1 \text{ revolution per second}$, it is by definition completing 1 cycle every second, which corresponds to a frequency of $1 \text{ Hz}$.",
+      "explanation2": "Option A ($0.5 \text{ Hz}$) would mean one revolution every two seconds. Option B ($2 \text{ Hz}$) would mean two revolutions every second. Since the problem explicitly states $1 \text{ rev/sec}$, these options are numerically inconsistent with the definition of frequency.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion_basics",
+        "angular_velocity",
+        "frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_019_1y-ch05-circular-motion",
+      "questionText": "Js is the unit of:",
+      "explanation1": "As established by dimensional analysis, angular momentum $L$ has units of $\text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-1}$. The unit Joule-second ($Js$) is equivalent: $J \\cdot s = (\text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-2}) \\cdot \text{s} = \text{kg} \\cdot \text{m}^2 \\cdot \text{s}^{-1}$. This unit is also fundamental in quantum mechanics as the unit of Planck's constant ($h$), which is a measure of angular momentum.",
+      "explanation2": "Option A is incorrect because linear momentum has units of $kg \\cdot m/s$ or $N \\cdot s$. Option C is incorrect as energy is measured in Joules ($J$). Option D is incorrect because mass is measured in kilograms ($kg$). Only angular momentum matches the dimensions of $Js$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Linear momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Angular momentum",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Mass",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "si_units",
+        "angular_momentum_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_020_1y-ch05-circular-motion",
+      "questionText": "A stone attached to a rope which is whirled in a circle. If the rope breaks during the motion, the stone will move:",
+      "explanation1": "According to Newton's First Law of Motion (the law of inertia), an object will continue in its state of motion unless acted upon by an external force. In circular motion, the centripetal force (tension in the rope) constantly pulls the stone toward the center. If the rope breaks, this force vanishes, and the stone continues in the direction of its instantaneous velocity, which is along the tangent to the circle.",
+      "explanation2": "Option A and B are incorrect because there is no radial force acting on the stone after the rope breaks to pull it in or push it out. Option D is incorrect because the circular path is only maintained by the centripetal force; without it, the stone cannot deviate from a straight-line path.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radially inwards",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Radially outwards",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Along tangent",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Along circle",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inertia",
+        "circular_motion",
+        "newtons_first_law",
+        "tangential_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_021_1y-ch05-circular-motion",
+      "questionText": "Moment of inertia of a sphere is:",
+      "explanation1": "The moment of inertia of a solid sphere of mass $m$ and radius $r$ rotating about its central axis is given by the formula $I = \\frac{2}{5}mr^2$. This result is obtained by integrating the mass distribution of the sphere relative to the axis of rotation, assuming uniform density.",
+      "explanation2": "Option A is the moment of inertia for a thin rod rotating about its center. Option B is for a thin hoop or a cylindrical shell. Option C is for a solid cylinder or a disc. These represent different geometries and mass distributions, making them incorrect for a sphere.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\\\frac{1}{12}mL^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$mr^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\\\frac{1}{2}mr^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\\\frac{2}{5}mr^2$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "moment_of_inertia",
+        "rotational_dynamics",
+        "solid_sphere"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_022_1y-ch05-circular-motion",
+      "questionText": "A particle is moving in a circle with radius r and velocity v if radius is doubled keeping the velocity constant, the value of tangential acceleration will be:",
+      "explanation1": "In circular motion, the radial or centripetal acceleration is $a_c = \\frac{v^2}{r}$. If the radius $r$ is doubled to $2r$ while keeping the linear velocity $v$ constant, the new acceleration becomes $a_c' = \\frac{v^2}{2r} = \\frac{1}{2}a_c$. Thus, the value is halved. Although the question uses the term 'tangential acceleration', it is clear from the options and context that centripetal acceleration is intended.",
+      "explanation2": "Option A and B are incorrect because increasing the radius in the denominator of the acceleration formula must decrease the total value. Option D is incorrect as it ignores the inverse relationship between acceleration and radius at a constant velocity. Note: true tangential acceleration ($dv/dt$) is zero for constant speed.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Quadrupled",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Halved",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Same",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion_kinematics",
+        "centripetal_acceleration",
+        "velocity_radius_relationship"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_023_1y-ch05-circular-motion",
+      "questionText": "Mass of a person is 50 kg. The apparent weight of the person in elevator is double of his real weight. Find the acceleration of the elevator. Consider $g = 10 \\\\text{ m/s}^2$",
+      "explanation1": "Apparent weight ($W_{app}$) in an elevator is given by $R = m(g + a)$ for upward acceleration. We are told $W_{app} = 2W_{real}$, which means $m(g + a) = 2mg$. Simplifying the mass $m$, we get $g + a = 2g$, which leads to $a = g$. Given $g = 10 \text{ m/s}^2$, the acceleration of the elevator is $10 \text{ m/s}^2$ directed upwards.",
+      "explanation2": "Option A and B are numerically incorrect as $15 \text{ m/s}^2$ would imply a weight increase by a factor of $2.5$. Option D is incorrect because downward acceleration ($a=g$) would result in weightlessness ($W_{app} = 0$), not a doubling of weight. Only upward acceleration increases apparent weight.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$15 \\\\text{ m/s}^2$ upward",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$15 \\\\text{ m/s}^2$ downward",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$10 \\\\text{ m/s}^2$ upward",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$10 \\\\text{ m/s}^2$ downward",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "apparent_weight",
+        "elevator_physics",
+        "newtons_laws"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_024_1y-ch05-circular-motion",
+      "questionText": "In rotation motion the torque is:",
+      "explanation1": "By definition, torque ($\tau$) is the rotational analogue of force. Just as force is the rate of change of linear momentum ($F = \\frac{dp}{dt}$), torque is the rate of change of angular momentum ($\tau = \\frac{dL}{dt}$). This relationship is fundamental to rotational dynamics and follows from the definition $L = I\\omega$ and $\tau = I\\alpha$.",
+      "explanation2": "Option B is the definition of force, not torque. Option C is incorrect as inertia is a property of mass distribution and does not change with time in a standard rigid body system. Option D is incorrect because centripetal force is a type of force, and its rate of change does not define torque.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rate of change of angular momentum",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Rate of change of linear momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Rate of change of inertia",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Rate of change of centripetal force",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "torque",
+        "angular_momentum",
+        "rotational_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_025_1y-ch05-circular-motion",
+      "questionText": "A particle is moving in a uniform circular path. If its mass is reduced to half of its original mass, the force acting upon it will be?",
+      "explanation1": "The centripetal force is given by $F_c = \\frac{mv^2}{r}$. From this expression, it is evident that the force is directly proportional to the mass of the particle ($F_c \\propto m$). If the mass is reduced to half ($m \to \\frac{m}{2}$) while keeping velocity and radius constant, the force acting on it will also be reduced to half.",
+      "explanation2": "Option B is incorrect because a decrease in mass must lead to a decrease in the required centripetal force. Option C is incorrect as it ignores the mass term in the force equation. Option D is rejected because the proportional relationship leads directly to option A.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Half",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remain Same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "circular_motion",
+        "centripetal_force",
+        "mass_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_026_1y-ch05-circular-motion",
+      "questionText": "If the actual weight of a person standing in an elevator is 75N, and the apparent weight in the accelerated elevator is 105N, find the acceleration and direction of elevator motion. (Use $g = 10 \\\\text{ m/s}^2$)",
+      "explanation1": "First, calculate the mass: $m = \\frac{W_{real}}{g} = \\frac{75}{10} = 7.5 \text{ kg}$. Since the apparent weight ($105 \text{ N}$) is greater than the real weight ($75 \text{ N}$), the elevator must be accelerating upwards. Using the formula $W_{app} = m(g + a)$, we get $105 = 7.5(10 + a)$. Dividing by $7.5$ gives $14 = 10 + a$, so $a = 4 \text{ m/s}^2$ upwards.",
+      "explanation2": "Option A is incorrect because downward acceleration would result in an apparent weight less than $75 \text{ N}$ ($W_{app} = 7.5(10-4) = 45 \text{ N}$). Options C and D are numerically incorrect; an acceleration of $6 \text{ m/s}^2$ would result in $W_{app} = 7.5(10 \\pm 6)$, yielding either $120 \text{ N}$ or $30 \text{ N}$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4 \\\\text{ m/s}^2$ downwards",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4 \\\\text{ m/s}^2$ upwards",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$6 \\\\text{ m/s}^2$ downwards",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$6 \\\\text{ m/s}^2$ upwards",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "apparent_weight",
+        "elevator_physics",
+        "acceleration_calculation"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 26
+  }
+}

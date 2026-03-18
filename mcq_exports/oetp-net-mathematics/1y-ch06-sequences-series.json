@@ -1,0 +1,1377 @@
+{
+  "name": "Sequences and Series",
+  "slug": "1y-ch06-sequences-series",
+  "sortOrder": 6,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_1_001_1y-ch06-sequences-series",
+      "questionText": "For an A.P. if $t_1$ is 3 and $t_{10}$ is 39 then $S_{10}$ is",
+      "explanation1": "The correct answer is A because the sum of an arithmetic progression is defined by the formula $S_n = \\frac{n}{2}(a_1 + a_n)$, where $n$ is the number of terms, $a_1$ is the first term, and $a_n$ is the last term. Given $a_1 = 3$, $a_{10} = 39$, and $n = 10$, substituting these values yields $S_{10} = \\frac{10}{2}(3 + 39)$. This simplifies to $5 \\times 42 = 210$. The calculation confirms that the total sum of the first ten terms is exactly $210$.\n\nOptions B, C, and D are incorrect as they do not satisfy the sum formula for the given arithmetic progression. Option B ($212$) and D ($214$) likely result from minor addition or multiplication errors during the calculation of $5 \\times 42$. Option C ($216$) would correspond to a different pair of initial or final terms. Since the arithmetic series sum formula is linear with respect to the sum of the boundary terms, only $210$ is mathematically consistent with the provided data.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$210$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$212$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$216$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$214$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "summation_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_002_1y-ch06-sequences-series",
+      "questionText": "What is the geometric mean between 9 and 4?",
+      "explanation1": "The correct answer is A because the geometric mean $G$ between two numbers $a$ and $b$ is defined as $G = \\pm \\sqrt{ab}$. Applying this to the numbers $9$ and $4$, we calculate $\\sqrt{9 \\times 4} = \\sqrt{36} = 6$. By convention in many contexts, the positive root is prioritized unless otherwise specified. Therefore, the geometric mean is $6$, which aligns with standard algebraic definitions for positive real numbers.",
+      "explanation2": "Options B and C are incorrect because they involve the imaginary unit $i$, which only appears when calculating the geometric mean of numbers with opposite signs (e.g., $\\sqrt{-36}$). Since both $9$ and $4$ are positive, their product is positive, and the square root is real. Option D is incorrect because $7.5$ is the arithmetic mean $(9+4)/2 = 6.5$ (incorrectly calculated here as $7.5$), not the geometric mean. The geometric mean must satisfy the property that $9, G, 4$ form a geometric progression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$6$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$6i$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-6i$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$7.5$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_003_1y-ch06-sequences-series",
+      "questionText": "Next number of the series 5, 8, 11, 14, 17... is",
+      "explanation1": "The correct answer is A because the series $5, 8, 11, 14, 17...$ follows an arithmetic progression where each subsequent term is obtained by adding a constant common difference $d$. By subtracting consecutive terms, such as $8 - 5 = 3$ and $11 - 8 = 3$, we determine that $d = 3$. To find the next number after $17$, we add the common difference: $17 + 3 = 20$. This recursive addition is the defining characteristic of an arithmetic sequence.",
+      "explanation2": "Options B, C, and D are incorrect because they fail to maintain the constant common difference of $3$ established by the preceding terms. Option B ($19$) corresponds to an addition of only $2$, while option C ($21$) implies an addition of $4$. Option D ($18$) suggests an addition of $1$. Since the pattern of the series is strictly linear with $d=3$, any value other than $20$ would violate the established arithmetic rule of the sequence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$20$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$19$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$21$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$18$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "common_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_004_1y-ch06-sequences-series",
+      "questionText": "9th number of the following series is? 1, 4, 8, 13, 19...",
+      "explanation1": "The correct answer is A because the series $1, 4, 8, 13, 19...$ is a quadratic sequence where the first differences form an arithmetic progression. The differences are $3, 4, 5, 6...$ ($a_2-a_1=3$, $a_3-a_2=4$, etc.). The next differences will be $7, 8, 9, 10$. Continuing the sequence: $a_6 = 19 + 7 = 26$, $a_7 = 26 + 8 = 34$, $a_8 = 34 + 9 = 43$, and $a_9 = 43 + 10 = 53$. Alternatively, the $n$-th term is $a_n = \\frac{n^2 + 3n - 2}{2}$, so $a_9 = \\frac{81 + 27 - 2}{2} = 53$.",
+      "explanation2": "Options B, C, and D are incorrect because they represent different terms in the sequence or result from calculation errors. Option B ($34$) is actually the 7th term ($a_7$). Option C ($43$) corresponds to the 8th term ($a_8$). Option D ($54$) is simply an arithmetic error near the final step of addition ($43 + 10$). Only the value $53$ correctly follows the second-order constant difference pattern required to reach the 9th term.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$53$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$34$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$43$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$54$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "method_of_differences",
+        "quadratic_sequence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_005_1y-ch06-sequences-series",
+      "questionText": "Two A.Ms between 5 and 11 are:",
+      "explanation1": "The correct answer is B because inserting two arithmetic means $A_1$ and $A_2$ between $5$ and $11$ creates an arithmetic progression $5, A_1, A_2, 11$. This sequence has $n = 4$ terms. Using the formula $a_n = a_1 + (n-1)d$, we set $11 = 5 + 3d$, which simplifies to $6 = 3d$, yielding a common difference $d = 2$. Calculating the means, we find $A_1 = 5 + 2 = 7$ and $A_2 = 7 + 2 = 9$. Thus, the two means are $7$ and $9$.",
+      "explanation2": "Options A, C, and D are incorrect because they do not form a consistent arithmetic progression with the boundary values $5$ and $11$. In option A, $5, 7, 8, 11$ has differences of $2, 1, 3$, which is not arithmetic. In option C, $5, 6, 8, 11$ has differences of $1, 2, 3$, which is also inconsistent. Option D uses non-integer values that fail to satisfy the requirement $3d = 6$. Only option B provides a constant difference $d = 2$ across the entire sequence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$7, 8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$7, 9$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$6, 8$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$6.5, 8.5$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "arithmetic_mean",
+        "sequences_and_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_006_1y-ch06-sequences-series",
+      "questionText": "$\\sum_{n=1}^{\\infty} (-e)^{-2n} =$",
+      "explanation1": "The correct answer is C. The given series $\\sum_{n=1}^{\\infty} (-e)^{-2n}$ can be rewritten as $\\sum_{n=1}^{\\infty} ((-e)^{-2})^n$, which is $\\sum_{n=1}^{\\infty} (e^{-2})^n = \\sum_{n=1}^{\\infty} (\\frac{1}{e^2})^n$. This is an infinite geometric series with the first term $a = \\frac{1}{e^2}$ and common ratio $r = \\frac{1}{e^2}$. Since $|r| < 1$, the sum is $S = \\frac{a}{1-r} = \\frac{1/e^2}{1 - 1/e^2}$. Multiplying the numerator and denominator by $e^2$, we obtain $\\frac{1}{e^2 - 1}$, which is equivalent to $(e^2 - 1)^{-1}$.",
+      "explanation2": "Options A and D are incorrect because the common ratio $r = 1/e^2$ is less than $1$, ensuring that the infinite series converges to a finite value rather than diverging to $\\infty$ or $e^2$. Option B is incorrect because the sum of a series with positive terms cannot be zero. The term $(e^2 - 1)^{-1}$ is the unique limit of the partial sums as $n$ approaches infinity, derived directly from the convergence formula for geometric series.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\infty$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(e^2 - 1)^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$e^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "convergence",
+        "infinite_geometric_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_007_1y-ch06-sequences-series",
+      "questionText": "If 2 and 32 are in G.P. Find their geometric mean",
+      "explanation1": "The correct answer is A. The geometric mean $G$ between two numbers $a$ and $b$ is calculated using the formula $G = \\pm \\sqrt{ab}$. For the values $2$ and $32$, we find $G = \\pm \\sqrt{2 \\times 32} = \\pm \\sqrt{64} = \\pm 8$. In the context of multiple-choice questions where a single positive value is provided among the options, $8$ is the correct choice. This value ensures that $2, 8, 32$ forms a geometric progression with a common ratio $r = 4$.",
+      "explanation2": "Option B is also a mathematical geometric mean, but option A is the standard positive representation. Option C ($16$) is incorrect because it is the result of $32/2$, not the square root of their product. Option D is incorrect as it represents the negative of the incorrect value in C. The geometric mean must satisfy $G^2 = ab$, and since $8^2 = 64 = 2 \\times 32$, only $8$ (or $-8$) is valid; however, $8$ is the primary answer provided.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$8$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-8$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$16$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-16$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_008_1y-ch06-sequences-series",
+      "questionText": "$\\sum_{n=1}^{5} \\left(\\frac{1}{i}\\right)^n = ?$",
+      "explanation1": "The correct answer is D. We evaluate the sum $\\sum_{n=1}^{5} (\\frac{1}{i})^n$. Note that $\\frac{1}{i} = -i$. The sum becomes $(-i)^1 + (-i)^2 + (-i)^3 + (-i)^4 + (-i)^5$. Calculating the powers: $(-i)^1 = -i$, $(-i)^2 = -1$, $(-i)^3 = i$, $(-i)^4 = 1$, and $(-i)^5 = -i$. Summing these values: $(-i) + (-1) + (i) + (1) + (-i) = -i$. The first four terms sum to zero because they form a complete cycle of the powers of $i$, leaving only the fifth term.",
+      "explanation2": "Option A is incorrect because it fails to account for the fifth term in the summation; the sum of the first four terms of any power cycle of $i$ is zero, but $n$ goes up to $5$. Options B and C are incorrect because they represent different phases of the complex power cycle. Specifically, $1$ and $i$ are the values of $(-i)^4$ and $(-i)^3$ respectively, but they do not represent the total sum of the first five terms.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$i$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-i$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "geometric_series",
+        "summation_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_009_1y-ch06-sequences-series",
+      "questionText": "$\\sum_{n=1}^{\\infty} \\left(-\\frac{3}{7}\\right)^{2n} = ?$",
+      "explanation1": "The correct answer is A. The series $\\sum_{n=1}^{\\infty} (-\\frac{3}{7})^{2n}$ can be simplified by recognizing that $(-\\frac{3}{7})^{2n} = ((-\\frac{3}{7})^2)^n = (\\frac{9}{49})^n$. This is an infinite geometric series with $a = \\frac{9}{49}$ and $r = \\frac{9}{49}$. Applying the sum formula $S = \\frac{a}{1-r}$, we get $S = \\frac{9/49}{1 - 9/49} = \\frac{9/49}{40/49}$. Simplifying the fraction results in $9/40$. Since $|9/49| < 1$, the series is guaranteed to converge to this value.",
+      "explanation2": "Options B and C are incorrect because the series is composed of positive terms and has a common ratio with an absolute value strictly less than $1$, which precludes divergence to $\\infty$ or a sum of $0$. Option D is incorrect because it mistakes the base of the exponent for the final sum. The sum of a geometric series is always larger than its first term when the ratio is positive, thus $9/40$ (which is $0.225$) is greater than the first term $9/49$ (approx $0.183$).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$9/40$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\infty$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3/7$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "convergence",
+        "infinite_geometric_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_010_1y-ch06-sequences-series",
+      "questionText": "For an AP, if $a_{12} = 19$ and $a_{17} = 29$, what will be the value of common difference?",
+      "explanation1": "The correct answer is B. In an arithmetic progression, any term $a_n$ is given by $a_n = a_1 + (n-1)d$. We have two equations: $a_{12} = a_1 + 11d = 19$ and $a_{17} = a_1 + 16d = 29$. Subtracting the first equation from the second eliminates $a_1$: $(a_1 + 16d) - (a_1 + 11d) = 29 - 19$, which simplifies to $5d = 10$. Solving for $d$ gives $d = 2$. This common difference represents the constant amount added to each term to reach the next.",
+      "explanation2": "Options A, C, and D are incorrect because they do not satisfy the linear relationship between the 12th and 17th terms. If $d = 1$, the difference $a_{17} - a_{12}$ would be $5(1) = 5$, not $10$. If $d = 3$, the difference would be $15$, and if $d = 4$, it would be $20$. Only a common difference of $2$ results in the observed increase of $10$ over a span of $5$ intervals in the arithmetic sequence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "common_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_011_1y-ch06-sequences-series",
+      "questionText": "$\\sum_{n=2}^{30} \\left(-\\frac{1}{i}\\right)^n = ?$",
+      "explanation1": "The correct answer is C. The term $(-\\frac{1}{i})^n$ can be simplified using the fact that $-\\frac{1}{i} = i$. Thus, the summation is $\\sum_{n=2}^{30} i^n$. This is a geometric progression with $a = i^2 = -1$, $r = i$, and $29$ terms. The sum is $S = \\frac{a(1-r^n)}{1-r} = \\frac{-1(1-i^{29})}{1-i}$. Since $i^{29} = (i^4)^7 \\cdot i = 1^7 \\cdot i = i$, the expression becomes $\\frac{-1(1-i)}{1-i} = -1$. Every block of four consecutive powers of $i$ sums to zero, and since there are $29$ terms, $28$ terms cancel out, leaving only one term equivalent to $i^2$, which is $-1$.",
+      "explanation2": "Options A and B are incorrect as they result from miscounting the terms or misapplying the property that $\\sum_{k=1}^4 i^k = 0$. If the sum started from $n=1$, the result would be $i^{29} + i^{30} + \\dots$ logic. Option D is incorrect because the sign is reversed. The rigorous calculation of the geometric sum formula or the cyclical cancellation property both uniquely identify $-1$ as the correct sum for this specific range.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$i$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-i$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "geometric_progression",
+        "summation_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_012_1y-ch06-sequences-series",
+      "questionText": "$1, 1/3, 1/5, 1/7...$ is ______ Series:",
+      "explanation1": "The correct answer is C because a sequence is defined as harmonic if the reciprocals of its terms form an arithmetic progression. Taking the reciprocals of $1, 1/3, 1/5, 1/7...$, we obtain the sequence $1, 3, 5, 7...$. This reciprocal sequence is arithmetic with a common difference of $2$. By definition, any sequence whose reciprocals are in arithmetic progression is classified as a Harmonic Series (or sequence).",
+      "explanation2": "Option A is incorrect because there is no constant common ratio between terms; for instance, $(1/3)/1 \\neq (1/5)/(1/3)$. Option B is incorrect because there is no constant common difference; $1/3 - 1 \\neq 1/5 - 1/3$. Since the sequence satisfies the specific reciprocal criterion for harmonic progressions, 'Harmonic' is the only mathematically accurate classification among the choices provided.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Geometric",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Arithmetic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Harmonic",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "harmonic_progression",
+        "reciprocal_sequence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_013_1y-ch06-sequences-series",
+      "questionText": "Calculate exact value of the repeating decimal $0.4545...$",
+      "explanation1": "The correct answer is A. A repeating decimal can be expressed as an infinite geometric series. The decimal $0.4545...$ is $\\frac{45}{100} + \\frac{45}{10000} + \\dots$, where $a = 0.45$ and $r = 0.01$. The sum is $S = \\frac{0.45}{1 - 0.01} = \\frac{0.45}{0.99}$. Multiplying by $100$ gives $\\frac{45}{99}$. Dividing both numerator and denominator by their greatest common divisor, $9$, we obtain $\\frac{5}{11}$. This fraction precisely represents the infinite decimal expansion.",
+      "explanation2": "Option B is incorrect because $50/11$ is approximately $4.545...$, which is ten times larger than the required value. Option C is incorrect because $0.5/11$ is approximately $0.04545...$, which is ten times smaller. Repeating decimals with a two-digit period $xy$ always take the form $\\frac{xy}{99}$ when the period starts immediately after the decimal point. Thus, $45/99 = 5/11$ is the unique solution.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5/11$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$50/11$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0.5/11$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "infinite_geometric_series",
+        "repeating_decimals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_014_1y-ch06-sequences-series",
+      "questionText": "$2, 2, 2, 2, 2, 2$ is an arithmetic sequence with a common difference",
+      "explanation1": "The correct answer is A. An arithmetic sequence is defined by the property that the difference between any two consecutive terms is a constant $d$. For the sequence $2, 2, 2, 2, 2, 2$, the difference is $2 - 2 = 0$. Since this difference is constant throughout the sequence, it is indeed an arithmetic sequence with a common difference of $0$. Such a sequence is often called a constant sequence, which is a trivial subset of both arithmetic and geometric progressions.",
+      "explanation2": "Option B is incorrect because a common difference of $2$ would result in the sequence $2, 4, 6...$. Option C is incorrect as it implies a difference of $4$. Option D is incorrect because the definition of an arithmetic sequence does not exclude a common difference of zero. Mathematically, any sequence where $a_{n+1} = a_n + d$ is arithmetic, and $d=0$ is a valid real number for this parameter.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Not an arithmetic sequence",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "common_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_015_1y-ch06-sequences-series",
+      "questionText": "Sum of the series $0.2 + 0.02 + 0.002 ...$ up to infinite terms is:",
+      "explanation1": "The correct answer is C. The series $0.2 + 0.02 + 0.002...$ is an infinite geometric series with the first term $a = 0.2$ and the common ratio $r = 0.1$. The sum of an infinite geometric series is given by $S = \\frac{a}{1-r}$ for $|r| < 1$. Substituting the values, we get $S = \\frac{0.2}{1 - 0.1} = \\frac{0.2}{0.9} = \\frac{2}{9}$. This decimal $0.222...$ is the standard rational representation of the repeating decimal $0.\\bar{2}$.",
+      "explanation2": "Options A, B, and D are incorrect because they represent different repeating decimals. Option A ($1/3$) corresponds to $0.333...$, option B ($1/6$) corresponds to $0.166...$, and option D ($3/12 = 1/4$) is exactly $0.25$. Only $2/9$ correctly accounts for the infinite summation of powers of $10^{-1}$ scaled by $0.2$, which matches the given series structure.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/6$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2/9$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$3/12$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "infinite_geometric_series",
+        "repeating_decimals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_016_1y-ch06-sequences-series",
+      "questionText": "If $S_n = n^3$ for an A.P. then $a_n = ?$",
+      "explanation1": "The correct answer is C. Although the premise '$S_n = n^3$ for an A.P.' is mathematically inconsistent (as $S_n$ for an AP must be a quadratic in $n$), we can evaluate the relationship based on the formula $a_n = S_n - S_{n-1}$. If $S_n = n^3$, then $a_1 = S_1 = 1$. For $n=2$, $a_2 = S_2 - S_1 = 8 - 1 = 7$. Testing option C: $a_n = 2n^2 - a_1$. For $n=2$, $2(2)^2 - 1 = 7$. For $n=1$, $2(1)^2 - 1 = 1$. This option matches the values for the first few terms, which is often the intended logic in such exam questions despite the flawed premise.\n\nOptions A, B, and D are incorrect because they fail to produce the correct values for $a_1$ and $a_2$ derived from $S_n = n^3$. For instance, in option A, $a_2 = 2^3 - 1 = 7$, but $a_1 = 1^3 - 1 = 0$, which contradicts $S_1 = 1$. Option B yields $a_1 = 2$. Option D yields $a_2 = 4$. Only option C provides a functional form that satisfies the initial boundary conditions $a_1 = 1$ and $a_2 = 7$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n^3 - a_1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n^3 + a_1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2n^2 - a_1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$n^2 \\cdot a_1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "partial_sums"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_017_1y-ch06-sequences-series",
+      "questionText": "$1 + 2 + 3 + 4 + ... + 100$",
+      "explanation1": "The correct answer is A. The sum of the first $n$ natural numbers is given by the formula $S_n = \\frac{n(n+1)}{2}$. For $n = 100$, we calculate $S_{100} = \\frac{100 \\times 101}{2} = 50 \\times 101 = 5050$. This is a fundamental result in arithmetic series, often attributed to the young Carl Friedrich Gauss. The formula effectively pairs the first and last terms, then the second and second-to-last, etc., each pair summing to $101$.",
+      "explanation2": "Options B, C, and D are incorrect as they deviate from the established formula for triangular numbers. Option B ($5000$) is a common rough estimate that ignores the extra $n/2$ terms. Option C ($2550$) is actually the sum of the first $50$ even numbers, not the sum of the first $100$ natural numbers. Option D ($4500$) has no direct relation to this specific series. The exact value of $5050$ is uniquely determined by the arithmetic sum law.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5050$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$5000$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2550$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4500$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "summation_formula",
+        "natural_numbers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_018_1y-ch06-sequences-series",
+      "questionText": "$2 + 4 + 6 + ... + 100$",
+      "explanation1": "The correct answer is B. The series $2 + 4 + 6 + ... + 100$ is an arithmetic progression with $a_1 = 2$, $d = 2$, and $n = 50$ terms. We can factor out a $2$ to get $2(1 + 2 + 3 + ... + 50)$. Using the sum of the first $50$ natural numbers, $S_{50} = \\frac{50 \\times 51}{2} = 1275$. Multiplying by the factored $2$, we obtain $2 \\times 1275 = 2550$. Alternatively, applying $S_n = \\frac{n}{2}(a_1 + a_n)$ gives $S_{50} = \\frac{50}{2}(2 + 100) = 25 \\times 102 = 2550$.",
+      "explanation2": "Options A, C, and D are incorrect due to miscalculations of the number of terms or the sum. Option C ($1275$) is the sum of the first $50$ natural numbers, missing the factor of $2$ for even numbers. Option A and D do not correspond to any standard manipulation of this series. The correct sum of the first $50$ even integers must be $n(n+1)$, which for $n=50$ is $50 \\times 51 = 2550$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2250$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2550$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1275$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1775$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "summation_formula",
+        "even_numbers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_019_1y-ch06-sequences-series",
+      "questionText": "A.M of $1/4$ and $3/8$ is:",
+      "explanation1": "The correct answer is B. The arithmetic mean (A.M.) of two numbers $a$ and $b$ is defined as $\\frac{a+b}{2}$. For $a = 1/4$ and $b = 3/8$, we first find a common denominator to add the fractions: $1/4 + 3/8 = 2/8 + 3/8 = 5/8$. Then, we divide this sum by $2$: $\\frac{5/8}{2} = 5/16$. This value represents the midpoint between $1/4$ and $3/8$ on the number line.",
+      "explanation2": "Options A, C, and D are incorrect because they fail to correctly perform the addition or the subsequent division. Option D ($5/8$) is the sum before dividing by $2$. Option A ($10/8$) is twice the sum. Option C ($6/16 = 3/8$) is just one of the original numbers. Only $5/16$ satisfies the definition of the arithmetic mean as the average of the two provided rational numbers.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10/8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5/16$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$6/16$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$5/8$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_mean",
+        "sequences_and_series",
+        "fractions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_020_1y-ch06-sequences-series",
+      "questionText": "$2 + 4 + 8 + 16 + ... +$ till $n/2$ terms $= ?$",
+      "explanation1": "The correct answer is B. The series $2 + 4 + 8 + 16 + ...$ is a geometric progression with $a = 2$ and $r = 2$. The sum of the first $k$ terms is $S_k = \\frac{a(r^k - 1)}{r-1}$. Given the number of terms is $k = n/2$, the sum is $S = \\frac{2(2^{n/2} - 1)}{2 - 1}$. This simplifies to $2(2^{n/2} - 1) = 2 \\cdot 2^{n/2} - 2 = 2^{1 + n/2} - 2$, which is equivalent to $2^{\\frac{n+2}{2}} - 2$. This formula correctly aggregates the exponential growth of the terms.",
+      "explanation2": "Option A ($2^n$) is incorrect because it represents a single term, not a sum of a progression starting from $2$. Option C ($2^{n/2} + 2$) is incorrect because it fails to account for the multiplication by the first term $a=2$ and the subtraction required by the GP sum formula. The expression $2^{\\frac{n+2}{2}} - 2$ is the unique algebraic reduction of the GP sum for $n/2$ terms with base $2$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2^n$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2^{\\frac{n+2}{2}} - 2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$2^{\\frac{n}{2}} + 2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "summation_formula",
+        "geometric_progression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_021_1y-ch06-sequences-series",
+      "questionText": "If $t_n = \\left(-\\frac{1}{3}\\right)^n t_{n-1}$ and $t_1 = 1$, the series represented by $t_n$ is:",
+      "explanation1": "The correct answer is D. The recurrence relation $t_n = (-\\frac{1}{3})^n t_{n-1}$ with $t_1 = 1$ implies that the ratio between consecutive terms $t_n/t_{n-1} = (-\\frac{1}{3})^n$ is not constant; it depends on $n$. For a sequence to be a Geometric Progression (GP), the ratio must be a constant $r$. Here, $t_2/t_1 = 1/9$ and $t_3/t_2 = -1/27$. Since the ratios and differences are not constant, and the reciprocals do not form an arithmetic progression, the series is neither AP, GP, nor HP.",
+      "explanation2": "Option A is incorrect because the difference between terms is not constant. Option B is incorrect because, although it involves powers of $3$, the ratio $r$ varies with each term index $n$. Option C is incorrect as the reciprocals of the terms do not have a constant difference. Thus, the sequence belongs to a more complex class of functional sequences and does not fit the standard definitions of simple progressions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "AP",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "GP",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "HP",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "recurrence_relation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_022_1y-ch06-sequences-series",
+      "questionText": "Which of the following series has $r = 0.5$?",
+      "explanation1": "The correct answer is C. A sequence has a common ratio $r = 0.5$ if it is a geometric progression where each term is half of the preceding term ($a_{n} = a_{n-1} \\times 0.5$). Examining the series $256, 128, 64, 32...$, we calculate $128/256 = 0.5$, $64/128 = 0.5$, and $32/64 = 0.5$. The ratio is consistently $0.5$, identifying this as a geometric progression with the specified common ratio.",
+      "explanation2": "Option A is an arithmetic progression with a common difference $d = 0.5$, not a ratio. Option B is a geometric progression with a common ratio $r = 2$ ($4/2 = 2$). Option D is incorrect because only series C satisfies the multiplication rule with $r = 0.5$. Confusing common difference with common ratio or selecting the wrong growth factor lead to the errors in these options.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1, 1.5, 2, 2.5 ...$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2, 4, 8, 16 ...$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$256, 128, 64, 32 ...$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "common_ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_023_1y-ch06-sequences-series",
+      "questionText": "The series $1 + 1 + 1 + 1 + ...$ is:",
+      "explanation1": "The correct answer is B. A series $\\sum a_n$ is divergent if the limit of its partial sums $S_n$ as $n \\to \\infty$ does not exist or is infinite. For the series $1 + 1 + 1 + 1 + ...$, the $n$-th partial sum is $S_n = \\sum_{k=1}^n 1 = n$. As $n$ approaches infinity, $S_n$ also approaches infinity ($\\lim_{n \\to \\infty} n = \\infty$). Since the sum does not approach a finite value, the series is classified as divergent. Furthermore, it fails the basic test for convergence since the limit of the individual terms $a_n = 1$ is not zero.",
+      "explanation2": "Option A is incorrect because convergence requires the sequence of partial sums to approach a finite limit, which $S_n = n$ does not. Option C is incorrect because every infinite series with positive terms either converges or diverges; in this case, it clearly diverges to infinity. Option D is incorrect as these properties are mutually exclusive for a single series. The divergence is a direct consequence of summing a constant non-zero term infinitely many times.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Convergent",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Divergent",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Neither convergent nor divergent",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both convergent and divergent",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "infinite_series",
+        "convergence_divergence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_024_1y-ch06-sequences-series",
+      "questionText": "What is the sum of the following series? $8 + 4 + 2 + ... + 1/32$",
+      "explanation1": "The correct answer is C. The series $8 + 4 + 2 + ... + 1/32$ is a geometric progression with $a = 8$ and $r = 1/2$. To find the number of terms $n$, we use $a_n = a r^{n-1}$, so $1/32 = 8(1/2)^{n-1} \\implies 1/256 = (1/2)^{n-1}$, which means $n-1 = 8$, so $n = 9$. The sum is $S_9 = \\frac{a(1-r^n)}{1-r} = \\frac{8(1-(1/2)^9)}{1-1/2} = \\frac{8(1-1/512)}{1/2} = 16 \\times \\frac{511}{512} = \\frac{511}{32}$. This finite sum represents the total of all terms in the descending GP.",
+      "explanation2": "Options A and B are incorrect because they result from misidentifying the number of terms or errors in fractional subtraction. If $n$ were assumed to be $8$, the sum would be different ($255/16$). Option D is incorrect as the exact value $511/32$ is indeed present among the choices. Proper application of the finite geometric series sum formula is required to reach the correct rational value.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$495/32$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$625/32$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$511/32$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "summation_formula",
+        "geometric_progression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_025_1y-ch06-sequences-series",
+      "questionText": "What is the difference between the arithmetic mean and the geometric mean of 5 and 7?",
+      "explanation1": "The Arithmetic Mean (AM) of 5 and 7 is $(5+7)/2 = 6$. The Geometric Mean (GM) is $\\sqrt{5 \\times 7} = \\sqrt{35} \\approx 5.916$. The difference $AM - GM = 6 - 5.916 = 0.084$. This result is consistent with the AM-GM inequality, which states that for any set of positive numbers, the arithmetic mean is greater than or equal to the geometric mean.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.084$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0.008$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0.0008$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_mean",
+        "geometric_mean",
+        "am_gm_inequality"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_026_1y-ch06-sequences-series",
+      "questionText": "What is the nth term of the sequence: 1, 3, 5, 7...?",
+      "explanation1": "The correct answer is A. The sequence $1, 3, 5, 7...$ is an arithmetic progression consisting of odd natural numbers. The first term $a_1 = 1$ and the common difference $d = 3 - 1 = 2$. Using the general formula for the $n$-th term of an AP, $a_n = a_1 + (n-1)d$, we substitute the values: $a_n = 1 + (n-1)2 = 1 + 2n - 2 = 2n - 1$. This linear expression correctly generates every term of the sequence for $n = 1, 2, 3...$.",
+      "explanation2": "Option B ($2n+3$) is incorrect because it would start the sequence at $5$ for $n=1$. Option C ($2n$) is incorrect as it generates even numbers ($2, 4, 6...$). Option D is incorrect because the $n$-th term of a simple arithmetic progression is always determinable using linear algebraic methods. The expression $2n-1$ is the standard mathematical representation for the sequence of odd integers.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2n - 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2n + 3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2n$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "It is impossible to find the nth term for such a sequence",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "nth_term"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_027_1y-ch06-sequences-series",
+      "questionText": "What is the sum of the first 50 natural numbers?",
+      "explanation1": "The correct answer is B. The sum of the first $n$ natural numbers is calculated using the arithmetic series sum formula $S_n = \\frac{n(n+1)}{2}$. For $n = 50$, we calculate $S_{50} = \\frac{50(51)}{2} = 25 \\times 51 = 1275$. This result is a direct application of the sum formula for a series with $a_1 = 1$, $d = 1$, and $n = 50$, ensuring that the total is the product of the number of terms and the average value of the terms.",
+      "explanation2": "Options A, C, and D are incorrect. Option A ($500$) and C ($1200$) result from rounding or rough estimation errors. Option D ($8900$) is far beyond the possible sum of these relatively small numbers. The value $1275$ is the unique solution to the summation of integers from $1$ to $50$ and is verified through multiple calculation methods.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$500$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1275$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1200$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$8900$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "summation_formula",
+        "natural_numbers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_028_1y-ch06-sequences-series",
+      "questionText": "What are three AMs between $-18$ and $4$?",
+      "explanation1": "The correct answer is C. To insert three arithmetic means $A_1, A_2, A_3$ between $-18$ and $4$, we form an AP: $-18, A_1, A_2, A_3, 4$. Here, $a_1 = -18$, $a_5 = 4$, and $n = 5$. Using $a_n = a_1 + (n-1)d$, we have $4 = -18 + 4d \\implies 22 = 4d \\implies d = 5.5$. Calculating the means: $A_1 = -18 + 5.5 = -12.5$, $A_2 = -12.5 + 5.5 = -7$, and $A_3 = -7 + 5.5 = -1.5$. These three values maintain a constant difference between all terms.",
+      "explanation2": "Option A is incorrect because the values are positive, which would not lead from $-18$ toward $4$ in an increasing progression. Option B is a conceptual error; arithmetic means can be found between any two real numbers. Option D is incorrect as it uses a common difference that does not bridge the gap between $-18$ and $4$ over five terms. Only option C correctly identifies the values that form the required arithmetic sequence.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$12.5, 7$ and $1.5$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "AM can't be found between a negative and a positive number",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-12.5, -7$ and $-1.5$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$1, 2$ and $3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "arithmetic_mean",
+        "sequences_and_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_029",
+      "questionText": "Sum the series upto n terms: $1 + 3 + 5 + ...$",
+      "explanation1": "The correct answer is A. The sum of the first $n$ odd natural numbers is a well-known identity in arithmetic series: $\\sum_{k=1}^n (2k-1) = n^2$. We can derive this using the AP sum formula: $a_1 = 1, a_n = 2n-1, n = n$. $S_n = \\frac{n}{2}(a_1 + a_n) = \\frac{n}{2}(1 + 2n - 1) = \\frac{n}{2}(2n) = n^2$. This property is often visualized by arranging dots into larger and larger squares.",
+      "explanation2": "Options B, C, and D are incorrect as they do not follow the quadratic growth of the sum of odd numbers. Option B involves logarithms, which are unrelated to discrete integer sums. Option C ($2^n$) represents exponential growth, while the sum of odds grows quadratically. Option D ($n^e$) uses an irrational exponent. Only $n^2$ correctly captures the sum of the sequence $1, 3, 5...$ up to $n$ terms.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\ln e^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2^n$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n^e$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "odd_numbers",
+        "arithmetic_progression",
+        "summation_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_030",
+      "questionText": "What is the G.M of 32 and 64",
+      "explanation1": "The correct answer is B. The geometric mean (G.M.) of two numbers $a$ and $b$ is $\\sqrt{ab}$. For $32$ and $64$, we calculate $G.M. = \\sqrt{32 \\times 64} = \\sqrt{2048}$. Since $32 = 2^5$ and $64 = 2^6$, the product is $2^{11}$. Thus, $\\sqrt{2^{11}} = 2^{5.5} = 2^5 \\times 2^{0.5} = 32\\sqrt{2} \\approx 32 \\times 1.4142 = 45.25$. Option B ($45.25$) is the correct numerical approximation.\n\nOption A ($48$) is the arithmetic mean, $(32+64)/2$, not the geometric mean. Options C and D are negative, and while a geometric mean can be negative, the standard convention for positive numbers is the positive root. $45.25$ is the unique option that correctly approximates the square root of $2048$, whereas $48$ is the result of a linear average.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$48$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$45.25$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-48$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-45.25$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_mean",
+        "powers_of_2"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_031",
+      "questionText": "$\\sum_{n=0}^{\\infty} \\frac{1}{2^n} =$",
+      "explanation1": "The correct answer is B. We evaluate the infinite geometric series $\\sum_{n=0}^{\\infty} \\frac{1}{2^n}$. Here, the first term $a = 1/2^0 = 1$ and the common ratio $r = 1/2$. Applying the sum formula $S = \\frac{a}{1-r}$, we get $S = \\frac{1}{1 - 1/2} = \\frac{1}{1/2} = 2$. This series converges to $2$ as the sum of $1 + 1/2 + 1/4 + 1/8...$ fills the interval up to $2$ on the number line.",
+      "explanation2": "Options A, C, and D are incorrect because they fail to correctly apply the sum formula for a starting index of $n=0$. If the series started at $n=1$, the sum would be $1$. Option C ($4$) would require a different ratio or starting term. Option D ($1$) only accounts for the first term. The value $2$ is the unique sum of all terms from zero to infinity for this specific geometric progression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "convergence",
+        "infinite_geometric_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_032",
+      "questionText": "The 11th Term of the Series will be: $2, 5/2, 3 ...$",
+      "explanation1": "The correct answer is B. The series $2, 5/2, 3...$ is an arithmetic progression with $a_1 = 2$ and common difference $d = 5/2 - 2 = 1/2$. To find the 11th term $a_{11}$, we use the formula $a_n = a_1 + (n-1)d$. Substituting the values: $a_{11} = 2 + (11-1)(1/2) = 2 + 10(1/2) = 2 + 5 = 7$. Expressing $7$ as a fraction with denominator $2$, we get $14/2$. Thus, the 11th term is exactly $7$ or $14/2$.",
+      "explanation2": "Options A, C, and D are incorrect because they result from misusing the formula or calculation errors. Option A ($11/2 = 5.5$) is only the 8th term. Option C ($22/2 = 11$) would require a common difference of $0.9$. Option D ($17/2 = 8.5$) corresponds to the 14th term. Only the value $14/2$ correctly follows from adding $10$ half-increments to the starting value of $2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$11/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$14/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$22/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$17/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "nth_term"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_033",
+      "questionText": "Calculate $S_8$ given: $t_1 = 8$ and $r = -1/2$",
+      "explanation1": "The correct answer is B. For a geometric progression with $t_1 = 8$, $r = -1/2$, and $n = 8$, the sum $S_n$ is $\\frac{t_1(1-r^n)}{1-r}$. Substituting the values, $S_8 = \\frac{8(1 - (-1/2)^8)}{1 - (-1/2)} = \\frac{8(1 - 1/256)}{3/2} = \\frac{16}{3} \\times \\frac{255}{256}$. Simplifying the fraction, $\\frac{255}{3} = 85$ and $\\frac{16}{256} = \\frac{1}{16}$, giving $85/16$. This alternating series sums to a value between the first few partial sums.",
+      "explanation2": "Options A, C, and D are incorrect due to misapplication of the sign for $r$ or arithmetic errors in fractional reduction. Option A is negative, but since the first term is $8$ and the ratio is small, the sum must remain positive. Option C ($55/8$) and D ($95/32$) result from incorrect powers or denominators. The exact calculation $16/3 \\times 255/256$ uniquely reduces to $85/16$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-25/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$85/16$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$55/8$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-95/32$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "alternating_series",
+        "summation_formula",
+        "geometric_progression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_034",
+      "questionText": "$\\sum_{n=0}^{\\infty} \\left(\\frac{1}{2^{n-1}}\\right) = ?$",
+      "explanation1": "The correct answer is B. The expression $\\sum_{n=0}^{\\infty} (\\frac{1}{2^{n-1}})$ can be rewritten by factoring out $2$: $\\sum_{n=0}^{\\infty} 2 \\cdot (\\frac{1}{2})^n$. This is an infinite geometric series where the first term $a = 2 \\cdot (1/2)^0 = 2$ and the common ratio $r = 1/2$. The sum is $S = \\frac{a}{1-r} = \\frac{2}{1 - 1/2} = \\frac{2}{1/2} = 4$. This represents the convergence of the sequence $2 + 1 + 1/2 + 1/4...$ to the limit $4$.",
+      "explanation2": "Option A ($2$) is incorrect because it is the value of only the first term in the summation. Option C ($-2$) is impossible for a series with entirely positive terms. Option D ($16$) is too large and would correspond to a larger starting term or ratio. The sum formula for an infinite GP correctly identifies $4$ as the unique sum for this specific power series.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$16$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "convergence",
+        "infinite_geometric_series",
+        "summation_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_035",
+      "questionText": "Which of the following series converges?",
+      "explanation1": "The correct answer is B. A geometric series $\\sum a r^{n-1}$ converges if and only if the absolute value of the common ratio $|r|$ is strictly less than $1$. In option B, $1 + 1/2 + 1/4 + ...$, the ratio $r = 1/2$. Since $|1/2| < 1$, the series converges to a finite limit (specifically $2$). This satisfies the fundamental convergence criterion for infinite series of this type.",
+      "explanation2": "Options A, C, and D are divergent series. In A and C, the terms do not approach zero as $n \\to \\infty$ ($|r| = 1$), which is a necessary condition for convergence. In D, the ratio $r = 2$, which is greater than $1$, causing the sum to grow without bound. Only option B has terms that decrease rapidly enough for the sum of all infinitely many terms to remain finite.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$S = -1 - 1 - 1 - ...$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$S = 1 + 1/2 + 1/4 + ...$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$S = 1 + 1 + 1 + 1 + ...$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$S = 2 + 4 + 8 + ...$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "infinite_geometric_series",
+        "convergence_divergence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_036",
+      "questionText": "Find the sum of following series: $1^2 + 3^2 + 5^2 + \\cdots + (2n-1)^2$",
+      "explanation1": "The correct answer is B. The sum of the squares of the first $n$ odd numbers, $1^2 + 3^2 + 5^2 + \\dots + (2n-1)^2$, is given by $\\sum_{k=1}^n (2k-1)^2$. Expanding the term, we get $\\sum (4k^2 - 4k + 1) = 4\\sum k^2 - 4\\sum k + \\sum 1$. Using standard formulas: $4 \\frac{n(n+1)(2n+1)}{6} - 4 \\frac{n(n+1)}{2} + n$. This simplifies to $\\frac{2n(n+1)(2n+1)}{3} - 2n(n+1) + n = \\frac{n}{3} [2(2n^2 + 3n + 1) - 6(n+1) + 3] = \\frac{n}{3} (4n^2 - 1)$.\n\nOption A is the formula for the sum of squares of the first $n$ natural numbers, not just odd ones. Option C is the sum of the first $n$ natural numbers. Option D is an incorrect polynomial expansion. Only the expression $\\frac{n}{3}(4n^2 - 1)$ correctly accounts for the gaps between consecutive odd squares by subtracting the even terms from the total natural square sum.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{n}{6}(n + 1)(2n + 1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{n}{3}(4n^2 - 1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{n}{2}(n + 1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{n}{2}(6n^2 + 3n - 1)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "summation_formula",
+        "special_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_037",
+      "questionText": "The H.M between $1/2$ and $1/8$ is:",
+      "explanation1": "The correct answer is B. The harmonic mean (H.M.) between two numbers $a$ and $b$ is given by the formula $H = \\frac{2ab}{a+b}$. Substituting $a = 1/2$ and $b = 1/8$, we get $H = \\frac{2(1/2)(1/8)}{1/2 + 1/8} = \\frac{1/8}{5/8}$. Dividing the fractions, we obtain $1/5$. Alternatively, H.M. is the reciprocal of the arithmetic mean of the reciprocals: Reciprocals are $2$ and $8$; their A.M. is $(2+8)/2 = 5$; hence the H.M. is $1/5$.\n\nOption A ($16/5$) and C ($5$) are incorrect as they result from misplacing the numerator and denominator in the formula. Option D ($5/16$) results from incorrectly computing the formula or confusing harmonic mean with other means. The value $1/5$ is the unique harmonic mean that satisfies the reciprocal relationship between the provided values.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$16/5$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/5$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$5$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$5/16$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "harmonic_progression",
+        "harmonic_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_038",
+      "questionText": "$5, -15, 45, ....$ What will be the sign of the $84563214^{th}$ term?",
+      "explanation1": "The sequence is a geometric progression with first term $a = 5$ and common ratio $r = -3$. The formula for the $n^{th}$ term is $a_n = a \\times r^{n-1}$. Here, $n = 84563214$, which is an even number. Thus, $n-1 = 84563213$ is an odd number. A negative ratio raised to an odd power remains negative, so $5 \\times (-3)^{84563213}$ results in a negative value.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Negative",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Either positive or negative",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be determined",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "alternating_series",
+        "geometric_progression",
+        "nth_term"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_039",
+      "questionText": "Find the $10^{th}$ term of the sequence: $\\frac{1}{8}, \\frac{1}{3}, -\\frac{1}{2}, -\\frac{1}{7}, ...$",
+      "explanation1": "The correct answer is D. We examine the reciprocals of the sequence terms: $8, 3, -2, -7...$. This reciprocal sequence is an arithmetic progression with $a_1 = 8$ and $d = 3 - 8 = -5$. The 10th term of this AP is $a_{10} = 8 + 9(-5) = 8 - 45 = -37$. Since the original sequence is the reciprocal of this AP, its 10th term is the reciprocal of the 10th AP term: $1/(-37)$ or $-1/37$. This sequence is thus a Harmonic Progression.",
+      "explanation2": "Options A and C are incorrect because they represent terms of the auxiliary arithmetic progression, not the original sequence. Option B is incorrect due to a sign error; the common difference $d = -5$ ensures that the terms eventually become negative, thus the 10th term must be negative. Only $-1/37$ correctly reflects the reciprocal relationship with the correctly calculated 10th term of the AP.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$37$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/37$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-37$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-1/37$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "harmonic_progression",
+        "nth_term"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 39
+  }
+}

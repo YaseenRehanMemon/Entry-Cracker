@@ -1,0 +1,817 @@
+{
+  "name": "Alternating Current",
+  "slug": "2y-ch16-alternating-current",
+  "sortOrder": 16,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_2_001_2y-ch16-alternating-current",
+      "questionText": "$P = I_{rms} V_{rms}$ is applicable for",
+      "explanation1": "The correct answer is C because the expression $P = I_{rms} V_{rms}$ represents the power dissipation in a circuit where the phase difference between voltage and current is zero. In a DC circuit, the current and voltage are constant, meaning $I_{rms} = I$ and $V_{rms} = V$, thus $P = IV$ holds true. In an AC circuit containing only pure resistance, the phase angle $\\phi$ is zero, and the average power is given by $P_{avg} = V_{rms}I_{rms} \\cos(0)$, which simplifies to $P = I_{rms}V_{rms}$. Therefore, the formula is applicable in both scenarios.",
+      "explanation2": "Option A is insufficient because it ignores the validity of the power formula in DC circuits where RMS values equal steady-state values. Option B is incorrect because it fails to account for resistive AC circuits where the product of RMS voltage and current yields the true power. Option D is incorrect as the formula is a fundamental definition of power for resistive loads in both electrical systems. The formula serves as a bridge between AC and DC power calculations when phase shifts are absent.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "AC only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "DC only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_dissipation",
+        "rms_values",
+        "ac_dc_comparison"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_002_2y-ch16-alternating-current",
+      "questionText": "Power factor of pure capacitive circuit is?",
+      "explanation1": "The correct answer is B because the power factor is defined as $\\cos \\phi$, where $\\phi$ is the phase angle between the voltage and the current. In a purely capacitive circuit, the current leads the voltage by exactly $90^\\circ$ or $\\pi/2$ radians. Applying the trigonometric identity, $\\cos(90^\\circ) = 0$. This indicates that no real power is dissipated in a pure capacitor; energy is merely cycled between the source and the electric field of the capacitor.",
+      "explanation2": "Option A is incorrect because a power factor of -1 would imply a $180^\\circ$ phase shift, which does not occur in reactive components. Option C is incorrect because a power factor of +1 corresponds to a purely resistive circuit where voltage and current are in phase. Option D is incorrect as 0.5 would require a phase angle of $60^\\circ$, which characterizes a complex RC circuit rather than a pure capacitive one. The zero power factor is a hallmark of purely reactive elements.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "+1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "power_factor",
+        "capacitive_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_003_2y-ch16-alternating-current",
+      "questionText": "Simple oscillating circuit consists of?",
+      "explanation1": "The correct answer is A because a simple oscillating circuit, also known as an LC circuit, requires an energy storage component for the electric field (capacitor) and one for the magnetic field (inductor). Energy oscillates between these two forms at a resonant frequency given by $f = \\frac{1}{2\\pi\\sqrt{LC}}$. The capacitor discharges through the inductor, creating a magnetic field, which then collapses to recharge the capacitor in the opposite polarity, sustaining electrical oscillations.",
+      "explanation2": "Option B is incorrect because a resistance-capacitor (RC) circuit does not oscillate; it dissipates energy as heat, leading to an exponential decay of charge. Option C is incorrect because a coil and resistance (RL) circuit similarly lacks the second energy storage mechanism needed for oscillation. Option D is incorrect as an inductor and resistance combination only results in damping without the periodic transfer of energy characteristic of an oscillator. Only the LC combination allows for periodic energy exchange.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inductor & Capacitor",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Resistance & capacitor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Resistance & coil",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Inductor and resistance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "lc_oscillator",
+        "tank_circuit",
+        "energy_oscillation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_004_2y-ch16-alternating-current",
+      "questionText": "Wavelength of X-rays is of the order of?",
+      "explanation1": "The correct answer is C because X-rays are high-energy electromagnetic waves with wavelengths typically ranging from $0.01$ to $10$ nanometers. In terms of the Angstrom unit ($1\text{\\AA} = 10^{-10}\text{ m}$), this corresponds to a range of $0.1\text{\\AA}$ to $100\text{\\AA}$. This extremely small wavelength allows X-rays to penetrate solid objects and resolve atomic structures, which is the basis for X-ray crystallography and medical imaging.",
+      "explanation2": "Option A is incorrect because centimeters ($10^{-2}\text{ m}$) correspond to the microwave or radio wave portion of the spectrum. Option B is incorrect because microns ($10^{-6}\text{ m}$) are characteristic of infrared radiation. Option D is incorrect as meters represent long-wave radio transmissions. X-rays must have much shorter wavelengths than visible light to possess the photon energy necessary for ionizing matter and penetrating dense materials.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Centimeter",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Micron ($10^{-6}$ m)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Angstrom ($10^{-10}$ m)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Meter",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "x_rays",
+        "electromagnetic_spectrum",
+        "wavelength_order"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_005_2y-ch16-alternating-current",
+      "questionText": "The process of combining low frequency waves with high frequency is called:",
+      "explanation1": "The correct answer is C because modulation is the fundamental process in telecommunications where a low-frequency information signal (the modulating signal) is superimposed onto a high-frequency carrier wave. This allows the information to be transmitted efficiently over long distances via electromagnetic waves, as high-frequency signals require smaller antennas and are less susceptible to interference. The variations can occur in the amplitude, frequency, or phase of the carrier wave.",
+      "explanation2": "Option A is incorrect because rectification refers to the conversion of alternating current (AC) to direct current (DC) using diodes. Option B is incorrect because amplification increases the magnitude of a signal's voltage or power without changing its frequency characteristics. Option D is incorrect as magnification is an optical term describing the ratio of image size to object size. None of these processes involve the specific combination of signals for transmission purposes.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rectification",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Amplification",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Modulation",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Magnification",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "communication_systems",
+        "modulation",
+        "carrier_wave"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_006_2y-ch16-alternating-current",
+      "questionText": "An Inductor of 1H is connected across a 220V, 50Hz supply. The peak value of current is approximately:",
+      "explanation1": "The correct answer is C. To find the peak current, the inductive reactance $X_L$ must first be calculated using $X_L = 2\\pi f L$. Given $f = 50\text{ Hz}$ and $L = 1\text{ H}$, $X_L = 2 \times 3.14 \times 50 \times 1 \\approx 314\text{ }\\Omega$. The RMS current is $I_{rms} = V_{rms} / X_L = 220 / 314 \\approx 0.7\text{ A}$. The peak value of current is $I_0 = \\sqrt{2} \times I_{rms} \\approx 1.414 \times 0.7 \\approx 0.99\text{ A}$, which rounds to $1\text{ A}$.",
+      "explanation2": "Option A is incorrect due to a calculation error in the reactance or voltage ratio. Option B is incorrect because $0.7\text{ A}$ represents the RMS current, whereas the question specifically requests the peak value. Option D is incorrect as $1.4\text{ A}$ would result from using $V_{peak}$ in an RMS calculation or an incorrect $\\sqrt{2}$ factor. The distinction between RMS and peak values is critical in AC analysis; $I_0$ is always $\\sqrt{2}$ times greater than $I_{rms}$ for sinusoidal waves.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.7A",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1A",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1.4A",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inductive_reactance",
+        "peak_current",
+        "rms_vs_peak"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_007_2y-ch16-alternating-current",
+      "questionText": "The frequency of AC used in Pakistan is",
+      "explanation1": "The correct answer is B because Pakistan, along with most of Europe and Asia, utilizes a standard power grid frequency of $50\text{ Hz}$ (cycles per second). This frequency determines the speed at which generators in power plants rotate and is a critical parameter for the synchronization of the electrical grid. Household appliances and industrial machinery in the region are designed to operate specifically at this frequency to ensure stability and efficiency.",
+      "explanation2": "Option A is incorrect as $30\text{ c/s}$ is not a standard utility frequency used globally. Option C and D are incorrect because $90\text{ c/s}$ and $180\text{ c/s}$ are significantly higher than standard grid frequencies and would lead to excessive inductive losses in transmission lines and motors. While the Americas use $60\text{ Hz}$, $50\text{ Hz}$ remains the established standard for Pakistan's national infrastructure.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 c/s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "50 c/s",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "90 c/s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "180 c/s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ac_frequency",
+        "power_grid",
+        "pakistan_standards"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_008_2y-ch16-alternating-current",
+      "questionText": "What will be the impedance for $V = 10 \\sin(\\omega t)$ and $I = 20 \\sin(\\omega t)$",
+      "explanation1": "The correct answer is C. Impedance $Z$ in an AC circuit is defined by the ratio of the peak voltage $V_0$ to the peak current $I_0$, or alternatively, the ratio of their RMS values. From the given equations $V = 10 \\sin(\\omega t)$ and $I = 20 \\sin(\\omega t)$, we identify $V_0 = 10\text{ V}$ and $I_0 = 20\text{ A}$. Applying Ohm's Law for AC, $Z = V_0 / I_0 = 10 / 20 = 0.5\text{ }\\Omega$. This low impedance suggests a circuit with high conductivity.",
+      "explanation2": "Option A is incorrect because it mistakenly multiplies the values ($10 \times 20$) instead of dividing. Option B is incorrect because it performs the division in the wrong order ($20 / 10$). Option D is incorrect as $0.707$ relates to the ratio between RMS and peak values ($1/\\sqrt{2}$), which is irrelevant to the calculation of impedance from matched peak values. The calculation must strictly follow $Z = V/I$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "200 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.5 ohm",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.707 ohm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sinusoidal_waves",
+        "impedance",
+        "ohms_law_ac"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_009_2y-ch16-alternating-current",
+      "questionText": "Reactance of an inductor is given by:",
+      "explanation1": "The correct answer is A. Inductive reactance $X_L$ is the opposition offered by an inductor to the flow of alternating current, and it is directly proportional to both the frequency of the AC and the inductance. Mathematically, $X_L = \\omega L$, where $\\omega = 2\\pi f$ is the angular frequency. This relationship shows that an inductor acts as a low-pass filter, offering higher resistance to high-frequency signals while allowing DC ($\\omega = 0$) to pass with zero theoretical reactance.",
+      "explanation2": "Option B is incorrect because the inverse relationship applies to capacitors, not inductors. Option C is incorrect as $\\omega C$ is not a standard formula for reactance in any component. Option D is incorrect because $1/\\omega C$ is the formula for capacitive reactance $X_C$. Confusing the formulas for $X_L$ and $X_C$ is a common error; remember that $X_L$ increases with frequency while $X_C$ decreases.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\omega L$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1/\\omega L$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\omega C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1/\\omega C$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular_frequency",
+        "inductive_reactance",
+        "reactance_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_010_2y-ch16-alternating-current",
+      "questionText": "At resonance, the RLC circuit behaves like:",
+      "explanation1": "The correct answer is B because resonance in a series RLC circuit occurs when the inductive reactance $X_L$ and capacitive reactance $X_C$ are equal in magnitude but opposite in phase. Consequently, they cancel each other out ($X_L - X_C = 0$), leaving only the resistance $R$ to oppose the current. At this specific frequency, the total impedance $Z$ is at its minimum value, $Z = R$, and the voltage and current are perfectly in phase, mimicking a purely resistive circuit.",
+      "explanation2": "Option A is incorrect because the inductive effects are completely neutralized by the capacitor at resonance. Option C is incorrect as the capacitive effects are similarly neutralized by the inductor. Option D is incorrect because the circuit cannot simultaneously behave as all three; it specifically settles into a resistive state where the power factor is unity. Any deviation from the resonant frequency would restore reactive behavior.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pure Inductive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pure Resistive",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Pure Capacitive",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resonance",
+        "rlc_circuit",
+        "pure_resistive_behavior"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_011_2y-ch16-alternating-current",
+      "questionText": "The power factor in an AC circuit is defined as:",
+      "explanation1": "The power factor is the ratio of real power to apparent power in an AC circuit. It is mathematically expressed as $\\cos\\theta$, where $\\theta$ is the phase angle between the voltage and the current. A power factor of $1$ indicates a purely resistive circuit, while $0$ indicates a purely reactive circuit.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\cos\\theta$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\sin\\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\tan\\theta$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "power_factor",
+        "ac_power"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_012_2y-ch16-alternating-current",
+      "questionText": "The angle made by the coil of an AC generator at the time interval $t = \\frac{3T}{4}$ is:",
+      "explanation1": "The angular displacement $\\theta$ is given by $\\theta = \\omega t$. Since $\\omega = \\frac{2\\pi}{T}$ and $t = \\frac{3T}{4}$, substituting these gives $\\theta = (\\frac{2\\pi}{T}) \\times (\\frac{3T}{4}) = \\frac{6\\pi}{4} = \\frac{3\\pi}{2}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{3\\pi}{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular_displacement",
+        "time_period",
+        "ac_generator"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_013_2y-ch16-alternating-current",
+      "questionText": "Resistance of RCL series circuit at resonance is?",
+      "explanation1": "The correct answer is B. In a series RLC circuit, the total impedance $Z$ is calculated using the formula $Z = \\sqrt{R^2 + (X_L - X_C)^2}$. Resonance is defined as the condition where $X_L = X_C$. When this condition is met, the reactive term $(X_L - X_C)^2$ becomes zero. Consequently, the equation simplifies to $Z = \\sqrt{R^2}$, which equals $R$. Thus, the total opposition to the current at resonance is simply the ohmic resistance of the circuit.",
+      "explanation2": "Option A and C are incorrect because at resonance, $X_L$ and $X_C$ cancel each other's effects on the circuit's total impedance. Option D is incorrect because the impedance is not a product of the individual components; it is a vector sum. At resonance, the circuit reaches its minimum impedance state, which is limited solely by the resistor $R$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$X_c$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$R$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$X_L$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$X_L \\times R \\times X_c$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "impedance",
+        "resonance",
+        "rlc_series_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_014_2y-ch16-alternating-current",
+      "questionText": "Power of RCL circuit at resonance is?",
+      "explanation1": "The correct answer is C. At the resonant frequency of a series RLC circuit, the impedance $Z$ is at its minimum value ($Z = R$). According to Ohm's Law ($I = V/Z$), a minimum impedance results in the maximum possible current flow for a given source voltage. Since power dissipation is given by $P = I^2 R$, the maximum current leads to maximum power consumption. This property is utilized in tuning circuits to select specific frequencies with high sensitivity.",
+      "explanation2": "Option A is incorrect because power is only zero in purely reactive circuits, whereas an RLC circuit has a resistive component that dissipates heat. Option B is incorrect as power is minimized when impedance is maximized (as in a parallel RLC circuit at resonance). Option D is incorrect because the 'maximum' power state is a well-defined characteristic of series resonance used in radio and communication receivers.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Maximum",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resonance",
+        "maximum_power",
+        "tuning_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_015_2y-ch16-alternating-current",
+      "questionText": "In a pure resistive circuit current and voltage are",
+      "explanation1": "The correct answer is A. In a purely resistive circuit, there is no reactive component to cause a temporal shift between the voltage and current. According to Ohm's Law, $v(t) = i(t)R$, which implies that the current is always proportional to the voltage at every instant. Therefore, they reach their peak positive, zero, and peak negative values simultaneously. This is described as being 'in phase,' resulting in a phase angle $\\phi = 0$ and a power factor of $1$.",
+      "explanation2": "Option B is incorrect because 'out of phase' refers to any non-zero phase difference, which only occurs when inductors or capacitors are present. Option C and D are incorrect because leading or lagging behavior requires energy storage in magnetic or electric fields, respectively. In a resistor, energy is converted to heat immediately, preventing any phase lead or lag between the applied potential and the resulting charge flow.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "In phase",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Out of phase",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Current leads",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Voltage leads",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_relationship",
+        "resistive_circuit",
+        "in_phase"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_016_2y-ch16-alternating-current",
+      "questionText": "Voltage is ______ current in RC circuit.",
+      "explanation1": "The correct answer is B. In an RC (resistor-capacitor) circuit, the capacitor opposes changes in voltage by storing charge. This creates a delay in the buildup of voltage across the capacitor relative to the current flowing into it. Consequently, the current reaches its peak before the voltage does. In technical terms, we say the current leads the voltage, or equivalently, the voltage lags behind the current. The phase angle $\\phi$ is between $0^\\circ$ and $90^\\circ$ depending on the ratio of $X_C$ to $R$.",
+      "explanation2": "Option A is incorrect because voltage only leads current in inductive (RL) circuits. Option C is incorrect as the presence of a capacitor inherently introduces a phase shift, preventing the 'in phase' condition of purely resistive circuits. Option D is incorrect as the lagging behavior is a fundamental consequence of capacitive reactance. Understanding that 'CIVIL' (Capacitor: Current leads Voltage; Voltage leads Current: Inductor) is a useful mnemonic here.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Leading",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Lagging",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "In Phase",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rc_circuit",
+        "lagging_voltage",
+        "phase_shift"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_017_2y-ch16-alternating-current",
+      "questionText": "Which of the following colors of visible light has the highest energy per photon?",
+      "explanation1": "The energy of a photon is given by $E = \\frac{hc}{\\lambda}$. Energy is inversely proportional to wavelength. Among visible light colors, violet has the shortest wavelength and thus the highest frequency and energy. Blue, green, and yellow have progressively longer wavelengths and lower energy.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blue",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Green",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Violet",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Yellow",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "visible_spectrum",
+        "photon_energy",
+        "plancks_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_018_2y-ch16-alternating-current",
+      "questionText": "Impedance in RLC series circuit is given by",
+      "explanation1": "The correct answer is B. Impedance $Z$ is the total opposition to alternating current in a circuit containing resistance, inductance, and capacitance. It is the vector sum of resistance and net reactance. Since the voltage across the resistor is $90^\\circ$ out of phase with the voltages across the inductor and capacitor, we use the Pythagorean theorem: $Z = \\sqrt{R^2 + (X_L - X_C)^2}$. The term $(X_L - X_C)$ represents the net reactance of the circuit.",
+      "explanation2": "Option A is only true at resonance and does not represent the general formula for impedance. Option C is incorrect because it subtracts the square of the sum of reactances, which violates the vector addition principles of AC circuits. Option D is incorrect as the ratio of reactances does not define impedance. The correct formula must account for the phase quadrature between resistive and reactive components.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Z = R$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$Z = \\sqrt{R^2 + (X_L - X_c)^2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$Z = \\sqrt{R^2 - (X_L + X_c)^2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$Z = \\frac{X_L}{X_c}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "impedance_formula",
+        "rlc_series",
+        "net_reactance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_019_2y-ch16-alternating-current",
+      "questionText": "RLC circuit can be excited by",
+      "explanation1": "The correct answer is A. An RLC circuit is specifically designed to interact with Alternating Current (AC), where its components exhibit frequency-dependent reactances. The most significant phenomena of RLC circuits, such as resonance, phase shifting, and frequency filtering, only occur under AC excitation. While a DC source can be connected, it only results in a brief transient current as the capacitor charges to the supply voltage, after which no steady-state current flows.",
+      "explanation2": "Option B is incorrect in the context of typical RLC circuit applications because DC does not allow for the continuous oscillation or resonant behavior that defines these circuits. Option C is incorrect as DC 'excitation' is usually considered a charging event rather than the functional operation of the circuit. Option D is incorrect because AC is the primary and intended method of exciting RLC networks for signal processing and power applications.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "AC",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "DC",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "steady_state",
+        "ac_excitation",
+        "rlc_behavior"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_020_2y-ch16-alternating-current",
+      "questionText": "Impedance of a circuit is calculated as:",
+      "explanation1": "The correct answer is A. Impedance $Z$ is the AC equivalent of electrical resistance and is defined by the generalized version of Ohm's Law. It is the ratio of the effective (RMS) voltage applied across the circuit to the effective (RMS) current flowing through it: $Z = V_{rms} / I_{rms}$. This calculation accounts for the total opposition caused by both dissipative (resistance) and energy-storage (reactance) elements in the circuit, measured in Ohms ($\\Omega$).",
+      "explanation2": "Option B is incorrect as it represents admittance ($Y = 1/Z$), which is the measure of how easily a circuit allows current to flow. Option C is incorrect because the product of voltage and current yields apparent power, not impedance. Option D is incorrect because dividing voltage by resistance only provides the current in a purely resistive circuit, ignoring any inductive or capacitive effects present in a general AC network.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$V_{rms}/I_{rms}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$I_{rms}/V_{rms}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$I_{rms}V_{rms}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$V_{rms}/R$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rms_values",
+        "impedance",
+        "ohms_law_ac"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_021_2y-ch16-alternating-current",
+      "questionText": "Power factor of RLC circuit at Resonance is",
+      "explanation1": "The correct answer is B. At resonance in a series RLC circuit, the inductive reactance $X_L$ and capacitive reactance $X_C$ are equal and cancel each other out. This leaves the circuit purely resistive, meaning the phase angle $\\phi$ between the total voltage and the total current is $0^\\circ$. Since the power factor is defined as $\\cos \\phi$, and $\\cos(0^\\circ) = 1$, the power factor at resonance is exactly unity. This represents the condition of maximum efficiency where all supplied power is real power.",
+      "explanation2": "Option A is incorrect because a power factor of 0 only occurs in purely reactive circuits, which is the opposite of the resistive state at resonance. Option C is incorrect as the power factor is typically a positive value between 0 and 1 in standard passive circuits. Option D is incorrect because $0.5$ would imply a $60^\\circ$ phase shift, which contradicts the zero-phase condition required for resonance. Unity power factor is a defining characteristic of resonance.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_factor",
+        "resonance",
+        "unity_power_factor"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_022_2y-ch16-alternating-current",
+      "questionText": "X-rays have a frequency greater than:",
+      "explanation1": "In the electromagnetic spectrum, frequency increases in the following order: Radio < Microwaves < Infrared < Visible < Ultraviolet < X-rays < Gamma rays. Therefore, X-rays have a higher frequency than microwaves, visible light, and ultraviolet radiation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Visible Light",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ultraviolet",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Microwaves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "x_rays",
+        "electromagnetic_spectrum",
+        "frequency_comparison"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_023_2y-ch16-alternating-current",
+      "questionText": "Electromagnetic waves are produced due to the acceleration of:",
+      "explanation1": "Electromagnetic waves are generated by any accelerating electric charge. When a charge (whether positive or negative) accelerates, it creates a changing electric field, which in turn induces a changing magnetic field, propagating as an EM wave.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Negative charges",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Positive charges",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "maxwell_equations",
+        "em_wave_production",
+        "accelerating_charges"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 23
+  }
+}

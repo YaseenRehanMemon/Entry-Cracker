@@ -1,0 +1,1027 @@
+{
+  "name": "Sequences and Series",
+  "slug": "topic-02-sequences-series",
+  "sortOrder": 2,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_IQ_2_001",
+      "questionText": "Find the next number in the following sequence: 15, 25, 30, 50, 60, 100 ...",
+      "explanation1": "The sequence consists of two interleaved series. The first series, starting with the first term, follows the pattern $15, 30, 60, \\dots$ where each subsequent term is obtained by multiplying the previous one by 2. The second series, starting with the second term, follows the pattern $25, 50, 100, \\dots$ also using a multiplier of 2. Since the term to be determined follows 100, it belongs to the first series. Multiplying the previous term in that series, 60, by 2 yields 120.",
+      "explanation2": "Option A is incorrect because 200 would be the next term in the second series ($100 \\times 2$), not the immediate next number in the combined sequence. Option C is incorrect as it does not follow the established doubling pattern of either series. Option D is incorrect because 300 suggests a tripling of the previous term 100, which contradicts the consistent multiplier of 2 observed throughout both interleaved sequences.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "200",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "120",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "180",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "300",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "interleaved_sequence",
+        "multiplication_pattern",
+        "number_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_002",
+      "questionText": "Find the missing number in the pattern given below: 12 (60) 18, 23 (88) 21, 15 (?) 26",
+      "explanation1": "The pattern in each set is determined by the relationship $(Left \\text{ Number} + Right \\text{ Number}) \\times 2 = Middle \\text{ Number}$. For the first set, $(12 + 18) \\times 2 = 30 \\times 2 = 60$. For the second set, $(23 + 21) \\times 2 = 44 \\times 2 = 88$. Applying this rule to the third set, we calculate $(15 + 26) \\times 2 = 41 \\times 2 = 82$. Thus, 82 is the missing number.",
+      "explanation2": "Option A is incorrect because it likely results from an incorrect multiplier or addition error. Option C is incorrect as 96 would require the sum of 15 and 26 to be 48, which is mathematically false. Option D is incorrect because 108 does not satisfy the established arithmetic relationship between the outer numbers and the central value found in the preceding patterns.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "116",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "82",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "96",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "108",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_pattern",
+        "middle_number_logic",
+        "number_puzzles"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_003",
+      "questionText": "Find next two terms in the sequence given below: 3, 5, 6, 8, 9 ...",
+      "explanation1": "The sequence follows an alternating addition pattern of +2 and +1. Starting from 3: 3 + 2 = 5, 5 + 1 = 6, 6 + 2 = 8, and 8 + 1 = 9. Following this logic, the next operation must be +2, giving 9 + 2 = 11. The subsequent operation is +1, resulting in 11 + 1 = 12. Therefore, the next two terms are 11 and 12.",
+      "explanation2": "Option B is incorrect because it uses a +1 then +2 pattern, which reverses the established sequence. Option C and Option D are incorrect as they involve significantly larger increments (+5 or more) that are not supported by the consistent +2, +1 progression observed in the initial terms of the sequence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "11, 12",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10, 12",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "14, 16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "16, 18",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_series",
+        "alternating_series",
+        "addition_pattern"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_004",
+      "questionText": "Find the missing number in the pattern given below: If 93 - 1 = 89, 41 - 2 = 38, 33 - 6 = 24, Then 59 - 2 = ?",
+      "explanation1": "The logic for the subtraction operation in this pattern is $Result = Number_1 - (Number_2 + Units \\text{ Digit of } Number_1)$. For the first case, $93 - 1 \\rightarrow 93 - (1 + 3) = 89$. In the second case, $41 - 2 \\rightarrow 41 - (2 + 1) = 38$. In the third case, $33 - 6 \\rightarrow 33 - (6 + 3) = 24$. Applying this to the final case, $59 - 2 \\rightarrow 59 - (2 + 9) = 59 - 11 = 48$.",
+      "explanation2": "Option A is incorrect because 54 only subtracts the sum of 2 and 3, failing to correctly identify the units digit of 59 as the variable. Option C is incorrect as 55 results from a simple subtraction of 4, which has no logical basis in the pattern. Option D is incorrect because 34 is far lower than the values produced by the established rule.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "54",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "48",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "55",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "34",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pattern_recognition",
+        "digit_logic",
+        "non_standard_arithmetic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_005",
+      "questionText": "Find the next number in the following sequence: 8, 36, 90, 135 ...",
+      "explanation1": "This sequence follows a pattern where each term is multiplied by a decreasing factor. The multipliers between consecutive terms are: 8 × 4.5 = 36, 36 × 2.5 = 90, and 90 × 1.5 = 135. The decrease between successive multipliers follows the pattern: 4.5 - 2.5 = 2.0, then 2.5 - 1.5 = 1.0. The reduction amount itself is halving (2.0 → 1.0 → 0.5), so the next reduction is 0.5. This gives the next multiplier as 1.5 - 0.5 = 1.0. Therefore, the next term is 135 × 1.0 = 135. Option A is incorrect because 196 would require a multiplier of approximately 1.45, contradicting the decreasing trend. Options C and D are incorrect as they would require the multiplier to increase, which violates the established pattern of decreasing multipliers.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "196",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "135",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "215",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "245",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "multiplication_pattern",
+        "number_series",
+        "variable_multiplier"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_006",
+      "questionText": "Find the next number in the following sequence: 1, 2, 3, 5, 7, 10, 13 ...",
+      "explanation1": "The sequence is constructed by adding increments that repeat twice and increase by 1. The differences between consecutive terms are $1, 1, 2, 2, 3, 3, \\dots$ specifically: $1+1=2, 2+1=3, 3+2=5, 5+2=7, 7+3=10, 10+3=13$. Following this pattern, the next increment must be 4. Adding 4 to the last term results in $13 + 4 = 17$.",
+      "explanation2": "Option B is incorrect because it assumes a difference of 3, which would break the pattern of repeating differences. Option C is incorrect as it assumes a difference of 2. Option D is incorrect because 19 would require an increment of 6, which is inconsistent with the arithmetic progression of the differences.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "17",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "15",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "19",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_series",
+        "difference_pattern",
+        "repeating_increments"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_007",
+      "questionText": "Use the pattern given below to find the missing number: 21  22  23 / 20  24  24 / ?  26  25",
+      "explanation1": "The grid follows a rule where the sum of numbers in each column is constant. Calculating the sums for the second and third columns: 22 + 24 + 26 = 72 and 23 + 24 + 25 = 72. Applying this constant sum to the first column, we set up the equation 21 + 20 + ? = 72. Solving for the missing value, we find 41 + ? = 72, which gives ? = 31.",
+      "explanation2": "Option B is incorrect because 19 assumes a simple row-based arithmetic progression that ignores the column consistency. Option C is incorrect as 25 does not satisfy the requirement for the column sum to equal 72. Option D is incorrect because 26 is based on a visual similarity to the second column rather than a logical arithmetic rule.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "31",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "19",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "25",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "26",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "grid_pattern",
+        "column_sum",
+        "matrix_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_008",
+      "questionText": "What comes next in the following sequence: 2, 10, 30, 68 ...",
+      "explanation1": "The sequence is defined by the formula $n^3 + n$, where $n$ is the position of the term in the sequence. For $n=1$: $1^3 + 1 = 2$. For $n=2$: $2^3 + 2 = 10$. For $n=3$: $3^3 + 3 = 30$. For $n=4$: $4^3 + 4 = 68$. Following this progression, for $n=5$, we calculate $5^3 + 5 = 125 + 5 = 130$. Option A is incorrect as 112 does not follow the cubic growth rate established by the pattern. Option C is incorrect because 145 would require $n^3 + n$ to equal 145, which has no integer solution for $n$. Option D is incorrect because 176 represents a much higher growth factor that exceeds the cubic pattern established by the first four terms.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "112",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "130",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "145",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "176",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_series",
+        "cubic_series",
+        "formula_based_sequence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_009",
+      "questionText": "Find the missing number in the pattern given below: If 2 x 3 = 812, 4 x 5 = 1620, Then 6 x 7 = ?",
+      "explanation1": "The pattern involves multiplying each individual number by 4 and concatenating the results. In 2 × 3, we have 2 × 4 = 8 and 3 × 4 = 12, concatenated as 812. In 4 × 5, we have 4 × 4 = 16 and 5 × 4 = 20, concatenated as 1620. For 6 × 7, we calculate 6 × 4 = 24 and 7 × 4 = 28. Concatenating these results yields 2428. Option B is incorrect because it simply performs standard multiplication (6 × 7 = 42), ignoring the observed pattern. Option C is incorrect as it likely miscalculates the concatenation process. Option D is incorrect because it uses an arbitrary multiplier that does not align with the established rule of multiplying each number by 4.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2428",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "42",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "420",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3200",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "multiplication_pattern",
+        "digit_manipulation",
+        "concatenation_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_010",
+      "questionText": "Find the missing number in the pattern given below: If 4 x 6 = 1624, 3 x 4 = 912, then 5 x 6 = ?",
+      "explanation1": "The rule for this pattern is to concatenate the square of the first number with the product of the two numbers. For 4 × 6: $4^2 = 16$ and $4 \\times 6 = 24$, giving 1624. For 3 × 4: $3^2 = 9$ and $3 \\times 4 = 12$, giving 912. Applying this to 5 × 6, we calculate $5^2 = 25$ and $5 \\times 6 = 30$. Concatenating these results gives 2530. Option B is incorrect because it only provides the product (5 × 6 = 30), ignoring the first half of the pattern. Option C is incorrect because it uses 50 and 60, which have no relation to the squares or products of the input numbers. Option D is incorrect because it uses values from a different calculation that does not follow the established square-and-product concatenation rule.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2530",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "30",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5060",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2024",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "concatenation_logic",
+        "square_pattern",
+        "arithmetic_rules"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_011",
+      "questionText": "Find the next number in the following sequence: 8, 32, 72, 128 ...",
+      "explanation1": "The sequence follows the formula $2 \\times (2n)^2$ for $n = 1, 2, 3, \\ldots$. For $n=1$: $2 \\times 2^2 = 2 \\times 4 = 8$. For $n=2$: $2 \\times 4^2 = 2 \\times 16 = 32$. For $n=3$: $2 \\times 6^2 = 2 \\times 36 = 72$. For $n=4$: $2 \\times 8^2 = 2 \\times 64 = 128$. For the next term ($n=5$), the calculation is $2 \\times 10^2 = 2 \\times 100 = 200$. Option A is incorrect because 325 is not a multiple of 8 and does not fit the square-based growth pattern. Option B is incorrect as 165 is an odd number and cannot result from the formula $2 \\times (2n)^2$. Option D is incorrect because 256 equals $16^2$ or $2 \\times 128$, which corresponds to a different multiplier that does not follow the +2 increment in the base of the square.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "325",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "165",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "200",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "256",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_series",
+        "formula_based_sequence",
+        "square_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_012",
+      "questionText": "Find the next number in the following sequence: 1, 2, 3, 7, 22 ...",
+      "explanation1": "The sequence is generated by the recursive rule $x_n = (x_{n-2} \\times x_{n-1}) + 1$. Starting from the third term: $(1 \\times 2) + 1 = 3$. Then $(2 \\times 3) + 1 = 7$, and $(3 \\times 7) + 1 = 22$. Following this logic, the next term is calculated by multiplying the two preceding terms and adding 1: $(7 \\times 22) + 1 = 154 + 1 = 155$. Option A is incorrect because 89 does not satisfy the product-based recursive rule. Option B is incorrect because it suggests a simple doubling (22 × 2), which ignores the relationship between consecutive terms. Option C is incorrect as 112 is not reachable through the established multiplication and addition pattern.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "89",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "44",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "112",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "155",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "multiplication_pattern",
+        "number_series",
+        "recursive_sequence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_013",
+      "questionText": "Find the next number in the following sequence: 12, 48, 108, 192 ...",
+      "explanation1": "The sequence follows the pattern $12 \\times n^2$, where $n$ is the position of the term in the sequence. For $n=1$, $12 \\times 1^2 = 12$; for $n=2$, $12 \\times 2^2 = 48$; for $n=3$, $12 \\times 3^2 = 108$; and for $n=4$, $12 \\times 4^2 = 192$. The fifth term ($n=5$) is $12 \\times 5^2 = 12 \\times 25 = 300$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "272",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "240",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "384",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "300",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "number_series",
+        "formula_based_sequence",
+        "quadratic_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_014",
+      "questionText": "Find the next number in the following sequence: 3, 4, 6, 15, 9, 48, 12 ...",
+      "explanation1": "The sequence consists of two interleaved series. The first series (3, 6, 9, 12, ...) follows a simple +3 increment. The second series (4, 15, 48, ...) follows the recursive rule $x_n = 3x_{n-1} + 3$. For instance, $(4 \\times 3) + 3 = 15$ and $(15 \\times 3) + 3 = 48$. To find the next term in the combined sequence, we apply this rule to 48: $(48 \\times 3) + 3 = 144 + 3 = 147$. Option B is incorrect because it suggests a doubling pattern (48 × 2), which contradicts the tripling pattern observed in the second series. Option C is incorrect as 120 is not reachable via the established $3x + 3$ rule. Option D is incorrect because 175 does not follow the $3x + 3$ logic of the second interleaved series.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "147",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "96",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "120",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "175",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "interleaved_sequence",
+        "number_series",
+        "recursive_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_015",
+      "questionText": "Use the pattern given below to find the missing number: 15  14  13 / 16  16  12 / 17  18  ?",
+      "explanation1": "The logic for this grid is found by examining the sums of the columns. The first column sum is 15 + 16 + 17 = 48. The second column sum is 14 + 16 + 18 = 48. Since the column sums are constant at 48, the third column must also satisfy 13 + 12 + ? = 48. Solving for the missing value, 25 + ? = 48 gives ? = 23.",
+      "explanation2": "Option A and B are incorrect because they assume a decreasing pattern in the third column which contradicts the constant sum rule. Option D is incorrect because 19 would result in a column sum of 44, failing to match the established sum of 48 found in the other two columns.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "14",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "23",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "19",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "grid_pattern",
+        "column_sum",
+        "matrix_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_016",
+      "questionText": "Find the next number in the following sequence: 29, 41, 47, 50 ...",
+      "explanation1": "The differences between consecutive terms in the sequence are halved at each step. The difference between 29 and 41 is 12. The difference between 41 and 47 is 6. The difference between 47 and 50 is 3. Following this pattern of dividing the increment by 2, the next difference must be 3 / 2 = 1.5. Adding this to the last term, we get 50 + 1.5 = 51.5.",
+      "explanation2": "Option A is incorrect because 50.5 assumes an increment of 0.5, which is only one-sixth of the previous increment. Option C and Option D are incorrect as they do not follow the consistent geometric reduction of the increment value (12, 6, 3, ...).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "50.5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "51.5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "52",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "52.5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_series",
+        "halving_differences",
+        "geometric_reduction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_017",
+      "questionText": "Find the next number in the following sequence: 2160, 360, 72, 18 ...",
+      "explanation1": "The sequence is generated by dividing each term by a decreasing integer divisor. Specifically, 2160 / 6 = 360, 360 / 5 = 72, and 72 / 4 = 18. The divisors follow the pattern 6, 5, 4. Therefore, the next divisor must be 3. Dividing the last term by 3, we obtain 18 / 3 = 6.",
+      "explanation2": "Option A is incorrect because it uses a divisor of 2 instead of 3. Option C is incorrect because it uses a divisor of 6 again. Option D is incorrect as it results from dividing by 18, which has no logical basis in the established progression of divisors.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "9",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_series",
+        "division_pattern",
+        "decreasing_divisor"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_018",
+      "questionText": "Find the next number in the following sequence: 1, 9, 25, 49...",
+      "explanation1": "This sequence consists of the squares of consecutive odd numbers: $1^2 = 1$, $3^2 = 9$, $5^2 = 25$, and $7^2 = 49$. The next odd number after $7$ is $9$, and $9^2 = 81$. Therefore, $81$ is the next number in the sequence.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "100",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "81",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "72",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "98",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_series",
+        "square_series",
+        "odd_numbers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_019",
+      "questionText": "Find the next number in the following sequence: 7, 16, 25, 52, 97 ...",
+      "explanation1": "The sequence alternates between two arithmetic rules: 2x + 2 and 2x - 7. Starting from 7: (7 x 2) + 2 = 16. Then (16 x 2) - 7 = 25. Next, (25 x 2) + 2 = 52. Then (52 x 2) - 7 = 97. Following this pattern, the next operation must be 2x + 2. Calculating this for the last term, we get (97 x 2) + 2 = 194 + 2 = 196.",
+      "explanation2": "Option A is incorrect because it omits the final addition of 2. Option B is incorrect because 148 assumes a simple additive difference that does not reflect the doubling nature of the sequence. Option D is incorrect because it results from a subtraction rather than the required addition according to the alternating rule.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "194",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "148",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "196",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "174",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "multiplication_pattern",
+        "number_series",
+        "alternating_rules"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_020",
+      "questionText": "Find the next two numbers in the following sequence: 1, 6, 16, 31, 51 ...",
+      "explanation1": "The sequence is formed by adding successive multiples of 5 to each term. The increments are: 1+5=6, 6+10=16, 16+15=31, and 31+20=51. Following this pattern of +5, +10, +15, +20, the next two increments must be +25 and +30. Thus, 51 + 25 = 76 and 76 + 30 = 106.",
+      "explanation2": "Option A is incorrect because it uses a constant increment of 20, which is not supported by the first four terms. Option B is incorrect as it miscalculates the first increment as 10 instead of 25. Option C is incorrect as it suggests a decreasing sequence, which contradicts the established upward trend.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "71, 91",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "61, 86",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "46, 21",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "76, 106",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "number_series",
+        "arithmetic_progression",
+        "multiple_increments"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_021",
+      "questionText": "Find the missing number in the pattern given below: 22 (12) 26, 57 (21) 27, 39 (?) 53",
+      "explanation1": "The pattern for the middle number is calculated as the sum of the two outer numbers divided by 4. For the first set: (22 + 26) / 4 = 48 / 4 = 12. For the second set: (57 + 27) / 4 = 84 / 4 = 21. Applying this rule to the final set: (39 + 53) / 4 = 92 / 4 = 23. Thus, the missing number is 23.",
+      "explanation2": "Option A is incorrect because 92 is the sum itself, missing the final step of division by 4. Option B and Option C are incorrect as they do not satisfy the mathematical relationship established in the first two examples of the pattern.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "92",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "54",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "30",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "23",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "arithmetic_pattern",
+        "number_puzzles",
+        "division_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_022",
+      "questionText": "Find the missing number in the pattern given below: 4  9  2 / 8  5  14 / 10  8  ?",
+      "explanation1": "In this grid, the sum of the numbers in each column is constant. For the first column: 4 + 8 + 10 = 22. For the second column: 9 + 5 + 8 = 22. Therefore, the third column must also sum to 22. Setting up the equation 2 + 14 + ? = 22, we find 16 + ? = 22, which yields ? = 6.",
+      "explanation2": "Option B is incorrect because 8 would result in a column sum of 24. Option C is incorrect as 10 would result in a sum of 26. Option D is incorrect because 9 does not satisfy the requirement for the column sum to be consistently 22 across the matrix.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "6",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "8",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "grid_pattern",
+        "column_sum",
+        "matrix_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_023",
+      "questionText": "Find the missing number in the pattern given below: 21  18  21 / 22  20  20 / 24  21  ?",
+      "explanation1": "The rule for this grid involves the sum of the numbers in each row increasing by 2. The first row sum is 21 + 18 + 21 = 60. The second row sum is 22 + 20 + 20 = 62. Consequently, the third row sum must be 62 + 2 = 64. We calculate 24 + 21 + ? = 64, which gives 45 + ? = 64. Solving for the unknown, we get ? = 19.",
+      "explanation2": "Option A is incorrect because it would result in a sum of 65, which is not part of the +2 progression. Option C is incorrect as it would result in a sum of 63. Option D is incorrect because 17 would lead to a sum of 62, repeating the previous row's sum instead of incrementing it.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "20",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "19",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "18",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "17",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "grid_pattern",
+        "matrix_logic",
+        "row_sum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_024",
+      "questionText": "Find the next number in the following sequence: 3, 4, 7, 14, 11, 44, 15 ...",
+      "explanation1": "The sequence is composed of two interleaved series. The first series (3, 7, 11, 15, ...) increases by 4 at each step. The second series (4, 14, 44, ...) follows the recursive pattern where each term is multiplied by 3 and then added to 2: (4 x 3) + 2 = 14 and (14 x 3) + 2 = 44. To find the next term following 15, we apply this rule to 44: (44 x 3) + 2 = 132 + 2 = 134.",
+      "explanation2": "Option A is incorrect because 19 is simply 15+4, which would be the term after the missing one. Option B is incorrect as 77 results from an incorrect multiplier. Option C is incorrect because 48 suggests an addition of 4 to 44, ignoring the established geometric progression.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "19",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "77",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "48",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "134",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "interleaved_sequence",
+        "number_series",
+        "recursive_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_025",
+      "questionText": "Find the missing number in the pattern given below: 14  18  13 / 15  17  12 / 16  16  ?",
+      "explanation1": "Each column in the grid follows a simple arithmetic progression. The first column increases by 1 (14, 15, 16). The second column decreases by 1 (18, 17, 16). Following the downward trend established in the third column (13, 12, ...), the next number must be 12 - 1 = 11. Option B is incorrect because 16 repeats the value from the second column instead of following the vertical progression in the third column. Option C is incorrect as it implies a decrease of 2 rather than the consistent -1 step observed in the third column. Option D is incorrect because 15 would represent an increase, contradicting the established decreasing pattern in the third column.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "11",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "15",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "grid_pattern",
+        "matrix_logic",
+        "column_progression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_026",
+      "questionText": "Find the missing number in the pattern given below: 12  6  15  6 / 9  13  ?  12 / 3  7  2  18",
+      "explanation1": "In this matrix, the sums of the columns follow a sequence with increasing differences of 2, 4, 6, etc. The sum of the first column is 12 + 9 + 3 = 24. The sum of the second column is 6 + 13 + 7 = 26 (difference of 2). The sum of the fourth column is 6 + 12 + 18 = 36. For the differences to be +2, +4, +6, the third column sum must be 26 + 4 = 30 (and 30 + 6 = 36). Thus, 15 + ? + 2 = 30, which gives ? = 13.",
+      "explanation2": "Option A is incorrect because 12 results in a sum of 29, which breaks the +2, +4, +6 progression. Option C and Option D are incorrect because they result in sums that do not align with the established pattern of increasing differences between column totals.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "12",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "13",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "14",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "16",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "grid_pattern",
+        "column_sum",
+        "variable_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_027",
+      "questionText": "Find the missing number in the pattern given below: If $7 / 5 = 4925$, $5 / 4 = 2516$, then $3 / 2 = ?$",
+      "explanation1": "The pattern involves squaring the two input numbers and concatenating the results. For $7 / 5$, $7^2 = 49$ and $5^2 = 25$, forming $4925$. For $5 / 4$, $5^2 = 25$ and $4^2 = 16$, forming $2516$. For $3 / 2$, we calculate $3^2 = 9$ and $2^2 = 4$. Concatenating these results in $94$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "9004",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "94",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "76",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "concatenation_logic",
+        "square_pattern",
+        "arithmetic_rules"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_028",
+      "questionText": "Find the next number in the following sequence: 4, 20, 54, 114 ...",
+      "explanation1": "The sequence follows a cubic polynomial pattern. The first-level differences are: 20-4=16, 54-20=34, 114-54=60. The second-level differences are: 34-16=18, 60-34=26. The third-level difference is: 26-18=8. Assuming the third-level difference increases by 2 (from 8 to 10), the next second-level difference is 26+10=36. This makes the next first-level difference 60+36=96. Therefore, the next term is 114+96=210. Alternatively, this sequence can be expressed as $n(n+1)(n+2) - 2n$ for $n=1,2,3,4,5$. Option A and Option C are incorrect because they do not fit the cubic polynomial growth curve established by the first four terms. Option D is incorrect because 108 is less than the previous term 114, which contradicts the strictly increasing nature of the provided sequence.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "146",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "210",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "170",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "108",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_series",
+        "polynomial_series",
+        "cubic_logic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_IQ_2_029",
+      "questionText": "Find the missing number in the following sequence: 9, 21, 39, 81, ___, 321",
+      "explanation1": "The sequence follows an alternating rule of multiplying the current term by 2 and then adding or subtracting 3. Starting from 9: (9 x 2) + 3 = 21. Next: (21 x 2) - 3 = 39. Then: (39 x 2) + 3 = 81. Following this pattern (+3, -3, +3), the next operation is -3. Thus, (81 x 2) - 3 = 162 - 3 = 159. To verify: (159 x 2) + 3 = 318 + 3 = 321, which matches the final term.",
+      "explanation2": "Option B is incorrect because it likely assumes a constant +3 addition which is not part of the established rule. Option C and Option D are incorrect as they do not satisfy the recursive pattern that must also lead correctly to the final term of 321.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "159",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "165",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "202",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "191",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "multiplication_pattern",
+        "number_series",
+        "alternating_rules"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:37:51.229Z",
+    "totalQuestions": 29
+  }
+}

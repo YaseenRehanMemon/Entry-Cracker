@@ -1,0 +1,2348 @@
+{
+  "name": "Gases",
+  "slug": "ch03-gases",
+  "sortOrder": 3,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "KIPS_CHEM_3_001",
+      "questionText": "All the collisions between the particles of gases are elastic in nature. What is meant by \"Elastic Collisions\"?",
+      "explanation1": "By definition, an elastic collision is one in which the total kinetic energy of the colliding particles is conserved — no net energy is lost to heat, sound, or deformation. In an ideal gas, all inter-particle collisions are perfectly elastic, meaning the kinetic energy before and after each collision remains equal: $\\sum KE_{\\text{before}} = \\sum KE_{\\text{after}}$. Although individual velocities may change direction after impact, the total kinetic energy of the system is constant.",
+      "explanation2": "Option A describes a change in individual molecular velocity vectors, which occurs even in elastic collisions and is therefore not the defining characteristic. Option B refers to conservation of mass, which applies to all collisions (elastic or inelastic) under normal conditions and is not specific to elasticity. Option D is incorrect because potential energy changes are associated with inelastic interactions; elastic collisions are defined exclusively by kinetic energy conservation, not potential energy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The velocity of the molecules changes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "No change in mass during the collisions",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No change in the kinetic energy (no change in total energy)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "No change in potential energy during the Collisions",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic molecular theory",
+        "elastic collisions",
+        "ideal gas postulates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_002",
+      "questionText": "Which one of the following expressions represent the Avogadro law?",
+      "explanation1": "Avogadro's law states that at constant temperature $T$ and constant pressure $P$, the volume $V$ of a gas is directly proportional to the number of moles $n$: $V \\propto n$. From the ideal gas equation $PV = nRT$, rearranging gives $V = \\frac{nRT}{P}$. This is expressed as $V = \\frac{RnT}{P}$ with $T$ and $P$ held constant, matching option B. The law is verified by equal volumes of different gases containing equal numbers of molecules at the same $T$ and $P$.",
+      "explanation2": "Option A introduces a nonsensical variable '$l$' and incorrect exponent notation. Option C has the correct formula $V = RnT/P$ but states $n$ and $l$ (not $T$) are constant, which would make it a Boyle's-law variant rather than Avogadro's law — Avogadro's law requires constant $T$ and $P$, with $n$ as the variable. Option D rearranges $V$ and $P$ incorrectly and would make $V$ decrease with increasing $n$, which contradicts Avogadro's observation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$V= Rn1/P$ (When $l$ and $n$ are constant)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$V= RnT/P$ (When $l$ and $P$ are constant)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$V= RnT/P$ (When $l$ and $n$ are constant)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$V= RP/nT$ (When $T$, $P$ and $n$ are constant)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Avogadro's law",
+        "ideal gas laws",
+        "moles",
+        "volume"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_003",
+      "questionText": "The root mean square velocity of gases is inversely proportional to square root of their:",
+      "explanation1": "The root mean square speed is derived from kinetic theory as $c_{rms} = \\sqrt{\\frac{3RT}{M}}$, where $R$ is the gas constant, $T$ is absolute temperature, and $M$ is the molar mass. This expression shows $c_{rms} \\propto \\frac{1}{\\sqrt{M}}$; as molar mass increases, $c_{rms}$ decreases. This inverse relationship with $\\sqrt{M}$ is also the basis of Graham's law of diffusion: heavier gases move more slowly.",
+      "explanation2": "Option A is incorrect: $c_{rms} \\propto \\sqrt{T}$, meaning rms speed increases (not decreases) with temperature. Option B is incorrect; pressure does not appear in the expression $c_{rms} = \\sqrt{3RT/M}$ under constant conditions, so there is no direct proportionality or inverse proportionality with pressure. Option D is similarly absent from the kinetic expression — volume is not a variable in the rms velocity formula at constant temperature.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Molar mass",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Volume",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rms speed",
+        "kinetic theory",
+        "molar mass",
+        "Graham's law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_004",
+      "questionText": "The number of molecules in $22.4\\ \\text{dm}^3$ of $H_2$ gas at 0°C and 1 atm are:",
+      "explanation1": "At STP (0°C, 1 atm), one mole of any ideal gas occupies $22.4\\ \\text{dm}^3$ (the molar volume). Since $22.4\\ \\text{dm}^3$ of $H_2$ at these conditions constitutes exactly one mole, it contains Avogadro's number of molecules: $N_A = 6.02 \\times 10^{23}$ molecules. Option A represents 10 moles, Option C represents 10 moles (incorrect power), and Option D represents 0.1 mole, all of which are incorrect for one molar volume.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$60.2 \\times 10^{23}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6.02 \\times 10^{23}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$6.02 \\times 10^{24}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$6.02 \\times 10^{22}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Avogadro's number",
+        "molar volume",
+        "STP",
+        "ideal gas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_005",
+      "questionText": "There are four gases $H_2$, $He$, $N_2$ and $CO_2$ at 0°C. Which gas shows greater non-ideal behavior?",
+      "explanation1": "$CO_2$ exhibits the greatest non-ideal behavior among the listed gases at 0°C because it has the highest molar mass (44 g/mol), the largest molecular size, and the strongest intermolecular (van der Waals) forces due to its greater polarizability. Non-ideal behavior is governed by the van der Waals constants $a$ (intermolecular attraction) and $b$ (excluded volume); $CO_2$ has substantially larger values of both compared to $He$, $H_2$, and $N_2$.",
+      "explanation2": "He (option A) is a noble gas with the smallest atomic radius and negligible van der Waals forces, behaving nearly ideally. $H_2$ (option B) has very low molar mass (2 g/mol) and minimal intermolecular attractions, showing slight non-ideality. $N_2$ (option D) has moderate interactions but weaker polarizability than $CO_2$. At 0°C, the temperature is closer to $CO_2$'s critical temperature ($31.1°C$), making its deviations most pronounced.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "He",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$H_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$CO_2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$N_2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "non-ideal gas",
+        "van der Waals forces",
+        "real gas deviation",
+        "CO2"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_006",
+      "questionText": "Which graph represents Boyle's law?",
+      "explanation1": "Boyle's law, $PV = k$ (constant at fixed $T$ and $n$), is most clearly represented as a $PV$ vs. $P$ plot (a horizontal straight line) or as a $P$ vs. $1/V$ plot (a straight line through the origin). In a standard context, the graph showing a linear increasing relationship between $P$ and $1/V$ — confirming the inverse proportionality $P \\propto 1/V$ — correctly represents Boyle's law, corresponding to option A.",
+      "explanation2": "A simple curved (hyperbolic) $P$–$V$ graph is the raw Boyle's law isotherm but is often classified separately from the linearized form. Graph D (curved decreasing) represents the direct $P$ vs. $V$ hyperbola, which is one representation but not the canonical linear graphical verification. Options C and B do not correspond to recognized Boyle's law graphical forms; a linearly increasing $P$ vs. $V$ curve would contradict the inverse relationship entirely.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Graph A (linear increasing)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Graph B (curved)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Graph C (linear increasing)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Graph D (curved decreasing)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Boyle's law",
+        "gas law graphs",
+        "pressure-volume relationship",
+        "isotherms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_007",
+      "questionText": "Identify the value of R at STP.",
+      "explanation1": "The universal gas constant $R$ takes different numerical values depending on the unit system. When pressure is in atm, volume in $\\text{dm}^3$, temperature in K, and amount in mol, $R = 0.0821\\ \\text{atm}\\cdot\\text{dm}^3\\cdot\\text{K}^{-1}\\cdot\\text{mol}^{-1}$. This value is derived from STP conditions: $R = \\frac{PV}{nT} = \\frac{(1\\ \\text{atm})(22.414\\ \\text{dm}^3)}{(1\\ \\text{mol})(273.15\\ \\text{K})} = 0.0821\\ \\text{atm}\\cdot\\text{dm}^3\\cdot\\text{K}^{-1}\\cdot\\text{mol}^{-1}$.",
+      "explanation2": "Option A gives 8.314 in units of $\\text{atm}\\cdot\\text{dm}^{-3}\\cdot\\text{mol}^{-1}$, which is dimensionally inconsistent with a gas constant. Option C states $0.0821\\ \\text{cal}\\cdot\\text{K}^{-1}\\cdot\\text{mol}^{-1}$, which is an incorrect unit combination. Option D, $8.314\\ \\text{cal}\\cdot\\text{K}^{-1}\\cdot\\text{mol}^{-1}$, uses calories but the correct SI value in Joules is $R = 8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$; the calorie value would actually be $\\approx 1.987\\ \\text{cal}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "8.314 atm $dm^{-3}$ $mol^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.0821 atm $dm^3$ $K^{-1}$ $mol^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0.0821 cal $K^{-1}$ $mol^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "8.314 cal $K^{-1}$ $mol^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units",
+        "STP",
+        "gas constant R",
+        "ideal gas equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_008",
+      "questionText": "In the equation $\\left(P + \\frac{n^2a}{V^2}\\right)(V - nb) = RT$, 'b' represents the:",
+      "explanation1": "In the van der Waals equation $\\left(P + \\frac{n^2a}{V^2}\\right)(V - nb) = nRT$, the constant $b$ is the excluded volume per mole of gas — it accounts for the finite volume occupied by one mole of gas molecules themselves, which is unavailable to other molecules. The term $nb$ is subtracted from the total container volume $V$ to give the free volume actually accessible to the gas molecules.",
+      "explanation2": "Option A (\"excluded volume\") is partially correct but imprecise; $nb$ is the total excluded volume for $n$ moles, while $b$ alone is the excluded volume per mole. Option B (\"actual volume\") is incorrect; $b$ does not represent the actual molecular volume directly but rather four times the actual hard-sphere molecular volume per mole. Option C (\"excluded pressure\") is meaningless — pressure correction in the van der Waals equation is handled by the $\\frac{n^2a}{V^2}$ term, where $a$ represents intermolecular attraction.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Excluded volume",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Actual volume",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Excluded pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Excluded volume per mole",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "van der Waals equation",
+        "real gas",
+        "excluded volume",
+        "van der Waals constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_009",
+      "questionText": "Gas is enclosed in a container of 20 $cm^3$ with moving piston. According to kinetic theory of gases, what is the effect on freely moving molecules of the gas if temperature is increased from 20°C to 100°C?",
+      "explanation1": "With a moving piston (constant external pressure), the container is isobaric. By Charles's law, $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$ at constant pressure and number of moles. Increasing temperature from $20°C$ (293 K) to $100°C$ (373 K) gives $V_2 = V_1 \\times \\frac{373}{293} \\approx 1.27\\, V_1$, so volume increases. The moving piston expands outward to maintain constant pressure as kinetic energy of molecules increases.",
+      "explanation2": "Option A is incorrect: higher temperature increases molecular kinetic energy, thus increasing colliding capability (frequency and force of collisions). Option B is incorrect; with constant pressure (movable piston), pressure does not halve — volume changes instead. Option C contradicts kinetic theory entirely: temperature is a direct measure of average translational kinetic energy $\\left(\\overline{KE} = \\frac{3}{2}k_BT\\right)$, so temperature always affects molecular motion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Colliding capability of molecule will become lower",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pressure will become one half",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Temperature has no effect on freely moving molecules",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Volume will be increased",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinetic theory",
+        "Charles's law",
+        "temperature-volume relationship",
+        "isobaric process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_010",
+      "questionText": "Which of the following is the correct equation to calculate relative molecular mass of a gas?",
+      "explanation1": "From the ideal gas equation $PV = nRT$, substituting $n = m/M$ (where $m$ is mass and $M$ is molar mass) gives $PV = \\frac{m}{M}RT$. Solving for molar mass: $M = \\frac{mRT}{PV}$. This is the standard formula for determining the relative molecular mass of a gas from its measurable macroscopic properties ($P$, $V$, $T$) and mass $m$.",
+      "explanation2": "Option A, $M = mPRT/V$, incorrectly places $P$ in the numerator, giving units inconsistent with molar mass. Option B, $M = mPR/(VT)$, drops temperature from the denominator incorrectly. Option C inverts the relationship entirely: $M = PV/(mRT)$ would give $1/M$, not $M$ — dividing by $m$ instead of multiplying yields the reciprocal of molar mass, contradicting the derivation from $PV = nRT$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$M = \\frac{mPRT}{V}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$M = \\frac{mPR}{VT}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$M = \\frac{PV}{mRT}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$M = \\frac{mRT}{PV}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "ideal gas equation",
+        "molar mass determination",
+        "molecular mass calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_011",
+      "questionText": "Which of the statement is applicable for both ideal and real gases molecules?",
+      "explanation1": "Both ideal and real gas molecules are in continuous random translational motion — this is a universally applicable physical reality, not an idealization. The random movement of molecules is responsible for pressure (through collisions with container walls) and is the foundation of kinetic theory applicable to all gases, whether ideal or real. No physical constraint restricts random motion to ideal gases alone.",
+      "explanation2": "Option A (no forces of attraction) applies only to the ideal gas model; real gas molecules do experience intermolecular van der Waals attractive forces. Option B (perfectly elastic collisions) is an ideal gas postulate; real gas collisions may involve some energy transfer to internal modes. Option D (negligible actual molecular volume) is another ideal gas assumption; real gas molecules occupy finite volume, corrected by the $nb$ term in the van der Waals equation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Have no forces of attraction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Collisions between molecules is elastic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Molecules are in random movement",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The actual volume of gas is negligible as compared to the volume of gas",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic molecular theory",
+        "ideal gas",
+        "real gas",
+        "molecular motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_012",
+      "questionText": "At absolute zero the molecules of hydrogen gas will have:",
+      "explanation1": "At absolute zero (0 K, $-273.15°C$), all molecular motion ceases according to classical kinetic theory. The average kinetic energy $\\overline{KE} = \\frac{3}{2}k_BT = 0$ when $T = 0$. This implies translational, rotational, and vibrational motions all stop. Note: quantum mechanically, zero-point energy persists, but at the MDCAT level, all motion is considered to cease at absolute zero.",
+      "explanation2": "Option A (only translational motion) is incorrect; there is no thermodynamic basis for only translational motion surviving at 0 K. Option B (only vibrational motion) similarly has no justification — vibrational energy also scales with temperature and approaches zero at 0 K. Option C (only rotational motion) is equally unsupported. All classical modes of motion, including translational, rotational, and vibrational, are proportional to $T$ and vanish simultaneously at absolute zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only translational motion",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Only vibrational motion",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Only rotational motion",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All the motion are ceased",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "temperature",
+        "molecular motion",
+        "absolute zero",
+        "kinetic energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_013",
+      "questionText": "According to the general gas equation, density of an ideal gas depends upon:",
+      "explanation1": "From the ideal gas equation $PV = nRT$ and substituting $n = m/M$ and $d = m/V$, density is expressed as $d = \\frac{PM}{RT}$. This equation shows that density depends on all three: pressure $P$ (directly proportional), molar mass $M$ (directly proportional), and temperature $T$ (inversely proportional). Therefore, all of the listed factors — pressure, temperature, and molar mass — govern the density of an ideal gas.",
+      "explanation2": "Option A (pressure alone) is incomplete: while $d \\propto P$, density also changes with $T$ and $M$. Option B (temperature alone) is similarly incomplete; temperature appears in the denominator of $d = PM/RT$, so it is only one of three governing variables. Option C (molar mass alone) is also insufficient: two gases with the same molar mass but at different pressures or temperatures will have different densities.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Molar mass of the gas",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "molar mass",
+        "ideal gas equation",
+        "gas density",
+        "pressure-temperature"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_014",
+      "questionText": "The actual volume of gas molecules is considered negligible at following pressures.",
+      "explanation1": "According to kinetic molecular theory, the volume occupied by gas molecules themselves is negligible compared to the container volume at low pressures. At low pressure, gas molecules are widely separated, making their individual volumes insignificant relative to the total volume. Among the given options, 2 atm represents the lowest pressure where this ideal gas assumption is most valid. As pressure increases (4, 6, or 8 atm), molecules are compressed closer together, making molecular volume increasingly significant and the ideal gas approximation less accurate.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 atm",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "4 atm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6 atm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "8 atm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure",
+        "kinetic molecular theory",
+        "ideal gas assumptions",
+        "molecular volume"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_015",
+      "questionText": "$PV/nRT$ for an ideal gas is called:",
+      "explanation1": "The compressibility factor $Z$ is defined as $Z = \\frac{PV}{nRT}$. For an ideal gas, $PV = nRT$ exactly, so $Z = 1$. For real gases, $Z > 1$ indicates dominant repulsive interactions (molecules resist compression), while $Z < 1$ indicates dominant attractive forces causing greater compression than predicted. The compressibility factor quantifies the degree of deviation from ideal gas behavior across different pressures and temperatures.",
+      "explanation2": "Option A (\"expansion factor\") is not a recognized thermodynamic quantity associated with this ratio. Option B (\"depression factor\") has no standard meaning in gas chemistry. Option D (\"diffusion factor\") is also incorrect; diffusion is described by Graham's law $\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}$ and is entirely unrelated to the ratio $PV/nRT$. The ratio $PV/nRT$ is exclusively and universally called the compressibility factor.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Expansion factor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Depression factor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Compressibility factor",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Diffusion factor",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real gas",
+        "compressibility factor",
+        "ideal gas deviation",
+        "van der Waals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_016",
+      "questionText": "212 degree Fahrenheit is expressed in Kelvin as:",
+      "explanation1": "$212°F$ is the boiling point of water on the Fahrenheit scale. Converting to Celsius: $°C = \\frac{5}{9}(°F - 32) = \\frac{5}{9}(212 - 32) = \\frac{5}{9}(180) = 100°C$. Converting to Kelvin: $K = °C + 273 = 100 + 273 = 373\\ K$. This confirms that $212°F = 100°C = 373\\ K$, the standard boiling point of water at 1 atm.",
+      "explanation2": "Option B (273 K) corresponds to $0°C$ (the freezing point of water), which equals $32°F$, not $212°F$. Option C (173 K) corresponds to $-100°C$, far below ambient; no common Fahrenheit reference point converts to this value. Option D (0 K) is absolute zero ($-273.15°C = -459.67°F$), completely unrelated to $212°F$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "373",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "273",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "173",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature conversion",
+        "Fahrenheit",
+        "Kelvin",
+        "Celsius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_017",
+      "questionText": "When temperature increases, isotherm moves?",
+      "explanation1": "An isotherm is a curve on a $P$–$V$ diagram representing $PV = nRT = $ constant at fixed temperature. At higher temperature, the constant $nRT$ is larger, so the hyperbola shifts to higher $P$ and $V$ values simultaneously. On the $P$–$V$ plot, this means the isotherm moves away from both the $x$-axis (volume axis) and the $y$-axis (pressure axis) — occupying a higher position in the graph compared to the lower-temperature isotherm.",
+      "explanation2": "Option B (toward x-axis) would imply decreasing pressure values, which contradicts the higher $nRT$ product at elevated temperature. Option C (toward y-axis) would imply decreasing volume, also inconsistent with higher kinetic energy and increased $PV$ product. Option D (remains at same position) would only apply if temperature were constant — the very definition of an isotherm — but the question specifies temperature is increasing, necessitating a new, higher isotherm.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Away from both axis",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Toward x axis",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Toward y axis",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Remains at same position",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "Boyle's law",
+        "isotherms",
+        "PV diagram"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_018",
+      "questionText": "General gas equation is also known as:",
+      "explanation1": "The general gas equation $PV = nRT$ is also universally referred to as the ideal gas equation or ideal gas law. It is derived by combining Boyle's law ($P \\propto 1/V$), Charles's law ($V \\propto T$), and Avogadro's law ($V \\propto n$) into a single relation with the proportionality constant $R = 8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$.",
+      "explanation2": "Option A (van der Waals equation) is the equation for real (non-ideal) gases: $\\left(P + \\frac{n^2a}{V^2}\\right)(V - nb) = nRT$ — distinct from the general gas equation. Option C (non-ideal gas equation) is the opposite of correct; $PV = nRT$ assumes ideality. Option D (van't Hoff equation) pertains to osmotic pressure in solutions ($\\pi = MRT$) or to the temperature dependence of equilibrium constants, neither of which is the general gas equation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vander walls equation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ideal gas equation",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Non-ideal gas equation",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Vant'hoff equation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ideal gas equation",
+        "general gas equation",
+        "gas laws"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_019",
+      "questionText": "A gaseous mixture contains 9.6% $NH_3$, 22.6% $N_2$ and 67.8% $H_2$ gases. If the total pressure is 50 atm, then the partial pressure of $H_2$ is:",
+      "explanation1": "By Dalton's law of partial pressures, the partial pressure of any component equals its mole fraction multiplied by the total pressure: $P_{H_2} = X_{H_2} \\times P_{\\text{total}}$. The mole fraction of $H_2$ is $X_{H_2} = 67.8/100 = 0.678$. Therefore, $P_{H_2} = \\frac{67.8}{100} \\times 50\\ \\text{atm} = \\frac{67.8 \\times 50}{100}\\ \\text{atm} = 33.9\\ \\text{atm}$, which corresponds to option C. Option A incorrectly inverts the ratio, Option B ignores the mole fraction, and Option D simplifies to 50 atm (the total pressure).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$67.8 \\times 100/50$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$50 \\times 100/100$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$67.8 \\times 50/100$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$67.8 \\times 50/67.8$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Dalton's law",
+        "partial pressure",
+        "mole fraction",
+        "gas mixtures"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_020",
+      "questionText": "If we want to raise the temperature of one mole of an ideal gas by 1 K, we have to provide how much amount of energy?",
+      "explanation1": "From the ideal gas equation $PV = nRT$, the energy required to raise the temperature is proportional to $R\\Delta T$. For 1 mol and $\\Delta T = 1\\ \\text{K}$: energy $= nR\\Delta T = 1\\ \\text{mol} \\times 0.0821\\ \\text{dm}^3\\cdot\\text{atm}\\cdot\\text{K}^{-1}\\cdot\\text{mol}^{-1} \\times 1\\ \\text{K} = 0.0821\\ \\text{dm}^3\\cdot\\text{atm}$. In SI units, $R = 8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$, giving 8.314 J per mole per kelvin. Option D correctly expresses this in $\\text{dm}^3\\cdot\\text{atm}$ units. Options A and B have incorrect numerical values for their respective units, and Option C incorrectly uses 8.314 with $\\text{dm}^3\\cdot\\text{atm}$ units.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.0821 J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.0821 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$8.314\\ \\text{dm}^3$ atm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0.0821\\ \\text{dm}^3$ atm",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "units",
+        "energy",
+        "gas constant R",
+        "ideal gas equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_021",
+      "questionText": "The process of heat flow between hotter and colder gases remains continued until all the molecules have equal:",
+      "explanation1": "Thermal equilibrium between gas samples is reached when their average translational kinetic energies are equalized. By the kinetic theory, the average translational kinetic energy per molecule is $\\overline{KE} = \\frac{3}{2}k_BT$, which depends only on temperature. Heat flows from higher to lower temperature until all molecules share the same average translational kinetic energy — i.e., until thermal equilibrium ($T_1 = T_2$) is achieved.",
+      "explanation2": "Option B (average rotational kinetic energy) is incorrect at the MDCAT level; the equipartition theorem distributes energy equally among all degrees of freedom, but the primary measure of thermal equilibrium used in kinetic theory is translational kinetic energy, since it is directly proportional to absolute temperature. Options C and D are incorrect: potential energy changes in translational motion are not relevant for ideal gases, and vibrational kinetic energy is negligible for monatomic and diatomic gases at moderate temperatures.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Average translational K.E",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Average rotational K.E",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Average translational P.E",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Average vibrational K.E",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "kinetic theory",
+        "kinetic energy",
+        "thermal equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_022",
+      "questionText": "Air is a mixture of gases. The molecules of air do not settle down due to:",
+      "explanation1": "Air molecules do not settle out (unlike suspended particles or colloids) because gas molecules are in continuous, rapid random motion. The elastic collisions between molecules cause them to constantly redistribute throughout the volume. This continuous kinetic motion overcomes gravitational settling, keeping the mixture homogeneous. The elasticity of collisions ensures no energy is lost to settle molecules preferentially.",
+      "explanation2": "Option A (different molar masses) actually predicts that heavier molecules would settle to lower layers — gravity effects on $N_2$ vs. $O_2$ are negligible on laboratory scales precisely because molecular motion dominates. Option B (non-polar nature) is irrelevant to settling; polarity affects intermolecular interactions, not gravitational behavior. Option C (dust particles) refers to suspension of particles much larger than gas molecules, and dust actually does settle under gravity given sufficient time.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Different molar mass",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Non polar nature of gases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Presence of dust particles in air",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Elastic collision of gas molecules",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinetic molecular theory",
+        "elastic collisions",
+        "gas mixtures",
+        "random motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_023",
+      "questionText": "Collision shown by gases involve the following:",
+      "explanation1": "Gas molecules undergo perfectly elastic collisions, which by definition conserve the total kinetic energy of the colliding system. No net energy is gained or lost during a collision: $\\sum KE_{\\text{before}} = \\sum KE_{\\text{after}}$. Individual molecules may exchange energy and change velocities, but the system's total kinetic energy — and hence total energy — remains constant. This is the defining property of elastic collisions in kinetic molecular theory.",
+      "explanation2": "Option B (no pressure change) is irrelevant to the nature of individual collisions; pressure is a macroscopic emergent property from the collective wall collisions and is not conserved in individual molecular collisions. Option C (small energy change) contradicts the postulate of perfect elasticity — any energy change, however small, would classify the collision as inelastic. Option D (large energy change) is similarly inconsistent with elastic collisions, which are the foundation of ideal gas kinetic theory.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "No energy change",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "No pressure change",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Small energy change",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Large energy change",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic molecular theory",
+        "elastic collisions",
+        "ideal gas",
+        "energy conservation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_024",
+      "questionText": "According to Charles law volume of gas reduces to zero at:",
+      "explanation1": "Charles's law states $V \\propto T$ at constant pressure, where $T$ is the absolute temperature. The empirical extrapolation of the $V$–$T$ line to $V = 0$ yields a temperature of $-273.15°C$, which defines absolute zero (0 K). This value was established by extrapolating the linear volume–temperature relationship observed in gases at moderate temperatures to the theoretical limit where volume would vanish.",
+      "explanation2": "Option A ($-12°C$) has no thermodynamic significance in the context of gas laws. Option B ($-0°C$) is simply $0°C$ (the freezing point of water), at which gas volume is nonzero and finite. Option D ($-210°C$) is close to the boiling point of nitrogen ($-195.8°C$) but is not the temperature predicted by Charles's law extrapolation for zero volume. Only $-273.15°C$ satisfies the mathematical extrapolation of $V = V_0(1 + t/273.15)$ to $V = 0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-12°C",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-0°C",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-273.15°C",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "-210°C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Charles's law",
+        "temperature-volume relationship",
+        "absolute zero",
+        "gas laws"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_025",
+      "questionText": "Which of the following shows marked deviation from ideal behaviour at given temperature and pressure?",
+      "explanation1": "$CO_2$ shows the most marked deviation from ideal behavior due to its relatively high molar mass (44 g/mol), large molecular size, and significant van der Waals attractive forces (van der Waals constant $a = 3.59\\ \\text{L}^2\\cdot\\text{atm}\\cdot\\text{mol}^{-2}$). Its critical temperature ($31.1°C$) is close to room temperature, meaning intermolecular attractions are strong enough to cause significant non-ideality at ordinary conditions.",
+      "explanation2": "He (option B) is a monatomic noble gas with the smallest size and the weakest polarizability; its $a$ value is only $0.034\\ \\text{L}^2\\cdot\\text{atm}\\cdot\\text{mol}^{-2}$, making it the most ideal of all gases. $N_2$ (option C) has moderate deviations but much weaker attractive interactions than $CO_2$. $H_2$ (option D) has a very small $a$ value ($0.244\\ \\text{L}^2\\cdot\\text{atm}\\cdot\\text{mol}^{-2}$) and a critical temperature far below room temperature, so it behaves nearly ideally at ambient conditions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$CO_2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "He",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$N_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$H_2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "non-ideal gas",
+        "van der Waals forces",
+        "real gas deviation",
+        "critical temperature"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_026",
+      "questionText": "The kinetic molecular theory of gases explains:",
+      "explanation1": "The kinetic molecular theory of gases is a theoretical framework, consisting of a set of postulates, that explains and predicts the macroscopic behavior of gases — including pressure, temperature, diffusion, effusion, and the gas laws (Boyle's, Charles's, Avogadro's). By modeling gas molecules as point masses in random motion undergoing elastic collisions, the theory derives $PV = nRT$ from first principles and provides a microscopic basis for all observed gas properties.",
+      "explanation2": "Option A (mass number) is a nuclear chemistry concept referring to the total number of protons and neutrons in a nucleus — entirely outside the scope of kinetic theory. Option B (atoms number) is vague and pertains to atomic structure, not gaseous behavior. Option D (electron) refers to subatomic particles studied in atomic theory and quantum mechanics, not in the kinetic molecular theory of gases, which treats molecules as structureless point particles.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mass number",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Atoms number",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The behaviour of gases",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Electron",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic molecular theory",
+        "ideal gas",
+        "gas behavior"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_027",
+      "questionText": "The comparison of rate of diffusion of $H_2$ & $O_2$ is in the ratio of:",
+      "explanation1": "By Graham's law of diffusion, $\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}$. For $H_2$ ($M = 2\\ \\text{g/mol}$) and $O_2$ ($M = 32\\ \\text{g/mol}$): $\\frac{r_{H_2}}{r_{O_2}} = \\sqrt{\\frac{32}{2}} = \\sqrt{16} = 4$. Therefore, $H_2$ diffuses four times faster than $O_2$, giving the ratio $r_{H_2} : r_{O_2} = 4 : 1$.",
+      "explanation2": "Option A (2:1) corresponds to $\\sqrt{M_{O_2}/M_{H_2}} \\approx \\sqrt{4} = 2$, which incorrectly uses $M_{O_2}/M_{H_2} = 16$ as 4, not 16. Option B (1:4) inverts the correct ratio — it would mean $O_2$ diffuses faster than $H_2$, which contradicts Graham's law since $O_2$ is 16 times heavier. Option C (3:2) has no mathematical basis from the molar masses of these gases.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2:1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1:4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3:2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4:1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "diffusion",
+        "molar mass",
+        "Graham's law",
+        "rate of diffusion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_028",
+      "questionText": "Gases deviate from ideal behaviour more:",
+      "explanation1": "Real gases deviate most significantly from ideal behavior at high pressure and low temperature. At high pressure, gas molecules are forced close together, making the finite volume of molecules ($nb$ term in van der Waals equation) non-negligible. At low temperature, kinetic energy is low, allowing intermolecular attractive forces ($a/V^2$ term) to dominate, pulling molecules closer together than the ideal model predicts. Both effects cause $Z = PV/nRT$ to deviate substantially from 1.",
+      "explanation2": "Option B (both low temperature and low pressure) is incorrect: at low pressure, molecules are far apart, minimizing both the molecular volume effect and intermolecular attractions, so the gas behaves nearly ideally. Option C (both high temperature and high pressure) is partially correct for the pressure effect but high temperature overcomes intermolecular forces. Option E (low pressure and high temperature) describes conditions closest to ideal gas behavior — molecules are far apart and have high kinetic energy, minimizing all non-ideal interactions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gases do not deviate from ideal behavior",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Both temperature & pressure low",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both temperature & pressure high",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "At high pressure & low temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "E",
+          "text": "At low pressure & high temperature",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real gas deviation",
+        "van der Waals equation",
+        "high pressure",
+        "low temperature"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_029",
+      "questionText": "Ideal gas equation helps to calculate the following property of ideal gas except:",
+      "explanation1": "The ideal gas equation $PV = nRT$ allows calculation of pressure $P$, volume $V$, temperature $T$, and number of moles $n$ (from which density can be derived via $d = PM/RT$). However, molarity (concentration in mol/L) requires knowledge of the solution volume dissolved in a solvent — a concept from solution chemistry. Ideal gas law operates on gaseous systems and cannot directly calculate molarity of a dissolved substance.",
+      "explanation2": "Option A (pressure) is directly obtainable from $P = nRT/V$. Option B (density) is calculable via $d = PM/RT$, a direct rearrangement of the ideal gas equation. Option C (moles) is obtained from $n = PV/RT$. Molarity, defined as $M = \\frac{\\text{moles of solute}}{\\text{liters of solution}}$, is a property of solutions, not gases, and the ideal gas law does not account for dissolution, solvation, or solution volumes.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Density",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Moles",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Molarity",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "molarity",
+        "ideal gas equation",
+        "gas properties",
+        "applications"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_030",
+      "questionText": "The volume of a given mass of a gas according to Charle's law should be zero at:",
+      "explanation1": "Charles's law states $V \\propto T$ (in Kelvin) at constant pressure. Extrapolating the linear $V$–$T$ relationship to $V = 0$ yields $T = 0\\ K$, which corresponds to $-273°C$ (more precisely $-273.15°C$). This extrapolated temperature defines the absolute zero of the Kelvin scale. All real gases would liquefy before reaching this temperature, but the mathematical prediction from Charles's law is $V = 0$ at $-273°C$.",
+      "explanation2": "Option B ($273°C = 546\\ K$) is above room temperature and corresponds to no physically meaningful reference point on the volume–temperature extrapolation. Option C ($100°C = 373\\ K$) is the boiling point of water, at which gas volume is finite and positive. Option D ($255°C = 528\\ K$) has no significance in the context of Charles's law; none of these temperatures represent the mathematical zero-volume extrapolation, which uniquely occurs at $-273°C$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-273°C",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "273°C",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "100°C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "255°C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "volume",
+        "Charles's law",
+        "absolute zero"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_031",
+      "questionText": "Which of the following represents equation for ideal gas?",
+      "explanation1": "The ideal gas equation is $PV = nRT$, where $P$ is pressure (atm or Pa), $V$ is volume (L or $\\text{dm}^3$), $n$ is the number of moles (mol), $R$ is the universal gas constant ($8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$ or $0.0821\\ \\text{L}\\cdot\\text{atm}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$), and $T$ is absolute temperature (K). This equation consolidates Boyle's, Charles's, and Avogadro's laws.",
+      "explanation2": "Option B ($P = nRT$) omits volume, making it dimensionally inconsistent — pressure and $nRT$ have different units. Option C ($PT = nRV$) rearranges variables incorrectly: dividing both sides of $PV = nRT$ by $V$ and multiplying by $T$ gives $PT = nRT^2/V$, not $nRV$. Option D ($T = mpv/R$) introduces mass $m$ without defining it properly in the context of the gas equation; this does not correspond to any standard gas law formulation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$PV=nRT$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$P=nRT$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$PT=nRV$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$T=mpv/R$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ideal gas equation",
+        "gas laws",
+        "PV=nRT"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_032",
+      "questionText": "How should the condition be changed to prevent the value of a given gas from expanding when its mass is increased?",
+      "explanation1": "From the ideal gas equation $PV = nRT$, for fixed volume ($V = $ constant) and increasing moles $n$: to prevent expansion, the right-hand side $nRT$ must be kept equal to $PV$. As $n$ increases, either $T$ must decrease or $P$ must increase (or both) to maintain constant $V$. Option A states temperature is lowered and pressure is increased, which satisfies the constraint: $P = nRT/V$ remains constant when $T$ decreases proportionally to the $n$ increase and excess is compensated by increased $P$.",
+      "explanation2": "Option B (temperature increased, pressure lowered) would both increase volume — the wrong direction. Option C (both lowered) would allow volume to contract rather than stay constant, and does not clearly maintain $PV = nRT$ with increasing $n$. Option D (both increased) would cause $nRT$ to increase faster than the constant $PV$ product, causing expansion rather than preventing it. Only option A provides the correct compensatory adjustment.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Temperature is lowered & pressure is increased",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Temperature is increased & pressure is lowered",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Temperature & pressure both are lowered",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Temperature & pressure both are increased",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "moles",
+        "ideal gas equation",
+        "pressure-temperature",
+        "combined gas law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_033",
+      "questionText": "Which variable mentioned in ideal gas is assumed to be constant in other gas laws?",
+      "explanation1": "In the ideal gas equation $PV = nRT$, the number of moles $n$ is held constant in Boyle's law ($T$ constant, $P$ vs. $V$), Charles's law ($P$ constant, $V$ vs. $T$), and Gay-Lussac's law ($V$ constant, $P$ vs. $T$). All three individual gas laws assume a fixed amount of gas — i.e., constant $n$. This distinguishes the combined and general gas laws, which also allow $n$ to vary (as in Avogadro's law).",
+      "explanation2": "Option A (volume) is the variable in Charles's law and Boyle's law — it is not held constant in both simultaneously. Option B (pressure) is the constant in Charles's law but varies in Boyle's law; it is not universally constant across all gas laws. Option C (temperature) is constant only in Boyle's law, not in Charles's or Gay-Lussac's law. Only the number of moles $n$ remains fixed across all three classical single-variable gas laws.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Volume",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Number of moles",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "moles",
+        "Boyle's law",
+        "ideal gas equation",
+        "Charles's law",
+        "gas laws"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_034",
+      "questionText": "Which of the following molecules will show a higher rate of evaporation?",
+      "explanation1": "Acetone (propan-2-one, $CH_3COCH_3$) has the highest rate of evaporation among the listed substances because it has the weakest intermolecular forces (only dipole-dipole and London dispersion, no hydrogen bonding with high efficiency) and the lowest boiling point ($56°C$). Weak cohesive forces allow surface molecules to escape to the vapor phase most readily, corresponding to a high vapor pressure and high evaporation rate at room temperature.",
+      "explanation2": "Water (option B) has extensive hydrogen bonding ($O-H\\cdots O$) with a high boiling point ($100°C$) and low vapor pressure, giving it a low evaporation rate. Ethanol (option C) also forms hydrogen bonds, has a boiling point of $78°C$, and evaporates more slowly than acetone. Ethylene glycol (option D, $HOCH_2CH_2OH$) has two $-OH$ groups, extensive hydrogen bonding, a boiling point of $197°C$, and very low vapor pressure — the slowest evaporation rate of all listed.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acetone",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Water",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ethanol",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ethylene glycol",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "evaporation",
+        "vapor pressure",
+        "intermolecular forces",
+        "hydrogen bonding"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_035",
+      "questionText": "Which one of the following gases has the lowest density under room conditions?",
+      "explanation1": "Gas density at constant temperature and pressure is given by $d = PM/RT$, directly proportional to molar mass $M$. Comparing the molar masses: Ne = 20 g/mol, $N_2$ = 28 g/mol, $O_2$ = 32 g/mol, $F_2$ = 38 g/mol. Neon has the lowest molar mass among the listed gases and therefore the lowest density under identical room conditions (same $T$ and $P$).",
+      "explanation2": "Nitrogen ($N_2$, option B) has $M = 28\\ \\text{g/mol}$, making it denser than Ne. Oxygen ($O_2$, option C) at $M = 32\\ \\text{g/mol}$ is denser still. Fluorine ($F_2$, option D) at $M = 38\\ \\text{g/mol}$ has the highest molar mass and thus the highest density among the four. Since $d \\propto M$ at constant $T$ and $P$, the gas with the lowest molar mass (Ne) has the lowest density.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neon",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Nitrogen",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Oxygen",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Fluorine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "molar mass",
+        "ideal gas",
+        "gas density",
+        "neon"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_036",
+      "questionText": "The process of heat flow between hotter and colder gases remains continued until all the molecules have equal:",
+      "explanation1": "Thermal equilibrium between gas samples is attained when all molecules share the same average translational kinetic energy: $\\overline{KE}_{\\text{trans}} = \\frac{3}{2}k_BT$. Since this quantity depends solely on absolute temperature, heat transfer ceases when both systems reach the same $T$, equalizing their average translational kinetic energies. This is the microscopic basis of the zeroth law of thermodynamics applied to ideal gases.",
+      "explanation2": "Option B (average rotational kinetic energy) is a secondary mode of energy storage, equalized by the equipartition theorem, but it is not the primary criterion for thermal equilibrium in the kinetic molecular theory framework. Option C (average translational potential energy) is essentially zero for ideal gases, which have no intermolecular interactions. Option D (average vibrational kinetic energy) becomes relevant only at very high temperatures and for polyatomic molecules; it does not define the equilibrium condition at ordinary temperatures.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Average translational kinetic energy",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Average rotational kinetic energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Average translational potential energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Average vibrational kinetic energy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "kinetic energy",
+        "thermal equilibrium",
+        "equipartition theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_037",
+      "questionText": "Intermolecular forces between molecules of ideal gas are:",
+      "explanation1": "By definition, an ideal gas is one for which intermolecular forces are completely absent (zero). This is one of the core postulates of the kinetic molecular theory of ideal gases: gas molecules have no attractive or repulsive interactions with one another except during instantaneous elastic collisions. Setting intermolecular forces to zero allows the derivation of $PV = nRT$ without correction terms.",
+      "explanation2": "Option A (very strong forces) describes solids or highly polar liquids, not ideal gases. Option B (very weak forces) characterizes real gases that approximate ideal behavior (like He and $H_2$), but \"very weak\" is not zero — ideal gases have strictly zero intermolecular forces. Option D (moderately strong) would characterize polar liquids or concentrated real gases, far from ideal gas conditions. Only zero intermolecular forces is consistent with the ideal gas model.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Very strong",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Very weak",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Moderately strong",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic molecular theory",
+        "ideal gas",
+        "intermolecular forces"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_038",
+      "questionText": "The real gases show deviation from ideal behaviour at:",
+      "explanation1": "Real gases deviate from ideal behavior most significantly at low temperature and high pressure. At low temperature, molecular kinetic energy is reduced, making intermolecular attractive forces (van der Waals) relatively more important — the $n^2a/V^2$ correction in the van der Waals equation becomes significant. At high pressure, molecules are compressed into smaller volumes, making the excluded molecular volume ($nb$) non-negligible. Both effects simultaneously drive $Z = PV/nRT$ away from unity.",
+      "explanation2": "Option A (low temperature, low pressure) is partially correct for the temperature effect but at low pressure, molecules are widely separated and intermolecular attractions are negligible, so the gas behaves more ideally. Option B (high temperature, high pressure) — high temperature reduces intermolecular attraction effects, but high pressure does cause excluded volume effects; however, the combination is less severe than low $T$, high $P$. Option D (high temperature, low pressure) represents the conditions of maximum ideality.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low temperature and low-pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "High temperature and high pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Low temperature and high pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "High temperature and low pressure",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "pressure",
+        "real gas deviation",
+        "van der Waals equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_039",
+      "questionText": "1 atm of pressure is equal to all of the following except:",
+      "explanation1": "Standard atmospheric pressure (1 atm) is defined as: $1\\ \\text{atm} = 760\\ \\text{mm Hg} = 760\\ \\text{torr} = 101325\\ \\text{Pa}$. Option A states \"760 cm Hg,\" which is incorrect: 760 cm Hg would equal $760 \\times 10 = 7600\\ \\text{mm Hg}$, ten times atmospheric pressure. The correct unit is millimeters of mercury (mm Hg), not centimeters. Therefore, option A is the one that does NOT correctly equal 1 atm.",
+      "explanation2": "Option B (760 mm Hg) is the standard definition of 1 atm and is correct. Option C (760 torr) is equivalent since 1 torr $\\equiv$ 1 mm Hg by definition, so 760 torr = 1 atm. Option D (101325 Pa) is the SI definition of 1 atm: $1\\ \\text{atm} = 101325\\ \\text{N/m}^2 = 101325\\ \\text{Pa}$. All options except A correctly represent 1 atm.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "760 cm Hg",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "760 mm Hg",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "760 torr",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "101325 Pa",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure units",
+        "atmospheric pressure",
+        "atm",
+        "Pascal",
+        "torr"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_040",
+      "questionText": "The volume of a given mass of an ideal gas at certain pressure is x at constant temperature. What will be its volume when the pressure is reduced to half?",
+      "explanation1": "Boyle's law states $P_1V_1 = P_2V_2$ at constant temperature and number of moles. Given initial volume $V_1 = x$ at pressure $P_1 = P$, and new pressure $P_2 = P/2$: $P \\cdot x = \\frac{P}{2} \\cdot V_2$, so $V_2 = 2x$. Halving the pressure doubles the volume — a direct consequence of the inverse proportionality $V \\propto 1/P$.",
+      "explanation2": "Option A ($8/2 = 4$) introduces the number 8 with no basis in the given information. Option C ($4x$) would result if pressure were reduced to one-quarter of its initial value ($P_2 = P/4$), not one-half. Option D ($2/4 = 0.5$) is dimensionless and less than $x$, which would imply pressure increased rather than decreased — contradicting Boyle's law. Only option B correctly applies $P_1V_1 = P_2V_2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{8}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2x",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4x",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{2}{4}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Boyle's law",
+        "pressure-volume",
+        "inverse proportionality"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_041",
+      "questionText": "Graph of volume versus total pressure at constant temperature is:",
+      "explanation1": "According to Boyle's law, at constant temperature, volume is inversely proportional to pressure: $V \\propto \\frac{1}{P}$ or $V = \\frac{k}{P}$. This relationship produces a rectangular hyperbola when volume is plotted against pressure. The curve is non-linear throughout its entire range, starting at high volume with low pressure and continuously decreasing asymptotically toward both axes. There are no linear segments in an ideal gas $V$-$P$ isotherm. Option D correctly describes this as non-linear.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A straight line",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "First a curve and then a straight line",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "First a straight line & then a curve line",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Non-linear",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "Boyle's law",
+        "gas law graphs",
+        "PV diagram",
+        "isotherm"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_042",
+      "questionText": "1 atm of nitrogen gas at 25°C, its pressure has increased to 2 atm at 50°C, Volume will change from 1$dm^3$ to:",
+      "explanation1": "Applying the combined gas law $\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}$: $P_1 = 1\\ \\text{atm}$, $V_1 = 1\\ \\text{dm}^3$, $T_1 = 25°C = 298\\ K$; $P_2 = 2\\ \\text{atm}$, $T_2 = 50°C = 323\\ K$. Solving: $V_2 = \\frac{P_1V_1T_2}{T_1P_2} = \\frac{1 \\times 1 \\times 323}{298 \\times 2} = \\frac{323}{596} \\approx 0.542\\ \\text{dm}^3$. The pressure doubling more than compensates for the modest temperature increase, resulting in compression.",
+      "explanation2": "Option B ($2\\ \\text{dm}^3$) would result if only temperature were doubled at constant pressure, but pressure doubled here as well. Option C ($3\\ \\text{dm}^3$) and option D ($4\\ \\text{dm}^3$) represent volume expansions that would require the pressure to decrease significantly, contradicting the stated increase from 1 to 2 atm. The dominant effect is the pressure doubling, which approximately halves the volume, slightly corrected upward by the temperature increase from 298 K to 323 K.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.542 $dm^3$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2 $dm^3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3 $dm^3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4 $dm^3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combined gas law",
+        "numerical calculation",
+        "pressure-volume-temperature"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_043",
+      "questionText": "Which of the following temperatures is referred to as the absolute zero?",
+      "explanation1": "Absolute zero is defined as $-273.15°C$ (or, more precisely, $-273.16°C$ in some older conventions). Among the given options, option A ($-273.16°C$) correctly identifies absolute zero in Celsius. On the Kelvin scale, absolute zero is $0\\ K$ (not a negative value), making option B invalid. Absolute zero represents the theoretical temperature at which all molecular translational motion ceases and thermodynamic entropy reaches its minimum.",
+      "explanation2": "Option B ($-273.16\\ K$) is physically meaningless — the Kelvin scale has no negative values; absolute zero is $0\\ K$ by definition, not a negative Kelvin value. Option C ($32°F$) is the freezing point of water ($0°C$), a completely different temperature. Option D ($-459°F$) is close to absolute zero in Fahrenheit ($-459.67°F$) but not exact; option A is nevertheless the best match as $-273.16°C$ (used here) corresponds to $0\\ K$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-273.16 °C",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-273.16 K",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "32 °F",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-459°F",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "absolute zero",
+        "Kelvin",
+        "Celsius",
+        "temperature scales"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_044",
+      "questionText": "A set of postulates that explain the behaviour of ideal gases is called:",
+      "explanation1": "The kinetic molecular theory of gases (KMT) is the set of postulates — including point-mass molecules, elastic collisions, negligible intermolecular forces, random motion, and the direct proportionality of average kinetic energy to temperature — that collectively explain ideal gas behavior. From these postulates, all four classical gas laws (Boyle's, Charles's, Avogadro's, and Gay-Lussac's) and the ideal gas equation $PV = nRT$ are derived.",
+      "explanation2": "Option A (Bohr theory) is a quantum mechanical model of atomic electron energy levels, specifically for the hydrogen atom — it has no relevance to macroscopic gas behavior. Option C (Rutherford theory) is the nuclear model of the atom, describing the nuclear structure of matter, not gas properties. Option D (Dalton's theory) refers to Dalton's atomic theory (elements composed of indivisible atoms) or Dalton's law of partial pressures — the latter is a gas law but not the complete theoretical framework explaining all gas behavior.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bohr theory",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Kinetic molecular theory of gases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Rutherford theory",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Dalton's theory",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic molecular theory",
+        "ideal gas",
+        "gas behavior",
+        "postulates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_045",
+      "questionText": "Air at sea level is dense. This is practical application of.",
+      "explanation1": "Air being denser at sea level than at higher altitudes is a direct application of Boyle's law: $P \\propto 1/V$ at constant temperature, or equivalently $d \\propto P$ (from $d = PM/RT$). At sea level, atmospheric pressure is highest, compressing air into a smaller volume per unit mass — resulting in higher density. At higher altitudes, reduced pressure allows air to expand, decreasing density. This inverse pressure–volume (and direct pressure–density) relationship is Boyle's law.",
+      "explanation2": "Option B (Charles's law) relates volume to temperature at constant pressure; it would explain density differences due to temperature, not altitude-related pressure changes. Charles's law applies to a fixed mass at varying temperatures, not to the vertical density gradient caused by decreasing pressure with altitude. Option C (Avogadro's law) concerns volume as a function of moles at constant $T$ and $P$. Option D (Dalton's law) addresses partial pressures in gas mixtures, irrelevant to the density–pressure relationship.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Boyle's law",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Charle's law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Avogadro's law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Dalton's law",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Boyle's law",
+        "gas density",
+        "atmospheric pressure",
+        "altitude"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_046",
+      "questionText": "The idea that molecules in gases are in constant movement is called:",
+      "explanation1": "The kinetic theory of gases is the theoretical model positing that gas molecules are in constant, rapid, random translational motion. This continuous movement is the microscopic basis for observable macroscopic properties: molecular collisions with container walls produce pressure, and the average translational kinetic energy $\\overline{KE} = \\frac{3}{2}k_BT$ defines temperature. The theory explains diffusion, effusion, and all classical gas laws.",
+      "explanation2": "Option B (crystal field theory) is a model in coordination chemistry explaining the splitting of d-orbital energy levels in transition metal complexes under the influence of ligand electric fields — entirely unrelated to gas behavior. Option C (molecular orbital theory) is a quantum mechanical framework for describing electron distribution in molecules — again unrelated to gas phase macroscopic motion. Option D (transition state theory) describes the kinetics of chemical reactions, specifically the formation of the activated complex — irrelevant to the constant random motion of gas molecules.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kinetic theory of gases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Crystal field theory",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Molecular orbital theory",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Transition state theory",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure",
+        "kinetic theory",
+        "ideal gas",
+        "molecular motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_047",
+      "questionText": "The SI unit for pressure is:",
+      "explanation1": "The SI unit of pressure is the Pascal (Pa), defined as one Newton per square meter: $1\\ \\text{Pa} = 1\\ \\text{N/m}^2 = 1\\ \\text{kg/(m·s}^2)$. Standard atmospheric pressure equals $101325\\ \\text{Pa}$. The Pascal is the sole SI-recognized unit for pressure, derived from the base SI units of mass, length, and time.",
+      "explanation2": "Option A (mm of Hg, or torr) is a non-SI unit based on the height of a mercury column; while widely used in medicine and atmospheric science, it is not the SI unit. Option C (bar) is a practical unit where $1\\ \\text{bar} = 10^5\\ \\text{Pa}$, close to but not equal to 1 atm; it is also a non-SI unit. Option D (torr) is equivalent to mm Hg and defined as $1/760\\ \\text{atm}$; it is a non-SI unit used in vacuum technology and gas law problems.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "mm of Hg",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pascal",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Bar",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Torr",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure units",
+        "Pascal",
+        "SI units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_048",
+      "questionText": "If both temperature and volume of gas are doubled, the pressure:",
+      "explanation1": "From the ideal gas law $P = \\frac{nRT}{V}$. If both $T$ and $V$ are doubled: $P_{\\text{new}} = \\frac{nR(2T)}{2V} = \\frac{nRT}{V} = P_{\\text{original}}$. The factor of 2 in the numerator (from doubled $T$) is exactly canceled by the factor of 2 in the denominator (from doubled $V$), leaving pressure unchanged.",
+      "explanation2": "Option A (pressure is doubled) would result if only temperature were doubled at constant volume. Option B (pressure halved) would occur if only volume were doubled at constant temperature. Option D (cannot be predicted) is incorrect — the outcome is entirely deterministic from $P = nRT/V$: simultaneous doubling of $T$ and $V$ yields no net change in pressure. The gas law is algebraically unambiguous.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Is doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Is reduced to 1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains unchanged",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Cannot be predicted",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure",
+        "ideal gas equation",
+        "combined gas law",
+        "temperature-volume"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_049",
+      "questionText": "Intermolecular forces between molecules of ideal gas are:",
+      "explanation1": "By definition, ideal gas molecules exert no intermolecular forces on one another — attractive or repulsive forces are completely absent except during instantaneous elastic collisions. This postulate is what allows the derivation of $PV = nRT$ without correction terms. The absence of intermolecular forces means molecules travel in straight lines between collisions and do not influence one another's trajectories or energies at a distance.",
+      "explanation2": "Options A (strong), B (moderate), and C (weak) all describe non-zero intermolecular forces. Even weak intermolecular forces (as in real gases like He or $H_2$) represent a departure from the ideal gas model. Only perfectly zero intermolecular forces defines the ideal gas. The van der Waals equation introduces the $a$ correction precisely to account for the non-zero intermolecular forces present in real gases.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Strong",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Moderate",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Weak",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Absent",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinetic molecular theory",
+        "ideal gas",
+        "intermolecular forces"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_050",
+      "questionText": "The correct ideal gas equation is:",
+      "explanation1": "The ideal gas equation is $PV = nRT$, where $P$ is pressure, $V$ is volume, $n$ is moles, $R$ is the universal gas constant, and $T$ is absolute temperature in Kelvin. This equation encapsulates the combined Boyle's, Charles's, and Avogadro's laws and accurately describes the behavior of an ideal gas under conditions far from phase transitions.",
+      "explanation2": "Options A ($qV = nRT$), C ($gV = nRT$), and D ($yV = nRT$) replace the pressure variable $P$ with undefined symbols $q$, $g$, and $y$ respectively. These are not standard chemical or physical notation and have no meaning in thermodynamics. The letter $P$ is the universally accepted symbol for pressure in the gas equation, and substituting arbitrary letters renders the equation undefined and incorrect.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$qV=nRT$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$PV=nRT$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$gV=nRT$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$yV=nRT$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ideal gas equation",
+        "gas laws",
+        "PV=nRT"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_051",
+      "questionText": "The real gases show deviation from ideal behaviour at:",
+      "explanation1": "Real gases deviate from ideal behavior at low temperature and high pressure. Low temperature reduces average molecular kinetic energy, making intermolecular attractive forces (the $n^2a/V^2$ term in van der Waals equation) relatively dominant — molecules are pulled closer than the ideal model predicts. High pressure compresses molecules, causing the finite molecular volume ($nb$) to constitute a significant fraction of the total volume. Both effects combine to give $Z = PV/nRT \\neq 1$.",
+      "explanation2": "Option A (low temperature, low pressure) — at low pressure, intermolecular separation is large and attractive forces are negligible, partially offsetting the low-temperature effect; behavior is closer to ideal. Option B (high temperature, high pressure) — high temperature dominates intermolecular attractions, but high pressure causes excluded volume effects; intermediate deviation results. Option D (high temperature, low pressure) represents ideal conditions: high kinetic energy overcomes attractions and low pressure ensures large intermolecular distances.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low temperature and low pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "High temperature and high pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Low temperature and high pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "High temperature and low pressure",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real gas deviation",
+        "van der Waals equation",
+        "high pressure",
+        "low temperature"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_052",
+      "questionText": "Which of the following law helps to calculate the absolute temperature?",
+      "explanation1": "Charles's law provides the basis for calculating absolute temperature (0 K) by extrapolation. The law states $V \\propto T$ at constant $P$; extrapolating the $V$–$T$ line to $V = 0$ defines $T = 0\\ K = -273.15°C$. Rearranging Charles's law: $T = \\frac{V \\cdot T_1}{V_1}$, enabling calculation of absolute temperatures from volume measurements. The Kelvin scale is constructed directly from this extrapolation.",
+      "explanation2": "Option A (Avogadro's law) relates volume to moles at constant $T$ and $P$ — it does not involve temperature as a variable. Option B (Boyle's law) relates $P$ and $V$ at constant temperature; since $T$ is held fixed, it cannot be used to calculate temperature. Option D (Dalton's law) concerns partial pressures in gas mixtures and makes no reference to absolute temperature calculation from volumetric data.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Avogadro's Law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Boyle's Law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Charle's Law",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Dalton's Law",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Charles's law",
+        "gas laws",
+        "absolute temperature",
+        "Kelvin scale"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_053",
+      "questionText": "Formula for partial pressure calculation of any component in mixture of gases is:",
+      "explanation1": "By Dalton's law of partial pressures, the partial pressure $P_i$ of component $i$ in a gas mixture equals its mole fraction $X_i$ multiplied by the total pressure $P_t$: $P_i = X_i \\times P_t$. The mole fraction $X_i = n_i / n_{\\text{total}}$ is dimensionless and between 0 and 1. This formula directly gives the contribution of each gas component to the total pressure.",
+      "explanation2": "Option A ($P_i = P_t / X_i$) divides total pressure by mole fraction, giving a value greater than $P_t$ — physically impossible since a component's partial pressure cannot exceed total pressure. Option B ($P_i = P_t + X_i$) adds dimensionally inconsistent quantities (pressure + dimensionless fraction), yielding a nonsensical result. Option C ($P_i = P_t R$) introduces the gas constant $R$ with no physical justification; this expression has no basis in Dalton's law.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Pi = Pt / Xi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$Pi = Pt + Xi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$Pi = Pt R$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$Pi = Pt Xi$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "Dalton's law",
+        "partial pressure",
+        "mole fraction",
+        "gas mixtures"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_054",
+      "questionText": "The SI unit of R in general gas equation is:",
+      "explanation1": "The SI unit of the gas constant $R$ is $\\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$, with the numerical value $R = 8.3143\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$. Since $1\\ \\text{J} = 1\\ \\text{N}\\cdot\\text{m} = 1\\ \\text{Pa}\\cdot\\text{m}^3 = 1\\ \\text{kg}\\cdot\\text{m}^2\\cdot\\text{s}^{-2}$, this is fully expressed in SI base units. Option C correctly identifies both the numerical value and the SI units.",
+      "explanation2": "Option A gives $8.3143\\ \\text{N}\\cdot\\text{m}\\cdot\\text{K}^{-1}\\cdot\\text{mol}^{-1}$, which is actually equivalent to $8.3143\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$ (since $1\\ \\text{Nm} = 1\\ \\text{J}$) but written in non-standard form; option C is the preferred SI expression. Option B ($0.0821\\ \\text{dm}^3\\cdot\\text{atm}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$) uses non-SI units (dm³ and atm). Option D uses torr, another non-SI unit, with the incorrect numerical value 0.0821.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "8.3143 NmK$^{-1}$ mol$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.0821 $dm^3$ atm mol$^{-1}K^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "8.3143 J mol$^{-1}$ K$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.0821 $dm^3$ torr K$^{-1}$mol$^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units",
+        "gas constant R",
+        "ideal gas equation",
+        "SI units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_055",
+      "questionText": "$PV = \\frac{1}{3}mNc^2$ is called:",
+      "explanation1": "The equation $PV = \\frac{1}{3}mNc^2$ is the kinetic equation of gases (also called the kinetic theory equation or Maxwell's kinetic equation), derived from the first principles of Newtonian mechanics applied to molecular collisions with container walls. Here $m$ is the mass of one molecule, $N$ is the number of molecules, and $c^2$ is the mean square speed. This equation bridges the macroscopic gas law $PV$ with microscopic molecular quantities.",
+      "explanation2": "Option A (ideal gas equation) is $PV = nRT$, which contains the mole count $n$ and gas constant $R$, not molecular mass $m$ or number of molecules $N$. Option B (van der Waals equation) includes correction terms $\\frac{n^2a}{V^2}$ and $nb$ for real gas behavior, absent from this expression. Option D (Henderson equation) refers to the Henderson-Hasselbalch equation $pH = pK_a + \\log([A^-]/[HA])$ in acid-base chemistry — completely unrelated to gas kinetics.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ideal gas equation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Vander walls equation",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Kinetic equation",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Henderson equation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pressure",
+        "kinetic molecular theory",
+        "kinetic equation",
+        "mean square speed"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_056",
+      "questionText": "When the pressure of a gas is plotted against volume at constant temperature curve obtained is known as:",
+      "explanation1": "When pressure is plotted against volume at constant temperature (Boyle's law isotherm: $PV = k$), the resulting curve is called an isotherm — a hyperbolic curve on the $P$–$V$ diagram. The term \"isotherm\" literally means \"same temperature\"; each curve corresponds to a fixed temperature. A family of such curves at different temperatures constitutes the Boyle's law graph.",
+      "explanation2": "Option A (isobar) refers to lines of constant pressure on a $V$–$T$ diagram (Charles's law) — not constant temperature on a $P$–$V$ diagram. Option C (isochoric) describes a constant-volume process (Gay-Lussac's law: $P \\propto T$), represented on a $P$–$T$ diagram. Option D (isotonic) is a biology/chemistry term referring to solutions with equal osmotic pressure — it has no relevance to gas law graphs.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isobar",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Isotherm",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Isochoric",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Isotonic",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Boyle's law",
+        "gas law graphs",
+        "PV diagram",
+        "isotherm"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_057",
+      "questionText": "Which variable mentioned in ideal gas is assumed to be constant in other gas laws?",
+      "explanation1": "The ideal gas equation $PV = nRT$ contains four variables: $P$, $V$, $T$, and $n$. Each classical gas law is derived by holding all but two of these variables constant. Boyle's law holds $n$ and $T$ constant; Charles's law holds $n$ and $P$ constant; Gay-Lussac's law holds $n$ and $V$ constant. The number of moles $n$ is the variable common to all three laws as the \"assumed constant\" quantity.",
+      "explanation2": "Option A (volume) varies in both Boyle's and Charles's law; it is not universally constant. Option B (temperature) varies in Charles's and Gay-Lussac's law — it is held fixed only in Boyle's law. Option C (pressure) varies in Charles's law (isobaric) is held constant there, but varies in Gay-Lussac's and Boyle's law setups. Only $n$ (moles) is consistently assumed constant across all classical single-variable gas laws.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Volume",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Number of moles",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "moles",
+        "ideal gas equation",
+        "gas laws",
+        "constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_058",
+      "questionText": "According to Charle's, at 0K (-273.15°C), the volume of a gas should be:",
+      "explanation1": "Charles's law, $V \\propto T$ at constant pressure, predicts that volume decreases linearly with decreasing absolute temperature. At $T = 0\\ K$ ($-273.15°C$), extrapolation gives $V = 0$. This is the theoretical prediction; in practice, all real gases condense to liquids before reaching $0\\ K$. The mathematical result of the extrapolation is zero volume.",
+      "explanation2": "Options A ($-2$) and C ($-1$) are negative values, which are physically meaningless for volume — volume cannot be negative under any thermodynamic conditions. Option D ($+2$) suggests a finite positive volume at 0 K, contradicting the linear extrapolation of Charles's law $V = V_0(T/T_0)$, which clearly yields $V = 0$ when $T = 0\\ K$. Zero is the only thermodynamically and mathematically consistent answer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "zero",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "+2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "volume",
+        "Charles's law",
+        "absolute zero"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_059",
+      "questionText": "Collection of gas over water is an example of:",
+      "explanation1": "Collection of a gas over water produces a mixture of the desired gas and water vapor (aqueous vapor pressure). The total pressure measured ($P_{\\text{total}}$) equals the sum of the gas partial pressure and the vapor pressure of water: $P_{\\text{total}} = P_{\\text{gas}} + P_{H_2O}$. This is a direct application of Dalton's law of partial pressures, which states that the total pressure of a gas mixture equals the sum of the partial pressures of each component.",
+      "explanation2": "Option A (Boyle's law) relates pressure and volume at constant temperature; it does not address the composition of gas mixtures. Option B (Avogadro's law) states equal volumes of gases at the same $T$ and $P$ contain equal moles; it does not describe pressure contributions from multiple gas components. Option D (Graham's law) governs the relative rates of diffusion or effusion based on molar masses — unrelated to the additive partial pressure relationship in gas collection over water.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Boyle's law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Avogadro's law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Dalton's law",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Graham's law",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Dalton's law",
+        "partial pressure",
+        "gas collection",
+        "water vapor"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_060",
+      "questionText": "Low atmospheric pressure system is called:",
+      "explanation1": "In meteorology, a low atmospheric pressure system is called a depression (or low-pressure area or cyclone). Air flows inward and upward in a depression, leading to cloud formation and precipitation. The term \"depression\" specifically refers to a region where barometric pressure is below the surrounding atmospheric average, creating weather patterns associated with storms and unsettled conditions.",
+      "explanation2": "Option A (diffusion) is the net movement of molecules from a region of high concentration to low concentration — a physical chemistry process unrelated to meteorological pressure systems. Option C (effusion) is the escape of gas molecules through a small orifice into a vacuum, described by Graham's law — also unrelated to atmospheric weather systems. Option D (contraction) describes a reduction in volume and has no established meteorological meaning as a pressure system designation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diffusion",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Depression",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Effusion",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Contraction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "atmospheric pressure",
+        "meteorology",
+        "low pressure system",
+        "depression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_061",
+      "questionText": "Inter molecular repulsive forces in gases are due to:",
+      "explanation1": "Intermolecular repulsive forces in gases (and liquids) arise from van der Waals interactions, specifically from the short-range Pauli repulsion that occurs when electron clouds of neighboring molecules overlap at very close distances. The van der Waals force has both attractive (London dispersion, dipole-dipole) and repulsive components; the repulsive component dominates at very short intermolecular distances, preventing molecular collapse.",
+      "explanation2": "Option A (ionic bonding) involves electrostatic attraction between oppositely charged ions and does not produce repulsive forces between neutral gas molecules. Option C (dipoles) describes the attractive component of dipole-dipole interactions, not the repulsive forces at close contact. Option D (covalent bonding) is an intramolecular force holding atoms together within a molecule, not an intermolecular repulsive interaction between molecules. Van der Waals forces encompass all short-range intermolecular interactions, including both the attractive and repulsive regimes.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ionic bonding",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Vander Waal's forces",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Dipoles",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Covalent bonding",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "van der Waals forces",
+        "real gas",
+        "intermolecular forces",
+        "repulsive forces"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_062",
+      "questionText": "5 calories are equivalent to joule.",
+      "explanation1": "The conversion factor between calories and joules is: $1\\ \\text{cal} = 4.184\\ \\text{J}$. For 5 calories: $5\\ \\text{cal} \\times 4.184\\ \\text{J/cal} = 20.92\\ \\text{J}$. This is the thermochemical calorie definition, where 1 cal is the energy needed to raise 1 g of water by 1°C at standard conditions.",
+      "explanation2": "Option A (4.184 J) is the conversion factor for exactly 1 calorie, not 5. Option B (10.26 J) corresponds to approximately $10.26/4.184 \\approx 2.45\\ \\text{cal}$ — not 5 calories. Option D (25.65 J) would correspond to $25.65/4.184 \\approx 6.13\\ \\text{cal}$ — exceeding 5 calories. The correct calculation $5 \\times 4.184 = 20.92\\ \\text{J}$ unambiguously gives option C.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "4.184",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10.26",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20.92",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "25.65",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy units",
+        "calorie to joule",
+        "unit conversion",
+        "thermochemistry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_063",
+      "questionText": "Which of the following is NOT the state of matter?",
+      "explanation1": "The four recognized states of matter are solid, liquid, gas, and plasma. Plasma is an ionized gas consisting of free electrons and positive ions, existing at extremely high temperatures (e.g., in stars and lightning). Ether is an organic compound ($CH_3CH_2OCH_2CH_3$, diethyl ether), not a state of matter. The historical concept of \"ether\" as a medium for light propagation was disproven by the Michelson-Morley experiment and is scientifically obsolete.",
+      "explanation2": "Option A (plasma) is the fourth state of matter, composed of ionized particles; it is a genuine state of matter distinct from gas. Option B (liquids) is the second state of matter, characterized by definite volume but no fixed shape. Option C (gases) is the third state of matter with neither definite volume nor shape. Only ether (option D) is not a state of matter — it is a chemical compound belonging to the ether functional group class.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plasma",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Liquids",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Gases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ether",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "plasma",
+        "states of matter",
+        "gas",
+        "physical chemistry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_064",
+      "questionText": "Conversion of Fahrenheit to Celsius scale by:",
+      "explanation1": "The formula to convert Fahrenheit to Celsius is: $°C = \\frac{5}{9}(°F - 32)$. The factor $5/9$ accounts for the different degree sizes (180°F spans the same range as 100°C), and subtracting 32 corrects for the offset between the two scales' zero points (water freezes at $32°F$ but $0°C$). Verification: $212°F \\rightarrow °C = \\frac{5}{9}(212 - 32) = \\frac{5}{9}(180) = 100°C$.",
+      "explanation2": "Option A uses $(°F + 32)$ instead of $(°F - 32)$, shifting the scale in the wrong direction; this gives 0°C at $-32°F$ instead of $+32°F$. Option B uses the factor $9/5$ instead of $5/9$, which is the inverse conversion (Celsius to Fahrenheit direction) combined with the wrong sign. Option D ($9/5(°F + 32)$) has both errors simultaneously — wrong factor and wrong sign — yielding completely erroneous values.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$°C=5/9(°F+32)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$°C=9/5(°F-32)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$°C=5/9(°F-32)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$°C=9/5(°F+32)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "formula",
+        "temperature conversion",
+        "Fahrenheit",
+        "Celsius"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_CHEM_3_065",
+      "questionText": "The relationship between the absolute temperature and the velocities of the gas molecules is given by:",
+      "explanation1": "The root mean square velocity of gas molecules is given by $c_{rms} = \\sqrt{\\frac{3RT}{M}}$, where $R$ is the universal gas constant, $T$ is absolute temperature in Kelvin, and $M$ is the molar mass in kg/mol. This equation directly relates the absolute temperature $T$ to the molecular speed, showing $c_{rms} \\propto \\sqrt{T}$: as temperature increases, molecular velocities increase proportionally to $\\sqrt{T}$.",
+      "explanation2": "Option B ($PV = nRT$) is the ideal gas equation, relating macroscopic gas state variables; it does not explicitly express the relationship between temperature and molecular velocity. Option C ($C_v = \\sqrt{2E_k/m}$) is a kinematic relation between speed and kinetic energy for an individual molecule, but does not express the dependence on absolute temperature directly. Option D ($PV = \\frac{1}{3}mNc^2$) is the kinetic equation, which can be related to temperature indirectly, but does not explicitly express $c$ as a function of $T$ as directly as option A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Crms=\\sqrt{\\frac{3RT}{M}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$PV = nRT$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$C.V=\\sqrt{\\frac{2E_k}{m}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$P V = 1/3mN \\bar{c^2}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "kinetic theory",
+        "rms velocity",
+        "molecular speed"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:45:21.685Z",
+    "totalQuestions": 65
+  }
+}

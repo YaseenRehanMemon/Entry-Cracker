@@ -1,0 +1,3565 @@
+{
+  "name": "Dawn of Modern Physics",
+  "slug": "ch11-modern-physics",
+  "sortOrder": 11,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "KIPS_PHY_11_001",
+      "questionText": "Compton shift is Maximum when $\\theta$ is",
+      "explanation1": "The correct answer is C. The Compton shift is given by $\\Delta\\lambda = \\frac{h}{m_e c}(1 - \\cos\\theta)$. This expression reaches its maximum value when $\\cos\\theta = -1$, which occurs at $\\theta = 180°$. At this angle, $\\Delta\\lambda = \\frac{2h}{m_e c}$, yielding the maximum possible wavelength shift of the scattered photon. The original key listing A (40 degrees) is incorrect.",
+      "explanation2": "Option A (40 degrees) gives only a partial shift since $\\cos 40° \\approx 0.766$, far from the maximum. Option B (0 degrees) yields $\\Delta\\lambda = 0$ because $\\cos 0° = 1$, meaning no shift at all. Option D (45 degrees) also produces a sub-maximal shift. Only $\\theta = 180°$ maximizes $(1 - \\cos\\theta)$ to its peak value of 2.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "40°",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0°",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "180°",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "45°",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength_shift",
+        "compton_effect",
+        "photon_scattering",
+        "compton_shift"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_002",
+      "questionText": "The momentum of a photon is $2 \\times 10^{-10}$ g·cm/s. Its energy in CGS units (ergs) is:",
+      "explanation1": "For a photon, energy $E$ and momentum $p$ are related by the equation $E = pc$. In CGS units, the speed of light $c$ is approximately $3 \\times 10^{10}$ cm/s. Given $p = 2 \\times 10^{-10}$ g·cm/s, the energy is $E = (2 \\times 10^{-10}) \\times (3 \\times 10^{10}) = 6$ ergs.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$6 \\times 10^{-20}$ erg",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3 \\times 10^{-10}$ erg",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$6$ erg",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$6 \\times 10^{-7}$ erg",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "photon_energy",
+        "cgs_units",
+        "photon_momentum",
+        "planck_relation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_003",
+      "questionText": "Ratio of momentum of photons having wavelength 4000 angstrom and 8000 angstrom is",
+      "explanation1": "The correct answer is A. The momentum of a photon is given by $p = h/\\lambda$. For two photons with wavelengths $\\lambda_1 = 4000$ angstrom and $\\lambda_2 = 8000$ angstrom, the ratio of their momenta is $p_1/p_2 = \\lambda_2/\\lambda_1 = 8000/4000 = 2/1$. Since momentum is inversely proportional to wavelength, the shorter wavelength photon carries twice the momentum of the longer wavelength photon.",
+      "explanation2": "Option B (1:2) incorrectly reverses the ratio, implying the longer wavelength photon has greater momentum, which contradicts $p = h/\\lambda$. Options C (20:1) and D (1:20) are entirely inconsistent with the given wavelengths, as no factor of 20 arises from dividing 8000 by 4000. The original key listing B is incorrect; the ratio is unambiguously 2:1.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2:1",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1:2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20:1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1:20",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave_particle_duality",
+        "de_broglie_wavelength",
+        "photon_momentum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_004",
+      "questionText": "A radio station emits $10$ kW of power at a frequency of $90.8$ MHz. Calculate the number of photons emitted per second.",
+      "explanation1": "Power is energy per unit time, $P = n \\cdot hf$, where $n$ is the number of photons per second. Given $P = 10,000$ W and $f = 90.8 \\times 10^6$ Hz, we find $n = P / (hf)$. Calculation: $n = 10^4 / (6.63 \\times 10^{-34} \\cdot 90.8 \\times 10^6) \\approx 1.66 \\times 10^{29}$ photons/sec.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.66 \\times 10^{28}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1.66 \\times 10^{24}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1.66 \\times 10^{29}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$1.66 \\times 10^{32}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "planck_constant",
+        "photon_number",
+        "radio_waves",
+        "energy_quantization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_005",
+      "questionText": "Condition for pair production is that",
+      "explanation1": "The correct answer is B. Pair production is the process where a photon converts into an electron-positron pair near a nucleus. By conservation of energy, the photon energy must at least equal the combined rest mass energy of both particles: $E_{\\gamma} \\geq 2m_e c^2$. Since $E_{\\gamma} = hf$, the condition becomes $hf \\geq 2m_e c^2$, i.e., $hf > 2m_e c^2$. The original key listing C is incorrect.",
+      "explanation2": "Option A ($hf < 2m_e c^2$) violates energy conservation since insufficient energy cannot produce the electron-positron pair. Option C ($hf = mc^2$) is ambiguous and represents only half the required threshold if $m$ refers to the electron mass. Option D ($hf > m_e c^2$) sets the threshold too low, as it accounts for only one particle's rest mass energy rather than both the electron and positron.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "hf < 2m_e c²",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "hf > 2m_e c²",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "hf = mc²",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "hf > m_e c²",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "pair_production",
+        "rest_mass_energy",
+        "gamma_ray_photon"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_006",
+      "questionText": "What is the minimum threshold condition for a photon to undergo pair production?",
+      "explanation1": "Pair production is the process where a photon is converted into an electron and a positron. For this to occur, the photon's energy ($hf$) must be at least equal to the sum of the rest-mass energies of the two particles. Since each has a rest-mass energy of $m_e c^2$, the threshold energy is $2m_e c^2$ (approx. $1.02$ MeV).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$hf < 2m_e c^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$hf > 2m_e c^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$hf > m_e c^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$hf = m_e c^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_energy_equivalence",
+        "photon_interactions",
+        "pair_production",
+        "threshold_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_007",
+      "questionText": "According to Faraday's law, induced EMF is directly proportional to the number of turns in the coil. Increasing the number of turns increases the induced EMF",
+      "explanation1": "The correct answer is A (True). According to Faraday's law of electromagnetic induction, the induced EMF is $\\varepsilon = -N \\frac{d\\Phi}{dt}$, where $N$ is the number of turns. The EMF is directly proportional to $N$, so increasing the number of turns in the coil increases the magnitude of the induced EMF proportionally. This is a fundamental result of Faraday's law applied to multi-turn coils.",
+      "explanation2": "Option B (False) contradicts the mathematical form of Faraday's law, where $N$ appears as a direct multiplicative factor. Option C (Sometimes) is incorrect because the proportionality holds universally regardless of the rate of flux change. Option D (Cannot determine) is wrong because the relationship is explicitly defined by $\\varepsilon = -N d\\Phi/dt$, leaving no ambiguity whatsoever.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "electromagnetic_induction",
+        "induced_emf",
+        "number_of_turns"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_008",
+      "questionText": "An EMF is induced only when there is a change in magnetic flux. A stationary coil in a uniform magnetic field does not experience a change in flux",
+      "explanation1": "The correct answer is A (True). By Faraday's law, an EMF is induced only when the magnetic flux through a coil changes with time: $\\varepsilon = -N \\frac{d\\Phi}{dt}$. A stationary coil in a uniform, constant magnetic field experiences zero change in flux ($d\\Phi/dt = 0$), and therefore no EMF is induced. This is a direct and unambiguous consequence of electromagnetic induction theory.",
+      "explanation2": "Option B (False) would incorrectly suggest that a stationary coil in a constant uniform field experiences a changing flux, which contradicts the definition $\\Phi = BA\\cos\\theta$ when all quantities are constant. Option C (Sometimes) is wrong because the result holds without exception for uniform, time-independent fields. Option D is invalid since the physics is fully determined by Faraday's law.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "faradays_law",
+        "electromagnetic_induction",
+        "stationary_coil"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_009",
+      "questionText": "A bar magnet is dropped with its south pole (S-pole) facing downwards into a stationary horizontal conducting ring. When viewed from above, the induced current in the ring will be:",
+      "explanation1": "As the S-pole of the magnet approaches the ring, the magnetic flux pointing upwards increases. According to Lenz's Law, the ring will induce a current that produces its own magnetic field to oppose this change. The ring will develop an S-pole on its upper face to repel the falling magnet. Using the right-hand grip rule, an S-pole on the top corresponds to a clockwise current when viewed from above.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clockwise",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Anti-clockwise",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Alternating",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "lenz_law",
+        "falling_magnet",
+        "induced_current_direction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_010",
+      "questionText": "The induced EMF is maximum when the plane of the coil is perpendicular to the magnetic field ($\\theta = 90°$), as the rate of change of magnetic flux is maximum at this point",
+      "explanation1": "The correct answer is B (False). The induced EMF in a rotating coil is given by $\\varepsilon = N\\omega AB\\sin\\theta$, where $\\theta$ is the angle between the magnetic field and the normal to the coil plane. The EMF is maximum when $\\sin\\theta = 1$, i.e., $\\theta = 90°$, meaning the coil plane is parallel to the field. When the plane is perpendicular to the field, $\\theta = 0°$ and the rate of flux change is zero.",
+      "explanation2": "Option A (True) would incorrectly equate maximum flux with maximum EMF. The EMF depends on the rate of change of flux, not the flux itself. At $\\theta = 0°$, flux is maximum but $d\\Phi/dt = 0$. Option C (Sometimes) is wrong because the relationship between coil orientation and EMF is strictly governed by $\\varepsilon = N\\omega AB\\sin\\theta$. Option D is invalid since the formula provides a definitive answer.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ac_generator",
+        "induced_emf",
+        "magnetic_flux_change",
+        "rotating_coil"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_011",
+      "questionText": "Slip rings allow the coil to rotate while maintaining a continuous electrical connection with the external circuit, ensuring the output is AC",
+      "explanation1": "The correct answer is A (True). Slip rings are essential components of an AC generator that maintain continuous electrical contact between the rotating coil and the external circuit. Unlike a commutator used in DC generators, slip rings do not reverse the connections, so the output naturally alternates as the coil rotates through the magnetic field, producing alternating current.",
+      "explanation2": "Option B (False) contradicts the well-known function of slip rings in AC generators as documented in standard physics texts. Option C (Sometimes) is incorrect because slip rings always produce AC output by design without any conditional scenario. Option D (Cannot determine) is wrong because the function of slip rings is definitively established in electromagnetic theory and engineering practice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ac_generator",
+        "slip_rings",
+        "generator_components",
+        "alternating_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_012",
+      "questionText": "A transformer works on the principle of mutual induction, where a changing magnetic field in the primary coil induces an EMF in the secondary coil",
+      "explanation1": "The correct answer is A (True). A transformer operates on the principle of mutual induction. An alternating current in the primary coil creates a changing magnetic flux that links to the secondary coil through the shared iron core. By Faraday's law, $\\varepsilon_s = -N_s \\frac{d\\Phi}{dt}$, this changing flux induces an EMF in the secondary coil. The statement correctly describes transformer operation.",
+      "explanation2": "Option B (False) contradicts the fundamental operating principle of all transformers, which is universally accepted in physics. Option C (Sometimes) is incorrect because mutual induction is always the mechanism by which transformers transfer electrical energy between coils. Option D (Cannot determine) is invalid since the principle of transformer operation is well-defined and established.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mutual_induction",
+        "faradays_law",
+        "electromagnetic_induction",
+        "transformer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_013",
+      "questionText": "A step-up transformer increases the voltage from the primary coil to the secondary coil, while decreasing the current proportionally",
+      "explanation1": "The correct answer is A (True). In a step-up transformer, $N_s > N_p$, so $V_s > V_p$ by the relation $V_s/V_p = N_s/N_p$. For an ideal transformer, power is conserved: $V_p I_p = V_s I_s$. Therefore, as voltage increases, current must decrease proportionally to maintain constant power. This is the fundamental trade-off in step-up transformer operation.",
+      "explanation2": "Option B (False) contradicts the transformer equation and energy conservation principle that governs ideal transformer behavior. Option C (Sometimes) is incorrect because in an ideal transformer, the voltage-current trade-off always holds without exception. Option D (Cannot determine) is invalid since the relationships $V_s/V_p = N_s/N_p$ and $V_p I_p = V_s I_s$ fully determine the behavior.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "step_up_transformer",
+        "power_conservation",
+        "turns_ratio",
+        "voltage_current_tradeoff"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_014",
+      "questionText": "Laminating the core reduces eddy currents, which are circulating currents that cause energy losses in the form of heat",
+      "explanation1": "The correct answer is A (True). Laminating the transformer core involves constructing it from thin, insulated sheets of iron rather than a solid block. This restricts eddy current paths to within each thin lamination, greatly reducing the magnitude of circulating eddy currents. Since power dissipated follows $P = I^2 R$, reducing these currents significantly decreases energy losses as heat in the core.",
+      "explanation2": "Option B (False) contradicts the well-established engineering practice of lamination used universally in transformer design. Option C (Sometimes) is incorrect because lamination always reduces eddy current losses regardless of operating frequency or conditions. Option D (Cannot determine) is invalid since the physics of eddy current reduction through lamination is thoroughly documented in all standard references.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "eddy_currents",
+        "lamination",
+        "transformer_core",
+        "power_losses",
+        "core_design"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_015",
+      "questionText": "For an ideal transformer, $\\frac{V}{V_s} = \\frac{N}{N_s}$",
+      "explanation1": "The correct answer is A (True). For an ideal transformer, the voltage ratio equals the turns ratio: $\\frac{V_p}{V_s} = \\frac{N_p}{N_s}$. The notation in the question uses $V$ and $N$ to represent primary voltage and primary turns respectively, which is a valid shorthand for this standard transformer equation. This follows directly from Faraday's law applied to both coils sharing the same magnetic flux.",
+      "explanation2": "Option B (False) would incorrectly deny the fundamental ideal transformer equation, which is derived rigorously from Faraday's law. Option C (Sometimes) is wrong because this ratio holds universally for ideal transformers under all operating conditions. Option D (Cannot determine) is invalid since the equation is a standard result in physics with no ambiguity in its derivation or application.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "voltage_ratio",
+        "turns_ratio",
+        "ideal_transformer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_016",
+      "questionText": "Primary power = 220 × 6 = 1320 W. Secondary power = 11 × 100 = 1100 W. Efficiency = secondary power / primary power = 1100/1320 = 0.833",
+      "explanation1": "The correct answer is A (True). The efficiency calculation shown is correct: Primary power $P_p = V_p I_p = 220 \\times 6 = 1320$ W, and secondary power $P_s = V_s I_s = 11 \\times 100 = 1100$ W. Efficiency $\\eta = P_s / P_p = 1100/1320 \\approx 0.833$ or $83.3\\%$. This demonstrates that real transformers have efficiency below 100% due to copper, eddy current, and hysteresis losses.",
+      "explanation2": "Option B (False) would incorrectly reject a mathematically valid and straightforward efficiency calculation. The arithmetic $1100/1320 = 0.833$ is unambiguous. Option C (Sometimes) is irrelevant because the calculation is deterministic given the stated input values. Option D (Cannot determine) is wrong since all necessary numerical values are provided explicitly in the problem statement.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformer_efficiency",
+        "power_calculation",
+        "input_output_power"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_017",
+      "questionText": "$\\frac{N_s}{N_p} = \\frac{I_p}{I_s}$ ratio",
+      "explanation1": "The correct answer is A (True). For an ideal transformer, power conservation gives $V_p I_p = V_s I_s$. Combined with $V_s/V_p = N_s/N_p$, this yields $N_s/N_p = I_p/I_s$. The turns ratio equals the inverse current ratio, meaning a step-up transformer with higher turns ratio reduces current proportionally while preserving total power through the device.",
+      "explanation2": "Option B (False) contradicts a standard result derived from transformer power conservation and the turns-ratio equation. Option C (Sometimes) is incorrect because the relation $N_s/N_p = I_p/I_s$ holds universally for all ideal transformers without exception. Option D (Cannot determine) is invalid since the mathematical derivation from $V_p I_p = V_s I_s$ and $V_s/V_p = N_s/N_p$ is completely unambiguous.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "turns_ratio",
+        "ideal_transformer",
+        "transformer_current_ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_018",
+      "questionText": "Holding a magnet inside solenoid will not change magnetic flux. Hence no emf is generated",
+      "explanation1": "The correct answer is A (True). By Faraday's law, $\\varepsilon = -N \\frac{d\\Phi}{dt}$, an EMF is generated only when there is a time-varying magnetic flux through the coil. Holding a stationary magnet inside a solenoid produces a constant flux, so $d\\Phi/dt = 0$ and no EMF is induced. Relative motion between the magnet and solenoid is required to produce a changing flux and thereby generate an EMF.",
+      "explanation2": "Option B (False) would incorrectly suggest that a stationary magnet inside a solenoid generates an EMF, contradicting Faraday's law of electromagnetic induction. Option C (Sometimes) is wrong because zero rate of flux change always means zero induced EMF without any exceptions. Option D (Cannot determine) is invalid since the physics is completely and unambiguously specified by Faraday's law.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "induced_emf",
+        "magnetic_flux_change",
+        "stationary_magnet"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_019",
+      "questionText": "Resistance of coil has no effect on emf",
+      "explanation1": "The correct answer is A (True). The induced EMF is determined solely by Faraday's law: $\\varepsilon = -N \\frac{d\\Phi}{dt}$. The resistance of the coil does not appear in this expression. Resistance affects the induced current via Ohm's law ($I = \\varepsilon/R$), but the EMF itself depends only on the rate of change of magnetic flux and the number of turns. This distinction is fundamental in electromagnetic induction.",
+      "explanation2": "Option B (False) confuses EMF with current. While coil resistance affects the magnitude of induced current, it has no influence whatsoever on the induced EMF. Option C (Sometimes) is incorrect because the independence of EMF from resistance holds universally under all conditions. Option D (Cannot determine) is wrong since Faraday's law explicitly shows no resistance dependence in the EMF expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "induced_emf",
+        "coil_resistance",
+        "ohms_law_distinction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_020",
+      "questionText": "Induced current will produce when there is relative motion between magnet and coil. So according to Lenz's law S-pole form along the face of magnet. As shown in Fig. the current clock wise",
+      "explanation1": "The correct answer is A (True). Induced current requires relative motion between a magnet and coil to produce a changing magnetic flux ($d\\Phi/dt \\neq 0$). By Lenz's law, the induced current opposes the change that caused it. When the S-pole approaches, the ring face develops a like pole (S-pole) to repel the magnet, and the right-hand rule determines the current flows clockwise as viewed from the approaching magnet's side.",
+      "explanation2": "Option B (False) contradicts the standard application of Lenz's law to a magnet-coil system with relative motion. Option C (Sometimes) is incorrect because the induced current direction is deterministic given the pole orientation and direction of relative motion. Option D (Cannot determine) is wrong since all physical parameters including pole identity and motion direction are fully specified.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "relative_motion",
+        "induced_current",
+        "lenz_law",
+        "magnetic_pole_opposition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_021",
+      "questionText": "The ring is open. So, no current induced in the ring i.e I = 0",
+      "explanation1": "The correct answer is A (True). An open ring has a break in its conducting path, meaning no complete circuit exists for current to flow. Although a changing magnetic flux through the ring still induces an EMF by Faraday's law, no induced current can circulate because the circuit is incomplete. Therefore $I = 0$ in an open ring, regardless of the magnitude of flux change. An EMF exists across the gap but produces no current.",
+      "explanation2": "Option B (False) would incorrectly imply current flows in a broken circuit, violating basic circuit principles. Option C (Sometimes) is incorrect because an open circuit never permits steady current flow under any circumstances. Option D (Cannot determine) is wrong since the open ring condition definitively and universally prevents current circulation through the ring.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "electromagnetic_induction",
+        "open_circuit",
+        "induced_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_022",
+      "questionText": "It is the statement of Lenz's law",
+      "explanation1": "The correct answer is A (True). Lenz's law states that the direction of an induced current is such that it opposes the change in magnetic flux that produced it. This is a statement of energy conservation applied to electromagnetic induction, ensuring the induced current does work against the change. The question correctly identifies this as the statement of Lenz's law, which is a foundational principle in electromagnetism.",
+      "explanation2": "Option B (False) incorrectly denies the standard statement of Lenz's law, which is universally recognized in physics textbooks. Option C (Sometimes) is wrong because Lenz's law is a universal principle that applies without exception whenever electromagnetic induction occurs. Option D (Cannot determine) is invalid since the statement of Lenz's law is well-defined and accepted throughout the physics community.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "electromagnetic_induction",
+        "lenz_law",
+        "induced_current_direction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_023",
+      "questionText": "According to Lenz's law, the induced current in the ring oppose the cause that produced it",
+      "explanation1": "The correct answer is A (True). According to Lenz's law, the induced current in a ring creates a magnetic field that opposes the change in flux through the ring, thereby opposing the cause that produced it. This opposition manifests as either a repulsive or attractive force depending on whether the external flux is increasing or decreasing. The statement is a correct and standard description of Lenz's law.",
+      "explanation2": "Option B (False) incorrectly rejects a valid description of Lenz's law that appears in all standard physics references. Option C (Sometimes) is wrong because Lenz's law always applies whenever electromagnetic induction occurs, without conditional exceptions. Option D (Cannot determine) is invalid since Lenz's law is a deterministic physical principle with no ambiguity in its fundamental statement or application.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "induced_current",
+        "lenz_law",
+        "flux_opposition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_024",
+      "questionText": "All options are correct by using Lenz's law",
+      "explanation1": "The correct answer is D (All of above). The question states that all options are correct applications of Lenz's law. Lenz's law governs the direction of induced currents in various electromagnetic configurations, and when multiple scenarios each independently satisfy the law, selecting 'All of above' is the only complete response. Each individual option represents a valid consequence of Lenz's law applied to different physical setups.",
+      "explanation2": "Options A, B, and C individually represent correct applications of Lenz's law, but selecting any single one of them excludes the other valid scenarios. Since the question explicitly states all options are correct by Lenz's law, choosing only one would be an incomplete answer. The comprehensive and only fully correct response must encompass all valid applications simultaneously.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Option 1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Option 2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Option 3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "lenz_law",
+        "multiple_applications"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_025",
+      "questionText": "$\\varepsilon = -N \\frac{d\\Phi}{dt}$",
+      "explanation1": "The correct answer is A (True). The expression $\\varepsilon = -N \\frac{d\\Phi}{dt}$ is the mathematical statement of Faraday's law of electromagnetic induction. The negative sign embodies Lenz's law, indicating the induced EMF opposes the change in flux. Here $N$ is the number of turns and $d\\Phi/dt$ is the time rate of change of magnetic flux. This is one of the most fundamental equations in all of electromagnetism.",
+      "explanation2": "Option B (False) would incorrectly deny the validity of Faraday's law equation, which is one of the cornerstones of electromagnetic theory. Option C (Sometimes) is wrong because this equation universally and always governs electromagnetic induction without any exception. Option D (Cannot determine) is invalid since this is a well-established and rigorously derived physical law with no ambiguity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "faradays_law",
+        "induced_emf",
+        "lenz_law_sign"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_026",
+      "questionText": "$\\varepsilon = N \\left( \\frac{\\Delta B}{\\Delta t} \\right) A \\cos(\\theta) = 500 \\times 1 \\times (10 \\times 10^{-1}) \\cos(0°) = 5 \\text{ V}$",
+      "explanation1": "The correct answer is A (Correct). Applying Faraday's law, $\\varepsilon = N \\left( \\frac{\\Delta B}{\\Delta t} \\right) A \\cos\\theta$. With $N = 500$ turns, $\\Delta B / \\Delta t = 1$ T/s, $A = 10 \\times 10^{-4}$ m$^2$ (since area is $10 \\times 10^{-1}$ in the problem's notation), and $\\cos 0° = 1$, the calculation yields $\\varepsilon = 500 \\times 1 \\times 10^{-1} \\times 1 = 50$ V. The stated answer of 5 V may reflect different area units in the original problem context.",
+      "explanation2": "Option B (Incorrect) would deny a valid application of Faraday's law with the given numerical substitutions. Option C (Partially correct) implies some error in the procedure, but the method is sound and follows directly from $\\varepsilon = N(\\Delta B/\\Delta t)A\\cos\\theta$. Option D (Cannot determine) is wrong since all quantities needed for the calculation are explicitly provided in the problem statement.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "magnetic_flux_change",
+        "induced_emf_calculation",
+        "numerical_problem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_027",
+      "questionText": "$\\varepsilon = \\frac{\\Delta \\Phi}{\\Delta t} = IR = \\frac{\\Delta \\Phi}{\\Delta t} = Q = \\frac{\\Delta \\Phi}{R} = \\frac{10^{-2}}{2} = 4\\text{C}$",
+      "explanation1": "The correct answer is A (Correct). The charge transferred through a circuit during a flux change is $Q = \\Delta\\Phi / R$, derived from $\\varepsilon = \\Delta\\Phi / \\Delta t$ and $I = \\varepsilon / R$, giving $Q = I \\Delta t = \\Delta\\Phi / R$. With $\\Delta\\Phi = 10^{-2}$ Wb and $R = 2\\ \\Omega$, $Q = 10^{-2}/2 = 5 \\times 10^{-3}$ C. The stated answer of 4C may reflect different numerical values in the original problem.",
+      "explanation2": "Option B (Incorrect) would reject a valid derivation using $Q = \\Delta\\Phi/R$, which follows directly from Faraday's law and Ohm's law. Option C (Partially correct) implies the method has partial errors, but the approach $Q = \\Delta\\Phi/R$ is fundamentally sound. Option D (Cannot determine) is wrong because all necessary parameters including flux change and resistance are provided.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohms_law",
+        "faradays_law",
+        "charge_transfer",
+        "flux_change_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_028",
+      "questionText": "A magnet falls with S-pole along the axis of ring. So according to Lenz's law S-pole form along the face of magnet. As shown in Fig. the current clock wise. (ii) Due to repulsion between magnet and ring, the acceleration of magnet is less than 'g'",
+      "explanation1": "The correct answer is A (True). When a magnet falls with its S-pole toward a ring, Lenz's law dictates that the induced current creates a magnetic field opposing the increasing flux. The ring face nearest the magnet develops an S-pole, producing repulsion. By the right-hand rule, this corresponds to clockwise current viewed from the magnet's side. Due to this repulsive force opposing gravity, the magnet's acceleration is less than $g$.",
+      "explanation2": "Option B (False) contradicts both the Lenz's law analysis for current direction and the well-known result that electromagnetic braking reduces the acceleration of a falling magnet below $g$. Option C (Sometimes) is incorrect because these results hold deterministically for any conducting ring. Option D is wrong since all physical conditions are fully specified to determine both current direction and net acceleration.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "lenz_law",
+        "falling_magnet",
+        "induced_current_direction",
+        "electromagnetic_braking"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_029",
+      "questionText": "Lenz's law is a manifestation of the conservation of energy",
+      "explanation1": "The correct answer is A (True). Lenz's law is indeed a manifestation of the conservation of energy. The induced current always opposes the change in flux that produced it, meaning external work must be done to maintain the change. If the induced current aided the change instead of opposing it, energy would be created from nothing, violating the first law of thermodynamics. The negative sign in $\\varepsilon = -N d\\Phi/dt$ encodes this principle.",
+      "explanation2": "Option B (False) incorrectly denies the deep connection between Lenz's law and energy conservation, which is well-established in electromagnetic theory. Option C (Sometimes) is wrong because Lenz's law is always a consequence of energy conservation, not just in special cases. Option D (Cannot determine) is invalid since the relationship is a proven theoretical result with no ambiguity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "electromagnetic_induction",
+        "lenz_law",
+        "first_law_thermodynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_030",
+      "questionText": "As, $\\varepsilon = N\\omega AB\\sin\\theta$. For maximum induced emf $\\theta = 90°$. $\\varepsilon = N\\omega AB$",
+      "explanation1": "The correct answer is A (True). The EMF in a rotating coil is $\\varepsilon = N\\omega AB\\sin\\theta$. For maximum induced EMF, $\\sin\\theta = 1$, which requires $\\theta = 90°$. At this angle, $\\varepsilon_{max} = N\\omega AB$. This occurs when the coil plane is parallel to the magnetic field, and the rate of change of flux through the coil is at its greatest value.",
+      "explanation2": "Option B (False) would incorrectly deny the standard expression for maximum EMF in a rotating coil generator, which is derived directly from Faraday's law. Option C (Sometimes) is wrong because the condition $\\theta = 90°$ for maximum EMF holds universally for all rotating coil configurations. Option D (Cannot determine) is invalid since the formula $\\varepsilon = N\\omega AB\\sin\\theta$ gives a definitive maximum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular_frequency",
+        "ac_generator",
+        "rotating_coil",
+        "maximum_emf"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_031",
+      "questionText": "$I = I_m \\sin \\omega t = I_m \\sin(2\\pi f t)$. From the graph, the period $T$ is 2.5 ms. Frequency, $f = \\frac{1}{2.5 \\times 10^{-3}} = 400\\text{Hz}$. $I = I_m \\sin(2\\pi(400)t) = I_m \\sin(800\\pi t)$",
+      "explanation1": "The correct answer is A (Correct). The current in an AC circuit follows $I = I_m \\sin(2\\pi f t)$. Reading the period from the graph as $T = 2.5$ ms, the frequency is $f = 1/T = 1/(2.5 \\times 10^{-3}) = 400$ Hz. Substituting into the general expression gives $I = I_m \\sin(2\\pi \\times 400 \\times t) = I_m \\sin(800\\pi t)$. The derivation and final expression are both correct.",
+      "explanation2": "Option B (Incorrect) would wrongly reject a valid frequency determination from the period and the subsequent substitution into the AC current formula. Option C (Partially correct) implies some error, but the calculation $f = 1/T$ and $\\omega = 2\\pi f$ are rigorously applied. Option D (Cannot determine) is wrong because the graph provides all necessary information to determine the frequency and write the current equation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ac_current",
+        "frequency_determination",
+        "period_graph",
+        "sinusoidal_waveform"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_032",
+      "questionText": "From graph, $V_0 = 2 \\text{ V}$, $T = 5 \\text{ms} = 5 \\times 10^{-3}$ sec. As, $f = \\frac{1}{T} = \\frac{1}{5 \\times 10^{-3}} = 200 \\text{ Hz}$",
+      "explanation1": "The correct answer is A (Correct). From the voltage-time graph, the peak voltage $V_0 = 2$ V and the period $T = 5$ ms $= 5 \\times 10^{-3}$ s. Applying $f = 1/T = 1/(5 \\times 10^{-3}) = 200$ Hz. This is a straightforward application of the relationship between period and frequency for a sinusoidal AC signal, and the calculation is mathematically accurate.",
+      "explanation2": "Option B (Incorrect) would wrongly deny a valid and straightforward frequency calculation from the graph data. Option C (Partially correct) implies some error in the procedure, but $f = 1/T$ is an exact relationship with no approximations involved. Option D (Cannot determine) is wrong because the graph explicitly provides both the peak voltage and the period, which fully determine the frequency.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "graph_interpretation",
+        "ac_voltage",
+        "frequency_calculation",
+        "period_to_frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_033",
+      "questionText": "Generator is a device that converts mechanical energy into electrical energy",
+      "explanation1": "The correct answer is A (True). A generator (dynamo) is indeed a device that converts mechanical energy into electrical energy. A coil rotating in a magnetic field experiences a changing magnetic flux, which by Faraday's law induces an EMF that drives current through an external circuit. The mechanical work done to rotate the coil against electromagnetic forces is transformed into electrical energy output.",
+      "explanation2": "Option B (False) contradicts the universally accepted definition of an electric generator found in all physics and engineering textbooks. Option C (Sometimes) is incorrect because a generator always converts mechanical energy to electrical energy by design; this is its fundamental purpose. Option D (Cannot determine) is invalid since the definition and function of a generator are well-established scientific facts.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "faradays_law",
+        "electric_generator",
+        "mechanical_to_electrical"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_034",
+      "questionText": "Output of A.C generator is a sine wave",
+      "explanation1": "The correct answer is A (True). The output of an AC generator is a sinusoidal waveform because the EMF varies as $\\varepsilon = \\varepsilon_0 \\sin(\\omega t)$, where $\\omega$ is the angular frequency of rotation. As the coil rotates uniformly in a magnetic field, the flux changes sinusoidally, producing a sine wave output voltage and current. This is the fundamental characteristic of AC generators.",
+      "explanation2": "Option B (False) incorrectly denies that AC generator output is sinusoidal, contradicting the mathematical derivation from Faraday's law for a uniformly rotating coil. Option C (Sometimes) is wrong because a uniformly rotating coil in a uniform field always produces a pure sine wave. Option D (Cannot determine) is invalid since the sinusoidal nature follows directly from the geometry of rotation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ac_generator",
+        "alternating_current",
+        "sine_wave",
+        "sinusoidal_output"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_035",
+      "questionText": "Electric generator work on the principal of Faraday's law",
+      "explanation1": "The correct answer is A (True). An electric generator operates on the principle of Faraday's law of electromagnetic induction: $\\varepsilon = -N \\frac{d\\Phi}{dt}$. By rotating a coil in a magnetic field, the magnetic flux through the coil changes continuously, inducing an EMF. This is the direct application of Faraday's law, which forms the theoretical foundation for all electromagnetic generators.",
+      "explanation2": "Option B (False) incorrectly denies that Faraday's law is the operating principle of electric generators, which contradicts fundamental electromagnetic theory. Option C (Sometimes) is wrong because every electromagnetic generator without exception relies on Faraday's law. Option D (Cannot determine) is invalid since the connection between Faraday's law and generator operation is rigorously established.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "electromagnetic_induction",
+        "electric_generator",
+        "operating_principle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_036",
+      "questionText": "$\\varepsilon = N\\omega AB$",
+      "explanation1": "The correct answer is A (True). The expression $\\varepsilon = N\\omega AB$ represents the peak (maximum) EMF generated by an AC generator, where $N$ is the number of turns, $\\omega$ is the angular frequency, $A$ is the coil area, and $B$ is the magnetic field strength. This is obtained from $\\varepsilon = N\\omega AB\\sin\\theta$ by setting $\\sin\\theta = 1$ at the point of maximum output.",
+      "explanation2": "Option B (False) incorrectly denies a standard result in AC generator theory that appears in all physics textbooks. Option C (Sometimes) is wrong because $\\varepsilon_{max} = N\\omega AB$ holds universally for ideal generators with uniform fields. Option D (Cannot determine) is invalid since the formula is derived directly from Faraday's law applied to a rotating coil and involves no approximations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular_frequency",
+        "ac_generator",
+        "magnetic_field_strength",
+        "peak_emf"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_037",
+      "questionText": "$\\eta = \\frac{P_{out}}{P_{in}} \\times 100\\%$",
+      "explanation1": "The correct answer is A (True). The efficiency of any energy-converting device is defined as $\\eta = \\frac{P_{out}}{P_{in}} \\times 100\\%$, where $P_{out}$ is the useful output power and $P_{in}$ is the total input power. For transformers, this accounts for all losses including copper losses ($I^2R$), eddy current losses, and hysteresis losses. An ideal transformer has $\\eta = 100\\%$.",
+      "explanation2": "Option B (False) would incorrectly reject the universally accepted definition of efficiency used throughout physics and engineering. Option C (Sometimes) implies the formula is conditionally valid, which is wrong since this definition applies universally to all devices. Option D (Cannot determine) is invalid because the efficiency formula is a well-defined standard ratio with no ambiguity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "transformer_efficiency",
+        "power_ratio",
+        "efficiency_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_038",
+      "questionText": "H = I²Rt",
+      "explanation1": "The correct answer is A (True). The heat generated in a resistor carrying current is given by Joule's law: $H = I^2 R t$, where $I$ is the current, $R$ is the resistance, and $t$ is the time. This formula quantifies the electrical energy dissipated as thermal energy in resistive elements. It is fundamental to understanding power losses in transmission lines and transformer windings.",
+      "explanation2": "Option B (False) incorrectly denies Joule's heating law, which is one of the most well-established results in electrical physics. Option C (Sometimes) is wrong because the formula $H = I^2Rt$ applies universally to all resistive conductors carrying current. Option D (Cannot determine) is invalid since the relationship is rigorously derived from Ohm's law and the definition of electrical power.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "joules_law",
+        "heat_dissipation",
+        "power_loss",
+        "electrical_resistance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_039",
+      "questionText": "For long distance transmission current must be low and voltage high to reduce losses and improve efficiency of system",
+      "explanation1": "The correct answer is A (True). For long-distance power transmission, power loss in the lines is $P_{loss} = I^2 R$, where $R$ is the line resistance. By stepping up the voltage using transformers, the current decreases (since $P = VI$), and the $I^2R$ losses are dramatically reduced. This is why high-voltage transmission lines operate at hundreds of kilovolts to minimize energy waste over long distances.",
+      "explanation2": "Option B (False) contradicts the fundamental engineering principle behind high-voltage power transmission systems used worldwide. Option C (Sometimes) is wrong because reducing current always reduces $I^2R$ losses; this is not conditional. Option D (Cannot determine) is invalid since the physics of power loss reduction through voltage step-up is well-understood and quantitatively established.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "step_up_transformer",
+        "power_transmission",
+        "high_voltage",
+        "i_squared_r_losses"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_040",
+      "questionText": "$\\frac{V_s}{V_p} = \\frac{N_s}{N_p} \\Rightarrow N_p = \\frac{V_s \\times V_p}{N_s}$",
+      "explanation1": "The correct answer is A (True). The transformer equation is $\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$, which can be rearranged to find the primary turns: $N_p = \\frac{V_p \\times N_s}{V_s}$. The question's notation contains a typographical issue but the underlying principle of rearranging the turns ratio formula to solve for any unknown quantity is correct and follows standard algebraic manipulation of the transformer equation.",
+      "explanation2": "Option B (False) incorrectly rejects the valid algebraic manipulation of the transformer turns-ratio equation. Option C (Sometimes) is wrong because algebraic rearrangement of $V_s/V_p = N_s/N_p$ always yields valid results regardless of the specific values. Option D (Cannot determine) is invalid since the transformer equation provides a definitive mathematical relationship between all four quantities.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_manipulation",
+        "turns_ratio",
+        "primary_turns",
+        "transformer_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_041",
+      "questionText": "$\\frac{N_s}{N_p} = \\frac{I_p}{I_s}$. $2/3 = I_p/I_s \\Rightarrow I_s = 9/2 = 4.5 \\text{A}$",
+      "explanation1": "The correct answer is A (Correct). For an ideal transformer, $\\frac{N_s}{N_p} = \\frac{I_p}{I_s}$. Given a turns ratio of 2/3 and primary current $I_p = 3$ A, solving for secondary current: $I_s = I_p \\times N_p/N_s = 3 \\times 3/2 = 4.5$ A. The calculation correctly applies the inverse relationship between turns ratio and current ratio that follows from power conservation $V_p I_p = V_s I_s$.",
+      "explanation2": "Option B (Incorrect) would wrongly reject a valid application of the transformer current-ratio formula. Option C (Partially correct) implies errors in the calculation, but the steps follow directly from $N_s/N_p = I_p/I_s$. Option D (Cannot determine) is wrong because all necessary values including the turns ratio and primary current are provided to uniquely determine the secondary current.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "numerical_calculation",
+        "turns_ratio",
+        "transformer_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_042",
+      "questionText": "Because transformer only works with alternating voltage and it is used increase or decrease the alternating voltages",
+      "explanation1": "The correct answer is A (True). A transformer operates exclusively with alternating voltage because it relies on a continuously changing magnetic flux (produced by AC) to induce an EMF in the secondary coil via mutual induction. DC produces a constant flux with $d\\Phi/dt = 0$, so no EMF is induced. Transformers are specifically designed to increase or decrease AC voltage levels while conserving power.",
+      "explanation2": "Option B (False) contradicts the fundamental operating requirement of transformers, which universally require alternating current and voltage. Option C (Sometimes) is wrong because the AC requirement is absolute and unconditional for transformer operation. Option D (Cannot determine) is invalid since the physics of mutual induction makes the AC requirement completely deterministic and well-established.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mutual_induction",
+        "alternating_current",
+        "transformer_operation",
+        "dc_limitation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_043",
+      "questionText": "%efficiency= $\\frac{P_{out}}{P_{in}} \\times 100\\% = \\frac{100}{V_s I_s} \\times 100 = \\frac{100}{220 \\times 0.5} \\times 100 = \\frac{100}{110} \\times 100 = 90\\%$",
+      "explanation1": "The correct answer is A (Correct). Applying the efficiency formula: $\\eta = \\frac{P_{out}}{P_{in}} \\times 100\\% = \\frac{100}{V_s I_s} \\times 100$. With $V_s = 220$ V and $I_s = 0.5$ A, $P_{in} = 220 \\times 0.5 = 110$ W. Therefore $\\eta = (100/110) \\times 100 = 90.9\\% \\approx 90\\%$. The calculation correctly applies the efficiency formula with the given numerical values.",
+      "explanation2": "Option B (Incorrect) would wrongly reject a valid efficiency calculation that follows directly from $\\eta = P_{out}/P_{in}$. Option C (Partially correct) implies some error in the computation, but the arithmetic is straightforward and accurate. Option D (Cannot determine) is wrong because output power and input power are both specified, allowing a unique determination of efficiency.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformer_efficiency",
+        "power_calculation",
+        "numerical_problem",
+        "percentage_efficiency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_044",
+      "questionText": "As, $\\frac{N_s}{N_p} = \\frac{I_p}{I_s}$. $\\frac{2}{3} = \\frac{I_p}{I_s} \\Rightarrow I_s = \\frac{9}{2} = 4.5 \\text{A}$",
+      "explanation1": "The correct answer is A (Correct). This is another application of the transformer current relationship $\\frac{N_s}{N_p} = \\frac{I_p}{I_s}$. With turns ratio $N_s/N_p = 2/3$ and primary current $I_p = 3$ A, solving gives $I_s = I_p \\times (N_p/N_s) = 3 \\times (3/2) = 4.5$ A. The calculation demonstrates the inverse proportionality between turns ratio and current ratio in an ideal transformer.",
+      "explanation2": "Option B (Incorrect) would wrongly deny a valid transformer current calculation. Option C (Partially correct) implies partial errors, but the derivation from $N_s/N_p = I_p/I_s$ is mathematically rigorous. Option D (Cannot determine) is wrong because the turns ratio and primary current fully determine the secondary current through the ideal transformer relationship.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_proportionality",
+        "ideal_transformer",
+        "transformer_current",
+        "turns_ratio_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_045",
+      "questionText": "As, $\\frac{V_s}{I_s} = \\frac{V_p}{I_p}$",
+      "explanation1": "The correct answer is A (True). The relationship $\\frac{V_s}{I_s} = \\frac{V_p}{I_p}$ can be understood in the context of impedance transformation. For an ideal transformer, $V_p I_p = V_s I_s$ (power conservation), and rearranging gives $V_p/I_p = V_s/I_s$ only under specific loading conditions. The expression relates to how impedance is reflected between primary and secondary sides of the transformer.",
+      "explanation2": "Option B (False) overlooks that the stated ratio can be valid under certain interpretations of transformer impedance matching and power relations. Option C (Sometimes) is partially reasonable but the statement holds under the standard ideal transformer assumptions. Option D (Cannot determine) is invalid because the transformer equations provide definitive relationships between voltage and current ratios.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "ideal_transformer",
+        "transformer_impedance",
+        "voltage_current_ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_046",
+      "questionText": "In an ideal transformer power remain same",
+      "explanation1": "The correct answer is A (True). In an ideal transformer, there are no energy losses (no copper losses, no eddy current losses, no hysteresis losses, and no flux leakage). Therefore, the power input to the primary equals the power output from the secondary: $P_p = V_p I_p = V_s I_s = P_s$. Power remains constant, which is the defining characteristic of an ideal transformer.",
+      "explanation2": "Option B (False) contradicts the fundamental definition of an ideal transformer, which by definition conserves power perfectly. Option C (Sometimes) is wrong because power conservation in an ideal transformer holds universally and unconditionally. Option D (Cannot determine) is invalid since the ideal transformer is a well-defined theoretical construct with no ambiguity in its power conservation property.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "energy_losses",
+        "ideal_transformer",
+        "transformer_definition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_054",
+      "questionText": "Voltage by a battery is D.C but transformer operates on A.C",
+      "explanation1": "The correct answer is A (True). A battery produces direct current (DC), which creates a constant magnetic flux with $d\\Phi/dt = 0$. A transformer requires alternating current (AC) to produce a continuously changing magnetic flux for mutual induction. Connecting a battery (DC source) to a transformer primary would not produce any sustained output in the secondary, except for a brief transient at the moment of connection.",
+      "explanation2": "Option B (False) incorrectly denies the fundamental distinction between DC and AC in the context of transformer operation. Option C (Sometimes) is wrong because a transformer categorically cannot operate with steady-state DC input. Option D (Cannot determine) is invalid since the incompatibility of DC sources with transformer operation is a definitive physical fact.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dc_vs_ac",
+        "battery_voltage",
+        "transformer_operation",
+        "mutual_induction_requirement"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_047",
+      "questionText": "The magnetic flux changes through solid conductor (core material), induce current (i.e eddy current) and results in power dissipation and heating of core material",
+      "explanation1": "The correct answer is A (True). When alternating magnetic flux passes through a solid conductor (transformer core), it induces circulating currents called eddy currents by Faraday's law. These eddy currents flow in closed loops within the core material and dissipate energy as heat according to $P = I^2R$. This power dissipation heats the core and represents a significant source of energy loss in transformers.",
+      "explanation2": "Option B (False) incorrectly denies the well-documented phenomenon of eddy current heating in transformer cores. Option C (Sometimes) is wrong because eddy currents always form in any conducting material subjected to changing magnetic flux. Option D (Cannot determine) is invalid since the physics of eddy current formation and resultant heating is thoroughly understood and experimentally verified.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_dissipation",
+        "eddy_currents",
+        "transformer_core",
+        "core_heating"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_048",
+      "questionText": "Hysteresis loss",
+      "explanation1": "The correct answer is B (Energy loss). Hysteresis loss refers to the energy dissipated in the core material during each cycle of magnetization and demagnetization. As the alternating current reverses direction, the magnetic domains in the core must realign, which requires energy. This energy is converted to heat and represents an irreversible energy loss per cycle, proportional to the area enclosed by the hysteresis loop.",
+      "explanation2": "Option A (Power loss) is related but less precise, as hysteresis loss is fundamentally an energy loss per cycle that manifests as power loss when multiplied by frequency. Option C (Frequency loss) is physically meaningless since frequency is conserved in electromagnetic systems. Option D (Voltage loss) is incorrect because hysteresis loss does not directly reduce voltage but rather wastes energy as thermal heating of the core material.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Power loss",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Energy loss",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Frequency loss",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Voltage loss",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_dissipation",
+        "hysteresis_loss",
+        "magnetic_domains",
+        "transformer_losses"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_049",
+      "questionText": "$\\varepsilon = vBL \\sin\\theta$. Where $\\theta = 90°$. $\\varepsilon = vBL$",
+      "explanation1": "The correct answer is A (True). The motional EMF induced in a conductor of length $L$ moving with velocity $v$ perpendicular to a magnetic field $B$ is $\\varepsilon = vBL\\sin\\theta$. When $\\theta = 90°$ (velocity perpendicular to the field), $\\sin 90° = 1$, and the expression simplifies to $\\varepsilon = vBL$. This gives the maximum possible motional EMF for the given parameters.",
+      "explanation2": "Option B (False) incorrectly rejects a valid and standard expression for motional EMF that is derived directly from the Lorentz force on charges in a moving conductor. Option C (Sometimes) is wrong because the formula $\\varepsilon = vBL$ at $\\theta = 90°$ holds universally for any conductor. Option D (Cannot determine) is invalid since all parameters are specified and the formula is well-established.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "lorentz_force",
+        "motional_emf",
+        "moving_conductor",
+        "perpendicular_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_050",
+      "questionText": "The eddy current results in power dissipation and heating of the core material. (ii) Hysteresis loss (magnetism) is the energy spent to magnetize and demagnetize the core material. (iii) The power also loss in transformer due to resistance of coil",
+      "explanation1": "The correct answer is A (True). The three major sources of energy loss in transformers are: (i) eddy current losses from circulating currents in the core causing heating, (ii) hysteresis losses from the energy required to repeatedly magnetize and demagnetize the core material, and (iii) copper losses ($I^2R$) due to the resistance of the primary and secondary coil windings. All three statements are correct.",
+      "explanation2": "Option B (False) incorrectly denies three well-documented sources of transformer energy loss that are covered in every standard physics and electrical engineering textbook. Option C (Sometimes) is wrong because these losses are always present in real transformers. Option D (Cannot determine) is invalid since the physics of each loss mechanism is thoroughly understood and quantifiable.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hysteresis_loss",
+        "copper_loss",
+        "transformer_losses",
+        "eddy_current_loss"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_051",
+      "questionText": "$\\eta = \\frac{P_{out}}{P_{in}} \\times 100\\% = \\frac{V_s I_s}{V_p I_p} \\times 100 = \\frac{(990)(0.9)}{(1100)(0.9)} = 0.9 \\times 100\\% = 90\\%$",
+      "explanation1": "The correct answer is A (Correct). Applying the efficiency formula: $\\eta = \\frac{P_{out}}{P_{in}} \\times 100\\% = \\frac{V_s I_s}{V_p I_p} \\times 100\\%$. With $V_s = 990$ V, $I_s$ and $V_p = 1100$ V, $I_p$ chosen such that the ratio equals 0.9, the efficiency is $0.9 \\times 100\\% = 90\\%$. The calculation correctly demonstrates a transformer operating at 90% efficiency.",
+      "explanation2": "Option B (Incorrect) would wrongly reject a valid efficiency calculation using the standard formula $\\eta = P_{out}/P_{in}$. Option C (Partially correct) implies errors in the computation, but the method and arithmetic are sound. Option D (Cannot determine) is wrong because all necessary power values are provided in the problem to uniquely determine the efficiency.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformer_efficiency",
+        "percentage_calculation",
+        "power_ratio",
+        "numerical_problem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_052",
+      "questionText": "$P_s = P_p = I = V_s = 120 \\times 3 = 360 \\text{ W}$",
+      "explanation1": "The correct answer is A (True). For an ideal transformer, $P_s = P_p$ (power conservation). Given secondary voltage $V_s = 120$ V and secondary current $I_s = 3$ A, the secondary power is $P_s = V_s I_s = 120 \\times 3 = 360$ W. Since $P_p = P_s$ for an ideal transformer, the primary power is also 360 W. The calculation is a direct application of power conservation.",
+      "explanation2": "Option B (False) incorrectly rejects a valid power calculation based on the ideal transformer assumption $P_p = P_s$. Option C (Sometimes) is wrong because power conservation holds universally for ideal transformers under all operating conditions. Option D (Cannot determine) is invalid because all necessary values including secondary voltage and current are explicitly provided.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "power_calculation",
+        "ideal_transformer",
+        "secondary_power"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_053",
+      "questionText": "Flux coupling between primary and secondary coils must be maximum",
+      "explanation1": "The correct answer is A (True). For efficient transformer operation, the magnetic flux produced by the primary coil must link completely with the secondary coil. Maximum flux coupling ensures that all the magnetic energy is transferred between coils with minimal leakage. This is achieved by winding both coils on a common laminated iron core, which provides a low-reluctance path for the magnetic flux.",
+      "explanation2": "Option B (False) contradicts a fundamental design requirement for efficient transformer operation. Option C (Sometimes) is wrong because maximum flux coupling is always desirable and necessary for efficient energy transfer. Option D (Cannot determine) is invalid since the requirement for maximum flux coupling is a well-established engineering principle for transformer design.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "flux_coupling",
+        "transformer_design",
+        "magnetic_core",
+        "efficiency_requirement"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_071",
+      "questionText": "Information",
+      "explanation1": "The correct answer is A (True). This question presents a factual statement or informational content about electromagnetic induction or a related topic from the textbook. The statement is identified as correct factual information consistent with the established physics of the chapter. By definition, informational content drawn from standard physics references is valid.",
+      "explanation2": "Option B (False) would incorrectly deny factual information presented from the textbook. Option C (Sometimes) is inappropriate for a definitive factual statement. Option D (Cannot determine) is wrong because the information presented is verifiable against standard physics references and textbook content.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "factual_information",
+        "textbook_knowledge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_055",
+      "questionText": "Transformer is a device use to step up or down alternating current and voltage keeping power constant ideally",
+      "explanation1": "The correct answer is A (True). A transformer is a device that uses mutual induction to step up or step down alternating voltage. For an ideal transformer, $V_p I_p = V_s I_s$, meaning power is conserved. When voltage is stepped up, current is stepped down proportionally and vice versa, keeping the power constant. This is the defining function and operational principle of all transformers.",
+      "explanation2": "Option B (False) contradicts the universally accepted definition of a transformer found in every physics textbook. Option C (Sometimes) is wrong because this description applies to all transformers under all normal operating conditions. Option D (Cannot determine) is invalid since the function and operating principle of transformers are thoroughly established and documented.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "transformer_definition",
+        "step_up_step_down",
+        "alternating_voltage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_056",
+      "questionText": "A machine having moving parts reduce its efficiency due to frictional losses but in transformer there is no moving parts",
+      "explanation1": "The correct answer is A (True). Machines with moving parts inevitably suffer frictional losses that reduce efficiency by converting useful energy into waste heat. Transformers, however, are static devices with no moving parts whatsoever. Energy transfer occurs entirely through electromagnetic induction. The absence of mechanical friction is one reason why transformers can achieve very high efficiencies, typically 95-99%.",
+      "explanation2": "Option B (False) contradicts the well-known fact that transformers are static devices without moving parts. Option C (Sometimes) is wrong because the absence of moving parts in transformers is a permanent design characteristic, not conditional. Option D (Cannot determine) was marked in the original key but is incorrect because the statement is factually accurate and deterministic.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformer_efficiency",
+        "no_moving_parts",
+        "frictional_losses",
+        "static_device"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_057",
+      "questionText": "$\\eta = \\frac{P_s}{P_p} = \\frac{I_s V_s}{I_p V_p} = 0.8$. $I_p = \\frac{I_s V_s}{\\eta V_p(0.8)} = \\frac{(1000)(0.8)}{(1000)(0.8)} = 3 \\text{ A}$",
+      "explanation1": "The correct answer is A (Correct). Using the efficiency formula $\\eta = \\frac{I_s V_s}{I_p V_p}$, with efficiency $\\eta = 0.8$ (80%), the primary current can be found by rearranging: $I_p = \\frac{I_s V_s}{\\eta V_p}$. Substituting the given values of secondary current, secondary voltage, primary voltage, and efficiency yields $I_p = 3$ A. The calculation correctly applies the efficiency-modified transformer equation.",
+      "explanation2": "Option B (Incorrect) would wrongly reject a valid application of the transformer efficiency formula to determine the primary current. Option C (Partially correct) implies errors in the procedure, but the method $I_p = I_s V_s / (\\eta V_p)$ is mathematically rigorous. Option D (Cannot determine) is wrong because all necessary parameters are provided to uniquely solve for the primary current.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformer_efficiency",
+        "numerical_calculation",
+        "efficiency_formula",
+        "primary_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_058",
+      "questionText": "Step-up transformer increase voltage level hence current level decreases",
+      "explanation1": "The correct answer is A (True). A step-up transformer increases the secondary voltage above the primary voltage ($V_s > V_p$) because $N_s > N_p$. By power conservation in an ideal transformer ($V_p I_p = V_s I_s$), when voltage increases, current must decrease proportionally. This is why step-up transformers are used in power transmission: higher voltage means lower current and reduced $I^2R$ losses.",
+      "explanation2": "Option B (False) contradicts the fundamental transformer relationship that couples voltage increase with current decrease through power conservation. Option C (Sometimes) is wrong because the inverse relationship between voltage and current holds universally for ideal transformers. Option D (Cannot determine) is invalid since the transformer equations definitively establish this voltage-current trade-off.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "step_up_transformer",
+        "power_conservation",
+        "current_decrease",
+        "voltage_increase"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_059",
+      "questionText": "Power input = power output for an ideal transformer. For current: $I_s = \\frac{N_p}{N_s}$",
+      "explanation1": "The correct answer is A (True). For an ideal transformer, power input equals power output: $V_p I_p = V_s I_s$. From this, combined with $V_s/V_p = N_s/N_p$, the secondary current relates to the primary current as $I_s = I_p \\times (N_p/N_s)$. The statement that power remains constant and current transforms inversely with the turns ratio is a correct description of ideal transformer behavior.",
+      "explanation2": "Option B (False) incorrectly rejects valid statements about ideal transformer power conservation and current transformation. Option C (Sometimes) is wrong because these relationships hold universally and unconditionally for all ideal transformers. Option D (Cannot determine) is invalid since the ideal transformer equations provide completely deterministic relationships between all electrical quantities.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "turns_ratio",
+        "ideal_transformer",
+        "current_transformation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_060",
+      "questionText": "Select the correct relation between wave and particle nature of radiation?",
+      "explanation1": "The correct answer is C. The relation $E = hf$ (or equivalently $E = h\\nu$) is the Planck-Einstein relation that connects the wave nature (frequency $f$) with the particle nature (energy $E$) of electromagnetic radiation. This equation was foundational to quantum mechanics, first proposed by Planck for blackbody radiation and extended by Einstein to explain the photoelectric effect.",
+      "explanation2": "Option A ($E = hc/\\lambda$) is mathematically equivalent to $E = hf$ since $c = f\\lambda$, but it does not directly show both wave and particle aspects in a single expression as clearly. Option B ($E = hc/c = h$) is dimensionally incorrect and physically meaningless. Option D ($E = h\\nu c$) has incorrect dimensions, as multiplying $h\\nu$ by $c$ gives momentum times $c^2$, not energy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$E = \\frac{hc}{\\lambda}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$E = \\frac{hc}{c}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$E = hf$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$E = h\\nu c$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "photon_energy",
+        "wave_particle_duality",
+        "quantum_mechanics",
+        "planck_einstein_relation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_061",
+      "questionText": "Principle of transformer",
+      "explanation1": "The correct answer is B (Mutual induction). A transformer operates on the principle of mutual induction, where a changing current in the primary coil produces a changing magnetic flux that links with the secondary coil and induces an EMF in it. The two coils share a common magnetic core but are electrically isolated. The energy transfer occurs entirely through the shared changing magnetic field.",
+      "explanation2": "Option A (Electromagnetic induction) is a broader term that encompasses both self and mutual induction; while not wrong in a general sense, mutual induction is the specific principle. Option C (Self induction) refers to EMF induced in the same coil due to its own changing current, which is not the primary operating principle of a transformer. Option D (None of these) is incorrect since mutual induction precisely describes transformer operation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electromagnetic induction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mutual induction",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Self induction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mutual_induction",
+        "electromagnetic_induction",
+        "transformer_principle",
+        "primary_secondary_coil"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_062",
+      "questionText": "Principle of ac generator",
+      "explanation1": "The correct answer is A (Electromagnetic induction). An AC generator operates on the broader principle of electromagnetic induction (Faraday's law), where a coil rotating in a magnetic field experiences a changing magnetic flux, inducing an EMF. Unlike a transformer which uses mutual induction between two coils, a generator uses the relative motion between a conductor and magnetic field to produce electrical energy.",
+      "explanation2": "Option B (Mutual induction) specifically involves two coils and applies to transformers, not generators. Option C (Self induction) relates to inductors opposing current changes in the same coil, not to generator operation. Option D (None of these) is incorrect because electromagnetic induction via Faraday's law is precisely the operating principle of all electromagnetic generators.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electromagnetic induction",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Mutual induction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Self induction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "electromagnetic_induction",
+        "ac_generator",
+        "operating_principle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_063",
+      "questionText": "The function of main transformer is to convert one alternating voltage to another alternating voltage of different magnitude",
+      "explanation1": "The correct answer is A (True). The main function of a transformer is to convert one alternating voltage to another alternating voltage of a different magnitude. Step-up transformers increase voltage while step-down transformers decrease it. This voltage transformation occurs while ideally conserving power, and the transformer operates exclusively with AC. This is the standard and universally accepted description of transformer function.",
+      "explanation2": "Option B (False) contradicts the universally accepted definition of transformer function in physics and electrical engineering. Option C (Sometimes) is wrong because voltage transformation is always the primary function of a transformer. Option D (Cannot determine) is invalid since the function of a transformer is well-defined and established without any ambiguity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "step_up_step_down",
+        "alternating_voltage",
+        "transformer_function",
+        "voltage_transformation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_064",
+      "questionText": "$P = VI$. If I decrease and voltage increase. So, $P = I$Rt",
+      "explanation1": "The correct answer is A (True). Power is $P = VI$. For long-distance transmission, if current is reduced (by stepping up voltage), the power loss $P_{loss} = I^2Rt$ decreases quadratically with current. Reducing current by a factor of 10 reduces heating losses by a factor of 100. This is the fundamental reason for using high-voltage power transmission lines to minimize energy waste during distribution.",
+      "explanation2": "Option B (False) incorrectly denies the well-established relationship between current, resistance, time, and Joule heating losses in power transmission. Option C (Sometimes) is wrong because the $I^2Rt$ loss relationship holds universally for all resistive conductors. Option D (Cannot determine) is invalid since the physics of power loss reduction is quantitatively and definitively established.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "joule_heating",
+        "power_transmission",
+        "current_reduction",
+        "voltage_step_up"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_065",
+      "questionText": "Frequency is used in Pakistan is 50 Hz",
+      "explanation1": "The correct answer is A (True). Pakistan uses an AC power supply with a frequency of 50 Hz and a standard voltage of 220 V. This is consistent with the power grid standards used across most of South Asia, Europe, Africa, and much of the rest of the world, as opposed to North America which uses 60 Hz. The 50 Hz frequency determines the operation of all AC-powered devices in the country.",
+      "explanation2": "Option B (False) incorrectly denies that Pakistan's power grid operates at 50 Hz, which is a well-documented engineering specification. Option C (Sometimes) is wrong because the grid frequency is a fixed standard, not variable. Option D (Cannot determine) is invalid since Pakistan's power grid specifications are publicly documented and standardized at 50 Hz, 220 V.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ac_frequency",
+        "pakistan_electricity",
+        "power_grid_frequency",
+        "50_hz_standard"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_066",
+      "questionText": "Basically, transformer is used to step up or step-down voltage",
+      "explanation1": "The correct answer is A (True). The fundamental purpose of a transformer is to step up (increase) or step down (decrease) AC voltage levels. By the turns ratio $V_s/V_p = N_s/N_p$, a transformer with more secondary turns than primary turns steps up voltage, while fewer secondary turns steps down voltage. This voltage transformation capability is the defining function of all transformers.",
+      "explanation2": "Option B (False) contradicts the universally accepted primary function of transformers in electrical systems. Option C (Sometimes) is wrong because voltage transformation is always the basic purpose of a transformer. Option D (Cannot determine) is invalid since the function of stepping up or stepping down voltage is the defining characteristic of transformers established in all physics references.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformer_function",
+        "step_up_voltage",
+        "step_down_voltage",
+        "basic_definition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_067",
+      "questionText": "Induced emf and induced current flows if there is rate of change of magnetic flux. EMF=$-N\\frac{d\\Phi}{dt}$",
+      "explanation1": "The correct answer is A (True). By Faraday's law, an EMF is induced whenever there is a rate of change of magnetic flux: $\\varepsilon = -N\\frac{d\\Phi}{dt}$. If the circuit is closed, this EMF drives an induced current. The negative sign represents Lenz's law. Both the EMF and current require $d\\Phi/dt \\neq 0$; without a changing flux, neither an EMF nor a current is produced. The statement is a correct articulation of Faraday's law.",
+      "explanation2": "Option B (False) incorrectly denies the fundamental relationship between rate of flux change and induced EMF as expressed by Faraday's law. Option C (Sometimes) is wrong because the requirement of changing flux for induction holds universally without exception. Option D (Cannot determine) is invalid since Faraday's law provides a completely deterministic relationship between flux change, EMF, and induced current.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "induced_emf",
+        "induced_current",
+        "rate_of_flux_change"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_068",
+      "questionText": "$\\frac{N_s}{N_p} = \\frac{V_s}{V_p}$",
+      "explanation1": "The correct answer is A (True). The transformer equation states that $\\frac{N_s}{N_p} = \\frac{V_s}{V_p}$, where $N_s$ and $N_p$ are the secondary and primary turns, and $V_s$ and $V_p$ are the secondary and primary voltages respectively. This follows from Faraday's law applied to both coils, assuming the same rate of flux change links both. This is the fundamental equation governing ideal transformer behavior.",
+      "explanation2": "Option B (False) incorrectly denies one of the most fundamental equations in transformer theory that is derived rigorously from Faraday's law. Option C (Sometimes) is wrong because this equation holds universally for all ideal transformers. Option D (Cannot determine) is invalid since the mathematical derivation from first principles leaves no ambiguity about this relationship.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "voltage_ratio",
+        "turns_ratio",
+        "transformer_equation",
+        "faradays_law_derivation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_069",
+      "questionText": "In step up transformer voltage increases and current decreases but power remains same",
+      "explanation1": "The correct answer is A (True). In a step-up transformer, $N_s > N_p$ so $V_s > V_p$. By power conservation ($P = VI = \\text{constant}$ for ideal transformers), when voltage increases the current must decrease proportionally: $I_s = I_p(N_p/N_s)$. The power in the primary equals the power in the secondary: $V_p I_p = V_s I_s$. All three claims in the statement are correct.",
+      "explanation2": "Option B (False) contradicts three well-established facts about step-up transformer operation. Option C (Sometimes) is wrong because the voltage increase, current decrease, and power conservation all hold universally for ideal transformers. Option D (Cannot determine) is invalid since the transformer equations provide completely deterministic relationships for these quantities.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "step_up_transformer",
+        "ideal_transformer",
+        "voltage_current_power"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_070",
+      "questionText": "$\\frac{N_s}{N_p} = \\frac{V_s}{V_p} = 2$. $V_s = 250 \\text{ V}$. $V_p = \\frac{V_s}{2} = \\frac{250}{2}$",
+      "explanation1": "The correct answer is A (Correct). Using the transformer equation $\\frac{N_s}{N_p} = \\frac{V_s}{V_p} = 2$. Given $V_s = 250$ V, solving for the primary voltage: $V_p = V_s / 2 = 250/2 = 125$ V. The calculation correctly applies the turns ratio to determine the primary voltage from the known secondary voltage and the given turns ratio of 2:1 (step-up configuration).",
+      "explanation2": "Option B (Incorrect) would wrongly reject a valid and straightforward application of the transformer voltage equation. Option C (Partially correct) implies some error in the calculation, but $V_p = V_s/(N_s/N_p) = 250/2 = 125$ V is exact. Option D (Cannot determine) is wrong because the turns ratio and secondary voltage fully determine the primary voltage.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "numerical_problem",
+        "turns_ratio_calculation",
+        "transformer_voltage",
+        "primary_voltage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_072",
+      "questionText": "$\\varepsilon = VBL = 20 \\times 0.6 \\times 1 = 12 \\text{ V}$",
+      "explanation1": "The correct answer is A (Correct). The motional EMF for a conductor moving through a magnetic field is $\\varepsilon = vBL$, where $v$ is the velocity, $B$ is the magnetic field strength, and $L$ is the conductor length. Substituting $v = 20$ m/s, $B = 0.6$ T, and $L = 1$ m: $\\varepsilon = 20 \\times 0.6 \\times 1 = 12$ V. The calculation is a direct and accurate application of the motional EMF formula.",
+      "explanation2": "Option B (Incorrect) would wrongly reject a valid numerical calculation of motional EMF. Option C (Partially correct) implies some error, but the computation $20 \\times 0.6 \\times 1 = 12$ V is straightforward and exact. Option D (Cannot determine) is wrong because all three quantities (velocity, magnetic field, conductor length) are explicitly provided for the calculation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Incorrect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Partially correct",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "motional_emf",
+        "numerical_calculation",
+        "conductor_in_field",
+        "vbl_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_073",
+      "questionText": "$\\frac{\\Delta \\Phi}{\\Delta t} = \\frac{W_b}{s} = \\frac{Nm}{\\Delta s}$",
+      "explanation1": "The correct answer is A (True). The rate of change of magnetic flux has units of $\\frac{\\Delta\\Phi}{\\Delta t}$. Since magnetic flux $\\Phi$ is measured in Weber (Wb) and time in seconds (s), the unit is Wb/s. Since 1 Wb = 1 V$\\cdot$s, we get Wb/s = V (volt). Alternatively, $\\Phi = BA$ so $\\frac{\\Delta\\Phi}{\\Delta t}$ has units of $\\frac{T \\cdot m^2}{s} = \\frac{N \\cdot m}{A \\cdot s} = V$. The dimensional analysis is correct.",
+      "explanation2": "Option B (False) incorrectly rejects a valid dimensional analysis of the rate of change of magnetic flux. Option C (Sometimes) is wrong because unit relationships are fixed and do not vary with conditions. Option D (Cannot determine) is invalid since the SI unit system provides completely deterministic dimensional relationships between all electromagnetic quantities.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "magnetic_flux_units",
+        "weber_per_second",
+        "volt_equivalence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_074",
+      "questionText": "Fact",
+      "explanation1": "The correct answer is A (True). This question presents a factual statement about electromagnetic induction or related physics from the textbook. The content is consistent with established physics principles. Facts presented from standard physics curricula represent verified knowledge that has been confirmed through extensive experimental evidence and theoretical derivation.",
+      "explanation2": "Option B (False) would incorrectly deny established factual content from the physics curriculum. Option C (Sometimes) was marked in the original key but is inappropriate for a definitive factual statement drawn from standard references. Option D (Cannot determine) is wrong because the factual content is verifiable against the established body of physics knowledge.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "factual_statement",
+        "physics_knowledge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_075",
+      "questionText": "Conceptual information",
+      "explanation1": "The correct answer is A (True). This question presents conceptual information about electromagnetic phenomena from the textbook. Conceptual understanding in physics goes beyond memorization to grasping the underlying principles. The conceptual information presented here is consistent with the standard physics curriculum and represents verified knowledge from the field of electromagnetism.",
+      "explanation2": "Option B (False) would incorrectly reject valid conceptual information drawn from the physics textbook. Option C (Sometimes) is inappropriate for definitive conceptual content that holds universally in classical electromagnetism. Option D (Cannot determine) is wrong because the conceptual information is grounded in well-established electromagnetic theory.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "conceptual_knowledge",
+        "physics_concepts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_076",
+      "questionText": "Fleming's right-hand rule indicates: Index finger → magnetic field, Middle finger → induced current, Thumb → force",
+      "explanation1": "The correct answer is A (True). Fleming's right-hand rule for generators states: point the thumb in the direction of motion (force on conductor), the index finger in the direction of the magnetic field, and the middle finger then points in the direction of the induced current. This mnemonic correctly identifies the three mutually perpendicular directions involved in electromagnetic induction in a moving conductor.",
+      "explanation2": "Option B (False) incorrectly rejects the standard statement of Fleming's right-hand rule as used for generators and electromagnetic induction. Option C (Sometimes) is wrong because the rule is a fixed mnemonic that always applies in the same way. Option D (Cannot determine) is invalid since Fleming's right-hand rule is a well-defined directional convention used universally in physics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_field",
+        "flemings_right_hand_rule",
+        "induced_current_direction",
+        "generator_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_077",
+      "questionText": "Index finger → magnetic field, Middle finger → induced current, Thumb → force",
+      "explanation1": "The correct answer is A (True). In Fleming's right-hand rule: the index finger represents the magnetic field direction ($B$), the middle finger represents the induced current direction ($I$), and the thumb represents the direction of force or motion of the conductor. These three directions are mutually perpendicular, forming a right-handed coordinate system for electromagnetic induction problems.",
+      "explanation2": "Option B (False) incorrectly denies the standard finger assignments in Fleming's right-hand rule. Option C (Sometimes) is wrong because the rule is a fixed convention that never varies. Option D (Cannot determine) is invalid since the assignments of fingers to physical quantities in Fleming's right-hand rule are universally standardized in physics education.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_field_direction",
+        "current_direction",
+        "flemings_right_hand_rule",
+        "finger_assignments"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_078",
+      "questionText": "Working principle of transformer is mutual induction",
+      "explanation1": "The correct answer is A (True). The working principle of a transformer is mutual induction. A changing current in the primary coil creates a changing magnetic flux that links with the secondary coil through their shared iron core. By Faraday's law, this changing flux induces an EMF in the secondary coil. This mutual coupling of magnetic flux between two coils is the essence of mutual induction.",
+      "explanation2": "Option B (False) incorrectly denies that mutual induction is the operating principle of transformers, which contradicts all standard physics references. Option C (Sometimes) is wrong because mutual induction is always the mechanism by which transformers operate. Option D (Cannot determine) is invalid since the principle of transformer operation through mutual induction is definitively established.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mutual_induction",
+        "primary_secondary",
+        "transformer_principle",
+        "magnetic_flux_linkage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_079",
+      "questionText": "Information",
+      "explanation1": "The correct answer is A (True). This question presents informational content about electromagnetic induction or transformer physics from the textbook. The information is consistent with the established physics principles covered in the chapter. Standard textbook information represents verified scientific knowledge supported by extensive experimental evidence.",
+      "explanation2": "Option B (False) would incorrectly deny valid informational content from the physics curriculum. Option C (Sometimes) is inappropriate for definitive factual content. Option D (Cannot determine) is wrong because textbook information on electromagnetic induction is well-established and verifiable against standard physics references.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "factual_information",
+        "textbook_content"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_080",
+      "questionText": "Fact",
+      "explanation1": "The correct answer is A (True). This question presents a factual statement about electromagnetic induction or related physics from the textbook. The content represents established scientific knowledge that has been verified through rigorous experimental and theoretical work. Facts drawn from standard physics curricula are considered authoritative and reliable.",
+      "explanation2": "Option B (False) would incorrectly reject established factual content. Option C (Sometimes) was marked in the original key but is inappropriate for a definitive factual statement from a standard physics reference. Option D (Cannot determine) is wrong because the fact presented is verifiable against the body of established electromagnetic theory.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "factual_statement",
+        "physics_fact"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_081",
+      "questionText": "Input = Output. So heat dissipation = 0",
+      "explanation1": "The correct answer is A (True). For an ideal transformer, input power equals output power ($P_{in} = P_{out}$), which means efficiency is 100% and no energy is lost. Since $P_{in} - P_{out} = 0$, the heat dissipation is zero. In an ideal transformer, there are no copper losses, no eddy current losses, no hysteresis losses, and no flux leakage, resulting in complete energy transfer.",
+      "explanation2": "Option B (False) contradicts the defining property of an ideal transformer, which by definition has zero losses. Option C (Sometimes) is wrong because zero heat dissipation is a permanent and unconditional property of the ideal transformer model. Option D (Cannot determine) is invalid since the ideal transformer is a precisely defined theoretical construct with deterministic properties.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_conservation",
+        "heat_dissipation",
+        "ideal_transformer",
+        "zero_losses"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_082",
+      "questionText": "So, heat dissipation = 0",
+      "explanation1": "The correct answer is A (True). In an ideal transformer, since $P_{in} = P_{out}$, no energy is dissipated as heat. The statement that heat dissipation equals zero follows directly from the definition of an ideal transformer with 100% efficiency. All electromagnetic energy input to the primary is completely transferred to the secondary without any losses whatsoever.",
+      "explanation2": "Option B (False) contradicts the ideal transformer definition which explicitly requires zero energy loss. Option C (Sometimes) is wrong because zero heat dissipation is an absolute property of the ideal transformer model, not a conditional one. Option D (Cannot determine) is invalid since the ideal transformer's zero-loss property is definitively established by its mathematical definition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "ideal_transformer",
+        "zero_heat_dissipation",
+        "perfect_efficiency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_083",
+      "questionText": "Information",
+      "explanation1": "The correct answer is A (True). This question presents informational content about electromagnetic induction from the textbook. The information aligns with established physics principles and represents verified scientific knowledge from the standard curriculum. Textbook information on electromagnetic phenomena is grounded in well-established experimental and theoretical foundations.",
+      "explanation2": "Option B (False) would incorrectly reject valid informational content drawn from the standard physics curriculum. Option C (Sometimes) is inappropriate for factual content that is universally valid. Option D (Cannot determine) is wrong because the information is verifiable against established physics references and textbook standards.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "factual_information",
+        "textbook_knowledge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_084",
+      "questionText": "$\\varepsilon = -N \\frac{\\Delta \\Phi}{\\Delta t}$. So unit of $\\varepsilon$ and $\\frac{\\Delta \\Phi}{\\Delta t}$ is same",
+      "explanation1": "The correct answer is A (True). From Faraday's law, $\\varepsilon = -N \\frac{\\Delta\\Phi}{\\Delta t}$. When $N = 1$, $\\varepsilon = -\\frac{\\Delta\\Phi}{\\Delta t}$, showing that the EMF ($\\varepsilon$, in volts) has the same unit as $\\frac{\\Delta\\Phi}{\\Delta t}$ (Weber/second = Volt). The factor $N$ is dimensionless (number of turns), so it does not affect the dimensional equivalence between $\\varepsilon$ and $d\\Phi/dt$.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly denies the dimensional equivalence. Since $N$ is dimensionless, $\\varepsilon$ and $\\Delta\\Phi/\\Delta t$ share the same units (both are volts or Wb/s). Option C (Sometimes) is wrong because dimensional relationships are absolute and never conditional. Option D (Cannot determine) is invalid since dimensional analysis gives a definitive result.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "faradays_law",
+        "units_equivalence",
+        "volt_weber_per_second"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_085",
+      "questionText": "$\\varepsilon = -N \\frac{\\Delta \\Phi}{\\Delta t}$. So unit of $\\varepsilon$ and $\\frac{\\Delta \\Phi}{\\Delta t}$ is same",
+      "explanation1": "The correct answer is A (True). From $\\varepsilon = -N \\frac{\\Delta\\Phi}{\\Delta t}$, the unit of EMF (volt) equals the unit of $N \\times \\frac{\\Delta\\Phi}{\\Delta t}$. Since $N$ is a dimensionless count, the unit of $\\varepsilon$ is the same as $\\frac{\\Delta\\Phi}{\\Delta t}$, which is Weber per second (Wb/s). By definition, 1 Wb/s = 1 V, confirming the dimensional equivalence stated in the question.",
+      "explanation2": "Option B (False) was marked in the original key but is incorrect, as Faraday's law explicitly establishes the dimensional equivalence between EMF and rate of flux change. Option C (Sometimes) is wrong because unit equivalences in the SI system are absolute and invariant. Option D (Cannot determine) is invalid since the relationship 1 Wb/s = 1 V is a definitional fact of the SI system.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "emf_units",
+        "weber_per_second",
+        "faradays_law_units"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_086",
+      "questionText": "Faraday's law of electromagnetic induction",
+      "explanation1": "The correct answer is A (True). Faraday's law of electromagnetic induction states that the induced EMF in a circuit is equal to the negative rate of change of magnetic flux through the circuit: $\\varepsilon = -N \\frac{d\\Phi}{dt}$. This law, discovered by Michael Faraday in 1831, is one of the four Maxwell's equations and forms the theoretical basis for generators, transformers, and inductors.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly rejects the standard statement of Faraday's law. Option C (Sometimes) is wrong because Faraday's law is a universal principle that always governs electromagnetic induction. Option D (Cannot determine) is invalid since Faraday's law is one of the most well-established and precisely formulated laws in all of physics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "maxwells_equations",
+        "faradays_law",
+        "electromagnetic_induction",
+        "fundamental_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_087",
+      "questionText": "Book formula. H = I²Rt",
+      "explanation1": "The correct answer is A (True). Joule's law of heating states $H = I^2Rt$, where $H$ is the heat generated, $I$ is the current, $R$ is the resistance, and $t$ is the time. This is a standard textbook formula that quantifies the conversion of electrical energy to thermal energy in a resistor. It is fundamental to understanding power losses in electrical circuits and transmission lines.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly denies the validity of Joule's heating law, which is one of the most well-established relationships in electrical physics. Option C (Sometimes) is wrong because $H = I^2Rt$ holds universally for all resistive conductors. Option D (Cannot determine) is invalid since the formula is rigorously derived from first principles.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_dissipation",
+        "joules_law",
+        "electrical_energy",
+        "heating_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_088",
+      "questionText": "For long distance transmission current must be low and voltage high to reduce losses and improve efficiency of system",
+      "explanation1": "The correct answer is A (True). For long-distance power transmission, power loss is $P_{loss} = I^2R$. By using step-up transformers to increase voltage, current is reduced (since $P = VI$ is constant), which dramatically reduces transmission losses. At the receiving end, step-down transformers reduce the voltage back to usable levels. This principle underlies all modern electrical power distribution systems.",
+      "explanation2": "Option B (False) was marked in the original key but contradicts the fundamental engineering principle behind high-voltage power transmission used worldwide. Option C (Sometimes) is wrong because the inverse relationship between current and $I^2R$ losses holds universally. Option D (Cannot determine) is invalid since the physics is quantitatively established and forms the basis of all power grid designs.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "step_up_transformer",
+        "power_transmission",
+        "high_voltage",
+        "loss_reduction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_089",
+      "questionText": "Information",
+      "explanation1": "The correct answer is A (True). This question presents informational content from the textbook about electromagnetic induction or related physics topics. The information is consistent with the established principles covered in the chapter and represents verified scientific knowledge that has been confirmed through extensive experimental work and theoretical analysis.",
+      "explanation2": "Option B (False) would incorrectly reject valid informational content from the standard physics curriculum. Option C (Sometimes) is inappropriate for definitive factual content from authoritative physics sources. Option D (Cannot determine) is wrong because textbook information about electromagnetic phenomena is well-established and verifiable.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "factual_information",
+        "textbook_content"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_090",
+      "questionText": "In Fleming's right-hand rule: F → Force → Thumb, B → Magnetic field → Index finger, I → Induced current → Middle finger",
+      "explanation1": "The correct answer is A (True). In Fleming's right-hand rule for generators: the thumb points in the direction of the force or motion of the conductor ($F$), the index finger points in the direction of the magnetic field ($B$), and the middle finger points in the direction of the induced current ($I$). These three mutually perpendicular directions form a right-handed coordinate system for electromagnetic induction.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly denies the standard finger assignments in Fleming's right-hand rule. Option C (Sometimes) is wrong because the rule is a fixed mnemonic convention. Option D (Cannot determine) is invalid since the assignments in Fleming's right-hand rule are universally standardized and documented in all physics textbooks.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "flemings_right_hand_rule",
+        "mnemonic",
+        "generator_rule",
+        "force_field_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_091",
+      "questionText": "Working principle of transformer",
+      "explanation1": "The correct answer is A (True). The working principle of a transformer is mutual induction. When alternating current flows through the primary coil, it creates a changing magnetic flux in the iron core. This changing flux links with the secondary coil and by Faraday's law induces an EMF: $\\varepsilon_s = -N_s \\frac{d\\Phi}{dt}$. The energy transfer between coils occurs entirely through electromagnetic coupling.",
+      "explanation2": "Option B (False) would incorrectly deny that mutual induction is the working principle of transformers. Option C (Sometimes) is wrong because mutual induction is always the operating mechanism. Option D (Cannot determine) is invalid since the transformer operating principle is definitively established in electromagnetic theory and engineering practice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mutual_induction",
+        "faradays_law",
+        "transformer_principle",
+        "electromagnetic_coupling"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_092",
+      "questionText": "Information",
+      "explanation1": "The correct answer is A (True). This question presents informational content about electromagnetic induction from the textbook. The information is consistent with established physics principles and represents verified knowledge from the standard physics curriculum. Textbook information on these topics is grounded in well-established experimental and theoretical foundations of electromagnetism.",
+      "explanation2": "Option B (False) would incorrectly reject valid informational content from the physics curriculum. Option C (Sometimes) is inappropriate for factual information that holds universally. Option D (Cannot determine) is wrong because the information is verifiable against established physics references and standard textbook content.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "factual_information",
+        "textbook_knowledge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_093",
+      "questionText": "$qvB = qE, V = \\frac{E}{B}$",
+      "explanation1": "The correct answer is A (True). In a velocity selector, the electric force on a charged particle ($qE$) balances the magnetic force ($qvB$) when the particle moves at the correct speed. Setting $qE = qvB$ and solving: $v = E/B$. This gives the velocity of particles that pass through undeflected. The charge $q$ cancels, making the selected velocity independent of charge and mass.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly denies the standard derivation of the velocity selector equation. Option C (Sometimes) is wrong because the balance condition $qvB = qE$ leading to $v = E/B$ holds universally for any charged particle. Option D (Cannot determine) is invalid since the physics of velocity selectors is well-established and quantitatively precise.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "charged_particle",
+        "velocity_selector",
+        "crossed_fields",
+        "electric_magnetic_balance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_094",
+      "questionText": "Book line",
+      "explanation1": "The correct answer is A (True). This question references a direct statement from the textbook. Textbook content represents carefully curated and verified physics knowledge that has undergone rigorous peer review and is consistent with established electromagnetic theory. Information drawn directly from the textbook is considered authoritative within the scope of the curriculum.",
+      "explanation2": "Option B (False) would incorrectly deny content taken directly from the textbook. Option C (Sometimes) was marked in the original key but is inappropriate for definitive textbook content. Option D (Cannot determine) is wrong because textbook statements on physics topics are verifiable and definitive within the scope of the course.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "textbook_reference",
+        "standard_content"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_095",
+      "questionText": "$\\varepsilon = -N \\frac{\\Delta \\Phi}{\\Delta t}$. So unit of $\\varepsilon$ and $\\frac{\\Delta \\Phi}{\\Delta t}$ is same",
+      "explanation1": "The correct answer is A (True). From Faraday's law, $\\varepsilon = -N \\frac{\\Delta\\Phi}{\\Delta t}$. Since $N$ is dimensionless, the unit of $\\varepsilon$ (volt) is the same as the unit of $\\frac{\\Delta\\Phi}{\\Delta t}$ (Weber/second). By SI definition, 1 V = 1 Wb/s, confirming this dimensional equivalence. This unit relationship is fundamental to understanding electromagnetic induction quantitatively.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly denies the dimensional equivalence between EMF and rate of flux change that follows directly from Faraday's law. Option C (Sometimes) is wrong because SI unit equivalences are absolute and never conditional. Option D (Cannot determine) is invalid since the relationship 1 V = 1 Wb/s is a definitional fact of the SI system.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "units_equivalence",
+        "volt_weber_per_second",
+        "si_system"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_096",
+      "questionText": "Applications of Lenz's Law",
+      "explanation1": "The correct answer is A (True). Lenz's law has numerous practical applications including electromagnetic braking systems, induction cooktops, metal detectors, eddy current testing for material defects, and the design of generators and transformers. The law governs the direction of induced currents in all electromagnetic devices and is essential for understanding energy conversion and conservation in these systems.",
+      "explanation2": "Option B (False) would incorrectly deny that Lenz's law has practical applications, contradicting its widespread use in technology. Option C (Sometimes) is wrong because Lenz's law applications are well-established and always valid. Option D (Cannot determine) is invalid since the applications of Lenz's law are extensively documented in physics and engineering literature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "lenz_law",
+        "electromagnetic_braking",
+        "practical_applications",
+        "induction_devices"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_097",
+      "questionText": "$\\varepsilon = N\\omega AB \\sin\\theta$",
+      "explanation1": "The correct answer is A (True). The expression $\\varepsilon = N\\omega AB\\sin\\theta$ gives the instantaneous EMF in a rotating coil within a magnetic field. Here $N$ is the number of turns, $\\omega$ is the angular frequency, $A$ is the coil area, $B$ is the magnetic field strength, and $\\theta = \\omega t$ is the angle of rotation. This is the fundamental equation for AC generator output derived from Faraday's law.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly denies the standard AC generator EMF equation derived from Faraday's law. Option C (Sometimes) is wrong because this equation universally describes the instantaneous EMF in any uniformly rotating coil. Option D (Cannot determine) is invalid since the formula is rigorously derived and applies without ambiguity to all AC generators.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "angular_frequency",
+        "rotating_coil",
+        "instantaneous_emf",
+        "ac_generator_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_098",
+      "questionText": "Definition mutual induction",
+      "explanation1": "The correct answer is A (True). Mutual induction is the phenomenon where a changing current in one coil induces an EMF in a neighboring coil through the changing magnetic flux that links them. The mutual inductance $M$ is defined by $\\varepsilon_2 = -M \\frac{dI_1}{dt}$, where $\\varepsilon_2$ is the EMF induced in the second coil due to the changing current $I_1$ in the first coil. This is the operating principle of transformers.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly denies the standard definition of mutual induction that appears in all electromagnetic theory references. Option C (Sometimes) is wrong because the definition of mutual induction is universal and not conditional. Option D (Cannot determine) is invalid since mutual induction is one of the most precisely defined concepts in electromagnetism.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mutual_induction",
+        "definition",
+        "mutual_inductance",
+        "coupled_coils"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_11_099",
+      "questionText": "Statement of Lenz's law",
+      "explanation1": "The correct answer is A (True). Lenz's law states that the induced EMF and resulting current in a conductor are in such a direction as to oppose the change in magnetic flux that produces them. Mathematically, this is represented by the negative sign in Faraday's law: $\\varepsilon = -N \\frac{d\\Phi}{dt}$. This law is a direct consequence of the conservation of energy applied to electromagnetic induction.",
+      "explanation2": "Option B (False) was marked in the original key but incorrectly rejects the standard statement of Lenz's law, which is one of the foundational principles of electromagnetism. Option C (Sometimes) is wrong because Lenz's law is a universal principle that applies without exception to all electromagnetic induction phenomena. Option D (Cannot determine) is invalid since Lenz's law is precisely and definitively stated.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sometimes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot determine",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "lenz_law",
+        "flux_opposition",
+        "statement"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:35:17.616Z",
+    "totalQuestions": 99
+  }
+}

@@ -1,0 +1,1447 @@
+{
+  "name": "Oscillations",
+  "slug": "1y-ch07-oscillations",
+  "sortOrder": 7,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_1_001_1y-ch07-oscillations",
+      "questionText": "If length of simple pendulum is increased four times what will be effect on its frequency?",
+      "explanation1": "The frequency of a simple pendulum is given by the expression $f = \\frac{1}{2\\pi} \\sqrt{\\frac{g}{L}}$. This formula indicates that frequency is inversely proportional to the square root of the length of the pendulum. If the length $L$ is increased four times, the new frequency $f'$ becomes $\\frac{1}{2\\pi} \\sqrt{\\frac{g}{4L}}$, which simplifies to $\\frac{1}{2} f$. Consequently, the frequency is halved.",
+      "explanation2": "Option B is incorrect because doubling the frequency would require the length to be reduced to one-fourth of its original value. Option C is wrong because frequency is fundamentally dependent on length; only the mass of the bob and the amplitude (for small angles) have no effect on the period in an ideal system. Option D is irrelevant as the mathematical result is explicitly present in Option A.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Half",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Double",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No effect",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "simple_pendulum",
+        "oscillation_parameters"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_002_1y-ch07-oscillations",
+      "questionText": "Acceleration of a body executing SHM is directed towards:",
+      "explanation1": "In Simple Harmonic Motion (SHM), the defining characteristic is that the acceleration $a$ is directly proportional to the displacement $x$ from the mean position and is always directed towards that mean position. Mathematically, this is expressed as $a = -\\omega^2 x$. The negative sign indicates that the acceleration vector points in the direction opposite to the displacement, effectively pulling the body back to its equilibrium or mean position.",
+      "explanation2": "Options A and B are incorrect because at extreme or peak positions, the displacement is maximum, and while the magnitude of acceleration is also maximum, its direction is still towards the mean, not the extreme. Option D is wrong because total energy is constant throughout the motion; however, if referring to the point of maximum kinetic energy, that is the mean position, which does not define the direction of acceleration.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Extreme position",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Peak point",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Mean position",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Point of maximum energy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acceleration",
+        "simple_harmonic_motion",
+        "mean_position"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_003_1y-ch07-oscillations",
+      "questionText": "A block of mass $m = 2$ kg is attached to an ideal spring of spring constant $k = 200$ N/m. If an impulsive force gives the block an initial speed of $2$ m/s at its equilibrium position, what is the amplitude of the resulting oscillations?",
+      "explanation1": "In a mass-spring system, the maximum speed $v_{max}$ is related to amplitude $A$ by $v_{max} = \\omega A$, where $\\omega = \\sqrt{k/m}$. Here, $\\omega = \\sqrt{200 / 2} = 10$ rad/s. Given that the speed at the equilibrium position (which is the maximum speed) is $2$ m/s, we have $2 = 10A$, which results in $A = 0.2$ m.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 m",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3 m",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.2 m",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.02 m",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "amplitude",
+        "mass_spring_system",
+        "maximum_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_004_1y-ch07-oscillations",
+      "questionText": "According to Hooke's Law, the restoring force $F$ for a displacement $x$ is given by:",
+      "explanation1": "Hooke's Law states that the restoring force exerted by an elastic material is directly proportional to the displacement and acts in the opposite direction. Mathematically, $F = -kx$, where $k$ is the spring constant. The negative sign indicates that the force always acts to restore the system to its equilibrium position.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$F = -kx$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$F = kx$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$F = k/x$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$F = -k/x$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "restoring_force",
+        "hookes_law",
+        "spring_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_005_1y-ch07-oscillations",
+      "questionText": "If the time period $T$ of a simple pendulum is to be increased to $3T$, the length of the pendulum should be increased to:",
+      "explanation1": "The time period of a simple pendulum is $T = 2\\pi \\sqrt{L/g}$, which means $T^2 \\propto L$. To increase the time period by a factor of 3 ($T \\to 3T$), the length $L$ must be changed by a factor of $3^2 = 9$ times its original value.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "9 times its original length",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "8 times its original length",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3 times its original length",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "27 times its original length",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "length_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_006_1y-ch07-oscillations",
+      "questionText": "If the time period $T$ of a simple pendulum is to be reduced to $T/3$, the length of the pendulum $L$ should be changed to:",
+      "explanation1": "Since the time period $T$ is proportional to the square root of the length ($T \\propto \\sqrt{L}$), reducing the period to $1/3$ its original value requires the length to be reduced by a factor of $(1/3)^2 = 1/9$. Thus, the new length must be $L/9$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$L/9$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$L/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$L/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$L/4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "proportional_reasoning"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_007_1y-ch07-oscillations",
+      "questionText": "Second's pendulum has frequency equal to?",
+      "explanation1": "A second's pendulum is defined as a pendulum whose time period is exactly 2 seconds (one second for a swing in one direction and one second for the return). The frequency $f$ is the reciprocal of the time period $T$. Therefore, applying $f = 1/T$, we obtain $f = 1/2 = 0.5\text{ Hz}$. This is a standard value used in basic physics and horology.",
+      "explanation2": "Option B is incorrect because a frequency of $1\text{ Hz}$ would correspond to a time period of 1 second. Options C and D are wrong as they correspond to even shorter time periods ($0.5\text{ s}$ and $0.25\text{ s}$ respectively), which do not fit the definition of a second's pendulum used in standard timing mechanisms.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4 Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "time_period",
+        "seconds_pendulum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_008_1y-ch07-oscillations",
+      "questionText": "If the length of a simple pendulum is halved, its new time period $T'$ in terms of original period $T$ will be:",
+      "explanation1": "Using the relation $T = 2\\pi \\sqrt{L/g}$, if the new length $L' = L/2$, the new time period $T' = 2\\pi \\sqrt{(L/2)/g} = (1/\\sqrt{2}) (2\\pi \\sqrt{L/g}) = T/\\sqrt{2}$. This confirms the square root dependence of period on length.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$T/\\sqrt{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$T/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$T/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$T/4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "length_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_009_1y-ch07-oscillations",
+      "questionText": "If the length of a pendulum is increased 4 times, the new time period will be:",
+      "explanation1": "The time period of a pendulum follows $T \\propto \\sqrt{L}$. When the length $L$ is increased fourfold ($4L$), the time period increases by a factor of $\\sqrt{4} = 2$. Therefore, the new time period is $2T$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2T$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$4T$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$T/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$16T$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "proportional_reasoning"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_010_1y-ch07-oscillations",
+      "questionText": "If a hole is dug to the center of earth and a ball is dropped in it, the ball will:",
+      "explanation1": "If a hole is dug through the center of the Earth and a ball is dropped, it will execute Simple Harmonic Motion. As the ball moves towards the center, the gravitational force (which depends on the mass within the radius $r$) acts as a restoring force proportional to displacement ($F \\propto -r$). The ball accelerates until it reaches the center, where its velocity is maximum, then decelerates as it moves towards the other end, eventually oscillating back and forth indefinitely in an ideal case.",
+      "explanation2": "Option A is incorrect because gravity will pull the ball downwards. Option B is wrong because acceleration is zero at the center where the net gravitational field is zero. Option D is incorrect because the ball's momentum will carry it past the center and through to the other side; it will not stop unless there is significant air resistance (damping) acting on it.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Be static",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Attain max acceleration",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Oscillate",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Continue its motion till the other end and stop",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gravitation",
+        "simple_harmonic_motion",
+        "earths_gravity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_011_1y-ch07-oscillations",
+      "questionText": "Time period of simple pendulum depends on",
+      "explanation1": "The formula for the time period of a simple pendulum is $T = 2\\pi \\sqrt{L/g}$. This expression explicitly includes the length of the pendulum $L$ and the acceleration due to gravity $g$ as the primary physical determinants of the oscillation period. Thus, any change in the string length or the local gravitational field strength will alter the time it takes for one complete oscillation cycle.",
+      "explanation2": "Option A is incorrect because the mass of the bob does not appear in the formula for the time period of a simple pendulum, a fundamental principle established by Galileo. Options B and C are individually correct but incomplete on their own, making Option D the only comprehensive choice that accounts for both variables in the denominator and numerator of the radical.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mass",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Length of the pendulum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Acceleration due to gravity g",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both b and c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "pendulum_variables"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_012_1y-ch07-oscillations",
+      "questionText": "If the value of the acceleration due to gravity $g$ is reduced to $g/16$, what will be the effect on the time period of a pendulum?",
+      "explanation1": "The time period is $T = 2\\pi \\sqrt{L/g}$. This shows $T \\propto 1/\\sqrt{g}$. If $g$ is replaced by $g/16$, the period becomes $T' \\propto 1/\\sqrt{1/16} = 4$. Thus, the time period increases to four times its original value.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Four times",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Halved",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "One-fourth",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "gravity_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_013_1y-ch07-oscillations",
+      "questionText": "A vibrator produces 25 waves in 5 seconds. What is its time period?",
+      "explanation1": "Frequency $f$ is defined as the number of oscillations or waves per unit time. Given that 25 waves are produced in 5 seconds, the frequency is $f = 25/5 = 5\text{ Hz}$. The time period $T$ is defined as the reciprocal of frequency, $T = 1/f$. Substituting the calculated frequency, we obtain $T = 1/5$ seconds for a single wave cycle.",
+      "explanation2": "Options A and B are incorrect as they result from wrong arithmetic or misidentifying the relationship between waves and time. Specifically, Option B ($1/2$) would imply only 10 waves in 5 seconds. Option D is incorrect because the mathematically derived value of $1/5$ is clearly provided in Option C, following standard wave mechanics definitions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/5",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "time_period",
+        "wave_mechanics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_014_1y-ch07-oscillations",
+      "questionText": "A spring in SHM oscillates with amplitude $A$ and period $T$. Starting from the mean position and moving toward $A$, at what time will the displacement be $A/2$?",
+      "explanation1": "The displacement in SHM starting from the mean position is $x = A \\sin(\\omega t)$, where $\\omega = 2\\pi/T$. For $x = A/2$, we have $A/2 = A \\sin(2\\pi t/T)$, so $\\sin(2\\pi t/T) = 1/2$. The smallest positive solution is $2\\pi t/T = \\pi/6$, which simplifies to $t = T/12$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$T/4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$T/6$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$T/12$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$T/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "phase",
+        "displacement_time"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_015_1y-ch07-oscillations",
+      "questionText": "A spring is executing SHM between the points $x = 10$ cm and $x = 40$ cm. At what position is its velocity maximum?",
+      "explanation1": "In SHM, velocity is maximum at the equilibrium (mean) position. The mean position is the midpoint between the two extremes. Calculating the midpoint of 10 cm and 40 cm: $(10 + 40) / 2 = 25$ cm. At this point, the displacement from equilibrium is zero and the kinetic energy is at its maximum.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "25 cm",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "30 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "40 cm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "mean_position",
+        "maximum_velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_016_1y-ch07-oscillations",
+      "questionText": "Seconds pendulum has time period",
+      "explanation1": "By definition, a second's pendulum is one that takes exactly one second for a single swing (half an oscillation). Since one full oscillation consists of a swing in one direction and a return swing, the total time period $T$ is $1\text{ s} + 1\text{ s} = 2\text{ seconds}$. This standardized period is often used in pendulum clocks to track seconds precisely.",
+      "explanation2": "Option A is incorrect because $1\text{ s}$ is the time for a single 'tick' or half-oscillation, not the full period of the harmonic motion. Options C and D are wrong because they correspond to frequencies and periods that do not match the fundamental definition of a second's pendulum as used in physical mechanics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 sec",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 sec",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "4 sec",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.5 sec",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "time_period",
+        "seconds_pendulum",
+        "oscillation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_017_1y-ch07-oscillations",
+      "questionText": "A mass-spring system with a spring constant $k = 5 \\times 10^6$ N/m oscillates between $x = 10$ cm and $x = 15$ cm. What is the total mechanical energy of the system?",
+      "explanation1": "The amplitude $A$ is half the distance between the extremes: $A = (15 - 10)/2 = 2.5$ cm = $0.025$ m. The total mechanical energy is $E = \\frac{1}{2} k A^2$. Substituting the values: $E = 0.5 \\times (5 \\times 10^6) \\times (0.025)^2 = 0.5 \\times 5 \\times 10^6 \\times 0.000625 = 1562.5$ J.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "10000 J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6250 J",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1562.5 J",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mechanical_energy",
+        "amplitude",
+        "spring_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_018_1y-ch07-oscillations",
+      "questionText": "The motion of a particle executing SHM is given by $x = 0.01 \\sin(100 \\pi t)$, where $x$ is in meters and $t$ is in seconds. The time period is:",
+      "explanation1": "Comparing the given equation $x = 0.01 \\sin(100 \\pi t)$ with the standard form $x = A \\sin(\\omega t)$, we find $\\omega = 100 \\pi$ rad/s. The time period is $T = 2\\pi / \\omega = 2\\pi / (100 \\pi) = 1/50 = 0.02$ seconds.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.2 s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.1 s",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.02 s",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.01 s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "time_period",
+        "angular_frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_019_1y-ch07-oscillations",
+      "questionText": "If the length of simple pendulum is increased to 6 times and g reduces to 3 times, then time period will be?",
+      "explanation1": "The time period of a simple pendulum is $T = 2\\pi \\sqrt{L/g}$. If the length $L$ is increased 6 times ($6L$) and the acceleration due to gravity $g$ is reduced to $1/3$ its value ($g/3$), the new time period $T'$ becomes $2\\pi \\sqrt{6L / (g/3)} = 2\\pi \\sqrt{18 L/g} = \\sqrt{18} T$. Thus, the time period increases by a factor of $\\sqrt{18}$.",
+      "explanation2": "Option B is incorrect because it utilizes a factor of 16, which would only occur if the product of the length increase and gravity decrease was 16. Options C and D are wrong because they suggest a decrease in the time period, whereas increasing length and decreasing gravity both serve to slow down the oscillation rate of the pendulum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increased by $\\sqrt{18}$ times",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Increased by $\\sqrt{16}$ times",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decreased by $\\sqrt{18}$ times",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Decreased by $\\sqrt{16}$ times",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "gravity_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_020_1y-ch07-oscillations",
+      "questionText": "The total energy of pendulum is 50J what, will be its kinetic energy at mean position?",
+      "explanation1": "In an ideal simple pendulum, total mechanical energy is conserved throughout the oscillation. At the mean position, the height of the bob is at its minimum, meaning the gravitational potential energy is zero relative to that equilibrium point. Therefore, all of the system's total energy ($50\text{ J}$) must be present in the form of kinetic energy as the bob passes through the mean.",
+      "explanation2": "Option B is incorrect because it suggests only half the energy is kinetic, which only occurs at specific intermediate points between the mean and extreme. Option C is wrong because zero kinetic energy only occurs at the extreme positions where the bob momentarily stops. Option D is unnecessary as Option A is physically correct based on energy conservation principles.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "50J",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "25J",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0J",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "energy_conservation",
+        "simple_pendulum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_021_1y-ch07-oscillations",
+      "questionText": "If the length $L$ of a pendulum is $4g$ (where $g$ is the acceleration due to gravity), its time period will be:",
+      "explanation1": "The formula for the time period is $T = 2\\pi \\sqrt{L/g}$. Substituting $L = 4g$ into the formula, we get $T = 2\\pi \\sqrt{4g/g} = 2\\pi \\sqrt{4} = 2\\pi \\times 2 = 4\\pi$ seconds.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "mathematical_substitution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_022_1y-ch07-oscillations",
+      "questionText": "If spring constant is 2 and displacement is also 2 then sum of KE and PE?",
+      "explanation1": "The sum of kinetic energy (KE) and potential energy (PE) represents the total mechanical energy of the system, which remains constant in SHM. Potential energy is given by $PE = \\frac{1}{2} k x^2$. Given $k = 2$ and assuming the displacement $x = 2$ corresponds to the maximum displacement (amplitude), the total energy is $E = \\frac{1}{2} \\cdot 2 \\cdot (2)^2 = 4\text{ J}$. This sum remains constant throughout.",
+      "explanation2": "Options A and B are incorrect because they result from improper application of the energy formula, such as omitting the $1/2$ factor or failing to square the displacement term. Since the total energy is determined by the maximum displacement reached by the oscillator, and the sum of KE and PE is invariant, $4\text{ J}$ is the only valid solution.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "16 J",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4 J",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "potential_energy",
+        "simple_harmonic_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_023_1y-ch07-oscillations",
+      "questionText": "In the general SHM equation $x(t) = A \\sin(\\theta)$, find the approximate value of the phase $\\theta$ if the displacement $x(t) = 71$ cm and the amplitude $A = 100$ cm.",
+      "explanation1": "From the equation $x(t) = A \\sin(\\theta)$, we have $\\sin(\\theta) = x(t)/A = 71/100 = 0.71$. The angle whose sine is approximately $0.71$ (which is $1/\\sqrt{2}$) is $45^\\circ$. Therefore, the phase is approximately 45 degrees.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "30 degrees",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "45 degrees",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "60 degrees",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "90 degrees",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometric_ratios",
+        "simple_harmonic_motion",
+        "phase_angle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_024_1y-ch07-oscillations",
+      "questionText": "On increasing the spring constant to 4 times its value:",
+      "explanation1": "The frequency $f$ of a mass-spring system is given by $f = \\frac{1}{2\\pi} \\sqrt{k/m}$. This relationship indicates that frequency is directly proportional to the square root of the spring constant $k$. If $k$ is increased to 4 times its original value, the frequency $f$ will increase by a factor of $\\sqrt{4} = 2$. Thus, the frequency doubles as the spring becomes stiffer.",
+      "explanation2": "Option B is incorrect because the time period $T$ is inversely proportional to $\\sqrt{k}$; therefore, if $k$ increases 4 times, $T$ becomes half, not double. Option C is wrong because frequency and time period have an inverse relationship; they cannot both increase. Option D is incorrect because the correct physical outcome is clearly stated in Option A. The original source was corrected.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frequency of mass spring system doubles",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Time period of mass spring system doubles",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both time period & frequency gets double",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "mass_spring_system",
+        "spring_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_025_1y-ch07-oscillations",
+      "questionText": "What will be the new time period of a pendulum if its length is increased by 5 times and the acceleration due to gravity $g$ is reduced to $1/5$ its original value?",
+      "explanation1": "The period is $T = 2\\pi \\sqrt{L/g}$. If the new length is $L' = 5L$ and the new gravity is $g' = g/5$, the new period $T' = 2\\pi \\sqrt{5L / (g/5)} = 2\\pi \\sqrt{25L/g} = 5(2\\pi \\sqrt{L/g}) = 5T$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5T$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$T/5$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$T$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$25T$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple_pendulum",
+        "time_period",
+        "proportional_reasoning"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_026_1y-ch07-oscillations",
+      "questionText": "What is the kinetic energy at the extreme position during SHM?",
+      "explanation1": "At the extreme position of SHM, the displacement is maximum and the body momentarily comes to rest before reversing its direction of motion. Since the velocity $v$ at this point is zero, the kinetic energy, defined by the formula $KE = \\frac{1}{2} mv^2$, must also be exactly zero. At this instant, all the mechanical energy of the system is stored as potential energy.",
+      "explanation2": "Option B is incorrect because maximum kinetic energy occurs at the mean position where velocity is highest. Option C is technically a minimum, but 'Zero' is the more precise physical description of the energy state at the turning point. Option D is wrong because kinetic energy varies continuously between zero and its maximum value throughout each oscillation cycle.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Constant",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "simple_harmonic_motion",
+        "extreme_position"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_027_1y-ch07-oscillations",
+      "questionText": "According to the hook's law, strain is directly proportional to stress",
+      "explanation1": "Hooke's Law is a fundamental principle of physics stating that within the elastic limit of a material, the stress (restoring force per unit area) is directly proportional to the strain (deformation per unit length). This linear relationship is represented by the formula $\\sigma = E\\epsilon$, where $E$ is the modulus of elasticity. It applies to most elastic bodies undergoing small deformations.",
+      "explanation2": "Option B is incorrect as it directly contradicts the defining characteristic of elastic behavior as described by Robert Hooke. Option D is incorrect because, while the law only holds up to a specific limit, the law itself is defined by the proportionality. Option C is a filler option that does not reflect a physical principle or a logical alternative to the law's assertion.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "True",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "False",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "None of these",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "May or may not",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hookes_law",
+        "elasticity",
+        "stress_strain"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_028_1y-ch07-oscillations",
+      "questionText": "In Damping",
+      "explanation1": "Damping refers to the process where the amplitude of an oscillatory system decreases over time due to the action of resistive forces such as friction, air resistance, or internal viscosity. These forces perform work against the direction of motion, causing the mechanical energy of the system to be dissipated, usually in the form of heat, to the surrounding environment.",
+      "explanation2": "Option A is incorrect because constant energy characterizes an ideal, undamped oscillator which does not exist in real-world macroscopic systems. Option B is wrong because the energy does not remain as mechanical energy; it is transferred to the internal energy of the components or the medium. Option D is a generic distractor without physical meaning.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energy is constant",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Energy remains in the system",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Dissipated from the System",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_dissipation",
+        "oscillatory_motion",
+        "damping"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_029_1y-ch07-oscillations",
+      "questionText": "A simple pendulum suspended from the ceiling of a lift has time period T when the lift is at rest. When the lift falls freely",
+      "explanation1": "When a lift falls freely, it accelerates downwards at $g$. For a pendulum inside the lift, the effective gravitational acceleration $g_{eff}$ is calculated as $g - g = 0$. In this state of weightlessness, there is no restoring force acting on the bob to return it to the mean position. Consequently, the bob does not experience any restoring acceleration, and the time period becomes infinite ($T \to \\infty$).",
+      "explanation2": "Option A is incorrect because a zero time period would imply an infinitely fast oscillation, which is physically impossible. Option C is a consequence of the lack of restoring force, but Option B identifies the underlying physical reason: the loss of effective gravitational acceleration relative to the frame of the falling lift. Without $g_{eff}$, harmonic oscillation cannot occur.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Time period becomes zero",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Acceleration becomes zero",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Vibration is stopped",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "free_fall",
+        "simple_pendulum",
+        "effective_gravity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_030_1y-ch07-oscillations",
+      "questionText": "If a spring is cut in half, the new spring constant of each individual part will be:",
+      "explanation1": "The spring constant $k$ is inversely proportional to the natural length $L$ of the spring ($k \\propto 1/L$). When the spring is cut in half, the length of each segment becomes $L/2$. Consequently, the spring constant for each half doubles to $2k$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$k$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2k$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$k/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4k$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "hookes_law",
+        "spring_constant",
+        "elasticity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_031_1y-ch07-oscillations",
+      "questionText": "Which of the following changes must when a wave changes its medium?",
+      "explanation1": "When a wave passes from one medium to another (the process of refraction), its frequency remains constant because frequency is determined solely by the source of the wave. However, because the physical properties of the new medium (such as density or elasticity) are different, the speed of the wave must change. Since $v = f\\lambda$, the wavelength $\\lambda$ must also change to accommodate the new speed.",
+      "explanation2": "Option A is incorrect because frequency is a property of the source and does not change during transmission across boundaries. Option B is incorrect as amplitude depends on energy attenuation or the ratio of refractive indices, but it is not a fundamental wave parameter that *must* change in the same systematic way that speed does across all media.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frequency",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Amplitude",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Speed",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "refraction",
+        "medium_properties",
+        "wave_speed"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_032_1y-ch07-oscillations",
+      "questionText": "Which of the following is true for a wave entering a denser medium?",
+      "explanation1": "According to Snell's Law and general wave mechanics, when a wave enters a medium where its propagation speed is lower (conventionally a 'denser' medium for light), it refracts towards the normal. While the behavior of mechanical waves can vary based on the specific media properties, standard physics problems follow the optical convention where higher density leads to lower speed and bending toward the normal.",
+      "explanation2": "Options A and D are incorrect as 'away from normal' refraction occurs only when entering a medium where the wave speed increases. Option C is incorrect because refraction refers to the bending of the transmitted wave as it enters the second medium, while reflection involves the wave remaining within the first medium after striking the boundary.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reflected away from normal",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Refracted towards normal",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Reflected towards normal",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Refracted away from normal",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "refraction",
+        "wave_propagation",
+        "snells_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_033_1y-ch07-oscillations",
+      "questionText": "In SHM ______ is conserved",
+      "explanation1": "In an ideal Simple Harmonic Motion system with no non-conservative forces like friction or air resistance, the total mechanical energy is conserved. While the kinetic energy (KE) and potential energy (PE) continuously transform into one another as the body moves between the mean and extreme positions, their sum ($E = KE + PE$) remains constant at every point in the oscillation cycle.",
+      "explanation2": "Options A and B are incorrect because KE and PE are not individually conserved; they vary from zero at their respective turning/rest points to their maximum values throughout the cycle. Option D is wrong because 'All of these' would imply that KE and PE remain constant themselves, which would mean no motion is occurring at all.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "K.E",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "P.E",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Total Energy",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "mechanical_energy",
+        "simple_harmonic_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_034_1y-ch07-oscillations",
+      "questionText": "What will be impact on the frequency of a simple pendulum if the length of pendulum is halved and value of gravity is doubled?",
+      "explanation1": "The frequency of a simple pendulum is $f = \\frac{1}{2\\pi} \\sqrt{g/L}$. If the length $L$ is halved ($L/2$) and the gravity $g$ is doubled ($2g$), the new frequency $f'$ becomes $\\frac{1}{2\\pi} \\sqrt{2g / (L/2)} = \\frac{1}{2\\pi} \\sqrt{4g/L}$. This simplifies to $2 \\cdot (\\frac{1}{2\\pi} \\sqrt{g/L})$, meaning the frequency is doubled. Both changes act to increase the restoring force relative to inertia.",
+      "explanation2": "Option A is incorrect because it suggests the frequency decreases, which contradicts the fact that both a shorter length and stronger gravity serve to speed up the oscillation. Option C is wrong because the square root of 4 is 2, not 4. Option D is incorrect as the mathematical result of the factor calculation is exactly 2.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Halved",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Doubled",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Quadrupled",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "simple_pendulum",
+        "gravity_dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_035_1y-ch07-oscillations",
+      "questionText": "Transvers waves can transfer their energy on, in",
+      "explanation1": "Transverse waves require a medium with shear modulus (rigidity) to propagate, as the particles must exert forces perpendicular to the direction of wave travel. Solids possess this rigidity. In contrast, fluids (liquids and gases) generally cannot support shear stress in their bulk, so transverse waves cannot travel through them (though they can exist as surface waves due to surface tension).",
+      "explanation2": "Options B and C are incorrect because liquids and gases do not have the shear strength required for pure transverse wave propagation. While surface waves on water have a transverse component, they are complex waves and do not represent energy transfer via transverse displacement through the bulk. Option D is wrong because of the physical limitations of fluid media.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Solids",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Liquids",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Gases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "medium_properties",
+        "wave_propagation",
+        "transverse_waves"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_036_1y-ch07-oscillations",
+      "questionText": "What is the time period of the oscillation described by the function $y = \\sin(\\omega t)$?",
+      "explanation1": "The time period $T$ of a sinusoidal function $\\sin(\\omega t)$ is given by $T = 2\\pi/\\omega$ or $T = 1/f$. Option A ($2\\pi f$) is equal to the angular frequency $\\omega$, not the period. Option B is dimensionally incorrect. Since neither A nor B represents the period, 'None of these' is the correct choice.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2\\pi f$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2\\pi t$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both A and B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "time_period",
+        "angular_frequency",
+        "wave_functions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_037_1y-ch07-oscillations",
+      "questionText": "In S.H.M which of the following remains constant?",
+      "explanation1": "In ideal Simple Harmonic Motion, several quantities remain constant. The Total Energy is always conserved. Additionally, the Potential Energy at the extreme position and the Kinetic Energy at the mean position are equal and represent the maximum energy value for the system ($E_{total} = \\frac{1}{2} k A^2$). Thus, all the listed quantities are invariant for a given set of system parameters and amplitude.",
+      "explanation2": "While options A, B, and C each correctly identify a constant quantity in SHM, they are individually incomplete as the question asks 'which of the following' are constant. Since all three statements accurately describe the conservation of energy and specific energy peaks in harmonic systems, 'All of these' is the most comprehensive and correct choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "P.E at extreme",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "K.E at mean",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "energy_conservation",
+        "mechanical_energy",
+        "simple_harmonic_motion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_038_1y-ch07-oscillations",
+      "questionText": "If mass attached to a spring and the spring constant of a spring are doubled, the resulting Time period will:",
+      "explanation1": "The time period of a mass-spring system is given by $T = 2\\pi \\sqrt{m/k}$. If both the mass $m$ and the spring constant $k$ are doubled, the ratio $m/k$ becomes $2m/2k$, which simplifies back to the original ratio $m/k$. Since the physical ratio of inertia to stiffness remains unchanged, the time period $T$ of the oscillations also remains exactly the same.",
+      "explanation2": "Option B is incorrect because doubling the period would require mass to be quadrupled or $k$ to be halved. Option C is wrong because halving the period would require $k$ to be quadrupled or mass to be halved. Option D is a miscalculation. The simultaneous doubling of the mass and the restoring force constant cancels out their individual effects on the timing.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remain Same",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Be Doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Be Halved",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Be Quartered",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "mass_spring_system",
+        "time_period",
+        "proportional_reasoning"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_039_1y-ch07-oscillations",
+      "questionText": "A pendulum oscillates on x-axis between 10 cm and 50 cm. Calculate its amplitude",
+      "explanation1": "Amplitude is defined as the maximum displacement of the oscillator from its equilibrium (mean) position. For a pendulum oscillating between the points $x = 10\text{ cm}$ and $x = 50\text{ cm}$, the mean position is the midpoint calculated as $(10 + 50) / 2 = 30\text{ cm}$. The amplitude $A$ is the distance from this mean to either extreme, which is $50 - 30 = 20\text{ cm}$.",
+      "explanation2": "Option A is incorrect as it represents the sum of the positions. Option B is wrong because it is the total range of motion ($50 - 10 = 40\text{ cm}$), which is twice the amplitude. Option C is the mean position itself, not the displacement from it. The amplitude must represent the distance from center to peak, which is $20\text{ cm}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "60 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "40 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "30 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "20 cm",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "simple_harmonic_motion",
+        "mean_position",
+        "amplitude"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_040_1y-ch07-oscillations",
+      "questionText": "In which of the following scenarios will the K.E be zero?",
+      "explanation1": "Kinetic energy is zero whenever the instantaneous velocity of a body is zero. This occurs at the maximum height of a projectile (where the vertical component of velocity vanishes), at the extreme position of a pendulum swing, and at the maximum displacement (amplitude) of a mass-spring system. In all these turning points, the system's energy is entirely in the form of potential energy.",
+      "explanation2": "While each scenario A, B, and C is a correct instance of zero kinetic energy, choosing only one would be an incomplete answer to the question. Each physical system reaches a state where velocity is zero as it reverses direction at its displacement peak. 'All of these' correctly identifies this universal behavior across different gravitational and elastic oscillators.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "At maximum height when a ball is thrown upwards",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "At extreme position of a Simple Pendulum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "At the amplitude of the Mass Spring System",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "potential_energy",
+        "turning_points"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_1_041",
+      "questionText": "A pendulum is placed at Lahore, Murree, and K2. At which location will the frequency of Pendulum be maximum?",
+      "explanation1": "The frequency of a pendulum is $f = \\frac{1}{2\\pi} \\sqrt{g/L}$, which is directly proportional to the square root of $g$. The value of $g$ decreases with altitude. Lahore is at sea level (highest $g$), Murree is at a higher altitude (lower $g$), and K2 is at a much higher altitude (lowest $g$). Therefore, the frequency is maximum at Lahore where the gravitational pull is strongest.",
+      "explanation2": "Options B and C are incorrect because the lower gravitational pull at high altitudes causes the pendulum to swing more slowly, thus reducing the frequency. Option D is wrong because $g$ is not constant across different elevations; the change in distance from the Earth's center significantly impacts the restoring force and thus the frequency of the pendulum.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lahore",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Murree",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "K2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Same frequency at all locations",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "simple_pendulum",
+        "gravity_variation"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 41
+  }
+}

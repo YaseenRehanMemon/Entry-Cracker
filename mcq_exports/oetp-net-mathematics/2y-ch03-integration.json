@@ -1,0 +1,502 @@
+{
+  "name": "Integration",
+  "slug": "2y-ch03-integration",
+  "sortOrder": 12,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_2_001_2y-ch03-integration",
+      "questionText": "$\\int 0 \\, dx =$",
+      "explanation1": "The correct answer is B because the operation of integration is the inverse of differentiation. By the Fundamental Theorem of Calculus, we seek a function $F(x)$ such that $F'(x) = 0$. In calculus, the derivative of any constant value $C$ with respect to $x$ is zero. Consequently, the indefinite integral of zero is simply the constant of integration, $C$, representing any real number.",
+      "explanation2": "Option A is incorrect because $x + C$ is the integral of $1$, not $0$, as $\\frac{d}{dx}(x + C) = 1$. Option C is incorrect because $1 + C$ is just another way of writing a constant, but it is less general and standard than $C$. In the context of multiple-choice questions, $C$ is the most fundamental representation of the antiderivative of zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$C$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1 + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "basic_integration",
+        "antiderivative_rules",
+        "constant_of_integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_002_2y-ch03-integration",
+      "questionText": "$\\int (x^2 + x - 2) \\, dx =$",
+      "explanation1": "The correct answer is B because the integral follows the power rule of integration, which states that $\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C$ for $n \neq -1$. Applying this rule term-by-term to the polynomial $x^2 + x - 2$, we obtain $\\frac{x^3}{3}$ for the first term, $\\frac{x^2}{2}$ for the second term, and $-2x$ for the constant term, followed by the integration constant $C$.",
+      "explanation2": "Option A is incorrect because it appears to be a polynomial of the same degree but with incorrect coefficients and signs, failing to follow the power rule. Option C is incorrect because $3x + 1$ is more closely related to the derivative of a quadratic, but even then, it does not correctly represent the derivative of the given integrand. These options ignore the fundamental power rule for integration.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3x^3 - x^2 + 3x - 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{x^3}{3} + \\frac{x^2}{2} - 2x + C$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3x + 1 + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_rule",
+        "indefinite_integral",
+        "polynomial_integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_003_2y-ch03-integration",
+      "questionText": "Find the integral with respect to $x$ of: $\\frac{e^x}{e^x + 1}$",
+      "explanation1": "The correct answer is A because the integrand is in the form $\\frac{f'(x)}{f(x)}$, where $f(x) = e^x + 1$ and its derivative $f'(x) = e^x$. According to the logarithmic rule of integration, $\\int \\frac{f'(x)}{f(x)} \\, dx = \\ln|f(x)| + C$. Substituting $e^x + 1$ into this formula directly yields $\\ln|e^x + 1| + C$.",
+      "explanation2": "Option B is incorrect because $\\ln|e^x| + C$ simplifies to $x + C$, which is the integral of $1$, not the given expression. Option C is incorrect as it represents the derivative and integral of $e^x$, but fails to account for the denominator $e^x + 1$. These options do not recognize the substitution required to solve an integral where the numerator is the derivative of the denominator.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ln|e^x + 1| + C$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\ln|e^x| + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$e^x + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "exponential_functions",
+        "logarithmic_integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_004_2y-ch03-integration",
+      "questionText": "Opposite process of differentiation is known as:",
+      "explanation1": "The correct answer is D because both 'Anti-Derivative' and 'Integration' are standard mathematical terms used to describe the inverse process of differentiation. While 'anti-derivative' specifically refers to a function whose derivative is the given function, 'integration' is the broader mathematical operation used to find these functions, often referred to as indefinite integration in this context.",
+      "explanation2": "Option A and Option B are individually correct but incomplete as the only answers, making Option D the most comprehensive choice. Option C is incorrect because 'optimizing' refers to the process of finding maximum or minimum values of a function, which typically involves using differentiation rather than being the inverse process itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anti-Derivative",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Integration",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Optimizing",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "calculus_definitions",
+        "antiderivative",
+        "integration_concepts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_005_2y-ch03-integration",
+      "questionText": "Which of the following function has the same derivative and integral?",
+      "explanation1": "The correct answer is B because the natural exponential function $f(x) = e^x$ is unique in calculus for being its own derivative and, essentially, its own integral (ignoring the constant of integration). Specifically, $\\frac{d}{dx}(e^x) = e^x$ and $\\int e^x \\, dx = e^x + C$. This property makes the exponential function fundamental in solving differential equations and modeling growth processes.",
+      "explanation2": "Option A is incorrect because the derivative of a linear function $ax + b$ is a constant $a$, while its integral is a quadratic $\\frac{ax^2}{2} + bx + C$. Option C is incorrect as the derivative of $\\sqrt{x}$ is $\\frac{1}{2\\sqrt{x}}$ and its integral is $\\frac{2}{3}x^{3/2} + C$. Option D is incorrect because the derivative of $\\ln(x)$ is $1/x$ and its integral is $x\\ln(x) - x + C$. None of these match their own derivative or integral.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Linear Function",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Exponential Function",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Radical Function",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Logarithmic Function",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "derivatives",
+        "exponential_functions",
+        "integration_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_006_2y-ch03-integration",
+      "questionText": "Compute the following integral: $\\int \\sin^{-1}x \\, dx$",
+      "explanation1": "The correct answer is B. By applying the method of integration by parts, where $\\int u \\, dv = uv - \\int v \\, du$, we let $u = \\sin^{-1}x$ and $dv = dx$. This results in $du = \\frac{1}{\\sqrt{1-x^2}}dx$ and $v = x$. The integral becomes $x\\sin^{-1}x - \\int \\frac{x}{\\sqrt{1-x^2}}dx$. Solving the remaining integral via substitution yields $-\\sqrt{1-x^2}$, and the final expression becomes $x\\sin^{-1}x + \\sqrt{1-x^2} + C$.",
+      "explanation2": "Options A and C are incorrect because they involve the $\\cos^{-1}x$ function, which is not the primary function in the integrand. Option D is incorrect because it has the wrong sign before the radical term. Specifically, the subtraction in the integration by parts formula combined with the negative sign from the substitution $-2x \\, dx = du$ results in a positive sign for the $\\sqrt{1-x^2}$ term.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x\\cos^{-1}x - \\sqrt{1 - x^2} + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$x\\sin^{-1}x + \\sqrt{1 - x^2} + C$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$x\\cos^{-1}x + \\sqrt{1 - x^2} + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$x\\sin^{-1}x - \\sqrt{1 - x^2} + C$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "inverse_trigonometric_functions",
+        "integration_by_parts"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_007_2y-ch03-integration",
+      "questionText": "Compute the following integral: $\\int x e^x \\, dx$",
+      "explanation1": "The correct answer is D. This integral is solved using the integration by parts formula $\\int u \\, dv = uv - \\int v \\, du$. By choosing $u = x$ (following the ILATE rule) and $dv = e^x \\, dx$, we find that $du = dx$ and $v = e^x$. Substituting these into the formula gives $x e^x - \\int e^x \\, dx$, which simplifies to $x e^x - e^x + C$.",
+      "explanation2": "Option A is incorrect because it replaces the $e^x$ term with $x$, which is not the result of integrating $e^x$. Option B is incorrect because it reverses the signs of the terms. Option C is incorrect as it introduces an $x^2$ term, which would only occur if the power of $x$ in the integrand were higher or if the integration were performed incorrectly. These options fail to correctly apply the integration by parts formula.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$xe^x - x + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$e^x - xe^x + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$xe^x - x^2e^x + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$xe^x - e^x + C$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "exponential_functions",
+        "integration_by_parts",
+        "ilate_rule"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_008_2y-ch03-integration",
+      "questionText": "$\\int_a^b f(x) \\, dx =$",
+      "explanation1": "By the Fundamental Theorem of Calculus, if $\\phi(x)$ is an antiderivative of $f(x)$ (i.e., $\\phi'(x) = f(x)$), then $\\int_a^b f(x) \\, dx = \\phi(b) - \\phi(a)$. This evaluates the antiderivative at the upper limit and subtracts its value at the lower limit. Option A reverses the order, yielding the negative of the integral. Option B only considers the lower limit, ignoring the interval. Both violate the Fundamental Theorem of Calculus.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\phi(a) - \\phi(b)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\phi(a)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\phi(b) - \\phi(a)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fundamental_theorem_of_calculus",
+        "definite_integrals",
+        "integration_limits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_009_2y-ch03-integration",
+      "questionText": "$\\int f(x, y)$ is possible through:",
+      "explanation1": "The correct answer is C. When dealing with a function of two variables, such as $f(x, y)$, the integration process over a region in the $xy$-plane is known as double integration. This is represented as $\\iint_R f(x, y) \\, dA$, where $dA$ is an area element ($dx\\,dy$ or $dy\\,dx$). Double integrals are used to calculate volumes under surfaces, mass of plates, and other two-dimensional properties.",
+      "explanation2": "Option A is incorrect because the 'Product Rule' refers to differentiation, and its integral counterpart is 'Integration by Parts,' which applies to single-variable functions. Option B is incorrect because the 'Chain Rule' is also a differentiation technique, corresponding to 'Substitution' in integration. Neither rule is the primary method for integrating functions of two variables, which specifically requires the framework of double integrals.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Product Rule",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Chain Rule",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Double Integrals",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "multivariable_calculus",
+        "double_integrals",
+        "integration_techniques"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_010_2y-ch03-integration",
+      "questionText": "Find the area under the curve for $\\int x^2 + 1 \\, dx$, between $x = 4$ and $x = 1$.",
+      "explanation1": "The correct answer is A. To find the area under the curve $y = x^2 + 1$ from $x=1$ to $x=4$, we evaluate the definite integral $\\int_1^4 (x^2 + 1) \\, dx$. The antiderivative is $\\frac{x^3}{3} + x$. Evaluating at the upper limit: $\\frac{4^3}{3} + 4 = \\frac{64}{3} + \\frac{12}{3} = \\frac{76}{3}$. Evaluating at the lower limit: $\\frac{1^3}{3} + 1 = \\frac{1}{3} + \\frac{3}{3} = \\frac{4}{3}$. Subtracting gives $\\frac{76}{3} - \\frac{4}{3} = \\frac{72}{3} = 24$.",
+      "explanation2": "Option B, C, and D are incorrect because they result from errors in either the integration process or the arithmetic evaluation of the limits. For instance, forgetting to integrate the constant term $+1$ or miscalculating $4^3$ would lead to these incorrect values. Accurate application of the Fundamental Theorem of Calculus is essential to arrive at the correct area of $24$ units.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$24$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$21$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$17$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$32$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "polynomial_integration",
+        "definite_integrals",
+        "area_under_curve"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_011_2y-ch03-integration",
+      "questionText": "$\\int \\sqrt{\\sin(x)} \\cos(x) \\, dx = ?$",
+      "explanation1": "The correct answer is B. This integral is solved using the substitution method. By letting $u = \\sin x$, its derivative is $du = \\cos x \\, dx$. Substituting these into the integral gives $\\int \\sqrt{u} \\, du$ or $\\int u^{1/2} \\, du$. Applying the power rule for integration results in $\\frac{u^{3/2}}{3/2} + C$, which simplifies to $\\frac{2}{3}u^{3/2} + C$. Substituting back for $x$ yields $\\frac{2}{3}\\sin^{3/2}(x) + C$.",
+      "explanation2": "Option A is incorrect because it assumes a logarithmic form, which only occurs if the derivative is in the numerator of a fraction. Option C is incorrect as it represents a different power of the sine function. Option D is incorrect as it is simply the integral of the sine function alone. These options ignore the power rule and the relationship between $\\sin x$ and $\\cos x$ in the given integrand.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ln|\\sin x| + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{2}{3}\\sin^{\\frac{3}{2}}(x) + C$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\sin^2(x) + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-\\cos(x) + C$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution_method",
+        "power_rule",
+        "trigonometric_integration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_012_2y-ch03-integration",
+      "questionText": "$\\int_{\\infty}^{0} \\left(\\frac{1}{x^2 + 1}\\right) dx =$",
+      "explanation1": "The antiderivative of $\\frac{1}{x^2 + 1}$ is $\\tan^{-1}x$. Evaluating the definite integral: $\\int_{\\infty}^{0} \\frac{1}{x^2 + 1} dx = \\left[\\tan^{-1}x\\right]_{\\infty}^{0} = \\tan^{-1}(0) - \\lim_{b \\to \\infty} \\tan^{-1}(b)$. Since $\\tan^{-1}(0) = 0$ and $\\lim_{x \\to \\infty} \\tan^{-1}x = \\frac{\\pi}{2}$, the result is $0 - \\frac{\\pi}{2} = -\\frac{\\pi}{2}$. Option A gives the value for reversed limits ($0$ to $\\infty$). Options C and D do not correspond to standard inverse tangent values at these bounds.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-\\pi/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inverse_trigonometric_functions",
+        "definite_integrals",
+        "improper_integrals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_013_2y-ch03-integration",
+      "questionText": "If $\\int f(x) \\, dx = \\ln|\\csc x - \\cot x|$, then $f(x)$ is:",
+      "explanation1": "By the Fundamental Theorem of Calculus, $f(x) = \\frac{d}{dx}\\ln|\\csc x - \\cot x|$. Applying the chain rule: $f(x) = \\frac{1}{\\csc x - \\cot x} \\cdot \\frac{d}{dx}(\\csc x - \\cot x) = \\frac{1}{\\csc x - \\cot x} \\cdot (-\\csc x \\cot x + \\csc^2 x)$. Factoring $\\csc x$ from the numerator: $f(x) = \\frac{\\csc x(\\csc x - \\cot x)}{\\csc x - \\cot x} = \\csc x$. Option A is incorrect since $\\int \\sec x \\, dx = \\ln|\\sec x + \\tan x| + C$. Option C is incorrect as $\\int \\tan x \\, dx = \\ln|\\sec x| + C$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sec(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\csc(x)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\tan(x)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logarithmic_integration",
+        "trigonometric_integration",
+        "calculus_identities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_2_014_2y-ch03-integration",
+      "questionText": "Evaluate the following integral: $\\int \\frac{3x + 1}{x^2 - x - 6} \\, dx$",
+      "explanation1": "The correct answer is D. To evaluate this integral, we first factor the denominator $x^2 - x - 6$ into $(x - 3)(x + 2)$. We then use partial fraction decomposition: $\\frac{3x + 1}{(x - 3)(x + 2)} = \\frac{A}{x - 3} + \\frac{B}{x + 2}$. Solving for constants, we find $A = 2$ and $B = 1$. Integrating the resulting terms gives $\\int \\frac{2}{x - 3} \\, dx + \\int \\frac{1}{x + 2} \\, dx$, which yields $2\\ln|x - 3| + \\ln|x + 2| + C$.",
+      "explanation2": "Option A is incorrect as it assumes a simple log of the product, which is not the case for this numerator. Options B and C are incorrect because they use wrong factors for the denominator or incorrect coefficients for the natural logarithms. Specifically, Option B confuses the signs of the factors. These errors stem from incorrect partial fraction decomposition or failing to factor the quadratic expression correctly.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\ln|(x + 2)(x - 3)| + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\ln|x + 3| + 2\\ln|x - 2| + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\ln|x - 3| + \\ln|x - 2| + C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2\\ln|x - 3| + \\ln|x + 2| + C$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "partial_fractions",
+        "rational_functions",
+        "logarithmic_integration"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 14
+  }
+}

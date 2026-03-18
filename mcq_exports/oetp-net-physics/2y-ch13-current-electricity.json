@@ -1,0 +1,817 @@
+{
+  "name": "Current Electricity",
+  "slug": "2y-ch13-current-electricity",
+  "sortOrder": 13,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_2_001_2y-ch13-current-electricity",
+      "questionText": "Unit of emf?",
+      "explanation1": "The electromotive force (emf) is defined as the work done by a source (such as a battery) per unit charge in moving it through a complete circuit. Mathematically, it is expressed as $\\epsilon = \\frac{W}{Q}$. Since the SI unit for work ($W$) is the Joule and for charge ($Q$) is the Coulomb, the unit for emf is Joules per Coulomb ($J/C$), which is specifically defined as the Volt ($V$).",
+      "explanation2": "Option B is incorrect because the Henry is the SI unit of inductance. Option C is incorrect as the Watt is the unit of power, representing the rate of energy transfer rather than energy per unit charge. Option D is incorrect because the Ampere is the unit of electric current, defined as the rate of flow of charge ($C/s$), not the energy potential of the source.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Volts",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Henry",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Watt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Amperes",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "potential_difference",
+        "electromotive_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_002_2y-ch13-current-electricity",
+      "questionText": "Volt/ohm =",
+      "explanation1": "This relationship is derived from Ohm's Law, which states that the potential difference across a conductor is proportional to the current flowing through it, provided physical conditions remain constant. Using the formula $V = IR$, we can rearrange it to solve for current as $I = \\frac{V}{R}$. Substituting the units, we find that $\\text{Volt} / \\text{Ohm}$ is equivalent to the Ampere, the SI unit for electric current.",
+      "explanation2": "Option A is incorrect because the second is the unit of time, which does not represent the ratio of voltage to resistance. Option C is incorrect as the Coulomb is the unit of charge, calculated as $Q = I \\times t$. Option D is incorrect because the Hertz is the unit of frequency, representing the number of cycles per second ($s^{-1}$), which is unrelated to the DC circuit parameters described.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sec",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ampere",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Coulomb",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hertz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohms_law",
+        "electric_current",
+        "circuit_variables"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_003_2y-ch13-current-electricity",
+      "questionText": "If a magnetic field around a current carrying wire is anti-clockwise then the direction of current flow is",
+      "explanation1": "The direction of the magnetic field relative to the current is determined by the Right-Hand Rule. By pointing the thumb of the right hand in the direction of conventional current flow, the curled fingers indicate the direction of the magnetic field lines. For a field that appears anti-clockwise when viewed from above, the current must be flowing in the upwards direction.",
+      "explanation2": "Option B is incorrect because a downward current would produce a clockwise magnetic field according to the Right-Hand Rule. Options C and D are incorrect because horizontal current flows (rightward or leftward) would produce magnetic field loops in a vertical plane, which are not typically described as simply 'anti-clockwise' without further spatial context regarding the observer's position.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Upwards",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Downward",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Rightward",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Leftward",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "right_hand_rule",
+        "electromagnetism",
+        "magnetic_field_of_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_004_2y-ch13-current-electricity",
+      "questionText": "Value of resistivity of iron is",
+      "explanation1": "Resistivity ($\\rho$) is an intrinsic property of a material that measures its opposition to the flow of electric current. For iron at a standard temperature of $20^\\circ C$, the experimental value of resistivity is approximately $1.0 \\times 10^{-7} \\Omega \\cdot m$, which is equivalent to $11.00 \\times 10^{-8} \\Omega \\cdot m$. This value reflects iron's status as a good conductor, though it is less efficient than silver or copper.",
+      "explanation2": "Option A is incorrect as $10.52 \\times 10^{-8} \\Omega \\cdot m$ is more closely associated with platinum. Option B is incorrect because $5.00 \\times 10^{-8} \\Omega \\cdot m$ is significantly lower than the actual resistivity of iron. Option D is incorrect because $100 \\times 10^{-8} \\Omega \\cdot m$ is the resistivity of materials like mercury or nichrome, which are far more resistive than iron.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10.52 \\times 10^{-8}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5.00 \\times 10^{-8}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$11.00 \\times 10^{-8}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$100 \\times 10^{-8}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "material_properties",
+        "conductors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_005_2y-ch13-current-electricity",
+      "questionText": "In which of the following more heat energy is produced?",
+      "explanation1": "Applying Joule's Law, $H = I^2Rt$, we calculate the heat for each case. In Option A, $H = (120)^2 \\times 0.005 \\times 60 = 4320 J = 4.32 kJ$. In Option C, $H = (50)^2 \\times 0.02 \\times 120 = 6000 J = 6 kJ$. Comparing these to the $2 kJ$ in Option B, it is evident that Option C results in the highest production of thermal energy.",
+      "explanation2": "Option A is incorrect because its energy output of $4.32 kJ$ is less than the $6 kJ$ calculated for Option C. Option B is incorrect as $2 kJ$ is the lowest value among all choices. Option D is incorrect because the numerical evaluation clearly shows a difference of $1.68 kJ$ between the heat produced in cases A and C.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A bulb of resistance 5m ohm operated for 1 min by supplying a current of 120 A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "An iron producing heat energy of 2 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A tube working for 2 mins with a supply of 50A current and offering a resistance of 0.02 ohms",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Both a and c produce same energy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_dissipation",
+        "joules_law",
+        "electrical_heating"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_006_2y-ch13-current-electricity",
+      "questionText": "What is the constant of proportionality in ohms law:",
+      "explanation1": "In its fundamental form, Ohm's Law states that the current ($I$) flowing through a conductor is directly proportional to the potential difference ($V$) applied across it ($I \\propto V$). To turn this into an equation, we introduce the constant of proportionality known as conductance ($G$), where $I = GV$. Since $G$ is the reciprocal of resistance ($1/R$), the constant of proportionality is $1/R$.",
+      "explanation2": "Option A is incorrect because while $R$ appears in the expression $V = IR$, the law defines the behavior of current as a response to voltage. Option C and D are incorrect because current and voltage are the physical variables being related by the law, not the constant properties of the material that define the linear relationship.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$R$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/R$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$I$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$V$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ohms_law",
+        "resistance",
+        "conductance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_007_2y-ch13-current-electricity",
+      "questionText": "mho is the unit of?",
+      "explanation1": "Conductance ($G$) is defined as the inverse of electrical resistance ($G = 1/R$). It quantifies the ease with which current passes through a component. Because the unit for resistance is the Ohm ($\\Omega$), the unit for conductance is the reciprocal Ohm ($\\Omega^{-1}$). This unit is historically named the 'mho' (Ohm spelled backwards) and is formally known as the Siemen ($S$).",
+      "explanation2": "Option A is incorrect because resistance is measured in Ohms. Option B is incorrect because resistivity is a material property with units of $\\Omega \\cdot m$. Option D is incorrect as conductivity is the reciprocal of resistivity, measured in $mho \\cdot m^{-1}$ or $S/m$, representing the property of the substance rather than a specific component.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Resistivity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Conductance",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Conductivity",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrical_conductivity",
+        "si_units",
+        "conductance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_008_2y-ch13-current-electricity",
+      "questionText": "Three resistors of 7ohm, 5ohm and 8ohm are connected in series. Current flow will be maximum through:",
+      "explanation1": "In a series circuit, there is only a single path for the flow of electric charge. According to the principle of conservation of charge, the rate of flow of charge must be constant throughout the entire loop. Therefore, the current $I$ passing through the $7 \\Omega$, $5 \\Omega$, and $8 \\Omega$ resistors must be identical, regardless of their individual resistance values.",
+      "explanation2": "Options A, B, and C are incorrect because they suggest that the current magnitude varies depending on the resistance of the individual component in a series string. This logic mistakenly applies parallel circuit behavior to a series configuration. In series, it is the voltage drop ($V = IR$) that varies between components, while the current remains uniform.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "7 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "8 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Will be Same",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electric_current",
+        "series_circuits",
+        "kirchhoffs_current_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_009_2y-ch13-current-electricity",
+      "questionText": "Which of the following convert the heat energy into electrical energy",
+      "explanation1": "A thermocouple is a transducer that converts thermal energy into electrical energy using the Seebeck effect. It consists of two junctions of dissimilar metals maintained at different temperatures. This temperature gradient produces a thermoelectric potential difference (emf), which drives a current in the circuit. This device is widely used for temperature measurement and specialized power generation.",
+      "explanation2": "Option B is incorrect because a thermometer is designed to measure temperature and does not inherently convert heat into usable electrical energy. Option C is incorrect as a potentiometer is a variable resistor used for measuring potential differences by balancing them against a known voltage, rather than performing energy conversion from thermal sources.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thermocouple",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Thermometer",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Potentiometer",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_conversion",
+        "seebeck_effect",
+        "thermocouple"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_010_2y-ch13-current-electricity",
+      "questionText": "Three resistors R1, R2 and R3 are connected in series. If R1 > R2 > R3, the equivalent resistance will be:",
+      "explanation1": "For resistors connected in series, the equivalent resistance ($R_{eq}$) is determined by the algebraic sum of the individual resistances: $R_{eq} = R_1 + R_2 + R_3$. Since $R_2$ and $R_3$ are positive values, their addition to $R_1$ ensures that the total sum $R_{eq}$ is strictly greater than the largest individual resistance, which in this case is $R_1$.",
+      "explanation2": "Option A and C are incorrect because adding more resistors in series always increases the total opposition to current. Option B is incorrect because it implies that $R_2$ and $R_3$ provide no additional resistance to the circuit. The behavior described in Option C actually corresponds to parallel circuits, where the equivalent resistance is smaller than any individual resistor.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lesser than R1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Equal to R1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lesser than R3",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Greater than R1",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "series_circuits",
+        "equivalent_resistance",
+        "combination_of_resistors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_011_2y-ch13-current-electricity",
+      "questionText": "If voltage is 100V current is 10A and R is 5ohm then internal resistance?",
+      "explanation1": "The relationship between emf ($\\epsilon$), current ($I$), external resistance ($R$), and internal resistance ($r$) is given by $\\epsilon = I(R + r)$. Substituting the provided values: $100 V = 10 A \\times (5 \\Omega + r)$. Dividing by 10 yields $10 = 5 + r$, which results in $r = 5 \\Omega$. This internal resistance accounts for the energy loss within the power source itself.",
+      "explanation2": "Option A is incorrect because an internal resistance of $10 \\Omega$ would result in a total resistance of $15 \\Omega$, giving a current of only $6.67 A$. Option B is incorrect as $15 \\Omega$ internal resistance would further reduce the current to $5 A$. Option D is incorrect because $1 \\Omega$ would result in a current of $16.67 A$, which contradicts the given data.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "15 ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5 ohm",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1 ohm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_resistance",
+        "ohm_law",
+        "terminal_potential_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_012_2y-ch13-current-electricity",
+      "questionText": "The power dissipated in a resistor is 12.8 watts when 4A current is passed. How much power will be dissipated if 6A current is passed through the same resistor?",
+      "explanation1": "Power dissipation in a resistor is proportional to the square of the current, as defined by $P = I^2R$. First, calculate the resistance using the initial state: $R = P_1 / I_1^2 = 12.8 / 4^2 = 0.8 \\Omega$. Applying this resistance to the second state with $6 A$ current, the new power dissipation is $P_2 = (6)^2 \\times 0.8 = 36 \\times 0.8 = 28.8 W$.",
+      "explanation2": "Options A and B are incorrect as they result from assuming a linear relationship between power and current ($P \\propto I$), which is physically incorrect for a resistive load. Option D is incorrect because it reflects an arithmetic error in the final multiplication of the squared current ($36$) by the resistance ($0.8$).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "16 watts",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "24 watts",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "28.8 watts",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "32.6 watts",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "joules_law",
+        "resistance_calculation",
+        "electric_power"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_013_2y-ch13-current-electricity",
+      "questionText": "Three resistors connected in series have individual voltages labeled V1, V2, and V3, respectively. Which of the following expresses the value of the total voltage $V_T$ taken over the three resistors together?",
+      "explanation1": "By Kirchhoff's Voltage Law (KVL), the total potential difference provided by a source in a series circuit is equal to the sum of the potential drops across each individual component. Mathematically, for three resistors in series, the total voltage $V_T$ is the algebraic sum of the individual voltages: $V_T = V_1 + V_2 + V_3$. This reflects the energy conservation principle.",
+      "explanation2": "Option B is incorrect as the inverse sum formula does not apply to voltage in any standard circuit configuration. Option C is incorrect because it describes parallel circuits, where the voltage across each branch is identical. Option D is incorrect because it confuses the formula for equivalent resistance in parallel with the summation of voltages in series.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$V_T = V_1 + V_2 + V_3$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$V_T = (1/V_1 + 1/V_2 + 1/V_3)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$V_T = V_1 = V_2 = V_3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$V_T = (1/V_1 + 1/V_2 + 1/V_3)^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "potential_difference",
+        "series_circuits",
+        "kirchhoffs_voltage_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_014_2y-ch13-current-electricity",
+      "questionText": "Siemen is the SI unit of",
+      "explanation1": "The Siemen ($S$) is the SI derived unit of electrical conductance. It is defined as the reciprocal of the Ohm ($1/\\Omega$) and measures how effectively a component allows current to flow. A conductance of one Siemen exists when a potential difference of one Volt produces a current of one Ampere through the device. This unit was formerly known as the 'mho'.",
+      "explanation2": "Option A is incorrect because conductivity is a material property measured in Siemens per meter ($S/m$). Option B is incorrect as resistivity is measured in Ohm-meters ($\\Omega \\cdot m$). Option D is incorrect because the Siemen is the standard SI unit for conductance, rendering 'None of these' an invalid choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conductivity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Resistivity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Conductance",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "conductance",
+        "electrical_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_015_2y-ch13-current-electricity",
+      "questionText": "Temperature co-efficient of resistance is:",
+      "explanation1": "The temperature coefficient of resistance ($\\alpha$) is defined as the fractional change in resistance per unit change in temperature. It is expressed by the formula $\\alpha = \\frac{R_T - R_0}{R_0 \\Delta T}$. Since the standard scientific unit for temperature change is the Kelvin, the formal definition refers to the fractional change in resistance per Kelvin change in temperature.",
+      "explanation2": "Options A and B are incorrect because they are incomplete, failing to specify that the change is per unit of temperature variation. Option D is less precise than C because 'degree' is a general term that could imply Celsius or Fahrenheit scales, whereas 'Kelvin' is the specific SI unit used in physics definitions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fractional change in resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Fractional change in resistivity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Fractional change in resistance per kelvin change in temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Fractional change in resistance per degree change in temperature",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "temperature_coefficient",
+        "resistance_variation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_016_2y-ch13-current-electricity",
+      "questionText": "Conductivity equals:",
+      "explanation1": "Conductivity ($\\sigma$) is defined as the reciprocal of resistivity ($\\rho$), so $\\sigma = 1/\\rho$. From the geometric formula for resistance $R = \\rho \\frac{L}{A}$, we find that $\\rho = \\frac{RA}{L}$. Substituting this into the conductivity definition gives $\\sigma = \\frac{1}{(RA/L)} = \\frac{L}{RA}$. Thus, both $L/RA$ and $1/\\rho$ are valid mathematical expressions for conductivity.",
+      "explanation2": "Option A is incorrect because $RA/L$ is the formula for resistivity, not conductivity. Since both options B and C represent the same physical quantity derived through valid algebraic steps, Option D correctly identifies that both previous expressions are correct representations of the conductivity of a material.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$AR/L$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$L/AR$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/\\rho$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both b and c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "conductivity",
+        "resistivity",
+        "electrical_formulas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_017_2y-ch13-current-electricity",
+      "questionText": "In a typical metallic conductor, the drift velocity of electrons is on the order of:",
+      "explanation1": "Drift velocity is the average velocity that free electrons attain due to an applied electric field. Although electrons move at very high thermal speeds, their net progress along a wire is very slow due to frequent collisions with metal ions. For typical currents, this drift speed is approximately $10^{-3} ms^{-1}$, or 1 millimeter per second.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10^{-4} ms^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$10^{-3} ms^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$10^{-2} ms^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$10^{-1} ms^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "metallic_conduction",
+        "drift_velocity",
+        "free_electrons"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_018_2y-ch13-current-electricity",
+      "questionText": "Resistivity of Silver is ___ ohmmeter",
+      "explanation1": "Silver is the most conductive element known, possessing the lowest resistivity of any bulk metal at room temperature. Its resistivity at $20^\\circ C$ is approximately $1.52 \\times 10^{-8} \\Omega \\cdot m$ to $1.59 \\times 10^{-8} \\Omega \\cdot m$. This exceptionally low value is due to the high density of free electrons and the specific crystal structure of silver which minimizes electron scattering.",
+      "explanation2": "Option B is incorrect as $2.89 \\times 10^{-8} \\Omega \\cdot m$ is the resistivity of aluminum. Option C is incorrect because $1.02 \\times 10^{-8} \\Omega \\cdot m$ is lower than any known metal resistivity at room temperature. Option D is incorrect as $1.82 \\times 10^{-8} \\Omega \\cdot m$ is higher than the established experimental value for high-purity silver.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.52 \\times 10^{-8}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2.89 \\times 10^{-8}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1.02 \\times 10^{-8}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1.82 \\times 10^{-8}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "material_constants",
+        "silver"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_019_2y-ch13-current-electricity",
+      "questionText": "If length of a wire is increased two times and its cross-sectional area is reduced to half, the resistance of the wire will be:",
+      "explanation1": "Resistance is governed by the relation $R = \\rho \\frac{L}{A}$. If the length $L$ is increased by a factor of two ($2L$) and the cross-sectional area $A$ is reduced by half ($A/2$), the new resistance $R'$ is calculated as $R' = \\rho \\frac{2L}{A/2} = \\rho \\frac{4L}{A} = 4R$. Thus, the resistance increases by a factor of four due to both the longer path and the narrower channel.",
+      "explanation2": "Option A is incorrect because it only considers the change in length while ignoring the area reduction. Option B is incorrect as it suggests a decrease in resistance, which is physically impossible when length increases and area decreases. Option D is incorrect because it likely results from dividing the ratios in the wrong order during the calculation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2R$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.5R$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4R$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$0.25R$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "resistance",
+        "geometric_effects_on_resistance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_020_2y-ch13-current-electricity",
+      "questionText": "If three resistances $R_1$, $R_2$ and $R_3$ are connected in Parallel to the circuit such that $R_1 > R_2 > R_3$. Which of the following will be true for the Equivalent Resistance R'?",
+      "explanation1": "For resistors connected in parallel, the reciprocal of the equivalent resistance is the sum of the reciprocals of the individual resistances: $\\frac{1}{R'} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}$. This mathematical relationship ensures that the total resistance $R'$ is always strictly less than the smallest individual resistance in the combination. Since $R_3$ is the smallest resistance, $R' < R_3$.",
+      "explanation2": "Option A is incorrect because parallel combinations always reduce the total resistance below the lowest individual value. Option C is incorrect as the addition of any parallel branch, regardless of its resistance, will further decrease the total resistance below $R_3$. Option D is incorrect because it places $R'$ in the middle of the range, which does not reflect parallel circuit behavior.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$R' > R_1 > R_3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$R' < R_3$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$R' = R_3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$R_1 < R' < R_3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equivalent_resistance",
+        "combination_of_resistors",
+        "parallel_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_021_2y-ch13-current-electricity",
+      "questionText": "Resistivity of Hg is ___ ohmmeter",
+      "explanation1": "Mercury is a liquid metal with a relatively high resistivity compared to common solid conductors. At $20^\\circ C$, its resistivity is approximately $94 \\times 10^{-8} \\Omega \\cdot m$. This high resistance and its fluid state made mercury a key material in early standardized resistance definitions (the Mercury Ohm) and in various electrical switching and sensing applications.",
+      "explanation2": "Option A is incorrect as it is much too low, being closer to the resistivity of brass or bronze alloys. Option C is incorrect because $11 \\times 10^{-8} \\Omega \\cdot m$ is the resistivity of iron. Option D is incorrect because $2027 \\times 10^{-8} \\Omega \\cdot m$ is an order of magnitude too high and represents the resistivity of poorly conducting alloys or semiconductors.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3.5 \\times 10^{-8}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$94 \\times 10^{-8}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$11 \\times 10^{-8}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2027 \\times 10^{-8}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "resistivity",
+        "material_properties",
+        "mercury"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_022_2y-ch13-current-electricity",
+      "questionText": "A steady electric current flowing through a neutral wire produces:",
+      "explanation1": "A current-carrying wire consists of moving electrons and stationary positive ions. Because the wire as a whole is electrically neutral, it does not produce an external net electric field. However, according to Oersted's discovery, moving charges (current) generate a magnetic field in the space surrounding the wire.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A magnetic field",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "An electric field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "magnetic_field",
+        "oersted_discovery"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_023_2y-ch13-current-electricity",
+      "questionText": "A and B are bulbs connected in series with 40-volt battery and a bulb C is connected with 40-volt battery. Glow of bulbs will be:",
+      "explanation1": "The glow of a bulb depends on the power it dissipates ($P = V^2/R$). Bulbs A and B are in series, so they share the $40 V$ battery voltage, receiving $20 V$ each (assuming they are identical). Bulb C is connected alone to a $40 V$ source and receives the full voltage. Thus, A and B will have the same brightness (dimmer), while C will be significantly brighter due to the higher voltage.",
+      "explanation2": "Option A is incorrect because it fails to account for the voltage division in a series circuit. Option C is incorrect because bulbs in series carry the same current; if they are identical, they will dissipate the same power and glow with equal intensity. Option D is incorrect as circuit analysis provides a deterministic answer regarding the relative power and glow of the bulbs.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Same glow in all 3 bulbs",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Same glow in bulbs A and B but different in bulb C",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Different glow in all 3 bulbs",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "series_circuits",
+        "electrical_power",
+        "voltage_division"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 23
+  }
+}

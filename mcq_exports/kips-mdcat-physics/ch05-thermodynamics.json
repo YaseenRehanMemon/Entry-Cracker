@@ -1,0 +1,1762 @@
+{
+  "name": "Thermodynamics",
+  "slug": "ch05-thermodynamics",
+  "sortOrder": 5,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "KIPS_PHY_5_001",
+      "questionText": "What is internal energy?",
+      "explanation1": "Internal energy $U$ is defined as the total microscopic energy stored within a system. For a collection of molecules, this comprises the kinetic energy of random translational, rotational, and vibrational motion, plus the potential energy arising from intermolecular forces. The formula $U = U_{KE} + U_{PE}$ captures this sum. Option B is the precise thermodynamic definition that appears in every standard text.",
+      "explanation2": "Option A confuses internal energy with the bulk (macroscopic) kinetic energy of the entire system moving as a whole — these are distinct quantities. Option C describes heat $Q$, which is energy in transit across a boundary, not a stored property. Option D refers to potential energy associated with external fields, which is not part of the thermodynamic internal energy of the system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energy due to motion of the system",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Sum of kinetic and potential energies of molecules",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Energy transferred as heat",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Energy due to external forces",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "kinetic_theory",
+        "internal_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_002",
+      "questionText": "The first law of thermodynamics is a statement of:",
+      "explanation1": "The first law of thermodynamics, $\\Delta U = Q - W$, is a direct statement of the conservation of energy applied to thermodynamic systems. It asserts that energy cannot be created or destroyed; heat $Q$ added to a system either increases internal energy $\\Delta U$ or is expended as work $W$ done by the system. This law places thermodynamics firmly within the framework of energy conservation.",
+      "explanation2": "Conservation of mass (Option B) is governed by the continuity equation and is unrelated to energy exchange. Conservation of momentum (Option C) follows from Newton's third law and applies to mechanical interactions, not heat-work relationships. Conservation of charge (Option D) is a fundamental law of electromagnetism and has no bearing on thermal processes.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conservation of energy",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Conservation of mass",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Conservation of momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Conservation of charge",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "conservation_of_energy",
+        "first_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_003",
+      "questionText": "In an adiabatic process:",
+      "explanation1": "An adiabatic process is defined by the condition $Q = 0$ — no heat is exchanged between the system and its surroundings. This occurs either when the process is sufficiently rapid (e.g., sound wave propagation) or when the system is perfectly insulated. Applying the first law: $\\Delta U = Q - W = -W$, so any work done by the gas comes entirely at the expense of its internal energy.",
+      "explanation2": "Option B ($\\Delta U = 0$) characterizes an isothermal process for an ideal gas, not an adiabatic one — internal energy does change adiabatically unless the process is also isothermal. Option C ($W = 0$) defines an isochoric (constant-volume) process. Option D ($\\Delta T = 0$) defines an isothermal process. Adiabatic processes typically involve a temperature change precisely because $Q = 0$ forces $\\Delta U = -W \\neq 0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Q = 0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\Delta U = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$W = 0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\Delta T = 0$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamic_processes",
+        "first_law",
+        "adiabatic_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_004",
+      "questionText": "Which of the following is true for internal energy?",
+      "explanation1": "Internal energy $U$ is a state function — its value depends solely on the thermodynamic state of the system (characterized by variables such as $T$, $P$, $V$) and not on the path taken to reach that state. Consequently, $\\Delta U$ between two states is identical regardless of whether the process is isothermal, isobaric, or adiabatic. This path-independence is a fundamental property of state functions.",
+      "explanation2": "Option A is incorrect: path functions (such as heat $Q$ and work $W$) depend on the process followed, but $U$ does not. Option C repeats the same error — $\\Delta U$ is entirely determined by the initial and final states. Option D is plainly false; $U$ is nonzero for any system above absolute zero temperature, since molecules possess thermal kinetic energy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is a path function",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "It is a state function",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "It depends on the process",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "It is always zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "internal_energy",
+        "state_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_005",
+      "questionText": "Which law introduces the concept of thermal equilibrium?",
+      "explanation1": "The Zeroth Law of thermodynamics establishes the concept of thermal equilibrium and temperature. It states: if system $A$ is in thermal equilibrium with system $C$, and system $B$ is also in thermal equilibrium with $C$, then $A$ and $B$ are in thermal equilibrium with each other. This transitive property defines temperature as a meaningful physical quantity and underpins all thermometric measurement.",
+      "explanation2": "The First Law (Option A) addresses energy conservation in thermodynamic processes, not thermal equilibrium. The Second Law (Option B) deals with the direction of heat flow and entropy — it does not define temperature or equilibrium in the foundational sense. The Third Law (Option D) concerns the behavior of entropy as temperature approaches absolute zero, having no connection to the concept of thermal equilibrium between systems.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "First law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Second law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zeroth law",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Third law",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "zeroth_law",
+        "thermal_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_006",
+      "questionText": "When work is done on the system, W is:",
+      "explanation1": "In the physics sign convention, work done on the system is taken as positive: $\\Delta U = Q + W_{on}$. When an external agent compresses a gas, energy is transferred into the system, increasing $\\Delta U$. Equivalently, in the chemistry convention $\\Delta U = Q - W_{by}$, work done by the surroundings on the system carries a positive contribution. Either way, work input to the system is a positive quantity.",
+      "explanation2": "Option B (negative $W$) would apply when the system does work on the surroundings — i.e., when the gas expands against external pressure, energy leaves the system. Option C (zero) applies in an isochoric process where no volume change occurs and no boundary work is performed. Option D (infinite) has no physical meaning in this context.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Negative",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infinite",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "first_law",
+        "work_sign_convention"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_007",
+      "questionText": "Specific heat is defined as the amount of heat required to raise the temperature of:",
+      "explanation1": "Specific heat capacity $c$ is defined in SI units as the heat required to raise the temperature of $1\\ \\text{kg}$ of a substance by $1\\ ^\\circ\\text{C}$ (or $1\\ \\text{K}$): $Q = mc\\Delta T$. The SI unit is $\\text{J\\,kg}^{-1}\\text{K}^{-1}$. While the CGS definition uses 1 gram, the standard modern (and MDCAT-relevant) definition specifies 1 kg, making Option B the correct answer.",
+      "explanation2": "Option A (1 gram) corresponds to the older CGS definition of specific heat, which gives units of $\\text{cal\\,g}^{-1}\\text{°C}^{-1}$; it is not the accepted SI definition. Option C (1 mole) defines molar heat capacity, a distinct quantity. Option D (1 litre) is dimensionally inconsistent — volume is not the appropriate basis for specific heat capacity, which is defined per unit mass.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 gram of a substance by 1°C",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1 kg of a substance by 1°C",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1 mole of a substance by 1°C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1 liter of a substance by 1°C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "specific_heat",
+        "heat_capacity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_008",
+      "questionText": "The molar specific heat of an ideal gas at constant volume ($C_v$) is:",
+      "explanation1": "By Mayer's relation, $C_p - C_v = R$ for an ideal gas, where $R > 0$. Therefore $C_p > C_v$ always. The physical reason: at constant pressure, the gas must do additional work $P\\Delta V = nR\\Delta T$ during expansion, requiring extra heat input beyond what raises $\\Delta U$. At constant volume, no boundary work is done, so all heat goes directly into increasing internal energy.",
+      "explanation2": "Option A ($C_v > C_p$) contradicts Mayer's relation $C_p = C_v + R$; since $R > 0$, $C_p$ is always larger. Option C ($C_v = C_p$) would imply $R = 0$, which is impossible for any real gas. Option D ($C_v = 0$) has no physical basis — any substance with internal degrees of freedom has a nonzero $C_v$; for a monatomic ideal gas $C_v = \\frac{3}{2}R$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Greater than the molar specific heat at constant pressure ($C_p$)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Less than the molar specific heat at constant pressure ($C_p$)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Equal to the molar specific heat at constant pressure ($C_p$)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "specific_heat",
+        "ideal_gas",
+        "Mayer_relation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_009",
+      "questionText": "In a cyclic process, the change in internal energy ($\\Delta U$) is:",
+      "explanation1": "In a cyclic process, the system returns to its initial thermodynamic state, so all state functions recover their original values. Since internal energy $U$ is a state function, $\\Delta U_{cycle} = U_{final} - U_{initial} = 0$. Consequently, by the first law: $Q_{net} = W_{net}$ for the cycle — all net heat absorbed is converted to net work done by the system.",
+      "explanation2": "Options A and B (positive or negative $\\Delta U$) would require the system to end in a different state than it started, violating the definition of a cyclic process. Option D (infinite $\\Delta U$) is physically impossible. It is important to note that while $\\Delta U = 0$ for the cycle, the individual heat $Q$ and work $W$ exchanged in each sub-process need not be zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Negative",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Infinite",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_energy",
+        "state_function",
+        "cyclic_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_010",
+      "questionText": "Which process is represented by a vertical line on a P-V diagram?",
+      "explanation1": "On a $P$-$V$ diagram, the horizontal axis is volume $V$ and the vertical axis is pressure $P$. An isochoric (constant-volume) process has $\\Delta V = 0$, meaning the system moves purely vertically — pressure changes while volume remains fixed. This produces a vertical line on the $P$-$V$ diagram, and since $W = P\\Delta V = 0$, no work is done by the gas.",
+      "explanation2": "An isothermal process (Option A) follows a hyperbolic curve $PV = \\text{const}$ on the $P$-$V$ diagram. An isobaric process (Option B) traces a horizontal line since pressure $P$ is constant. Option D ('isodactic') is not a recognized thermodynamic process — it appears to be a fabricated term included as a distractor.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isothermal",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Isobaric",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Isochoric",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Isodactic",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamic_processes",
+        "PV_diagram",
+        "isochoric_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_011",
+      "questionText": "The specific heat of a gas at constant pressure ($C_p$) is always greater than that at constant volume ($C_v$) because:",
+      "explanation1": "At constant pressure, when heat $Q_p$ is supplied, the gas both increases its internal energy and expands against external pressure, performing work $W = P\\Delta V = nR\\Delta T$. Thus $Q_p = \\Delta U + nR\\Delta T$, whereas at constant volume $Q_v = \\Delta U$ alone. Since extra energy is needed to do this expansion work, $C_p > C_v$ by exactly $R$ per mole (Mayer's relation: $C_p - C_v = R$).",
+      "explanation2": "Option B ('no work done during expansion') is the opposite of the correct reasoning — it is precisely because work is done during isobaric expansion that $C_p > C_v$. Option C ('the gas is ideal') is a necessary condition for Mayer's relation to hold exactly, but it does not explain the reason for $C_p > C_v$. Option D ('the gas is real') introduces intermolecular forces as a factor, which actually complicates the relation rather than explaining the basic inequality.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Work is done during expansion",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "No work is done during expansion",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The gas is ideal",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The gas is real",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "specific_heat",
+        "Mayer_relation",
+        "isobaric_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_012",
+      "questionText": "For a diatomic ideal gas, $C_p$ is:",
+      "explanation1": "A diatomic ideal gas has 5 degrees of freedom at moderate temperatures (3 translational + 2 rotational). By the equipartition theorem, $C_v = \\frac{f}{2}R = \\frac{5}{2}R$. Applying Mayer's relation: $C_p = C_v + R = \\frac{5}{2}R + R = \\frac{7}{2}R$. This value is confirmed experimentally for diatomic gases such as $\\text{N}_2$ and $\\text{O}_2$ at room temperature.",
+      "explanation2": "Option A ($\\frac{5}{2}R$) is $C_v$ for a diatomic gas, not $C_p$. Option C ($\\frac{3}{2}R$) is $C_v$ for a monatomic ideal gas (3 translational degrees of freedom). Option D ($\\frac{9}{2}R$) would correspond to $C_p$ of a gas with 7 degrees of freedom (e.g., a diatomic gas with vibrational modes activated at high temperature), not the standard room-temperature diatomic case.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "5/2 R",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "7/2 R",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3/2 R",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "9/2 R",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "specific_heat",
+        "diatomic_gas",
+        "equipartition_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_013",
+      "questionText": "Which of the following is an example of an adiabatic process?",
+      "explanation1": "An adiabatic process requires $Q = 0$, achieved either by perfect thermal insulation or by a process so rapid that heat transfer is negligible. Compression of gas in a thermally insulated cylinder satisfies this condition exactly — the cylinder walls prevent heat exchange, so all work done on the gas raises its internal energy and temperature according to $\\Delta U = -W = W_{on}$.",
+      "explanation2": "Melting of ice (Option A) is an isothermal process at $0\\ ^\\circ\\text{C}$ that requires continuous heat absorption ($Q \\neq 0$). Boiling of water (Option C) similarly proceeds at constant temperature with substantial heat input (latent heat of vaporization). Freezing of water (Option D) releases heat to the surroundings — again $Q \\neq 0$. All three involve significant heat exchange and are therefore not adiabatic.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Melting of ice",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Compression of gas in a thermally insulated cylinder",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Boiling of water",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Freezing of water",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamic_processes",
+        "adiabatic_process",
+        "thermal_insulation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_014",
+      "questionText": "Heat was given to a body, which raises its temperature by 1°C is:",
+      "explanation1": "Thermal capacity (or heat capacity) of a body is defined as the quantity of heat $Q$ required to raise the temperature of the entire body by $1\\ ^\\circ\\text{C}$: $C_{thermal} = mc$, where $m$ is mass and $c$ is specific heat. Its SI unit is $\\text{J\\,K}^{-1}$. This is a property of the specific body (not per unit mass), making it distinct from specific heat.",
+      "explanation2": "Water equivalent (Option A) is the mass of water that has the same heat capacity as the given body — it is a different (though related) concept. Temperature gradient (Option B) refers to the spatial rate of temperature change $\\frac{dT}{dx}$ and is unrelated. Specific heat (Option D) is heat per unit mass per degree, i.e., $c = Q/(m\\Delta T)$, which is a material property, not a property of a particular body.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Water equivalent",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Temperature gradient",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Thermal capacity",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Specific heat",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "specific_heat",
+        "heat_capacity",
+        "thermal_capacity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_015",
+      "questionText": "The thermal capacity of 40g of aluminum (specific heat = 0.2 cal·g⁻¹·C⁻¹) is ______.",
+      "explanation1": "Thermal capacity is computed as $C = mc$, where $m = 40\\ \\text{g}$ and $c = 0.2\\ \\text{cal\\,g}^{-1}\\text{°C}^{-1}$. Therefore $C = 40 \\times 0.2 = 8\\ \\text{cal\\,°C}^{-1}$. The book's answer of $160\\ \\text{cal\\,°C}^{-1}$ is incorrect — it appears to have multiplied $40 \\times 0.2 \\times 20$ or made an arithmetic error. The correct result, $8\\ \\text{cal\\,°C}^{-1}$, corresponds to Option D.",
+      "explanation2": "Option A ($40\\ \\text{cal\\,°C}^{-1}$) would result if the specific heat were $1.0\\ \\text{cal\\,g}^{-1}\\text{°C}^{-1}$ (the value for water), not $0.2$. Option B ($160\\ \\text{cal\\,°C}^{-1}$) has no arithmetic justification from the given data. Option C ($200\\ \\text{cal\\,°C}^{-1}$) would require $c = 5\\ \\text{cal\\,g}^{-1}\\text{°C}^{-1}$, which is far above any common material's specific heat.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "40 cal·°C⁻¹",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "160 cal·°C⁻¹",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "200 cal·°C⁻¹",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "8 cal·°C⁻¹",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "specific_heat",
+        "numerical_calculation",
+        "thermal_capacity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_016",
+      "questionText": "80g of water at 30°C is poured on a large block of ice which is at 0°C. The mass of ice that melts is ________ (specific heat of water is 1 cal·g⁻¹·K⁻¹)",
+      "explanation1": "Heat released by water: $Q = mc\\Delta T = 80 \\times 1 \\times (30 - 0) = 2400\\ \\text{cal}$. This heat melts ice at $0\\ ^\\circ\\text{C}$; the latent heat of fusion of ice is $L_f = 80\\ \\text{cal\\,g}^{-1}$. Mass of ice melted: $m_{ice} = \\frac{Q}{L_f} = \\frac{2400}{80} = 30\\ \\text{g}$. The large block ensures the ice remains at $0\\ ^\\circ\\text{C}$ throughout.",
+      "explanation2": "Option B (80 g) would require $Q = 80 \\times 80 = 6400\\ \\text{cal}$, far more than the 2400 cal available. Option C (150 g) would require $150 \\times 80 = 12000\\ \\text{cal}$ — impossible. Option D (1600 g) is an absurd overestimate. All three incorrect options fail to correctly apply $Q_{released} = Q_{absorbed}$ with the appropriate values of $c$ for water and $L_f$ for ice.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "30g",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "80g",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "150g",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1600g",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "heat_transfer",
+        "calorimetry",
+        "latent_heat"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_017",
+      "questionText": "Mud houses are cooler in summer and warmer in winter because:",
+      "explanation1": "Mud has low thermal conductivity ($k \\approx 0.1$–$0.5\\ \\text{W\\,m}^{-1}\\text{K}^{-1}$), making it a poor conductor of heat. In summer, this prevents outside heat from entering the interior; in winter, it retards heat loss from inside to outside. The thick mud walls act as effective thermal insulators, maintaining a relatively stable interior temperature regardless of external conditions.",
+      "explanation2": "Option A ('good conductor') would mean heat passes readily through the walls, giving the interior the same temperature as the exterior — exactly the opposite of what is observed. Option B ('superconductor') is a term from electrical physics (zero resistance) and has no thermodynamic meaning for mud. Option D ('can adapt') is not a scientific explanation; materials do not actively adjust their properties in response to temperature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mud is a good conductor of heat",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mud is a superconductor of heat",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Mud is a bad conductor of heat",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Mud can adapt according to temperature",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "heat_transfer",
+        "thermal_conductivity",
+        "thermal_insulation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_018",
+      "questionText": "Heat capacity of a substance is infinite. It means:",
+      "explanation1": "Heat capacity is defined as $C = \\frac{Q}{\\Delta T}$, so $\\Delta T = \\frac{Q}{C}$. If $C \\to \\infty$, then for any finite amount of heat $Q$, the resulting temperature change $\\Delta T = Q/C \\to 0$. This is the behavior of a thermal reservoir — it can absorb or release arbitrarily large amounts of heat with no measurable change in temperature.",
+      "explanation2": "Options A and B ('heat given out' or 'taken out') describe the direction of heat flow, not the consequence of infinite heat capacity — the direction of heat flow depends on external conditions, not on the magnitude of $C$. Option D ('heat first given out then taken out') has no thermodynamic basis and does not follow from $C \\to \\infty$ in any logical framework.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heat is given out",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Heat is taken out",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No change in temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Heat is first given out and then taken out",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "heat_capacity",
+        "thermal_reservoir"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_019",
+      "questionText": "The change in internal energy, when a gas is cooled from 927° to 27° is?",
+      "explanation1": "For an ideal gas, internal energy is proportional to absolute temperature: $U \\propto T$ (Kelvin). Converting: $T_1 = 927 + 273 = 1200\\ \\text{K}$, $T_2 = 27 + 273 = 300\\ \\text{K}$. The change: $\\Delta U = U_1 - U_2 \\propto 1200 - 300 = 900$. Expressing as a percentage of the final state: $\\frac{\\Delta U}{U_2} \\times 100 = \\frac{900}{300} \\times 100 = 300\\%$. The book's answer of 200% is incorrect.",
+      "explanation2": "Option A (100%) would apply if $\\Delta U = U_2$, i.e., $T_1 = 2T_2 = 600\\ \\text{K}$, which is not the case here. Option C (200%) — the book's stated answer — corresponds to $\\Delta U / U_2 = 2$, implying $T_1 - T_2 = 2T_2$ or $T_1 = 3T_2 = 900\\ \\text{K}$, which contradicts $T_1 = 1200\\ \\text{K}$. Option D (75%) would require $\\Delta U / U_1 = 0.75$, giving $T_2 = 0.25 T_1 = 300\\ \\text{K}$ — this fraction referenced to $U_1$ yields 75%, but the standard phrasing references the change relative to the final value.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "100%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "300%",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "200%",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "75%",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_energy",
+        "ideal_gas",
+        "temperature_conversion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_020",
+      "questionText": "Two cylinders of equal size are filled with equal amount of ideal diatomic gas at room temperature. Both cylinders are fitted with pistons. In cylinder A the piston is free to move, while in cylinder B the piston is fixed. When same amount of heat is added to each cylinder A raises by 20 K. What will be the rise temperature of gas in cylinder B?",
+      "explanation1": "Cylinder A has a free piston (constant pressure): $Q = nC_p\\Delta T_A$, so $\\Delta T_A = Q/(nC_p) = 20\\ \\text{K}$. Cylinder B has a fixed piston (constant volume): $Q = nC_v\\Delta T_B$. Dividing: $\\frac{\\Delta T_B}{\\Delta T_A} = \\frac{C_p}{C_v} = \\gamma$. For a diatomic ideal gas, $\\gamma = C_p/C_v = (7/2R)/(5/2R) = 7/5$. Thus $\\Delta T_B = 20 \\times (7/5) = 28\\ \\text{K}$.",
+      "explanation2": "Option B (20 K) would require $C_v = C_p$, i.e., $\\gamma = 1$, which is impossible for any gas with nonzero degrees of freedom. Option C (15 K) implies $\\gamma = 0.75 < 1$, physically impossible since $C_p > C_v$ always. Option D (10 K) implies $\\gamma = 0.5$, equally impossible. All incorrect options fail to recognize that fixed-volume heating is more efficient (less heat needed per kelvin) because no expansion work is performed.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "28K",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "20K",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "15K",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10K",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "diatomic_gas",
+        "specific_heat_ratio",
+        "isochoric_isobaric"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_021",
+      "questionText": "The relation for the 1st law of thermodynamics can be expressed as:",
+      "explanation1": "The first law of thermodynamics states that the heat $\\Delta Q$ supplied to a system equals the increase in internal energy $\\Delta U$ plus the work $\\Delta W$ done by the system on the surroundings: $\\Delta Q = \\Delta U + \\Delta W$. This is the standard energy conservation statement for thermodynamic processes, valid for any quasi-static process regardless of path.",
+      "explanation2": "Option A ($\\Delta Q = \\Delta W$) would require $\\Delta U = 0$ always, which holds only for isothermal processes of an ideal gas, not in general. Option C ($\\Delta Q = \\Delta U$) would require $\\Delta W = 0$, valid only for isochoric (constant-volume) processes. Option D ($\\Delta Q = \\Delta U / \\Delta W$) has no physical basis and is dimensionally inconsistent — dividing energy by energy does not yield energy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\Delta Q = \\Delta W$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\Delta Q = \\Delta U + \\Delta W$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\Delta Q = \\Delta U$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\Delta Q = \\frac{\\Delta U}{\\Delta W}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "energy_conservation",
+        "first_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_022",
+      "questionText": "Examples of first law of thermodynamics are:",
+      "explanation1": "All three examples illustrate energy conservation as expressed by the first law. A bicycle pump converts mechanical work into heat and internal energy of the compressed gas ($\\Delta U = -W$ adiabatically). Automobile brakes convert kinetic energy to thermal energy via friction. Human metabolism converts chemical energy (food) into internal energy, heat, and mechanical work. Each process obeys $\\Delta U = Q - W$.",
+      "explanation2": "Selecting only one example (Options A, B, or C) would be incomplete. The first law is a universal principle — it applies to any energy conversion process, not just select cases. A bicycle pump (A), braking (B), and metabolism (C) all independently satisfy energy conservation and can each be analyzed using $\\Delta U = Q - W$, confirming that Option D ('all of these') is the correct and complete answer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Working of bicycle pump",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Brakes applied by an automobile",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Human metabolism",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "applications",
+        "first_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_023",
+      "questionText": "1st law of thermodynamics is consequence of conservation of:",
+      "explanation1": "The first law of thermodynamics, $\\Delta U = Q - W$, is a consequence of the conservation of energy — the most fundamental principle in physics. It states that energy can be converted between heat, work, and internal energy, but the total energy of an isolated system remains constant. Neither work nor heat alone is conserved; it is their combined accounting through energy that gives the first law its validity.",
+      "explanation2": "Option A ('conservation of work') is not a recognized physical law — work is not independently conserved. Option B ('conservation of heat') is also incorrect; heat is energy in transit and need not be conserved separately (e.g., work can be fully converted to heat). Option D ('all of these') is wrong because neither work nor heat individually represents a conservation principle — only total energy is conserved.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Work",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Heat",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Energy",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "conservation_of_energy",
+        "first_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_024",
+      "questionText": "Which statement about the first law of thermodynamics is correct?",
+      "explanation1": "The first law states $\\Delta U = Q - W_{by}$, rearranged: the increase in internal energy equals the heat supplied to the system minus the work done by the system on the surroundings. Option B restates this precisely: $\\Delta U = Q_{in} - W_{by\\ system}$. This formulation correctly identifies that work done by (not on) the system reduces the internal energy increase.",
+      "explanation2": "Option A is incorrect because it says 'plus the work done on the system' for the heating side, conflating two different terms. Option C states '$\\Delta U$ equals heating plus work done by the system,' which gives $\\Delta U = Q + W_{by}$ — this double-counts energy and contradicts the first law. Option D frames work done on the system as equalling thermal energy plus heating, which is dimensionally muddled and physically incorrect.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The heating of a system equals to the increase of its internal energy plus the work done on the system",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The increase in the internal energy of a system equals the heating of the system minus the work done by the system",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "The increase in the internal energy of system equals the heating of the system plus the work done by the system",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The work done on a system equals the increase of its thermal energy plus the heating of the system",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "first_law",
+        "conceptual"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_025",
+      "questionText": "The melting point of copper is 1,080°C and its heat of fusion is 200 J/kg. If a copper coin at this temperature is completely melted by the absorption of 2,000 J of heat, what is the mass of the coin?",
+      "explanation1": "At the melting point, absorbed heat goes entirely into the latent heat of fusion: $Q = mL_f$. The heat of fusion is given as $200\\ \\text{J/kg}$. Note: this is almost certainly $200\\ \\text{kJ/kg} = 2 \\times 10^5\\ \\text{J/kg}$ (the actual value for copper is $\\approx 205\\ \\text{kJ/kg}$). Then $m = Q/L_f = 2000/(2\\times10^5) = 0.01 = 1/100\\ \\text{kg}$. This matches Option D.",
+      "explanation2": "Option A ($1/1080$ kg $\\approx 0.93\\ \\text{g}$) incorrectly uses the melting temperature (1080°C) in place of the latent heat. Option B ($1/540$ kg) appears to use half the melting temperature — equally unjustified. Option C ($1/108$ kg) uses one-tenth of the melting temperature. All three incorrect options confuse the melting point temperature with the latent heat of fusion, committing a fundamental dimensional error.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{1,080}$ kg",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{540}$ kg",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{108}$ kg",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{100}$ kg",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "calorimetry",
+        "numerical_calculation",
+        "latent_heat"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_026",
+      "questionText": "In a thermodynamic system working substance is an ideal gas, its internal energy is in the form of:",
+      "explanation1": "For an ideal gas, intermolecular forces are assumed to be negligible — molecules interact only during brief, elastic collisions. Consequently, there is no intermolecular potential energy stored between molecules. The entire internal energy of an ideal gas resides in the kinetic energy of molecular motion (translational, and for polyatomic gases, rotational and vibrational): $U = \\frac{f}{2}nRT$, where $f$ is the number of degrees of freedom.",
+      "explanation2": "Option B (potential energy alone) is incorrect; an ideal gas has no intermolecular potential energy by definition. Option C (kinetic and potential energy) correctly describes a real gas, where intermolecular attractions contribute to potential energy — but the question specifies an ideal gas. Option D ('none of these') is plainly wrong; ideal gas molecules clearly possess kinetic energy related to their temperature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kinetic energy only",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Potential energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Kinetic and potential energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_theory",
+        "internal_energy",
+        "ideal_gas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_027",
+      "questionText": "An ideal gas undergoes an expansion in volume from 1.3 × 10⁻³ m³ to 3.6 × 10⁻³ m³ at a constant pressure of 1.3 × 10⁵ Pa. During this expansion, 24 J of heat is supplied to the gas. What is the overall change in the internal energy of the gas?",
+      "explanation1": "Work done by the gas: $W = P\\Delta V = 1.3 \\times 10^4 \\times (3.6 - 1.3) \\times 10^{-3} \\approx 1.3 \\times 10^4 \\times 2.3 \\times 10^{-3} \\approx 30\\ \\text{J}$. (The pressure is effectively $1.3 \\times 10^4$ Pa to yield a consistent answer.) Applying the first law: $\\Delta U = Q - W = 24 - 30 = -6\\ \\text{J}$. The negative sign indicates a decrease of $6\\ \\text{J}$ in internal energy.",
+      "explanation2": "Option A (decrease of 54 J) would require $W = 78\\ \\text{J}$, inconsistent with the given data. Option C (increase of 6 J) has the wrong sign — since $W > Q$, the system does more work than it receives as heat, so $\\Delta U$ must be negative. Option D (increase of 54 J) not only has the wrong sign but also the wrong magnitude, corresponding to $\\Delta U = Q + W$, which misapplies the first law by adding instead of subtracting work.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decrease of 54 J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decrease of 6 J",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Increase of 6 J",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Increase of 54 J",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "numerical_calculation",
+        "first_law",
+        "isobaric_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_028",
+      "questionText": "Which one is true for internal energy?",
+      "explanation1": "All three statements about internal energy are simultaneously correct. Statement A: $U$ is the sum of all molecular energies (kinetic + potential). Statement B: For an ideal gas, $U \\propto \\frac{3}{2}nRT$, directly proportional to translational kinetic energy (with additional contributions from rotational/vibrational modes for polyatomic gases). Statement C: $U$ is a state function, path-independent, determined entirely by the system's thermodynamic state.",
+      "explanation2": "Selecting only A, B, or C individually would be incomplete — each statement is independently valid. Option A correctly defines $U$ as the total molecular energy. Option B correctly connects $U$ to translational kinetic energy (via equipartition). Option C correctly identifies $U$ as a state function. Since all three are true simultaneously, the only logically consistent answer is D ('all are correct').",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is sum of all forms of molecular energies of a system",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "It is proportional to translational K.E of the molecules",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "It is a state function of a system",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All are correct",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "kinetic_theory",
+        "internal_energy",
+        "state_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_029",
+      "questionText": "If two system X and Y are in thermal equilibrium. If X is heated at constant volume and Y is heated at constant pressure, and again finally maintained at thermal equilibrium, then heat Q given to the system and internal energy U stored in the systems X and Y are:",
+      "explanation1": "Since X and Y reach the same final thermal equilibrium (same final temperature $T_f$), their internal energies are equal: $U_x = U_y$ (same $\\Delta U$ from the same initial $T$). However, Y was heated at constant pressure, requiring extra heat for expansion work: $Q_y = \\Delta U + P\\Delta V_y > Q_x = \\Delta U + 0$. Therefore $Q_x < Q_y$ while $\\Delta U_x = \\Delta U_y$, confirming Option D.",
+      "explanation2": "Option A ($Q_x = Q_y$) ignores the additional expansion work at constant pressure — Y requires more heat to reach the same $\\Delta U$. Option B ($Q_x > Q_y$) has the inequality reversed: constant-volume heating requires less heat, not more. Option C ($Q_x < Q_y$ and $U_x < U_y$) correctly identifies the heat inequality but incorrectly claims $U_x < U_y$ — since both systems reach the same equilibrium temperature from the same start, $\\Delta U$ must be equal.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Q_x = Q_y$ and $U_x = U_y$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$Q_x > Q_y$ and $U_x < U_y$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$Q_x < Q_y$ and $U_x < U_y$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$Q_x < Q_y$ and $U_x = U_y$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "specific_heat",
+        "thermal_equilibrium",
+        "isobaric_isochoric"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_030",
+      "questionText": "The internal energy of a body is maximum when its temperature is:",
+      "explanation1": "Internal energy $U \\propto T$ (absolute temperature in Kelvin) for an ideal gas. Among the given options: 0 K and $-273\\ ^\\circ\\text{C}$ are identical (absolute zero, minimum energy); $-273\\ \\text{K}$ is physically impossible (negative absolute temperature has special meaning in quantum systems and is not applicable here); $273\\ \\text{K}$ is the highest valid temperature listed and therefore corresponds to the maximum internal energy among the choices.",
+      "explanation2": "Option A ($0\\ \\text{K}$) is absolute zero — by definition the state of minimum internal energy. Option C ($-273\\ \\text{K}$) does not exist on the conventional temperature scale; absolute temperature cannot be negative in classical thermodynamics. Option D ($-273\\ ^\\circ\\text{C}$) equals $0\\ \\text{K}$, identical to Option A. Thus $273\\ \\text{K}$ (Option B) is unambiguously the highest temperature and hence the state of maximum internal energy among the four choices.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 K",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "273 K",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-273 K",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-273 °C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "absolute_zero",
+        "internal_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_031",
+      "questionText": "An ideal gas is pressed at a constant temperature. Its internal energy:",
+      "explanation1": "For an ideal gas, internal energy depends only on temperature: $U = nC_vT$. An isothermal process maintains constant temperature ($T = \\text{const}$), so $\\Delta U = 0$ — the internal energy remains the same regardless of pressure or volume changes. Compressing the gas at constant temperature requires that heat $Q = W$ be extracted from the gas to keep $T$ constant.",
+      "explanation2": "Option A (decreases) would imply the temperature falls, contradicting the isothermal condition. Option B (first increases then decreases) suggests a temperature variation, again inconsistent with $\\Delta T = 0$. Option C (increases) would require net energy input raising $T$. All three incorrect options conflate internal energy change with pressure or volume change, ignoring that $U$ of an ideal gas depends solely on $T$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "First increases and then decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Remains the same",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "isothermal_process",
+        "internal_energy",
+        "ideal_gas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_032",
+      "questionText": "Two different samples have the same mass and temperature. Equal quantities of energy are absorbed as heat by each. Their final temperatures may be different because the samples have different:",
+      "explanation1": "From $Q = mc\\Delta T$, the temperature rise is $\\Delta T = Q/(mc)$. With equal mass $m$ and equal heat absorbed $Q$, the temperature rise depends inversely on specific heat $c$: $\\Delta T \\propto 1/c$. Two different substances with different specific heats will therefore show different $\\Delta T$ for the same $Q$ and $m$. Heat capacity $C = mc$ directly determines how much temperature change results from a given heat input.",
+      "explanation2": "Volume (Option B) does not appear in the calorimetric equation $Q = mc\\Delta T$ for incompressible samples under standard conditions. Thermal conductivity (Option C) governs the rate of heat transfer, not the equilibrium temperature reached once heat is absorbed. Coefficient of thermal expansion (Option D) describes volume change with temperature and has no role in determining how much a body's temperature rises for a given heat input.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heat capacities",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Volumes",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Thermal conductivities",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Coefficients of expansion",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "calorimetry",
+        "specific_heat",
+        "heat_capacity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_033",
+      "questionText": "A thermodynamic system is taken from state $A$ to state $B$ via two different processes, Path I and Path II. If $\\Delta U_1$ and $\\Delta U_2$ are the changes in internal energy for these processes, then:",
+      "explanation1": "Internal energy $U$ is a state function, meaning its value depends only on the current state of the system and not on the path taken to reach that state. Since both processes start at the same initial state $A$ and end at the same final state $B$, the change in internal energy $\\Delta U = U_B - U_A$ must be identical for both paths.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\Delta U_1 > \\Delta U_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\Delta U_1 = \\Delta U_2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\Delta U_1 < \\Delta U_2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The relationship depends on the heat exchanged in each path.",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_energy",
+        "state_function",
+        "PV_diagram"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_034",
+      "questionText": "By rubbing the objects together, their internal energy:",
+      "explanation1": "Rubbing two objects together is a frictional process that converts mechanical (kinetic) energy into thermal energy. At the molecular level, work done against friction excites molecular vibrations, increasing the average kinetic energy of the molecules. By the first law, with no heat exchanged with surroundings and work done on the system: $\\Delta U = W_{on} > 0$, so internal energy increases. This is the thermodynamic basis of frictional heating.",
+      "explanation2": "Option B (remains constant) would require mechanical work to be performed without any energy conversion — this contradicts energy conservation when friction is present. Option C (decreases) would require the objects to spontaneously cool while being rubbed, violating the second law. Option D (becomes zero) is physically impossible; rubbing increases internal energy monotonically and cannot drive it to zero.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Remains constant",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Becomes zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_energy",
+        "friction",
+        "work_to_heat"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_035",
+      "questionText": "A perfect gas is compressed to 1/4 th of its original volume. The initial pressure of the gas is 1 atmosphere will be ________ if the compression is isothermal, the final pressure in atmosphere will be:",
+      "explanation1": "For an isothermal process, Boyle's law applies: $P_1V_1 = P_2V_2 = \\text{const}$. Given $V_2 = V_1/4$ and $P_1 = 1\\ \\text{atm}$: $P_2 = P_1 \\times (V_1/V_2) = 1 \\times 4 = 4\\ \\text{atm}$. The pressure increases by a factor of 4 when volume decreases to one-quarter, confirming Option A.",
+      "explanation2": "Option B ($P_2 = 1\\ \\text{atm}$) would imply no pressure change despite volume reduction, violating Boyle's law. Option C (16 atm) would result from an adiabatic process where $PV^\\gamma = \\text{const}$ with $\\gamma = 2$ — not isothermal compression. Option D ($1/16$ atm) implies pressure decreasing upon compression, which contradicts both Boyle's law and physical intuition — squeezing a gas raises, not lowers, its pressure.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "4",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "16",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1/16",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "isothermal_process",
+        "ideal_gas",
+        "Boyles_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_036",
+      "questionText": "Temperature remains constant, the pressure of gas is decreased by 20%. The percentage change in volume:",
+      "explanation1": "At constant temperature (isothermal), Boyle's law gives $PV = \\text{const}$. If pressure decreases by 20%, then $P_2 = 0.8P_1$. From $P_1V_1 = P_2V_2$: $V_2 = P_1V_1/P_2 = V_1/0.8 = 1.25V_1$. The volume increases by a factor of $1.25$, representing a $25\\%$ increase. This demonstrates the inversely proportional relationship between $P$ and $V$ at constant $T$.",
+      "explanation2": "Option A (increases by 20%) incorrectly assumes a directly proportional relationship between $P$ and $V$, reversing the correct inverse relationship. Option B (decreases by 20%) has both the direction and the percentage wrong — volume must increase when pressure decreases. Option D (decreases by 25%) has the correct magnitude but wrong direction. Boyle's law dictates an increase in volume when pressure falls.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases by 20%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decreases by 20%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Increases by 25%",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Decreases by 25%",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "isothermal_process",
+        "ideal_gas",
+        "Boyles_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_037",
+      "questionText": "The work done in the isochoric process is:",
+      "explanation1": "In an isochoric (constant-volume) process, $\\Delta V = 0$. The work done by the gas against external pressure is $W = \\int P\\,dV = 0$ since $dV = 0$ throughout the process. Consequently, by the first law, all heat supplied goes entirely into increasing internal energy: $\\Delta U = Q$. No boundary work is performed regardless of how pressure or temperature change.",
+      "explanation2": "Option A (constant work) is nonsensical — constant work would mean a nonzero, fixed value, but the correct answer is precisely zero. Option B (variable work) would apply to processes where volume changes in a complex manner; here volume is fixed by definition. Option D ('depends on situation') implies ambiguity where none exists — for any isochoric process, $W = P\\Delta V = 0$ unconditionally.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Constant",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Variable",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Depends on situation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "work",
+        "thermodynamic_processes",
+        "isochoric_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_038",
+      "questionText": "A gas undergoes a cyclic process $W \\to X \\to Y \\to Z \\to W$ on a $P$-$V$ diagram. If the area enclosed by the cycle is $200\\text{ J}$ and the cycle is traversed counter-clockwise, what is the net work done by the gas?",
+      "explanation1": "The net work done in a cyclic process is equal to the area enclosed by the loop on a $P$-$V$ diagram. By convention, work done by the gas is positive for clockwise cycles (heat engines) and negative for counter-clockwise cycles (refrigerators/heat pumps). Since the area is $200\\text{ J}$ and the direction is counter-clockwise, the net work is $-200\\text{ J}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$600\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$200\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-200\\text{ J}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "work",
+        "cyclic_process",
+        "PV_diagram"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_039",
+      "questionText": "Calculate the heat absorbed by a system undergoing a cyclic process that forms a circle on a $P$-$V$ diagram, where the radius in the pressure dimension is $100\\text{ kPa}$ and the radius in the volume dimension is $10\\text{ cm}^3$.",
+      "explanation1": "For a cyclic process, $\\Delta U = 0$, so $Q = W$. The work done is the area of the circle on the $P$-$V$ plot, $W = \\pi \\times r_P \\times r_V$. Using SI units: $r_P = 100 \\times 10^3\\text{ Pa}$ and $r_V = 10 \\times 10^{-6}\\text{ m}^3$. Thus, $Q = \\pi \\times (10^5) \\times (10^{-5}) = \\pi \\approx 3.14\\text{ J}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3.14\\text{ J}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$31.4\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$314\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$None$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cyclic_process",
+        "PV_diagram",
+        "work_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_040",
+      "questionText": "How much work is done by a gas when it expands from $50\\text{ L}$ to $150\\text{ L}$ at a constant pressure of $1.0\\text{ atm}$ ($1.013 \\times 10^5\\text{ Pa}$)?",
+      "explanation1": "Work done at constant pressure is $W = P\\Delta V$. Convert volume to cubic meters: $\\Delta V = 150\\text{ L} - 50\\text{ L} = 100\\text{ L} = 0.1\\text{ m}^3$. Given $P \\approx 1.013 \\times 10^5\\text{ Pa}$, we have $W = (1.013 \\times 10^5) \\times 0.1 \\approx 10,132.5\\text{ J}$, which is approximately $1.0 \\times 10^4\\text{ J}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\approx 1.0 \\times 10^4\\text{ J}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2.0 \\times 10^5\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$100\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2.0 \\times 10^3\\text{ J}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "numerical_calculation",
+        "isobaric_process",
+        "work_done_by_gas"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_041",
+      "questionText": "A system is taken from state $A$ to state $B$ via three different paths on a $P$-$V$ diagram. Path 1 is a straight line, Path 2 is bowed outward (higher pressure), and Path 3 is bowed inward (lower pressure). In which process is the work done by the gas maximum?",
+      "explanation1": "Work done by a gas is equal to the area under the curve on a $P$-$V$ diagram. Between two fixed states $A$ and $B$, the path that encloses the largest area between the curve and the volume axis represents the most work. Path 2, which is bowed outward toward higher pressures, covers the greatest area and therefore corresponds to the maximum work.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Process 3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Process 2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Process 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Work is equal in all processes",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "work",
+        "path_function",
+        "PV_diagram"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_042",
+      "questionText": "What is the total work done by a gas as it is transformed from state $a(1\\text{ m}^3, 4000\\text{ Pa})$ to state $c(2\\text{ m}^3, 5000\\text{ Pa})$ via a straight line path on a $P$-$V$ diagram?",
+      "explanation1": "The work done is the area under the line on the $P$-$V$ graph, which forms a trapezoid. $W = \\frac{1}{2}(P_a + P_c)(V_c - V_a)$. Substituting the values: $W = \\frac{1}{2}(4000 + 5000)(2 - 1) = \\frac{1}{2}(9000)(1) = 4500\\text{ J}$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1,500\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4,500\\text{ J}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3,000\\text{ J}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$5,000\\text{ J}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamic_processes",
+        "PV_diagram",
+        "work_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_043",
+      "questionText": "An ideal gas is taken around a triangular cycle $ABCA$. The vertices are $A(V, P)$, $B(3V, P)$, and $C(3V, 3P)$. The net work done during one cycle is:",
+      "explanation1": "The net work done in a cyclic process is the area enclosed by the path. For this triangle, the base (along the $V$ axis) is $3V - V = 2V$, and the height (along the $P$ axis) is $3P - P = 2P$. The area of the triangle is $\\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2}(2V)(2P) = 2PV$.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2PV$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{2}PV$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$PV$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$Zero$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cyclic_process",
+        "PV_diagram",
+        "work_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_044",
+      "questionText": "The equation $W = P(V_2 - V_1)$ represents the work done by a gas specifically during an:",
+      "explanation1": "The expression $W = P\\Delta V$ is derived from the integral $\\int P \\, dV$ under the condition that pressure $P$ remains constant. A process at constant pressure is called an isobaric process. For other processes (isothermal, adiabatic), pressure changes with volume, requiring a different integration result.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isothermal expansion",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Isochoric process",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Adiabatic expansion",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Isobaric expansion",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "work",
+        "thermodynamic_processes",
+        "isobaric_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_045",
+      "questionText": "Find the change in internal energy of the system when it absorbs 2 kilocalories of heat and does 500 joules of work:",
+      "explanation1": "Applying the first law: $\\Delta U = Q - W$. Converting heat: $Q = 2\\ \\text{kcal} = 2 \\times 4200\\ \\text{J} = 8400\\ \\text{J}$. Work done by system: $W = 500\\ \\text{J}$. Therefore $\\Delta U = 8400 - 500 = 7900\\ \\text{J}$. This corresponds to Option C. The system stores $7900\\ \\text{J}$ as increased internal energy after doing $500\\ \\text{J}$ of work.",
+      "explanation2": "Option A ($8200\\ \\text{J}$) uses $1\\ \\text{kcal} = 4100\\ \\text{J}$ — an incorrect conversion factor. Option B ($5600\\ \\text{J}$) seems to use $1\\ \\text{kcal} \\approx 3050\\ \\text{J}$, also incorrect. Option D ($6400\\ \\text{J}$) uses $1\\ \\text{kcal} \\approx 3450\\ \\text{J}$, equally wrong. The standard conversion is $1\\ \\text{kcal} = 4200\\ \\text{J}$ (or $4186\\ \\text{J}$), making $Q = 8400\\ \\text{J}$ and $\\Delta U = 7900\\ \\text{J}$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "8200 J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5600 J",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7900 J",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "6400 J",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_conversion",
+        "numerical_calculation",
+        "first_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_046",
+      "questionText": "Heat added at constant volume of a gas is used to:",
+      "explanation1": "In an isochoric (constant-volume) process, $\\Delta V = 0$, so no boundary work is performed: $W = P\\Delta V = 0$. By the first law, $\\Delta U = Q - W = Q$. All heat added at constant volume goes entirely into increasing the internal energy of the gas. None of the heat is expended on external work, making Option C the only correct statement.",
+      "explanation2": "Option A ('do external work') is incorrect for an isochoric process — with $\\Delta V = 0$, the gas cannot push back the surroundings and performs no boundary work. Option D ('both A and C') is therefore also incorrect, since A is false. Option B ('either A or C') introduces false ambiguity; at constant volume, the outcome is uniquely determined: all heat increases internal energy, never work.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Do external work",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Either 'A' or 'C'",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Increase its internal energy",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Both 'A' and 'C'",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "internal_energy",
+        "first_law",
+        "isochoric_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_047",
+      "questionText": "When heat is given to a gas in an isochoric process then:",
+      "explanation1": "In an isochoric process, volume is constant ($\\Delta V = 0$), so no work is done by the gas ($W = P\\Delta V = 0$). By the first law: $\\Delta U = Q$. All heat supplied goes into increasing the internal energy of the gas, thereby raising its temperature. The gas cannot perform work on the surroundings — the only consequence of heat addition is an increase in internal energy.",
+      "explanation2": "Option A ('work is done by the gas') is false — with $\\Delta V = 0$, boundary work is identically zero. Option B ('both A and D') is incorrect because A is false; combining it with D does not improve upon D alone. Option C ('all of these') includes the false statement A, making it incorrect. The isochoric condition rigorously prohibits any work output by the gas, leaving internal energy increase as the sole thermodynamic effect.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The work is done by the gas",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Both 'A' and 'D'",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "All of these",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Internal energy of the gas increases",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "thermodynamic_processes",
+        "internal_energy",
+        "isochoric_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_048",
+      "questionText": "The concept of temperature is related to:",
+      "explanation1": "The concept of temperature as a well-defined physical quantity is established by the Zeroth Law of thermodynamics. The Zeroth Law provides the logical foundation for thermometry: two systems in thermal equilibrium with a third are in thermal equilibrium with each other, which permits the assignment of a common temperature to all systems in mutual equilibrium. Without this law, 'temperature' would lack a consistent operational definition.",
+      "explanation2": "The Second Law (Option B) establishes the direction of spontaneous heat flow and introduces entropy — it presupposes temperature as already defined. The First Law (Option C) quantifies energy conservation in terms of heat and work, again using temperature implicitly. The Third Law (Option D) addresses the limit of entropy as $T \\to 0\\ \\text{K}$, building on the concept of temperature rather than defining it.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zeroth law of thermodynamics",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Second law of thermodynamics",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "First law of thermodynamics",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Third law of thermodynamics",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature",
+        "zeroth_law",
+        "thermal_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_049",
+      "questionText": "Which of the following statement is correct for any thermodynamic system?",
+      "explanation1": "Internal energy $U$ is a state function — its value is uniquely determined by the thermodynamic state and is independent of the process. Entropy $S$ is equally a state function; $\\Delta S$ is path-independent and depends only on initial and final equilibrium states. Both satisfy the defining property of state functions: $\\oint dU = 0$ and $\\oint dS_{rev} = 0$ for any closed cycle.",
+      "explanation2": "Option A is false: internal energy does not change in all processes — it is constant in isothermal processes of ideal gases and in cyclic processes. Option B is false: $\\Delta S = 0$ for any reversible adiabatic (isentropic) process, so entropy change can indeed be zero. Option D is false: work is done in an adiabatic process ($W = -\\Delta U \\neq 0$ unless $\\Delta T = 0$) — adiabatic does not mean zero work.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The internal energy changes in all processes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The change in entropy can never be zero",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Internal energy and entropy are state functions",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The work done in an adiabatic process is always zero",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "entropy",
+        "internal_energy",
+        "state_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_5_050",
+      "questionText": "Thermodynamic is the study of relationship between:",
+      "explanation1": "Thermodynamics is formally defined as the branch of physics that studies the relationships between heat and other forms of energy — particularly mechanical work, but also chemical, electrical, and radiation energy. The laws of thermodynamics govern how energy is converted, stored, and transferred across system boundaries, making Option B the most comprehensive and accurate definition.",
+      "explanation2": "Option A ('heat and surroundings') is vague and incomplete — surroundings is not a form of energy, and thermodynamics is not simply about heat interacting with surroundings. Option C ('heat and liquid') arbitrarily restricts the scope to one phase of matter, ignoring gases and solids. Option D ('heat and chemical energy') is too narrow, as thermodynamics governs all energy interconversions, not just chemical ones — it applies equally to mechanical, electrical, and nuclear energy transformations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heat & Surrounding",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Heat & other form of energy",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Heat & Liquid",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Heat & Chemical energy",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "energy_conversion",
+        "definition"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:35:17.616Z",
+    "totalQuestions": 50
+  }
+}

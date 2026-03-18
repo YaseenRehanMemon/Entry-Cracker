@@ -1,0 +1,1985 @@
+{
+  "name": "Electromagnetic Induction",
+  "slug": "phy-ch14",
+  "sortOrder": 14,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_012",
+      "questionText": "Where the several secondaries the transformer are used, for different voltages is required?",
+      "explanation1": "The correct answer is D. Multiple secondary windings providing different voltages are used in televisions (A) for various circuits (CRT, electronics, tuner), radios (B) for different stages (RF, IF, audio amplification), and electric stoves (C) for different heating elements or control circuits. Transformers with multiple secondaries allow a single primary to supply various voltage requirements simultaneously. This design is efficient and compact compared to using separate transformers. All three appliances benefit from having multiple voltage levels available from one transformer unit, making 'All of them' the comprehensive correct answer.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Television",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Radio",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Stove",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "series_wound",
+        "shunt_wound",
+        "motor_configurations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_013",
+      "questionText": "In order to improve the efficiency of the transformer",
+      "explanation1": "Transformer efficiency is improved by minimizing all types of losses. Laminated core pieces reduce eddy current losses by breaking up circulating current paths. A material with a small hysteresis loop area reduces hysteresis losses during magnetization cycles. Pure copper wire minimizes ohmic (I²R) losses in the windings due to its low resistance. All three measures collectively enhance transformer efficiency.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Core pieces should be laminated",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Hysteresis loop is of small area",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Wire should be of pure copper",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "back_emf",
+        "motor_startup",
+        "motional_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_014",
+      "questionText": "The emf produced by motion of a coil across a magnetic field is called",
+      "explanation1": "When a conductor or coil moves through a magnetic field, the emf generated due to this physical motion is specifically called motional emf. It arises from the magnetic force ($F = qvB$) acting on charge carriers in the moving conductor. While motional emf is a type of induced emf (governed by Faraday's law), the term 'motional emf' specifically emphasizes that the induction results from mechanical motion rather than a time-varying magnetic field.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Induced emf",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Self-induced emf",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Motional emf",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "emf",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "flux_linkage",
+        "magnetic_permeability",
+        "transformer_core"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_001",
+      "questionText": "e.m.f. induced in a circuit according to Faraday's law depends on the",
+      "explanation1": "Faraday's Law of Electromagnetic Induction states that the magnitude of the induced electromotive force (emf) in a circuit is directly proportional to the time rate of change of magnetic flux through the circuit. Mathematically, $\\epsilon = -N \\frac{\\Delta \\Phi}{\\Delta t}$. It is not the total amount of flux that matters, but how quickly that flux is being altered.",
+      "explanation2": "Options A, C, and D are incorrect because they focus on static values or the total amount of change without considering time. A very large change in flux occurring over an infinite time would induce zero emf. The induction process is fundamentally dynamic, requiring a non-zero derivative of flux with respect to time.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "maximum magnetic flux",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "rate of change of magnetic flux",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "change in magnetic flux",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "initial magnetic flux",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "faradays_law",
+        "electromagnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_002",
+      "questionText": "Current produced by moving the loop of wire across a magnetic field is called",
+      "explanation1": "When a conductor moves through a magnetic field, the free charges within the conductor experience a magnetic force that drives them to one end, creating a potential difference. If the conductor is part of a closed loop, this potential difference (induced emf) drives a flow of charge. This specific type of current, generated by changing magnetic environments, is termed 'induced current'.",
+      "explanation2": "Option A and B are incorrect as they describe the steady-state nature of the current (Alternating or Direct) rather than the mechanism of its creation. While an induced current can be AC or DC depending on the motion, its fundamental name based on its origin is 'induced'. Option D is a statistical measure of current, not a type of current generation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.C current",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "D.C current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "induced current",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "mean square current",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "motional_emf",
+        "induced_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_003",
+      "questionText": "A metal rod of 25 cm length is moving at a speed of 0.5m/sec in direction perpendicular to 0.25T magnetic field. E.m.f produced in the rod is",
+      "explanation1": "Motional emf is calculated using the formula $\\epsilon = vBL \\sin \\theta$. Given a length $L = 0.25 m$ (25 cm), velocity $v = 0.5 m/s$, and magnetic field $B = 0.25 T$, with motion perpendicular to the field ($\\sin 90^\\circ = 1$), the calculation is: $\\epsilon = 0.5 \\times 0.25 \\times 0.25 = 0.03125 V$. This is the potential difference established across the ends of the rod.",
+      "explanation2": "Option A is incorrect as it would imply no motion or no field. Option B and C are results of decimal placement errors or failing to convert centimeters to meters correctly. In physics problems, maintaining consistent SI units (meters, seconds, Tesla) is essential to obtain the correct result in Volts.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 volt",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.125 volt",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "31.25 volt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.03125 volt",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "motional_emf",
+        "physics_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_004",
+      "questionText": "The emf induced in a conductor of unit length moving with unit velocity at right angles to a magnetic field is equal to",
+      "explanation1": "The formula for motional emf is $\\epsilon = vBL$. If we set the conductor to have unit length ($L = 1$) and move it with unit velocity ($v = 1$) at right angles to the field ($\\sin 90^\\circ = 1$), the equation simplifies to $\\epsilon = B$. Thus, the induced emf under these unit conditions is numerically equal to the magnetic flux density (or magnetic induction) of the field.",
+      "explanation2": "Option B is incorrect as torque is a turning effect involving force and a lever arm. Option C is incorrect because mutual induction involves two separate coils and a changing current. Option D is the name of the phenomenon itself, but the question asks what physical quantity the emf is *equal to* under the specified unit conditions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Magnetic flux density",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Torque",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Mutual induction",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Motional emf",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "unit_analysis",
+        "magnetic_flux_density",
+        "motional_emf"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_005",
+      "questionText": "A jet plane is flying horizontally at a speed of 1600 km/hour. What is the potential difference developed between the tips of its wings if the wing span is 25m? Earth's magnetic field at the location is 0.4 gauss and the angle of dip is 30°.",
+      "explanation1": "The correct answer is B. The induced EMF is $\\epsilon = B_v l v$, where $B_v$ is the vertical component of Earth's magnetic field. Given: $v = 1600 km/h = 444.44 m/s$, $l = 25 m$, $B = 0.4 G = 0.4 \\times 10^{-4} T$, dip angle $= 30°$. The vertical component: $B_v = B \\sin(30°) = 0.4 \\times 10^{-4} \\times 0.5 = 0.2 \\times 10^{-4} T$. Therefore: $\\epsilon = (0.2 \\times 10^{-4})(25)(444.44) = 0.222 V \\approx 222 mV$. This is closest to 250 mV (option B). The calculation uses motional EMF from the conductor (wings) cutting through Earth's magnetic field.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "25mV",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "250mV",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "500mV",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2.5V",
+          "isCorrect": false
+        },
+        {
+          "key": "E",
+          "text": "5V",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "faradays_law",
+        "electromagnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_006",
+      "questionText": "Lenz's law is a consequence of the law of conservation of:",
+      "explanation1": "The correct answer is D. Lenz's Law states that the direction of induced current opposes the change in magnetic flux that produced it. This is a direct consequence of the conservation of energy. If the induced current reinforced the change instead of opposing it, it would create a positive feedback loop generating unlimited energy without external work—a violation of energy conservation. The opposition ensures that mechanical work must be done to produce electrical energy, maintaining energy balance. This is why generators require mechanical input to produce electrical output.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "linear momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "angular momentum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "energy",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "faradays_law",
+        "electromagnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_007",
+      "questionText": "Lenz' law states that the direction of the induced emf and hence current",
+      "explanation1": "The correct answer is D. Lenz's Law specifically states that the direction of induced EMF and current always opposes the change in magnetic flux that produces it. This is mathematically represented by the negative sign in Faraday's Law: $\\epsilon = -N\\frac{d\\Phi}{dt}$. The opposition principle ensures energy conservation—if induced current aided the flux change, it would create perpetual motion. Option A is incorrect as the rate determines magnitude, not direction. Options B and C are incorrect; hand rules determine force or field directions in different contexts, not the fundamental principle of Lenz's Law.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "is determined by the rate of current flux",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "is found by the right hand rule",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "is found by the left hand rule",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Always opposes the cause producing it",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "motional_emf",
+        "induced_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_008",
+      "questionText": "The practical illustration of the phenomenon of mutual induction is",
+      "explanation1": "The correct answer is D. A transformer is the most common practical application of mutual induction, where changing current in the primary coil induces EMF in the secondary coil through their shared magnetic flux. The induced EMF is $\\epsilon_s = -M\\frac{dI_p}{dt}$, where $M$ is mutual inductance. Transformers efficiently transfer electrical energy between circuits at different voltages. While induction coils (C) also use mutual induction, transformers are the primary practical illustration in power systems. AC generators (A) and DC dynamos (B) primarily operate on electromagnetic induction (conductor moving in field), not mutual induction between coils.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.C generator",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "D.C dynamo",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "induction coil",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "transformer",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "faradays_law",
+        "electromagnetic_induction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_009",
+      "questionText": "The process by which an emf and hence current is generated in or induced in a conductor when there is a change in the magnetic flux linking the conductor is called:",
+      "explanation1": "The correct answer is A. Electromagnetic induction is the general phenomenon where an EMF and current are induced in a conductor due to changing magnetic flux. This is the fundamental process discovered by Faraday. Faraday's Law (C) is the mathematical equation ($\\epsilon = -N\\frac{d\\Phi}{dt}$) that describes this phenomenon, not the name of the process itself. Mutual Induction (B) is a specific case where changing current in one coil induces EMF in another. Electromagnetic interference (D) is unwanted coupling between circuits. The question asks for the process name, which is electromagnetic induction.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electromagnetic induction",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Mutual Induction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Faraday's law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electromagnetic interference",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "motional_emf",
+        "induced_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_010",
+      "questionText": "When the d.c motor may overloaded beyond its limits the motor may be burnt due to",
+      "explanation1": "When a DC motor is overloaded beyond its limits, it draws heavy current from the supply. This excessive current causes significant heating in the motor windings due to $I^2R$ losses (Joule heating). If this heavy current persists, the temperature can rise beyond the insulation rating, causing the motor windings to burn out. Low voltage would cause the motor to draw more current to maintain power, but the direct cause of burning is the heavy current itself.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Low voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Heavy current",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "High voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "armature",
+        "motor_design",
+        "generator_design"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_011",
+      "questionText": "In transformer, if the resistance of the coil is negligible then",
+      "explanation1": "In an ideal transformer with negligible coil resistance, the back emf (induced emf) in the primary coil is equal in magnitude and opposite in direction to the applied voltage. This is because, by Kirchhoff's voltage law: $V_{applied} + \\mathcal{E}_{back} = IR$. When $R \\approx 0$, then $\\mathcal{E}_{back} = -V_{applied}$. The negative sign indicates they are opposite in phase, which is consistent with Lenz's law.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Back emf is equal to applied voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Back emf is equal and opposite to applied voltage",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Back emf is less than applied voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_consumption",
+        "electrical_load",
+        "circuit_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_015",
+      "questionText": "The Lenz's law is in increase of induced",
+      "explanation1": "Lenz's law states that the direction of induced emf (and consequently induced current) is such that it opposes the change in magnetic flux that produced it. This opposition applies to all induced quantities: the induced emf, the resulting induced current, and the induced voltage. The law ensures conservation of energy by requiring that work must be done against this opposing effect to maintain the induction process.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Emf",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "joule_heating",
+        "eddy_currents",
+        "induction_heating"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_016",
+      "questionText": "Lamination of core of a transformer is to decrease the",
+      "explanation1": "Lamination involves constructing the transformer core from thin, insulated sheets of soft iron. When the alternating magnetic flux passes through the core, it induces circulating currents (eddy currents) in the core material. Lamination breaks up the continuous conductive paths, confining eddy currents to small loops within each thin sheet. This dramatically increases the effective resistance to eddy current flow, reducing the I²R power loss and improving transformer efficiency.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Eddy current loss",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Hysteresis",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electrical resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Inductance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "electromagnetic_induction",
+        "lenz_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_017",
+      "questionText": "Slip rings are used in the device",
+      "explanation1": "Slip rings are continuous circular rings used to transfer electrical current between stationary and rotating parts while maintaining continuous electrical contact. They are characteristic of AC generators (alternators), where they allow the AC current produced in the rotating coil to be transferred to the external circuit without changing its direction. DC motors and generators use split-ring commutators instead, which reverse the connection every half-cycle to produce unidirectional current.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.C. motor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "D.C. motor",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A.C. generator",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transformer",
+        "step_up_step_down",
+        "voltage_regulation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_018",
+      "questionText": "Multiple coils are wound around a cylindrical core to form the",
+      "explanation1": "Power dissipation in a transformer core is largely due to eddy currents. These are circulating currents induced in the solid volume of the core material by the alternating magnetic flux. Because the core has a non-zero electrical resistance, these currents dissipate energy as heat ($I^2R$). This is why transformer cores are laminated to minimize these current loops.",
+      "explanation2": "Options A and B are incorrect as current and voltage themselves are the carriers of power, not the causes of its loss. While copper wire resistance causes 'copper loss', the question specifically highlights eddy currents, which are the primary source of 'core loss' in transformers.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "D.C. motor",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Galvanometer",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Armature",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Generator",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "power_dissipation",
+        "eddy_currents",
+        "transformer_losses"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_019",
+      "questionText": "\"Load\" is any the device/machine which consume",
+      "explanation1": "The correct answer is B. In electrical circuit terminology, a 'load' is any device or machine that is connected to an electrical supply and consumes electrical energy to perform a function. Examples include resistors, motors, lamps, heaters, and electronic appliances. The load converts electrical energy into other forms such as light, heat, or mechanical work. In circuit analysis, the load is represented by an impedance $Z_L$ that draws current and dissipates or stores power.",
+      "explanation2": "Option A (mechanical energy) is a form of energy that a load may produce (e.g., a motor), but it is not what the load consumes. The input to any electrical load is always electrical energy. Option C (rotational energy) is a specific subtype of mechanical energy and applies only to rotating machines, not to loads in general. Option D is therefore incorrect. The defining characteristic of a load is that it draws electrical energy from the supply.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mechanical energy",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electrical energy",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Rotational energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetism",
+        "energy_conversion",
+        "electrical_load",
+        "electric_circuit"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_020",
+      "questionText": "The field coils on the armature coils are connected in",
+      "explanation1": "The correct answer is C. In DC machines (motors and generators) the field coils (stator windings that produce the main magnetic field) can be connected to the armature coils in either series or parallel depending on the machine type and application. A series-wound DC motor has field and armature windings connected in series; a shunt-wound (parallel) motor has them in parallel; and compound motors use both configurations simultaneously. Therefore, neither 'series only' nor 'parallel only' is universally correct.",
+      "explanation2": "Option A (series only) describes a series-wound machine, which has high starting torque but poor speed regulation. Option B (parallel) describes a shunt-wound machine, offering better speed regulation but lower starting torque. Neither single configuration covers all DC machine designs. Option C correctly encompasses both possibilities, reflecting the engineering reality that the connection type is chosen based on the required torque-speed characteristic.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Series",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Parallel",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Series or parallel",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "armature",
+        "dc_motor",
+        "field_coils",
+        "series_parallel_connection",
+        "electromagnetic_machines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_021",
+      "questionText": "When the motor is just start back emf is",
+      "explanation1": "The correct answer is A: zero. The back EMF (counter-electromotive force) in a DC motor is given by $\\varepsilon_\\text{back} = k\\phi\\omega$, where $k$ is a machine constant, $\\phi$ is the magnetic flux, and $\\omega$ is the angular velocity of the armature. At the instant of starting, the rotor is stationary ($\\omega = 0$), so $\\varepsilon_\\text{back} = 0$. This is why starting current is extremely large at start-up: the full supply voltage $V$ drives current through only the armature resistance $R_a$, giving $I_\\text{start} = V / R_a$, which can be many times the rated current.",
+      "explanation2": "Option B (maximum) is incorrect; back EMF reaches its maximum when the motor runs at full speed under no load. Option C (minimum) is effectively synonymous with zero at start-up, but the precise and physically meaningful answer is zero, not just 'minimum'. The consequence of zero back EMF at start is the need for starter resistors in large DC motors to limit the in-rush current and prevent damage to the armature windings.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "A maximum",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Minimum",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "back_emf",
+        "dc_motor",
+        "starting_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_022",
+      "questionText": "To enhance the magnetic flux, the primary and secondary coils are wound on",
+      "explanation1": "The correct answer is D. Transformer cores are made of soft iron because it has a high relative permeability ($\\mu_r$ up to several thousand), which greatly concentrates and guides the magnetic flux within the core. The transformer action depends on the changing magnetic flux $\\Phi$ linking both coils: $\\varepsilon = -N d\\Phi/dt$. A high-permeability soft iron core ensures that nearly all flux generated by the primary coil passes through the secondary coil, maximising the coupling coefficient and minimising flux leakage.",
+      "explanation2": "Option A (air core) has $\\mu_r = 1$, providing the weakest possible flux enhancement; air-core transformers are only used at very high radio frequencies. Option B (steel core) has higher permeability than air but also high retentivity and coercivity, leading to large hysteresis losses; it is not preferred for power transformers. Option C (wooden core) is a non-magnetic insulator with no ability to enhance magnetic flux. Soft iron is chosen for its high permeability combined with low retentivity, which minimises hysteresis losses in AC operation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Air cored",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Steel cored",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Wooden cored",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Soft iron cored",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "electromagnetic_induction",
+        "transformer",
+        "magnetic_permeability",
+        "soft_iron_core"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_023",
+      "questionText": "When a metallic and glass pots are put over a heater the metallic pot heated up earlier due to the",
+      "explanation1": "The correct answer is C. When a metallic pot is placed over a heater (which typically uses electromagnetic induction in an induction cooker, or is near a rapidly alternating magnetic field), eddy currents are induced in the conducting metal by Faraday's law of electromagnetic induction. These circulating currents ($I_\\text{eddy}$) dissipate power as heat according to $P = I^2 R$, directly heating the metal. Glass, being an electrical insulator, does not support eddy currents and therefore does not heat up by this mechanism.",
+      "explanation2": "Option A (resistance alone) is not the primary distinguishing mechanism between metal and glass; while metal has lower resistance, it is the induction of eddy currents that is the key. Option B (voltage is generated) describes the EMF induced, but it is the resulting current that causes heating. Option D is vague and not physically specific. The question context implies electromagnetic heating, which is exclusively due to induced (eddy) currents in the conductive metallic pot.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Voltage is generated",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Current is generated",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "electromagnetic_induction",
+        "eddy_currents",
+        "induction_heating"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_024",
+      "questionText": "The direction of induced emf is such as to oppose the cause producing it. Comment on this statement",
+      "explanation1": "The correct answer is C. The statement 'the direction of induced EMF is such as to oppose the cause producing it' is precisely Lenz's law. Lenz's law is a consequence of energy conservation and can be stated as: the induced current produces a magnetic field that opposes the change in flux that induced it. Mathematically it is incorporated into Faraday's law via the negative sign: $\\varepsilon = -\\frac{d\\Phi_B}{dt}$. The negative sign encodes the opposition described by Lenz.",
+      "explanation2": "Option A (Faraday's law) describes the magnitude of the induced EMF ($|\\varepsilon| = N |d\\Phi/dt|$) but does not specify the direction of opposition. Option B (Gauss's law) relates the electric flux through a closed surface to the enclosed charge ($\\oint \\mathbf{E} \\cdot d\\mathbf{A} = Q/\\varepsilon_0$) and is entirely unrelated to induction. Lenz's law is a separate statement about directionality that complements Faraday's quantitative law.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Faraday's law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Gauss's law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lenz's law",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "faradays_law",
+        "electromagnetic_induction",
+        "lenzs_law",
+        "induced_emf",
+        "direction_of_current"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_025",
+      "questionText": "A transformer is a device which",
+      "explanation1": "The correct answer is D. A transformer is a device that uses electromagnetic induction to transfer electrical energy between two circuits while changing (stepping up or stepping down) the AC voltage level. The voltage transformation ratio is $V_s / V_p = N_s / N_p$, where $N_s$ and $N_p$ are the numbers of turns on the secondary and primary coils respectively. A step-up transformer ($N_s > N_p$) increases voltage; a step-down transformer ($N_s < N_p$) decreases it. An ideal transformer transfers all energy with 100\\% efficiency, so it does not 'step up energy'.",
+      "explanation2": "Option A (steps up AC voltage only) is incomplete; transformers can step voltage in either direction. Option B (steps down only) is similarly incomplete. Option C (steps up energy) is physically incorrect: by conservation of energy, a transformer cannot increase total power ($P = VI$); when voltage increases, current decreases proportionally in an ideal transformer. Option D correctly states that a transformer does both steps up and steps down, depending on the turn ratio.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Steps up A.C voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Steps down",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Steps up energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a and b",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "turn_ratio",
+        "transformer",
+        "step_up",
+        "step_down",
+        "ac_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_026",
+      "questionText": "The power dissipation in the transformer is due to",
+      "explanation1": "The correct answer is C. Eddy currents are the primary source of power dissipation (loss) in a transformer core. When the alternating magnetic flux passes through the conducting iron core, it induces circulating currents (eddy currents) within the core material. These currents dissipate electrical energy as heat ($P = I^2 R$). To minimise eddy current losses, transformer cores are constructed from laminated sheets of silicon steel, each sheet insulated from its neighbours, which increases the effective resistance and reduces the magnitude of the induced currents.",
+      "explanation2": "In addition to eddy current losses, transformers also experience hysteresis losses (energy lost in repeatedly magnetising and demagnetising the core material) and copper losses ($I^2 R$ in the windings). However, the question specifically asks about the source of power dissipation in the core, which is eddy currents (option C). Options A and B (current and voltage alone) are not dissipation mechanisms by themselves. Option D (all of them) is too broad; the dominant core loss is attributed to eddy currents, making C the most precise and appropriate answer.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Eddy currents",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "eddy_currents",
+        "transformer_losses",
+        "core_loss",
+        "laminated_core"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_027",
+      "questionText": "To minimize the all power losses, the material of laminating should be of",
+      "explanation1": "The correct answer is C because soft iron possesses high magnetic permeability and low retentivity, which makes it an ideal material for transformer cores. Lamination of soft iron specifically targets the reduction of energy dissipation caused by eddy currents. By using a material that is easily magnetized and demagnetized, hysteresis losses are also significantly minimized, leading to higher efficiency in electrical power transmission systems.",
+      "explanation2": "Options A, B, and D are incorrect because steel, nickel, and cobalt have higher magnetic retentivity compared to soft iron. Steel, in particular, has high hysteresis loss, meaning significant energy would be wasted as heat during each cycle of magnetization. Nickel and cobalt are ferromagnetic but lack the specific magnetic soft properties required to keep power losses at the absolute minimum required for efficient transformer operation.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Steel",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Nickel",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Soft iron",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Cobalt",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "eddy_currents",
+        "transformer_core",
+        "magnetic_materials"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_028",
+      "questionText": "Which quantity is increased in step-down transformer?",
+      "explanation1": "The correct answer is A because a step-down transformer is designed to decrease the voltage from the primary to the secondary coil. According to the principle of conservation of energy (and assuming an ideal transformer where power $P = VI$ is constant), a decrease in voltage must be accompanied by a proportional increase in current. Therefore, in the secondary winding of a step-down transformer, the current is higher than in the primary winding.",
+      "explanation2": "Option B is incorrect because voltage is decreased, not increased, in a step-down transformer. Option C is incorrect because power remains constant in an ideal transformer and decreases slightly in a real one due to losses; it cannot increase. Option D is incorrect because a transformer does not change the frequency of the alternating current; the frequency remains identical in both the primary and secondary circuits.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Current",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Power",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Frequency",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrical_power",
+        "transformer",
+        "alternating_current",
+        "step_down_transformer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_029",
+      "questionText": "The average power dissipation in a pure capacitor in AC circuit is",
+      "explanation1": "The correct answer is D because in a purely capacitive AC circuit, the current leads the voltage by a phase angle of $\\phi = 90^\\circ$ ($\\frac{\\pi}{2}$ radians). The average power dissipation is given by $P_{avg} = V_{rms} I_{rms} \\cos\\phi$. Since $\\cos 90^\\circ = 0$, the net energy consumed over a complete cycle is zero. During one half-cycle, the capacitor stores energy, and during the next, it returns it to the source.",
+      "explanation2": "Options A, B, and C are incorrect because they represent energy storage formulas or multiples thereof, rather than power dissipation. While $\\frac{1}{2}CV^2$ represents the instantaneous energy stored in a capacitor, it does not represent the average power dissipated as heat. In a purely reactive component like an ideal capacitor, no electrical energy is permanently converted into thermal energy.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "½ CV²",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "CV²",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2CV²",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "zero",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "capacitance",
+        "power_dissipation",
+        "ac_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_030",
+      "questionText": "Quantity that remains unchanged in a transformer is",
+      "explanation1": "The correct answer is C because a transformer operates on the principle of mutual induction, which transfers electrical energy between circuits through a changing magnetic field. This process alters the voltage and current levels based on the turns ratio but does not influence the periodicity of the signal. Consequently, the frequency of the alternating current in the secondary coil is exactly equal to the frequency in the primary coil.",
+      "explanation2": "Options A and B are incorrect because the primary function of a transformer is to change voltage and current levels. Depending on the turns ratio, one will increase while the other decreases. Option D is incorrect because frequency is a fundamental quantity that remains unchanged during the transformation process, provided the source frequency is constant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Frequency",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "mutual_induction",
+        "transformer",
+        "ac_fundamentals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_031",
+      "questionText": "The direction of induced current is such that it opposes the very cause that has produced it. This is the law of",
+      "explanation1": "The correct answer is A because Lenz's Law states that the direction of an induced current is always such that it creates a magnetic field that opposes the change in magnetic flux that produced it. This is a direct consequence of the law of conservation of energy. If the induced current did not oppose the cause, it would create a self-sustaining increase in energy, violating fundamental thermodynamic principles.",
+      "explanation2": "Option B is incorrect because Faraday's Law quantifies the magnitude of the induced emf but does not explicitly define the direction of the current. Option C refers to Kirchhoff's laws, which deal with current and voltage distribution in circuits. Option D refers to Fleming's rules, which are mnemonic devices for determining the direction of force or current but are not the underlying physical law itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lenz",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Faraday",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Kirchoff",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Fleming",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "electromagnetic_induction",
+        "faraday_law",
+        "lenz_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_032",
+      "questionText": "A particle is moving in a uniform magnetic field, then",
+      "explanation1": "When a charged particle moves in a uniform magnetic field, the magnetic force $\\vec{F} = q(\\vec{v} \\times \\vec{B})$ is always perpendicular to the velocity $\\vec{v}$. Since the force is perpendicular to the displacement, the work done by the magnetic field is zero ($W = \\vec{F} \\cdot \\vec{d} = 0$). Therefore, kinetic energy and total energy remain constant. However, the direction of velocity changes, resulting in a change in the momentum vector $\\vec{p} = m\\vec{v}$ (momentum is a vector quantity).",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "its momentum changes but total energy remains the same",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Both momentum and total energy remains the same",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Total energy change but momentum remains",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kinetic_energy",
+        "particle_physics",
+        "momentum",
+        "magnetic_force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_033",
+      "questionText": "A transformer works on the principle of",
+      "explanation1": "The correct answer is C because the operational basis of a transformer is mutual induction between two stationary coils. When an alternating current flows through the primary coil, it produces a varying magnetic flux in the core. This changing flux passes through the secondary coil, inducing an electromotive force (emf) across its terminals. This allows for the transfer of electrical energy between two circuits without a direct physical connection.",
+      "explanation2": "Options A and B describe devices (converters change AC to DC or vice versa, inverters change DC to AC) rather than fundamental physical principles. Option D is incorrect because self-induction refers to the induction of an emf in the same coil where the current is changing, which is the principle of an inductor (choke), not the primary principle of energy transfer in a transformer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Converter",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Inverter",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Mutual Induction",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Self-induction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "mutual_induction",
+        "electromagnetic_induction",
+        "transformer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_034",
+      "questionText": "According to Maxwell's hypothesis a changing electric field gives rise to",
+      "explanation1": "The correct answer is C because James Clerk Maxwell hypothesized that just as a changing magnetic field induces an electric field (Faraday's Law), a changing electric field must produce a magnetic field. This concept, known as displacement current, was a crucial addition to Ampere's Law and completed the set of Maxwell's equations, predicting the existence of electromagnetic waves that propagate through space.",
+      "explanation2": "Options A and B are incorrect because an emf or electric current are results of changing magnetic flux or moving charges, respectively, but they do not describe the fundamental field-to-field generation hypothesized by Maxwell. Option D is irrelevant to electromagnetic theory as it pertains to fluid mechanics or thermodynamics.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "An emf",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "electric current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Magnetic field",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Pressure radiant",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_waves",
+        "magnetic_field",
+        "displacement_current",
+        "maxwell_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_035",
+      "questionText": "Current in an inductance of 1 mH is reduced from 5 A to 0 in 1 ms. The e.m.f. induced in it (in V):",
+      "explanation1": "The correct answer is C. Applying the formula for induced emf in an inductor, $\\epsilon = L \\frac{\\Delta I}{\\Delta t}$, where $L = 1\\text{ mH} = 10^{-3}\\text{ H}$, $\\Delta I = 5\\text{ A}$, and $\\Delta t = 1\\text{ ms} = 10^{-3}\\text{ s}$. Substituting these values, we obtain $\\epsilon = (10^{-3}) \\times \\frac{5}{10^{-3}} = 5\\text{ V}$. This demonstrates how a rapid change in current through a small inductance can generate a significant voltage.",
+      "explanation2": "Options A, B, and D are incorrect because they result from improper handling of units or algebraic errors. Option A (1 V) might arise from ignoring the magnitude of current. Option B ($10^{-3}$ V) and Option D ($5 \\times 10^{-3}$ V) suggest failing to account for the milli-prefix in both the numerator and denominator, which effectively cancel each other out in the ratio.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10^-3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "5 x 10^-3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inductance",
+        "induced_emf",
+        "self_induction",
+        "ac_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_036",
+      "questionText": "For high frequency, capacitor offers",
+      "explanation1": "The correct answer is B because the capacitive reactance is inversely proportional to the frequency, as given by $X_C = \\frac{1}{2\\pi fC}$. As the frequency $f$ increases, the denominator becomes larger, resulting in a decrease in the reactance $X_C$. Thus, for high-frequency signals, a capacitor offers less opposition (reactance) to the flow of alternating current, effectively acting as a short circuit in the limit of infinite frequency.",
+      "explanation2": "Option A is incorrect because resistance (opposition) decreases with frequency. Option C is incorrect because while the reactance becomes very small at high frequencies, it is only zero at infinite frequency; for any finite frequency, some reactance remains. Option D is incorrect as the relationship is clearly defined by the reactance formula.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "More resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Less resistance",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Zero resistance",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "capacitors",
+        "ac_circuits",
+        "capacitive_reactance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_037",
+      "questionText": "In an A.C. circuit, the current lags behind the voltage by π/2. The components in the circuit are:",
+      "explanation1": "The correct answer is A because in an AC circuit containing an inductor (L), the current lags the voltage by a phase angle. In a purely inductive circuit, this lag is exactly $\\pi/2$ radians ($90^\\circ$). Although a real RL circuit has a lag less than $90^\\circ$, in the context of typical physics problems where 'pure' behavior is implied or resistance is negligible, the combination of R and L is the standard choice for inductive lagging behavior.",
+      "explanation2": "Option B is incorrect because LC circuits involve complex phase relationships and resonance. Option C is incorrect because in an RC circuit, the current leads the voltage, rather than lagging. Option D is incorrect because in a purely resistive circuit, the current and voltage are in phase, meaning the phase difference is zero.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "R and L",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "L and C",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R and C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "only R",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "inductor",
+        "ac_circuits",
+        "phasor_diagram"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_038",
+      "questionText": "The core of a transformer is laminated so that",
+      "explanation1": "The correct answer is C because eddy currents are circular currents induced in the bulk of a solid conductor when it is exposed to a changing magnetic field. These currents generate heat, leading to energy loss. By laminating the core (using thin sheets separated by an insulating layer), the paths for these currents are restricted, significantly increasing the resistance to their flow and thus minimizing the power dissipated as heat.",
+      "explanation2": "Option A is incorrect because lamination does not affect the turns ratio, which determines the voltage ratio. Option B is incorrect because lamination might actually slightly increase the complexity and weight of the assembly. Option D is incorrect because the primary engineering motive for lamination is electrical efficiency, not chemical protection against corrosion.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The ratio of the voltage in the secondary to that in the primary may be increased",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The weight of the transformer may be reduced",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Energy losses due to eddy currents may be minimized",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Rusting of the core may be prevented",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_loss",
+        "magnetic_flux",
+        "eddy_currents",
+        "transformer_core"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_039",
+      "questionText": "The number of turns in the coil are doubled, the emf will get",
+      "explanation1": "The correct answer is A. According to Faraday's Law of Electromagnetic Induction, the induced emf $\\epsilon$ is directly proportional to the number of turns $N$ in the coil, as expressed by $\\epsilon = -N \\frac{d\\Phi}{dt}$. If the number of turns is doubled while the rate of change of magnetic flux remains constant, the induced electromotive force will linearly increase by a factor of two, thus becoming doubled.",
+      "explanation2": "Option B is incorrect because halved would imply an inverse relationship, which contradicts Faraday's Law. Option C is incorrect because quadrupled would imply a square relationship ($N^2$), which applies to self-inductance but not directly to the induced emf for a given rate of flux change. Option D is incorrect as the linear relationship is well-established.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doubled",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Halved",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Quadrupled",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "induced_emf",
+        "faraday_law",
+        "coil_turns"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_040",
+      "questionText": "When a magnet is moved with its north pole toward a coil placed in a closed circuit, then the nearest face of the coil",
+      "explanation1": "The correct answer is B. When the north pole of a magnet is moved toward a coil, the magnetic flux through the coil increases. According to Lenz's Law, the induced current will create a magnetic field that opposes this increase. To oppose an approaching north pole, the face of the coil must develop north polarity to exert a repulsive force, thereby resisting the motion of the magnet.",
+      "explanation2": "Option A is incorrect because south polarity would attract the north pole, aiding its motion and violating the law of conservation of energy. Option C is incorrect because a closed circuit in a changing magnetic field must exhibit induction. Option D is incorrect because the polarity is determined by the direction of motion and remains consistent as long as the magnet moves toward the coil.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shows south polarity",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Shows north polarity",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Shows no polarity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Shows sometimes north and sometimes south polarity",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conservation_of_energy",
+        "electromagnetic_induction",
+        "lenz_law",
+        "magnetic_polarity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_041",
+      "questionText": "Alternating current is transmitted to distant places",
+      "explanation1": "The correct answer is A because power loss in transmission lines is primarily due to Joule heating, calculated as $P_{loss} = I^2R$. To minimize these losses over long distances, it is essential to reduce the current $I$. By using transformers to step up the voltage to very high levels, the current can be kept low for the same power throughput ($P = VI$), resulting in significantly higher transmission efficiency.",
+      "explanation2": "Options B, D, and E are incorrect because high current leads to prohibitive energy losses proportional to the square of the current. Option C is incorrect because transmitting at low voltage and low current would limit the total power capacity of the line, making it impractical for supplying industrial or residential needs.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "At high voltage and low current",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "At high voltage and high current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "At low voltage and low current",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "At low voltage and high current",
+          "isCorrect": false
+        },
+        {
+          "key": "E",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "joule_heating",
+        "power_transmission",
+        "transformer",
+        "ac_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_042",
+      "questionText": "A capacitor is perfectly insulator for",
+      "explanation1": "The correct answer is A because the capacitive reactance $X_C = \\frac{1}{2\\pi fC}$ becomes infinite for direct current (DC), where the frequency $f$ is zero. In a steady-state DC circuit, once the capacitor is fully charged, it prevents any further flow of charge across its plates, effectively acting as an open circuit or a perfect insulator. This property is fundamental in blocking DC components in electronic circuits.",
+      "explanation2": "Option B is incorrect because alternating current (AC) has a non-zero frequency, resulting in a finite reactance that allows current to 'flow' through the circuit (via displacement current). Option C is incorrect because the insulation property only applies to steady DC, not to the time-varying nature of AC. Option D is incorrect as the distinction between AC and DC behavior is the core principle here.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Direct current",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Alternating current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Direct as well as alternating current",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "direct_current",
+        "ac_fundamentals",
+        "capacitive_reactance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_043",
+      "questionText": "The average power dissipated in a pure inductor of inductance L is",
+      "explanation1": "The correct answer is D because in a purely inductive circuit, the current lags the voltage by $90^\\circ$ ($\\pi/2$ radians). The average power dissipated is $P_{avg} = V_{rms}I_{rms}\\cos\\phi$. Since $\\cos 90^\\circ = 0$, the average power dissipation over a complete cycle is zero. The inductor stores energy in its magnetic field during one quarter of the cycle and returns it to the source during the next.",
+      "explanation2": "Options A, B, and C are incorrect as they represent energy storage formulas rather than power dissipation. Specifically, $U = \\frac{1}{2}LI^2$ is the energy stored in the magnetic field of the inductor, which is a different physical quantity from the average power consumed, which is zero for an ideal (pure) inductor.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "LI²/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "LI²",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "LI²/4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "power_dissipation",
+        "inductor",
+        "ac_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_044",
+      "questionText": "The electromagnetic waves travel with a velocity equal to",
+      "explanation1": "The correct answer is B because electromagnetic (EM) waves, which include radio waves, light, and X-rays, consist of oscillating electric and magnetic fields. In a vacuum, all EM waves travel at the speed of light, approximately $c = 3 \\times 10^8\\text{ m/s}$. This velocity is a fundamental constant derived from the permittivity and permeability of free space, as $c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}$.",
+      "explanation2": "Option A is incorrect because the velocity of sound is significantly lower ($\\approx 340\\text{ m/s}$ in air) and requires a medium for propagation, whereas EM waves do not. Option C is incorrect because light itself is an electromagnetic wave; therefore, its velocity cannot be less than the velocity of light in the same medium.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Velocity of sound",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Equal to velocity of light",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Less than velocity of light",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vacuum_propagation",
+        "electromagnetic_waves",
+        "maxwell_equations",
+        "speed_of_light"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_045",
+      "questionText": "The velocity of electromagnetic waves is parallel to",
+      "explanation1": "The correct answer is B because the direction of propagation of an electromagnetic wave is determined by the Poynting vector, which is proportional to the cross product of the electric field $\\mathbf{E}$ and the magnetic field $\\mathbf{B}$ ($\\mathbf{E} \\times \\mathbf{B}$). By the right-hand rule, if you curl your fingers from $\\mathbf{E}$ to $\\mathbf{B}$, your thumb points in the direction of wave travel. This confirms that the wave velocity is perpendicular to both field vectors.",
+      "explanation2": "Option A is incorrect because the cross product $\\mathbf{B} \\times \\mathbf{E}$ would point in the opposite direction of propagation. Options C and D are incorrect because the velocity of a transverse wave like an EM wave is always perpendicular to the oscillations of the electric and magnetic fields, not parallel to either of them.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "B x E",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "E x B",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "E",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "B",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cross_product",
+        "wave_propagation",
+        "electromagnetic_waves",
+        "poynting_vector"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_046",
+      "questionText": "Eddy current is produced when",
+      "explanation1": "The correct answer is A because eddy currents are induced in a bulk conductor when there is a change in the magnetic flux through it. This occurs when the metal is placed in a varying (non-steady) magnetic field or when the metal moves through a stationary magnetic field. These induced currents flow in closed loops within the conductor, following Faraday's law of induction applied to a 3D medium.",
+      "explanation2": "Option B is incorrect because a steady magnetic field does not produce a change in flux, which is the necessary condition for induction. Options C and D refer to standard induction in wire loops or the magnetic field produced by a current-carrying coil, which are distinct from the 'eddy' currents induced in the volume of a solid metal piece.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A metal is kept in varying magnetic field",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "A metal is kept in the steady magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "A circular coil is placed in a magnetic field",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Through a circular coil, current is passed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "magnetic_flux",
+        "electromagnetic_induction",
+        "faraday_law",
+        "eddy_currents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_047",
+      "questionText": "The energy stored in an inductor is",
+      "explanation1": "The correct answer is C because an inductor stores energy in the magnetic field created by the flow of electric current through its coils. This process is analogous to a capacitor storing energy in an electric field. The work done to establish the current against the back emf is 'stored' as potential energy in the magnetic flux, and is given by the expression $U = \\frac{1}{2}LI^2$.",
+      "explanation2": "Option A is incorrect because electrostatic energy is stored in the electric field between the plates of a capacitor. Option B is incorrect because 'electromagnetic' refers to the combined fields, whereas the inductor's storage mechanism specifically utilizes the magnetic component. Option D is incorrect as it refers to energy stored in mechanical systems like springs or moving masses.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electrostatic",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electromagnetic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Magnetic",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "mechanical",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_storage",
+        "magnetic_field",
+        "inductance",
+        "magnetic_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_048",
+      "questionText": "The peak value of AC voltage on a 220 V mains is",
+      "explanation1": "In AC circuits, the standard voltage rating (e.g., 220 V) refers to the root-mean-square (RMS) value. The peak voltage $V_0$ is calculated using $V_0 = \\sqrt{2} \\times V_{rms}$. Substituting the values: $V_0 = \\sqrt{2} \\times 220 = 1.414 \\times 220 \\approx 311.12$ V. This peak value represents the maximum instantaneous voltage reached during each cycle of the sinusoidal wave. Options A, B, and D use incorrect RMS base values.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$240\\sqrt{2}$ V",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$230\\sqrt{2}$ V",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "311.12 V",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$200\\sqrt{2}$ V",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sinusoidal_waves",
+        "ac_circuits",
+        "rms_voltage",
+        "peak_voltage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_049",
+      "questionText": "Two coils are placed close to each other. The mutual inductance of the pair of coils depends upon",
+      "explanation1": "The correct answer is C because mutual inductance $M$ is a geometric property of the pair of coils. It depends on factors such as the number of turns in each coil, the cross-sectional area, the presence of a magnetic core, and most importantly, the relative distance and orientation between them. The closer and better aligned the coils are, the more flux linkage occurs, leading to a higher mutual inductance value.",
+      "explanation2": "Options A and B are incorrect because mutual inductance is a constant proportionality factor ($M = \\Phi/I$); while it determines the emf for a given rate of current change, its *value* does not depend on the current or the rate of change itself. Option D is incorrect because inductance depends on the geometry and magnetic environment, not the resistivity or material of the wire.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The currents in the two coils",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The rate at which currents are changing in the two coils",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Relative position and orientation of the two coils",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The materials of the wires of the coils",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "magnetic_flux_linkage",
+        "mutual_inductance",
+        "geometry_of_coils"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_050",
+      "questionText": "The core of any transformer is laminated so as to",
+      "explanation1": "The correct answer is B because lamination of the transformer core is a standard engineering practice to improve efficiency. By constructing the core from thin, insulated layers, the cross-sectional area available for the flow of eddy currents is reduced. This increases the electrical resistance to these circulating currents, thereby minimizing energy dissipation in the form of heat, which would otherwise reduce the transformer's efficiency.",
+      "explanation2": "Option A is incorrect because the secondary voltage depends on the turns ratio, not the core structure. Option C is incorrect because lamination often makes the construction more complex without significant weight reduction. Option D is incorrect because while cores are built to be robust, lamination is specifically an electrical efficiency requirement rather than a structural one.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the secondary voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Reduce the energy loss due to eddy currents",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Make it light weight",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Make it robust and strong",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_loss",
+        "efficiency",
+        "eddy_currents",
+        "transformer_core"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_051",
+      "questionText": "Alternating current instead of direct current is used in long distance electric transmission because",
+      "explanation1": "The correct answer is C because AC voltage can be easily stepped up using transformers for long-distance transmission. High voltage allows the same amount of power to be transmitted at a much lower current, which drastically reduces $I^2R$ power losses in the transmission lines. Direct current (DC) historically lacked an efficient way to step voltage up or down, making it unsuitable for long-range grids until the advent of HVDC technology.",
+      "explanation2": "Option A is incorrect; while AC is easy to generate, the primary advantage for transmission is efficiency, not ease of generation. Option B is incorrect because rectification (AC to DC) is actually more common at the consumption end, not a reason for using AC in transmission. Option D is incorrect as both AC and DC at high voltages pose significant safety risks.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is easy to generate",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Rectification is possible",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Energy losses are minimum",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "It causes fewer accidents",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "joule_heating",
+        "efficiency",
+        "transformer",
+        "ac_transmission"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_052",
+      "questionText": "Eddy currents are used in",
+      "explanation1": "The correct answer is D because eddy currents, while often a source of loss, are utilized in various industrial and automotive applications. In induction furnaces, they generate heat to melt metals. In electromagnetic brakes, they create a resisting force to slow down trains. In speedometers, they rotate a magnet to provide a speed reading. These applications harness the thermal or magnetic effects of induced circulating currents.",
+      "explanation2": "Options A, B, and C are incorrect because they are too restrictive. Eddy currents have a wide range of beneficial applications beyond just one of these devices. Any system that requires localized heating of a metal or non-contact braking forces can potentially utilize the principles of eddy currents.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Induction furnace only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Electromagnetic brakes only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Speedometers only",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetic_induction",
+        "eddy_currents",
+        "applications_of_physics",
+        "magnetic_damping"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_053",
+      "questionText": "Which scientist experimentally proved the existence of electromagnetic waves?",
+      "explanation1": "The correct answer is D because Heinrich Hertz was the first to experimentally confirm Maxwell's theoretical prediction of electromagnetic waves. In 1887, he used a spark-gap transmitter to generate radio waves and a simple loop receiver to detect them. His experiments demonstrated that these waves travel at the speed of light and can be reflected, refracted, and polarized, thus verifying the electromagnetic nature of light.",
+      "explanation2": "Option A is incorrect; while Sir J.C. Bose made significant contributions to microwave research, he was not the first to prove the existence of EM waves. Option B is incorrect because Maxwell developed the mathematical theory but did not perform the experimental verification. Option C is incorrect because Marconi focused on the commercial and long-distance application of radio waves later in the decade.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sir J.C. Bose",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Maxwell",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Marconi",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Hertz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electromagnetic_waves",
+        "maxwell_equations",
+        "hertz_experiment",
+        "physics_history"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_054",
+      "questionText": "Radio frequency choke uses core of",
+      "explanation1": "The correct answer is A because at radio frequencies (RF), iron cores exhibit significant energy losses due to eddy currents and hysteresis. Therefore, RF chokes often utilize air cores (or non-conductive ferrite materials) to provide the necessary inductance without the prohibitive power losses associated with metallic cores. An air core ensures that the inductor maintains a high quality factor (Q) at high frequencies.",
+      "explanation2": "Option B is incorrect because iron cores are suitable for low-frequency (audio or power) chokes but are inefficient at high radio frequencies. Option C is incorrect because a hybrid core would still suffer from the losses introduced by the iron component. Option D is incorrect because air is a common and effective core medium for RF inductors.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "air",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Iron",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "air and iron",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inductance",
+        "magnetic_core",
+        "radio_frequency",
+        "choke_coil"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_PHY_14_055",
+      "questionText": "The phase difference between the current and voltage at resonance is",
+      "explanation1": "The correct answer is A because at the resonant frequency in an RLC series circuit, the inductive reactance $X_L$ and capacitive reactance $X_C$ are equal and opposite ($X_L = X_C$). This causes them to cancel each other out, leaving the circuit purely resistive. In a resistive circuit, the voltage and current are in phase, meaning the phase difference $\\phi$ is zero and the power factor $\\cos\\phi$ is unity.",
+      "explanation2": "Options B, C, and D are incorrect because they represent phase differences found in other circuit states. A phase difference of $\\pi/2$ (Option C) occurs in purely reactive (L or C) circuits. At resonance, the reactive components cancel out the imaginary part of the impedance, ensuring that the total opposition to the current is entirely real and in phase with the source.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "π",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "π/2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-π",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_angle",
+        "resonance",
+        "rlc_circuit",
+        "ac_circuits"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:42:15.523Z",
+    "totalQuestions": 55
+  }
+}

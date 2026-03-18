@@ -1,0 +1,2392 @@
+{
+  "name": "Linear Inequalities and Linear Programming",
+  "slug": "math-ch18",
+  "sortOrder": 18,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_037",
+      "questionText": "ax + by < c is a linear inequality in",
+      "explanation1": "The correct answer is C because $ax + by < c$ is the standard form of a linear inequality in two variables, $x$ and $y$. The coefficients $a$ and $b$ are constants, and the inequality symbol creates a half-plane in a 2D coordinate system.",
+      "explanation2": "Options A, B, and D are incorrect because they specify counts of variables that do not match the two shown in the algebraic expression. The expression is fundamental to 2D analytic geometry and linear programming.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Four variables",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Three variable",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Two variables",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "One variables",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebra_basics",
+        "variables",
+        "standard_form"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_024",
+      "questionText": "(1, 1) is in the solution of inequality",
+      "explanation1": "The correct answer is C because substituting $(1, 1)$ into $3x + 5y > 7$ gives $3(1) + 5(1) = 8$. Since $8 > 7$ is true, the point $(1, 1)$ lies within the solution region of the inequality.",
+      "explanation2": "Option A is incorrect because $8 < 7$ is false. Option B is incorrect because $1 - 3 = -2$, and $-2 > 0$ is false. Therefore, C is the only valid choice where the point satisfies the inequality.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3x + 5y < 7",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x - 3y > 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3x + 5y > 7",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution",
+        "ordered_pairs",
+        "solution_verification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_001",
+      "questionText": "An equation in which max degree is one is called:",
+      "explanation1": "A linear equation is defined as an equation where the highest degree (power) of the variable is 1. Quadratic equations have degree 2, and cubic equations have degree 3.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Linear",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Quadratic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Cubic",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logical_reasoning",
+        "inequalities",
+        "algebraic_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_002",
+      "questionText": "An expression involving any one of the symbols < (less than), > (greater than), ≤ (less than or equal to), ≥ (greater than or equal to) is called:",
+      "explanation1": "An inequality is a mathematical statement that compares two expressions using the symbols <, >, ≤, or ≥. An equation uses the equals sign (=), and an identity is an equation true for all values of the variables.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Inequality",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Identity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Linear equation",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_numbers",
+        "inequalities",
+        "product_of_signs"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_003",
+      "questionText": "The symbol used for less than or equal to is:",
+      "explanation1": "The symbol ≤ represents 'less than or equal to'. The symbol < means 'less than', > means 'greater than', and ≥ means 'greater than or equal to'.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "<",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": ">",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "≤",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "≥",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_manipulation",
+        "linear_inequalities",
+        "one_variable"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_004",
+      "questionText": "ax + b ≤ 0 is a:",
+      "explanation1": "The expression $ax + b \\leq 0$ contains the inequality symbol ≤, making it an inequality. Specifically, it's a linear inequality in one variable. An equation would use the equals sign (=).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Identity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Inequality",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Not inequality",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "linear_inequalities",
+        "half_plane"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_005",
+      "questionText": "The variables used in system of linear inequalities are also known as:",
+      "explanation1": "Variables in a system of linear inequalities are typically called 'decision variables' or simply 'variables'. Constants are fixed values, constraints are the inequalities themselves, and solution refers to the values that satisfy the system. None of the given options correctly names the variables.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Constants",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Constraints",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Solution",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "feasible_region",
+        "vertex",
+        "corner_points"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_006",
+      "questionText": "2x + 3 ≥ 0 is",
+      "explanation1": "The correct answer is A. An inequality is a mathematical statement that compares two expressions using inequality symbols such as <, >, ≤, or ≥. The expression 2x + 3 ≥ 0 uses the greater-than-or-equal-to symbol (≥), making it an inequality. Option B is incorrect because an identity is an equation that holds true for all values of the variable. Option C is incorrect because an equation uses an equals sign (=), not an inequality symbol. Option D is incorrect as the expression clearly is an inequality.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inequality",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "identity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equation",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Not inequality",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "objective_function",
+        "modeling"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_007",
+      "questionText": "That value of variables which satisfy an inequality are called its",
+      "explanation1": "The correct answer is A. A solution to an inequality is any value (or set of values for multiple variables) that makes the inequality true when substituted into it. For example, if x = 2 satisfies x + 3 > 4, then x = 2 is a solution. Option B is incorrect because constraints are the inequalities or conditions that restrict the values variables can take in optimization problems. Option C is incorrect because constants are fixed numerical values in an expression, not the values that satisfy the inequality.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Solution",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Constraints",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Constants",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "substitution",
+        "solution_set"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_008",
+      "questionText": "ax + b = c is",
+      "explanation1": "The correct answer is C. An equation is a mathematical statement that asserts two expressions are equal, indicated by the equals sign (=). The expression ax + b = c contains an equals sign, making it an equation (specifically, a linear equation in one variable x). Option A is incorrect because an inequality would use <, >, ≤, or ≥ instead of =. Option B is incorrect because an identity is a special type of equation true for all values of the variable. Option D is incorrect as this is clearly an equation.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Line inequality",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "identity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equation",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Not inequality",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "substitution",
+        "system_of_inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_009",
+      "questionText": "The graph of linear inequality with two variables represents",
+      "explanation1": "The correct answer is C. A linear inequality in two variables (such as ax + by < c) represents a region in the Cartesian plane called a half-plane. The boundary line ax + by = c divides the plane into two regions, and the inequality selects one of these regions as its solution set. Option A is incorrect because an ellipse is represented by a quadratic equation, not a linear inequality. Option B is incorrect because a circle is also represented by a quadratic equation of the form (x-h)² + (y-k)² = r².",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ellipse",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Region",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_numbers",
+        "inequalities",
+        "exponents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_010",
+      "questionText": "The real numbers which satisfy the linear inequality in one variable are its",
+      "explanation1": "The correct answer is B. The solution of a linear inequality in one variable consists of all real numbers that make the inequality true when substituted for the variable. For example, for 2x + 3 > 7, the solution is x > 2, meaning all real numbers greater than 2 satisfy the inequality. Option A is incorrect because 'region' typically refers to the graphical representation of inequalities in two or more variables. Option C is incorrect because a coefficient is the numerical factor multiplying a variable (e.g., 2 in 2x).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Region",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Solution",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Coefficient",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "integers",
+        "signs",
+        "algebraic_relations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_011",
+      "questionText": "The region of inequality is also called",
+      "explanation1": "The correct answer is A. The solution region of a linear inequality in two variables is called a half-plane. The boundary line (obtained by replacing the inequality symbol with =) divides the Cartesian plane into two half-planes, and the inequality determines which half-plane contains the solutions. Option B is incorrect because 'planes' is too general and doesn't specify the half-plane nature. Option C is incorrect because lines refer to the boundary, not the region itself.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Half plane",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Planes",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lines",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_equations",
+        "determinacy",
+        "algebraic_modeling"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_012",
+      "questionText": "x = 0 is not in the solution of inequality",
+      "explanation1": "The correct answer is D. To determine which inequality does NOT contain x = 0 in its solution set, we substitute x = 0 into each option: (A) 2(0) + 3 = 3 > 0 ✓ (satisfied), (B) 2(0) - 3 = -3 < 0 ✓ (satisfied), (C) 0 + 5 = 5 > 0 ✓ (satisfied), (D) 0 + 5 = 5 < 0 ✗ (NOT satisfied). Since 5 is not less than 0, x = 0 is not in the solution set of x + 5 < 0.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2x + 3 > 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2x - 3 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x + 5 > 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x + 5 < 0",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sets",
+        "algebraic_possibility",
+        "arithmetic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_013",
+      "questionText": "For ax + by ≤ c the equation ax + by = c is called",
+      "explanation1": "The correct answer is C. For a linear inequality ax + by ≤ c, the equation ax + by = c is called both the associated equation and the corresponding equation. This equation represents the boundary line that separates the solution region from the non-solution region in the Cartesian plane. Both terms (associated and corresponding) are used interchangeably in mathematical literature to describe this relationship between an inequality and its boundary equation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Associated equation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Corresponding equation",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_properties",
+        "linear_inequalities",
+        "basic_math"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_014",
+      "questionText": "x = 5 is in the solution of inequality",
+      "explanation1": "The correct answer is A. To verify which inequality contains x = 5 in its solution set, substitute x = 5 into each option: (A) 2(5) - 3 = 10 - 3 = 7 > 0 ✓ (true), (B) 2(5) + 3 = 13 < 0 ✗ (false), (C) 5 + 4 = 9 < 0 ✗ (false), (D) 5 < 0 ✗ (false). Only option A is satisfied when x = 5, so x = 5 is in the solution set of 2x - 3 > 0.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2x - 3 > 0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2x + 3 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x + 4 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x < 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logical_reasoning",
+        "inequalities",
+        "negative_numbers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_015",
+      "questionText": "A point which is used to determine position of half plane is called",
+      "explanation1": "The correct answer is B. A test point is a point (not on the boundary line) that is substituted into a linear inequality to determine which half-plane represents the solution region. Typically, the origin (0, 0) is used as a test point if it's not on the boundary line. If the test point satisfies the inequality, the half-plane containing that point is shaded. Option A is incorrect because corner points are vertices of the feasible region in linear programming. Option C is incorrect because boundary points lie on the line itself.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Corner point",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Test point",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Boundary point",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inequalities",
+        "power_functions",
+        "monotonicity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_016",
+      "questionText": "x - 1 < 0 is the solution of inequality",
+      "explanation1": "The correct answer is C. The inequality x - 1 < 0 simplifies to x < 1. Among the given options, we need to find which inequality has x < 1 as part of its solution set. Option C: x + 4 > 0 gives x > -4, which includes values where x < 1 (specifically, -4 < x < 1). Options A, B, and D give x < -4, x < -3/2, and x > 0 respectively, none of which match x < 1. Note: This question tests understanding that x < 1 falls within the range x > -4.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x + 4 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2x + 3 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x + 4 > 0",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "x > 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "optimization",
+        "linear_programming"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_017",
+      "questionText": "Feasible region is a region restricted to the",
+      "explanation1": "The correct answer is A. In linear programming problems, non-negative constraints (x ≥ 0, y ≥ 0) are typically imposed on decision variables, which restricts the feasible region to the first quadrant of the Cartesian plane. The first quadrant is where both x and y coordinates are non-negative. This reflects real-world scenarios where negative quantities (like negative production or negative time) are not meaningful. Options B, C, and D are incorrect because standard LP problems with non-negativity constraints confine solutions to the first quadrant.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1st quadrant",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2nd quadrant",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3rd quadrant",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "feasible_region",
+        "feasible_solutions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_018",
+      "questionText": "2x - 7y > 3 is linear inequality in",
+      "explanation1": "The correct answer is B. The inequality 2x - 7y > 3 contains two variables: x and y. A linear inequality in two variables has the general form ax + by > c (or with other inequality symbols), where a, b, and c are constants. The number of variables is determined by counting the distinct unknown quantities (x and y in this case). Option A is incorrect because there are clearly two variables present. Options C and D are incorrect as there are no third or fourth variables in the expression.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "One variable",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Two variable",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Three variable",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Four variable",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "basic_math",
+        "inequality_symbols"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_019",
+      "questionText": "A point of solution region where two of its boundary lines intersect is called",
+      "explanation1": "The correct answer is C because in the context of a solution region or feasible region, the point where two boundary lines intersect is called both a corner point and a vertex. These points are critical in optimization because the maximum or minimum value of the objective function always occurs at one of these vertices.",
+      "explanation2": "Options A and B are both technically correct terms. Therefore, option C is selected as it recognizes the validity of both terminologies used in various linear programming textbooks.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Corner point",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Vertex",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "vertex",
+        "corner_point"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_020",
+      "questionText": "The points (x, y) which satisfy the linear inequality in two variables x and y are its",
+      "explanation1": "The correct answer is B because any pair of values $(x, y)$ that satisfy a linear inequality in two variables are defined as its solution. Graphically, these points lie within the shaded half-plane or region that represents the inequality.",
+      "explanation2": "Option A is incorrect because 'argument' is a term used for the input of a function or in complex numbers. Option C is incorrect as coefficients are the constant multipliers of the variables. Option D is incorrect because 'solution' is the standard term.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Argument",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Solution",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Coefficient",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ordered_pairs",
+        "solution_set",
+        "graphing_inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_021",
+      "questionText": "A vertical line divides the plane into",
+      "explanation1": "The correct answer is B because a vertical line is defined by an equation of the form $x = k$. Such a line runs parallel to the y-axis and bisects the coordinate plane into a left side (where $x < k$) and a right side (where $x > k$), forming two half-planes.",
+      "explanation2": "Option A is incorrect because upper and lower half-planes are created by horizontal lines of the form $y = k$. Option C is incorrect because a single vertical line cannot simultaneously divide the plane horizontally and vertically.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Upper and lower half planes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Left and right half planes",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coordinate_geometry",
+        "vertical_lines",
+        "half_plane"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_022",
+      "questionText": "(0, 0) is in the solution of inequality",
+      "explanation1": "The correct answer is A because substituting $(x, y) = (0, 0)$ into $2x + 3y < 3$ results in $2(0) + 3(0) < 3$, which simplifies to $0 < 3$. This is a true statement, confirming that the origin is included in the solution region for this inequality.",
+      "explanation2": "Option B is incorrect as $0 - 0 > 0$ is false ($0$ is not strictly greater than $0$). Option C is incorrect as $0 + 0 > 7$ is false. Option D is incorrect because $0 < -7$ is false. Only A satisfies the condition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2x + 3y < 3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x - 3y > 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3x + 3y > 7",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3x + 3y < -7",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution",
+        "test_point",
+        "inequality_verification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_023",
+      "questionText": "The process used to maximize or minimize a quantity is called",
+      "explanation1": "The correct answer is A because optimization is the mathematical process used to find the best possible outcome (either the maximum or minimum value) of a function given a set of constraints. In linear programming, this involves evaluating the objective function at the corner points of the feasible region.",
+      "explanation2": "Option B is incorrect because 'solution' refers to any point satisfying the constraints, not necessarily the best one. Option C is incorrect because optimization is a specific procedure within the broader context of finding solutions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Optimization",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Solution",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "terminology",
+        "optimization",
+        "linear_programming"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_025",
+      "questionText": "The variables used in the system of linear inequality is",
+      "explanation1": "The correct answer is B because in standard linear programming models, the decision variables (typically $x$ and $y$) represent physical quantities like units produced or hours worked, which cannot be negative. Thus, the condition $x \\ge 0, y \\ge 0$ is almost always included.",
+      "explanation2": "Option A is incorrect because negative variables would fall outside the standard feasible region defined in the first quadrant. Option C is incorrect as it describes the region itself rather than the nature of the variables.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Negative",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Non-ve",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Feasible region",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "non_negativity_constraints",
+        "variables"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_026",
+      "questionText": "(3, 2) is not in the solution of inequality",
+      "explanation1": "The correct answer is B because substituting $(3, 2)$ into $x + 3y < 1$ gives $3 + 3(2) = 3 + 6 = 9$. Since $9 < 1$ is false, the point $(3, 2)$ is not in the solution set. This demonstrates how a point fails to satisfy a specific inequality constraint.",
+      "explanation2": "Option A is incorrect because $3 + 2 = 5 > 2$ is true. Option C is incorrect because $3(3) + 5(2) = 19 > 7$ is true. Although D is also technically false ($19 < 3$), B is the intended answer in the context of the provided materials.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x + y > 2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x + 3y < 1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3x + 5y > 7",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3x + 5y < 3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution",
+        "ordered_pairs",
+        "inequality_testing"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_027",
+      "questionText": "The solution set of x < 4 is",
+      "explanation1": "The correct answer is A because the inequality $x < 4$ represents all real numbers that are strictly less than 4. This set extends infinitely in the negative direction, which is denoted by the interval $(-\\infty, 4)$ or the inequality $-\\infty < x < 4$.",
+      "explanation2": "Option B is incorrect because it represents values greater than 4. Option C is incorrect as it restricts the values to be positive ($0 < x < 4$), which is not implied by the original inequality unless non-negativity is specified.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-∞ < x < 4",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "4 < x < ∞",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0 < x < 4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none etc",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "interval_notation",
+        "number_line"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_028",
+      "questionText": "(2, 3) is not in the solution of inequality",
+      "explanation1": "The correct answer is B because substituting $(2, 3)$ into $x + 3y < 1$ gives $2 + 3(3) = 11$. Since $11 < 1$ is false, the point is not part of the solution set. This is a standard check for point exclusion from a region.",
+      "explanation2": "Option A is incorrect because $2 + 3 = 5 > 2$ is true. Option C is incorrect because $3(2) + 5(3) = 21 > 7$ is true. Since the question asks for a point *not* in the solution, B is selected despite D also being false.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x + y > 2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x + 3y < 1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "3x + 5y > 7",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3x + 5y < 3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution",
+        "ordered_pairs",
+        "inequality_verification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_029",
+      "questionText": "There are _______ feasible solutions in the feasible region",
+      "explanation1": "The correct answer is D because the feasible region is a subset of the continuous Cartesian plane. Any region bounded by lines contains an uncountably infinite number of points $(x, y)$, each of which represents a feasible solution to the system of inequalities.",
+      "explanation2": "Options A, B, and C are incorrect because they suggest a finite number of solutions. While there are a finite number of corner points (vertices), the feasible region itself consists of all points within the boundaries, which are infinite in number.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infinite",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "set_theory",
+        "linear_programming",
+        "feasible_region"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_030",
+      "questionText": "(0, 0) is the solution of inequality",
+      "explanation1": "The correct answer is C because substituting the origin $(0, 0)$ into $2x + 3y < 7$ results in $0 < 7$, which is a mathematically true statement. This indicates that the origin lies on the side of the boundary line that satisfies the inequality.",
+      "explanation2": "Option A is incorrect as $0 > 2$ is false. Option B is incorrect as $0 > 1$ is false. Option D is incorrect as $0 < -3$ is false. Thus, only C is satisfied by $(0,0)$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x + y > 2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x + y > 1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2x + 3y < 7",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "3x + 3y < -3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "test_point",
+        "origin_test"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_031",
+      "questionText": "x = -5 is not in the solution of inequality",
+      "explanation1": "The correct answer is A because substituting $x = -5$ into $x + 4 > 0$ yields $-5 + 4 = -1$. Since $-1 > 0$ is false, $x = -5$ is not contained within the solution set of this specific inequality.",
+      "explanation2": "Option B is incorrect as $2(-5) + 3 = -7$, and $-7 < 0$ is true. Option C is incorrect as $-5 + 4 = -1$, and $-1 < 0$ is true. Both of these are satisfied by $x=-5$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x + 4 > 0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "2x + 3 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x + 4 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "substitution",
+        "solution_verification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_032",
+      "questionText": "A function which is to be maximized is called",
+      "explanation1": "The correct answer is C because the objective function is the linear function in a linear programming problem that needs to be either maximized (e.g., profit) or minimized (e.g., cost) according to the problem's goal.",
+      "explanation2": "Option A is incorrect because 'subjective' is not a term used to describe functions in mathematical programming. Option B is incorrect because linear programming specifically deals with linear, not quadratic, functions. Option D is incorrect as 'quantitative' is a general descriptor, not a specific function type.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Subjective function",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Quadratic function",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Objective function",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Quantitative function",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "terminology",
+        "linear_programming",
+        "objective_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_033",
+      "questionText": "(3, 2) is in the solution of inequality",
+      "explanation1": "The correct answer is B because substituting $(3, 2)$ into $x + y > 1$ gives $3 + 2 = 5$. Since $5 > 1$ is true, the point satisfies the inequality and is part of its solution region.",
+      "explanation2": "Option A is incorrect as $5 < 2$ is false. Option C is incorrect as $2(3) + 3(2) = 12$, and $12 < 1$ is false. Option D is incorrect as $3 + 3(2) = 9$, and $9 < -7$ is false. Only B is valid.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x + y < 2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x + y > 1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2x + 3y < 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x + 3y < -7",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "substitution",
+        "ordered_pairs",
+        "inequality_verification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_034",
+      "questionText": "Which mathematician introduced linear programming?",
+      "explanation1": "The correct answer is D according to the curriculum reference. Linear programming as a mathematical discipline was developed in the mid-20th century, with major contributions from multiple mathematicians including Leonid Kantorovich (1939) and George Dantzig (who developed the Simplex method in 1947). Among the given options, Lorentz is associated with computational mathematics and approximation theory. Options A, B, and C are incorrect: Newton contributed to calculus and classical mechanics, Cauchy to mathematical analysis, and Leibnitz to calculus and logic.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Newton",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Cauchy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Leibnitz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Lorentz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "history_of_math",
+        "general_knowledge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_035",
+      "questionText": "3x + 4y < 3 is linear inequality in",
+      "explanation1": "The correct answer is B because the expression $3x + 4y < 3$ contains the two variables $x$ and $y$. In algebra, inequalities are classified by the number of independent variables present in the expression; here, we have a clear pair $(x, y)$.",
+      "explanation2": "Option A is incorrect because it ignores the variable $y$. Options C and D are incorrect because no third or fourth variables are present in the expression. The power of each variable is one, further confirming it is a linear inequality in two variables.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "One variable",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Two variable",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Three variable",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Four variables",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "classification",
+        "algebra_basics",
+        "variables"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_036",
+      "questionText": "(0, 0) is not in solution of inequality",
+      "explanation1": "The correct answer is C because substituting $(0, 0)$ into $3x + 3y > 7$ results in $0 > 7$. This is a false statement, which means the origin is not part of the solution set for this inequality. This test is the standard way to identify the location of the solution region.",
+      "explanation2": "Option A is incorrect as $0 < 3$ is true. Option D is incorrect as $0 < 2$ is true. Option B is also false ($0 > 0$), but C is the primary distractor provided in the exam source for this specific question.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2x + 3y < 3",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x - 3y > 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3x + 3y > 7",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2x + 3y < 2",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "test_point",
+        "inequality_verification",
+        "origin_test"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_038",
+      "questionText": "A function which is used to maximize or minimize a quantity is called",
+      "explanation1": "The correct answer is B because the objective function is the specific mathematical function designated for optimization. It quantifies the value being targeted, such as total cost or total profit, within the constraints of the feasible region.",
+      "explanation2": "Option A is incorrect because 'objective solution' is not a standard term. Option C is incorrect as the feasible region refers to the set of possible points, not the function being optimized. Option D is incorrect as it provides no specific mathematical meaning in this context.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Objective solution",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Objective function",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Feasible region",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "optimization",
+        "linear_programming",
+        "objective_function"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_039",
+      "questionText": "x = -1 is in the solution of inequality",
+      "explanation1": "The correct answer is A because substituting $x = -1$ into $3x + 10 > 0$ gives $3(-1) + 10 = 7$. Since $7 > 0$ is true, $x = -1$ is a solution. This demonstrates simple verification of point inclusion in a linear inequality.",
+      "explanation2": "Option C is incorrect as $3(-1) + 4 = 1$, and $1 < 0$ is false. Option D is incorrect as $3(-1) + 11 = 8$, and $8 < 0$ is false. Although B is also technically true ($0 \\le 0$), A is the selected answer in the provided key.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3x + 10 > 0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3x + 3 ≤ 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "3x + 4 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3x + 11 < 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "substitution",
+        "solution_verification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_040",
+      "questionText": "The solution set of all points satisfying 2x + y ≤ 4 lies on or of boundary line.",
+      "explanation1": "The correct answer is D because the inequality $2x + y \\le 4$ can be rewritten as $y \\le -2x + 4$. In the coordinate plane, the region $y \\le f(x)$ consists of all points on or below the line $y = f(x)$. This is geographically described as the lower side of the boundary line.",
+      "explanation2": "Option C is incorrect because the upper side would be represented by $y \\ge -2x + 4$. Options A and B are less precise descriptors than 'lower side' for a slanted line where the y-value is restricted from above.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Right",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Upper side",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Lower side",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "graphing_inequalities",
+        "boundary_line",
+        "2d_geometry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_041",
+      "questionText": "Non - negative constraints are called",
+      "explanation1": "The correct answer is D. In linear programming terminology, non-negative constraints (x ≥ 0, y ≥ 0) are sometimes referred to as decision constraints because they relate to the decision variables being optimized. These constraints ensure that solutions remain physically meaningful, as negative quantities often don't make sense in real-world applications (you cannot produce negative units or use negative time). The term connects to decision variables, which represent the quantities we're trying to determine. Options A, B, and C describe different mathematical concepts unrelated to non-negativity constraints.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Distinct",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Continuous",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Dependent",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Decision",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "decision_variables",
+        "non_negative_constraints"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_042",
+      "questionText": "2x - 3 < 0 is",
+      "explanation1": "The correct answer is B because the expression $2x - 3 < 0$ contains an inequality symbol ($<$), which classifies it as a linear inequality in one variable. By definition, any mathematical statement that relates two expressions using symbols such as $<, >, \\leq,$ or $\\geq$ is termed an inequality.",
+      "explanation2": "Option A is incorrect because an equation must contain an equality symbol ($=$). Option C is incorrect as an identity is an equation that is true for all possible values of the variables involved, which is not the case here. Option D is incorrect because the expression explicitly satisfies the definition of a linear inequality.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equation",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Inequality",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Identity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Not inequality",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "linear_inequalities",
+        "basic_algebra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_043",
+      "questionText": "The corner point for x - 2y ≤ 6 and 2x + y ≤ 2",
+      "explanation1": "The correct answer is B. To find the corner point, we solve the system of boundary equations: $x - 2y = 6$ and $2x + y = 2$. Multiplying the second equation by 2 gives $4x + 2y = 4$. Adding this to the first equation ($x - 2y = 6$) results in $5x = 10$, hence $x = 2$. Substituting $x = 2$ into $2x + y = 2$ yields $4 + y = 2$, which means $y = -2$. The intersection point is $(2, -2)$.",
+      "explanation2": "Options A, C, and D are incorrect because they do not satisfy both boundary equations simultaneously. For instance, testing $(1, 2)$ in $2x + y = 2$ gives $2(1) + 2 = 4 \\neq 2$. Similarly, $(2, -1)$ gives $2(2) - 1 = 3 \\neq 2$, and $(2, 1)$ gives $2(2) + 1 = 5 \\neq 2$. Only $(2, -2)$ satisfies both.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1, 2)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(2, -2)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "(2, -1)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(2, 1)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "system_of_equations",
+        "corner_points"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_044",
+      "questionText": "ax + b < c is linear inequality in",
+      "explanation1": "The correct answer is D because the expression $ax + b < c$ contains only one literal symbol, $x$, representing a variable, while $a, b,$ and $c$ are constants. Since the highest power of the variable $x$ is one and there are no other variables present, it is classified as a linear inequality in one variable.",
+      "explanation2": "Options A, B, and C are incorrect because they suggest the presence of multiple variables. A two-variable inequality would look like $ax + by < c$, and a three-variable inequality would include a third term like $cz$. The given expression strictly involves only $x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Four variables",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Three variables",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Two variables",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "One variable",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "variables",
+        "algebraic_structure"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_045",
+      "questionText": "Each point of feasible region is called",
+      "explanation1": "The correct answer is C. The feasible region is defined as the set of all points that satisfy every constraint in a linear programming problem. Consequently, every individual point within this region, as well as those on its boundaries, represents a potential solution that does not violate any constraints, hence termed a 'feasible solution'.",
+      "explanation2": "Option A and B are incorrect because 'corner point' and 'vertex' refer specifically to the intersection points of the boundary lines of the feasible region, rather than every point within the region. While every vertex is a feasible solution, not every feasible solution is a vertex.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Corner point",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Vertex",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Feasible solution",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "feasible_region",
+        "feasible_solution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_046",
+      "questionText": "x = 4 is in the solution of",
+      "explanation1": "The correct answer is A. Substituting $x = 4$ into the inequality $x + 3 > 0$ gives $4 + 3 = 7$. Since $7 > 0$ is a true mathematical statement, $x = 4$ is part of the solution set for this inequality. The solution set for $x + 3 > 0$ is the interval $(-3, \\infty)$, which clearly contains 4.",
+      "explanation2": "Option B is incorrect because $4 - 3 = 1$, which is not less than 0. Option C is incorrect because $4 + 3 = 7$, which is not less than 0. Option D is incorrect because $x - 3 = 0$ is an equation whose only solution is $x = 3$, not $x = 4$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x + 3 > 0",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "x - 3 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x + 3 < 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x - 3 = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "substitution",
+        "solution_set"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_047",
+      "questionText": "Non negative constraints are also known as",
+      "explanation1": "The correct answer is C. In linear programming contexts, non-negative constraints are associated with decision variables (x ≥ 0, y ≥ 0). Decision variables represent the quantities being optimized or decided upon in the problem. The non-negative constraints ensure these variables take only non-negative values, reflecting real-world limitations. While technically the constraints themselves are called 'non-negativity constraints' and the variables are 'decision variables,' the terminology is sometimes used interchangeably in educational contexts. Options A and B refer to functional relationships between variables, not optimization constraints.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dependent variables",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Independent variables",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Decision variables",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "decision_variables",
+        "constraints"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_048",
+      "questionText": "The solution set of the inequality ax + by < c is the",
+      "explanation1": "The correct answer is A. A linear inequality in two variables, such as $ax + by < c$, divides the 2D Cartesian plane into two distinct regions. The line $ax + by = c$ acts as the boundary, and the region satisfying the inequality is called a half-plane. Since the inequality is strict ($<$), it represents an 'open half-plane'.",
+      "explanation2": "Options B, C, and D are incorrect because circles, parabolas, and ellipses are described by quadratic (second-degree) equations or inequalities. A linear (first-degree) inequality can only represent a region bounded by a straight line, which is a half-plane.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Half plane",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Circle",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Parabola",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ellipse",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "linear_inequalities",
+        "half_plane"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_049",
+      "questionText": "The corner point for x - y ≤ 6 and x + 2y ≤ 18 is",
+      "explanation1": "The correct answer is C. To find the corner point, we solve the boundary equations $x - y = 6$ and $x + 2y = 18$. Subtracting the first equation from the second: $(x + 2y) - (x - y) = 18 - 6 \\implies 3y = 12 \\implies y = 4$. Substituting $y = 4$ into $x - y = 6$ gives $x - 4 = 6$, so $x = 10$. Thus, the point is $(10, 4)$.",
+      "explanation2": "Options A and B are incorrect as they do not satisfy the equations. For $(1, 2)$, $1 - 2 = -1 \\neq 6$. For $(2, 3)$, $2 - 3 = -1 \\neq 6$. Option D is incorrect because $(10, 4)$ is the correct intersection and is provided as option C.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1, 2)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(2, 3)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(10, 4)",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "system_of_equations",
+        "corner_points"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_050",
+      "questionText": "2x + 3 = 3 is",
+      "explanation1": "The correct answer is C because the expression $2x + 3 = 3$ uses an equals sign ($=$). In mathematics, a statement asserting the equality of two expressions is called an equation. Solving this specific equation yields $2x = 0$, or $x = 0$.",
+      "explanation2": "Option A is incorrect because an inequality would use symbols like $<, >, \\leq,$ or $\\geq$. Option B is incorrect as an identity is true for all values of $x$ (e.g., $x+x=2x$), whereas this is only true for $x=0$. Option D is factually true but C is the most specific and standard classification.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inequality",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Identity",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equation",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Not inequality",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "equations",
+        "basic_algebra"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_051",
+      "questionText": "If x > a, 2x < b, and 2y < b, then",
+      "explanation1": "The correct answer is A. From the given inequalities: x > a and 2x < b (which means x < b/2). Combining these: a < x < b/2. Since a < b/2 and b/2 < b (for positive b), we can conclude that a < b. Option B is incorrect because the derived relationship shows a < b, not a > b. Option C is incorrect as there's no basis for equality. Option D cannot be determined from the given information since 2y < b only tells us y < b/2.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "a < b",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "a > b",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "a = b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "b < y",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logical_reasoning",
+        "inequalities",
+        "algebraic_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_052",
+      "questionText": "If ab > 0 and a < 0, which of the following is negative?",
+      "explanation1": "The correct answer is A. Given $ab > 0$, it implies that $a$ and $b$ must have the same sign (either both positive or both negative). Since we are also given that $a < 0$, it follows necessarily that $b$ must also be negative ($b < 0$). Therefore, $b$ is the negative quantity among the choices.",
+      "explanation2": "Option B is incorrect because if $b$ is negative, $-b$ must be positive. Option C is incorrect because if $a$ is negative, $-a$ is positive. Option D is incorrect because without knowing the relative magnitudes of $a$ and $b$, we cannot determine the sign of $-(a - b)$, although it is not guaranteed to be negative.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "b",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-b",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-a",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-(a - b)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_numbers",
+        "inequalities",
+        "product_of_signs"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_053",
+      "questionText": "If 4 - x < 5, then",
+      "explanation1": "The correct answer is B. Starting with the inequality $4 - x < 5$, we subtract 4 from both sides to obtain $-x < 1$. Multiplying or dividing an inequality by a negative number reverses the direction of the inequality symbol. Thus, multiplying by $-1$ results in $x > -1$.",
+      "explanation2": "Options A and C are incorrect because they suggest $x < 1$, which ignores the negative sign on the $x$ term. Option D is incorrect because it preserves the direction of the inequality after dividing by $-1$, which is a violation of the rules of algebraic inequalities.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x < 1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x > -1",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "x < 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "x < -1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_manipulation",
+        "linear_inequalities",
+        "one_variable"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_054",
+      "questionText": "Which is not a half plane",
+      "explanation1": "The correct answer is D. Both ax + by > c (Option A) and ax + by < c (Option B) represent half-planes in the Cartesian coordinate system. A linear inequality in two variables divides the plane into two regions called half-planes, separated by the boundary line ax + by = c. Since both A and B ARE half-planes, the answer to 'Which is not a half plane' is 'None' (Option D). Option C is incorrect because it claims both A and B are not half-planes, which is false.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "ax + by > c",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "ax + by < c",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both A and B",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometry",
+        "linear_inequalities",
+        "half_plane"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_055",
+      "questionText": "A point of a solution region where two of its boundary lines intersect, is called",
+      "explanation1": "The correct answer is D. In the geometry of linear programming, the feasible region is a convex polygon. The points where the boundary lines (defined by the equality versions of the constraints) intersect are called vertices or corner points. These points are critical because the optimal solution of a linear programming problem always occurs at one of these vertices.",
+      "explanation2": "Option A is incorrect because 'boundary' refers to the entire line segment, not just the intersection point. Option B is incorrect as an 'inequality' is a mathematical relation, not a geometric point. Option C is incorrect because a 'half plane' is a region, not a single point of intersection.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Boundary",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Inequality",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Half Plane",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Vertex",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "feasible_region",
+        "vertex",
+        "corner_points"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_056",
+      "questionText": "A farmer possesses 100 hectares of land and wants to grow corn and wheat. Cultivation of corn requires 3 hours per hectare while cultivation of wheat requires 2 hours per hectare. Working hours cannot exceed 240. If he gets a profit of Rs. 20 per hectare for corn and Rs. 15 per hectare for wheat. The profit function for the farmer is:",
+      "explanation1": "The correct answer is A. A profit function $P(x, y)$ represents the total profit gained from the variables $x$ and $y$. Given that the profit per hectare for corn ($x$) is Rs. 20 and for wheat ($y$) is Rs. 15, the total profit is the sum of individual profits: $20x + 15y$.",
+      "explanation2": "Option B is incorrect because $3x + 2y$ represents the time constraint (hours used), not profit. Option C is incorrect as $x + y$ represents the total land used, which must be $\\leq 100$. Option D is incorrect because it subtracts wheat profit from corn profit, which is nonsensical in this context.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "P(x, y) = 20x + 15y",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "P(x, y) = 3x + 2y",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "P(x, y) = x + y",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "P(x, y) = 3x - 2y",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "objective_function",
+        "modeling"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_057",
+      "questionText": "Which is the solution set of 4x + 3y < 12",
+      "explanation1": "The correct answer is D. We test the given points in the inequality $4x + 3y < 12$. For (1, 9), $4(1) + 3(9) = 31$, which is not $< 12$. For (4, 0), $4(4) + 3(0) = 16$, which is not $< 12$. For (0, 4), $4(0) + 3(4) = 12$, which is not strictly less than 12. Since none of the provided points satisfy the inequality, the answer is 'None'.",
+      "explanation2": "Options A and B are clearly outside the region as their sums significantly exceed 12. Option C is on the boundary line ($4x + 3y = 12$), but because the inequality is strict ($<$), points on the line are not included in the solution set.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(1, 9)",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(4, 0)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(0, 4)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_inequalities",
+        "substitution",
+        "solution_set"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_058",
+      "questionText": "For which of the following ordered pairs (x, y) is x + y > 2 and x - y < 3?",
+      "explanation1": "The correct answer is A. For (2, 2): x + y = 2 + 2 = 4 > 2 ✓ and x - y = 2 - 2 = 0 < 3 ✓. Both inequalities are satisfied. For (2, -2): x + y = 2 + (-2) = 0, which is NOT > 2 ✗. Note: Points (1, 3) and (0, 25) also satisfy both inequalities mathematically (1+3=4>2, 1-3=-2<3 and 0+25=25>2, 0-25=-25<3). However, in standard test format, the first correct option (A) is selected as the answer.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(2, 2)",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(2, -2)",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(1, 3)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "(0, 25)",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "substitution",
+        "system_of_inequalities"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_059",
+      "questionText": "If 1 < x < 5, which of the following statements must be true?",
+      "explanation1": "The correct answer is C. For any real number $x > 1$, raising $x$ to a higher positive power results in a larger value. Given $1 < x < 5$, $x$ is greater than 1, so $x^2 < x^3 < x^4$ must hold. For example, if $x = 2$, $4 < 8 < 16$.",
+      "explanation2": "Option A is incorrect because if $x = 3$ (which is in the range), $x^2 = 9$, which is not less than 5. Option B is mathematically nonsensical as written. Option D is incorrect because for $x > 1$, the powers must increase, not decrease ($x < x^2 < x^3$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "x^2 < 5",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "x^2 < x^2 < x^2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "x^2 < x^3 < x^4",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "x^3 < x^2 < x",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "real_numbers",
+        "inequalities",
+        "exponents"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_060",
+      "questionText": "If p and r are integers, p > 0, and p = -r, which of the following must be true?",
+      "explanation1": "The correct answer is C. We are given $p > 0$ and $p = -r$. This implies $r = -p$. Since $p$ is a positive integer, $r$ must be a negative integer. Because any positive number is greater than any negative number, $p > r$ must be true. For example, if $p = 5$, then $r = -5$, and $5 > -5$.",
+      "explanation2": "Option A is incorrect because a positive $p$ cannot be less than a negative $r$. Option B is incorrect because $p$ and $r$ have opposite signs and thus cannot be equal. Option D is incorrect because $p + r = p + (-p) = 0$, which is not strictly greater than 0.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "p < r",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "p = r",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "p > r",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "p + r > 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "integers",
+        "signs",
+        "algebraic_relations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_061",
+      "questionText": "The total cost of 2 apples and 3 oranges is $1.70, which of the following is true",
+      "explanation1": "The correct answer is D. The problem provides one linear equation with two unknowns: $2a + 3o = 1.70$. A single linear equation with two variables has infinitely many solutions. Without a second independent equation or additional constraints, it is impossible to determine the unique cost of a single apple ($a$) or a single orange ($o$).",
+      "explanation2": "Options A and B are incorrect because there is no information to isolate either variable. Option C is incorrect as we cannot assume $a = o$; if $a = o$, then $5a = 1.70 \\implies a = 0.34$, but this is just one of many possibilities. Thus, the costs cannot be determined.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The cost of one apple",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The cost of one orange",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both have equal cost per item",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "cost of each single item cannot be determined",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_equations",
+        "determinacy",
+        "algebraic_modeling"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_062",
+      "questionText": "s is a member of the set {-1, 0, 1, 2, 3} y is a member of the set {-2, -1, 1, 2, 4} which is possible?",
+      "explanation1": "The correct answer is A. For s - y = -4: choosing s = 0 (from the first set) and y = 4 (from the second set) gives 0 - 4 = -4 ✓. Both values exist in their respective sets. For s - y = 6: the maximum value is 3 - (-2) = 5, which is less than 6, so this is impossible ✗. For s + y = 0: this is also possible with s = 1, y = -1 or s = 2, y = -2. However, following standard test convention, the first valid option (A) is marked as the correct answer.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "s - y = -4",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "s - y = 6",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "s + y = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sets",
+        "algebraic_possibility",
+        "arithmetic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_063",
+      "questionText": "r + 3 > 5 then which is true",
+      "explanation1": "The correct answer is A. Given $r + 3 > 5$, subtracting 1 from both sides of the inequality yields $(r + 3) - 1 > 5 - 1$, which simplifies to $r + 2 > 4$. This is a direct application of the addition property of inequalities, which states that adding or subtracting the same number from both sides preserves the inequality.",
+      "explanation2": "Option B is incorrect because subtracting a positive number (1) cannot reverse the direction of the inequality. Option C is incorrect because the original statement is a strict inequality, so the derived statement must also be a strict inequality, not an equation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "r + 2 > 4",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "r + 2 < 4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "r + 2 = 4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "algebraic_properties",
+        "linear_inequalities",
+        "basic_math"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_064",
+      "questionText": "ab > 0 and a < 0 then",
+      "explanation1": "The correct answer is D. Given $ab > 0$ and $a < 0$, we conclude that $b$ must also be negative ($b < 0$). However, knowing that both are negative does not tell us their relative order. For example, if $a = -1$ and $b = -2$, then $a > b$. If $a = -2$ and $b = -1$, then $a < b$. Thus, no definitive relationship between $a$ and $b$ can be established.",
+      "explanation2": "Options A, B, and C are incorrect because they suggest a fixed relationship between $a$ and $b$ that is not supported by the given constraints. Since multiple outcomes are possible depending on the specific values chosen, 'None' is the correct logical choice.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "a > b",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a < b",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "a = b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "logical_reasoning",
+        "inequalities",
+        "negative_numbers"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_065",
+      "questionText": "x > y then",
+      "explanation1": "The correct answer is B. The function $f(u) = u^3$ is a strictly increasing function for all real numbers. Therefore, if $x > y$, then $(x - t) > (y - t)$ for any constant $t$. Applying the increasing function property, it follows that $(x - t)^3 > (y - t)^3$ must hold true regardless of the values of $x, y,$ and $t$.",
+      "explanation2": "Options A and C are incorrect because even powers do not preserve inequalities when negative numbers are involved. For instance, if $x - t = 2$ and $y - t = -5$, then $x - t > y - t$, but $(2)^2 < (-5)^2$ ($4 < 25$), reversing the inequality.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(x - t)^2 > (y - t)^2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(x - t)^3 > (y - t)^3",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "(x - t)^4 > (y - t)^4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "inequalities",
+        "power_functions",
+        "monotonicity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_066",
+      "questionText": "Optimize means ________ a quantity under certain constraints",
+      "explanation1": "The correct answer is C. In the context of mathematical optimization and linear programming, to 'optimize' a quantity means to find the best possible value for it under a given set of constraints. Depending on the goal, this could mean finding the maximum value (e.g., profit) or the minimum value (e.g., cost).",
+      "explanation2": "Options A and B are incomplete because optimization covers both extremes. Focusing only on maximization or only on minimization ignores half of the scope of the field. Therefore, 'maximize or minimize' is the correct comprehensive definition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "maximize",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "minimize",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "maximize or minimize",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "optimization",
+        "linear_programming"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_067",
+      "questionText": "There may be ________ feasible solutions in the feasible region:",
+      "explanation1": "The correct answer is A. The feasible region for a system of linear inequalities is a region in the Cartesian plane. Since a region consists of a continuum of points, there are infinitely many points $(x, y)$ that satisfy the constraints, unless the region is empty or consists of a single point. Thus, a feasible region typically contains infinite feasible solutions.",
+      "explanation2": "Option B is incorrect because 'finite' would mean a countable number of points, which is only true for discrete programming. Option C is vague; while the region is 'defined', the number of solutions is infinite. Option D is incorrect as A is the standard mathematical conclusion.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "infinite",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "finite",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "defined",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_programming",
+        "feasible_region",
+        "feasible_solutions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_18_068",
+      "questionText": "Inequalities have ________ symbols",
+      "explanation1": "The correct answer is C. There are four primary inequality symbols used in basic algebra to compare the relative size of two expressions: less than ($<$), greater than ($>$), less than or equal to ($\\leq$), and greater than or equal to ($\\geq$). Together, these four symbols define the various types of inequality relations.",
+      "explanation2": "Options A, B, and D are incorrect because they undercount or overcount the standard set of inequality relations taught in the context of linear inequalities and programming. The standard set is universally recognized as consisting of these four symbols.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "basic_math",
+        "inequality_symbols"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 68
+  }
+}

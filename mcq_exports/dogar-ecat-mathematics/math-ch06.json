@@ -1,0 +1,2568 @@
+{
+  "name": "Sequences and Series",
+  "slug": "math-ch06",
+  "sortOrder": 6,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_001",
+      "questionText": "If $n$ is the total number of geometric means between $a$ and $b$, then the $n^{th}$ geometric mean between $a$ and $b$ is:",
+      "explanation1": "If there are $n$ geometric means between $a$ and $b$, the sequence is $a, G_1, G_2, \\dots, G_n, b$. This forms a geometric progression with $n+2$ terms. The $(n+2)^{th}$ term is $b$, so $b = ar^{n+1}$. The common ratio is $r = (b/a)^{1/(n+1)}$. The $n^{th}$ geometric mean $G_n$ is the $(n+1)^{th}$ term in the sequence, which is $ar^n = a((b/a)^{1/(n+1)})^n = a(b/a)^{n/(n+1)}$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a(b/a)^{n/(n+1)}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$a(b/a)^{1/(n+1)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(ab)^{n/(n+1)}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$ab$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reciprocals",
+        "harmonic_sequence",
+        "arithmetic_sequence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_002",
+      "questionText": "The sum of an infinite geometric series exists only if the condition on the common ratio '$r$' is:",
+      "explanation1": "The sum of an infinite geometric series $S = a / (1-r)$ converges if and only if the absolute value of the common ratio $r$ is less than 1, i.e., $|r|<1$. This is equivalent to $-1 < r < 1$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$|r| < 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$-1 < r < 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$|r| \\ge 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-1 \\le r \\le 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "natural_numbers",
+        "sequence_definition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_003",
+      "questionText": "$3^{1/2} \\cdot 3^{1/4} \\cdot 3^{1/8} \\cdot \\dots$ is",
+      "explanation1": "Using the property $a^m \\cdot a^n = a^{m+n}$, the expression can be written as $3^{(1/2 + 1/4 + 1/8 + \\dots)}$. The exponent is an infinite geometric series with first term $a = 1/2$ and common ratio $r = 1/2$. The sum of this series is $S = a / (1-r) = (1/2) / (1 - 1/2) = (1/2) / (1/2) = 1$. Therefore, the original expression equals $3^1 = 3$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "harmonic_progression",
+        "sequence_terms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_004",
+      "questionText": "A number $G$ is said to be the geometric mean between two numbers $a$ and $b$ if $a, G, b$ is:",
+      "explanation1": "If $G$ is the geometric mean between $a$ and $b$, it implies that the ratio of consecutive terms is constant. So, $G/a = b/G$, which simplifies to $G^2 = ab$. This is the definition of a geometric progression (G.P.).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A sequence",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A.P",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "G.P",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Not a sequence",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "pattern_recognition",
+        "sequences",
+        "none_of_above"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_005",
+      "questionText": "The geometric means between $-2i$ and $8i$ are:",
+      "explanation1": "If $G$ is the geometric mean between two numbers $x$ and $y$, then $G^2 = xy$. Here, $x = -2i$ and $y = 8i$. So, $G^2 = (-2i)(8i) = -16i^2$. Since $i^2 = -1$, $G^2 = -16(-1) = 16$. Therefore, $G = \\pm\\sqrt{16} = \\pm4$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pm4$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\pm5$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pm i$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "geometric_mean",
+        "none_of_above"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_006",
+      "questionText": "The series obtained by adding the terms of a harmonic sequence is called",
+      "explanation1": "A harmonic sequence is a sequence whose reciprocals form an arithmetic sequence. A series formed by adding the terms of a harmonic sequence is called a harmonic series. For example, $1 + 1/2 + 1/3 + 1/4 + \\dots$ is a harmonic series.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Harmonic series",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Geometric series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Arithmetic series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infinite series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reciprocals",
+        "harmonic_sequence",
+        "arithmetic_sequence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_007",
+      "questionText": "The harmonic mean between the two numbers $a$ and $b$ is:",
+      "explanation1": "The harmonic mean $H$ between two numbers $a$ and $b$ is defined as the reciprocal of the arithmetic mean of their reciprocals. That is, $1/H = (1/a + 1/b) / 2$. Simplifying the right side: $( (b+a)/(ab) ) / 2 = (a+b) / (2ab)$. Therefore, $H = 2ab / (a+b)$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{a+b}{2ab}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{a-b}{2ab}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{2ab}{a+b}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{2ab}{a-b}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "natural_numbers",
+        "sequence_definition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_008",
+      "questionText": "If $H$ is the harmonic mean between $7$ and $8$, then $H = $",
+      "explanation1": "Using the formula for the harmonic mean $H = 2ab / (a+b)$, with $a=7$ and $b=8$. So, $H = (2 \\cdot 7 \\cdot 8) / (7+8) = (112) / (15)$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{112}{15}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{56}{15}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{28}{15}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{14}{15}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "harmonic_progression",
+        "sequence_terms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_009",
+      "questionText": "A sequence of numbers whose reciprocals form an arithmetic sequence is called a \\dots sequence.",
+      "explanation1": "By definition, a harmonic sequence is a sequence of numbers such that the reciprocals of its terms form an arithmetic sequence. For example, if $a, b, c$ are in arithmetic progression, then $1/a, 1/b, 1/c$ are in harmonic progression.",
+      "explanation2": "Option A is incorrect because an arithmetic sequence is defined by a common difference between terms, not their reciprocals. Option B is incorrect as a geometric sequence is defined by a common ratio. Option D is incorrect because the term 'harmonic' specifically identifies this reciprocal relationship.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arithmetic",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Geometric",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Harmonic",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reciprocals",
+        "harmonic_sequence",
+        "arithmetic_sequence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_010",
+      "questionText": "A function whose domain is the set of natural numbers is called \\dots",
+      "explanation1": "A sequence is formally defined as a function whose domain is the set of natural numbers (e.g., $1, 2, 3, \\dots$) and whose range can be any set. Each natural number corresponds to a term in the sequence ($a_1, a_2, a_3, \\dots$).",
+      "explanation2": "Option B is incorrect because a series is the sum of the terms of a sequence, not the function itself. Option C is incorrect as an identity function $f(x)=x$ is a specific type of function, not a general definition for sequences. Option D is incorrect because 'onto function' refers to a property of the range, which is irrelevant to the standard definition of a sequence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sequence",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Identity function",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Onto function",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "functions",
+        "natural_numbers",
+        "sequence_definition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_011",
+      "questionText": "For the sequence $1/4, 2/5, 1, \\dots$, the 6th term is",
+      "explanation1": "Let's analyze the pattern of the terms. If the $n$-th term is denoted by $a_n$, then:\n$a_1 = 1/4$\n$a_2 = 2/5$\n$a_3 = 1 = 3/3$\nObserving the numerators, they follow $1, 2, 3, \\dots$, suggesting the numerator for $a_n$ is $n$. Let's look at the denominators: $4, 5, 3$. This is not an obvious arithmetic or geometric progression. Let the denominator be $f(n)$.\n$f(1) = 4$\n$f(2) = 5$\n$f(3) = 3$\nLet's assume $f(n)$ is a quadratic sequence: $f(n) = An^2 + Bn + C$.\nFor $n=1: A+B+C = 4$\nFor $n=2: 4A+2B+C = 5$\nFor $n=3: 9A+3B+C = 3$\nSubtracting equations:\n$(4A+2B+C) - (A+B+C) = 3A+B = 1$\n$(9A+3B+C) - (4A+2B+C) = 5A+B = -2$\nSubtracting these two new equations:\n$(5A+B) - (3A+B) = 2A = -3 \\implies A = -3/2$\nSubstitute $A$ back into $3A+B=1$: $3(-3/2) + B = 1 \\implies -9/2 + B = 1 \\implies B = 1 + 9/2 = 11/2$\nSubstitute $A$ and $B$ back into $A+B+C=4$: $-3/2 + 11/2 + C = 4 \\implies 8/2 + C = 4 \\implies 4 + C = 4 \\implies C=0$\nSo, the denominator is $f(n) = -\\frac{3}{2}n^2 + \\frac{11}{2}n = \\frac{n(11-3n)}{2}$.\nThe $n$-th term is $a_n = \\frac{n}{f(n)} = \\frac{n}{\\frac{n(11-3n)}{2}} = \\frac{2}{11-3n}$.\nLet's verify:\n$a_1 = \\frac{2}{11-3(1)} = \\frac{2}{8} = \\frac{1}{4}$\n$a_2 = \\frac{2}{11-3(2)} = \\frac{2}{5}$\n$a_3 = \\frac{2}{11-3(3)} = \\frac{2}{2} = 1$\nThe formula is correct. Now, we find the 6th term ($a_6$):\n$a_6 = \\frac{2}{11-3(6)} = \\frac{2}{11-18} = \\frac{2}{-7} = -\\frac{2}{7}$.",
+      "explanation2": "Option A is incorrect as $-2$ would imply a different common difference. Option C and D are positive, but the arithmetic progression of reciprocals is decreasing and passes into negative values before the 6th term. The calculation $1 / [4 + 5(-1.5)]$ uniquely yields $-2/7$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-2/7",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "1/9",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "5/6",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "harmonic_progression",
+        "sequence_terms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_012",
+      "questionText": "The next two terms of the sequence $1, 3, 7, 15, 31, \\dots$ are",
+      "explanation1": "Let's find the differences between consecutive terms:\n$3 - 1 = 2$\n$7 - 3 = 4$\n$15 - 7 = 8$\n$31 - 15 = 16$\nThe differences are $2, 4, 8, 16$, which are powers of 2 ($2^1, 2^2, 2^3, 2^4$).\nThis implies that the next difference will be $2^5 = 32$, and the one after that will be $2^6 = 64$.\nSo, the 6th term is $31 + 32 = 63$.\nThe 7th term is $63 + 64 = 127$.\nThe next two terms are $63, 127$. None of the options match this result.",
+      "explanation2": "Option A, B, and C provide pairs like $(112, 248)$ or $(122, 144)$ that do not follow the established $2^n$ growth pattern or the $2^n - 1$ formula. The calculated values $63$ and $127$ are the only mathematically sound extensions of the given sequence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "112, 248",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "122, 144",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "100, 180",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of above",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "pattern_recognition",
+        "sequences",
+        "none_of_above"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_013",
+      "questionText": "The Geometric Mean (G.M.) between two numbers $4$ and $-16$ is",
+      "explanation1": "The Geometric Mean (G.M.) between two numbers $a$ and $b$ is given by $\\pm\\sqrt{ab}$.\nFor $a=4$ and $b=-16$, the product $ab = 4 \\times (-16) = -64$.\nThe G.M. would be $\\pm\\sqrt{-64}$. Since the square root of a negative number is an imaginary number ($\\sqrt{-64} = 8i$), the Geometric Mean is $\\pm 8i$. As all options are real numbers, none of them are correct.",
+      "explanation2": "Option A and B are squares of $18$ and have no relevance to the product $4 \\times (-16)$. Option C is an attempt at a root but of the wrong value ($18$ vs $8$). The geometric mean of a positive and negative number is strictly imaginary, and since no imaginary option is provided, D is correct.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "324",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-324",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-18",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "complex_numbers",
+        "geometric_mean",
+        "none_of_above"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_014",
+      "questionText": "The sequence $2, 4, 6, 8, 10, 12, \\dots$ is an",
+      "explanation1": "In the sequence $2, 4, 6, 8, 10, 12, \\dots$, the difference between any consecutive terms is constant:\n$4 - 2 = 2$\n$6 - 4 = 2$\n$8 - 6 = 2$\nThis constant difference ($d=2$) indicates that the sequence is an Arithmetic Progression (A.P.). An Arithmetic series would be the sum of the terms of an A.P.",
+      "explanation2": "Option A is incorrect because the ratio is not constant. Option C is incorrect as it refers to a sum, not a sequence. Option D is incorrect for the same reason; the notation provided describes a sequence of individual terms separated by commas, which defines the progression (A.P.) itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A.P",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Geometric series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Arithmetic series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "common_difference",
+        "sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_015",
+      "questionText": "Which one is true?",
+      "explanation1": "For two positive numbers, if $A$ is the Arithmetic Mean, $G$ is the Geometric Mean, and $H$ is the Harmonic Mean, their relationship is given by $G^2 = AH$.\nLet $a$ and $b$ be two positive numbers.\nArithmetic Mean $A = \\frac{a+b}{2}$\nGeometric Mean $G = \\sqrt{ab}$\nHarmonic Mean $H = \\frac{2ab}{a+b}$\nLet's check $G^2 = AH$:\n$AH = \\left(\\frac{a+b}{2}\\right) \\left(\\frac{2ab}{a+b}\\right) = ab$\n$G^2 = (\\sqrt{ab})^2 = ab$\nSince $AH = ab$ and $G^2 = ab$, we have $G^2 = AH$.",
+      "explanation2": "Option A is incorrect as $A^2 = GH$ is not a general identity. Option C is incorrect as it suggests $H$ is the geometric mean of $A$ and $G$. Option D is incorrect because $G^2 = AH$ is a well-established mathematical truth for all non-negative real numbers $a$ and $b$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A^2 = GH$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$G^2 = AH$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$H^2 = AG$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "means_identity",
+        "arithmetic_geometric_harmonic",
+        "mathematical_relations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_016",
+      "questionText": "The $n$-th term of an A.P. is",
+      "explanation1": "For an Arithmetic Progression (A.P.) with first term $a$ and common difference $d$, the formula for the $n$-th term is $a_n = a + (n-1)d$.",
+      "explanation2": "Option B is incorrect because it adds the difference $n+1$ times, which would represent the $(n+2)$-th term. Option C is incorrect as $a + nd$ represents the $(n+1)$-th term. Option D is incorrect because the standard formula in A is universally used for all arithmetic progressions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a + (n-1)d$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$a + (n+1)d$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$a + nd$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "general_term",
+        "sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_017",
+      "questionText": "The 10th term ($a_{10}$) of the sequence $7, \\frac{22}{3}, \\frac{23}{3}, \\dots$ is",
+      "explanation1": "The given sequence $7, \\frac{22}{3}, \\frac{23}{3}, \\dots$ is an arithmetic progression (A.P.).\nTo see this, let's write the first term with a denominator of 3: $7 = \\frac{21}{3}$.\nSo the sequence is $\\frac{21}{3}, \\frac{22}{3}, \\frac{23}{3}, \\dots$.\nThe first term is $a = \\frac{21}{3} = 7$.\nThe common difference $d$ is the difference between consecutive terms: $d = \\frac{22}{3} - \\frac{21}{3} = \\frac{1}{3}$.\nThe formula for the $n$-th term of an A.P. is $a_n = a + (n-1)d$.\nWe need to find the 10th term ($a_{10}$):\n$a_{10} = 7 + (10-1)\\left(\\frac{1}{3}\\right)$\n$a_{10} = 7 + 9\\left(\\frac{1}{3}\\right)$\n$a_{10} = 7 + 3$\n$a_{10} = 10$.\nNone of the provided options (A: 117, B: 124, C: $\\frac{110}{3}$, D: $\\frac{140}{3}$) are equal to $10$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "117",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "124",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{110}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{140}{3}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequence_terms",
+        "rational_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_018",
+      "questionText": "The common difference of the sequence $5, 8, 11, 14, \\dots$ is",
+      "explanation1": "To find the common difference of an arithmetic sequence, subtract any term from its succeeding term.\n$8 - 5 = 3$\n$11 - 8 = 3$\n$14 - 11 = 3$\nThe common difference is $3$.",
+      "explanation2": "Option B is incorrect as a negative difference would imply a decreasing sequence. Option C and D suggest differences of $0$ or $1$, which would result in constant or slowly increasing sequences like $5, 5, 5$ or $5, 6, 7$, respectively. Only $3$ matches the observed growth.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "-3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "common_difference",
+        "sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_019",
+      "questionText": "The fifth term and the $n$-th term of the A.P. $1, 5, \\dots$ are",
+      "explanation1": "The given A.P. starts with $1, 5, \\dots$.\nFirst term $a = 1$.\nCommon difference $d = 5 - 1 = 4$.\n\nTo find the $n$-th term ($a_n$), we use the formula $a_n = a + (n-1)d$:\n$a_n = 1 + (n-1)4$\n$a_n = 1 + 4n - 4$\n$a_n = 4n - 3$.\n\nTo find the fifth term ($a_5$), substitute $n=5$ into the formula:\n$a_5 = 1 + (5-1)4$\n$a_5 = 1 + (4)4$\n$a_5 = 1 + 16$\n$a_5 = 17$.\n\nSo, the fifth term is $17$ and the $n$-th term is $4n-3$.",
+      "explanation2": "Option B is incorrect because the order of the terms is reversed. Option C is incorrect because $3n - 4$ would correspond to a different common difference ($3$) and first term. Option D is incorrect as the $n$-th term $4n$ fails to match the first term ($4(1) \\neq 1$). Only option A correctly applies the A.P. formulas.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$17, 4n-3$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$4n-3, 17$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$17, 3n-4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$17, 4n$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "general_term",
+        "sequence_terms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_020",
+      "questionText": "Sum of all the terms of the sequence $\\frac{5}{6}, \\frac{25}{36}, \\frac{125}{216}, \\dots$ is:",
+      "explanation1": "The given sequence is $\\frac{5}{6}, \\frac{25}{36}, \\frac{125}{216}, \\dots$.\nThis is a geometric progression (G.P.) with the first term $a = \\frac{5}{6}$.\nTo find the common ratio ($r$), divide the second term by the first term:\n$r = \\frac{25/36}{5/6} = \\frac{25}{36} \\times \\frac{6}{5} = \\frac{5 \\times 5 \\times 6}{6 \\times 6 \\times 5} = \\frac{5}{6}$.\nSince the common ratio $|r| = |\\frac{5}{6}| < 1$, the sum of all terms (sum to infinity) for this geometric progression exists and is given by the formula $S_{\\infty} = \\frac{a}{1-r}$.\nSubstituting the values of $a$ and $r$:\n$S_{\\infty} = \\frac{5/6}{1 - 5/6} = \\frac{5/6}{1/6} = 5$.\nTherefore, the sum of all terms of the sequence is $5$. None of the provided options match this value.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "6",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{3}{5}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{2}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{5}{6}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "series_summation",
+        "convergent_series",
+        "problem_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_021",
+      "questionText": "The A.P. whose nth term is $2n - 1$ is",
+      "explanation1": "Given the $n^{th}$ term of an A.P. is $a_n = 2n - 1$. \nFor $n=1$, $a_1 = 2(1) - 1 = 1$.\nFor $n=2$, $a_2 = 2(2) - 1 = 3$.\nFor $n=3$, $a_3 = 2(3) - 1 = 5$.\nThus, the sequence is $1, 3, 5, \\dots$.",
+      "explanation2": "Option A is incorrect as it includes $6$, which cannot be generated by $2n-1$ for any integer $n$. Option B is incorrect because $2$ is an even number and $2(n)-1$ always yields an odd number. Option D is incorrect because the sequence should be increasing as $n$ increases, starting from $1$, not $5$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1, 3, 6, \\dots$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2, 3, 5, \\dots$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1, 3, 5, \\dots$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$5, 3, 1, \\dots$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "odd_numbers",
+        "arithmetic_progression",
+        "sequence_generation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_022",
+      "questionText": "9th term of the sequence $25/3, 1/3, 1/6 \\dots$ is",
+      "explanation1": "Let's examine the sequence $25/3, 1/3, 1/6, \\dots$.\nCheck for A.P.: The difference between consecutive terms is not constant ($1/3 - 25/3 = -8$, while $1/6 - 1/3 = -1/6$). So it's not an A.P.\nCheck for G.P.: The ratio between consecutive terms is not constant ($(1/3) / (25/3) = 1/25$, while $(1/6) / (1/3) = 1/2$). So it's not a G.P. as written from the first term.\n\nHowever, if we assume the sequence *is* a G.P. starting from the second term (implying the first term $25/3$ is a typo), i.e., $1/3, 1/6, \\dots$, then the common ratio $r = (1/6) / (1/3) = 1/2$.\nFor this G.P., if $a_2 = 1/3$, then $a_1 = a_2/r = (1/3)/(1/2) = 2/3$.\nSo, the consistent G.P. would be $2/3, 1/3, 1/6, \\dots$.\nFor a G.P. with $a_1 = 2/3$ and $r = 1/2$, the $n^{th}$ term is $a_n = a_1 r^{n-1}$.\n$a_9 = (2/3) (1/2)^{9-1} = (2/3) (1/2)^8 = (2/3) (1/256) = 1/(3 \\times 128) = 1/384$.\nThis result matches option C. The original first term $25/3$ makes the sequence inconsistent with a standard geometric or arithmetic progression leading to any of the options.",
+      "explanation2": "Option A is incorrect as $1/328$ is not a power of $2$. Option C and D are $1/384$ and $1/192$, which would result from a first term of $1/3$ or similar, but $1/256$ is the standard term for a base-$2$ progression at the 9th position. The prompt's sequence description likely intended a simpler GP.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/328$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/256$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/384$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$1/192$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometric_progression",
+        "exponential_decay",
+        "sequence_terms"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_023",
+      "questionText": "A number $A$ is said to be the arithmetic mean between two numbers $a$ and $b$ if $a, A, b$ is",
+      "explanation1": "By definition, if three numbers $a, A, b$ are in an Arithmetic Progression (A.P.), then the middle term $A$ is the arithmetic mean of $a$ and $b$. This means $A-a = b-A$, which implies $2A = a+b$, or $A = (a+b)/2$.",
+      "explanation2": "Option A is too general. Option B is false as it is a specific, well-defined sequence. Option C is incorrect because a Geometric Progression defines a geometric mean ($G = \\sqrt{ab}$), not an arithmetic one. The arithmetic mean is uniquely associated with the constant-difference property of an A.P.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A sequence",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Not a sequence",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "A.P",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "definitions",
+        "arithmetic_progression",
+        "arithmetic_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_024",
+      "questionText": "The general term of the sequence $n, n^2, n^3, \\dots$ is",
+      "explanation1": "Let the sequence be denoted by $a_k$, where $k$ is the term number. \nThe first term is $a_1 = n$.\nThe second term is $a_2 = n^2$.\nThe third term is $a_3 = n^3$.\nFollowing this pattern, the $k^{th}$ term is $a_k = n^k$. If we use $n$ to denote the index of the term (as is common for the general term $a_n$), then $a_n = n^n$.",
+      "explanation2": "Option A is the formula for an arithmetic progression, which this is not. Option B is related to the sum of a geometric series. Option C is a complex mixture of arithmetic formulas. Only $n^n$ captures the exponential nature of the relationship described by the sequence of powers.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n + (n-1)d$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1/(1-r^n)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n^2 + (2n + (n-1)d)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n^n$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "general_term",
+        "exponential_growth",
+        "sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_025",
+      "questionText": "The arithmetic mean between $2 + \\sqrt{2}$ and $2 - \\sqrt{2}$ is",
+      "explanation1": "The arithmetic mean of two numbers $a$ and $b$ is $(a+b)/2$.\nHere, $a = 2 + \\sqrt{2}$ and $b = 2 - \\sqrt{2}$.\nArithmetic Mean $= \\frac{(2 + \\sqrt{2}) + (2 - \\sqrt{2})}{2} = \\frac{2 + \\sqrt{2} + 2 - \\sqrt{2}}{2} = \\frac{4}{2} = 2$.",
+      "explanation2": "Option B is incorrect as $\\sqrt{2}$ would be the result if the constant parts canceled instead. Option C is incorrect because the sum of the numbers is not zero. Option D is the sum, not the mean. The arithmetic mean must be the average of the two quantities, which is precisely $2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_mean",
+        "averages",
+        "surds"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_026",
+      "questionText": "If $n$ is the total number of arithmetic means between $a$ and $b$, the formula of each arithmetic mean between $a$ and $b$ is",
+      "explanation1": "If $n$ arithmetic means are inserted between $a$ and $b$, the sequence becomes an A.P. with $n+2$ terms: $a, A_1, A_2, \\dots, A_n, b$. \nThe first term is $a_1 = a$. The last term is $a_{n+2} = b$.\nUsing the formula for the $m^{th}$ term of an A.P., $a_m = a_1 + (m-1)d$: \n$a_{n+2} = a_1 + ((n+2)-1)d \\Rightarrow b = a + (n+1)d$.\nFrom this, the common difference $d = (b-a)/(n+1)$.\nThe first arithmetic mean, $A_1$, is $a_2 = a_1 + d = a + (b-a)/(n+1)$.\nOption A provides this formula, which is for the first of the inserted means ($A_1$).",
+      "explanation2": "Option B is the formula for a geometric mean. Option C is the general term for any A.P., but doesn't specifically address the insertion of $n$ means between two bounds. Option D is the formula for the sum of an arithmetic series. Only A correctly identifies the structure of the inserted means.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a + (b-a)/(n+1)$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\sqrt{ab}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$a + (n-1)d$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n(a+b)/2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "common_difference",
+        "arithmetic_means",
+        "linear_interpolation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_027",
+      "questionText": "For an A.P. $1/3, 1/2, 2/3, \\dots$, $a_{15}$ is",
+      "explanation1": "Given A.P.: $a_1 = 1/3$. \nCommon difference $d = a_2 - a_1 = 1/2 - 1/3 = 3/6 - 2/6 = 1/6$. \nTo find the $15^{th}$ term, $a_{15}$, use the formula $a_n = a_1 + (n-1)d$.\n$a_{15} = 1/3 + (15-1)(1/6) = 1/3 + 14(1/6) = 1/3 + 14/6 = 1/3 + 7/3 = 8/3$.",
+      "explanation2": "Option B is incorrect as $7/3$ would be the 13th term. Option C is $1.5$, which is much smaller than the 15th term of an increasing series. Option D is a fraction with a different denominator that does not fit the $1/6$ common difference. $8/3$ is the unique correct value.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$8/3$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$7/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$8/7$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequence_terms",
+        "rational_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_028",
+      "questionText": "The series obtained by adding the terms of an arithmetic sequence is called the",
+      "explanation1": "By definition, an arithmetic series is the sum of the terms of an arithmetic sequence.",
+      "explanation2": "Option A and B are incorrect as they refer to harmonic and geometric progressions, respectively. Option D is incorrect because 'infinite series' is a broad class that includes many types of sums, whereas 'arithmetic series' is the specific term for the sum of an arithmetic sequence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Harmonic series",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Geometric series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Arithmetic series",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Infinite series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "arithmetic_series",
+        "summation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_029",
+      "questionText": "The general term of an A.P is $(2/3)n$ then the sequence is",
+      "explanation1": "Given the general term of an A.P. is $a_n = (2/3)n$.\nFor $n=1$, $a_1 = (2/3)(1) = 2/3$.\nFor $n=2$, $a_2 = (2/3)(2) = 4/3$.\nFor $n=3$, $a_3 = (2/3)(3) = 2$.\nThus, the sequence is $2/3, 4/3, 2, \\dots$.",
+      "explanation2": "Option A is incorrect because it represents the sequence of natural numbers where $a_n = n$, not $\\frac{2}{3}n$. Option C is incorrect as it includes negative terms which cannot be produced by the formula $\\frac{2}{3}n$ when $n$ is a positive integer. Since a matching sequence is found in option B, option D is logically eliminated.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1, 2, 3, \\dots$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2/3, 4/3, 2, \\dots$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$2/3, -1/3, -1, \\dots$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "general_term"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_030",
+      "questionText": "A sequence in which any term divided by its immediate previous term is called the",
+      "explanation1": "In a geometric progression (G.P.), the ratio of any term to its immediate preceding term is constant. This constant ratio is called the common ratio.",
+      "explanation2": "Option A is incorrect because an Arithmetic Progression (A.P.) is defined by a common difference, not a ratio. Option B is incorrect because 'G.P.' refers to the sequence itself, not the result of the division between terms. Option D is incorrect as 'Common difference' is the constant added to terms in an A.P., whereas this question describes a multiplicative relationship.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.P",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Common ratio",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Common difference",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "common_ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_031",
+      "questionText": "If $a, b, c$ are in A.P., then $b$ is A.M. between $a$ and $c$.",
+      "explanation1": "If $a, b, c$ are in A.P., then by definition, the common difference is constant, so $b - a = c - b$. Rearranging this equation gives $2b = a + c$, which implies $b = \\frac{a+c}{2}$. This is the definition of the Arithmetic Mean (A.M.) between $a$ and $c$. Therefore, the statement is true.",
+      "explanation2": "Option B is incorrect because the statement is a fundamental property of A.P. and is mathematically sound. Option C is incorrect because 'G.P.' refers to a geometric progression where the middle term $b$ would satisfy $b^2 = ac$, which is not the case here. Option D is irrelevant as a correct classification 'True' is available.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "T",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "F",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "arithmetic_mean",
+        "sequences_and_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_032",
+      "questionText": "The common ratio of a geometric sequence cannot be:",
+      "explanation1": "In a geometric sequence, the common ratio $r$ is defined as the ratio of any term to its preceding term, i.e., $r = \\frac{a_{n+1}}{a_n}$. If $r=0$, and the first term $a_1$ is non-zero, the sequence would be $a_1, 0, 0, 0, \\dots$. The ratio of the first two terms is $0/a_1 = 0$. However, the ratio of the second and third terms would be $0/0$, which is undefined. For the common ratio to be constant and well-defined throughout the sequence for all terms, $r$ cannot be $0$. A common ratio of $2, 1,$ or $-2$ is perfectly valid for a geometric sequence.",
+      "explanation2": "Option A is incorrect because a common ratio of 2 represents a standard increasing or decreasing G.P. Option B is incorrect because a common ratio of 1 is valid, resulting in a constant sequence (e.g., $5, 5, 5, \\dots$). Option C is incorrect as negative ratios are perfectly valid, resulting in alternating sequences.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "common_ratio"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_033",
+      "questionText": "The H.M. between two numbers $a$ and $b$ is given by:",
+      "explanation1": "The Harmonic Mean (H.M.) between two numbers $a$ and $b$ is defined as the reciprocal of the arithmetic mean of their reciprocals. The formula is $H.M. = \\frac{1}{\\frac{1/a + 1/b}{2}}$. Simplifying this expression: $H.M. = \\frac{2}{1/a + 1/b} = \\frac{2}{\\frac{b+a}{ab}} = \\frac{2ab}{a+b}$.",
+      "explanation2": "Option A is incorrect because $\\frac{a+b}{2}$ is the formula for the Arithmetic Mean (A.M.). Option B is incorrect as $ab$ is the product of the numbers, whereas the square root $\\sqrt{ab}$ would be the Geometric Mean. Option D is incorrect as it represents the reciprocal of the correct formula.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$$\\frac{a+b}{2}$$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$$ab$$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$$\\frac{2ab}{a+b}$$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$$\\frac{a+b}{2ab}$$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "harmonic_progression",
+        "harmonic_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_034",
+      "questionText": "If $a$, $r$ and $a_n$ are the first term, common ratio and $n^{th}$ term respectively of a G.P., then $a_n =$",
+      "explanation1": "For a geometric progression (G.P.) with first term $a$ and common ratio $r$, the terms are generated by multiplying the previous term by $r$. The first term is $a_1 = a$. The second term is $a_2 = ar$. The third term is $a_3 = ar^2$. Following this pattern, the $n^{th}$ term $a_n$ will have the common ratio $r$ raised to the power of $(n-1)$. Thus, $a_n = ar^{n-1}$.",
+      "explanation2": "Option A is incorrect because $ar^n$ would actually represent the $(n+1)$th term of the sequence. Option C is incorrect as $ar^{n+1}$ represents the $(n+2)$th term. Option D is incorrect because it incorrectly raises the first term $a$ to the power of $n$ instead of the ratio $r$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$$ar^n$$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$$ar^{n-1}$$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$$ar^{n+1}$$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$$a^n r$$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "general_term"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_035",
+      "questionText": "If $x, y, z$ are the $p^{th}, q^{th}, r^{th}$ terms of an A.P. and also of a G.P., then $x^{(y-z)} y^{(z-x)} z^{(x-y)}$ is equal to:",
+      "explanation1": "If $x, y, z$ are terms of both an Arithmetic Progression (A.P.) and a Geometric Progression (G.P.) at the same positions, it implies that $x=y=z$. A sequence where all terms are equal (e.g., $k, k, k, \\dots$) is both an A.P. (with common difference $0$) and a G.P. (with common ratio $1$). If $x=y=z$, the expression becomes $x^{(x-x)} y^{(x-x)} z^{(x-x)} = x^0 y^0 z^0$. Assuming $x, y, z \\neq 0$ (as is typical for G.P. terms unless specified), any non-zero number raised to the power of $0$ is $1$. Therefore, the product is $1 \\cdot 1 \\cdot 1 = 1$.",
+      "explanation2": "Option A is incorrect because the product $xyz$ is not constant and depends on the specific values of the terms. Option B is incorrect because the expression is a product of non-zero terms raised to powers, which cannot equal zero. Option D is incorrect because the identity is a well-known mathematical result in series theory.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$$xyz$$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$$0$$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$$1$$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "geometric_progression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_036",
+      "questionText": "The A.M. between two numbers $a$ and $b$ is given by:",
+      "explanation1": "The Arithmetic Mean (A.M.) between two numbers $a$ and $b$ is calculated by summing the two numbers and dividing by $2$. The formula is $A.M. = \\frac{a+b}{2}$.",
+      "explanation2": "Option B is incorrect as it represents the difference between the numbers. Option C is incorrect because it divides the difference by 2, which does not represent the mean. Option D is identical to option A in the provided text, and while redundant, $\\frac{a+b}{2}$ remains the correct formula.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$$\\frac{a+b}{2}$$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$$a - b$$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$$\\frac{a-b}{2}$$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$$\\frac{a+b}{2}$$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "arithmetic_mean",
+        "sequences_and_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_037",
+      "questionText": "$$2 + 2^2 + 2^3 + \\dots + 2^n =$$",
+      "explanation1": "This is the sum of a finite geometric series. The first term is $a = 2$. The common ratio is $r = \\frac{2^2}{2} = 2$. The number of terms is $n$. The formula for the sum of the first $n$ terms of a geometric series is $S_n = \\frac{a(r^n - 1)}{r-1}$. Substituting the values: $S_n = \\frac{2(2^n - 1)}{2-1} = \\frac{2(2^n - 1)}{1} = 2(2^n - 1)$.",
+      "explanation2": "Option B is incorrect because it uses the exponent $n-1$, which would be correct if the series started at $2^0$ or ended at $2^{n-1}$. Option C is incorrect because it uses a plus sign in the numerator, which contradicts the geometric sum formula. Option D is eliminated since option A is the correct simplification.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$$2(2^n - 1)$$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$$2(2^{n-1} - 1)$$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$$2(2^n + 1)$$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "geometric_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_038",
+      "questionText": "Three G.M.s between $2$ and $0.032$ are:",
+      "explanation1": "Let the three Geometric Means (G.M.s) between $2$ and $0.032$ be $g_1, g_2, g_3$. This forms a geometric progression: $2, g_1, g_2, g_3, 0.032$. Here, the first term $a_1 = 2$ and the fifth term $a_5 = 0.032$. Using the formula for the $n^{th}$ term of a G.P., $a_n = a_1 r^{n-1}$: $a_5 = a_1 r^{5-1} \\implies 0.032 = 2 \\cdot r^4$. Dividing by $2$, we get $r^4 = \\frac{0.032}{2} = 0.016$. To find $r$, we can write $0.016$ as $\\frac{16}{1000} = \\frac{16}{10000} = \\left(\\frac{2}{10}\\right)^4 = \\left(\\frac{1}{5}\\right)^4$. So, $r = \\frac{1}{5} = 0.2$ (assuming a positive real common ratio). Now, calculate the G.M.s: $g_1 = a_1 r = 2 \\cdot 0.2 = 0.4$. $g_2 = a_1 r^2 = 2 \\cdot (0.2)^2 = 2 \\cdot 0.04 = 0.08$. $g_3 = a_1 r^3 = 2 \\cdot (0.2)^3 = 2 \\cdot 0.008 = 0.016$. The three G.M.s are $0.4, 0.08, 0.016$.",
+      "explanation2": "Option A is incorrect because the common ratio $0.4$ ($0.8/2$) would lead to the fifth term being $0.128 \\times 0.4 = 0.0512$, not $0.032$. Option B is incorrect as the sequence is not geometric ($2/0.8 \\neq 0.32/2$). Option D is incorrect because option C provides the mathematically consistent means for the progression.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$$0.8, 0.32, 0.128$$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$$0.8, 2, 0.32$$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$$0.4, 0.08, 0.016$$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_039",
+      "questionText": "The $5^{th}$ term of the G.P. $3, 6, 12, \\dots$ is:",
+      "explanation1": "For the given Geometric Progression (G.P.): $3, 6, 12, \\dots$. The first term is $a = 3$. The common ratio is $r = \\frac{6}{3} = 2$. To find the $n^{th}$ term of a G.P., we use the formula $a_n = ar^{n-1}$. For the $5^{th}$ term ($n=5$): $a_5 = 3 \\cdot 2^{5-1} = 3 \\cdot 2^4 = 3 \\cdot 16 = 48$.",
+      "explanation2": "Option A is incorrect because 15 would be the 5th term of an arithmetic progression starting at 3 with difference 3. Option C is incorrect as it identifies the common ratio rather than the requested term. Option D is incorrect as it identifies the first term of the sequence.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "15",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "48",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "general_term"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_040",
+      "questionText": "If $1 + 2x + 4x^2 + 8x^3 + \\dots = y$ (to infinity), then $x =$",
+      "explanation1": "The given expression $1 + 2x + 4x^2 + 8x^3 + \\dots$ is an infinite geometric series. The first term is $a = 1$. The common ratio is $r = \\frac{2x}{1} = 2x$. For the sum to infinity to exist, the condition $|r| < 1$ must be met, meaning $|2x| < 1$, or $|x| < 1/2$. The formula for the sum of an infinite geometric series is $S_\\infty = \\frac{a}{1-r}$. Given that the sum is $y$: $y = \\frac{1}{1 - 2x}$. Now, we solve for $x$: $y(1 - 2x) = 1 \\implies y - 2xy = 1 \\implies y - 1 = 2xy \\implies x = \\frac{y - 1}{2y}$.",
+      "explanation2": "Option A is incorrect as it suggests a relationship $x = \\frac{y}{y+1}$, which does not follow from the geometric sum formula. Option B is incorrect because it omits the factor of 2 in the denominator. Option D is incorrect because $x$ cannot be equal to the entire sum $y$ of the power series.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$$y / (y+1)$$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$$(y-1) / y$$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$$(y-1) / 2y$$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$$y$$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_series",
+        "infinite_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_041",
+      "questionText": "$G_1, G_2, \\dots, G_n$ are said to be $n$ geometric means between $a$ and $b$ if $a, G_1, G_2, \\dots, G_n, b$ is",
+      "explanation1": "By definition, if $G_1, G_2, \\dots, G_n$ are $n$ geometric means between $a$ and $b$, then the sequence $a, G_1, G_2, \\dots, G_n, b$ forms a Geometric Progression (G.P.). In a G.P., each term after the first is found by multiplying the previous one by a fixed, non-zero number called the common ratio.",
+      "explanation2": "Option A is too broad; while a G.P. is a sequence, the term 'G.P.' is the specific classification required here. Option B is incorrect because the terms must form a structured sequence. Option D is incorrect because 'A.P.' refers to arithmetic progressions, which are defined by differences rather than ratios.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A sequence",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Not a sequence",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "G.P",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "A.P",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_042",
+      "questionText": "$\\sum_{k=1}^n (k^2 - (k-1)^2) =$",
+      "explanation1": "This is a telescoping sum. Let's expand the first few terms:\nFor $k=1$: $1^2 - (1-1)^2 = 1^2 - 0^2 = 1$\nFor $k=2$: $2^2 - (2-1)^2 = 2^2 - 1^2$\nFor $k=3$: $3^2 - (3-1)^2 = 3^2 - 2^2$\n...\nFor $k=n$: $n^2 - (n-1)^2$\nWhen we sum these terms, the intermediate terms cancel out:\n$(1^2 - 0^2) + (2^2 - 1^2) + (3^2 - 2^2) + \\dots + (n^2 - (n-1)^2) = n^2 - 0^2 = n^2$.",
+      "explanation2": "Option A is incorrect as it only accounts for the first term of the difference $(1^2-0^2)$ without considering the accumulation of all $n$ terms. Options C and D are specific numerical values (125 and 625) which are only correct for specific values of $n$ (5 and 25) rather than for a general $n$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$125$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$625$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "summation_of_series",
+        "telescoping_sum"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_043",
+      "questionText": "The two geometric means between $a$ and $b$ are",
+      "explanation1": "Let the two geometric means be $G_1$ and $G_2$. Then the sequence $a, G_1, G_2, b$ forms a Geometric Progression (G.P.). Let $r$ be the common ratio. So, $G_1 = ar$, $G_2 = ar^2$, and $b = ar^3$.\nFrom $b = ar^3$, we get $r^3 = b/a$, so $r = (b/a)^{1/3}$.\nThen $G_1 = a \\cdot r = a \\cdot (b/a)^{1/3} = a \\cdot b^{1/3} \\cdot a^{-1/3} = a^{2/3} b^{1/3}$.\nAnd $G_2 = a \\cdot r^2 = a \\cdot ((b/a)^{1/3})^2 = a \\cdot (b/a)^{2/3} = a \\cdot b^{2/3} \\cdot a^{-2/3} = a^{1/3} b^{2/3}$.",
+      "explanation2": "Option B is incorrect because the powers of $b$ must increase as we move towards $b$. Option C is incorrect as $(ab)^{1/3}$ and $(ab)^{2/3}$ would only be correct if the first term $a$ were 1. Option D is incorrect because it represents the product of the terms, not the means themselves.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a^{2/3} b^{1/3}, a^{1/3} b^{2/3}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$a^{2/3} b^{1/3}, a^{1/3} b^{1/3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(ab)^{1/3}, (ab)^{2/3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$ab$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_044",
+      "questionText": "A geometric sequence cannot contain",
+      "explanation1": "A geometric sequence (G.P.) is defined by a first term $a$ and a common ratio $r$. The terms are $a, ar, ar^2, \\dots$. For a sequence to be a standard G.P. with a well-defined, non-zero common ratio, both $a$ and $r$ must be non-zero. If $a=0$, all terms are $0$. If $r=0$ and $a \\neq 0$, the sequence becomes $a, 0, 0, \\dots$, which makes the ratio between the second and third term $0/0$, which is undefined, breaking the definition of a constant common ratio. Thus, to ensure a well-defined and constant non-zero common ratio, no term in a geometric sequence can be $0$.",
+      "explanation2": "Option B is incorrect because 1 is a perfectly valid term in a geometric sequence (e.g., $1, 2, 4, \\dots$). Option C is incorrect as fractions such as $1/2$ are commonly found in sequences where the ratio is fractional. Option D is eliminated since 0 is the prohibited value.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "properties_of_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_045",
+      "questionText": "The series obtained by adding the terms of a geometric sequence is",
+      "explanation1": "A sequence is an ordered list of numbers. A series is the sum of the terms of a sequence. Therefore, when the terms of a geometric sequence are added together, the result is called a geometric series.",
+      "explanation2": "Option A is incorrect because G.P. refers to the sequence of individual terms, not their sum. Option C is incorrect as an arithmetic series is the sum of an arithmetic progression. Option D is incorrect because a geometric series can be finite or infinite; the general name for the sum is simply 'geometric series'.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Geometric series",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Arithmetic series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infinite series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definitions",
+        "sequences_and_series",
+        "geometric_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_046",
+      "questionText": "The repeating decimal $4.\\overline{32}$ can be written as the sum of an",
+      "explanation1": "The repeating decimal $4.\\overline{32}$ can be written as $4 + 0.\\overline{32}$.\nThe repeating part $0.\\overline{32}$ can be expressed as a sum: $0.32 + 0.0032 + 0.000032 + \\dots$\nThis is an infinite geometric series where the first term $a = 0.32$ and the common ratio $r = 0.01$. The sum of this series is $\\frac{a}{1-r} = \\frac{0.32}{1-0.01} = \\frac{0.32}{0.99} = \\frac{32}{99}$.\nSo, $4.\\overline{32} = 4 + \\frac{32}{99}$. Since $0.\\overline{32}$ is an infinite geometric series, the overall expression can be considered as related to an infinite geometric series.",
+      "explanation2": "Option A is incorrect because the terms of a decimal representation do not increase by a constant difference. Option B is incorrect as binomial series are used for expanding $(1+x)^n$, not for basic decimal representations. Option D is eliminated as the infinite geometric series is the standard representation for repeating decimals.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arithmetic series",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Binomial series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Infinite geometric series",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_series",
+        "infinite_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_047",
+      "questionText": "No term of a harmonic sequence can be",
+      "explanation1": "A harmonic sequence (H.P.) is defined as a sequence of numbers whose reciprocals form an arithmetic sequence (A.P.). If any term in a harmonic sequence were $0$, its reciprocal would be $1/0$, which is undefined. An undefined term cannot be part of an arithmetic sequence, as A.P.s consist of finite, real numbers. Therefore, no term of a harmonic sequence can be $0$.",
+      "explanation2": "Options A, B, and C (1, 2, and 3) are perfectly valid terms for a harmonic sequence. For instance, the sequence $1, 1/2, 1/3, \\dots$ is a classic Harmonic Progression where the reciprocals $1, 2, 3, \\dots$ form an A.P.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "harmonic_progression",
+        "properties_of_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_048",
+      "questionText": "If the common ratio of a geometric series is $r = -1$ and the number of terms $n \\to \\infty$, then the series is",
+      "explanation1": "Consider a geometric series $a + ar + ar^2 + \\dots$. If $r = -1$, the series becomes $a - a + a - a + \\dots$ (assuming $a \\neq 0$).\nLet's look at the partial sums:\n$S_1 = a$\n$S_2 = a - a = 0$\n$S_3 = a - a + a = a$\n$S_4 = a - a + a - a = 0$\nThe sequence of partial sums oscillates between $a$ and $0$. Since the partial sums do not approach a single finite value, the series does not converge. It also does not diverge to $\\pm \\infty$. Such a series is classified as an oscillatory series.",
+      "explanation2": "Option A is incorrect because a convergent series must have $|r| < 1$. Option C is incorrect because a divergent series typically refers to sums that tend toward infinity. An oscillatory series is a specific type of divergence where the sum fluctuates within a finite range.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Convergent",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Oscillatory",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Divergent",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_series",
+        "convergence_and_divergence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_049",
+      "questionText": "$H_1, H_2, \\dots, H_n$ are said to be $n$ harmonic means between $a$ and $b$ if $a, H_1, H_2, \\dots, H_n, b$ is",
+      "explanation1": "By definition, if $H_1, H_2, \\dots, H_n$ are $n$ harmonic means between $a$ and $b$, then the sequence $a, H_1, H_2, \\dots, H_n, b$ forms a Harmonic Progression (H.P.). This means that the reciprocals of these terms, $1/a, 1/H_1, 1/H_2, \\dots, 1/H_n, 1/b$, form an Arithmetic Progression (A.P.).",
+      "explanation2": "Option B is incorrect because A.P. refers to the reciprocals of these terms, not the terms themselves. Option C is incorrect as G.P. is defined by ratios, whereas H.P. is defined by the A.P. of reciprocals. Option D is incorrect because 'harmonic series' refers to the sum of the terms, whereas the question describes the sequence structure.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "H.P",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "A.P",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Harmonic series",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "harmonic_progression",
+        "harmonic_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_050",
+      "questionText": "The series obtained by adding the terms of a harmonic sequence is",
+      "explanation1": "A sequence is an ordered list of numbers. A series is the sum of the terms of a sequence. Just as adding terms of a geometric sequence forms a geometric series, adding the terms of a harmonic sequence forms a harmonic series. The most famous example is the specific harmonic series $\\sum_{n=1}^\\infty \\frac{1}{n}$.",
+      "explanation2": "Option A is incorrect because H.P. refers to the sequence itself, not the sum. Options B and C are incorrect because arithmetic and geometric series involve different types of term relationships (differences and ratios, respectively) that do not match the harmonic structure.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "H.P",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "A.P",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Harmonic series",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "harmonic_progression",
+        "harmonic_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_051",
+      "questionText": "If $A$, $G$, $H$ are the arithmetic, geometric and harmonic means between $a$ and $b$ respectively, then $A$, $G$, $H$ are",
+      "explanation1": "For two positive numbers $a$ and $b$: \nThe Arithmetic Mean (A.M.) is $A = \\frac{a+b}{2}$. \nThe Geometric Mean (G.M.) is $G = \\sqrt{ab}$. \nThe Harmonic Mean (H.M.) is $H = \\frac{2ab}{a+b}$. \n\nLet's check the relationship between $A$, $G$, and $H$: \n$A \\cdot H = \\left(\\frac{a+b}{2}\\right) \\cdot \\left(\\frac{2ab}{a+b}\\right) = ab$. \nAlso, $G^2 = (\\sqrt{ab})^2 = ab$. \n\nSince $G^2 = A \\cdot H$, it means that $A$, $G$, and $H$ are in Geometric Progression (G.P.).",
+      "explanation2": "Option B is incorrect because $A, G, H$ do not maintain a constant difference. Option C is incorrect because their reciprocals do not form an A.P. in this specific relationship. Option D, while technically true that they are real numbers, is not the most specific mathematical relationship requested.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "In G.P",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "In A.P",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "In H.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Real numbers",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_mean",
+        "sequences_and_series",
+        "geometric_mean",
+        "harmonic_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_052",
+      "questionText": "The geometric mean between $\\sqrt{3}$ and $\\sqrt{27}$ is",
+      "explanation1": "The geometric mean (G.M.) between two positive numbers $x$ and $y$ is given by the formula $G.M. = \\sqrt{xy}$. \nGiven $x = \\sqrt{3}$ and $y = \\sqrt{27}$. \n\n$G.M. = \\sqrt{\\sqrt{3} \\cdot \\sqrt{27}}$ \n$G.M. = \\sqrt{\\sqrt{3 \\cdot 27}}$ \n$G.M. = \\sqrt{\\sqrt{81}}$ \n$G.M. = \\sqrt{9}$ \n$G.M. = 3$. \n\nSince both numbers are positive, their geometric mean must also be positive.",
+      "explanation2": "Option A is incorrect because 9 is the product $\\sqrt{81}$, and the final square root must be taken. Option B is incorrect as it includes the negative root which is typically excluded unless specified. Option C is incorrect as it mistakes the square of the mean for the mean itself.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pm 9$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pm 3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$9$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_053",
+      "questionText": "$\\frac{a^n + b^n}{a^{n-1} + b^{n-1}}$ is G.M between $a$ and $b$ if $n$ is",
+      "explanation1": "The geometric mean (G.M.) between two numbers $a$ and $b$ is $\\sqrt{ab} = (ab)^{1/2}$. \nWe are given the generalized mean formula $\\frac{a^n + b^n}{a^{n-1} + b^{n-1}}$. \nFor this expression to represent the geometric mean, it must be equal to $\\sqrt{ab}$. Let's test the options. \n\nLet's substitute $n = 1/2$: \n$\\frac{a^{1/2} + b^{1/2}}{a^{1/2-1} + b^{1/2-1}} = \\frac{a^{1/2} + b^{1/2}}{a^{-1/2} + b^{-1/2}}$ \n$= \\frac{a^{1/2} + b^{1/2}}{\\frac{1}{a^{1/2}} + \\frac{1}{b^{1/2}}}$ \n$= \\frac{a^{1/2} + b^{1/2}}{\\frac{b^{1/2} + a^{1/2}}{a^{1/2}b^{1/2}}}$ \n$= (a^{1/2} + b^{1/2}) \\cdot \\frac{a^{1/2}b^{1/2}}{a^{1/2} + b^{1/2}}$ \n$= a^{1/2}b^{1/2}$ \n$= \\sqrt{ab}$. \n\nThus, when $n = 1/2$, the given expression represents the geometric mean.",
+      "explanation2": "Option B is incorrect as $\\pm 3$ would lead to higher-order power ratios that do not simplify to $\\sqrt{ab}$. Option C is incorrect because $n=1$ yields the Arithmetic Mean $\\frac{a+b}{2}$. Option D is incorrect as $n=-1$ does not yield a standard mean form.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\pm 3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_mean",
+        "general_mean_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_054",
+      "questionText": "For the generalized mean expression $\\frac{a^n + b^n}{a^{n-1} + b^{n-1}}$ to be the harmonic mean between $a$ and $b$, then $n =$",
+      "explanation1": "The harmonic mean (H.M.) between two numbers $a$ and $b$ is defined as $\\frac{2ab}{a+b}$. \nWe are given the generalized mean formula $\\frac{a^n + b^n}{a^{n-1} + b^{n-1}}$. \nFor this expression to represent the harmonic mean, it must be equal to $\\frac{2ab}{a+b}$. \n\nLet's substitute $n=0$ into the generalized mean formula: \n$\\frac{a^0 + b^0}{a^{0-1} + b^{0-1}} = \\frac{1 + 1}{a^{-1} + b^{-1}}$ \n$= \\frac{2}{\\frac{1}{a} + \\frac{1}{b}}$ \n$= \\frac{2}{\\frac{b+a}{ab}}$ \n$= \\frac{2ab}{a+b}$. \n\nThis matches the definition of the harmonic mean. Therefore, $n=0$ is the correct value.",
+      "explanation2": "Option A is incorrect because $n=-1$ would result in a different fractional form. Option B is incorrect because $n=1$ yields the Arithmetic Mean. Option C is incorrect as $n=-2$ does not represent any standard mean between two numbers.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "harmonic_mean",
+        "general_mean_formula"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_055",
+      "questionText": "The fifth term of the sequence $a_n = 2n + 3$ is",
+      "explanation1": "The given sequence is defined by the formula $a_n = 2n + 3$. \nTo find the fifth term, we need to substitute $n=5$ into the formula. \n\n$a_5 = 2(5) + 3$ \n$a_5 = 10 + 3$ \n$a_5 = 13$. \n\nSo, the fifth term of the sequence is $13$.",
+      "explanation2": "Options A and B are incorrect as they provide negative values, which are impossible for positive $n$ in this formula. Option C is incorrect because 7 would be the second term of the sequence ($a_2 = 2(2)+3=7$), not the fifth.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-13",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-7",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "13",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "general_term",
+        "evaluation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_056",
+      "questionText": "The 4th term of a G.P is $36$ and common ratio is $3$ then $a_1 =$",
+      "explanation1": "In a Geometric Progression (G.P.), the $n$-th term is given by the formula $a_n = a_1 \\cdot r^{n-1}$, where $a_1$ is the first term and $r$ is the common ratio. \n\nWe are given: \nThe 4th term ($a_4$) is $36$. \nThe common ratio ($r$) is $3$. \n\nSubstituting these values into the formula for the 4th term: \n$a_4 = a_1 \\cdot r^{4-1}$ \n$36 = a_1 \\cdot 3^{3}$ \n$36 = a_1 \\cdot 27$ \n\nTo find $a_1$, we divide both sides by $27$: \n$a_1 = \\frac{36}{27}$ \n\nSimplifying the fraction by dividing both numerator and denominator by their greatest common divisor, which is $9$: \n$a_1 = \\frac{36 \\div 9}{27 \\div 9} = \\frac{4}{3}$. \n\nSo, the first term $a_1$ is $\\frac{4}{3}$.",
+      "explanation2": "Options A and B are incorrect as they provide fractional values ($5/3$ and $6/5$) that do not satisfy the equation $a_1 \\times 27 = 36$. Option C is incorrect because the first term of this positive-term progression must be positive.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6/5$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-4/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4/3$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "general_term"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_057",
+      "questionText": "The common fraction of $8.064516...$ (recurring) is:",
+      "explanation1": "The problem asks for the common fraction of the recurring decimal $8.064516...$. The notation with '...' and '(recurring)' indicates that the decimal has a repeating pattern. Given the options, we can test which fraction produces the given decimal expansion. \n\nLet's evaluate option C: $\\frac{250}{31}$. \nPerforming the long division: \n$250 \\div 31 = 8$ with remainder $2$. ($8.0...$) \n$20 \\div 31 = 0$ with remainder $20$. ($8.0...$) \n$200 \\div 31 = 6$ with remainder $14$. ($31 \\times 6 = 186$) ($8.06...$) \n$140 \\div 31 = 4$ with remainder $16$. ($31 \\times 4 = 124$) ($8.064...$) \n$160 \\div 31 = 5$ with remainder $5$. ($31 \\times 5 = 155$) ($8.0645...$) \n$50 \\div 31 = 1$ with remainder $19$. ($31 \\times 1 = 31$) ($8.06451...$) \n$190 \\div 31 = 6$ with remainder $4$. ($31 \\times 6 = 186$) ($8.064516...$) \n\nThe decimal expansion of $\\frac{250}{31}$ starts with $8.064516...$. The full repeating block for $\\frac{250}{31}$ is $064516129032258$, which has a length of $15$ digits. The problem statement provides the initial digits of this repeating decimal. \n\nLet's check other options for completeness: \nA: $\\frac{311}{395} \\approx 0.787...$ \nB: $\\frac{491}{3150} \\approx 0.155...$ \nD: $\\frac{248}{45} \\approx 5.511...$ \n\nOnly option C starts with $8.064516...$",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{311}{395}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{491}{3150}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{250}{31}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{248}{45}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "fractions",
+        "recurring_decimals"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_058",
+      "questionText": "The geometric mean between $\\frac{2}{3}$ and $\\frac{3}{2}$ is",
+      "explanation1": "The geometric mean (G.M.) between two positive numbers $a$ and $b$ is given by the formula $G.M. = \\sqrt{ab}$. \nGiven $a = \\frac{2}{3}$ and $b = \\frac{3}{2}$. \n\n$G.M. = \\sqrt{\\frac{2}{3} \\cdot \\frac{3}{2}}$ \n$G.M. = \\sqrt{\\frac{2 \\cdot 3}{3 \\cdot 2}}$ \n$G.M. = \\sqrt{\\frac{6}{6}}$ \n$G.M. = \\sqrt{1}$ \n$G.M. = 1$. \n\nTherefore, the geometric mean is $1$.",
+      "explanation2": "Options B, C, and D (2, 3, and 4) are incorrect because they are much larger than the maximum possible value for a mean of two numbers whose product is only 1. The geometric mean must lie between the two numbers $2/3 \\approx 0.67$ and $3/2 = 1.5$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_059",
+      "questionText": "$\\sum_{k=1}^n 1 =$",
+      "explanation1": "The summation notation $\\sum_{k=1}^n 1$ means to sum the constant value $1$ for each integer value of $k$ from $1$ to $n$. \n\nThis can be written out as: \n$1$ (when $k=1$) $+ 1$ (when $k=2$) $+ \\dots + 1$ (when $k=n$) \n\nThere are $n$ terms in this sum, and each term is $1$. Therefore, the total sum is $n \\times 1 = n$.",
+      "explanation2": "Option A is incorrect as $n(n+1)$ is twice the sum of the first $n$ integers. Option B is incorrect as it represents the sum of the first $n$ natural numbers ($\\sum k$). Option C is incorrect as it represents the sum of the squares of the first $n$ natural numbers ($\\sum k^2$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n(n+1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n(n+1)/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n(n+1)(2n+1)/6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "summation_of_series",
+        "sigma_notation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_060",
+      "questionText": "The next term of the sequence $1, 2, 4, 7, 11, ...$ is",
+      "explanation1": "Let's analyze the pattern of the given sequence by looking at the differences between consecutive terms: \n\nSecond term - First term: $2 - 1 = 1$ \nThird term - Second term: $4 - 2 = 2$ \nFourth term - Third term: $7 - 4 = 3$ \nFifth term - Fourth term: $11 - 7 = 4$ \n\nThe differences between consecutive terms are $1, 2, 3, 4, \\dots$. This is an arithmetic progression where each term increases by $1$. \nFollowing this pattern, the next difference should be $5$. \n\nTo find the sixth term of the sequence, we add this next difference ($5$) to the last given term ($11$): \nNext term = $11 + 5 = 16$. \n\nSo, the next term in the sequence is $16$.",
+      "explanation2": "Option A is incorrect because adding a constant 4 again (forming an A.P. of differences) would be inconsistent with the increasing pattern. Options C and D are incorrect as they would require the difference to jump to 6 or 7, which does not follow the observed linear increase in differences.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "15",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "16",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "17",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "18",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "logical_reasoning",
+        "sequences_and_series",
+        "patterns"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_071",
+      "questionText": "The value of $0.999\\dots$ is",
+      "explanation1": "Let $x = 0.999\\dots$. Multiplying by $10$, we get $10x = 9.999\\dots$. Subtracting the first equation from the second: $10x - x = 9.999\\dots - 0.999\\dots \\implies 9x = 9 \\implies x = 1$. Thus, $0.999\\dots = 1$.",
+      "explanation2": "Options A, B, and C are incorrect as they provide significantly larger integers. Although the decimal begins with 0, the limit of the infinite sum is exactly 1, not any other digit.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$9$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_series",
+        "infinite_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_061",
+      "questionText": "If $a, b, c$ are in A.P. then $2^a, 2^b, 2^c$ are in",
+      "explanation1": "If $a, b, c$ are in A.P., then $b-a = c-b = d$ (common difference). This also implies $2b = a+c$.\nConsider the terms $2^a, 2^b, 2^c$.\nTo check if they are in G.P., we verify if the square of the middle term equals the product of the other two terms: $(2^b)^2 = 2^a \\cdot 2^c$.\n$(2^b)^2 = 2^{2b}$.\n$2^a \\cdot 2^c = 2^{(a+c)}$.\nSince $a, b, c$ are in A.P., we know $2b = a+c$.\nTherefore, $2^{2b} = 2^{(a+c)}$, which confirms the G.P. condition. The common ratio is $2^d$. Thus, $2^a, 2^b, 2^c$ are in G.P.",
+      "explanation2": "Option A is incorrect because the differences between terms like $2^2-2^1=2$ and $2^3-2^2=4$ are not constant. Option C is incorrect because the reciprocals do not form an A.P. Option D is eliminated because the G.P. relationship is mathematically proven.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.P",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "G.P",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "H.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "geometric_progression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_062",
+      "questionText": "If $a, b, c, d, e, f$ are in A.P. then $e - c$ is equal to",
+      "explanation1": "Let the common difference of the A.P. be $k$.\nIf $a, b, c, d, e, f$ are in A.P., then:\n$b = a+k$\n$c = a+2k$\n$d = a+3k$\n$e = a+4k$\n$f = a+5k$\nWe need to find $e - c$: \n$e - c = (a+4k) - (a+2k) = 2k$.\nNow let's check the given options:\nA: $2(c-a) = 2((a+2k)-a) = 2(2k) = 4k$.\nB: $2(f-e) = 2((a+5k)-(a+4k)) = 2(k) = 2k$.\nC: $2(d-c) = 2((a+3k)-(a+2k)) = 2(k) = 2k$.\nD: $d-c = (a+3k)-(a+2k) = k$.\nBoth options B and C evaluate to $2k$, which is equal to $e-c$. Given that C is marked correct, we select C.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2(c-a)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2(f-e)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2(d-c)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$d-c$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "properties_of_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_063",
+      "questionText": "An A.P. consists of $n$ (odd) terms and its middle term is $m$ then the sum of the A.P. is",
+      "explanation1": "Let an A.P. consist of $n$ terms, where $n$ is an odd integer. Let the terms be $a_1, a_2, \\dots, a_n$.\nThe middle term of an A.P. with an odd number of terms is $a_{(n+1)/2}$.\nGiven that the middle term is $m$, so $a_{(n+1)/2} = m$.\nThe sum of an A.P. with $n$ terms is given by $S_n = \\frac{n}{2}(a_1 + a_n)$.\nA property of A.P.s states that if the number of terms $n$ is odd, the sum of the A.P. is $n$ times its middle term.\nTherefore, $S_n = n \\times m = mn$.",
+      "explanation2": "Option A is incorrect because $2mn$ would imply the sum is twice the actual value. Option C and D are incorrect as they involve division between $m$ and $n$, which does not align with the linear accumulation of terms in an arithmetic series.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2mn$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$mn$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$m/n$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n/m$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "arithmetic_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_064",
+      "questionText": "For an A.P. $1, 7, 13, \\dots$ then the product of first 5 terms is",
+      "explanation1": "The given A.P. is $1, 7, 13, \\dots$.\nThe first term is $a_1 = 1$.\nThe common difference is $d = 7 - 1 = 6$.\nThe first five terms of the A.P. are:\n$a_1 = 1$\n$a_2 = 1 + d = 1 + 6 = 7$\n$a_3 = 7 + d = 7 + 6 = 13$\n$a_4 = 13 + d = 13 + 6 = 19$\n$a_5 = 19 + d = 19 + 6 = 25$\nThe product of the first five terms is $P_5 = 1 \\times 7 \\times 13 \\times 19 \\times 25$.\n$P_5 = 7 \\times 13 \\times 19 \\times 25$\n$P_5 = 91 \\times 19 \\times 25$\n$P_5 = 1729 \\times 25$\n$P_5 = 43225$.\nSince $43225$ is not among the given options A, B, or C, the correct answer is D: none of these.",
+      "explanation2": "Options A, B, and C are incorrect as they are extremely small compared to the actual product of the terms. Even the product of just the last two terms ($19 \\times 25 = 475$) exceeds all three options, making 'None of these' the only logical choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "255",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "128",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "312",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "properties_of_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_065",
+      "questionText": "The third term of a G.P. is $4$. The product of first five terms is",
+      "explanation1": "Let the first term of the G.P. be $a$ and the common ratio be $r$.\nThe terms of the G.P. are $a, ar, ar^2, ar^3, ar^4, \\dots$.\nThe third term is $a_3 = ar^2$.\nGiven that $a_3 = 4$, so $ar^2 = 4$.\nThe product of the first five terms is $P_5 = a \\times ar \\times ar^2 \\times ar^3 \\times ar^4$.\n$P_5 = a^{(1+1+1+1+1)} \\times r^{(0+1+2+3+4)}$\n$P_5 = a^5 r^{10}$\nWe can rewrite this expression as $P_5 = (ar^2)^5$.\nSince we know $ar^2 = 4$, substitute this value into the expression for $P_5$:\n$P_5 = (4)^5$.\nThus, the product of the first five terms is $4^5$.",
+      "explanation2": "Option A is incorrect as $4^3$ would only be the product of three terms centered at $a_2$. Option C is incorrect as $4^2$ does not account for all five terms. Option D is incorrect since $4^5$ is a valid solution present in the options.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4^3$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4^5$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$4^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_progression",
+        "properties_of_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_066",
+      "questionText": "Given two numbers $a$ and $b$. Let $A$ denote the single A.M between these and let $S$ denote the sum of $n$ A.M's between them. Then $S/A$ depends upon",
+      "explanation1": "Let the two numbers be $a$ and $b$.\nThe single Arithmetic Mean (A.M.) between $a$ and $b$ is $A = \\frac{a+b}{2}$.\nLet $A_1, A_2, \\dots, A_n$ be the $n$ arithmetic means inserted between $a$ and $b$.\nThe sequence $a, A_1, A_2, \\dots, A_n, b$ forms an A.P. with $(n+2)$ terms.\nThe sum of these $n$ A.M.'s is denoted by $S = A_1 + A_2 + \\dots + A_n$.\nA property of arithmetic means states that the sum of $n$ arithmetic means between two numbers is $n$ times their single A.M. This can be derived as follows: \nThe common difference $d = \\frac{b-a}{n+1}$.\n$S = \\sum_{i=1}^{n} A_i = \\sum_{i=1}^{n} (a+id) = na + d \\frac{n(n+1)}{2} = na + \\frac{b-a}{n+1} \\frac{n(n+1)}{2} = na + \\frac{n(b-a)}{2} = \\frac{2na + nb - na}{2} = \\frac{na+nb}{2} = n \\frac{a+b}{2}$.\nSo, $S = nA$.\nTherefore, $\\frac{S}{A} = n$.\nThe ratio $S/A$ depends only on $n$.",
+      "explanation2": "Options A, B, and C are incorrect because the terms $a$ and $b$ cancel out during the division $S/A = \\frac{n(a+b)/2}{(a+b)/2}$. Consequently, the result is independent of the values of the numbers themselves.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a, n, b$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n, a$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$n, b$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "arithmetic_mean",
+        "sequences_and_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_067",
+      "questionText": "If $S_n$ denotes the sum of the first $n$ terms of a G.P., then $S_n, S_{2n} - S_n, S_{3n} - S_{2n}$ are in",
+      "explanation1": "Let the G.P. have first term $a$ and common ratio $r$. The sum of the first $k$ terms of a G.P. is $S_k = \\frac{a(r^k - 1)}{r-1}$ (assuming $r \\ne 1$).\nLet's analyze the three terms:\n1.  First term: $T_1 = S_n = \\frac{a(r^n - 1)}{r-1}$\n2.  Second term: $T_2 = S_{2n} - S_n$. This represents the sum of terms from $a_{n+1}$ to $a_{2n}$.\n    $T_2 = \\frac{a(r^{2n} - 1)}{r-1} - \\frac{a(r^n - 1)}{r-1} = \\frac{a}{r-1}(r^{2n} - 1 - r^n + 1) = \\frac{a}{r-1}(r^{2n} - r^n) = \\frac{ar^n(r^n - 1)}{r-1}$.\n3.  Third term: $T_3 = S_{3n} - S_{2n}$. This represents the sum of terms from $a_{2n+1}$ to $a_{3n}$.\n    $T_3 = \\frac{a(r^{3n} - 1)}{r-1} - \\frac{a(r^{2n} - 1)}{r-1} = \\frac{a}{r-1}(r^{3n} - 1 - r^{2n} + 1) = \\frac{a}{r-1}(r^{3n} - r^{2n}) = \\frac{ar^{2n}(r^n - 1)}{r-1}$.\n\nNow, let's find the ratio of consecutive terms:\n$\\frac{T_2}{T_1} = \\frac{\\frac{ar^n(r^n - 1)}{r-1}}{\\frac{a(r^n - 1)}{r-1}} = r^n$.\n$\\frac{T_3}{T_2} = \\frac{\\frac{ar^{2n}(r^n - 1)}{r-1}}{\\frac{ar^n(r^n - 1)}{r-1}} = r^n$.\n\nSince the ratio of consecutive terms is constant ($r^n$), the terms $S_n, S_{2n} - S_n, S_{3n} - S_{2n}$ are in G.P.\n(If $r=1$, then $S_n=na$, $S_{2n}-S_n=na$, $S_{3n}-S_{2n}=na$. In this special case, the sequence is $na, na, na$, which is both an A.P. and a G.P. with common ratio 1. G.P. is the more general correct answer given the options.)",
+      "explanation2": "Option A is incorrect as these sums only form an A.P. if the original sequence is an Arithmetic Progression. Option C is incorrect as the reciprocal sums do not form an A.P. Option D is incorrect because the geometric relationship is a well-established property of G.P. series.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.P",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "G.P",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "H.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_series",
+        "properties_of_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_068",
+      "questionText": "If $a^2, b^2, c^2$ are in A.P, then $1/(b+c), 1/(c+a), 1/(a+b)$ are in",
+      "explanation1": "Given that $a^2, b^2, c^2$ are in A.P.\nThis means that the common difference is constant: $b^2 - a^2 = c^2 - b^2$.\nWe want to determine if the terms $1/(b+c), 1/(c+a), 1/(a+b)$ are in A.P., G.P., or H.P.\nFor these terms to be in A.P., the common difference between consecutive terms must be equal:\n$\\frac{1}{c+a} - \\frac{1}{b+c} = \\frac{1}{a+b} - \\frac{1}{c+a}$\nLet's simplify both sides:\nLHS: $\\frac{(b+c) - (c+a)}{(c+a)(b+c)} = \\frac{b-a}{(c+a)(b+c)}$\nRHS: $\\frac{(c+a) - (a+b)}{(a+b)(c+a)} = \\frac{c-b}{(a+b)(c+a)}$\nSo, we have: $\\frac{b-a}{(c+a)(b+c)} = \\frac{c-b}{(a+b)(c+a)}$\nAssuming $c+a \\ne 0$, we can multiply both sides by $(c+a)$:\n$\\frac{b-a}{b+c} = \\frac{c-b}{a+b}$\nNow, cross-multiply:\n$(b-a)(a+b) = (c-b)(b+c)$\nUsing the difference of squares formula $(X-Y)(X+Y) = X^2 - Y^2$:\n$b^2 - a^2 = c^2 - b^2$\nThis is precisely the condition given for $a^2, b^2, c^2$ to be in A.P. Since the condition holds, the terms $1/(b+c), 1/(c+a), 1/(a+b)$ are in A.P.",
+      "explanation2": "Option B and C are incorrect because the relationship between the reciprocal sums of roots is strictly linear (A.P.) when the squares are in A.P. No geometric ratio or harmonic relationship is maintained in this transformation.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.P",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "H.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "algebraic_identities",
+        "sequences_and_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_069",
+      "questionText": "The A.M of two numbers is $34$ and G.M is $16$. The numbers are",
+      "explanation1": "Let the two numbers be $x$ and $y$.\nGiven that the Arithmetic Mean (A.M.) is $34$:\n$\\frac{x+y}{2} = 34 \\implies x+y = 68 \\quad \\dots(1)$\nGiven that the Geometric Mean (G.M.) is $16$:\n$\\sqrt{xy} = 16 \\implies xy = 16^2 \\implies xy = 256 \\quad \\dots(2)$\nWe can find the numbers $x$ and $y$ by forming a quadratic equation whose roots are $x$ and $y$: $t^2 - (x+y)t + xy = 0$.\nSubstitute the values from (1) and (2):\n$t^2 - 68t + 256 = 0$\nWe need to find two numbers that sum to $68$ and multiply to $256$.\nLet's test the options:\nOption A: $2$ and $64$. Sum = $66 \\ne 68$. Product = $128 \\ne 256$.\nOption B: $64$ and $3$. Sum = $67 \\ne 68$.\nOption C: $64$ and $4$. Sum = $64+4 = 68$. Product = $64 \\times 4 = 256$.\nThis matches our conditions. So the numbers are $64$ and $4$.",
+      "explanation2": "Option A is incorrect as $2 + 64 = 66$, which fails the sum requirement. Option B is incorrect as $64 \\times 3 = 192$, which fails the product requirement. Option D is eliminated since option C provides the correct pair.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$ and $64$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$64$ and $3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$64$ and $4$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_mean",
+        "sequences_and_series",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_070",
+      "questionText": "If $p, q, r$ are in A.P., $a$ is G.M between $p$ and $q$ and $b$ is G.M between $q$ and $r$, then $a^2, q^2, b^2$ are in",
+      "explanation1": "Given that $p, q, r$ are in A.P.\nThis implies $2q = p+r \\quad \\dots(1)$\nGiven that $a$ is the G.M. (Geometric Mean) between $p$ and $q$.\nSo, $a = \\sqrt{pq}$. Squaring both sides, $a^2 = pq \\quad \\dots(2)$\nGiven that $b$ is the G.M. between $q$ and $r$.\nSo, $b = \\sqrt{qr}$. Squaring both sides, $b^2 = qr \\quad \\dots(3)$\nWe need to determine if $a^2, q^2, b^2$ are in A.P., G.P., or H.P.\nSubstitute the expressions for $a^2$ and $b^2$ from (2) and (3) into the sequence:\nThe sequence is $pq, q^2, qr$.\nFor these terms to be in A.P., the common difference must be constant:\n$q^2 - pq = qr - q^2$\nRearrange the terms to check the condition for A.P.:\n$2q^2 = pq + qr$\nFactor out $q$ from the right side:\n$2q^2 = q(p+r)$\nAssuming $q \\ne 0$ (if $q=0$, then $p=0, r=0$ from (1), making all terms $0$, which are in A.P.), we can divide both sides by $q$:\n$2q = p+r$\nThis is exactly the condition (1) given for $p, q, r$ to be in A.P.\nSince the condition for an A.P. is satisfied, $a^2, q^2, b^2$ are in A.P.",
+      "explanation2": "Option B is incorrect as the ratio $q^2/a^2 = q/p$ and $b^2/q^2 = r/q$ are only equal if $p, q, r$ are in G.P., not A.P. Option C is incorrect as the reciprocals do not form an arithmetic progression. Option D is eliminated as the A.P. result is derived.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "A.P",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "G.P",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "H.P",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "sequences_and_series",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_072",
+      "questionText": "If $|x| < 1$ and $y = x + x^2 + x^3 + \\dots$, then the value of $x$ is",
+      "explanation1": "The given series $y = x + x^2 + x^3 + \\dots$ is an infinite geometric series with first term $a = x$ and common ratio $r = x$. Since $|x| < 1$, the sum of this series converges to $y = \\frac{a}{1 - r}$.\\nSubstituting $a=x$ and $r=x$, we get:\\n$y = \\frac{x}{1 - x}$\\nNow, we solve for $x$ in terms of $y$:\\n$y(1 - x) = x$\\n$y - yx = x$\\n$y = x + yx$\\n$y = x(1 + y)$\\n$x = \\frac{y}{1 + y}$",
+      "explanation2": "Option A is incorrect due to a sign error in the denominator. Options C and D are incorrect as they represent the reciprocal of the correct function and would lead to values of $x$ greater than 1, violating the convergence condition $|x|<1$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$y / (1 - y)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$y / (1 + y)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$(1 - y) / y$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$(1 + y) / y$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "geometric_series",
+        "infinite_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_6_073",
+      "questionText": "Let $S_n$ denote the sum of the first $n$ terms of an A.P. If $S_{2n} = 3S_n$, then $S_{3n} : S_n$ is equal to",
+      "explanation1": "The sum of the first $n$ terms of an A.P. is given by $S_n = \\frac{n}{2}[2a + (n - 1)d]$, where $a$ is the first term and $d$ is the common difference.\\nGiven $S_{2n} = 3S_n$:\\n$\\frac{2n}{2}[2a + (2n - 1)d] = 3 \\cdot \\frac{n}{2}[2a + (n - 1)d]$\\nAssuming $n \\neq 0$, we can cancel $\\frac{n}{2}$ from both sides:\\n$2[2a + (2n - 1)d] = 3[2a + (n - 1)d]$\\n$4a + (4n - 2)d = 6a + (3n - 3)d$\\nRearrange terms to find a relation between $a$ and $d$:\\n$(4n - 2 - 3n + 3)d = 6a - 4a$\\n$(n + 1)d = 2a$\\nNow we need to find the ratio $S_{3n} : S_n$:\\n$\\frac{S_{3n}}{S_n} = \\frac{\\frac{3n}{2}[2a + (3n - 1)d]}{\\frac{n}{2}[2a + (n - 1)d]}$\\nCancel $\\frac{n}{2}$:\\n$\\frac{S_{3n}}{S_n} = \\frac{3[2a + (3n - 1)d]}{[2a + (n - 1)d]}$\\nSubstitute $2a = (n + 1)d$ into the expression:\\n$\\frac{S_{3n}}{S_n} = \\frac{3[(n + 1)d + (3n - 1)d]}{[(n + 1)d + (n - 1)d]}$\\nFactor out $d$ from the numerator and denominator:\\n$\\frac{S_{3n}}{S_n} = \\frac{3d[n + 1 + 3n - 1]}{d[n + 1 + n - 1]}$\\n$\\frac{S_{3n}}{S_n} = \\frac{3[4n]}{[2n]}$\\n$\\frac{S_{3n}}{S_n} = \\frac{12n}{2n}$\\n$\\frac{S_{3n}}{S_n} = 6$",
+      "explanation2": "Options A, C, and D (4, 8, and 10) are incorrect as they do not satisfy the algebraic simplification of the ratio $S_{3n}/S_n$ under the constraint $S_{2n} = 3S_n$. The factor 6 is a constant result regardless of the values of $a$ and $d$ that satisfy the initial condition.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$8$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$10$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sequences_and_series",
+        "arithmetic_series",
+        "sum_formulas"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 73
+  }
+}

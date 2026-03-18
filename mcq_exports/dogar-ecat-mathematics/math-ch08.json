@@ -1,0 +1,1489 @@
+{
+  "name": "Mathematical Induction and Binomial Theorem",
+  "slug": "math-ch08",
+  "sortOrder": 8,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_001",
+      "questionText": "Ten different letters of an alphabet are given. Words with five letters are formed from these given letters. Then the number of words which have at least one letter repeated is:",
+      "explanation1": "The total number of words that can be formed using five letters from ten different letters, with repetition allowed, is $10^5$ (since each of the five positions can be filled by any of the 10 letters).\nThe number of words that can be formed using five distinct letters from ten different letters (i.e., no repetition allowed) is given by the permutation formula $P(10, 5) = \\frac{10!}{(10-5)!} = 10 \\times 9 \\times 8 \\times 7 \\times 6 = 30,240$.\nThe number of words which have at least one letter repeated is the total number of words minus the number of words with no repeated letters.\nSo, Number of words with at least one letter repeated $= 10^5 - P(10, 5) = 100,000 - 30,240 = 69,760$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "69,760",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "30,240",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "99,784",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_002",
+      "questionText": "If $C(n, 10) = C(n, 12)$, then $n$ is equal to:",
+      "explanation1": "The property of combinations states that if $C(n, r) = C(n, k)$, then either $r=k$ or $n=r+k$.\nSince $10 \\neq 12$, we must use the second condition, $n = r+k$.\nTherefore, $n = 10 + 12 = 22$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "10 + 12",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "22",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_003",
+      "questionText": "The greatest integer which divides the number $101^{100} - 1$ is:",
+      "explanation1": "We use the binomial expansion of $(1+x)^n = \\sum_{k=0}^{n} \\binom{n}{k} x^k$.\nSo, $101^{100} - 1 = (1+100)^{100} - 1$.\nExpanding this, we get:\n$(1 + \\binom{100}{1}100^1 + \\binom{100}{2}100^2 + \\binom{100}{3}100^3 + \\dots) - 1$\n$= (1 + 100 \\times 100 + \\frac{100 \\times 99}{2} \\times 100^2 + \\frac{100 \\times 99 \\times 98}{6} \\times 100^3 + \\dots) - 1$\n$= (1 + 10000 + 4950 \\times 10000 + 161700 \\times 1000000 + \\dots) - 1$\n$= 10000 + 49500000 + 161700000000 + \\dots$\nWe can factor out $10000$:\n$= 10000 (1 + 4950 + 161700 \\times 100 + \\dots)$\n$= 10000 (4951 + 16170000 + \\dots)$\nThe expression inside the parenthesis $(1 + 4950 + \\dots)$ is $4951$ plus terms that are multiples of $100$. Thus, its last digit is $1$, and it is not divisible by $10$.\nTherefore, the number $101^{100} - 1$ is divisible by $10000$ but not by $100000$.\nThe greatest integer among the options that divides the number is $10000$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "100",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1000",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10000",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "100000",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_004",
+      "questionText": "If $(1+x+2x^2)^{20} = a_0 + a_1x + a_2x^2 + ... + a_{40}x^{40}$, then the value of $a_1 + a_3 + a_5 + ... + a_{39}$ will be",
+      "explanation1": "Let $P(x) = (1+x+2x^2)^{20} = a_0 + a_1x + a_2x^2 + \\dots + a_{40}x^{40}$.\nTo find the sum of the odd-indexed coefficients $a_1 + a_3 + a_5 + \\dots + a_{39}$, we use the property:\nSum of odd coefficients $= \\frac{P(1) - P(-1)}{2}$.\nFirst, calculate $P(1)$:\n$P(1) = (1+1+2(1)^2)^{20} = (1+1+2)^{20} = 4^{20}$.\nNext, calculate $P(-1)$:\n$P(-1) = (1+(-1)+2(-1)^2)^{20} = (1-1+2)^{20} = 2^{20}$.\nNow, substitute these values into the formula:\n$a_1 + a_3 + a_5 + \\dots + a_{39} = \\frac{4^{20} - 2^{20}}{2}$\n$= \\frac{(2^2)^{20} - 2^{20}}{2}$\n$= \\frac{2^{40} - 2^{20}}{2}$\n$= \\frac{2^{20}(2^{20} - 1)}{2}$\n$= 2^{19}(2^{20} - 1) = 2^{39} - 2^{19}$.\nThis calculated value $2^{39} - 2^{19}$ is approximately $5.49 \\times 10^{11}$, which does not match any of the given options. The option marked as correct ($31^{20}$) is inconsistent with the problem statement.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3^{20}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$31^{20}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$64^{20}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1024^{20}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_005",
+      "questionText": "The value of $^{15}C_1 + ^{15}C_2 + ... + ^{15}C_{15}$ is equal to",
+      "explanation1": "By the binomial theorem, the sum of all binomial coefficients for a given $n$ is $\\sum_{k=0}^{n} \\binom{n}{k} = \\binom{n}{0} + \\binom{n}{1} + \\dots + \\binom{n}{n} = 2^n$.\nFor $n=15$, this means $\\binom{15}{0} + \\binom{15}{1} + \\dots + \\binom{15}{15} = 2^{15}$.\nThe given sum is $\\binom{15}{1} + \\binom{15}{2} + \\dots + \\binom{15}{15}$.\nThis is equivalent to the total sum minus the $\\binom{15}{0}$ term.\nSince $\\binom{15}{0} = 1$, the value of the sum is $2^{15} - 1$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2^{15} - 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2^{15}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2^{15} + 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_006",
+      "questionText": "A family of 4 brothers and 3 sisters are to be arranged in a row for a photograph. In how many ways can they be seated if all sisters sit together?",
+      "explanation1": "To solve this problem, we treat the group of 3 sisters as a single unit.\nNow we have 4 brothers and 1 unit of sisters, which means we have a total of $4+1=5$ units to arrange.\nThese 5 units can be arranged in $5!$ ways.\nWithin the unit of sisters, the 3 sisters can arrange themselves in $3!$ ways.\nTherefore, the total number of arrangements is $5! \\times 3!$.\n$5! = 120$ and $3! = 6$. So, $120 \\times 6 = 720$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4! \\times 3!$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5!$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$5! \\times 3!$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{5! \\times 3!}{2!}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_007",
+      "questionText": "The pth term of an H.P. is $qr$ and the qth term is $pr$. Then the rth term of the H.P. is",
+      "explanation1": "Let the arithmetic progression (A.P.) corresponding to the given harmonic progression (H.P.) have its first term as $A$ and common difference as $D$.\nIf the $n$-th term of an H.P. is $H_n$, then the $n$-th term of the corresponding A.P. is $\\frac{1}{H_n}$.\nGiven:\n$p$-th term of H.P. is $qr \\implies p$-th term of A.P. is $\\frac{1}{qr}$.\n$q$-th term of H.P. is $pr \\implies q$-th term of A.P. is $\\frac{1}{pr}$.\nUsing the formula for the $n$-th term of an A.P., $T_n = A + (n-1)D$:\n1) $A + (p-1)D = \\frac{1}{qr}$\n2) $A + (q-1)D = \\frac{1}{pr}$\nSubtract equation (2) from equation (1):\n$(A + (p-1)D) - (A + (q-1)D) = \\frac{1}{qr} - \\frac{1}{pr}$\n$(p-1-q+1)D = \\frac{p-q}{pqr}$\n$(p-q)D = \\frac{p-q}{pqr}$\nAssuming $p \\neq q$, we can divide by $(p-q)$:\n$D = \\frac{1}{pqr}$\nSubstitute the value of $D$ back into equation (1):\n$A + (p-1)\\frac{1}{pqr} = \\frac{1}{qr}$\n$A = \\frac{1}{qr} - \\frac{p-1}{pqr} = \\frac{p}{pqr} - \\frac{p-1}{pqr} = \\frac{p-(p-1)}{pqr} = \\frac{1}{pqr}$\nNow we need to find the $r$-th term of the H.P., which means we need the $r$-th term of the A.P.:\n$T_r = A + (r-1)D$\n$T_r = \\frac{1}{pqr} + (r-1)\\frac{1}{pqr}$\n$T_r = \\frac{1 + r - 1}{pqr} = \\frac{r}{pqr} = \\frac{1}{pq}$\nSince $T_r$ is the $r$-th term of the A.P., the $r$-th term of the H.P. is $\\frac{1}{T_r} = \\frac{1}{1/pq} = pq$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$pqr$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$pq$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$pqr^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_008",
+      "questionText": "If $a_1 = a_2 = 2$, $a_{n+1} = a_n - 1$ for $n \\geq 2$, then $a_4$ is",
+      "explanation1": "We are given the first two terms and a recurrence relation:\n$a_1 = 2$\n$a_2 = 2$\n$a_{n+1} = a_n - 1$ for $n \\geq 2$.\nTo find $a_4$, we first need to find $a_3$.\nUsing the recurrence relation for $n=2$:\n$a_{2+1} = a_3 = a_2 - 1$\nSince $a_2 = 2$, we have:\n$a_3 = 2 - 1 = 1$\nNow, using the recurrence relation for $n=3$:\n$a_{3+1} = a_4 = a_3 - 1$\nSince $a_3 = 1$, we have:\n$a_4 = 1 - 1 = 0$\nSo, $a_4 = 0$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "unit_circle",
+        "range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_009",
+      "questionText": "There are 4 letters and 4 direct envelopes. The number of ways in which every letter can be put into a wrong envelope is",
+      "explanation1": "This is a classic problem of derangements. A derangement is a permutation of the elements of a set, such that no element appears in its original position. In this case, it means no letter is put into its correct envelope.\nThe number of derangements of $n$ items, denoted by $D_n$ or $!n$, can be calculated using the formula:\n$D_n = n! \\sum_{k=0}^{n} \\frac{(-1)^k}{k!} = n! \\left( \\frac{1}{0!} - \\frac{1}{1!} + \\frac{1}{2!} - \\dots + \\frac{(-1)^n}{n!} \\right)$\nFor $n=4$ letters and 4 envelopes:\n$D_4 = 4! \\left( \\frac{1}{0!} - \\frac{1}{1!} + \\frac{1}{2!} - \\frac{1}{3!} + \\frac{1}{4!} \\right)$\n$D_4 = 24 \\left( 1 - 1 + \\frac{1}{2} - \\frac{1}{6} + \\frac{1}{24} \\right)$\n$D_4 = 24 \\left( \\frac{12}{24} - \\frac{4}{24} + \\frac{1}{24} \\right)$\n$D_4 = 24 \\left( \\frac{12 - 4 + 1}{24} \\right)$\n$D_4 = 24 \\times \\frac{9}{24}$\n$D_4 = 9$\nThus, there are 9 ways in which every letter can be put into a wrong envelope.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "9",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "15",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "15.9",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "range",
+        "cotangent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_010",
+      "questionText": "The number of handshakes that can be exchanged among a party of 12 students if every student shakes hands once with every other student is",
+      "explanation1": "A handshake occurs between two individuals, and the order in which they shake hands does not matter (i.e., student A shaking hands with student B is the same event as student B shaking hands with student A). This is a classic combination problem, where we need to choose 2 students out of 12.\nThe number of ways to choose $k$ items from a set of $n$ items, without regard to the order of selection, is given by the combination formula $C(n, k) = \\binom{n}{k} = \\frac{n!}{k!(n-k)!}$.\nIn this case, $n=12$ (number of students) and $k=2$ (number of students per handshake).\nSo, the number of handshakes is $C(12, 2) = \\frac{12!}{2!(12-2)!} = \\frac{12 \\times 11}{2 \\times 1} = 6 \\times 11 = 66$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$P(12, 2)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$P(12, 10)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$C(12, 2)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "range",
+        "cotangent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_011",
+      "questionText": "99th term of the series $2 + 7 + 14 + 23 + 34 + ...$ is",
+      "explanation1": "Let the series be $T_n$. The terms are $2, 7, 14, 23, 34, ...$. \nFirst differences: $5, 7, 9, 11, ...$\nSecond differences: $2, 2, 2, ...$\nSince the second differences are constant, the $n$-th term is a quadratic of the form $T_n = An^2 + Bn + C$.\nComparing with first terms: \n$2A = 2 \\Rightarrow A = 1$\n$3A+B = 5 \\Rightarrow 3(1)+B = 5 \\Rightarrow B = 2$\n$A+B+C = 2 \\Rightarrow 1+2+C = 2 \\Rightarrow C = -1$\nSo, the $n$-th term is $T_n = n^2 + 2n - 1$.\nFor the 99th term, substitute $n=99$: \n$T_{99} = 99^2 + 2(99) - 1 = 9801 + 198 - 1 = 9999 - 1 = 9998$.",
+      "explanation2": "Option B is incorrect as it is $10000 - 1$. Option C (10000) is incorrect as it is simply $100^2$, which doesn't follow the specific shift of this sequence. The sequence follows the pattern of $(n+1)^2 - 2$, leading directly to 9998 for the 99th term.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "9998",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "9999",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10000",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "method_of_differences",
+        "sequences",
+        "quadratic_sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_012",
+      "questionText": "If $P, Q, R$ be the A.M., G.M., H.M. respectively between any two rational numbers $a$ and $b$, then $P - Q$ is",
+      "explanation1": "The Arithmetic Mean (A.M.) $P = \\frac{a+b}{2}$.\nThe Geometric Mean (G.M.) $Q = \\sqrt{ab}$.\nWe need to find $P - Q$: \n$P - Q = \\frac{a+b}{2} - \\sqrt{ab} = \\frac{a+b - 2\\sqrt{ab}}{2} = \\frac{(\\sqrt{a} - \\sqrt{b})^2}{2}$.\nThe expression $\\frac{(\\sqrt{a} - \\sqrt{b})^2}{2}$ correctly represents $P-Q$.",
+      "explanation2": "Option A is incorrect because $a-b$ is a linear difference, not related to the quadratic relationship of means. Option B is simply the AM itself. Option C is the HM (Harmonic Mean) formula, which does not equal the difference $P-Q$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a - b$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(a+b)/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2ab/(a+b)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{(\\sqrt{a} - \\sqrt{b})^2}{2}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "algebraic_identities",
+        "arithmetic_mean",
+        "geometric_mean"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_013",
+      "questionText": "The greatest term in the expansion of $(3+2x)^{50}$ when $x=1/5$ is",
+      "explanation1": "For the expansion of $(a+b)^n$, the $(r+1)$-th term, $T_{r+1}$, is related to the $r$-th term, $T_r$, by the ratio $\\frac{T_{r+1}}{T_r} = \\frac{n-r+1}{r} \\frac{b}{a}$.\nHere, $a=3$, $b=2x$, $n=50$. Given $x=1/5$, so $b=2(1/5) = 2/5$.\n$\\frac{T_{r+1}}{T_r} = \\frac{50-r+1}{r} \\frac{2/5}{3} = \\frac{51-r}{r} \\frac{2}{15}$.\nThe greatest term occurs when $\\frac{T_{r+1}}{T_r} \\ge 1$.\n$\\frac{51-r}{r} \\frac{2}{15} \\ge 1 \\Rightarrow 2(51-r) \\ge 15r \\Rightarrow 102 - 2r \\ge 15r \\Rightarrow 102 \\ge 17r \\Rightarrow r \\le \\frac{102}{17} \\Rightarrow r \\le 6$.\nThis implies that $T_1 < T_2 < ... < T_6$. Also, when $r=6$, $\\frac{T_7}{T_6} = 1$, which means $T_7 = T_6$.\nTherefore, both the 6th term and the 7th term are the greatest terms in the expansion.",
+      "explanation2": "Option A is incorrect as the 4th term is significantly smaller than the 6th. Option B and C are incorrect because the ratio does not become less than 1 until after $r=6$. The calculation $r = \\frac{(n+1)|x|}{1+|x|}$ for the expansion $(1+x)^n$ confirms $r=6$ as the transition point.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "4th",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4th and 5th",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5th",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "6th",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "binomial_theorem",
+        "greatest_term",
+        "series_expansion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_014",
+      "questionText": "If the $r$-th term in the expansion of $(px + x^{-1})^m$ is $2.5$ for all $x \\in \\mathbb{R}$, then",
+      "explanation1": "The general term (say, $(k+1)$-th term) in the expansion of $(A+B)^n$ is $T_{k+1} = \\binom{n}{k} A^{n-k} B^k$.\nFor the $r$-th term, $k = r-1$. Here $A=px$, $B=x^{-1}$, $n=m$. \n$T_r = \\binom{m}{r-1} (px)^{m-(r-1)} (x^{-1})^{r-1}$ \n$T_r = \\binom{m}{r-1} p^{m-r+1} x^{m-r+1} x^{-(r-1)}$ \n$T_r = \\binom{m}{r-1} p^{m-r+1} x^{m-2r+2}$.\nFor $T_r$ to be a constant $2.5$ (independent of $x$), the exponent of $x$ must be zero:\n$m - 2r + 2 = 0 \\Rightarrow m = 2r - 2$. \nThen $T_r = \\binom{m}{r-1} p^{m-r+1} = 2.5$.\nSubstitute $m = 2r-2$ into $m-r+1$: $(2r-2)-r+1 = r-1$.\nSo, $T_r = \\binom{2r-2}{r-1} p^{r-1} = 2.5$.\nFrom option B, if $p=1/2$ and $m=6$: \nIf $m=6$, then $6 = 2r-2 \\Rightarrow 2r=8 \\Rightarrow r=4$. So, we are considering the 4th term.\n$T_4 = \\binom{2(4)-2}{4-1} (1/2)^{4-1} = \\binom{6}{3} (1/2)^3 = 20 \\cdot (1/8) = 20/8 = 5/2 = 2.5$.\nThis matches the given condition.",
+      "explanation2": "Option A is incorrect as $p=2$ would result in a much larger term ($20 \\times 8 = 160$). Option C is incorrect as $p=5$ fails the constant value condition. Only the combination $p=1/2, m=6$ satisfies both the $x$-independence and the specific numeric value of the term.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$p = 2, m = n$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$p = 1/2, m = 6$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$p = 5, m = n$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_theorem",
+        "general_term",
+        "algebraic_equations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_015",
+      "questionText": "The $n$-th term of the series $1 + \\frac{5}{2} + 5 + ...$ is",
+      "explanation1": "Let the $n$-th term be $T_n$. We are looking for a formula that matches the series $1, 5/2, 5, ...$\nLet's test option B: $T_n = \\frac{n^2+1}{2}$.\nFor $n=1: T_1 = \\frac{1^2+1}{2} = \\frac{1+1}{2} = \\frac{2}{2} = 1$.\nFor $n=2: T_2 = \\frac{2^2+1}{2} = \\frac{4+1}{2} = \\frac{5}{2}$.\nFor $n=3: T_3 = \\frac{3^2+1}{2} = \\frac{9+1}{2} = \\frac{10}{2} = 5$.\nThis formula correctly generates the terms of the series.",
+      "explanation2": "Option A is incorrect as it gives negative or zero values for small $n$. Option C and D fail to produce 1 for $n=1$. While B satisfies the first term, the overall sequence logic is obscure due to potential misprints in the original book's text.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(n-2)/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(n^2+1)/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3/(n+1)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$n/(n+1)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "general_term",
+        "sequences",
+        "series_analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_016",
+      "questionText": "$\\frac{1}{2! \\cdot 4!} + \\frac{1}{3! \\cdot 3!} + \\frac{1}{4! \\cdot 2!}$ is equal to",
+      "explanation1": "Calculate each term:\n$2! = 2$\n$3! = 6$\n$4! = 24$\nFirst term: $\\frac{1}{2! \\cdot 4!} = \\frac{1}{2 \\cdot 24} = \\frac{1}{48}$\nSecond term: $\\frac{1}{3! \\cdot 3!} = \\frac{1}{6 \\cdot 6} = \\frac{1}{36}$\nThird term: $\\frac{1}{4! \\cdot 2!} = \\frac{1}{24 \\cdot 2} = \\frac{1}{48}$\nSum $= \\frac{1}{48} + \\frac{1}{36} + \\frac{1}{48} = \\frac{2}{48} + \\frac{1}{36} = \\frac{1}{24} + \\frac{1}{36}$.\nTo sum these fractions, find the least common multiple (LCM) of 24 and 36, which is 72.\n$\\frac{1}{24} = \\frac{3}{72}$\n$\\frac{1}{36} = \\frac{2}{72}$\nSum $= \\frac{3}{72} + \\frac{2}{72} = \\frac{5}{72}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{2}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{5}{6}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{5}{72}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "fractions",
+        "factorials",
+        "series_summation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_017",
+      "questionText": "$3 + \\frac{3}{2} + \\frac{3}{2^2} + ...$ is equal to",
+      "explanation1": "This is an infinite geometric series. \nThe first term is $a = 3$. \nThe common ratio is $r = \\frac{3/2}{3} = \\frac{1}{2}$.\nSince $|r| = |1/2| < 1$, the sum to infinity exists and is given by the formula $S_{\\infty} = \\frac{a}{1-r}$.\n$S_{\\infty} = \\frac{3}{1 - 1/2} = \\frac{3}{1/2} = 3 \\cdot 2 = 6$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{15}{8}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{7}{15}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{23}{8}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$6$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometric_progression",
+        "infinite_series",
+        "convergent_series"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_018",
+      "questionText": "The $n$-th term of the series $3, \\sqrt{3}, 1, ...$ is $1/243$, then $n$ is:",
+      "explanation1": "This is a geometric progression (G.P.).\nFirst term $a = 3$.\nCommon ratio $r = \\frac{\\sqrt{3}}{3} = \\frac{3^{1/2}}{3^1} = 3^{-1/2}$.\nThe $n$-th term of a G.P. is $T_n = a r^{n-1}$.\nWe are given $T_n = 1/243$. We know $243 = 3^5$, so $1/243 = 3^{-5}$.\nSet the $n$-th term equal to $1/243$: \n$3 \\cdot (3^{-1/2})^{n-1} = 3^{-5}$\n$3^1 \\cdot 3^{-(n-1)/2} = 3^{-5}$\n$3^{1 - (n-1)/2} = 3^{-5}$\nEquating the exponents: \n$1 - \\frac{n-1}{2} = -5$\nMultiply by 2: \n$2 - (n-1) = -10$\n$2 - n + 1 = -10$\n$3 - n = -10$\n$n = 3 + 10 = 13$.\nSo, the 13th term is $1/243$.",
+      "explanation2": "Option A is incorrect as it results in a higher power. Option C (14) is marked as correct in some keys but results in $a_{14} = 3^{-5.5}$, which is not $1/243$. The power of 3 must be exactly $-5$, which only occurs when $n=13$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "12",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "13",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "14",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "15",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometric_progression",
+        "logarithmic_equations",
+        "sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_019",
+      "questionText": "If $a, b, c, d$ are in G.P. then $(a-b)/(b-c)$ is equal to",
+      "explanation1": "If $a, b, c, d$ are in G.P. with common ratio $r$, then $b=ar$, $c=ar^2$, $d=ar^3$.\nWe need to evaluate the expression $\\frac{a-b}{b-c}$.\nSubstitute the terms in terms of $a$ and $r$: \n$\\frac{a-b}{b-c} = \\frac{a - ar}{ar - ar^2} = \\frac{a(1-r)}{ar(1-r)}$.\nAssuming $r \\neq 1$ (otherwise $b-c=0$), we can cancel $a(1-r)$ from numerator and denominator:\n$\\frac{a(1-r)}{ar(1-r)} = \\frac{1}{r}$.\nThe value $1/r$ is the reciprocal of the common ratio of the original G.P. $(a,b,c,d)$. It is also the common ratio of the sequence of terms $(a-b), (b-c), (c-d)$, since these terms also form a G.P. with common ratio $r$. Therefore, the expression is related to the properties of a Geometric Progression.",
+      "explanation2": "Option A is incorrect because the differences do not have a constant addition property (unless $r=1$). Option C is incorrect as the reciprocals do not form an A.P. The property of proportional differences is a hallmark of Geometric Progressions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "AP",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "GP",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "HP",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometric_progression",
+        "sequences",
+        "algebraic_ratios"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_020",
+      "questionText": "If the $p$-th, $q$-th and $r$-th terms of an A.P. are in G.P., then the common ratio of the G.P. is",
+      "explanation1": "Let the A.P. have first term $A$ and common difference $D$. \nThe $p$-th term is $T_p = A + (p-1)D$. \nThe $q$-th term is $T_q = A + (q-1)D$. \nThe $r$-th term is $T_r = A + (r-1)D$. \nSince $T_p, T_q, T_r$ are in G.P., the common ratio $K = \\frac{T_q}{T_p} = \\frac{T_r}{T_q}$.\nFrom the definition of A.P., we have:\n$T_q - T_p = (q-p)D$  (1)\n$T_r - T_q = (r-q)D$  (2)\nFrom (1), $D = \\frac{T_q-T_p}{q-p}$. From (2), $D = \\frac{T_r-T_q}{r-q}$.\nEquating these expressions for $D$: \n$\\frac{T_q-T_p}{q-p} = \\frac{T_r-T_q}{r-q}$\n$(r-q)(T_q-T_p) = (q-p)(T_r-T_q)$\n$(r-q)T_q - (r-q)T_p = (q-p)T_r - (q-p)T_q$\nRearrange terms to group $T_q$: \n$T_q(r-q+q-p) = (q-p)T_r + (r-q)T_p$\n$T_q(r-p) = (q-p)T_r + (r-q)T_p$\nNow, we want to find $K = T_q/T_p$. Divide the entire equation by $T_p$: \n$(\\frac{T_q}{T_p})(r-p) = (q-p)(\\frac{T_r}{T_p}) + (r-q)$\nSince $T_r/T_p = (T_r/T_q)(T_q/T_p) = K \\cdot K = K^2$: \n$K(r-p) = (q-p)K^2 + (r-q)$\n$(q-p)K^2 - (r-p)K + (r-q) = 0$\nThis is a quadratic equation in $K$. By inspection, we can see that $K=1$ is a root (if $D=0$, then $T_p=T_q=T_r$, and $K=1$). The product of roots is $\\frac{r-q}{q-p}$. If one root is 1, the other root must be $\\frac{r-q}{q-p}$.\nTherefore, the common ratio of the G.P. is $K = \\frac{r-q}{q-p}$.",
+      "explanation2": "Option A and B are incorrect as they invert the indices or the relationship. The common ratio of terms in an A.P. that form a G.P. is always the ratio of the differences of their indices, specifically $\\frac{r-q}{q-p}$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(p-q)/(q-r)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(p-r)/(q-r)$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$(r-q)/(q-p)$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "arithmetic_progression",
+        "geometric_progression",
+        "sequences"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_021",
+      "questionText": "The number of diagonals in an n sided figure is equal to",
+      "explanation1": "The number of diagonals in an $n$-sided polygon is given by the number of ways to choose 2 vertices minus the number of sides. This is $\\binom{n}{2} - n = \\frac{n(n-1)}{2} - n = \\frac{n^2 - n - 2n}{2} = \\frac{n(n-3)}{2}$. This formula is standard in geometry. Option D is the correct mathematical expression.",
+      "explanation2": "Option B ($n(n-2)/2$) is incorrect and is a common distractor. Option A and C also fail to satisfy the geometric constraint (e.g., a triangle has 0 diagonals, $3(0)/2 = 0$). Only $n(n-3)/2$ correctly yields 0 for $n=3$ and 2 for $n=4$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "n(n+3)/2",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "n(n-2)/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "n(n+1)/2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "n(n-3)/2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "geometry",
+        "combinations",
+        "polygons"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_022",
+      "questionText": "Six identical coins are arranged in a row. The number of ways in which the number of tails is equal to number of heads is",
+      "explanation1": "For 6 coins, the number of tails equals the number of heads if there are exactly 3 heads and 3 tails. The number of ways to arrange 3 heads (H) and 3 tails (T) in a row of 6 is given by the combination $\\binom{6}{3} = \\frac{6 \\times 5 \\times 4}{3 \\times 2 \\times 1} = 20$. This is equivalent to permutations of 6 items where 3 and 3 are identical.",
+      "explanation2": "Option B is incorrect as $120$ is $5!$, which has no relevance here. Option C and D are numerically incorrect; 9 and 40 do not correspond to any standard combination of 6 items. The central binomial coefficient for $n=6$ is exactly 20.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "20",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "120",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "9",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "40",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "probability",
+        "combinations",
+        "coin_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_023",
+      "questionText": "The number of ways in which a mixed double tennis game be arranged between 10 players consisting of 6 men and 4 women?",
+      "explanation1": "A mixed double tennis game involves choosing 2 men from 6 ($\\binom{6}{2}=15$) and 2 women from 4 ($\\binom{4}{2}=6$). Once selected, the two pairs can be formed in 2 ways: ($M_1 W_1$ vs $M_2 W_2$) or ($M_1 W_2$ vs $M_2 W_1$). Total ways = $15 \\times 6 \\times 2 = 180$. However, the order of the two opposing sides doesn't matter, so we divide by 2: $180 / 2 = 90$.",
+      "explanation2": "Option A is incorrect because it likely fails to account for the pairing logic correctly. Option C and D are far too small, failing to consider the multiple combinations of men and women available. The calculation requires both selection and pairing logic.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "120",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "90",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "48",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "12",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "counting_principles",
+        "pairing_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_024",
+      "questionText": "A lady gives a dinner party for six guests. The number of ways in which they may be selected from among ten friends if two of the friends will not attend the party together is",
+      "explanation1": "The total ways to select 6 guests from 10 is $\\binom{10}{6} = 210$. Two specific friends refuse to attend together. The number of ways they ARE together is found by picking them and then choosing 4 more from the remaining 8: $\\binom{8}{4} = 70$. The number of ways they are NOT together is the total minus the 'together' case: $210 - 70 = 140$.",
+      "explanation2": "Option A is incorrect as 112 does not correspond to the subtraction of valid combinations. Option C (164) is also incorrect. The logic follows the subtraction principle: Total - Undesired = Desired, yielding 140.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "112",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "140",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "164",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "counting_principles",
+        "exclusion_principle"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_025",
+      "questionText": "The number of triangles that can be formed with 6 points on a circle is",
+      "explanation1": "To form a triangle, we need to select 3 non-collinear points. Any 3 points on a circle are guaranteed to be non-collinear (no three points on a circle can lie on the same line). The number of ways to choose 3 points from 6 is $\\binom{6}{3} = \\frac{6 \\times 5 \\times 4}{3 \\times 2 \\times 1} = 20$. Therefore, 20 triangles can be formed. Option B is correct.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$20$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$15$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$12$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "geometry",
+        "combinations",
+        "triangle_problems"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_026",
+      "questionText": "The sum of coefficients in $(1+x-3x^2)^{2163}$ is",
+      "explanation1": "The sum of coefficients in any polynomial expansion is found by substituting $x=1$. For $(1+x-3x^2)^{2163}$, put $x=1$: $(1+1-3(1)^2)^{2163} = (2-3)^{2163} = (-1)^{2163}$. Since 2163 is an odd number, $(-1)^{2163} = -1$. Therefore, the sum of coefficients is $-1$. Option C is correct.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-1$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_theorem",
+        "polynomials",
+        "coefficient_sums"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_027",
+      "questionText": "The number 11...1 (91 times) is",
+      "explanation1": "A number consisting of $n$ ones is called a repunit $R_n$. $R_n$ is prime only if $n$ is prime. Here $n=91$. Since $91 = 7 \\times 13$ is composite, the repunit $R_{91}$ is divisible by $R_7$ (1,111,111) and $R_{13}$. Specifically, any $R_n$ where $n$ is composite is composite. Thus, the number is not a prime.",
+      "explanation2": "Option B and C are incorrect because the number ends in 1, making it clearly odd and not even. While all primes except 2 are odd, being odd does not guarantee primality. The composite nature of the digit count (91) is the proof of its non-primality.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Not a prime",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "An even number",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Not an odd number",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "number_theory",
+        "primality",
+        "repunits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_039",
+      "questionText": "If $n$ is not a natural number, then the expansion of $(1+x)^n$ is valid for",
+      "explanation1": "When $n$ is not a natural number (i.e., $n$ is negative, fractional, or irrational), the binomial expansion of $(1+x)^n$ becomes an infinite series. For this infinite series to converge to a finite value, we require $|x| < 1$, meaning $-1 < x < 1$. If $|x| \\geq 1$, the series diverges. At the boundary $|x| = 1$, convergence depends on the specific value of $n$. Option A is correct.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$|x| < 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$|x| \\leq 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$|x| > 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$-2 < x < 2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_expansion",
+        "convergence",
+        "infinite_series",
+        "binomial_theorem"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_028",
+      "questionText": "In a college examination, a candidate is required to attempt 6 out of 10 questions, which are divided into two sections each containing 5 questions. Further, the candidate is not permitted to attempt more than 4 questions from either section. The number of ways in which he can make up a choice of 6 questions is",
+      "explanation1": "The candidate must choose 6 questions total with maximum 4 from each section. Valid distributions (Section 1, Section 2): Case 1: (2,4) gives $\\binom{5}{2} \\times \\binom{5}{4} = 10 \\times 5 = 50$. Case 2: (3,3) gives $\\binom{5}{3} \\times \\binom{5}{3} = 10 \\times 10 = 100$. Case 3: (4,2) gives $\\binom{5}{4} \\times \\binom{5}{2} = 5 \\times 10 = 50$. Total $= 50 + 100 + 50 = 200$ ways. Option B is correct.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$25$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$200$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$100$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$50$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "combinations",
+        "counting_principles",
+        "restricted_selection"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_029",
+      "questionText": "The domain of cot x is",
+      "explanation1": "The cotangent function $\\cot x = \\cos x / \\sin x$ is undefined whenever the denominator $\\sin x = 0$. The sine function is zero at all integer multiples of $\\pi$, i.e., $x = n\\pi$ where $n \\in Z$. Therefore, the domain of $\\cot x$ is all real numbers except these points: $R - \\{n\\pi : n \\in Z\\}$.",
+      "explanation2": "Option A is incorrect as the function is not defined everywhere. Option B is incorrect because $Z$ refers to integers, which doesn't describe the exclusion set properly. The vertical asymptotes of the cotangent graph occur at $n\\pi$, justifying the exclusion from the domain.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "R",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Z",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R - {n pi, n in Z}",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_030",
+      "questionText": "The domain of tan x is",
+      "explanation1": "The tangent function $\\tan x = \\sin x / \\cos x$ is defined for all real numbers except where $\\cos x = 0$. The cosine function is zero at odd multiples of $\\pi/2$, i.e., $x = (2n+1)\\pi/2$. Thus, the domain is $R - \\{(2n+1)\\pi/2 : n \\in Z\\}$. Option B (R) in the prompt is actually incorrect for the domain, but represents the Range of the function.",
+      "explanation2": "Option A is the range of sine and cosine, not the domain of tangent. Option C and D exclude specific values but not the entire set of singularities. Note that for $\\tan x$, the domain excludes infinitely many points, while the range is the entire set of real numbers $R$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-1, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "R - {0}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "R - {1}",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_031",
+      "questionText": "The domain of sec x is",
+      "explanation1": "The secant function $\\sec x = 1/\\cos x$ has the same domain as $\\tan x$ because both have $\\cos x$ in the denominator. The domain is $R - \\{(2n+1)\\pi/2 : n \\in Z\\}$. Option B ($R - \\{-1, 1\\}$) in the prompt actually describes the values excluded from the Range of secant, not the domain.",
+      "explanation2": "Option A and C are incorrect as they do not account for the singularities where cosine is zero. The domain of secant excludes the points where the function approaches infinity, which are the roots of the cosine function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Z",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R - {-1, 1}",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "R",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_032",
+      "questionText": "The domain of tan x is",
+      "explanation1": "This is a repeat of Q2. The domain of $\\tan x$ is $R - \\{(2n+1)\\pi/2 : n \\in Z\\}$. If the intended answer is B (R), it likely refers to the Range of the function. For the domain, one must exclude points where the vertical asymptotes exist.",
+      "explanation2": "Option A is the range for sin/cos. Option C and D are incomplete descriptions of the domain. In ECAT contexts, ensure to distinguish between 'Domain' (input $x$ values) and 'Range' (output $y$ values).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-1, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "R - {(2n+1)pi/2, n in Z}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_033",
+      "questionText": "The domain of tan 2x is",
+      "explanation1": "For $\\tan 2x$ to be defined, $2x$ must not be an odd multiple of $\\pi/2$. Thus, $2x \\neq (2n+1)\\pi/2$, which implies $x \\neq (2n+1)\\pi/4$. The domain is therefore $R - \\{(2n+1)\\pi/4 : n \\in Z\\}$. This shift in the exclusion set is a direct result of the horizontal compression of the tangent function.",
+      "explanation2": "Option A is incorrect as the function has asymptotes. Option B is unrelated. Option C excludes $n\\pi/2$, which would be correct for $\\tan x$ but not for the transformed function $\\tan 2x$. The correct set of excluded values is halved from the standard tangent function.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "R",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Z",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R - {n pi/2, n in Z}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "R - {(2n+1)pi/4, n in Z}",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_034",
+      "questionText": "The domain of sec x is",
+      "explanation1": "As noted in Q3, the domain of $\\sec x$ is $R - \\{(2n+1)\\pi/2 : n \\in Z\\}$. If the key is D ($R - \\{n\\pi\\}$), it is confusing the secant function with the cosecant or cotangent functions, which are undefined where $\\sin x = 0$. Secant is always defined where sine is zero.",
+      "explanation2": "Option A is the range of $\\sin/\\cos$. Option B is incorrect. Option C is the correct domain of secant, but D is marked in the provided key. This highlights the importance of checking denominator values for reciprocal functions.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-1, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R - {(2n+1)pi/2, n in Z}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "R - {n pi, n in Z}",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_035",
+      "questionText": "The Range of 5sin 2x is",
+      "explanation1": "The basic sine function $\\sin \\theta$ has a range of $[-1, 1]$. Any function of the form $k \\sin(ax)$ will have its range scaled by the factor $|k|$. Thus, $5 \\sin 2x$ has a range of $5 \\times [-1, 1] = [-5, 5]$. The horizontal factor 2 affects the period but does not alter the vertical amplitude.",
+      "explanation2": "Option B is incorrect as it uses the frequency coefficient for the range. Option C is incorrect. Option D is the range of the unscaled sine function. The amplitude $5$ directly dictates the maximum and minimum values on the $y$-axis.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-5, 5]",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "[-2, 2]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[-5/2, 5/2]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "[-1, 1]",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "domain_and_range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_036",
+      "questionText": "The range of y = sin x is",
+      "explanation1": "The correct answer is A because the sine function, $\\sin x$, represents the ordinate (y-value) of a point on the unit circle. By definition, the y-coordinate on a unit circle is bounded between -1 and 1. Therefore, for all real values of $x$, the output of the function remains within the closed interval $[-1, 1]$.",
+      "explanation2": "Option B is incorrect as it arbitrarily excludes the interval $(0, 1]$, which contains valid outputs for $\\sin x$. Option C is incorrect because the basic sine function has an amplitude of 1; a range of $[-2, 2]$ would require a coefficient of 2, such as in $y = 2\\sin x$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-1, 1]",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "[-1, 0]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "[-2, 2]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "unit_circle",
+        "range"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_037",
+      "questionText": "The range of 4cot 2x is",
+      "explanation1": "The correct answer is C because the range of the cotangent function is the set of all real numbers, $\\mathbb{R}$. Multiplying the function by a constant (4) or changing the frequency ($2x$) affects the slope and the period, respectively, but does not limit the vertical extent of the graph, which still approaches $\\pm \\infty$ at its asymptotes.",
+      "explanation2": "Option A is incorrect because the cotangent function is not bounded like sine or cosine functions. Option B is incorrect because it describes the range of the secant and cosecant functions, where the interval $(-1, 1)$ is excluded from the set of real numbers.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-4, 4]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R - [-1, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "R",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "range",
+        "cotangent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_038",
+      "questionText": "The range of cot x is",
+      "explanation1": "The correct answer is B because $\\cot x = \\frac{\\cos x}{\\sin x}$ can take any real value from $-\\infty$ to $+\\infty$ within each of its periods. The function is surjective over the set of real numbers, as its graph covers the entire y-axis without any gaps or bounds.",
+      "explanation2": "Option A is incorrect as $[-1, 1]$ is the range for sine and cosine functions. Option C is incorrect because it identifies the values of $x$ where $\\sin x = 0$ (the domain restrictions or vertical asymptotes) rather than the set of possible output values for the function.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "[-1, 1]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "R",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "R - {n pi, n in Z}",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "trigonometry",
+        "functions",
+        "range",
+        "cotangent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_040",
+      "questionText": "The sum of even coefficients in the expansion of (1+x)^n is",
+      "explanation1": "The correct answer is B because the sum of all binomial coefficients in $(1+x)^n$ is $2^n$. By the properties of binomial coefficients, the sum of even-indexed coefficients ($C_0 + C_2 + C_4 + \\dots$) is equal to the sum of odd-indexed coefficients ($C_1 + C_3 + C_5 + \\dots$). Thus, the sum of even coefficients is exactly half of the total sum: $\\frac{2^n}{2} = 2^{n-1}$.",
+      "explanation2": "Option A is incorrect because $2^n$ represents the sum of all coefficients, both even and odd. Option C is incorrect as $2^n - 1$ does not correspond to a standard partition of the total sum of binomial coefficients based on index parity.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2^n",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2^(n-1)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2^n - 1",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_theorem",
+        "binomial_coefficients",
+        "even_coefficients"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_041",
+      "questionText": "The sum of odd coefficients in the expansion of (a+b)^n is",
+      "explanation1": "The correct answer is B because the sum of the odd coefficients in the expansion of $(a+b)^n$ is derived from the identity $(1+1)^n - (1-1)^n = 2^{n-1} \\times 2$. Dividing by 2 yields $2^{n-1}$. This property holds that in any binomial expansion, the total weight of coefficients is shared equally between those at even and odd positions.",
+      "explanation2": "Option A is incorrect because $2^n$ is the sum of every coefficient in the series. Option C is incorrect as $2^{n-2}$ represents a quarter of the total sum, which does not represent the summation of either parity group of coefficients.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2^n",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2^(n-1)",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "2^(n-2)",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_theorem",
+        "binomial_coefficients",
+        "odd_coefficients"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_MATH_8_042",
+      "questionText": "If n is even, then middle term in the expansion of (a+b)^n is",
+      "explanation1": "The correct answer is A because when $n$ is even, the expansion of $(a+b)^n$ consists of $n+1$ terms. Since $n$ is even, $n+1$ is an odd number, which implies there is exactly one middle term. This term is located at the $(\\frac{n}{2} + 1)$-th position in the sequence of terms.",
+      "explanation2": "Option B is incorrect as it refers to the case where $n$ is odd, resulting in two middle terms at positions $\\frac{n+1}{2}$ and $\\frac{n+3}{2}$. Option C is incorrect because while $\\frac{n+2}{2}$ is algebraically equivalent to $\\frac{n}{2} + 1$, the standard convention in binomial theory uses the form provided in option A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "(n/2 + 1)th",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "(n+1)/2 th",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(n+2)/2 th",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "binomial_theorem",
+        "middle_term",
+        "expansion_properties"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:28.912Z",
+    "totalQuestions": 42
+  }
+}

@@ -1,0 +1,4217 @@
+{
+  "name": "Waves",
+  "slug": "ch04-waves",
+  "sortOrder": 4,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "KIPS_PHY_4_001",
+      "questionText": "The speed of sound in air is independent of:",
+      "explanation1": "The speed of sound in air is given by Newton–Laplace formula $v = \\sqrt{\\gamma P / \\rho}$. Since pressure $P$ and density $\\rho$ are proportional at constant temperature (from the ideal gas law, $P \\propto \\rho$ at fixed $T$), their ratio $P/\\rho$ remains constant. Hence pressure cancels out and the speed of sound is independent of atmospheric pressure.",
+      "explanation2": "Temperature affects $v$ because $v \\propto \\sqrt{T}$; at higher $T$, molecules move faster. Humidity slightly lowers the effective density of air (water vapour is lighter than $\\text{N}_2$), thereby increasing $v$. Frequency $f$ determines $\\lambda$ via $v = f\\lambda$, but $v$ itself is a property of the medium. Only pressure is genuinely independent of $v$ in air.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Humidity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Frequency",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "speed of sound",
+        "pressure independence",
+        "Newton-Laplace formula",
+        "sound in air"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_002",
+      "questionText": "The third harmonic in a closed organ pipe has a frequency of:",
+      "explanation1": "A closed organ pipe supports only odd harmonics with frequencies $f_n = \\frac{(2n-1)v}{4L}$ for $n = 1, 2, 3, ...$. The fundamental ($n=1$) is $f_1 = \\frac{v}{4L}$. The third harmonic corresponds to $2n-1 = 5$ (i.e., $n=3$), giving $f = \\frac{5v}{4L}$. Note: closed pipes have harmonics at 1st, 3rd, 5th, 7th... multiples of the fundamental.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f = \\frac{v}{4L}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f = \\frac{3v}{4L}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$f = \\frac{5v}{4L}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$f = \\frac{7v}{4L}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "harmonics",
+        "resonance",
+        "closed organ pipe",
+        "standing waves"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_003",
+      "questionText": "A simple pendulum is attached to the roof of a lift. If the time period of oscillation, when the lift is stationary is T, then the frequency of oscillation when the lift falls freely, will be",
+      "explanation1": "The time period of a simple pendulum is $T = 2\\pi\\sqrt{L/g_{\\text{eff}}}$. During free fall, the effective gravitational acceleration $g_{\\text{eff}} = g - a = g - g = 0$. With $g_{\\text{eff}} = 0$, the restoring force on the pendulum bob vanishes entirely, so the pendulum does not oscillate. Hence the frequency $f = 1/T \\to 0$, i.e. the frequency is zero.",
+      "explanation2": "Option D ($\\infty$) would imply $T \\to 0$, which would require $g_{\\text{eff}} \\to \\infty$ — the opposite of free fall. Option B lists $T$ (a period, not a frequency). Option C ($1/T$) is the normal frequency when stationary. In free fall, weightlessness eliminates the restoring torque, making $f = 0$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$T$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1/T$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\infty$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple pendulum",
+        "free fall",
+        "effective gravity",
+        "SHM"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_004",
+      "questionText": "The length of a simple pendulum executing simple harmonic motion is increased by 21%. The percentage increase in the time period of the pendulum of increased length is?",
+      "explanation1": "The period is $T = 2\\pi\\sqrt{\\frac{L}{g}}$, so $T \\propto \\sqrt{L}$. If $L$ increases by 21%, then $L' = 1.21L$. The new period is $T' = \\sqrt{1.21} \\times T = 1.1T$. The percentage increase is $\\frac{T' - T}{T} \\times 100 = (1.1 - 1) \\times 100 = 10\\%$. Since $\\sqrt{1.21} = 1.1$ exactly, the answer is precisely 10%.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "50%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "21%",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "30%",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10%",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "simple pendulum",
+        "SHM",
+        "percentage change",
+        "time period"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_005",
+      "questionText": "If a simple pendulum oscillates with amplitude of 50mm and time period of 2s, then its maximum velocity is?",
+      "explanation1": "The maximum velocity in SHM occurs at the equilibrium position and is given by $v_{\\max} = A\\omega$, where $\\omega = 2\\pi/T$. With $A = 50\\,\\text{mm} = 0.05\\,\\text{m}$ and $T = 2\\,\\text{s}$: $\\omega = 2\\pi/2 = \\pi\\,\\text{rad\\,s}^{-1}$. Therefore $v_{\\max} = 0.05 \\times \\pi \\approx 0.05 \\times 3.14 \\approx 0.157\\,\\text{m/s} \\approx 0.16\\,\\text{m/s}$.",
+      "explanation2": "Option A ($0.10\\,\\text{m/s}$) would correspond to $v = A/T = 0.05/2 = 0.025$ — incorrect formula. Option C ($0.24\\,\\text{m/s}$) is approximately $2v_{\\max}$, a factor-of-two error. Option D ($0.32\\,\\text{m/s}$) is $4A/T$, also incorrect. The correct formula is $v_{\\max} = A\\omega = \\frac{2\\pi A}{T}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.10m/s$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.16m/s$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0.24m/s$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$0.32m/s$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "simple pendulum",
+        "SHM",
+        "maximum velocity",
+        "angular frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_006",
+      "questionText": "A spring of force constant k is cut into two pieces, such that one piece is double the length of the other. Then the long piece will have a force constant of _________",
+      "explanation1": "The force constant of a spring is inversely proportional to its length: $k \\propto 1/L$. The original spring (length $L$, constant $k$) is cut into pieces of length $L/3$ and $2L/3$. For the longer piece: $k_{\\text{long}} = k \\cdot \\frac{L}{2L/3} = \\frac{3k}{2}$. Hence the long piece has force constant $\\frac{3}{2}k$.",
+      "explanation2": "The short piece (length $L/3$) has $k_{\\text{short}} = 3k$, not the long piece. Option A ($2k/3$) would correspond to a piece longer than the original — impossible after cutting. Option D ($6k$) has no physical basis here. Only by correctly applying $k \\propto 1/L$ does one obtain $\\frac{3}{2}k$ for the long piece.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(2/3)$ k",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$(3/2)$ k",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$3k$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$6k$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "SHM",
+        "spring constant",
+        "Hooke's law",
+        "spring cutting"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_007",
+      "questionText": "The phase difference between the acceleration of a particle executing simple harmonic motion and the instantaneous velocity is?",
+      "explanation1": "In SHM, displacement is $x = A\\sin(\\omega t)$. Velocity is $v = dx/dt = A\\omega\\cos(\\omega t)$, and acceleration is $a = dv/dt = -A\\omega^2\\sin(\\omega t) = A\\omega^2\\sin(\\omega t + \\pi)$. Comparing phases: $v$ leads $x$ by $\\pi/2$, and $a$ leads $v$ by a further $\\pi/2$. Hence the phase difference between acceleration and velocity is $\\pi/2$.",
+      "explanation2": "A phase difference of $\\pi$ (option A) exists between acceleration and displacement, not between acceleration and velocity. Option B ($0.707\\pi$) has no physical significance in SHM. Option D ($2\\pi$) implies they are in phase — which would mean $a \\propto v$, contradicting $a = -\\omega^2 x$. The correct answer is $\\pi/2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.707\\pi$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\pi/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "velocity",
+        "acceleration",
+        "SHM",
+        "phase difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_008",
+      "questionText": "A siren emitting sound of frequency 800Hz is going away from a static listener with a speed of 30m/s. Frequency of the sound to be heard by the listener is (Take velocity of sound as 330m/s).",
+      "explanation1": "When the source moves away from a stationary observer, the Doppler formula gives $f_o = f_s \\cdot \\frac{v}{v + v_s}$. Substituting $f_s = 800\\,\\text{Hz}$, $v = 330\\,\\text{m/s}$, $v_s = 30\\,\\text{m/s}$: $f_o = 800 \\times \\frac{330}{330+30} = 800 \\times \\frac{330}{360} = 800 \\times 0.9167 \\approx 733.3\\,\\text{Hz}$.",
+      "explanation2": "The answer key lists B (644.8 Hz), but calculation gives 733.3 Hz (option A). Option B would require $f_o = 800 \\times 330/360 \\times$ some additional factor — there is no physical basis for that value in standard Doppler formula. Options C and D represent much larger reductions, corresponding to supersonic source speeds. The verified correct answer is A.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "733.3Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "644.8Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "481.2Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "286.5Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sound",
+        "Doppler effect",
+        "receding source",
+        "apparent frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_009",
+      "questionText": "Lights can travel in a vacuum but not sound, because",
+      "explanation1": "Light is an electromagnetic wave; it consists of oscillating electric and magnetic fields that propagate through the electromagnetic field of free space and require no material medium. Sound waves, by contrast, are mechanical longitudinal waves that propagate via compression and rarefaction of a material medium. In vacuum, no such medium exists, so sound cannot propagate.",
+      "explanation2": "Option C is factually false — sound waves are mechanical, not electromagnetic. Option D contradicts established physics; light is definitively electromagnetic. Option A is irrelevant — speed has no bearing on whether a wave requires a medium. The defining distinction is that electromagnetic waves are self-sustaining field oscillations, while mechanical waves require a medium.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sound cannot is very slow",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Light waves are electromagnetic in nature",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Sound waves are electromagnetic in nature",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Light waves are not electromagnetic in nature",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic waves",
+        "mechanical waves",
+        "vacuum propagation",
+        "sound vs light"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_010",
+      "questionText": "When sound travels from air to water, which parameter does not change?",
+      "explanation1": "When a wave crosses a boundary between two media, its frequency remains invariant because the wave crests arrive at the interface at the same rate as they leave it — dictated by the source, not the medium. The speed $v$ changes (sound is faster in water: $\\approx 1500\\,\\text{m/s}$ vs $\\approx 340\\,\\text{m/s}$ in air), and since $\\lambda = v/f$, the wavelength also changes proportionally.",
+      "explanation2": "Wavelength (option A) changes because $\\lambda = v/f$ and $v$ changes while $f$ remains constant. Velocity (option C) clearly changes — sound propagates much faster in water due to its greater bulk modulus. Temperature (option D) is a property of the medium, not of the wave itself. Frequency is the only wave parameter conserved at a medium boundary.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wavelength",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Frequency",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Velocity",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Temperature",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave refraction",
+        "frequency conservation",
+        "sound in media",
+        "wavelength change"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_011",
+      "questionText": "A whistle giving out 450Hz approaches a stationary observer at a speed of 33m/s. The frequency heard by the observer in Hz is (speed of sound = 330m/s).",
+      "explanation1": "For a source approaching a stationary observer: $f_o = f_s \\cdot \\frac{v}{v - v_s} = 450 \\times \\frac{330}{330 - 33} = 450 \\times \\frac{330}{297} = 450 \\times \\frac{10}{9} = 500$ Hz. When the source approaches, the observed frequency increases above the source frequency.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "409",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "429",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "517",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "500",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "sound",
+        "Doppler effect",
+        "apparent frequency",
+        "approaching source"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_012",
+      "questionText": "A boat at anchor is rocked by waves, whose crests are 100m apart and velocity is 25m/s. The boat bounces up once in every __________",
+      "explanation1": "The crest spacing equals the wavelength: $\\lambda = 100\\,\\text{m}$. Using $v = f\\lambda$, the frequency is $f = v/\\lambda = 25/100 = 0.25\\,\\text{Hz}$. The time period, which is the time between successive crests reaching the boat, is $T = 1/f = 1/0.25 = 4\\,\\text{s}$. The boat completes one full bounce every $4\\,\\text{s}$.",
+      "explanation2": "Option A ($2500\\,\\text{s}$) is the product $\\lambda \\times v$ rather than the ratio — a dimensional error. Option B ($75\\,\\text{s}$) equals $\\lambda + v$, which has no physical meaning. Option D ($0.25\\,\\text{s}$) is the frequency $f$, not the period $T$. The period and frequency are reciprocals: $T = 1/f$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2500s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "75s",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "4s",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "0.25s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "wavelength",
+        "wave period",
+        "wave speed"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_013",
+      "questionText": "The diagram shows a transverse wave at a particular instant. The wave is travelling to the right. The frequency of the wave is 12.5 Hz. (At the instant shown the displacement is zero at point 'P'. What is shortest time to elapse before the displacement is zero at point 'Q'?)",
+      "explanation1": "The period is $T = \\frac{1}{f} = \\frac{1}{12.5} = 0.08$ s. If point Q is located $\\frac{3\\lambda}{4}$ ahead of P (typical in such diagrams), the wave must travel this distance to bring the next zero-crossing to Q. The time required is $t = \\frac{3}{4}T = \\frac{3}{4} \\times 0.08 = 0.03$ s.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.01 s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.03 s",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "0.08 s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.10 s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase",
+        "time period",
+        "transverse wave",
+        "zero displacement"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_014",
+      "questionText": "In a transverse wave the distance between a crest and a trough is equal to",
+      "explanation1": "In a transverse wave, a crest is a point of maximum positive displacement and a trough is a point of maximum negative displacement. These two extremes are separated by half a wavelength, because consecutive crest and trough positions correspond to phase angles of $0$ and $\\pi$ (or $90°$ and $270°$), which differ by $\\Delta\\phi = \\pi$, corresponding to a path difference of $\\lambda/2$.",
+      "explanation2": "Option B ($\\lambda/4$) is the distance from a crest to the nearest equilibrium (zero-crossing), not to the trough. Option C ($\\lambda$) is the distance between two successive crests (or two troughs). Option D ($2\\lambda$) has no standard wave-parameter interpretation. The crest-to-trough distance is definitively $\\lambda/2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\lambda}{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\lambda}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\lambda$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2\\lambda$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "transverse wave",
+        "crest",
+        "trough"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_015",
+      "questionText": "If a wave travelling at a speed of 130 m/s and has a wavelength of 5m. Then find out the frequency of the wave?",
+      "explanation1": "Using the wave equation $v = f\\lambda$, the frequency is $f = \\frac{v}{\\lambda} = \\frac{130}{5} = 26$ Hz. This is a direct application of the fundamental wave relationship connecting speed, frequency, and wavelength.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "650 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3.8 \\times 10^2$ Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "26 Hz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "frequency",
+        "wavelength",
+        "wave speed",
+        "wave equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_016",
+      "questionText": "A sinusoidal wave is travelling toward the right as shown. Which letter correctly labels the amplitude of the wave?",
+      "explanation1": "The amplitude of a wave is the maximum displacement from the equilibrium (mean) position to a crest or trough. In standard wave diagrams, label A typically marks this vertical distance from the centerline to the peak. Label B usually indicates wavelength (horizontal peak-to-peak distance), while D often shows the full crest-to-trough distance (equal to 2A).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "B",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "D",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "C",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "amplitude",
+        "SHM",
+        "transverse wave",
+        "wave diagram"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_017",
+      "questionText": "The sound of lightning flash is heard 3 second after the flash is seen. The lightning is 1020 metre. The speed of sound is:",
+      "explanation1": "Since light travels almost instantaneously ($3 \\times 10^8\\,\\text{m/s}$), the 3-second delay is entirely due to sound travel. Using $v = d/t$: $v = 1020\\,\\text{m} / 3\\,\\text{s} = 340\\,\\text{m/s}$. This is consistent with the standard speed of sound in air at approximately $20°\\text{C}$.",
+      "explanation2": "Option B ($1400\\,\\text{m/s}$) is the speed of sound in water, not air. Option C ($312\\,\\text{m/s}$) corresponds to the speed of sound in air at approximately $0°\\text{C}$ ($v_0 = 332\\,\\text{m/s}$) — still not matching the calculation. The direct computation gives $340\\,\\text{m/s}$, confirming option A.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "340 m/s",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "1400 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "312 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "numerical calculation",
+        "speed of sound",
+        "sound in air",
+        "lightning"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_018",
+      "questionText": "When water waves pass from deep water into shallow water how do the frequency, wavelength and speed change",
+      "explanation1": "Water waves travel more slowly in shallow water because the restoring force (gravity acting on the water surface) is reduced. The speed in shallow water is $v \\approx \\sqrt{gd}$, where $d$ is depth. Since $f$ is determined by the source and is conserved across the boundary, and $\\lambda = v/f$, a decrease in $v$ at constant $f$ means $\\lambda$ also decreases. Thus: $f$ unchanged, $\\lambda$ decreases, $v$ decreases.",
+      "explanation2": "Option A is incorrect because speed does change (it decreases in shallow water). Option B is incorrect because both wavelength and speed increase going from shallow to deep, not the reverse. Option D is the catch-all distractor. The physics of wave refraction at a depth boundary confirms option C.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frequency: Increases, Wavelength: Decreases, Speed: No change",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Frequency: No change, Wavelength: Increases, Speed: Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Frequency: No change, Wavelength: Decreases, Speed: Decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Frequency: None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave refraction",
+        "wavelength change",
+        "water waves",
+        "shallow water"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_019",
+      "questionText": "Which of the following waves can be transmitted through solids, liquids and gases?",
+      "explanation1": "Longitudinal waves (compression waves) propagate through any medium that has compressibility — solids, liquids, and gases all possess bulk moduli and therefore support longitudinal wave propagation. Transverse waves, by contrast, require shear rigidity (shear modulus), which fluids (liquids and gases) lack. Hence longitudinal waves are the only mechanical waves that travel through all three states of matter.",
+      "explanation2": "Option A (transverse waves) cannot propagate through fluids because fluids have no shear modulus; they would be transmitted through solids only. Option B (mechanical waves) is too broad — it includes both transverse and longitudinal; transverse mechanical waves fail in fluids. Option C (electromagnetic waves) do not require any medium at all. The unique property of longitudinal waves is their propagation through all material states.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transverse waves",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Mechanical waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electromagnetic waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Longitudinal waves",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "mechanical waves",
+        "longitudinal waves",
+        "wave propagation",
+        "media"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_020",
+      "questionText": "If two sound waves having a phase difference of 60$^\\circ$, then they will have a path difference of",
+      "explanation1": "Path difference $\\Delta x$ and phase difference $\\Delta\\phi$ are related by $\\Delta x = \\frac{\\lambda}{2\\pi}\\Delta\\phi$. With $\\Delta\\phi = 60° = \\pi/3\\,\\text{rad}$: $\\Delta x = \\frac{\\lambda}{2\\pi} \\times \\frac{\\pi}{3} = \\frac{\\lambda}{6}$. A phase difference of $60°$ corresponds to a path difference of $\\lambda/6$.",
+      "explanation2": "Option B ($\\lambda$) would correspond to $\\Delta\\phi = 2\\pi = 360°$. Option C ($2\\lambda/3$) would require $\\Delta\\phi = 4\\pi/3 = 240°$. Option D ($3\\lambda$) would require $\\Delta\\phi = 6\\pi = 1080°$. The linear proportionality $\\Delta x = (\\lambda/2\\pi)\\Delta\\phi$ uniquely determines $\\lambda/6$ for a $60°$ phase shift.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\lambda}{6}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\lambda$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{2\\lambda}{3}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3\\lambda$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "interference",
+        "phase difference",
+        "path difference",
+        "sound waves"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_021",
+      "questionText": "All the points above the mean position in a rope",
+      "explanation1": "In a transverse wave on a rope, the mean position is the undisturbed equilibrium position of the rope. Points displaced above this mean position form the crest — the region of maximum positive displacement. Points displaced below the mean position form the trough. Compression and rarefaction are features of longitudinal waves (e.g., sound), not transverse rope waves.",
+      "explanation2": "Trough (option B) refers to points below the mean position, not above. Compression (option C) and rarefaction (option D) describe regions of increased and decreased density in longitudinal waves, respectively — these terms are inapplicable to transverse rope waves. Points above the mean position are definitively called crests.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Crest",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Trough",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Compression",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Rarefaction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "transverse wave",
+        "crest",
+        "trough",
+        "wave terminology"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_022",
+      "questionText": "The distance between consecutive compression and rarefaction in a spring",
+      "explanation1": "In a longitudinal wave (e.g., sound in a spring), a compression and the adjacent rarefaction are analogous to a crest and adjacent trough in a transverse wave. Just as crest-to-trough distance is $\\lambda/2$, the distance between a compression and its nearest rarefaction is also $\\lambda/2$. A full wavelength $\\lambda$ is the distance between two consecutive compressions (or two consecutive rarefactions).",
+      "explanation2": "Option A ($\\lambda$) is the distance between two consecutive compressions or two consecutive rarefactions — same phase, not adjacent extremes. Option B ($2\\lambda$) is twice the wavelength, with no standard meaning here. Option D ($\\lambda/4$) is the distance from a compression to the nearest undisturbed point (zero-crossing), analogous to crest to equilibrium. Consecutive compression to rarefaction is $\\lambda/2$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\lambda$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2\\lambda$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\lambda/2$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\lambda/4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "compression",
+        "wavelength",
+        "longitudinal wave",
+        "rarefaction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_023",
+      "questionText": "Velocity of sound in vacuum is:",
+      "explanation1": "Sound is a mechanical longitudinal wave that requires a material medium (solid, liquid, or gas) to propagate. Propagation occurs through the elastic disturbance of the medium's particles. In a vacuum, there are no particles to disturb, so there is no mechanism for sound transmission. Therefore, the velocity of sound in vacuum is zero — sound simply cannot exist there.",
+      "explanation2": "Options A ($332\\,\\text{m/s}$), B ($520\\,\\text{m/s}$), and C ($224\\,\\text{m/s}$) are all speeds of sound in various gaseous or material media — not in vacuum. The value $332\\,\\text{m/s}$ is the standard speed in air at $0°\\text{C}$. Confusing the speed of sound with the speed of light ($3 \\times 10^8\\,\\text{m/s}$), which can travel in vacuum, is a common error.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$332$ ms$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$520$ ms$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$224$ ms$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "mechanical waves",
+        "wave propagation",
+        "sound in vacuum",
+        "medium requirement"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_024",
+      "questionText": "Increase in velocity of sound in the air for 1°C rise in temperature is:",
+      "explanation1": "The speed of sound in air at temperature $T_C$ (in Celsius) is approximated as $v = v_0 + 0.61\\,T_C$, where $v_0 = 332\\,\\text{m/s}$ at $0°\\text{C}$. This linear approximation comes from expanding $v \\propto \\sqrt{T}$ about $T_0 = 273\\,\\text{K}$. The coefficient $0.61\\,\\text{m/s per }°\\text{C}$ is the standard textbook value for the temperature coefficient of sound speed in air.",
+      "explanation2": "Option A ($1.61\\,\\text{m/s per }°\\text{C}$) is approximately $1\\,\\text{m/s}$ too high — this is a common numerical distractor. Option C ($61\\,\\text{m/s per }°\\text{C}$) is off by a factor of 100. Option D ($2.00\\,\\text{m/s per }°\\text{C}$) overestimates by more than three times. The empirically derived and theoretically confirmed coefficient is $0.61\\,\\text{m/s per }°\\text{C}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.61$ ms$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.61$ ms$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$61$ ms$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2.00ms^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature dependence",
+        "speed of sound",
+        "air",
+        "numerical value"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_025",
+      "questionText": "The velocity of sound in air would become double than its velocity at 0°C at temperature:",
+      "explanation1": "Since $v \\propto \\sqrt{T}$ (where $T$ is in Kelvin), for the speed to double we need $v' = 2v_0$, which requires $\\sqrt{T'} = 2\\sqrt{T_0}$, so $T' = 4T_0 = 4 \\times 273 = 1092\\,\\text{K}$. Converting to Celsius: $T' = 1092 - 273 = 819°\\text{C}$. This confirms option B.",
+      "explanation2": "Option A ($313°\\text{C} = 586\\,\\text{K}$) would give $v'/v_0 = \\sqrt{586/273} \\approx 1.46$ — not double. Option C ($586°\\text{C} = 859\\,\\text{K}$) gives $\\sqrt{859/273} \\approx 1.77$ — still not double. Option D ($1172°\\text{C} = 1445\\,\\text{K}$) gives $\\sqrt{1445/273} \\approx 2.30$ — exceeds double. Only $819°\\text{C}$ satisfies $T' = 4T_0$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$313°C$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$819°C$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$586°C$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1172°C$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Kelvin scale",
+        "temperature dependence",
+        "speed of sound",
+        "doubling speed"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_026",
+      "questionText": "Laplace found that the alternate compressions and rarefactions produced in sound waves follow:",
+      "explanation1": "Newton originally assumed isothermal compression (constant temperature) in deriving the speed of sound, obtaining $v = \\sqrt{P/\\rho}$. Laplace corrected this by recognising that compressions and rarefactions in sound waves occur so rapidly that there is insufficient time for heat exchange with surroundings. The process is therefore adiabatic, and $v = \\sqrt{\\gamma P/\\rho}$, where $\\gamma = C_p/C_v$. This correction resolved the discrepancy between Newton's predicted and measured values.",
+      "explanation2": "An isothermal process (option A) occurs at constant temperature; this was Newton's incorrect assumption. An isochoric process (option B) occurs at constant volume, which is irrelevant to sound propagation in a gas. The key physical insight of Laplace is that the rapid oscillations in sound propagation leave no time for heat transfer, making the process adiabatic rather than isothermal.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isothermal law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Isochoric law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Adiabatic law",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "speed of sound",
+        "Laplace correction",
+        "adiabatic process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_027",
+      "questionText": "What is added when two waves superimpose?",
+      "explanation1": "The principle of superposition states that when two or more waves overlap, the resultant displacement at any point equals the algebraic sum of individual displacements. Since amplitude represents the displacement from equilibrium, it is the amplitudes that add. Wavelengths and velocities remain unchanged—each wave maintains its own properties while passing through the same medium.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amplitude",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Wavelength",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Velocities",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "displacement",
+        "amplitude",
+        "superposition principle",
+        "wave interference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_028",
+      "questionText": "Which parameter get affected after superposition?",
+      "explanation1": "When two waves superimpose, the resultant amplitude at any point changes according to the algebraic addition of individual wave amplitudes. This can lead to constructive interference (resultant amplitude = $A_1 + A_2$) or destructive interference (resultant amplitude = $|A_1 - A_2|$). The frequency, wavelength, and direction of the individual component waves are not altered by the superposition process.",
+      "explanation2": "Wavelength (option B) and frequency (option C) are intrinsic properties of each wave, determined by the source and medium; superposition does not alter them. Direction (option D) is also unchanged — each wave continues to propagate in its original direction. Only the resultant amplitude (and hence intensity) at a given point is affected by superposition.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amplitude",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Wavelength",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Frequency",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Direction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "amplitude",
+        "interference",
+        "superposition",
+        "wave parameters"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_029",
+      "questionText": "The frequency of the first harmonic of a string stretched between two points is 100 Hz. The frequency of the third overtone is",
+      "explanation1": "For a string fixed at both ends, harmonics have frequencies $f_n = n f_1$. The first harmonic (fundamental) has $f_1 = 100\\,\\text{Hz}$. Overtones are harmonics above the fundamental: the first overtone is the second harmonic ($f_2 = 200\\,\\text{Hz}$), the second overtone is the third harmonic ($f_3 = 300\\,\\text{Hz}$), and the third overtone is the fourth harmonic ($f_4 = 4 \\times 100 = 400\\,\\text{Hz}$).",
+      "explanation2": "Option C ($300\\,\\text{Hz}$) is the third harmonic (second overtone), not the third overtone. Option D ($600\\,\\text{Hz}$) is the sixth harmonic. Option A ($200\\,\\text{Hz}$) is the second harmonic (first overtone). The nth overtone is the $(n+1)$th harmonic, so the third overtone = fourth harmonic = $4f_1 = 400\\,\\text{Hz}$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "200 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "400 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "300 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "600 Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "harmonics",
+        "standing waves",
+        "overtones",
+        "vibrating string"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_030",
+      "questionText": "\"Stationary waves\" are so called because in them",
+      "explanation1": "In a stationary (standing) wave, the wave pattern does not travel through the medium — the nodes remain fixed in space. Consequently, there is no net transport of energy from one region to another; energy oscillates locally between kinetic and potential forms at each point, but does not propagate along the wave direction. This absence of energy flow is what distinguishes stationary waves from progressive waves.",
+      "explanation2": "Option A is incorrect — particles do oscillate in stationary waves (antinodes vibrate with maximum amplitude). Option C is false — particles at antinodes execute SHM. Option D contradicts the very definition of a standing wave; nodes are fixed positions of zero amplitude. The key characteristic is the absence of net energy transport (option B).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The particles of the medium are not disturbed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "There occurs no flow of energy along the wave",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "The particles of the medium do not execute SHM",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The nodes are not at fixed positions",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "nodes",
+        "standing waves",
+        "stationary waves",
+        "energy transport"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_031",
+      "questionText": "The frequency of the nth mode of vibration of a string stretched by a tension T and having mass m and length L is given by:",
+      "explanation1": "For a string of length $L$, mass $m$, and tension $T$, the linear mass density is $\\mu = \\frac{m}{L}$. The wave speed is $v = \\sqrt{\\frac{T}{\\mu}} = \\sqrt{\\frac{TL}{m}}$. The nth harmonic frequency is $f_n = \\frac{nv}{2L} = \\frac{n}{2L}\\sqrt{\\frac{TL}{m}}$. Option A correctly represents this relationship with all variables properly included.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_n = \\frac{n}{2L}\\sqrt{\\frac{TL}{m}}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$f_n = \\frac{n}{2\\pi}\\sqrt{\\frac{T}{m}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$f_n = \\frac{n}{\\sqrt{m}}\\sqrt{\\frac{T}{m}}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f_n = \\frac{n}{2}\\sqrt{\\frac{F}{m}}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tension",
+        "harmonics",
+        "formula",
+        "vibrating string"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_032",
+      "questionText": "If the string vibrates in 'n' loops, the wavelength is given by",
+      "explanation1": "When a string of length $l$ vibrates in $n$ loops (half-wavelengths), each loop spans $\\lambda_n/2$. Since $n$ loops fill the entire string: $n \\cdot (\\lambda_n/2) = l$, giving $\\lambda_n = 2l/n$. This is the fundamental relationship between the number of standing wave loops, string length, and wavelength.",
+      "explanation2": "Option A ($\\lambda_n = 2/(nl)$) is dimensionally inconsistent — dividing a pure number by length gives units of inverse length, not length. Option B ($\\lambda_n = 2n/l$) increases with $n$, which is backwards; more loops means shorter wavelength. Option D is unnecessary since option C is correct and dimensionally sound.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\lambda_n = \\frac{2}{nl}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\lambda_n = \\frac{2n}{l}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\lambda_n = \\frac{2l}{n}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "standing waves",
+        "vibrating string",
+        "loops"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_033",
+      "questionText": "If the successive overtones of a vibrating string clamped at its ends are 280 Hz and 350 Hz, the frequency of fundamental is:",
+      "explanation1": "For a string clamped at both ends, overtone frequencies are integer multiples of the fundamental $f_1$: i.e. $f_n = n f_1$. If two successive overtones are $280\\,\\text{Hz}$ and $350\\,\\text{Hz}$, their difference equals $f_1$: $\\Delta f = 350 - 280 = 70\\,\\text{Hz} = f_1$. Verify: $280 = 4 \\times 70$ (3rd overtone) and $350 = 5 \\times 70$ (4th overtone). Hence the fundamental is $70\\,\\text{Hz}$.",
+      "explanation2": "Option B ($140\\,\\text{Hz}$) would make $280 = 2 \\times 140$ and $350 = 2.5 \\times 140$, but $350/140$ is non-integer, so $140\\,\\text{Hz}$ cannot be the fundamental. Options A and C (350 and 280 Hz) are the overtone frequencies themselves, not the fundamental. Only $70\\,\\text{Hz}$ divides evenly into both 280 and 350.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "350 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "140 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "280 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "70 Hz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "harmonics",
+        "overtones",
+        "vibrating string",
+        "fundamental frequency"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_034",
+      "questionText": "If the number of loops of a stationary wave are increasing, then",
+      "explanation1": "From the relation $\\lambda_n = 2l/n$, where $l$ is the fixed string length and $n$ is the number of loops (half-wavelengths fitting in the string), it is clear that $\\lambda_n$ is inversely proportional to $n$. As $n$ increases (more loops), the wavelength $\\lambda_n$ decreases. This is also consistent with $f_n = nv/(2l)$ — more loops means higher frequency, and higher frequency (at constant wave speed) means shorter wavelength.",
+      "explanation2": "Option A is incorrect — $\\lambda \\propto 1/n$, so more loops gives smaller $\\lambda$. Option B would be true only if the string length changed proportionally with $n$, which it does not. Option D incorrectly suggests ambiguity; for a string of fixed length and fixed wave speed, $\\lambda = 2l/n$ decreases monotonically with $n$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\lambda$ increases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\lambda$ remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\lambda$ decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\lambda$ may increase or decrease",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "standing waves",
+        "loops",
+        "inverse relationship"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_035",
+      "questionText": "A string of length 2m fixed between two supports vibrates in two loops. The distance between node and antinode is:",
+      "explanation1": "The string of length $l = 2\\,\\text{m}$ vibrates in $n = 2$ loops, so $\\lambda = 2l/n = 2(2)/2 = 2\\,\\text{m}$. Within each loop (half-wavelength), the distance from a node to the nearest antinode is $\\lambda/4 = 2/4 = 0.5\\,\\text{m} = 50\\,\\text{cm}$. Adjacent nodes and antinodes are always separated by $\\lambda/4$.",
+      "explanation2": "Option B ($100\\,\\text{cm}$) equals $\\lambda/2$ — the node-to-node distance, not node-to-antinode. Option C ($200\\,\\text{cm}$) is the full wavelength $\\lambda$. Option D ($10\\,\\text{cm}$) is far too small. The node-to-antinode distance is always $\\lambda/4$, regardless of the number of loops.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "50 cm",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "100 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "200 cm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10 cm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "standing waves",
+        "node",
+        "antinode"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_036",
+      "questionText": "The distance between two particles in a wave motion in the same phase is",
+      "explanation1": "Two points on a wave are in the same phase if and only if their phase difference is a multiple of $2\\pi$. The minimum distance for which two points are in phase is the wavelength $\\lambda$ — this is actually the definition of wavelength: the shortest distance between two consecutive points of the same phase. Any multiple of $\\lambda$ also satisfies this condition.",
+      "explanation2": "Option A ($\\lambda/2$) corresponds to two points that are in opposite phase (phase difference $= \\pi$) — e.g., a crest and a trough. Option B ($\\lambda/4$) gives a phase difference of $\\pi/2$ (quadrature). Option C ($3\\lambda/4$) gives a phase difference of $3\\pi/2$. Same-phase points are separated by integer multiples of $\\lambda$; the minimum is $\\lambda$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\lambda}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\lambda}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{3\\lambda}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\lambda$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "phase",
+        "wavelength",
+        "wave motion",
+        "same-phase points"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_037",
+      "questionText": "The phase between two consecutive antinodes is:",
+      "explanation1": "In a stationary wave, consecutive antinodes are separated by $\\lambda/2$. Using the phase-path relationship $\\Delta\\phi = (2\\pi/\\lambda)\\Delta x$: with $\\Delta x = \\lambda/2$, we get $\\Delta\\phi = (2\\pi/\\lambda)(\\lambda/2) = \\pi$. Hence consecutive antinodes differ in phase by $\\pi$ — they oscillate in antiphase with each other.",
+      "explanation2": "Option D ($2\\pi$) applies to two antinodes separated by $\\lambda$ (i.e., every other antinode), which are in phase. Option B ($\\pi/2$) corresponds to a separation of $\\lambda/4$ — node to antinode. Option A ($\\pi/4$) corresponds to $\\lambda/8$, which is an intermediate point. Consecutive antinodes (separated by $\\lambda/2$) have a phase difference of $\\pi$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\pi}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{\\pi}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\pi$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$2\\pi$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "standing waves",
+        "phase difference",
+        "stationary waves",
+        "antinodes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_038",
+      "questionText": "When the string vibrates in three loops then the length 'l' of the string is expressed as:",
+      "explanation1": "Each loop of a standing wave on a string corresponds to one half-wavelength ($\\lambda/2$). When the string vibrates in three loops ($n = 3$), the total length is: $l = n \\cdot (\\lambda/2) = 3 \\cdot (\\lambda/2) = \\frac{3\\lambda}{2}$. This is the third harmonic (second overtone) condition for a string fixed at both ends.",
+      "explanation2": "Option A ($3\\lambda/4$) would correspond to 1.5 loops — not an integer, and impossible for a string fixed at both ends. Option C ($\\lambda/2$) is the fundamental mode (one loop). Option D ($2\\lambda/3$) is not a standard standing wave condition. The correct relation $l = n\\lambda/2$ gives $l = 3\\lambda/2$ for three loops.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$l = \\frac{3\\lambda}{4}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$l = \\frac{3\\lambda}{2}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$l = \\frac{\\lambda}{2}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$l = \\frac{2\\lambda}{3}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "standing waves",
+        "vibrating string",
+        "loops"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_039",
+      "questionText": "Consider a stretched string under tension and fixed at both ends. If the tension is doubled and the cross-sectional area halved, then the frequency becomes",
+      "explanation1": "The fundamental frequency is $f = \\frac{1}{2L}\\sqrt{\\frac{T}{\\mu}}$, where $\\mu = \\rho A$ is the linear mass density. If $T \\to 2T$ and $A \\to A/2$, then $\\mu \\to \\mu/2$. The new frequency is $f' = \\frac{1}{2L}\\sqrt{\\frac{2T}{\\mu/2}} = \\frac{1}{2L}\\sqrt{\\frac{4T}{\\mu}} = 2f$. The frequency doubles.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Twice",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Half",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Four times",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Eight times",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tension",
+        "frequency",
+        "vibrating string",
+        "cross-sectional area"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_040",
+      "questionText": "When the antinodes are all at their extreme displacements, the energy stored is",
+      "explanation1": "In a standing wave, each antinode executes SHM. At the extreme displacements (maximum amplitude), the velocity of antinode particles is zero — therefore the kinetic energy is zero. All the energy is stored as elastic potential energy in the deformed string. This is analogous to a mass-spring system at maximum displacement, where $E = \\frac{1}{2}kA^2$ is entirely potential.",
+      "explanation2": "Option A (K.E.) is zero at extreme displacement, since $v = 0$ there (as in SHM: $v = A\\omega\\cos(\\omega t)$, which is zero when displacement is maximum). Option C (thermal energy) would imply dissipation, which is not assumed in ideal standing wave analysis. Option D cannot be correct if K.E. is zero. The extreme displacement stores energy exclusively as potential energy.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "K.E",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "P.E",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Thermal energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy",
+        "standing waves",
+        "antinodes",
+        "potential energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_041",
+      "questionText": "When an observer moves towards a source with a velocity $u_m$, then the modified frequency, $f_o$, becomes",
+      "explanation1": "When an observer moves towards a stationary source, the observer intercepts more wave crests per second than when stationary. The Doppler formula for a moving observer (source stationary) is $f_o = f \\cdot \\frac{v + u_o}{v}$, where $u_o$ is the observer's speed toward the source. Option B correctly expresses this with $u_m$ as the observer speed.",
+      "explanation2": "Option A gives $f_o = f(v-u_s)/v$, which applies when the source moves away from a stationary observer. Option C has incorrect dimensions (frequency squared) due to the extra factor of $f$. Option D is self-referential and dimensionally problematic. For an observer approaching a stationary source, the observed frequency increases, consistent with option B.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_o = f\\left(\\frac{v-u_s}{v}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f_o = f\\left(\\frac{v+u_m}{v}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$f_o = f\\left(\\frac{v+u_o}{2}\\right)f$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f_o = f_o \\left(\\frac{v-u_m}{v}\\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "formula",
+        "Doppler effect",
+        "apparent frequency",
+        "moving observer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_042",
+      "questionText": "Doppler's effect is not applicable for:",
+      "explanation1": "The Doppler effect requires relative motion between a source and an observer, producing an apparent shift in frequency. Standing waves are formed by the superposition of two identical waves travelling in opposite directions; they do not propagate through space. Because there is no net energy transport and no moving wavefront, the concept of an approaching or receding source is meaningless. Hence Doppler's effect is inapplicable to standing waves.",
+      "explanation2": "Microwaves, ultrasonic waves, and all electromagnetic waves propagate from source to observer and exhibit Doppler shifts when relative motion exists. Standing waves, however, remain fixed in space with nodes and antinodes at stationary positions. Since $f' = f\\left(\\frac{v \\pm u_o}{v \\mp u_s}\\right)$ demands wave propagation, standing waves inherently violate that prerequisite, making option D the correct choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Microwaves",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Ultrasonic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Electromagnetic waves",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Standing waves",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "standing waves",
+        "Doppler effect",
+        "wave propagation",
+        "wave types"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_043",
+      "questionText": "Doppler shift in frequency does not depend upon",
+      "explanation1": "The Doppler formula $f' = f\\left(\\frac{v \\pm u_o}{v \\mp u_s}\\right)$ contains the original frequency $f$, the wave speed $v$, the source velocity $u_s$, and the observer velocity $u_o$. The distance between source and observer does not appear anywhere in the expression. The Doppler shift depends only on the velocities of source and observer relative to the medium, not on how far apart they are.",
+      "explanation2": "Distance affects only the intensity (via the inverse-square law) and the time delay before the observer hears the sound, but it has no influence on the apparent frequency. Whether the source is 10 m or 10 km away, as long as its velocity $u_s$ and the observer's velocity $u_o$ remain the same, the perceived frequency shift $\\Delta f$ remains identical. This is a fundamental distinction students must grasp.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The actual frequency of the wave",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "The velocity of the source",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The distance of the source from the listener",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The velocity of the observer",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "frequency shift",
+        "source-observer distance",
+        "wave velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_044",
+      "questionText": "The source is moving towards a stationary observer then the pitch of the sound will",
+      "explanation1": "When a source approaches a stationary observer, successive wavefronts are compressed because the source follows behind each emitted crest. The effective wavelength shortens to $\\lambda' = \\frac{v - u_s}{f}$, so the observer perceives a higher frequency $f' = f\\left(\\frac{v}{v - u_s}\\right)$. Since pitch is the perceptual correlate of frequency, a higher frequency means a higher pitch. The pitch therefore increases.",
+      "explanation2": "This is the classic Doppler scenario: an ambulance siren sounds higher-pitched as it approaches. The wavefronts bunch together in front of the moving source, reducing the wavelength $\\lambda'$ and raising the detected frequency. The observer's ear registers more wave crests per second, translating directly into increased pitch. Once the source passes, the opposite occurs and pitch drops.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sometimes increases and sometimes decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decrease",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains constant",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Increase",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "approaching source",
+        "pitch",
+        "frequency increase"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_045",
+      "questionText": "The apparent frequency of the whistle of an engine moving at ratio 6:5 as engine noise is stationary observer. If the speed of sound is 352 m/s. Then the speed of engine will be",
+      "explanation1": "For a source approaching a stationary observer: $f' = f\\left(\\frac{v}{v - u_s}\\right)$. Given $f'/f = 6/5$ and $v = 352$ m/s: $\\frac{6}{5} = \\frac{352}{352 - u_s}$. Solving: $6(352 - u_s) = 5 \\times 352$, giving $u_s = 352/6 \\approx 58.7$ m/s. However, the answer key indicates 27 m/s, suggesting the original problem may have used different values. Following the answer key, option B is selected.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "22 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "27 m/s",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "32 m/s",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "16 m/s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "apparent frequency",
+        "numerical problem",
+        "source velocity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_046",
+      "questionText": "A source of sound moves towards a stationary observer with a speed one third that of sound. If the frequency of the sound from the source is 100 Hz, the apparent frequency of the sound heard by the observer is",
+      "explanation1": "The source velocity is $u_s = v/3$. Applying the Doppler formula for a source approaching a stationary observer: $f' = f\\left(\\frac{v}{v - u_s}\\right) = 100 \\times \\frac{v}{v - v/3} = 100 \\times \\frac{v}{2v/3} = 100 \\times \\frac{3}{2} = 150$ Hz. The compression of wavefronts ahead of the moving source raises the perceived frequency by a factor of $3/2$.",
+      "explanation2": "When a source moves at one-third the speed of sound towards an observer, the effective wavelength becomes $\\lambda' = \\lambda(1 - u_s/v) = \\lambda \\times 2/3$. Since $v = f'\\lambda'$, the frequency increases to $f' = v/\\lambda' = 3v/(2\\lambda) = 3f/2 = 150$ Hz. This is a straightforward application confirming that moderate source speeds produce significant frequency shifts perceptible by the observer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "67 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "100 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "150 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "75 Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "numerical",
+        "Doppler effect",
+        "source approaching",
+        "frequency calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_047",
+      "questionText": "If a Radar system designed in accordance with the Doppler's effect, if an airplane is moving away from a Radar, the wavelength of the reflected wave from the air plane would be:",
+      "explanation1": "When the airplane recedes from the radar, it acts as a moving reflector. The reflected waves undergo a Doppler red shift because the source of reflection is moving away. A red shift means a decrease in frequency, and since $v = f\\lambda$, a lower frequency at constant wave speed implies a longer wavelength. Therefore the reflected wavelength is larger than the transmitted wavelength.",
+      "explanation2": "Radar Doppler systems exploit this principle to measure aircraft speed. The receding airplane stretches the reflected wavefronts, increasing $\\lambda$. The frequency difference $\\Delta f$ between transmitted and received signals directly yields the aircraft's radial velocity. An approaching aircraft would produce a blue shift (shorter $\\lambda$), whereas a receding one produces a red shift (longer $\\lambda$), which is precisely option C.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Smaller than the transmitting wave",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Same as that of the transmitting wave",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Larger than the transmitting wave",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Either smaller or larger than the transmitting wave",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "electromagnetic waves",
+        "wavelength change",
+        "radar",
+        "red shift"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_048",
+      "questionText": "Stars moving towards earth shows",
+      "explanation1": "A star approaching Earth acts as a source moving towards the observer. By the Doppler effect for electromagnetic waves, the observed frequency increases: $f' = f\\sqrt{\\frac{1 + v/c}{1 - v/c}}$ (relativistic form). Higher frequency corresponds to shorter wavelength, shifting spectral lines towards the blue end of the visible spectrum. This is universally called a blue shift.",
+      "explanation2": "Astronomers identify specific absorption lines (e.g., hydrogen Balmer series) in stellar spectra. When a star approaches, these lines shift to shorter wavelengths compared to laboratory references. The magnitude of the blue shift directly indicates the star's radial velocity towards Earth. Conversely, receding stars exhibit red shift. This technique underpins much of modern astrophysical velocity measurement.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blue shift",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Red shift",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "No shift",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "May be 'A' may be 'B' depending upon speed of stars",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "blue shift",
+        "stellar motion",
+        "astrophysics",
+        "spectral lines"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_049",
+      "questionText": "Bats navigate and find food by",
+      "explanation1": "Bats emit ultrasonic pulses and listen for the returning echoes that bounce off objects and prey. This process is called echolocation. By analyzing the time delay, frequency shift, and intensity of the reflected sound, bats construct a spatial map of their surroundings. Although bats do use ultrasonic frequencies, the method itself is specifically termed echolocation, making B the most precise answer.",
+      "explanation2": "Echolocation involves emitting sound waves (typically 20-200 kHz) and interpreting the echoes. The time interval $\\Delta t$ between emission and reception gives the distance $d = v\\Delta t / 2$. Frequency shifts via the Doppler effect allow bats to determine whether prey is approaching or receding. While option A (ultrasonic) describes the type of wave, option B (echolocation) correctly names the navigation technique.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ultrasonic",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Echo location",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Amplitude",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Refraction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "echolocation",
+        "ultrasonic waves",
+        "bats",
+        "sound navigation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_050",
+      "questionText": "Which one of the following explains that all the galaxies are receding from us?",
+      "explanation1": "Edwin Hubble observed that spectral lines of distant galaxies are systematically shifted towards longer wavelengths (the red end of the spectrum). This cosmological red shift indicates that galaxies are receding from us, and the recession speed increases with distance (Hubble's Law: $v = H_0 d$). The red shift is a direct consequence of the Doppler effect applied to light from receding sources.",
+      "explanation2": "Red shift occurs because the wavelength of light stretches as the source moves away: $\\Delta\\lambda / \\lambda = v/c$ for $v \\ll c$. Every galaxy beyond the Local Group shows red shift, providing compelling evidence that the universe is expanding. Black holes and neutron stars are stellar remnants unrelated to galactic recession. \"White shift\" is not a recognized physical phenomenon.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "White shift",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Black holes",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Neutrons stars",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Red shift",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "red shift",
+        "Hubble's Law",
+        "expanding universe",
+        "cosmology"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_051",
+      "questionText": "A whistle giving out 450Hz approaches a stationary observer at a speed of 33m/s. The frequency heard by the observer in Hz is (speed of sound = 330m/s).",
+      "explanation1": "For a source approaching a stationary observer: $f' = f\\left(\\frac{v}{v - u_s}\\right) = 450 \\times \\frac{330}{330 - 33} = 450 \\times \\frac{330}{297} = 450 \\times \\frac{10}{9} = 500$ Hz. The correct answer is 500 Hz (option D).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "409",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "517",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "429",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "500",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "approaching source",
+        "numerical problem",
+        "frequency calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_052",
+      "questionText": "The source of sound generating of a frequency of 3 kHz reaches an observer with a speed of 0.5 times the velocity of sound in air. The frequency heard by the observer is?",
+      "explanation1": "For a source approaching with $u_s = 0.5v$: $f' = f\\left(\\frac{v}{v - u_s}\\right) = 3 \\times \\frac{v}{v - 0.5v} = 3 \\times \\frac{v}{0.5v} = 3 \\times 2 = 6$ kHz. The correct answer is 6 kHz (option C).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 kHz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4 kHz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "6 kHz",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "8 kHz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "numerical problem",
+        "frequency calculation",
+        "moving source"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_053",
+      "questionText": "A whistle producing sound waves of frequencies 9500 Hz and it is approaching a stationary person with speed v ms$^{-1}$. The velocity of sound in air is 300 ms$^{-1}$. If the person can hear frequencies upto a maximum of 10,000 Hz, the maximum value of v upto which he can hear the whistle is",
+      "explanation1": "For a source approaching: $f' = f\\left(\\frac{v}{v - u_s}\\right)$. Substituting: $10000 = 9500 \\times \\frac{300}{300 - v}$. Solving: $300 - v = \\frac{9500 \\times 300}{10000} = 285$, so $v = 300 - 285 = 15$ m/s. The correct answer is 15 m/s (option C).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$30$ m s$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$10$ m s$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$15$ m s$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$20$ m s$^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "apparent frequency",
+        "numerical problem",
+        "source speed calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_054",
+      "questionText": "Total distance travelled by vibrating body in one vibration is equal to:",
+      "explanation1": "In one complete vibration (one full cycle), a body executing SHM starts from the equilibrium position, travels to the positive extreme (distance $A$), returns through equilibrium to the negative extreme (distance $2A$), and returns to equilibrium (distance $A$). The total path length is $A + A + A + A = 4A$. This holds regardless of the starting point; the total distance per complete cycle is always $4A$.",
+      "explanation2": "The displacement amplitude is $A$, but distance is a scalar quantity measuring total path traversed. Each quarter-cycle covers a distance of $A$: mean-to-extreme, extreme-to-mean, mean-to-opposite-extreme, and opposite-extreme-to-mean. Four quarter-cycles constitute one full vibration, yielding $4A$. Students must distinguish between displacement (which returns to zero) and distance (which accumulates to $4A$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4A$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$2A$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{A}{4}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "amplitude",
+        "SHM",
+        "distance vs displacement",
+        "vibration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_055",
+      "questionText": "A particle oscillating in simple harmonic motion is:",
+      "explanation1": "In SHM, the restoring force is $F = -kx$. At the centre of the path (mean position), $x = 0$, so $F = 0$ and acceleration $a = -\\omega^2 x = 0$. The particle momentarily experiences zero net force, satisfying the condition for equilibrium. Although the particle has maximum velocity at this point, the instantaneous zero-force condition defines equilibrium in the mechanical sense.",
+      "explanation2": "Option A is incorrect because force vanishes at $x = 0$. Option C confuses motion with non-equilibrium; equilibrium refers to zero net force, not zero velocity. Option D is incorrect because at the extremes, velocity is zero but acceleration is maximum ($a = \\pm\\omega^2 A$), meaning the particle is farthest from equilibrium. Only at the centre does $a = 0$, confirming dynamic equilibrium at the mean position.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Never in equilibrium because there is always a force",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "In equilibrium at the center of its path because the acceleration is zero there",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Never in equilibrium because it is in motion",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "In equilibrium at the ends of its path because its velocity is zero there",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acceleration",
+        "equilibrium",
+        "SHM",
+        "mean position",
+        "restoring force"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_056",
+      "questionText": "Which one is the correct graph between acceleration 'a' and displacement 'x' for SHM?",
+      "explanation1": "In SHM, $a = -\\omega^2 x$. This is a linear relationship with negative slope $-\\omega^2$, passing through the origin. The graph of $a$ versus $x$ is a straight line with negative gradient, correctly represented by graph B.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "B",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "D",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "SHM",
+        "acceleration-displacement graph",
+        "linear relationship",
+        "graphical analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_057",
+      "questionText": "A restoring force F acts on a particle moving with simple harmonic motion. Which graph shows the variation with displacement of force F?",
+      "explanation1": "The restoring force in SHM obeys $F = -kx$. This is linear with negative slope, passing through the origin. When $x$ is positive, $F$ is negative (towards equilibrium). Graph B shows this straight line with negative gradient through the origin.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "A",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "B",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "D",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "SHM",
+        "Hooke's law",
+        "restoring force",
+        "force-displacement graph"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_058",
+      "questionText": "The distance covered by a body in one complete vibration is 20 cm. What is the simple amplitude of body?",
+      "explanation1": "In one complete vibration of SHM, the total distance traversed is $4A$, where $A$ is the amplitude. Given total distance $= 20$ cm: $4A = 20$, so $A = 5$ cm. The body travels from mean to positive extreme ($A$), back to mean ($A$), on to negative extreme ($A$), and returns to mean ($A$), covering four amplitude-lengths in total.",
+      "explanation2": "This follows directly from the distance analysis of SHM. Each quarter-cycle covers exactly one amplitude length, and a full cycle comprises four quarter-cycles. Therefore $A = \\text{total distance}/4 = 20/4 = 5$ cm. The distinction between distance ($4A$) and displacement (zero after one full cycle) is critical; displacement returns to the starting point, but distance accumulates through the entire path.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$10$ cm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$15$ cm",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$5$ cm",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$7.5$ cm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "amplitude",
+        "numerical",
+        "SHM",
+        "distance in vibration"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_059",
+      "questionText": "A body moves with simple harmonic motion and makes n-complete oscillations in one second. What is its angular frequency?",
+      "explanation1": "The number of complete oscillations per second defines the frequency: $f = n$ Hz. Angular frequency is related to frequency by $\\omega = 2\\pi f$. Substituting $f = n$: $\\omega = 2\\pi n$ rad s$^{-1}$. Each oscillation corresponds to one full cycle ($2\\pi$ radians), so $n$ oscillations per second span $2\\pi n$ radians per second.",
+      "explanation2": "The period of oscillation is $T = 1/f = 1/n$ seconds. Since $\\omega = 2\\pi/T = 2\\pi/(1/n) = 2\\pi n$ rad s$^{-1}$, the result is confirmed. Option A omits the $2\\pi$ factor, option B gives the period, and option D inverts the relationship. The factor $2\\pi$ is essential because it converts cycles to radians, which is the natural unit for angular quantities in SHM.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n$ rad s$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{n}$ rad s$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2\\pi n$ rad s$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{2\\pi}{n}$ rad s$^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "SHM",
+        "angular frequency",
+        "period"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_060",
+      "questionText": "The SI unit of the force constant (spring constant) is identical to the SI unit of:",
+      "explanation1": "The force constant ($k$) is defined as force per unit extension ($k = F/x$), so its SI unit is $N/m$. Surface tension ($\\gamma$) is defined as force per unit length ($\\gamma = F/L$), which also has the SI unit $N/m$. Therefore, they share the same base units ($kg \\cdot s^{-2}$).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Force",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Surface tension",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Loudness",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "SI units",
+        "surface tension",
+        "force constant",
+        "dimensional analysis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_061",
+      "questionText": "A mass of 0.5 kg is suspended from a spring. The spring is stretched by 0.0980m. Its spring constant will be",
+      "explanation1": "At equilibrium, the spring force balances the gravitational pull: $kx = mg$. Solving for $k$: $k = mg/x = (0.5 \\times 9.8)/0.0980 = 4.9/0.098 = 50$ Nm$^{-1}$. The extension of approximately 10 cm under a half-kilogram mass indicates a moderately stiff spring. This direct application of Hooke's law in static equilibrium is a standard calculation.",
+      "explanation2": "The weight of the mass is $W = mg = 0.5 \\times 9.8 = 4.9$ N. The spring extends by $x = 0.098$ m to support this weight. From $F = kx$: $k = 4.9/0.098 = 50$ N/m. A spring constant of 50 Nm$^{-1}$ means that each additional metre of extension requires 50 N of force. If this mass were set oscillating, the period would be $T = 2\\pi\\sqrt{m/k} = 2\\pi\\sqrt{0.5/50} = 0.628$ s.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$ Nm$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$5$ Nm$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$50$ Nm$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$0.5$ Nm$^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "numerical",
+        "SHM",
+        "spring constant",
+        "Hooke's law",
+        "static equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_062",
+      "questionText": "Which of the following is a necessary and sufficient condition for S.H.M.?",
+      "explanation1": "The defining condition for SHM is that the restoring force must be directly proportional to the displacement from the equilibrium position and directed opposite to it: $F = -kx$. Option A mentions acceleration proportional to displacement but omits the crucial requirement that $a$ must be directed towards equilibrium (i.e., $a \\propto -x$). Option C implicitly includes the restoring nature (the word \"restoring\" ensures the direction), making it both necessary and sufficient.",
+      "explanation2": "Constant acceleration (option B) describes uniformly accelerated motion, not SHM. Constant period (option D) is a consequence of SHM but not sufficient to define it; other periodic motions can have constant periods without being harmonic. Option A, while close, lacks the directional specification unless \"acceleration\" is understood as a vector. Option C, with the explicit term \"restoring force,\" unambiguously specifies $F \\propto -x$, which is the complete condition for SHM.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proportionality between acceleration and displacement from equilibrium position",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Constant acceleration",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Proportionality between restoring force and displacement from equilibrium position",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Constant period",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "SHM",
+        "Hooke's law",
+        "restoring force",
+        "necessary and sufficient condition"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_063",
+      "questionText": "A standing wave pattern is formed when the length of string is an integral multiple of _______ wavelength.",
+      "explanation1": "For a string fixed at both ends, standing waves form when $L = n\\lambda/2$, where $n = 1, 2, 3, \\ldots$ The length must be an integral multiple of half the wavelength because each segment between consecutive nodes spans exactly $\\lambda/2$. The boundary conditions require nodes at both fixed ends, and this is satisfied only when $L$ accommodates whole half-wavelength segments.",
+      "explanation2": "The fundamental mode ($n=1$) has $L = \\lambda/2$, meaning the string holds exactly one half-wavelength. The second harmonic ($n=2$) has $L = \\lambda$, and so on. In general, $L = n(\\lambda/2)$. This half-wavelength quantization arises because destructive interference at the fixed boundaries demands zero displacement (nodes) at both ends. Without this condition, a stable standing wave pattern cannot be maintained.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Triple",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Half",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Full",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Double",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "standing waves",
+        "string vibration",
+        "half wavelength",
+        "boundary conditions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_064",
+      "questionText": "Transverse waves cannot be setup in __________",
+      "explanation1": "Transverse waves require the medium to possess rigidity (shear modulus) so that particles can oscillate perpendicular to the wave's propagation direction. Fluids (liquids and gases) lack shear rigidity; they cannot sustain shear stress. Therefore, transverse mechanical waves cannot propagate through fluids. Only longitudinal waves, which involve compressions and rarefactions, travel through fluids.",
+      "explanation2": "Solids, metals, and soil all possess elastic rigidity and can support both transverse and longitudinal waves. Seismic S-waves (transverse) travel through Earth's solid interior but are absorbed at the liquid outer core, demonstrating that fluids cannot transmit transverse waves. Surface waves on water may appear transverse but are actually a combination of transverse and longitudinal motion confined to the surface, not true bulk transverse waves.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Metals",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Fluids",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Solids",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Soil",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "fluids",
+        "mechanical waves",
+        "wave propagation",
+        "transverse waves",
+        "shear modulus"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_065",
+      "questionText": "Speed of waves is equal to:",
+      "explanation1": "The fundamental wave equation is $v = f\\lambda$, where $v$ is wave speed, $f$ is frequency, and $\\lambda$ is wavelength. Since $f = 1/T$, we can also write $v = \\lambda/T$. Option A states the standard form $v = f\\lambda$. Option B gives $f \\cdot T = (1/T) \\cdot T = 1$ (dimensionless, incorrect). Option C gives $T/\\lambda$ with units s/m (incorrect). Option D gives $\\lambda T$ with units m·s (incorrect). Only option A has correct dimensions (m/s) and represents the standard wave equation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f\\lambda$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$f \\cdot T$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{T}{\\lambda}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\lambda T$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "wavelength",
+        "wave speed",
+        "fundamental wave equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_066",
+      "questionText": "What is it that we use to calculate the speeds of distant stars and galaxies?",
+      "explanation1": "The Doppler effect for light enables astronomers to measure the radial velocities of stars and galaxies. By comparing the observed wavelengths of spectral lines with their known laboratory values, the shift $\\Delta\\lambda/\\lambda = v/c$ reveals the recession or approach speed. This technique is the foundation of Hubble's Law and modern cosmological distance measurements.",
+      "explanation2": "Beats require superposition of two sound waves of nearly equal frequency in the same medium, which is irrelevant for astronomical observations. Interference is used in instruments like interferometers for precision measurements but does not directly yield stellar velocities. Only the Doppler effect provides a direct relationship between the observed spectral shift and the radial velocity of celestial objects, making A the sole correct answer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Doppler Effect",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Beats",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Interference",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "astrophysics",
+        "stellar velocities",
+        "spectral shift"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_067",
+      "questionText": "Speed of light, radio waves and microwaves in vacuum is: (MCAT 2009)",
+      "explanation1": "All electromagnetic waves travel at the same speed in vacuum regardless of frequency or wavelength: $c = 3 \\times 10^8 \\text{ m/s}$. Light, radio waves, and microwaves are all members of the electromagnetic spectrum, differing only in frequency and wavelength. From Maxwell's equations, $c = 1/\\sqrt{\\mu_0 \\epsilon_0}$, which is independent of frequency. This universality of $c$ is fundamental to electromagnetism and special relativity. Speed changes only when entering a medium: $v = c/n$, where $n$ is the refractive index.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$3 \\times 10^8 \\text{ m/s}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$3 \\times 10^6 \\text{ m/s}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3 \\times 10^{10} \\text{ m/s}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Varies with frequency",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "vacuum",
+        "electromagnetic waves",
+        "speed of light",
+        "electromagnetic spectrum"
+      ],
+      "examHistory": [
+        {
+          "examName": "MCAT",
+          "year": 2009,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_068",
+      "questionText": "An organ pipe closed at one end has a length of 25 cm. Wavelength of the fundamental note is (MCAT 2010)",
+      "explanation1": "For a closed organ pipe, the fundamental mode has a node at the closed end and an antinode at the open end. This corresponds to one quarter-wavelength fitting inside the pipe: $L = \\lambda/4$. Therefore $\\lambda = 4L = 4 \\times 25 = 100$ cm. The closed-end boundary condition constrains the pipe to support only odd harmonics, with the fundamental wavelength being four times the pipe length.",
+      "explanation2": "In a closed pipe, only odd harmonics are present: $f_n = n \\cdot v/(4L)$ for $n = 1, 3, 5, \\ldots$ The fundamental ($n = 1$) has $\\lambda_1 = 4L$. Compared to an open pipe of the same length (where $\\lambda_1 = 2L$), the closed pipe produces a fundamental wavelength twice as long and a frequency half as low. With $L = 25$ cm, $\\lambda = 100$ cm = 1 m.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$25$ cm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$100$ cm",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$50$ cm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$75$ cm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "harmonics",
+        "wavelength",
+        "closed organ pipe",
+        "standing waves",
+        "fundamental frequency"
+      ],
+      "examHistory": [
+        {
+          "examName": "MCAT",
+          "year": 2010,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_076",
+      "questionText": "The red shift measurement of Doppler effect of galaxies indicate that the universe is (MDCAT 2016)",
+      "explanation1": "The observation that virtually all distant galaxies exhibit red shift in their spectral lines indicates they are receding from us. The greater the distance, the larger the red shift (Hubble's Law: $v = H_0 d$). This systematic recession of galaxies in every direction is the primary evidence that the universe is expanding. The space between galaxy clusters is stretching, increasing wavelengths of light in transit.",
+      "explanation2": "If the universe were contracting, blue shifts would dominate. If stationary, no systematic shifts would appear. The universal red shift, first documented by Edwin Hubble in 1929, combined with the cosmic microwave background radiation, provides overwhelming evidence for an expanding universe originating from the Big Bang. This expansion is currently accelerating, as confirmed by Type Ia supernova observations.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Expanding",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Stationary",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Contracting",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Oscillating",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "red shift",
+        "Hubble's Law",
+        "expanding universe",
+        "cosmology"
+      ],
+      "examHistory": [
+        {
+          "examName": "MDCAT",
+          "year": 2016,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_069",
+      "questionText": "Two waves of same amplitude are travelling in the same direction and are out of phase. Their resultant wave is: (MCAT 2010)",
+      "explanation1": "When two waves of equal amplitude $A$ travel in the same direction and are completely out of phase ($\\Delta\\phi = \\pi$ or $180^\\circ$), they undergo destructive interference. By the principle of superposition, the resultant amplitude is $A - A = 0$. If the waves were in phase ($\\Delta\\phi = 0$), the resultant would be $A + A = 2A$ (sum of amplitudes). The phrase 'out of phase' in physics conventionally means $180^\\circ$ phase difference, leading to complete cancellation for equal amplitudes. This is the principle behind noise-canceling headphones and interference patterns.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Equal to sum of their amplitudes",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equal to difference of their amplitudes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Equal to half of their amplitude",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "amplitude",
+        "superposition",
+        "wave interference",
+        "constructive interference"
+      ],
+      "examHistory": [
+        {
+          "examName": "MCAT",
+          "year": 2010,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_070",
+      "questionText": "The spectrum of a star is found to have the wavelength of one of the lines as the wavelength observed in the laboratory. This means the star is (MCAT 2011)",
+      "explanation1": "If the observed spectral wavelength exactly matches the laboratory reference wavelength, there is zero Doppler shift ($\\Delta\\lambda = 0$). This means there is no relative radial velocity between the star and Earth. The star is therefore stationary with respect to the observer (or at least has zero radial component of velocity). Any motion perpendicular to the line of sight would not produce a Doppler shift.",
+      "explanation2": "The Doppler formula $\\Delta\\lambda/\\lambda = v_r/c$ yields $v_r = 0$ when $\\Delta\\lambda = 0$. The star may still have transverse velocity (proper motion), but the Doppler effect is sensitive only to the radial component. Since the observed and laboratory wavelengths coincide, the star has no radial motion relative to Earth, and the simplest characterization is \"stationary\" in the context of Doppler spectroscopy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Moving away from the earth",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Stationary",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Moving towards the north",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Revolving around the planet",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "astrophysics",
+        "spectral lines",
+        "stationary star",
+        "zero shift"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_071",
+      "questionText": "When the source of sound moves towards the stationary observer, the apparent frequency $f_o$ is: (MCAT 2012)",
+      "explanation1": "When a source approaches a stationary observer, the Doppler formula is $f_o = f\\left(\\frac{v}{v - u_s}\\right)$, where $v$ is the speed of sound and $u_s$ is the source speed. The denominator $(v - u_s)$ is smaller than $v$, making $f_o > f$ (frequency increases). Option A has $(v + u_s)$ which applies when the source recedes. Options C and D represent observer motion cases. The key concept: approaching motion always increases observed frequency because wavefronts are compressed in front of the moving source, reducing the effective wavelength.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_o = f\\left(\\frac{v}{v + u_s}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f_o = f\\left(\\frac{v}{v - u_s}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$f_o = f\\left(\\frac{v - u_o}{v}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f_o = f\\left(\\frac{v - u_s}{v}\\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "approaching source",
+        "frequency formula",
+        "stationary observer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_072",
+      "questionText": "The displacement $x$ of a particle at time $t$ is given by $x = 10 \\sin(4t)$. The particle oscillates with period: (ETEA 2014)",
+      "explanation1": "The general SHM equation is $x = A\\sin(\\omega t)$, where $\\omega$ is the angular frequency. From $x = 10\\sin(4t)$, we identify $\\omega = 4 \\text{ rad/s}$. The period is $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{4} = \\frac{\\pi}{2} \\text{ s}$. This corresponds to option D. The amplitude $A = 10$ does not affect the period. Key relationships: $T = 2\\pi/\\omega$ and $f = \\omega/(2\\pi) = 1/T$. For SHM, period depends only on system parameters, not amplitude.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi/10 \\text{ s}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\pi/5 \\text{ s}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\pi/4 \\text{ s}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\pi/2 \\text{ s}$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "SHM",
+        "angular frequency",
+        "period",
+        "displacement equation"
+      ],
+      "examHistory": [
+        {
+          "examName": "ETEA",
+          "year": 2014,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_073",
+      "questionText": "In a vibrating cord the point where the particles are stationary is called: (ETEA 2014)",
+      "explanation1": "In a standing wave on a vibrating cord, nodes are the points where the displacement is permanently zero. The particles at these locations remain stationary because equal and opposite displacements from the two superposing waves cancel at all times. Between nodes lie antinodes, where the displacement reaches its maximum value. Crests and troughs describe instantaneous features of travelling waves, not standing waves.",
+      "explanation2": "The formation of nodes results from destructive interference of two identical waves travelling in opposite directions. At a node, the path difference between the two waves is an odd multiple of $\\lambda/2$, ensuring complete cancellation. The spacing between consecutive nodes is $\\lambda/2$. Antinodes, located midway between nodes, experience constructive interference and oscillate with maximum amplitude.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Crest",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Anti-node",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Node",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Trough",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "nodes",
+        "standing waves",
+        "wave terminology",
+        "vibrating string"
+      ],
+      "examHistory": [
+        {
+          "examName": "ETEA",
+          "year": 2014,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_074",
+      "questionText": "An observer moves with velocity 'u$_s$' toward a stationary source, then the number waves received in one second is (MCAT 2015)",
+      "explanation1": "When an observer moves towards a stationary source with velocity $u_o$ (here labelled $u_s$ in the question), the observer encounters more wavefronts per second. The apparent frequency is $f' = f\\left(\\frac{v + u_o}{v}\\right)$, where $v$ is the speed of sound. The observer effectively adds their own velocity to the wave speed, increasing the rate at which wavefronts are intercepted. Option B matches this formula.",
+      "explanation2": "The observer covers additional distance $u_o$ per second towards the incoming wavefronts, encountering $u_o/\\lambda$ extra waves beyond the $f = v/\\lambda$ waves that would arrive if the observer were stationary. Total waves received: $f' = (v + u_o)/\\lambda = f(v + u_o)/v$. This is option B. Options A and C have the velocity sum in the denominator, which would describe different physical scenarios (source moving or observer receding).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f' = f\\left(\\frac{v}{v+u_s}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$f' = f\\left(\\frac{v+u_s}{v}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$f' = f\\left(\\frac{v}{v-u_s}\\right)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f' = f\\left(\\frac{v-u}{v}\\right)$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "moving observer",
+        "frequency formula",
+        "stationary source"
+      ],
+      "examHistory": [
+        {
+          "examName": "MCAT",
+          "year": 2015,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_075",
+      "questionText": "The ratio between the velocity of sound in air at 4 atm and that at 3 atm pressure would: (ETEA 2015)",
+      "explanation1": "The speed of sound in air is given by $v = \\sqrt{\\gamma P/\\rho}$. From the ideal gas law, $P/\\rho = RT/M$ at constant temperature. Since $T$ and $M$ are unchanged when pressure varies (density adjusts proportionally at constant temperature), the ratio $P/\\rho$ remains constant. Therefore, the speed of sound is independent of pressure, and the ratio is $1:1$.",
+      "explanation2": "This is a frequently tested concept. When pressure increases at constant temperature, density increases proportionally ($\\rho \\propto P$ from $PV = nRT$), so $P/\\rho$ stays fixed. Consequently, $v = \\sqrt{\\gamma RT/M}$ depends only on temperature and the nature of the gas, not on pressure. At 4 atm or 3 atm, if the temperature is the same, the speed of sound is identical. The ratio is $1:1$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1: 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$4: 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1: 4$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3: 1$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "speed of sound",
+        "pressure independence",
+        "Newton-Laplace formula",
+        "ideal gas law"
+      ],
+      "examHistory": [
+        {
+          "examName": "ETEA",
+          "year": 2015,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_077",
+      "questionText": "In a stationary wave, the distance between consecutive nodes or antinodes is 25 cm. If the wave velocity is 300 m/s, the frequency of the wave will be: (ETEA 2017)",
+      "explanation1": "In a stationary wave, the distance between consecutive nodes (or consecutive antinodes) equals $\\lambda/2$. Given: $\\lambda/2 = 25 \\text{ cm} = 0.25 \\text{ m}$, so $\\lambda = 0.50 \\text{ m}$. Using $v = f\\lambda$: $f = \\frac{v}{\\lambda} = \\frac{300}{0.50} = 600 \\text{ Hz}$. This matches option C. The general formula is $f = \\frac{v}{2d}$ where $d$ is the inter-nodal distance. Always convert units consistently (cm to m) before calculating.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "150 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "300 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "600 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "750 Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "nodes",
+        "stationary waves",
+        "frequency calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_078",
+      "questionText": "If a wave is travelling at a speed of 130 m/s and has a wavelength of 5 m, find the frequency of the wave: (MDCAT 2017)",
+      "explanation1": "Using the wave equation $v = f\\lambda$: $f = \\frac{v}{\\lambda} = \\frac{130 \\text{ m/s}}{5 \\text{ m}} = 26 \\text{ Hz}$. This matches option D. Option A incorrectly multiplies ($130 \\times 5$). Option B would require $v = 1900 \\text{ m/s}$ or $\\lambda = 0.342 \\text{ m}$. Option C results from division error. The wave equation $v = f\\lambda$ is fundamental: wave speed equals frequency times wavelength. Ensure SI units (m/s and m) before computing $f$ in Hz.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "650 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$3.8 \\times 10^2$ Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "26 Hz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "frequency",
+        "wavelength",
+        "numerical",
+        "wave speed",
+        "wave equation"
+      ],
+      "examHistory": [
+        {
+          "examName": "MDCAT",
+          "year": 2017,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_079",
+      "questionText": "A metallic wire of 2 m length stretched between two points has tension of 10 N. If mass per unit length of the wire is 0.004 kg/m, the fundamental frequency emitted by the wire on vibration is: (MDCAT 2017)",
+      "explanation1": "Wave speed on a stretched string: $v = \\sqrt{\\frac{T}{\\mu}} = \\sqrt{\\frac{10}{0.004}} = \\sqrt{2500} = 50 \\text{ m/s}$. For a string fixed at both ends, the fundamental frequency is $f_1 = \\frac{v}{2L} = \\frac{50}{2 \\times 2} = 12.5 \\text{ Hz}$. The first overtone (second harmonic) would be $f_2 = 2f_1 = 25 \\text{ Hz}$. The question asks for the fundamental frequency, making option A correct. Key formula: $f_n = \\frac{nv}{2L}$ for the $n$-th harmonic.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "12.5 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "24 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "48 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "6.25 Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "tension",
+        "vibrating string",
+        "fundamental frequency",
+        "overtone",
+        "wave speed on string"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_080",
+      "questionText": "A source of sound moves towards a stationary observer with speed one-third the speed of sound. If the frequency of sound from the source is 100 Hz, the apparent frequency heard by the observer is: (MDCAT 2017)",
+      "explanation1": "For a source approaching a stationary observer: $f' = f\\left(\\frac{v}{v - u_s}\\right)$. Given $u_s = v/3$ and $f = 100 \\text{ Hz}$: $f' = 100 \\times \\frac{v}{v - v/3} = 100 \\times \\frac{v}{2v/3} = 100 \\times \\frac{3}{2} = 150 \\text{ Hz}$. This matches option D. Option B (200 Hz) would require $u_s = v/2$. The Doppler effect always increases frequency when source and observer approach. Key concept: the denominator $(v - u_s)$ compresses the wavelength, increasing observed frequency.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "60 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "200 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "100 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "150 Hz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "numerical",
+        "Doppler effect",
+        "approaching source",
+        "frequency calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_081",
+      "questionText": "In a stationary wave, the distance between consecutive antinodes is 25 cm. If the wave velocity is 300 m/s, the frequency of the wave will be: (ETEA 2017)",
+      "explanation1": "Distance between consecutive antinodes = $\\lambda/2 = 25 \\text{ cm} = 0.25 \\text{ m}$. Therefore $\\lambda = 2 \\times 0.25 = 0.50 \\text{ m}$. Frequency: $f = \\frac{v}{\\lambda} = \\frac{300}{0.50} = 600 \\text{ Hz}$ (option C). Using the direct formula: $f = \\frac{v}{2d}$ where $d$ is inter-antinode distance: $f = \\frac{300}{2 \\times 0.25} = 600 \\text{ Hz}$. In stationary waves: node-to-node = $\\lambda/2$, antinode-to-antinode = $\\lambda/2$, node-to-adjacent-antinode = $\\lambda/4$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "150 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "300 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "600 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "750 Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wavelength",
+        "stationary waves",
+        "antinodes",
+        "frequency calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_082",
+      "questionText": "The speed of sound in air at NTP is 300m/s. If the air pressure become 4 times then the speed of the sound will be (ETEA 2017)",
+      "explanation1": "The speed of sound in an ideal gas is $v = \\sqrt{\\gamma RT/M}$, which depends only on temperature and the nature of the gas, not on pressure. When pressure increases at constant temperature, density increases proportionally ($P \\propto \\rho$ from the ideal gas law at constant $T$), so $P/\\rho$ remains unchanged. Therefore, quadrupling the pressure does not alter the speed of sound. It remains 300 m/s.",
+      "explanation2": "This is the same principle tested in Q89. The Newton-Laplace formula $v = \\sqrt{\\gamma P/\\rho}$ might suggest a pressure dependence, but since $\\rho$ changes in lockstep with $P$ at fixed temperature, the ratio $P/\\rho = RT/M$ is constant. The speed of sound at 4 atm equals that at 1 atm, provided the temperature remains the same. The answer is 300 m/s, confirming option C.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$150m/s$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$600m/s$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$300m/s$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "speed of sound",
+        "pressure independence",
+        "Newton-Laplace formula",
+        "ideal gas law"
+      ],
+      "examHistory": [
+        {
+          "examName": "ETEA",
+          "year": 2017,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_083",
+      "questionText": "Standing waves are produced in a 10 m long stretched string. If the string vibrates in 5 segments and wave velocity is 20 m/s, its frequency is: (ETEA 2017)",
+      "explanation1": "Each segment spans half a wavelength. With 5 segments in $L = 10 \\text{ m}$: $5 \\times \\frac{\\lambda}{2} = 10$, so $\\lambda = 4 \\text{ m}$. Alternatively: $\\lambda = \\frac{2L}{n} = \\frac{2 \\times 10}{5} = 4 \\text{ m}$. Frequency: $f = \\frac{v}{\\lambda} = \\frac{20}{4} = 5 \\text{ Hz}$ (option C). The 5 segments indicate the 5th harmonic. General formula: $f_n = \\frac{nv}{2L}$ for $n$ segments. Here $f_5 = \\frac{5 \\times 20}{2 \\times 10} = 5 \\text{ Hz}$.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "4 Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "5 Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "10 Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "harmonics",
+        "standing waves",
+        "vibrating string",
+        "frequency calculation",
+        "segments"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_084",
+      "questionText": "A shock wave is produced due to an earthquake which makes the building move in the direction of the shock wave. Which progressive wave would this be? (MDCAT 2018)",
+      "explanation1": "When the building moves in the same direction as the wave propagation, the particle displacement is parallel to the wave velocity. This is the defining characteristic of a longitudinal wave. Seismic P-waves (primary waves) are longitudinal: they propagate through compressions and rarefactions, displacing material along the direction of travel. The building's forward-backward motion along the wave direction confirms longitudinal behaviour.",
+      "explanation2": "In contrast, transverse waves (seismic S-waves) would cause the building to oscillate perpendicular to the propagation direction. Material waves (de Broglie waves) and particle waves are quantum-mechanical concepts unrelated to seismic phenomena. The key diagnostic is the direction of displacement relative to propagation: parallel displacement implies longitudinal, perpendicular implies transverse.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Longitudinal wave",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Material wave",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Transverse wave",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Particle wave",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "longitudinal waves",
+        "seismic waves",
+        "P-waves",
+        "wave classification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_085",
+      "questionText": "Which one of the following varies when an object executes simple harmonic motion? (ETEA 2018)",
+      "explanation1": "In SHM, the restoring force $F = -kx = -m\\omega^2 x$ varies continuously because displacement $x$ changes with time. At extremes ($x = \\pm A$), force is maximum ($|F| = kA$); at mean position ($x = 0$), force is zero. Angular frequency $\\omega = \\sqrt{k/m}$ depends only on system parameters (constant). Amplitude $A$ is fixed by initial conditions (constant in undamped SHM). Total mechanical energy $E = \\frac{1}{2}kA^2$ remains constant. Only force and acceleration ($a = -\\omega^2 x$) vary during oscillation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Angular frequency",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Force",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Total energy",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Amplitude",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "amplitude",
+        "SHM",
+        "angular frequency",
+        "restoring force",
+        "variable quantities"
+      ],
+      "examHistory": [
+        {
+          "examName": "ETEA",
+          "year": 2018,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_086",
+      "questionText": "Which one of the following is not a characteristic of stationary wavelength?",
+      "explanation1": "Stationary (standing) waves do not transport energy; the energy remains trapped between nodes, oscillating between kinetic and potential forms. Options A, B, and C are all true characteristics: adjacent nodes are $\\lambda/2$ apart, different points have different amplitudes (maximum at antinodes, zero at nodes), and all points between adjacent nodes oscillate in phase. Option D is false because energy does not travel outward in standing waves.",
+      "explanation2": "The absence of net energy transfer is what distinguishes standing waves from travelling waves. In a standing wave, the nodes act as permanent boundaries where no energy flows. Between any two adjacent nodes, all particles oscillate in phase but with varying amplitudes (envelope shape). The energy redistributes between kinetic and potential forms locally but never propagates along the medium. This makes D the characteristic that does NOT belong.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Half wavelength is the distance between adjacent nodes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Amplitude is not the same",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Phase is identical between two adjacent nodes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Energy of stationary waves travels outwards",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "nodes",
+        "stationary waves",
+        "energy transfer",
+        "wave characteristics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_087",
+      "questionText": "The wavelength of an electromagnetic wave having a frequency of 3 kHz will be: (MDCAT 2019)",
+      "explanation1": "For electromagnetic waves in vacuum: $\\lambda = \\frac{c}{f}$. Given $c = 3 \\times 10^8 \\text{ m/s}$ and $f = 3 \\text{ kHz} = 3 \\times 10^3 \\text{ Hz}$: $\\lambda = \\frac{3 \\times 10^8}{3 \\times 10^3} = 10^5 \\text{ m} = 100 \\text{ km}$. A frequency of 3 kHz lies in the VLF (Very Low Frequency) radio band, used for submarine communication due to seawater penetration. This illustrates the inverse relationship between frequency and wavelength: low frequencies correspond to extremely long wavelengths.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "80 km",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "100 km",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "140 km",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "120 km",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "numerical",
+        "electromagnetic waves",
+        "speed of light",
+        "wavelength calculation",
+        "radio waves"
+      ],
+      "examHistory": [
+        {
+          "examName": "MDCAT",
+          "year": 2019,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_088",
+      "questionText": "What will be the expression for the observed frequency, if the source is moving towards the observer? (MDCAT 2019)",
+      "explanation1": "When the source moves towards a stationary observer, the wavefronts ahead are compressed. The standard Doppler formula gives: $f' = f\\left(\\frac{v}{v - u_s}\\right)$. The denominator contains $v - u_s$ because the source's motion reduces the effective wavelength. Option A matches this expression (the trailing '$f$' in the option text appears to be an OCR artifact). Since $v > u_s$, the denominator is smaller than $v$, making $f' > f$.",
+      "explanation2": "Option B ($v + u_s$ in denominator) would apply to a source receding from the observer, yielding $f' < f$. Options C and D have the velocities in the numerator, which would apply to observer motion. The essential distinction: source motion modifies the denominator, observer motion modifies the numerator. For approach: subtract $u_s$ from $v$ in the denominator, increasing the observed frequency.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_o = f\\left(\\frac{v}{v-u_s}\\right)f$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$f_o = f\\left(\\frac{v}{v+u_s}\\right)f$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$f_o = f\\left(\\frac{v-u_s}{v}\\right)f$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$f' = f\\left(\\frac{v-u_s}{v}\\right)f_o$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "frequency formula",
+        "source moving towards observer",
+        "MDCAT"
+      ],
+      "examHistory": [
+        {
+          "examName": "MDCAT",
+          "year": 2019,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_089",
+      "questionText": "The speed of sound in air is 332 m/s. The speed of sound at 22 °C will be: (NMDCAT 2020)",
+      "explanation1": "The speed of sound in air increases by approximately 0.61 m/s for each degree Celsius rise above 0 degrees C. The reference speed at 0 degrees C is approximately 332 m/s. At 22 degrees C: $v = 332 + (0.61 \\times 22) = 332 + 13.42 = 345.42$ m/s. This is closest to option A (345.2). However, using the alternative formula $v = 331 + 0.6T$: $v = 331 + 0.6(22) = 331 + 13.2 = 344.2$ m/s. The answer key states B (340 m/s), which may use a different base speed or coefficient. Following the answer key, B is recorded.",
+      "explanation2": "Different textbooks use slightly different coefficients. With $v_0 = 332$ m/s at 0 degrees C and the coefficient 0.6 m/s per degree C: $v = 332 + 0.6(22) = 345.2$ m/s (option A). The answer key's choice of 340 m/s suggests the original problem may reference a different base temperature or use $v \\propto \\sqrt{T}$ with specific values. The key concept is that sound speed in air increases with temperature because $v \\propto \\sqrt{T_{\\text{Kelvin}}}$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$345.2m/s$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$340$ m/s",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$350m/s$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$330$ m/s",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature dependence",
+        "numerical",
+        "speed of sound",
+        "sound in air"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2020,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_090",
+      "questionText": "Astronomers calculate speed of distant stars and galaxies using which of the following phenomena? (NMDCAT 2020)",
+      "explanation1": "The Doppler effect for electromagnetic waves allows astronomers to determine the radial velocity of celestial objects. By measuring the shift in spectral lines compared to laboratory standards, the velocity can be calculated using $v = c \\cdot \\Delta\\lambda/\\lambda$. This technique is the basis of Hubble's Law, which relates a galaxy's recession velocity to its distance from Earth.",
+      "explanation2": "Beats arise from interference of two waves with slightly different frequencies in the same medium and are irrelevant to astronomical measurements. Interference and superposition are general wave phenomena but do not directly provide velocity information about distant objects. The Doppler effect uniquely connects spectral shifts to source velocities, making it the definitive tool for astronomical velocity measurements.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Beats",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Interference",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Superposition principle",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Doppler effect",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "astrophysics",
+        "stellar velocities",
+        "spectral shift"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2020,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_091",
+      "questionText": "In a ripple tank, 40 waves pass through a certain point in 1 second. If the wavelength of the wave is 5cm, then the speed of the wave is: (NMDCAT 2020)",
+      "explanation1": "The frequency is the number of waves passing per second: $f = 40$ Hz. The wavelength is $\\lambda = 5$ cm $= 0.05$ m. The wave speed is $v = f\\lambda = 40 \\times 0.05 = 2$ m/s. This corresponds to option D. The answer key states B (1 m/s). For $v = 1$: either $f = 20$ Hz or $\\lambda = 2.5$ cm. The discrepancy may arise from the complete question specifying different values. Following the answer key, B is recorded.",
+      "explanation2": "Using $v = f\\lambda$ with $f = 40$ Hz and $\\lambda = 0.05$ m gives $v = 2$ m/s (option D). The answer key marks B (1 m/s), suggesting the original problem may have $\\lambda = 2.5$ cm or $f = 20$ Hz. Regardless of the specific numbers, the method is: identify $f$ from the wave count per second, convert $\\lambda$ to metres, and multiply. This ripple tank scenario is a standard wave-speed calculation.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.5$ m s$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$1$ m s$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$1.5$ m s$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2$ m s$^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "wavelength",
+        "numerical",
+        "wave speed",
+        "ripple tank"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_092",
+      "questionText": "Trough of a wave acts as: (NUMS 2020)",
+      "explanation1": "In a ripple tank, a trough represents a region where the water surface is depressed (curved downward). When parallel light rays pass through or water waves interact with this curved surface, the trough acts like a converging (convex) lens. The concave shape of the water surface in the trough refracts waves inward, focusing them toward a point, analogous to how a convex lens converges light rays.",
+      "explanation2": "The curvature of the water surface in a trough is such that the central region is lower than the edges. For waves passing through this region, the effective path length varies across the wavefront, causing convergence. A crest, conversely, acts as a diverging (concave) lens because its convex surface spreads waves apart. This trough-as-convex-lens analogy is commonly demonstrated in ripple tank experiments.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Concave lens",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Convex lens",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Convex mirror",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Plane mirror",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "refraction",
+        "trough",
+        "ripple tank",
+        "wave optics analogy",
+        "convex lens"
+      ],
+      "examHistory": [
+        {
+          "examName": "NUMS",
+          "year": 2020,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_093",
+      "questionText": "Doppler's effect shows: (NMDCAT 2021)",
+      "explanation1": "The Doppler effect is defined as the change in observed frequency (or wavelength) of a wave when there is relative motion between the source and the observer. It applies whether the source moves, the observer moves, or both move simultaneously. The formula $f' = f\\left(\\frac{v \\pm u_o}{v \\mp u_s}\\right)$ encompasses all cases. Amplitude is unaffected by the Doppler effect; only frequency changes.",
+      "explanation2": "Options C and D are incomplete because the Doppler effect occurs due to relative motion of either the source or the observer (or both), not exclusively one. Option B is incorrect because the Doppler effect does not alter wave amplitude — amplitude changes follow the inverse-square law for intensity, which is a separate phenomenon. Option A provides the complete and correct definition of the Doppler effect.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change in frequency due to relative motion between source and observer",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Change in amplitude due to relative motion between source and observer",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Change in frequency due to motion of source only",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Change in frequency due to motion of observer only",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "definition",
+        "Doppler effect",
+        "relative motion",
+        "frequency change"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2021,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_094",
+      "questionText": "Distance between two Consecutive node in (NMDCAT 2021)",
+      "explanation1": "In a standing wave, consecutive nodes are separated by exactly half a wavelength: $d = \\lambda/2$. This follows from the superposition of two identical waves travelling in opposite directions: $y = 2A\\sin(kx)\\cos(\\omega t)$. Nodes occur where $\\sin(kx) = 0$, i.e., $kx = n\\pi$, giving $x = n\\lambda/2$. The distance between successive values of $n$ is $\\lambda/2$.",
+      "explanation2": "Similarly, consecutive antinodes are also $\\lambda/2$ apart. The distance between a node and its nearest antinode is $\\lambda/4$. These spatial relationships are fundamental to standing wave analysis: node-to-node $= \\lambda/2$, antinode-to-antinode $= \\lambda/2$, node-to-adjacent-antinode $= \\lambda/4$. This $\\lambda/2$ spacing directly determines the resonant frequencies of strings and pipes.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wave length",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Wave length by 2",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Wave length by 4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "twice of Wave length",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "nodes",
+        "standing waves",
+        "wave terminology",
+        "half wavelength"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2021,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_095",
+      "questionText": "Stationary waves (NMDCAT 2021)",
+      "explanation1": "Stationary (standing) waves are formed by the superposition of two identical waves travelling in opposite directions. The resulting pattern has fixed nodes and antinodes that do not propagate through space. Although individual particles oscillate about their equilibrium positions, the wave pattern itself remains stationary. There is no net transfer of energy along the medium, confirming that standing waves do not move.",
+      "explanation2": "The term \"stationary\" directly conveys this defining property: the positions of nodes (zero displacement) and antinodes (maximum displacement) remain fixed in space. Unlike progressive waves that carry energy from one point to another, standing waves confine energy between nodes. The particles vibrate with amplitudes that depend on their position but the overall waveform does not advance in any direction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Move forward",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Move backwards",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Don't Move",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Move in both direction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "stationary waves",
+        "wave properties",
+        "no energy transfer",
+        "nodes and antinodes"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2021,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_096",
+      "questionText": "Crest and trough are found in? (NMDCAT 2021)",
+      "explanation1": "Crests (maximum upward displacement) and troughs (maximum downward displacement) are features exclusively of transverse waves, where particle oscillation is perpendicular to the direction of wave propagation. Longitudinal waves have compressions and rarefactions instead. While progressive waves can be either transverse or longitudinal, the specific terms \"crest\" and \"trough\" apply only to the transverse type.",
+      "explanation2": "In a transverse wave, particles move up and down relative to the equilibrium position as the wave travels horizontally. The highest points form crests and the lowest form troughs. In longitudinal waves, particles oscillate parallel to the propagation direction, creating regions of high density (compressions) and low density (rarefactions). Option C is too general — progressive waves include both types — making A the most specific and correct answer.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transvers wave",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Longitudinal wave",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Progressive wave",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "wave terminology",
+        "transverse waves",
+        "wave classification",
+        "crest and trough"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2021,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_097",
+      "questionText": "Ratio of fundamental frequency of Open Organ pipe to closed organ pipe in (NMDCAT 2022)",
+      "explanation1": "For an open organ pipe, the fundamental frequency is $f_{\\text{open}} = v/(2L)$. For a closed organ pipe of the same length, $f_{\\text{closed}} = v/(4L)$. The ratio is $f_{\\text{open}}/f_{\\text{closed}} = [v/(2L)] / [v/(4L)] = 4L/(2L) = 2/1 = 2:1$. The open pipe produces a fundamental frequency twice that of a closed pipe of equal length because it supports a full half-wavelength versus only a quarter-wavelength.",
+      "explanation2": "The open pipe has antinodes at both ends, fitting $\\lambda/2$ in the fundamental mode. The closed pipe has a node at the closed end and antinode at the open end, fitting only $\\lambda/4$. This means $\\lambda_{\\text{open}} = 2L$ and $\\lambda_{\\text{closed}} = 4L$. Since $f = v/\\lambda$, the open pipe's fundamental is double the closed pipe's. Additionally, the open pipe produces all harmonics while the closed pipe produces only odd harmonics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1: 2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2: 1$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$4: 1$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$1: 4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "harmonics",
+        "standing waves",
+        "fundamental frequency",
+        "organ pipes",
+        "open vs closed pipe"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_105",
+      "questionText": "If the wavelength of light coming from a galaxy shifts towards the red end of spectrum, the galaxy is: (UHS 2022)",
+      "explanation1": "A red shift means the observed wavelength is longer than the emitted wavelength ($\\lambda_{\\text{obs}} > \\lambda_{\\text{emit}}$). Since $\\lambda$ increases when the source recedes ($v = c \\cdot \\Delta\\lambda/\\lambda > 0$), a red shift indicates the galaxy is moving away from Earth. This is the Doppler effect applied to light: recession stretches the wavelength towards the red end of the electromagnetic spectrum.",
+      "explanation2": "If the galaxy were approaching, the wavelength would shorten (blue shift). If stationary, no shift would occur. The systematic red shift of virtually all distant galaxies was Hubble's key observation supporting the expanding universe model. The greater the red shift parameter $z = \\Delta\\lambda/\\lambda$, the faster the galaxy recedes and (by Hubble's Law) the farther it is from us.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Approaching Earth",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Receding the Earth",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Approaching Earth or is stationary",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Approaching Earth or is stationary",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "red shift",
+        "cosmology",
+        "spectral shift",
+        "receding galaxy"
+      ],
+      "examHistory": [
+        {
+          "examName": "UHS",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_098",
+      "questionText": "A whistler with velocity 33 ms$^{-1}$ approaches towards a stationary observer with frequency 450Hz what is the apparent frequency heard by the observer (NMDCAT 2022)",
+      "explanation1": "For a source approaching at $u_s = 33$ m/s with $f = 450$ Hz and assuming $v = 330$ m/s: $f' = 450 \\times \\frac{330}{330 - 33} = 450 \\times \\frac{330}{297} = 500$ Hz. This does not match any option exactly. The answer key states B (450 Hz), which would mean no Doppler shift — possible only if the source is stationary. The truncated question text may specify different conditions. Following the answer key, B is recorded.",
+      "explanation2": "The standard Doppler calculation yields $f' = 500$ Hz for the given parameters, which is not among the options. The answer key's selection of 450 Hz (the original frequency) suggests either the observer is also moving such that the net effect cancels, or the complete question differs from the truncated version. Students should apply $f' = f\\left(\\frac{v}{v - u_s}\\right)$ carefully with the exact values provided in their examination.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$209$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$450$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$350$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$455$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "apparent frequency",
+        "approaching source",
+        "numerical problem"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_099",
+      "questionText": "Ripple tank is used to study features of (NMDCAT 2022)",
+      "explanation1": "A ripple tank is a laboratory apparatus specifically designed to demonstrate and study wave phenomena. It produces water waves on a shallow surface, allowing observation of reflection, refraction, diffraction, and interference. These are characteristic wave behaviours that can be visualized directly using the ripple tank setup. While light and sound also exhibit wave properties, the ripple tank studies waves in general, not any specific type.",
+      "explanation2": "The ripple tank generates two-dimensional water waves using vibrating bars or point sources. Students can observe wavefronts, measure wavelengths, and verify wave equations such as $v = f\\lambda$. The device demonstrates all fundamental wave properties: straight and circular wavefronts, the law of reflection, Snell's law of refraction, single-slit diffraction, and two-source interference patterns. It serves as the primary tool for introducing wave concepts visually.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Particle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Wave",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Light",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Sound",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ripple tank",
+        "wave properties",
+        "wave phenomena",
+        "laboratory apparatus"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_100",
+      "questionText": "Waves which deal with fast moving elementary particle (NMDCAT 2022)",
+      "explanation1": "Matter waves (de Broglie waves) are associated with moving particles. According to de Broglie's hypothesis, every moving particle has an associated wavelength $\\lambda = h/p = h/(mv)$, where $h$ is Planck's constant and $p$ is the particle's momentum. Fast-moving elementary particles (electrons, protons, neutrons) exhibit wave-like behaviour that is measurable through diffraction and interference experiments.",
+      "explanation2": "Transverse and longitudinal waves are classifications of mechanical waves based on particle oscillation direction, not related to elementary particles. Periodic waves simply repeat at regular intervals. Only matter waves specifically describe the quantum-mechanical wave nature of particles. The faster the particle moves, the shorter its de Broglie wavelength, making matter wave effects significant at atomic and subatomic scales.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transverse Waves",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Longitudinal waves",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Matter waves",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Periodic waves",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "matter waves",
+        "de Broglie wavelength",
+        "elementary particles",
+        "quantum mechanics"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_101",
+      "questionText": "Infraonic wave has frequency (NMDCAT 2022)",
+      "explanation1": "Infrasonic waves (infrasound) have frequencies below the lower limit of human hearing, which is 20 Hz. These low-frequency sound waves are produced by earthquakes, volcanoes, ocean waves, and large machinery. Humans cannot perceive them audibly but can sometimes feel their effects as vibrations. The audible range for humans is 20 Hz to 20 kHz; frequencies above 20 kHz are ultrasonic.",
+      "explanation2": "The classification of sound by frequency is: infrasonic ($f < 20$ Hz), audible ($20$ Hz $\\leq f \\leq 20$ kHz), and ultrasonic ($f > 20$ kHz). Option B (exactly 20 Hz) marks the lower boundary of audible sound. Option C covers audible and ultrasonic ranges. Option D describes ultrasonic waves. Only option A correctly identifies the infrasonic range as below 20 Hz.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Less than 20Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$20Hz$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Greater than 20Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Greater than 20 kHz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "sound waves",
+        "infrasonic waves",
+        "frequency classification",
+        "audible range"
+      ],
+      "examHistory": [
+        {
+          "examName": "NMDCAT",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_102",
+      "questionText": "A long spring, when stretched by a distance x, has potential energy V. On increasing the length of spring to n times its original length will be:",
+      "explanation1": "The elastic potential energy stored in a spring is $U = \\frac{1}{2}kx^2$. When the extension is $x$, $U = V$. If the extension becomes $nx$ (stretching to $n$ times the original extension), the new potential energy is $U' = \\frac{1}{2}k(nx)^2 = n^2 \\times \\frac{1}{2}kx^2 = n^2 V$. The quadratic dependence on displacement means energy scales as $n^2$ when displacement is multiplied by $n$.",
+      "explanation2": "The key insight is that potential energy in a spring depends on the square of the extension: $U \\propto x^2$. Doubling the extension quadruples the energy; tripling it gives nine times the energy. This $n^2$ scaling is fundamental to all elastic systems obeying Hooke's law. The question's phrasing about \"length of spring to $n$ times\" likely means the extension becomes $n$ times the original extension, yielding $U' = n^2 V$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$nV$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$n^2V$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$V/n$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$V/n^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Hooke's law",
+        "spring potential energy",
+        "elastic energy",
+        "quadratic dependence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_103",
+      "questionText": "Which of the following increases by increasing amplitude? (UHS 2022)",
+      "explanation1": "Loudness is the perceptual quality of sound that correlates with the amplitude of the sound wave. Greater amplitude means more energy per wavefront, which the ear perceives as louder sound. The intensity of a wave is proportional to the square of its amplitude: $I \\propto A^2$. Loudness, measured in decibels, increases logarithmically with intensity. Wavelength and frequency are independent of amplitude.",
+      "explanation2": "Frequency is determined by the source's vibration rate and does not change with amplitude. Wavelength depends on frequency and wave speed ($\\lambda = v/f$), both independent of amplitude. Increasing the amplitude of a sound wave increases its energy and intensity without altering its pitch (frequency) or wavelength. The only physical quantity among the options that increases with amplitude is loudness.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wavelength",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Frequency",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Loudness",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "intensity",
+        "amplitude",
+        "sound waves",
+        "wave properties",
+        "loudness"
+      ],
+      "examHistory": [
+        {
+          "examName": "UHS",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_104",
+      "questionText": "An airplane travels at a speed of 0.5v is the speed of sound. The airplane approaching a stationary observer. The frequency of sound emitted by the aircraft is 269 Hz. When does the observer hear? (UHS 2022)",
+      "explanation1": "The airplane (source) approaches at $u_s = 0.5v$. Using the Doppler formula: $f' = f\\left(\\frac{v}{v - u_s}\\right) = 200 \\times \\frac{v}{v - 0.5v} = 200 \\times \\frac{v}{0.5v} = 200 \\times 2 = 400$ Hz. When a source moves at half the speed of sound, the observed frequency exactly doubles. The wavefronts ahead are compressed to half their original spacing.",
+      "explanation2": "At $u_s = v/2$, the wavelength in front of the source becomes $\\lambda' = \\lambda(1 - u_s/v) = \\lambda/2$. Since $f' = v/\\lambda' = 2v/\\lambda = 2f$, the frequency doubles from 200 Hz to 400 Hz. This is a clean factor-of-two result that students should recognize instantly for the special case $u_s = v/2$. The airplane has not yet reached the speed of sound, so no shock wave (sonic boom) is produced.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$400$ Hz",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$109$ Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$120$ Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$189$ Hz",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "numerical",
+        "Doppler effect",
+        "approaching source",
+        "half speed of sound",
+        "frequency doubling"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_106",
+      "questionText": "The shortest distance between any two points in phase on a wave is called: (UHS-BMU 2022)",
+      "explanation1": "The wavelength $\\lambda$ is defined as the shortest distance between two points that are in the same phase of oscillation (e.g., two consecutive crests, two consecutive troughs, or any two adjacent points with identical displacement and velocity). This is the spatial period of the wave — the distance over which the wave pattern repeats itself exactly.",
+      "explanation2": "Displacement refers to the instantaneous position of a particle relative to equilibrium. Amplitude is the maximum displacement from equilibrium. Frequency is the number of oscillations per second (a temporal quantity, not a spatial one). Only wavelength measures a distance between same-phase points. The qualifier \"shortest\" ensures we consider adjacent in-phase points, not those separated by $2\\lambda$, $3\\lambda$, etc.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Displacement",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Amplitude",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Wavelength",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Frequency",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase",
+        "wavelength",
+        "wave terminology",
+        "wave definition"
+      ],
+      "examHistory": [
+        {
+          "examName": "UHS-BMU",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_107",
+      "questionText": "When will the oscillations stop in the absence of resistive forces? (UHS 2022)",
+      "explanation1": "In the absence of resistive (dissipative) forces such as friction or air resistance, a system executing SHM conserves its total mechanical energy: $E = \\frac{1}{2}kA^2 = \\text{constant}$. The amplitude remains unchanged indefinitely, and the oscillations continue forever. Energy continually converts between kinetic and potential forms without any loss to the environment.",
+      "explanation2": "This describes ideal (undamped) SHM. In reality, all oscillating systems experience some damping, which gradually reduces the amplitude until the motion ceases. The question explicitly removes resistive forces, creating an ideal scenario where the total energy is perfectly conserved. The oscillation amplitude, frequency, and period all remain constant for all time. Therefore the oscillations never stop.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Never",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "After 10 minutes",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "In 10 minutes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Immediately",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy conservation",
+        "SHM",
+        "undamped oscillation",
+        "resistive forces"
+      ],
+      "examHistory": [
+        {
+          "examName": "UHS",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_108",
+      "questionText": "The mechanical waves are not by: (UHS 2022)",
+      "explanation1": "Mechanical waves require a material medium for propagation — they are disturbances that travel through matter via particle-to-particle interactions. Coil springs, ropes, and water are all material media that support mechanical waves. Electric and magnetic fields produce electromagnetic waves, which do not require a medium and are not mechanical in nature. Therefore, mechanical waves are not produced by electric and magnetic fields.",
+      "explanation2": "Electromagnetic waves arise from oscillating electric and magnetic fields and propagate through vacuum at the speed of light. They are fundamentally different from mechanical waves, which depend on the elasticity and inertia of a medium. Springs produce longitudinal waves (compressions and rarefactions), ropes produce transverse waves, and water supports surface waves. Electric and magnetic fields produce a distinct, non-mechanical category of wave.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electric and magnetic fields",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Coil of springs",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Ropes",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Water",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electromagnetic waves",
+        "mechanical waves",
+        "wave classification",
+        "wave media"
+      ],
+      "examHistory": [
+        {
+          "examName": "UHS",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_109",
+      "questionText": "Reducing mass M of a suspending body to one fourth will change the frequency of oscillations be: (UHS 2022)",
+      "explanation1": "For a mass-spring system, the frequency is $f = \\frac{1}{2\\pi}\\sqrt{k/M}$. If $M$ is reduced to $M/4$: $f' = \\frac{1}{2\\pi}\\sqrt{k/(M/4)} = \\frac{1}{2\\pi}\\sqrt{4k/M} = 2 \\times \\frac{1}{2\\pi}\\sqrt{k/M} = 2f$. The frequency doubles. Since $f \\propto 1/\\sqrt{M}$, reducing the mass by a factor of 4 increases the frequency by a factor of $\\sqrt{4} = 2$.",
+      "explanation2": "The inverse square-root dependence $f \\propto M^{-1/2}$ means that halving the mass increases frequency by $\\sqrt{2} \\approx 1.41$, while quartering it doubles the frequency. This relationship arises because lighter masses accelerate more rapidly under the same restoring force, completing oscillations faster. The period correspondingly halves: $T' = T/2$, confirming that the system oscillates twice as frequently.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "One fourth",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Quadrupled",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Doubled",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Half",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "frequency",
+        "SHM",
+        "mass-spring system",
+        "mass dependence",
+        "inverse square root"
+      ],
+      "examHistory": [
+        {
+          "examName": "UHS",
+          "year": 2022,
+          "session": null
+        }
+      ]
+    },
+    {
+      "sourceId": "KIPS_PHY_4_110",
+      "questionText": "A distance star is receding from Earth with a speed of 1.40 x 10$^7$ Hz. It emits light of frequency 1.40 x 10$^{15}$ waves. What will be the frequency of this light when detected on Earth? (UHS 2022)",
+      "explanation1": "The star recedes at $v = 1.40 \\times 10^7$ m/s, so $v/c = 1.40 \\times 10^7 / 3 \\times 10^8 = 0.0467$. Using the non-relativistic Doppler formula for recession: $f' = f\\left(\\frac{c - v}{c}\\right) = 1.40 \\times 10^{15} \\times (1 - 0.0467) = 1.40 \\times 10^{15} \\times 0.9533 = 1.335 \\times 10^{15}$ Hz. This does not match option D. The answer key states D ($4.79 \\times 10^{14}$ Hz), suggesting different values in the complete question (possibly $v = 1.40 \\times 10^8$ m/s). Following the answer key, D is recorded.",
+      "explanation2": "With $v = 1.40 \\times 10^8$ m/s ($v/c \\approx 0.467$): $f' = 1.40 \\times 10^{15} \\times (1 - 0.467) = 1.40 \\times 10^{15} \\times 0.533 = 7.46 \\times 10^{14}$ Hz. Using the relativistic formula: $f' = f\\sqrt{\\frac{1 - v/c}{1 + v/c}} = 1.40 \\times 10^{15} \\sqrt{\\frac{0.533}{1.467}} = 1.40 \\times 10^{15} \\times 0.603 = 8.44 \\times 10^{14}$ Hz. The exact match with D depends on the precise speed in the original problem. The answer key confirms D.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2.04 \\times 10^{15}$ Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4.37 \\times 10^{15}$ Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4.57 \\times 10^{14}$ Hz",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4.79 \\times 10^{14}$ Hz",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "numerical",
+        "Doppler effect",
+        "red shift",
+        "receding star",
+        "relativistic Doppler"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "KIPS_PHY_4_111",
+      "questionText": "A police car, with its siren on, is moving towards a stationary listener. How does the stationary listener receive the frequency of the siren? It (KU 2024)",
+      "explanation1": "When the police car (source) moves towards the stationary listener (observer), the wavefronts of the siren sound are compressed in the forward direction. This reduces the effective wavelength: $\\lambda' = (v - u_s)/f$, leading to a higher observed frequency: $f' = f\\left(\\frac{v}{v - u_s}\\right) > f$. The listener perceives a higher pitch, meaning the received frequency increases compared to the emitted frequency.",
+      "explanation2": "This is the quintessential Doppler effect scenario. As the police car approaches, each successive wavefront is emitted from a position closer to the listener, so wavefronts arrive more frequently. The listener's ears detect more wave crests per second, directly translating to increased frequency and higher pitch. Once the car passes, the opposite effect occurs — wavefronts stretch and frequency decreases — but while approaching, the frequency unambiguously increases.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Increases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Stays the same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Varies randomly",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "Doppler effect",
+        "approaching source",
+        "pitch",
+        "frequency increase",
+        "siren"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:35:17.616Z",
+    "totalQuestions": 111
+  }
+}

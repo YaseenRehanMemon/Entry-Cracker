@@ -1,0 +1,624 @@
+{
+  "name": "Matrices and Determinants",
+  "slug": "1y-ch03-matrices-determinants",
+  "sortOrder": 3,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_MATH_1_001_1y-ch03-matrices-determinants",
+      "questionText": "Find the values of $x$ if $\\begin{vmatrix} 3 & 1 & x \\\\ -1 & 3 & 4 \\\\ x & 1 & 0 \\end{vmatrix} = -30$",
+      "explanation1": "Expanding along row 1: $3\\begin{vmatrix} 3 & 4 \\\\ 1 & 0 \\end{vmatrix} - 1\\begin{vmatrix} -1 & 4 \\\\ x & 0 \\end{vmatrix} + x\\begin{vmatrix} -1 & 3 \\\\ x & 1 \\end{vmatrix} = -30$. This gives $3(0 - 4) - 1(0 - 4x) + x(-1 - 3x) = -30$, simplifying to $-12 + 4x - x - 3x^2 = -30$, or $-3x^2 + 3x + 18 = 0$. Dividing by $-3$: $x^2 - x - 6 = 0$. Factoring: $(x - 3)(x + 2) = 0$, so $x = 3$ or $x = -2$. Options B, C, D contain values that fail to satisfy the determinant equation.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-2, 3$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$3, -4$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2, -3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$4, -3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "quadratic_equations",
+        "matrix_algebra",
+        "determinants",
+        "expansion_method"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_002_1y-ch03-matrices-determinants",
+      "questionText": "Determinant of $\\begin{bmatrix} 4 & 5 & 4 \\\\ 2 & 1 & 2 \\\\ 3 & 7 & 3 \\end{bmatrix}$ is:",
+      "explanation1": "The correct answer is D because the determinant of the given matrix is zero, which is not listed in options A, B, or C. A fundamental property of determinants states that if a matrix contains two identical columns, its determinant is zero. In this matrix, the first column $\\begin{bmatrix} 4 & 2 & 3 \\end{bmatrix}^T$ is identical to the third column $\\begin{bmatrix} 4 & 2 & 3 \\end{bmatrix}^T$, making the determinant vanish immediately.",
+      "explanation2": "Options A, B, and C are incorrect because they provide non-zero values ($24, 12, -44$). These results would only be obtained through arithmetic errors during the manual expansion of the determinant. Recognizing the linear dependence of columns $C_1$ and $C_3$ simplifies the problem and confirms that the determinant must be exactly zero, as no other value is mathematically possible for this structure.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$24$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$12$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$-44$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "determinant_properties",
+        "linear_algebra",
+        "identical_columns",
+        "matrix_singularity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_003_1y-ch03-matrices-determinants",
+      "questionText": "Inverse of $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ is:",
+      "explanation1": "The correct answer is D because the standard formula for the inverse of a $2 \\times 2$ matrix $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ is given by $A^{-1} = \\frac{1}{ad - bc} \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$. None of the provided options matches this expression. Specifically, the adjoint of the matrix requires swapping the diagonal elements and negating the off-diagonal elements, which is absent in the choices. Option A is incorrect because it presents a matrix that does not correspond to the adjoint or the inverse. Option B is incorrect because, while it includes the reciprocal of the determinant, it fails to use the adjoint matrix, keeping the original matrix $A$ instead. Option C is the identity matrix, which is only the inverse of itself and cannot be the general inverse for any matrix $A$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\begin{bmatrix} -ad & bc \\\\ c & d \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{ad - bc}\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "matrix_inverse",
+        "adjoint_matrix",
+        "determinant_formula",
+        "square_matrices"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_004_1y-ch03-matrices-determinants",
+      "questionText": "Inverse of $A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$ is",
+      "explanation1": "The correct answer is C. To find the inverse of $A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$, we first calculate the determinant $|A| = (1)(4) - (2)(3) = -2$. The adjoint of $A$ is obtained by swapping the diagonal elements and changing the signs of the off-diagonal elements, resulting in $\\text{adj}(A) = \\begin{bmatrix} 4 & -2 \\\\ -3 & 1 \\end{bmatrix}$. Multiplying by $\\frac{1}{|A|}$ yields $\\begin{bmatrix} -2 & 1 \\\\ 1.5 & -0.5 \\end{bmatrix}$, which matches the provided option. Options A and B are incorrect because they do not satisfy the condition $A \\cdot A^{-1} = I$. Option A represents an arbitrary matrix without mathematical derivation from the inverse formula. Option B is the null matrix, which cannot be an inverse of a non-singular matrix. Option D is incorrect because a valid inverse exists and is correctly represented in option C.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\begin{bmatrix} 1 & -2 \\\\ 3 & 0 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\begin{bmatrix} -2 & 1 \\\\ 1.5 & -0.5 \\end{bmatrix}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "matrix_inverse",
+        "determinant_calculation",
+        "adjoint_method",
+        "arithmetic_precision"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_005_1y-ch03-matrices-determinants",
+      "questionText": "Null matrix of order $1 \\times 2$ is:",
+      "explanation1": "The correct answer is A because a null matrix of order $1 \\times 2$ must consist of one row and two columns, with all entries equal to zero. The notation $[0 \\quad 0]$ correctly represents a row vector of length two. This follows the standard convention for matrix dimensions where $m \\times n$ denotes $m$ rows and $n$ columns, ensuring the structural definition is met. Option B is incorrect because it represents a $2 \\times 1$ column matrix, where the dimensions are reversed. Option C is incorrect as it represents a $2 \\times 2$ square null matrix. Option D is incorrect because it erroneously suggests that row and column vectors of different dimensions can represent the same matrix order, which contradicts the specific geometric definition of matrix order.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$[0 \\quad 0]$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and b",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "matrix_notation",
+        "null_matrix",
+        "row_matrix",
+        "matrix_order"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_006_1y-ch03-matrices-determinants",
+      "questionText": "Orders of some matrices are given below. Which one of them cannot be multiplied?",
+      "explanation1": "The correct answer is D because the condition for matrix multiplication $A_{m \\times n} \\cdot B_{p \\times q}$ requires that the number of columns in the first matrix must equal the number of rows in the second matrix ($n = p$). For option D, the first matrix is $3 \\times 5$ and the second is $4 \\times 1$. Since $5 \\neq 4$, the product is undefined under the rules of matrix algebra. Options A, B, and C are incorrect because they all satisfy the conformability condition for multiplication. In A and B, the inner dimensions match ($n=n$ and $b=b$ respectively). In C, the first matrix has 2 columns and the second has 2 rows, making them compatible for multiplication. Therefore, these products can be computed, leaving only D as the impossible operation.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$m \\times n$, $n \\times p$ where $m$, $n$ and $p$ are all positive integers",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$a \\times b$, $b \\times c$ where $a$, $b$ and $c$ are all positive integers",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$1 \\times 2$, $2 \\times 6$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$3 \\times 5$, $4 \\times 1$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "linear_algebra",
+        "matrix_multiplication",
+        "conformability_condition",
+        "matrix_dimensions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_007_1y-ch03-matrices-determinants",
+      "questionText": "Find the cofactor of 1 in the matrix $A = \\begin{bmatrix} 1 & 3 \\\\ 2 & 4 \\end{bmatrix}$",
+      "explanation1": "The correct answer is C. The cofactor $C_{ij}$ of an element $a_{ij}$ is defined as $(-1)^{i+j} M_{ij}$, where $M_{ij}$ is the minor. For the element $1$ at position $(1, 1)$ in matrix $A = \\begin{bmatrix} 1 & 3 \\\\ 2 & 4 \\end{bmatrix}$, the minor $M_{11}$ is the determinant of the $1 \\times 1$ matrix remaining after deleting the first row and first column, which is $4$. Thus, $C_{11} = (-1)^{1+1}(4) = 4$. Options A, B, and D are incorrect due to misapplication of the cofactor formula. Option A confuses the element itself with its cofactor. Option B and D represent sign errors or incorrect minor calculations. Specifically, $-4$ would be the cofactor if the sum of indices $i+j$ were odd, but for position $(1, 1)$, the sum is $2$, keeping the sign positive.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-1$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$4$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$-4$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "cofactors",
+        "minors",
+        "matrix_elements",
+        "determinant_expansion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_008_1y-ch03-matrices-determinants",
+      "questionText": "If $A = \\begin{bmatrix} 4 & 12 \\\\ 5 & 15 \\end{bmatrix}$, find $|A^{-1}|$:",
+      "explanation1": "The correct answer is D because the matrix $A = \\begin{bmatrix} 4 & 12 \\\\ 5 & 15 \\end{bmatrix}$ is singular. Calculating the determinant yields $|A| = 4(15) - 12(5) = 60 - 60 = 0$. By the properties of matrices, the inverse $A^{-1}$ exists if and only if $|A| \\neq 0$. Since the determinant is zero, the inverse is undefined, and consequently, the determinant of the inverse $|A^{-1}|$ does not exist. Options A, B, and C are incorrect because they provide numerical values for the determinant of an inverse that does not exist. A singular matrix has no inverse; therefore, any attempt to assign a value to $|A^{-1}|$ is mathematically invalid. Option B is a common distractor for students who confuse the singularity of $A$ with the determinant of its non-existent inverse, which is not $0$ but undefined.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$60$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$120$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "determinant_properties",
+        "linear_algebra",
+        "singular_matrix",
+        "inverse_existence"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_009_1y-ch03-matrices-determinants",
+      "questionText": "What is the Determinant of Null matrix?",
+      "explanation1": "The correct answer is B because a null matrix is defined as a matrix in which all entries are zero. For any square null matrix $O$, the determinant $|O|$ is the sum of products of entries and their cofactors. Since every entry in the matrix is zero, every term in the expansion is zero, resulting in a total determinant value of $0$. This is a universal property for null matrices of any order.",
+      "explanation2": "Option A is incorrect as it represents the determinant of an identity matrix, not a null matrix. Option C is incorrect because determinants of finite matrices are always finite values, and zero is perfectly well-defined. Option D is incorrect because the determinant of a null matrix is a well-defined value ($0$) in linear algebra, not an unknown or non-existent quantity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\infty$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_algebra",
+        "null_matrix",
+        "matrix_properties",
+        "determinant_basics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_010_1y-ch03-matrices-determinants",
+      "questionText": "If A is symmetric, then $A - A^t =$",
+      "explanation1": "The correct answer is C. By definition, a square matrix $A$ is symmetric if it is equal to its transpose, i.e., $A = A^t$. Subtracting $A^t$ from $A$ is equivalent to subtracting $A$ from itself ($A - A$), which yields the null matrix $0$. This identity holds for all symmetric matrices regardless of their order, following the basic laws of matrix subtraction.",
+      "explanation2": "Option A is incorrect as $2A$ would be the result of $A + A^t$ for a symmetric matrix. Option B is incorrect as it would imply $A^t = 0$, which is only true if $A$ itself is a null matrix. Option D is incorrect because the relationship $A - A^t = 0$ is a fundamental and well-known property derived directly from the definition of symmetric matrices.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2A$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$A$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "symmetric_matrix",
+        "matrix_identities",
+        "matrix_subtraction",
+        "matrix_transpose"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_011_1y-ch03-matrices-determinants",
+      "questionText": "Find the product $BA$ for following matrices: $A = \\begin{bmatrix} 2 & 1 \\\\ -3 & 7 \\end{bmatrix}$, $B = \\begin{bmatrix} 4 & -3 \\\\ 0 & 1 \\end{bmatrix}$",
+      "explanation1": "The correct answer is B. To find the product $BA$, we multiply matrix $B$ by matrix $A$ using the row-by-column rule. $BA = \\begin{bmatrix} 4 & -3 \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} 2 & 1 \\\\ -3 & 7 \\end{bmatrix}$. The element at $(1, 1)$ is $4(2) + (-3)(-3) = 17$. The element at $(1, 2)$ is $4(1) + (-3)(7) = -17$. The second row results in $0(2) + 1(-3) = -3$ and $0(1) + 1(7) = 7$, yielding $\\begin{bmatrix} 17 & -17 \\\\ -3 & 7 \\end{bmatrix}$. Option A is incorrect because it appears to be the result of the product $AB$, which is not equal to $BA$ in general as matrix multiplication is non-commutative. Option C is incorrect as it represents an element-wise multiplication (Hadamard product), which is not the standard definition of matrix multiplication in linear algebra. Option D is irrelevant as the correct product is found in B.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\begin{bmatrix} 8 & -5 \\\\ -12 & 16 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\begin{bmatrix} 17 & -17 \\\\ -3 & 7 \\end{bmatrix}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\begin{bmatrix} 8 & -3 \\\\ 0 & 7 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_algebra",
+        "matrix_multiplication",
+        "non_commutativity",
+        "matrix_arithmetic"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_012_1y-ch03-matrices-determinants",
+      "questionText": "Find the inverse of the following matrix: $\\begin{bmatrix} -3 & 0 & 0 \\\\ 0 & 9 & 0 \\\\ 0 & 0 & 5 \\end{bmatrix}$",
+      "explanation1": "The correct answer is B. The given matrix is a diagonal matrix. A property of diagonal matrices is that their inverse is also a diagonal matrix where each diagonal element is the reciprocal of the corresponding element in the original matrix, provided no diagonal element is zero. Thus, the inverse is $\text{diag}(-1/3, 1/9, 1/5)$. This follows directly from the definition of the inverse where $A \\cdot A^{-1} = I$.",
+      "explanation2": "Option A is incorrect as it simply replaces entries with $\\pm 1$ without regard for the reciprocal rule. Option C is incorrect because it merely rearranges the diagonal elements rather than taking their inverses. Option D is incorrect because all diagonal elements are non-zero, meaning the determinant is non-zero ($|A| = -135$) and a unique inverse must exist.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\begin{bmatrix} -1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\begin{bmatrix} -\\frac{1}{3} & 0 & 0 \\\\ 0 & \\frac{1}{9} & 0 \\\\ 0 & 0 & \\frac{1}{5} \\end{bmatrix}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\begin{bmatrix} 5 & 0 & 0 \\\\ 0 & 9 & 0 \\\\ 0 & 0 & -3 \\end{bmatrix}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Inverse does not Exist",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "linear_algebra",
+        "matrix_inverse",
+        "matrix_properties",
+        "diagonal_matrix"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_013_1y-ch03-matrices-determinants",
+      "questionText": "If A and B are two matrices, then $\\text{adjoint}(AB)$ is equal to:",
+      "explanation1": "The correct answer is B. This is a standard property of the adjoint of a product of matrices, often referred to as the Reversal Law. For any two square matrices $A$ and $B$ of the same order, the adjoint of their product is the product of their adjoints in reverse order: $\text{adj}(AB) = \text{adj}(B) \\cdot \text{adj}(A)$. This mirrors the reversal property of matrix inverses.",
+      "explanation2": "Option A is incorrect because it fails to reverse the order of multiplication, which is critical in matrix algebra due to non-commutativity. Option C is incorrect because $\text{adj}(BA)$ would be equal to $\text{adj}(A) \\cdot \text{adj}(B)$, which is generally different from $\text{adj}(AB)$. The reversal rule is a mandatory feature of these algebraic operations.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\text{adjoint}(A) \\cdot \\text{adjoint}(B)$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\text{adjoint}(B) \\cdot \\text{adjoint}(A)$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\text{adjoint}(BA)$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "matrix_multiplication",
+        "matrix_identities",
+        "reversal_law",
+        "adjoint_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_014_1y-ch03-matrices-determinants",
+      "questionText": "If A is singular, then $\\alpha = $ $A = \\begin{bmatrix} 4 & \\alpha & 3 \\\\ 7 & 3 & 6 \\\\ 2 & 3 & 1 \\end{bmatrix}$",
+      "explanation1": "The correct answer is C. A matrix is singular if its determinant is zero. Expanding the determinant of $A = \\begin{bmatrix} 4 & \\alpha & 3 \\\\ 7 & 3 & 6 \\\\ 2 & 3 & 1 \\end{bmatrix}$ along the first row gives $4(3 - 18) - \\alpha(7 - 12) + 3(21 - 6) = 0$. Simplifying this results in $-60 + 5\\alpha + 45 = 0$, which leads to $5\\alpha = 15$. Solving for $\\alpha$ yields $3$, ensuring the matrix has no inverse. Options A, B, and D are incorrect because they provide values for $\\alpha$ that result in a non-zero determinant. For instance, if $\\alpha = 0$, the determinant $|A| = -15$, which means the matrix is non-singular. These errors typically stem from mistakes in expanding the $3 \\times 3$ determinant or solving the resulting linear equation for the unknown parameter.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$-5$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$7$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "determinant_expansion",
+        "singular_matrix",
+        "linear_equations",
+        "parameter_calculation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_015_1y-ch03-matrices-determinants",
+      "questionText": "Which of the following set of matrices can be multiplied?",
+      "explanation1": "The correct answer is C. Matrix multiplication $A \\cdot B$ is defined if the number of columns in $A$ equals the number of rows in $B$. In option C, $[1 \\quad 0]$ is a $1 \\times 2$ matrix and $\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$ is a $2 \\times 1$ matrix. Since the inner dimensions match ($2 = 2$), the multiplication is possible and results in a $1 \\times 1$ scalar-like matrix. Option A is incorrect because the first matrix is $1 \\times 2$ and the second is $1 \\times 1$, where $2 \\neq 1$. Option B is incorrect as the first is $2 \\times 2$ and the second is $1 \\times 2$, where $2 \\neq 1$. Therefore, neither A nor B satisfies the conformability requirement for matrix multiplication, leaving C as the only valid choice.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$[1 \\quad 1][11]$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}[0 \\quad 0]$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$[1 \\quad 0]\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "matrix_multiplication",
+        "matrix_dimensions",
+        "conformability",
+        "row_column_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_016_1y-ch03-matrices-determinants",
+      "questionText": "Find the minor of 7: $\\begin{bmatrix} 1 & 8 & 9 \\\\ 2 & 3 & 4 \\\\ 7 & 5 & 6 \\end{bmatrix}$",
+      "explanation1": "The correct answer is C. The minor $M_{ij}$ of an element $a_{ij}$ is the determinant of the submatrix formed by deleting the $i$-th row and $j$-th column. The element $7$ is at position $(3, 1)$ in the given matrix. Deleting the third row and first column leaves the submatrix $\\begin{bmatrix} 8 & 9 \\\\ 3 & 4 \\end{bmatrix}$. Its determinant is calculated as $(8)(4) - (9)(3) = 32 - 27 = 5$. Options A, B, and D are incorrect because they do not represent the correct calculation of the $2 \\times 2$ determinant for the minor. Option A ($8$) or B ($9$) might be mistakenly chosen by looking at individual elements of the submatrix rather than calculating the cross-product difference. Minor calculation requires the complete evaluation of the remaining sub-determinant.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$8$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$9$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$5$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$6$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "determinant_calculation",
+        "minors",
+        "matrix_elements",
+        "submatrices"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_MATH_1_017_1y-ch03-matrices-determinants",
+      "questionText": "Find the determinant of $A = \\begin{bmatrix} 9 & 7 & 0 & 8 \\\\ 12 & 0 & 0 & 10 \\\\ 3 & 1 & 2 & 6 \\\\ 6 & 0 & 0 & 5 \\end{bmatrix}$",
+      "explanation1": "The correct answer is D. Expanding the determinant of the $4 \\times 4$ matrix $A$ along the third column (which contains three zeros) gives $|A| = 2 \\cdot C_{33}$. The cofactor $C_{33}$ involves the $3 \\times 3$ determinant $\\begin{vmatrix} 9 & 7 & 8 \\\\ 12 & 0 & 10 \\\\ 6 & 0 & 5 \\end{vmatrix}$. Expanding this along its second column gives $(-7) \\begin{vmatrix} 12 & 10 \\\\ 6 & 5 \\end{vmatrix}$. Since $(12)(5) - (10)(6) = 0$, the entire determinant is $0$, which is not listed in A, B, or C. Options A, B, and C provide non-zero values which are incorrect. This specific matrix is designed to have linearly dependent rows or columns when the expansion is performed. Recognizing that the second and fourth rows in the reduced $3 \\times 3$ matrix are proportional ($R_2 = 2R_3$) immediately reveals that the sub-determinant, and thus the entire $4 \\times 4$ determinant, must be zero.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$28$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$156$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$720$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "matrix_properties",
+        "linear_dependence",
+        "higher_order_determinants",
+        "expansion_by_cofactors"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:38:52.049Z",
+    "totalQuestions": 17
+  }
+}

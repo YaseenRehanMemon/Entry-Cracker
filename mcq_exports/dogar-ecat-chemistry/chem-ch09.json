@@ -1,0 +1,3127 @@
+{
+  "name": "Chemical Equilibrium",
+  "slug": "chem-ch09",
+  "sortOrder": 9,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_008",
+      "questionText": "An adiabatic expansion of an ideal gas always has",
+      "explanation1": "In an adiabatic expansion, $q = 0$ (no heat exchange). From the first law: $\\Delta E = q + w = w$. During expansion, the gas does work on surroundings ($w < 0$), so internal energy decreases. For an ideal gas, internal energy is proportional to temperature, so temperature must decrease. Option A is correct. Option C is wrong (work is done). Option D is wrong ($\\Delta H \\neq 0$ for adiabatic processes).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decrease in temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Rise in temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "W = 0",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\Delta$H = 0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "chemical_equilibrium",
+        "kc_expression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_001",
+      "questionText": "10.16 g of graphite is burnt in a bomb calorimeter and the temperature rise recorded is 3.87 K. Calculate the enthalpy of combustion of graphite if the heat capacity is 60.02 KJ/K.",
+      "explanation1": "Heat released: $q = C \\times \\Delta T = 60.02 \\text{ kJ/K} \\times 3.87 \\text{ K} = 232.28 \\text{ kJ}$. Moles of graphite: $n = \\frac{10.16 \\text{ g}}{12.0 \\text{ g/mol}} = 0.8467 \\text{ mol}$. Enthalpy of combustion: $\\Delta H = -\\frac{q}{n} = -\\frac{232.28}{0.8467} \\approx -274.4 \\text{ kJ/mol} \\approx -273 \\text{ kJ/mol}$. Option C is correct (combustion is exothermic, so negative). Option D is wrong (positive value).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "-395 KJ/mole",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-248.5 KJ/mole",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-273 KJ/mole",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "190 KJ/mole",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "basic_buffers",
+        "ph_control",
+        "weak_base_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_002",
+      "questionText": "The enthalpy of formation of carbon monoxide will be",
+      "explanation1": "Given: (1) $\\text{C} + \\text{O}_2 \\rightarrow \\text{CO}_2$, $\\Delta H = -X$. (2) $2\\text{CO} + \\text{O}_2 \\rightarrow 2\\text{CO}_2$, $\\Delta H = -Y$, so $\\text{CO} + \\frac{1}{2}\\text{O}_2 \\rightarrow \\text{CO}_2$ has $\\Delta H = -Y/2$. For formation $\\text{C} + \\frac{1}{2}\\text{O}_2 \\rightarrow \\text{CO}$: reverse the second and add to first: $\\Delta H_f = -X - (-Y/2) = -X + Y/2 = \\frac{Y-2X}{2}$. Option C is correct.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "y-2x",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "(2x-y)/2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "(y-2x)/2",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "2x-y",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "salt_hydrolysis",
+        "basic_solutions",
+        "acid_base_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_003",
+      "questionText": "The reaction is spontaneous if the cell potential is",
+      "explanation1": "The relationship between Gibbs free energy and cell potential is $\\Delta G = -nFE$, where $n$ is moles of electrons, $F$ is Faraday's constant, and $E$ is cell potential. For a spontaneous reaction, $\\Delta G < 0$, which requires $E > 0$ (positive). Option A is correct. A negative potential (B) gives $\\Delta G > 0$ (non-spontaneous). Zero potential (C) means equilibrium.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Negative",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Infinite",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_direction",
+        "chemical_equilibrium",
+        "reversible_reactions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_004",
+      "questionText": "For a melting of a solid at 25C, the fusion process requires energy equivalent to 2006 Joules to be added to system considering the process to be reversible at fusion point, the entropy change of the process is",
+      "explanation1": "For a reversible process, entropy change is $\\Delta S = \\frac{q_{rev}}{T}$. Given $q_{rev} = 2006$ J and $T = 25^\\circ\\text{C} = 298$ K. Therefore, $\\Delta S = \\frac{2006}{298} = 6.73$ J/K. Option A is correct. Options B and C result from calculation errors. Option D is incorrect as sufficient data is provided.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "6.73 JK$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "11.73 JK$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2.23 JK$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Insufficient data",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_kinetics",
+        "law_of_mass_action",
+        "active_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_005",
+      "questionText": "The law of thermodynamics that provides the basis for the determination of absolute entropy of substance is",
+      "explanation1": "The Third Law of Thermodynamics states that the entropy of a perfect crystalline substance approaches zero as the temperature approaches absolute zero (0 K). This provides a reference point that allows the determination of absolute entropy values for substances. Option D is correct. The Zeroth law (A) defines temperature. The First law (B) is energy conservation. The Second law (C) defines entropy change direction.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zeroth law",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "First law",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Second law",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Third law",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "reaction_kinetics",
+        "initial_concentration",
+        "equilibrium_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_006",
+      "questionText": "In order to decompose 9 g of water 142.5 KJ of heat is required. Hence enthalpy of formation of water is",
+      "explanation1": "Molar mass of H$_2$O = 18 g/mol. So 9 g = 0.5 mol. Decomposition of 0.5 mol requires 142.5 kJ (endothermic). Formation of 0.5 mol releases 142.5 kJ (exothermic). Therefore, formation of 1 mol releases $142.5 \\times 2 = 285$ kJ. Enthalpy of formation $\\Delta H_f = -285$ kJ/mol (negative because formation is exothermic). Option C is correct.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-142.5 KJ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "142.5 KJ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-285 KJ",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "-285 KJ",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_rates",
+        "dynamic_equilibrium",
+        "reversible_processes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_007",
+      "questionText": "Free energy change for a reversible process is",
+      "explanation1": "For a reversible process at equilibrium, the Gibbs free energy change $\\Delta G = 0$. This is because at equilibrium, the system has no tendency to change in either direction—the forward and reverse processes occur at equal rates with no net change. Option C is correct. $\\Delta G > 0$ (A) means non-spontaneous. $\\Delta G < 0$ (B) means spontaneous (irreversible).",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "> 0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "< 0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equal to zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Unpredictable",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reversible_reactions",
+        "reaction_mechanisms",
+        "forward_reaction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_009",
+      "questionText": "C(diamond) $\\rightarrow$ C(graphite), $\\Delta$H = -ve. This shows that",
+      "explanation1": "A negative $\\Delta H$ indicates the reaction is exothermic—energy is released when diamond converts to graphite. This means graphite has lower energy than diamond. In thermodynamics, lower energy corresponds to greater stability. Therefore, graphite is more stable than diamond. Option A is correct. Option B is wrong (graphite has less energy). Options C and D contradict the thermodynamic data.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Graphite is more stable than diamond",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Graphite has more energy than diamond",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both are equally stable",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Stability cannot be predicted",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "forward_reaction",
+        "reaction_extent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_010",
+      "questionText": "Mechanical work in especially important in systems that contain",
+      "explanation1": "Mechanical work in thermodynamics is primarily pressure-volume work ($w = -P\\Delta V$). Gases undergo significant volume changes with pressure and temperature variations, making $P\\Delta V$ work particularly important. Solids and liquids have negligible volume changes under normal conditions. Option D is correct. Options A, B, and C involve condensed phases where volume changes are minimal.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Solid-liquid",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Liquid-liquid",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Solid-solid",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Gases",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "industrial_chemistry",
+        "sulfur_trioxide",
+        "contact_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_011",
+      "questionText": "Heat change in a chemical reaction at constant temperature and pressure is called",
+      "explanation1": "Enthalpy ($H$) is defined as $H = E + PV$, and the change in enthalpy ($\\Delta H$) equals the heat exchanged at constant pressure ($q_p$). By definition, the heat change in a chemical reaction at constant pressure is the enthalpy change. Option B is correct. Entropy change (A) relates to disorder. Internal energy change (C) equals heat at constant volume. Free energy change (D) determines spontaneity.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Entropy change",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Enthalpy change",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Internal energy change",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Free energy change",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ph_scale",
+        "history_of_chemistry",
+        "sorensen"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_012",
+      "questionText": "The molar heat capacity of water at constant pressure, Cp is 75 JK$^{-1}$ mol$^{-1}$. When 1.0 KJ of heat is supplied to 100 g of water which is free to expand, the increase in temperature of water is",
+      "explanation1": "The correct answer is C. The heat absorbed at constant pressure is given by $q = nC_p\\Delta T$. First, calculate moles of water: $n = \\frac{100\\text{ g}}{18\\text{ g/mol}} = 5.56\\text{ mol}$. Rearranging for temperature change: $\\Delta T = \\frac{q}{nC_p} = \\frac{1000\\text{ J}}{5.56\\text{ mol} \\times 75\\text{ JK}^{-1}\\text{mol}^{-1}} = \\frac{1000}{417} = 2.4\\text{ K}$. Option A is incorrect as it overestimates the temperature change. Option B underestimates by approximately half. Option D is double the correct value.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "6.6 K",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "1.2 K",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2.4 K",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "4.8 K",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conjugate_acid_base_pairs",
+        "acid_strength",
+        "bronsted_lowry_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_013",
+      "questionText": "What is the entropy change (in JK$^{-1}$ mol$^{-1}$) when one mole of ice is converted into water at 0°C? (The enthalpy change for the conversion of ice to liquid water is 6.0 KJ mol$^{-1}$ at 0°C)",
+      "explanation1": "The correct answer is A. For a phase transition at equilibrium, the entropy change is calculated using $\\Delta S = \\frac{\\Delta H}{T}$. Here, $\\Delta H = 6.0\\text{ kJ mol}^{-1} = 6000\\text{ J mol}^{-1}$ and $T = 0^\\circ\\text{C} = 273\\text{ K}$. Therefore, $\\Delta S = \\frac{6000\\text{ J mol}^{-1}}{273\\text{ K}} = 21.98\\text{ JK}^{-1}\\text{mol}^{-1}$. Option B is incorrect due to calculation error. Options C and D are off by a factor of 10, likely from unit conversion mistakes.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "21.98",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "20.12",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2.013",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "2.198",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "buffer_solutions",
+        "basic_buffers",
+        "ammonium_buffer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_014",
+      "questionText": "If at 298 K the bond energies of C-H, C-C, C=C and H-H bonds are respectively 414, 347, 615 and 435 KJ mol$^{-1}$, the value of enthalpy change for the reaction $H_2C=CH_2(g) + H_2(g) \\rightarrow H_3C-CH_3(g)$ at 298 K will be",
+      "explanation1": "The correct answer is D. The enthalpy change is calculated using $\\Delta H = \\sum(\\text{bonds broken}) - \\sum(\\text{bonds formed})$. Bonds broken: 1 C=C (615 KJ) + 1 H-H (435 KJ) = 1050 KJ. Bonds formed: 1 C-C (347 KJ) + 2 C-H (2 × 414 = 828 KJ) = 1175 KJ. Therefore, $\\Delta H = 1050 - 1175 = -125\\text{ KJ}$. The negative sign indicates an exothermic reaction. Options A and C are incorrect as they show endothermic values. Option B has the wrong magnitude.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "+250 KJ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-250 KJ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "+125 KJ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "-125 KJ",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "homeostasis",
+        "blood_ph",
+        "physiological_ph"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_015",
+      "questionText": "The internal energy change when a system goes from state A to B is 40 KJ mol$^{-1}$. If the system goes from A to B by a reversible path and returns to state A by an irreversible path what would be the net change in internal energy?",
+      "explanation1": "The correct answer is D. Internal energy ($U$) is a state function, meaning it depends only on the initial and final states of the system, not on the path taken. In a cyclic process where the system returns to its original state (A → B → A), the net change in internal energy is always zero: $\\Delta U_{\\text{cycle}} = 0$. This holds true regardless of whether the paths are reversible or irreversible. Options A, B, and C are incorrect because they treat internal energy as a path function rather than a state function.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "40 KJ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "> 40 KJ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "< 40 KJ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Zero",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "acidity",
+        "ph_values",
+        "milk_chemistry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_016",
+      "questionText": "Enthalpy of formation of HF and HCl are -161 and -92 KJ respectively. Which of the following statements is incorrect?",
+      "explanation1": "The correct answer is C. A more negative enthalpy of formation indicates greater stability. Since HF has $\\Delta H_f = -161\\text{ KJ}$ and HCl has $\\Delta H_f = -92\\text{ KJ}$, HF is more stable than HCl. Statement A is correct: fluorine has greater affinity for hydrogen (more exothermic formation). Statement B is correct: HF is more stable. Statement D is correct: both have negative $\\Delta H_f$, making them exothermic compounds. Statement C is incorrect as it contradicts the enthalpy data.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "The affinity of fluorine to hydrogen is greater than the affinity of chlorine to hydrogen",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "HF is more stable than HCl",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "HCl is more stable than HF",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "HF and HCl are exothermic compounds",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ionic_product_of_water",
+        "kw",
+        "auto_ionization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_017",
+      "questionText": "System in which there is no exchange of matter, work or energy from surroundings is",
+      "explanation1": "The correct answer is B. An isolated system is defined as one that exchanges neither matter nor energy (including heat and work) with its surroundings. A closed system (A) allows energy exchange but not matter. An adiabatic system (C) prevents heat exchange but may allow work exchange. An isothermal system (D) maintains constant temperature but can exchange both matter and energy. Only an isolated system completely prevents all forms of exchange with the surroundings.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Closed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Isolated",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Adiabatic",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Isothermal",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bronsted_lowry_theory",
+        "conjugate_pairs",
+        "acid_base_definitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_018",
+      "questionText": "In thermodynamics which one of the following is not an intensive property?",
+      "explanation1": "The correct answer is C. Intensive properties are independent of the amount of substance present, while extensive properties depend on the quantity of matter. Volume is an extensive property because it scales with the amount of substance (doubling the amount doubles the volume). Pressure (A), density (B), and temperature (D) are all intensive properties—they remain unchanged regardless of system size. For example, the temperature of 1 L of water at 25°C is the same as 10 L of water at 25°C.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Density",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Volume",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Temperature",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_equilibrium",
+        "le_chateliers_principle",
+        "density"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_019",
+      "questionText": "Standard enthalpy and standard entropy changes for the oxidation of ammonia at 298 K are -382.64 kJ mol$^{-1}$ and -145.6 JK$^{-1}$ mol$^{-1}$ respectively. Standard Gibbs energy change for the same reaction at 298 K is",
+      "explanation1": "The correct answer is C. The Gibbs energy change is calculated using $\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ$. First convert entropy to kJ: $\\Delta S^\\circ = -145.6\\text{ JK}^{-1}\\text{mol}^{-1} = -0.1456\\text{ kJK}^{-1}\\text{mol}^{-1}$. Then, $\\Delta G^\\circ = -382.64 - 298 \\times (-0.1456) = -382.64 + 43.39 = -339.25 \\approx -339.3\\text{ kJ mol}^{-1}$. Option A incorrectly adds the entropy term. Option B has calculation errors. Option D uses incorrect temperature or unit conversion.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "-522.2 kJ mol$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-221.1 kJ mol$^{-1}$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "-339.3 kJ mol$^{-1}$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "-439.2 kJ mol$^{-1}$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acidity",
+        "ph_values",
+        "organic_acids"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_020",
+      "questionText": "When 50 cm$^3$ of 0.2 N H$_2$SO$_4$ is mixed with 50 cm$^3$ of 1 N KOH, the heat liberated is",
+      "explanation1": "The correct answer is D. First find equivalents: H$_2$SO$_4$: $0.2\\text{ N} \\times 0.050\\text{ L} = 0.01\\text{ eq}$. KOH: $1\\text{ N} \\times 0.050\\text{ L} = 0.05\\text{ eq}$. H$_2$SO$_4$ is limiting (0.01 eq). The standard enthalpy of neutralization for strong acid-strong base is 57.3 kJ per equivalent. Heat liberated = $0.01\\text{ eq} \\times 57.3\\text{ kJ/eq} = 0.573\\text{ kJ} = 573\\text{ J}$. Option A is for 0.2 equivalents. Option B is for 1 equivalent. Option C is off by factor of 1000.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "11.46 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "57.3 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "573 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "573.3 J",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "basic_buffers",
+        "ammonium_buffer",
+        "buffer_identification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_021",
+      "questionText": "1 mole of H$_2$SO$_4$ is mixed with 2 moles of NaOH. The heat evolved will be",
+      "explanation1": "The correct answer is B. The neutralization reaction is: H$_2$SO$_4$ + 2NaOH → Na$_2$SO$_4$ + 2H$_2$O. One mole of H$_2$SO$_4$ provides 2 equivalents of H$^+$, and 2 moles of NaOH provide 2 equivalents of OH$^-$. Both react completely. The standard enthalpy of neutralization is 57.3 kJ per equivalent of water formed. Since 2 equivalents react, heat evolved = $2 \\times 57.3\\text{ kJ} = 114.6\\text{ kJ}$. Option A is for 1 equivalent only. Option C has no theoretical basis. Option D is incorrect as the heat can be calculated.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "57.3 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2 x 57.3 kJ",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "37.32 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be predicted",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "equilibrium_constant",
+        "reaction_extent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_022",
+      "questionText": "One mole of an ideal gas expands isothermally to ten times its original volume. The change in entropy is",
+      "explanation1": "The correct answer is B. For isothermal expansion of an ideal gas, the entropy change is given by $\\Delta S = nR\\ln\\left(\\frac{V_2}{V_1}\\right)$. Here, $n = 1\\text{ mol}$ and $\\frac{V_2}{V_1} = 10$. Therefore, $\\Delta S = R\\ln(10) = R \\times 2.303 = 2.303R$. The natural logarithm of 10 equals approximately 2.303. Option A incorrectly uses 1/10. Option C uses the volume ratio directly without the logarithm. Option D uses the square of the volume ratio.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.1 R",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "2.303 R",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "10.0 R",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "100.0 R",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gas_laws",
+        "kp_and_kc",
+        "equilibrium_constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_023",
+      "questionText": "The enthalpies of combustion of carbon and carbon monoxide are -393.5 and -283 kJ mol^-1 respectively. The enthalpy of formation of carbon monoxide per mole is",
+      "explanation1": "The correct answer is B. Le Chatelier's Principle is sometimes referred to as the 'Law of Mobile Equilibrium' because it describes how a 'mobile' equilibrium system adjusts itself to counteract any change (stress) applied to it, such as changes in concentration, pressure, or temperature.",
+      "explanation2": "Option A and C are incorrect as the Law of Mass Action and the Law of Active Mass are synonyms that refer to the rate of reaction being proportional to the concentrations of reactants, which is a different concept than the shifting of equilibrium described by Le Chatelier.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "110.5 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "-110.5 kJ",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "-676.5 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "676.5 kJ",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "le_chateliers_principle",
+        "equilibrium_theories",
+        "mobile_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_024",
+      "questionText": "A cylinder of gas supplied by PSO is assumed to contain 14 kg of butane. If a normal family requires 20,000 kJ of energy per day for cooking, butane gas in the cylinder last for ... days (ΔHc of C$_4$H$_{10}$ = -2658 kJ per mole)",
+      "explanation1": "The correct answer is D. Molar mass of butane (C$_4$H$_{10}$) = $4 \\times 12 + 10 \\times 1 = 58\\text{ g/mol}$. Moles of butane = $\\frac{14000\\text{ g}}{58\\text{ g/mol}} = 241.38\\text{ mol}$. Total energy available = $241.38\\text{ mol} \\times 2658\\text{ kJ/mol} = 641588\\text{ kJ}$. Number of days = $\\frac{641588\\text{ kJ}}{20000\\text{ kJ/day}} = 32.08 \\approx 32\\text{ days}$. Option A underestimates by half. Option B and C have calculation errors in molar mass or energy conversion.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "15 days",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "26 days",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "20 days",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "32 days",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "temperature_effects",
+        "van_t_hoff_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_025",
+      "questionText": "What would be the heat released when an aqueous solution containing 0.5 mol of HNO$_3$ is mixed with 0.3 mol of OH$^-$ (enthalpy of neutralization is -57.3 kJ)",
+      "explanation1": "The correct answer is B. The neutralization reaction is: H$^+$ + OH$^-$ → H$_2$O. We have 0.5 mol HNO$_3$ (providing 0.5 mol H$^+$) and 0.3 mol OH$^-$. OH$^-$ is the limiting reagent (0.3 mol < 0.5 mol). Only 0.3 mol of water will form. Heat released = $0.3\\text{ mol} \\times 57.3\\text{ kJ/mol} = 17.19 \\approx 17.1\\text{ kJ}$. Option A assumes 0.5 mol reacts (using HNO$_3$ as limiting). Option C has no theoretical basis. Option D is off by factor of 10.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "28.5 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "17.1 kJ",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "45.7 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1.7 kJ",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "concentration_effects",
+        "kc_invariance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_026",
+      "questionText": "Which of the following is not correct?",
+      "explanation1": "The correct answer is C. For any reversible chemical reaction, the value of the equilibrium constant ($K_c$) at a specific temperature is constant and does not depend on the initial concentrations of the reactants or products. Whether you start with only reactants, only products, or a mixture of both, the system will reach an equilibrium state where the concentration ratio equals $K_c$.",
+      "explanation2": "Options A and B are incorrect because while the *equilibrium concentrations* depend on the initial amounts, the *ratio* of these concentrations ($K_c$) does not. Option D is incorrect as $K_c$ is the defining characteristic of a chemical reaction's equilibrium state at a given temperature.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dissolution of NH4Cl in excess of water is an endothermic process",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Neutralization is always exothermic",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The absolute value of enthalpy (H) can be determined experimentally",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "The heat of reaction at constant volume is denoted by ΔE.",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "initial_conditions",
+        "kc_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_027",
+      "questionText": "Chemical equilibrium is referred to as dynamic because at equilibrium, the:",
+      "explanation1": "The correct answer is B. Chemical equilibrium is called dynamic because both forward and reverse reactions continue occurring simultaneously at equal rates. Reactants continuously convert to products while products simultaneously convert back to reactants. The net concentrations remain constant, but molecular-level activity persists. Option A is incorrect: the equilibrium constant remains fixed at constant temperature. Option C is incorrect: at equilibrium, both rates are equal and constant. Option D is incorrect: concentrations remain constant at equilibrium (no net change).",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "equilibrium constant changes",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "reactants and products keep reacting",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "rates of the forward and backward reactions change",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "concentrations of the reactants and products continue to change",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "basic_buffers",
+        "ph_control",
+        "weak_base_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_028",
+      "questionText": "Which statements are correct for a reaction at equilibrium?\nI. the forward and reverse reactions both continue\nII. the rates of the forward and reverse reactions are equal.\nIII. the concentrations of reactants and products are equal.",
+      "explanation1": "The correct answer is C. Sodium carbonate ($Na_2CO_3$) is a salt formed from a strong base ($NaOH$) and a weak acid ($H_2CO_3$). In aqueous solution, the carbonate ion ($CO_3^{2-}$) undergoes hydrolysis: $CO_3^{2-} + H_2O \\rightleftharpoons HCO_3^- + OH^-$. The production of $OH^-$ ions makes the solution basic.",
+      "explanation2": "Options A and B ($NaCl, Na_2SO_4$) are incorrect because they are salts of strong acids and strong bases; their ions do not undergo hydrolysis, resulting in neutral solutions. Option D ($FeCl_3$) is incorrect because $Fe^{3+}$ is a small, highly charged cation that undergoes acidic hydrolysis, producing $H^+$ ions and making the solution acidic.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "I and II only",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "I and III only",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "II and III only",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "I, II and III",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "salt_hydrolysis",
+        "basic_solutions",
+        "acid_base_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_029",
+      "questionText": "In reversible reaction the changes in forward and backward reaction occur:",
+      "explanation1": "The correct answer is A. A chemical reaction that can proceed in both the forward (reactants to products) and backward (products to reactants) directions is termed a reversible reaction. These reactions eventually reach a state of chemical equilibrium where the rates of both directions become equal, and the concentrations of species remain constant over time.",
+      "explanation2": "Option B is incorrect as irreversible reactions proceed in only one direction until at least one reactant is consumed. Options C and D refer to the thermodynamics of a reaction (spontaneity) based on the change in Gibbs free energy ($\\Delta G$), which is independent of whether the reaction is reversible or irreversible.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Simultaneously",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Individually",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Both a and b",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_direction",
+        "chemical_equilibrium",
+        "reversible_reactions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_030",
+      "questionText": "Synthesis of ammonia by Haber process is an example of",
+      "explanation1": "The correct answer is C. The Law of Mass Action, proposed by Guldberg and Waage, states that the rate of a chemical reaction is directly proportional to the product of the active masses (molar concentrations) of the reacting substances, each raised to a power equal to its stoichiometric coefficient in the balanced chemical equation.",
+      "explanation2": "Option A is incorrect because Le Chatelier's Principle describes how a system at equilibrium responds to external stresses. Option B is incorrect as the Law of Conservation of Energy pertains to the total energy of an isolated system remaining constant. Option D is simply a null choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reversible Reaction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Irreversible Reaction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Constant Reaction",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Decomposition Reaction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_kinetics",
+        "law_of_mass_action",
+        "active_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_031",
+      "questionText": "If the rate of concentration of reaction is equal to rate of concentration of products in reversible reaction the",
+      "explanation1": "The correct answer is A. At the beginning of a chemical reaction ($t=0$), the concentration of reactants is at its maximum (higher side) because no conversion to products has yet occurred. As the reaction progresses, the concentration of reactants decreases as they are consumed to form products, leading to a decrease in the rate of the forward reaction over time.",
+      "explanation2": "Option B is incorrect because the concentration of products is at its minimum (zero) at the start, not the reactants. Option C is incorrect as 'optimum side' is not a standard term in kinetics. Option D is incorrect because concentrations change dynamically until equilibrium is reached.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equilibrium will establish",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Reaction goes forward",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Reaction goes backward",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Reaction stops after some time",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_kinetics",
+        "initial_concentration",
+        "equilibrium_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_032",
+      "questionText": "The rate of chemical reactions is directly proportional to the active mass of reacting substances is known as:",
+      "explanation1": "The correct answer is B. When the rate of the forward reaction equals the rate of the backward reaction, the system is in a state of dynamic equilibrium. The term 'dynamic' emphasizes that the reactions are still occurring at the molecular level, but because their rates are equal, there is no net change in the concentrations of reactants or products.",
+      "explanation2": "Option A is incorrect because static equilibrium implies that all motion or reaction has stopped, which is not the case in chemical systems. Option C is a broader term that encompasses dynamic equilibrium, but 'dynamic' more precisely describes the nature of the equilibrium established in chemical kinetics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Law Of Reaction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Law of Mass Action",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Law of Equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_rates",
+        "dynamic_equilibrium",
+        "reversible_processes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_033",
+      "questionText": "If the value of Kc is very low then the forward reaction will occur:",
+      "explanation1": "The correct answer is A. In the context of a reversible reaction, the transformation of reactants into products is defined as the forward reaction. Conversely, the transformation of products back into reactants is the backward or reverse reaction. At equilibrium, both processes occur simultaneously at the same rate.",
+      "explanation2": "Option B is incorrect because reactants forming products is by definition the forward process. Option C is incorrect as 'Equilibrium' refers to the state of the system, not the reaction direction itself. Option D is incorrect because reversible reactions do not go to completion in a closed system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fast",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Slowly",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Moderately",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Randomly",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reversible_reactions",
+        "reaction_mechanisms",
+        "forward_reaction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_034",
+      "questionText": "In reversible reactions, if the forward reaction occur very fast then starting (t) (initial)",
+      "explanation1": "The correct answer is C. The expression $K_c = \\frac{[Products]}{[Reactants]}$ defines the equilibrium constant for a chemical reaction. It represents the ratio of the product concentrations to the reactant concentrations when the system has reached chemical equilibrium at a specific temperature. The provided key B is likely a typo in the original source.",
+      "explanation2": "Option A and B are incorrect because the formula itself represents the state of equilibrium, not just one of the individual reaction directions. While $K_c$ relates the rates of forward and backward reactions ($K_c = k_f/k_b$), the ratio of concentrations specifically defines the equilibrium constant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Unstable",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Stable",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "At very high temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Soluble",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "chemical_equilibrium",
+        "kc_expression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_035",
+      "questionText": "The equilibrium will shift towards right by increasing ___ of reactants",
+      "explanation1": "The correct answer is A. A large value for the equilibrium constant $K_c = \\frac{[Products]}{[Reactants]}$ indicates that the concentration of products is significantly higher than that of reactants at equilibrium. In such cases, the reaction is said to favor the forward direction, meaning it proceeds nearly to completion before equilibrium is established.",
+      "explanation2": "Option B is incorrect because a large $K_c$ favors products, whereas a very small $K_c$ ($K_c < 10^{-3}$) favors the backward reaction or reactants. Option C is incorrect because $K_c$ is the constant that describes the equilibrium, not the state itself. Option D is incorrect as reversible reactions with measurable $K_c$ do not 'complete' in the traditional sense.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Impurity",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Concentration",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Temperature",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "forward_reaction",
+        "reaction_extent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_036",
+      "questionText": "In an exothermic reversible reaction increase in temp shifts the equilibrium to",
+      "explanation1": "The correct answer is A. In the Contact Process for the industrial preparation of sulfur trioxide ($SO_3$), the reaction $2SO_2 + O_2 \\rightleftharpoons 2SO_3$ is exothermic. Although lower temperatures favor a higher yield of $SO_3$ at equilibrium, an optimum temperature range of $400 - 500^\\circ C$ is used to ensure a sufficiently high reaction rate in the presence of a $V_2O_5$ catalyst.",
+      "explanation2": "Option B and D are incorrect because Fahrenheit is not the standard unit used in these industrial chemical descriptions. Option C ($600^\\circ C$) is incorrect as such high temperatures would shift the equilibrium significantly back towards the reactants ($SO_2$ and $O_2$) due to the exothermic nature of the forward reaction.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "reactant side",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "product side",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "remains unchanged",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Fluctuate",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "industrial_chemistry",
+        "sulfur_trioxide",
+        "contact_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_037",
+      "questionText": "A basic Buffer solution can be prepared by mixing",
+      "explanation1": "The correct answer is C. The pH scale, which stands for 'potential of hydrogen', was introduced by the Danish biochemist S.P.L. Sørensen in 1909. He defined pH as the negative logarithm of the hydrogen ion concentration ($pH = -\\log[H^+]$) to provide a convenient way to express the wide range of acidity and alkalinity in aqueous solutions.",
+      "explanation2": "Option A is incorrect as Lewis is known for the electron-pair theory of acids and bases. Option B is incorrect as Einstein is a physicist known for relativity and the photoelectric effect. Option D is incorrect as Chadwick discovered the neutron.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "weak acid and its salt with strong base",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "strong acid and its salt with weak base",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "weak base and its salt with strong acid",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "strong base and its salt with weak acid",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ph_scale",
+        "history_of_chemistry",
+        "sorensen"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_038",
+      "questionText": "What can affect the magnitude of equilibrium constant Kc of a reversible reaction",
+      "explanation1": "The correct answer is B. According to the Brønsted-Lowry theory, the strength of an acid is inversely proportional to the strength of its conjugate base. A very weak acid has a very strong tendency to hold onto its proton; therefore, its conjugate base (formed by removing that proton) has a very strong affinity for protons, making it a strong base.",
+      "explanation2": "Option A is incorrect because a weak acid (not 'very' weak) has a weak conjugate base. Option C is incorrect because a salt is a product of neutralization, not a conjugate species. Option D is incorrect because all acids, no matter how weak, undergo some degree of ionization or can lose a proton to a sufficiently strong base.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "temperature",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "catalyst",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conjugate_acid_base_pairs",
+        "acid_strength",
+        "bronsted_lowry_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_039",
+      "questionText": "When pressure is applied to the given equilibrium ice water which of the following will happen",
+      "explanation1": "The correct answer is B. A basic buffer solution is prepared by mixing a weak base with its salt derived from a strong acid. A classic example is the mixture of ammonium hydroxide ($NH_4OH$, a weak base) and ammonium chloride ($NH_4Cl$, the salt of $NH_4OH$ and $HCl$). This mixture can neutralize added acids or bases to maintain a stable pH.",
+      "explanation2": "Option A is incorrect because a mixture of a weak acid and its salt with a weak base does not provide the strong electrolyte component needed for effective buffering. Option C and D are incorrect because strong bases or strong acids do not form buffer systems; they are used to form the salt of the weak component.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "more ice will be formed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "more water will be formed",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "equilibrium will not be disturbed",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "water will formed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "buffer_solutions",
+        "basic_buffers",
+        "ammonium_buffer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_040",
+      "questionText": "Which pH is considered as basic?",
+      "explanation1": "The correct answer is D. The pH of healthy human arterial blood is tightly regulated within a narrow range of approximately 7.35 to 7.45. A value of 7.40 is considered the ideal physiological pH. Maintenance of this pH is crucial for the proper functioning of enzymes and physiological processes.",
+      "explanation2": "Option A is incorrect as a pH of 7.00 is neutral and would represent severe, life-threatening acidosis in humans. Options B and C are within or near the edge of the physiological range but 7.40 is the standard textbook value for the mean pH of blood.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "11",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "homeostasis",
+        "blood_ph",
+        "physiological_ph"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_041",
+      "questionText": "A buffer solution can be prepared by mixing",
+      "explanation1": "The correct answer is B. Fresh cow's milk is slightly acidic, with a typical pH ranging from 6.5 to 6.7. This acidity is primarily due to the presence of lactic acid produced by bacterial fermentation of lactose, as well as the presence of proteins like casein and various phosphates.",
+      "explanation2": "Option A (pH 4) is incorrect as this would be extremely sour and indicative of spoiled or fermented milk (like yogurt). Option C and D (pH 7 and 7.5) are incorrect as milk is naturally on the acidic side of the neutral point.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "strong acid and weak base",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "a weak acid and salt with base",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "a strong acid and its salt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "a weak base and its salt with strong acid",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acidity",
+        "ph_values",
+        "milk_chemistry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_042",
+      "questionText": "Which set of solutes will form a buffer when dissolved in water to make 1 litre of solution?",
+      "explanation1": "The correct answer is A. The ionic product of water ($K_w$) is defined as the product of the concentrations of hydrogen ions ($H^+$) and hydroxide ions ($OH^-$). At $25^\\circ C$, the value of $K_w$ is exactly $1.0 \\times 10^{-14} mol^2/L^2$. This constant is fundamental to the definition of the pH scale and the relationship between $pH$ and $pOH$.",
+      "explanation2": "Option B is incorrect as $10^{-7}$ is the concentration of $H^+$ or $OH^-$ ions in pure water, not their product. Options C and D are incorrect values that do not correspond to the physical properties of water at standard room temperature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.05M HCl",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "0.2 mole of NaCl with 0.2 mole of NaOH",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.4 mole of CH3COOH with 0.4 mole of NaOH",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.4 mole of NH3 with 0.2 mole of HCl",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ionic_product_of_water",
+        "kw",
+        "auto_ionization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_043",
+      "questionText": "Addition of CH3COOH and CH3COONa gives",
+      "explanation1": "The correct answer is C. The concept of conjugate acid-base pairs was independently proposed by Johannes Nicolaus Brønsted and Thomas Martin Lowry in 1923. According to this theory, an acid is a proton ($H^+$) donor and a base is a proton acceptor. When an acid loses a proton, it forms its conjugate base; when a base gains a proton, it forms its conjugate acid.",
+      "explanation2": "Option A is incorrect as Le Chatelier's Principle deals with equilibrium shifts. Option B is incorrect as the common ion effect is an application of equilibrium principles but not the origin of the conjugate pair concept. Option D is incorrect as the Law of Mass Action defines the rate and equilibrium constant expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Standard solution",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Buffer solution",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "acidic buffer solution",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "both b & c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bronsted_lowry_theory",
+        "conjugate_pairs",
+        "acid_base_definitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_044",
+      "questionText": "Which one of the following is a buffer solution?",
+      "explanation1": "The correct answer is C. At $0^\\circ C$, water and ice are in equilibrium. Water has a higher density than ice, meaning a given mass of liquid water occupies less volume than the same mass of ice. According to Le Chatelier's Principle, increasing pressure favors the state with lower volume. Therefore, applying pressure shifts the equilibrium to favor the formation of more liquid water.",
+      "explanation2": "Option A is incorrect because the system will respond to the stress of increased pressure by shifting its equilibrium position. Option B is incorrect as evaporation is not favored by pressure and would require heat. Option D is incorrect because forming more ice would increase the volume, further increasing the pressure stress on the system.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "brine",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "blood",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "glue",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "solution of CuSO4",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_equilibrium",
+        "le_chateliers_principle",
+        "density"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_045",
+      "questionText": "AgCl dissolved with cone (2x10^-3) Ksp will be",
+      "explanation1": "The correct answer is D. Lemons are highly acidic due to their high concentration of citric acid (about 5-6% by weight), resulting in a pH typically between 2.0 and 3.0. This is significantly more acidic than most other fruits or common food items.",
+      "explanation2": "Options A, B, and C (bananas, apples, bread) are all slightly acidic but to a much lesser degree than lemons. Bananas and apples have pH values roughly between 4.0 and 5.0, while bread is closer to neutral, usually around pH 5.5 to 6.5.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2.0 x 10^-8",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3.0 x 10^-3",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7.2 x 10^4",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4 x 10^-7",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "acidity",
+        "ph_values",
+        "organic_acids"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_046",
+      "questionText": "When sparingly soluble salt is in equilibrium with molar concentration of its oppositely charged ion when the product is called",
+      "explanation1": "The correct answer is D. A basic buffer consists of a weak base and its salt with a strong acid. Ammonium hydroxide ($NH_4OH$) is a weak base, and ammonium chloride ($NH_4Cl$) is its salt with the strong acid $HCl$. This combination provides the $NH_3 / NH_4^+$ conjugate pair necessary to buffer the solution in the basic range.",
+      "explanation2": "Option A is essentially the same as D (since $NH_3$ in water is $NH_4OH$), but D is more explicitly written as base + salt. Option B is a mixture of a strong base and a neutral salt, which is not a buffer. Option C is an acidic buffer ($CH_3COOH / CH_3COONa$).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "common ion effect",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "solubility product",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "dissociation constant",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "dissociation constant for an acid",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "basic_buffers",
+        "ammonium_buffer",
+        "buffer_identification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_047",
+      "questionText": "Solubility of any salt can be determined from",
+      "explanation1": "The correct answer is C. The magnitude of the equilibrium constant $K_c$ indicates the extent of a reaction. A small $K_c$ (such as $10^{-3}$) means that the concentration of reactants is much larger than that of products at equilibrium ($[Reactants] \\gg [Products]$). This indicates that the reaction is unfavorable for product formation and does not proceed far toward completion.",
+      "explanation2": "Option A is incorrect because 50% conversion would yield a $K_c$ closer to 1 (depending on stoichiometry). Option B is incorrect as a favorable reaction has a large $K_c$ ($K_c > 10^3$). Option D is incorrect because $K_c$ is a thermodynamic parameter relating to the extent of reaction, not a kinetic one relating to speed.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ka",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Kb",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Kc",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Ksp",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "equilibrium_constant",
+        "reaction_extent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_048",
+      "questionText": "By the addition of base in water pH will be",
+      "explanation1": "The correct answer is A. For gaseous reactions, the equilibrium constants $K_p$ (in terms of partial pressures) and $K_c$ (in terms of molar concentrations) are related by the equation $K_p = K_c (RT)^{\\Delta n}$. Here, $R$ is the gas constant, $T$ is the absolute temperature, and $\\Delta n$ is the change in the number of moles of gaseous products minus gaseous reactants.",
+      "explanation2": "Option B and D are incorrect as they use a negative exponent $-\\Delta n$, which is mathematically incorrect for this derivation. Option C is incorrect as it reverses the relationship; the correct form for $K_c$ would be $K_c = K_p (RT)^{-\\Delta n}$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "more than 7",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "less than 7",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "equal to 7",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "no effect",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gas_laws",
+        "kp_and_kc",
+        "equilibrium_constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_049",
+      "questionText": "If a buffer solution of higher pH than seven is to be made we use:",
+      "explanation1": "The correct answer is D. To prepare a buffer solution with a pH greater than seven (a basic buffer), a weak base and its salt with a strong acid must be used. For example, the $NH_3 / NH_4Cl$ system creates a basic environment where the presence of the weak base maintains a higher concentration of $OH^-$ ions, thus keeping the pH in the basic range.",
+      "explanation2": "Option A and C describe the components of an acidic buffer, which typically has a pH less than seven. Option B is incorrect because a mixture of a strong acid and a strong base results in a neutral salt solution with no buffering capacity, as both species neutralize each other completely without establishing a weak equilibrium.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Weak acid and strong base",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Strong acid and strong base",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Weak acid and its salt with a strong base",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Weak base and its salt with a strong acid",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "basic_buffers",
+        "ph_control",
+        "weak_base_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_050",
+      "questionText": "Which of the following aqueous solution will be basic?",
+      "explanation1": "The correct answer is C. Sodium carbonate ($Na_2CO_3$) is a salt formed from a strong base ($NaOH$) and a weak acid ($H_2CO_3$). In aqueous solution, the carbonate ion ($CO_3^{2-}$) undergoes hydrolysis: $CO_3^{2-} + H_2O \\rightleftharpoons HCO_3^- + OH^-$. The production of $OH^-$ ions makes the solution basic.",
+      "explanation2": "Options A and B ($NaCl, Na_2SO_4$) are incorrect because they are salts of strong acids and strong bases; their ions do not undergo hydrolysis, resulting in neutral solutions. Option D ($FeCl_3$) is incorrect because $Fe^{3+}$ is a small, highly charged cation that undergoes acidic hydrolysis, producing $H^+$ ions and making the solution acidic.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "NaCl",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Na2SO4",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Na2CO3",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "FeCl3",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "salt_hydrolysis",
+        "basic_solutions",
+        "acid_base_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_051",
+      "questionText": "Reaction which proceed in both the directions is called",
+      "explanation1": "The correct answer is A. A chemical reaction that can proceed in both the forward (reactants to products) and backward (products to reactants) directions is termed a reversible reaction. These reactions eventually reach a state of chemical equilibrium where the rates of both directions become equal, and the concentrations of species remain constant over time.",
+      "explanation2": "Option B is incorrect as irreversible reactions proceed in only one direction until at least one reactant is consumed. Options C and D refer to the thermodynamics of a reaction (spontaneity) based on the change in Gibbs free energy ($\\Delta G$), which is independent of whether the reaction is reversible or irreversible.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reversible",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Irreversible",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Spontaneous",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Non-spontaneous",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_direction",
+        "chemical_equilibrium",
+        "reversible_reactions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_052",
+      "questionText": "The rate at which a substance reacts is directly proportional to its active mass and the rate of reaction is directly proportional to the product of the active mass of reacting substances is known as",
+      "explanation1": "The correct answer is C. The Law of Mass Action, proposed by Guldberg and Waage, states that the rate of a chemical reaction is directly proportional to the product of the active masses (molar concentrations) of the reacting substances, each raised to a power equal to its stoichiometric coefficient in the balanced chemical equation.",
+      "explanation2": "Option A is incorrect because Le Chatelier's Principle describes how a system at equilibrium responds to external stresses. Option B is incorrect as the Law of Conservation of Energy pertains to the total energy of an isolated system remaining constant. Option D is simply a null choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Le-Chatelier's principle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Law of conservation of energy",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Law of mass action",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "none of all",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_kinetics",
+        "law_of_mass_action",
+        "active_mass"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_053",
+      "questionText": "At start of reaction, concentration of reactants are",
+      "explanation1": "The correct answer is A. At the beginning of a chemical reaction ($t=0$), the concentration of reactants is at its maximum (higher side) because no conversion to products has yet occurred. As the reaction progresses, the concentration of reactants decreases as they are consumed to form products, leading to a decrease in the rate of the forward reaction over time.",
+      "explanation2": "Option B is incorrect because the concentration of products is at its minimum (zero) at the start, not the reactants. Option C is incorrect as 'optimum side' is not a standard term in kinetics. Option D is incorrect because concentrations change dynamically until equilibrium is reached.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Higher side",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Lower side",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Optimum side",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Constant",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_kinetics",
+        "initial_concentration",
+        "equilibrium_dynamics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_054",
+      "questionText": "When rate of forward reaction is equal to rate of backward reaction, then the equilibrium established is called",
+      "explanation1": "The correct answer is B. When the rate of the forward reaction equals the rate of the backward reaction, the system is in a state of dynamic equilibrium. The term 'dynamic' emphasizes that the reactions are still occurring at the molecular level, but because their rates are equal, there is no net change in the concentrations of reactants or products.",
+      "explanation2": "Option A is incorrect because static equilibrium implies that all motion or reaction has stopped, which is not the case in chemical systems. Option C is a broader term that encompasses dynamic equilibrium, but 'dynamic' more precisely describes the nature of the equilibrium established in chemical kinetics.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "static equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "dynamic equilibrium",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "chemical equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "none of all",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_rates",
+        "dynamic_equilibrium",
+        "reversible_processes"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_055",
+      "questionText": "In a reversible reaction, reactants give",
+      "explanation1": "The correct answer is A. In the context of a reversible reaction, the transformation of reactants into products is defined as the forward reaction. Conversely, the transformation of products back into reactants is the backward or reverse reaction. At equilibrium, both processes occur simultaneously at the same rate.",
+      "explanation2": "Option B is incorrect because reactants forming products is by definition the forward process. Option C is incorrect as 'Equilibrium' refers to the state of the system, not the reaction direction itself. Option D is incorrect because reversible reactions do not go to completion in a closed system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Forward reaction",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Backward reaction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Reaction completed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reversible_reactions",
+        "reaction_mechanisms",
+        "forward_reaction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_056",
+      "questionText": "Kc = [Products] / [Reactants]",
+      "explanation1": "The correct answer is C. The expression $K_c = \\frac{[Products]}{[Reactants]}$ defines the equilibrium constant for a chemical reaction. It represents the ratio of the product concentrations to the reactant concentrations when the system has reached chemical equilibrium at a specific temperature. The provided key B is likely a typo in the original source.",
+      "explanation2": "Option A and B are incorrect because the formula itself represents the state of equilibrium, not just one of the individual reaction directions. While $K_c$ relates the rates of forward and backward reactions ($K_c = k_f/k_b$), the ratio of concentrations specifically defines the equilibrium constant.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "forward reaction",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Backward reaction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equilibrium",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Reaction completed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "chemical_equilibrium",
+        "kc_expression"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_057",
+      "questionText": "Kc = [Products] / [Reactants] favors",
+      "explanation1": "The correct answer is A. A large value for the equilibrium constant $K_c = \\frac{[Products]}{[Reactants]}$ indicates that the concentration of products is significantly higher than that of reactants at equilibrium. In such cases, the reaction is said to favor the forward direction, meaning it proceeds nearly to completion before equilibrium is established.",
+      "explanation2": "Option B is incorrect because a large $K_c$ favors products, whereas a very small $K_c$ ($K_c < 10^{-3}$) favors the backward reaction or reactants. Option C is incorrect because $K_c$ is the constant that describes the equilibrium, not the state itself. Option D is incorrect as reversible reactions with measurable $K_c$ do not 'complete' in the traditional sense.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "forward reaction",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Backward reaction",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Reaction completed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "forward_reaction",
+        "reaction_extent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_058",
+      "questionText": "Temperature for preparation of SO3 is",
+      "explanation1": "The correct answer is A. In the Contact Process for the industrial preparation of sulfur trioxide ($SO_3$), the reaction $2SO_2 + O_2 \\rightleftharpoons 2SO_3$ is exothermic. Although lower temperatures favor a higher yield of $SO_3$ at equilibrium, an optimum temperature range of $400 - 500^\\circ C$ is used to ensure a sufficiently high reaction rate in the presence of a $V_2O_5$ catalyst.",
+      "explanation2": "Option B and D are incorrect because Fahrenheit is not the standard unit used in these industrial chemical descriptions. Option C ($600^\\circ C$) is incorrect as such high temperatures would shift the equilibrium significantly back towards the reactants ($SO_2$ and $O_2$) due to the exothermic nature of the forward reaction.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "400 - 500 C",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "400 F",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "600 C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "220 F",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "industrial_chemistry",
+        "sulfur_trioxide",
+        "contact_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_059",
+      "questionText": "pH of pH and pOH was put forward by",
+      "explanation1": "The correct answer is C. The pH scale, which stands for 'potential of hydrogen', was introduced by the Danish biochemist S.P.L. Sørensen in 1909. He defined pH as the negative logarithm of the hydrogen ion concentration ($pH = -\\log[H^+]$) to provide a convenient way to express the wide range of acidity and alkalinity in aqueous solutions.",
+      "explanation2": "Option A is incorrect as Lewis is known for the electron-pair theory of acids and bases. Option B is incorrect as Einstein is a physicist known for relativity and the photoelectric effect. Option D is incorrect as Chadwick discovered the neutron.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lewis",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Einstein",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Sorenson",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Chadwick",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ph_scale",
+        "history_of_chemistry",
+        "sorensen"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_060",
+      "questionText": "Conjugate base of a very weak acid is",
+      "explanation1": "The correct answer is B. According to the Brønsted-Lowry theory, the strength of an acid is inversely proportional to the strength of its conjugate base. A very weak acid has a very strong tendency to hold onto its proton; therefore, its conjugate base (formed by removing that proton) has a very strong affinity for protons, making it a strong base.",
+      "explanation2": "Option A is incorrect because a weak acid (not 'very' weak) has a weak conjugate base. Option C is incorrect because a salt is a product of neutralization, not a conjugate species. Option D is incorrect because all acids, no matter how weak, undergo some degree of ionization or can lose a proton to a sufficiently strong base.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Weak base",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Strong base",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Salt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Do not ionize",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conjugate_acid_base_pairs",
+        "acid_strength",
+        "bronsted_lowry_theory"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_061",
+      "questionText": "Preparation of buffer solution can be done by mixing",
+      "explanation1": "The correct answer is B. A basic buffer solution is prepared by mixing a weak base with its salt derived from a strong acid. A classic example is the mixture of ammonium hydroxide ($NH_4OH$, a weak base) and ammonium chloride ($NH_4Cl$, the salt of $NH_4OH$ and $HCl$). This mixture can neutralize added acids or bases to maintain a stable pH.",
+      "explanation2": "Option A is incorrect because a mixture of a weak acid and its salt with a weak base does not provide the strong electrolyte component needed for effective buffering. Option C and D are incorrect because strong bases or strong acids do not form buffer systems; they are used to form the salt of the weak component.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "weak acid and its salt with weak base",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "weak base and its salt with strong acid",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "strong base and its salt with weak acid",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "strong acid and its salt with weak base",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "buffer_solutions",
+        "basic_buffers",
+        "ammonium_buffer"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_062",
+      "questionText": "pH of human blood is",
+      "explanation1": "The correct answer is D. The pH of healthy human arterial blood is tightly regulated within a narrow range of approximately 7.35 to 7.45. A value of 7.40 is considered the ideal physiological pH. Maintenance of this pH is crucial for the proper functioning of enzymes and physiological processes.",
+      "explanation2": "Option A is incorrect as a pH of 7.00 is neutral and would represent severe, life-threatening acidosis in humans. Options B and C are within or near the edge of the physiological range but 7.40 is the standard textbook value for the mean pH of blood.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "7.00",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "7.35",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7.50",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "7.40",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "homeostasis",
+        "blood_ph",
+        "physiological_ph"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_063",
+      "questionText": "pH of milk is",
+      "explanation1": "The correct answer is B. Fresh cow's milk is slightly acidic, with a typical pH ranging from 6.5 to 6.7. This acidity is primarily due to the presence of lactic acid produced by bacterial fermentation of lactose, as well as the presence of proteins like casein and various phosphates.",
+      "explanation2": "Option A (pH 4) is incorrect as this would be extremely sour and indicative of spoiled or fermented milk (like yogurt). Option C and D (pH 7 and 7.5) are incorrect as milk is naturally on the acidic side of the neutral point.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "6.5",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "7",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "7.5",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "acidity",
+        "ph_values",
+        "milk_chemistry"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_064",
+      "questionText": "The product of [H+][OH-] at 25C is",
+      "explanation1": "The correct answer is A. The ionic product of water ($K_w$) is defined as the product of the concentrations of hydrogen ions ($H^+$) and hydroxide ions ($OH^-$). At $25^\\circ C$, the value of $K_w$ is exactly $1.0 \\times 10^{-14} mol^2/L^2$. This constant is fundamental to the definition of the pH scale and the relationship between $pH$ and $pOH$.",
+      "explanation2": "Option B is incorrect as $10^{-7}$ is the concentration of $H^+$ or $OH^-$ ions in pure water, not their product. Options C and D are incorrect values that do not correspond to the physical properties of water at standard room temperature.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "10^-14",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "10^-7",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "10^-10",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10^-25",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "ionic_product_of_water",
+        "kw",
+        "auto_ionization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_065",
+      "questionText": "When even a weak base is dissolved in water, it gives its conjugate acid similarly a weak acid in water produces its conjugate base. These conjugate acid base pair is stated by",
+      "explanation1": "The correct answer is C. The concept of conjugate acid-base pairs was independently proposed by Johannes Nicolaus Brønsted and Thomas Martin Lowry in 1923. According to this theory, an acid is a proton ($H^+$) donor and a base is a proton acceptor. When an acid loses a proton, it forms its conjugate base; when a base gains a proton, it forms its conjugate acid.",
+      "explanation2": "Option A is incorrect as Le Chatelier's Principle deals with equilibrium shifts. Option B is incorrect as the common ion effect is an application of equilibrium principles but not the origin of the conjugate pair concept. Option D is incorrect as the Law of Mass Action defines the rate and equilibrium constant expression.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Le-Chatelier's principle",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "common ion effect",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Lowry-Bronsted concept",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "law of mass action",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "bronsted_lowry_theory",
+        "conjugate_pairs",
+        "acid_base_definitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_066",
+      "questionText": "Water and ice are in equilibrium at 0C and pressure is applied at this stage, then",
+      "explanation1": "The correct answer is C. At $0^\\circ C$, water and ice are in equilibrium. Water has a higher density than ice, meaning a given mass of liquid water occupies less volume than the same mass of ice. According to Le Chatelier's Principle, increasing pressure favors the state with lower volume. Therefore, applying pressure shifts the equilibrium to favor the formation of more liquid water.",
+      "explanation2": "Option A is incorrect because the system will respond to the stress of increased pressure by shifting its equilibrium position. Option B is incorrect as evaporation is not favored by pressure and would require heat. Option D is incorrect because forming more ice would increase the volume, further increasing the pressure stress on the system.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equilibrium is not disturbed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Water evaporates",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "More water is formed",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "More ice is formed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_equilibrium",
+        "le_chateliers_principle",
+        "density"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_067",
+      "questionText": "Which of the following is more acidic?",
+      "explanation1": "The correct answer is D. Lemons are highly acidic due to their high concentration of citric acid (about 5-6% by weight), resulting in a pH typically between 2.0 and 3.0. This is significantly more acidic than most other fruits or common food items.",
+      "explanation2": "Options A, B, and C (bananas, apples, bread) are all slightly acidic but to a much lesser degree than lemons. Bananas and apples have pH values roughly between 4.0 and 5.0, while bread is closer to neutral, usually around pH 5.5 to 6.5.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "bananas",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "apples",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "bread",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "lemons",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "acidity",
+        "ph_values",
+        "organic_acids"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_068",
+      "questionText": "Which of the following given a basic buffer?",
+      "explanation1": "The correct answer is D. A basic buffer consists of a weak base and its salt with a strong acid. Ammonium hydroxide ($NH_4OH$) is a weak base, and ammonium chloride ($NH_4Cl$) is its salt with the strong acid $HCl$. This combination provides the $NH_3 / NH_4^+$ conjugate pair necessary to buffer the solution in the basic range.",
+      "explanation2": "Option A is essentially the same as D (since $NH_3$ in water is $NH_4OH$), but D is more explicitly written as base + salt. Option B is a mixture of a strong base and a neutral salt, which is not a buffer. Option C is an acidic buffer ($CH_3COOH / CH_3COONa$).",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "NH3 + NH4Cl",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "NaOH + NaCl",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "CH3COOH + CH3COONa",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "NH4OH + NH4Cl",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "basic_buffers",
+        "ammonium_buffer",
+        "buffer_identification"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_069",
+      "questionText": "An equilibrium constant of 10^-3 for a reaction means that the reaction is",
+      "explanation1": "The correct answer is C. The magnitude of the equilibrium constant $K_c$ indicates the extent of a reaction. A small $K_c$ (such as $10^{-3}$) means that the concentration of reactants is much larger than that of products at equilibrium ($[Reactants] \\gg [Products]$). This indicates that the reaction is unfavorable for product formation and does not proceed far toward completion.",
+      "explanation2": "Option A is incorrect because 50% conversion would yield a $K_c$ closer to 1 (depending on stoichiometry). Option B is incorrect as a favorable reaction has a large $K_c$ ($K_c > 10^3$). Option D is incorrect because $K_c$ is a thermodynamic parameter relating to the extent of reaction, not a kinetic one relating to speed.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "one that will have 50% product and 50% reactant at equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "one that is very favorable and will have mostly product at equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "one that is unfavorable and will not have very much product at equilibrium",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "the equilibrium constant only relates to the speed of a reaction and not to the amount of product formed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "equilibrium_constant",
+        "reaction_extent"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_070",
+      "questionText": "The relationship between Kp and Kc is given by",
+      "explanation1": "The correct answer is A. For gaseous reactions, the equilibrium constants $K_p$ (in terms of partial pressures) and $K_c$ (in terms of molar concentrations) are related by the equation $K_p = K_c (RT)^{\\Delta n}$. Here, $R$ is the gas constant, $T$ is the absolute temperature, and $\\Delta n$ is the change in the number of moles of gaseous products minus gaseous reactants.",
+      "explanation2": "Option B and D are incorrect as they use a negative exponent $-\\Delta n$, which is mathematically incorrect for this derivation. Option C is incorrect as it reverses the relationship; the correct form for $K_c$ would be $K_c = K_p (RT)^{-\\Delta n}$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kp = Kc (RT)^Δn",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Kp = Kc (RT)^-Δn",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Kc = Kp (RT)^Δn",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Kp = Kc (RT)^-Δn",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gas_laws",
+        "kp_and_kc",
+        "equilibrium_constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_071",
+      "questionText": "Le-Chatelier's principle is sometimes known as",
+      "explanation1": "The correct answer is B. Le Chatelier's Principle is sometimes referred to as the 'Law of Mobile Equilibrium' because it describes how a 'mobile' equilibrium system adjusts itself to counteract any change (stress) applied to it, such as changes in concentration, pressure, or temperature.",
+      "explanation2": "Option A and C are incorrect as the Law of Mass Action and the Law of Active Mass are synonyms that refer to the rate of reaction being proportional to the concentrations of reactants, which is a different concept than the shifting of equilibrium described by Le Chatelier.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Law of mass action",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Law of mobile equilibrium",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Law of active mass",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "le_chateliers_principle",
+        "equilibrium_theories",
+        "mobile_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_072",
+      "questionText": "Who studied the effect of temperature on equilibrium?",
+      "explanation1": "The correct answer is A. Jacobus Henricus van 't Hoff was the first to quantitatively describe the effect of temperature on the equilibrium constant through the van 't Hoff equation: $\\frac{d(\\ln K)}{dT} = \\frac{\\Delta H^\\circ}{RT^2}$. This equation shows how $K$ increases with $T$ for endothermic reactions and decreases for exothermic ones.",
+      "explanation2": "Option B (Haber) is known for the industrial synthesis of ammonia. Option C (Arrhenius) is known for the effect of temperature on reaction rates ($k$), not equilibrium constants ($K$). Option D (Lewis) is known for the electron-pair theory of acids and bases.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Van't Hoff",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Haber",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Arrhenius",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Lewis",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "thermodynamics",
+        "temperature_effects",
+        "van_t_hoff_equation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_073",
+      "questionText": "In a reversible chemical reaction having two reactants in equilibrium, if the concentration of the reactants are doubled then the equilibrium constant will",
+      "explanation1": "The correct answer is D. The equilibrium constant $K_c$ is a characteristic property of a reaction that depends solely on temperature. Changing the concentrations of reactants or products will cause the equilibrium position to shift (according to Le Chatelier's Principle), but once the new equilibrium is established, the ratio of concentrations defined by $K_c$ will return to the same value.",
+      "explanation2": "Options A, B, and C are incorrect because they suggest that $K_c$ is a function of concentration. $K_c$ is defined as the ratio of concentrations at equilibrium; if initial concentrations are doubled, the equilibrium concentrations will adjust such that their ratio remains constant at a given temperature.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Also be doubled",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Be halved",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Become one fourth",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Remains the same",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "concentration_effects",
+        "kc_invariance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_074",
+      "questionText": "The equilibrium constant for a reversible chemical reaction at a given temperature",
+      "explanation1": "The correct answer is C. For any reversible chemical reaction, the value of the equilibrium constant ($K_c$) at a specific temperature is constant and does not depend on the initial concentrations of the reactants or products. Whether you start with only reactants, only products, or a mixture of both, the system will reach an equilibrium state where the concentration ratio equals $K_c$.",
+      "explanation2": "Options A and B are incorrect because while the *equilibrium concentrations* depend on the initial amounts, the *ratio* of these concentrations ($K_c$) does not. Option D is incorrect as $K_c$ is the defining characteristic of a chemical reaction's equilibrium state at a given temperature.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Depends on the initial concentration of the reactants",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Depends on the concentration of one of the products at equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Does not depend on the initial concentrations of reactants",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Is not characteristic of the reaction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "initial_conditions",
+        "kc_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_075",
+      "questionText": "A chemical reaction A <-> B is said to be in equilibrium when",
+      "explanation1": "The correct answer is D. A chemical system is in a state of dynamic equilibrium when the rate of the forward reaction ($A \\rightarrow B$) is exactly equal to the rate of the backward reaction ($B \\rightarrow A$). At this point, the concentrations of both A and B remain constant over time because they are being formed and consumed at the same speed.",
+      "explanation2": "Option A is incorrect as 'complete conversion' implies an irreversible reaction. Options B and C are incorrect because equilibrium does not require any specific percentage of conversion (like 50% or 10%); the specific ratio at equilibrium is determined by the value of $K_c$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Complete conversion of A to B has taken place",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Conversion of A to B is only 50% complete",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Only 10% conversion of A to B has taken place",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The rate of transformation of A to B is just equal to rate of transformation of B to A in the system",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "reversible_reactions",
+        "reaction_rates",
+        "dynamic_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_076",
+      "questionText": "For the reaction 2A(g) + B(g) <-> 3C(g) + D(g) two moles each of A and B were taken into a flask. The following must always be true when the system attained equilibrium",
+      "explanation1": "The correct answer is B. Consider the stoichiometry: $2A + B \\rightleftharpoons 3C + D$. If we start with 2 moles of A and 2 moles of B, they react in a 2:1 ratio. For every $x$ amount of B that reacts, $2x$ amount of A must react. Therefore, A is consumed twice as fast as B. Since we started with equal amounts, the remaining concentration of A at equilibrium will always be less than that of B ($[A] < [B]$).",
+      "explanation2": "Option A is incorrect because equal amounts of A and B are only consumed if the stoichiometry is 1:1. Option C is incorrect as the concentration of products depends on the extent of the reaction, which isn't defined here. Option D is incorrect as A is the reactant being consumed more rapidly.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "[A] = [B]",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "[A] < [B]",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "[B] < [C]",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "[A] > [B]",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_extent",
+        "equilibrium_stoichiometry",
+        "limiting_reactants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_077",
+      "questionText": "In a chemical reaction N2 + 3H2 <-> 2NH3 at equilibrium point",
+      "explanation1": "The correct answer is D. In the Haber process ($N_2 + 3H_2 \\rightleftharpoons 2NH_3$), equilibrium is reached when the rate of formation of ammonia equals the rate of its decomposition into nitrogen and hydrogen. This means that in any given interval of time, the amount of $NH_3$ produced is exactly balanced by the amount that breaks down, resulting in no net change in concentration.",
+      "explanation2": "Option A and B are incorrect as the reactants react according to their stoichiometric coefficients (1:3 by volume/moles), not in equal volumes or masses. Option C is incorrect because chemical equilibrium is dynamic, not static; the reactions continue to occur at the molecular level.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equal volumes of N2 and H2 are reacting",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Equal masses of N2 and H2 are reacting",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The reaction has stopped",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The same amount of ammonia is formed as is decomposed into N2 and H2",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "haber_process",
+        "dynamic_equilibrium",
+        "ammonia_synthesis"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_078",
+      "questionText": "When pressure is applied to the equilibrium system Ice <-> Water. Which of the following phenomenon will happen?",
+      "explanation1": "The correct answer is C. The equilibrium between ice and water is sensitive to pressure. Because water has a higher density than ice, it occupies a smaller volume. Applying pressure shifts the equilibrium toward the side with less volume (the denser phase) to relieve the stress. Thus, more ice melts to form liquid water when pressure is increased.",
+      "explanation2": "Option A is incorrect because forming ice would increase the volume, which is prevented by the external pressure. Option B is incorrect as pressure generally favors the liquid state over the gaseous state. Option D is incorrect because a new equilibrium state will be established under the new conditions.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "More ice will be formed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Water will evaporate",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "More water will be formed",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Equilibrium will not be formed",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "phase_equilibrium",
+        "le_chateliers_principle",
+        "density_of_water"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_079",
+      "questionText": "For equilibrium 2NO2(g) <-> N2O4(g) + 14.6 kcal increase in temperature would",
+      "explanation1": "The correct answer is B. The reaction $2NO_2(g) \\rightleftharpoons N_2O_4(g) + 14.6\\ kcal$ is exothermic in the forward direction. According to Le Chatelier's Principle, increasing the temperature adds energy to the system. The system will shift in the endothermic direction (the reverse direction) to absorb this extra heat. This favors the decomposition of $N_2O_4$ back into $NO_2$.",
+      "explanation2": "Option A is incorrect because favoring the formation of $N_2O_4$ would release more heat, further raising the temperature. Option C is incorrect as temperature always affects the equilibrium position of a reaction with a non-zero enthalpy change. Option D is incorrect as the reaction does not stop; it simply reaches a new equilibrium state.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Favor the formation of N2O4",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Favor the decomposition of N2O4",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Not alter the equilibrium",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Stop the reaction",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature_effects",
+        "exothermic_reactions",
+        "equilibrium_shift"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_080",
+      "questionText": "Which of the following factors will favour the reverse reaction in a chemical equilibrium?",
+      "explanation1": "The correct answer is B. According to Le Chatelier's Principle, if the concentration of a substance in an equilibrium system is increased, the system will shift in a direction that tends to consume that substance. Increasing the concentration of a product adds 'stress' to the right side of the equation, causing the equilibrium to shift to the left (the reverse reaction).",
+      "explanation2": "Option A is incorrect because increasing the concentration of a reactant favors the forward reaction to consume the excess reactant. Option C is incorrect as removing a product also favors the forward reaction (to replace the lost product). Option D is a null choice.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase in concentration of one of the reactants",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Increase in concentration of one of the products",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Removal of one of the products regularly",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "le_chateliers_principle",
+        "equilibrium_shift",
+        "concentration_effects"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_081",
+      "questionText": "Two moles of HI was heated in a sealed tube at 440C till the equilibrium was reached. HI was found to be 22% decomposed. The equilibrium constant for dissociation is",
+      "explanation1": "The correct answer is C. For $2HI \\rightleftharpoons H_2 + I_2$, if 22% of 2 moles of $HI$ decomposes, then $0.44$ moles react. Remaining $HI = 2 - 0.44 = 1.56$ moles. Formed $H_2 = 0.22$ moles and $I_2 = 0.22$ moles (from stoichiometry). $K_c = \\frac{[H_2][I_2]}{[HI]^2} = \\frac{(0.22)(0.22)}{(1.56)^2} = \\frac{0.0484}{2.4336} \\approx 0.0199$.",
+      "explanation2": "Options A, B, and D are incorrect mathematical results. Specifically, Option B ($0.0796$) might result from misidentifying the stoichiometric coefficients or the mole balance. Option C accurately reflects the equilibrium constant calculation based on the percentage dissociation provided.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.282",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.0796",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.0199",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "1.99",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "kc_calculation",
+        "dissociation_constant",
+        "equilibrium_calculations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_082",
+      "questionText": "The state of equilibrium refers to",
+      "explanation1": "The correct answer is B. Chemical equilibrium is a dynamic state. This means that the forward and reverse reactions have not stopped; rather, they are occurring at exactly the same rate. This results in a state where there is no macroscopic change in the system (concentrations remain constant), but there is continuous activity at the microscopic level.",
+      "explanation2": "Option A and C are incorrect because 'static' or 'stationary' states imply that all movement or reaction has ceased, which contradicts the kinetic nature of chemical processes. Option D is incorrect as inertness refers to a lack of reactivity, whereas equilibrium involves active but balanced reactivity.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "State of rest",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Dynamic state",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Stationary state",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "State of inertness",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "reaction_kinetics",
+        "dynamic_equilibrium",
+        "equilibrium_nature"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_083",
+      "questionText": "For a reaction H2 + I2 <-> 2HI at 721K, the value of equilibrium constant is 50. If 0.5 moles each of H2 and I2 is added in the system the value of equilibrium constant will be",
+      "explanation1": "The correct answer is C. The equilibrium constant $K_c$ is a function only of temperature for a given chemical reaction. Adding more reactants (like $H_2$ and $I_2$) or products will shift the equilibrium position according to Le Chatelier's Principle, but once the new equilibrium is reached, the ratio of the concentrations will still equal the same constant value of 50 at 721K.",
+      "explanation2": "Options A, B, and D are incorrect as they assume that $K_c$ changes with concentration. $K_c$ is an intensive property for a specific reaction at a specific temperature. Changes in the amount of substance present only affect the position of equilibrium, not the constant itself.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.02",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "0.5",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "50",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "25",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "concentration_effects",
+        "kc_invariance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_084",
+      "questionText": "In which of the following cases, the reaction goes farthest to completion?",
+      "explanation1": "The correct answer is A. The magnitude of the equilibrium constant $K$ indicates the extent to which reactants are converted into products. A large value of $K$ (such as $10^3$) means that at equilibrium, the concentration of products is much greater than the concentration of reactants. Therefore, the reaction with the largest $K$ value goes farthest toward completion.",
+      "explanation2": "Option B is incorrect because a small $K$ ($10^{-2}$) means the reaction barely proceeds. Option C ($K=10$) and D ($K=10^0=1$) indicate moderate conversion, but significantly less than the reaction with $K=10^3$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "K = 10^3",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "K = 10^-2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "K = 10",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "K = 10^0",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "reaction_extent",
+        "kc_magnitude"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_085",
+      "questionText": "In an exothermic reaction, a 10C rise in temperature will",
+      "explanation1": "The correct answer is A. For an exothermic reaction ($\\Delta H < 0$), increasing the temperature shifts the equilibrium to the left (toward reactants) according to Le Chatelier's Principle. This decrease in the equilibrium concentration of products and increase in reactants leads to a decrease in the numerical value of the equilibrium constant $K_c$.",
+      "explanation2": "Option B is incorrect because doubling $K_c$ for a $10^\\circ C$ rise is a rule of thumb for reaction rates ($k$), not equilibrium constants. Option C is incorrect because temperature is the primary factor that changes $K_c$. Option D is incorrect because an increase in $K_c$ only occurs for endothermic reactions when temperature rises.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decrease the value of equilibrium constant",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Double the value of Kc",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Not produce any change in Kc",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Produce some increase in Kc",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "temperature_effects",
+        "exothermic_reactions",
+        "equilibrium_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_086",
+      "questionText": "The factor which changes equilibrium constant of the reaction N2(g) + 3H2(g) <-> 2NH3(g) is",
+      "explanation1": "The correct answer is C because the equilibrium constant, $K_c$ or $K_p$, is a temperature-dependent parameter. For any given chemical equilibrium, the ratio of product concentrations to reactant concentrations at equilibrium remains constant unless the temperature is altered. This is because temperature changes the rate constants of the forward and backward reactions to different extents, depending on the enthalpy change ($\\Delta H$) of the reaction.",
+      "explanation2": "Options A, B, and D are incorrect because they do not change the numerical value of the equilibrium constant. While changes in pressure or concentration (amount of reactants) shift the position of equilibrium according to Le Chatelier's Principle, the ratio defined by the equilibrium constant remains the same once a new equilibrium is established. A catalyst only speeds up the attainment of equilibrium by lowering the activation energy for both directions equally, without affecting the final equilibrium composition or the constant itself.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Amounts of N2 and H2",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Temperature",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Catalyst",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "equilibrium_constant",
+        "le_chateliers_principle",
+        "chemical_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_087",
+      "questionText": "At certain temperature, 50% of HI is dissociated into H2 and I2 the equilibrium constant is",
+      "explanation1": "The correct answer is D because the equilibrium constant for the dissociation of $HI$ can be calculated using the initial and equilibrium concentrations. For the reaction $2HI \\rightleftharpoons H_2 + I_2$, if 50% of 1 mole of $HI$ dissociates, the equilibrium amounts are $[HI] = 0.5$, $[H_2] = 0.25$, and $[I_2] = 0.25$. Substituting these into the expression $K_c = \\frac{[H_2][I_2]}{[HI]^2}$, we get $K_c = \\frac{0.25 \\times 0.25}{(0.5)^2} = \\frac{0.0625}{0.25} = 0.25$.",
+      "explanation2": "Options A, B, and C are incorrect because they do not match the stoichiometric calculation based on a 50% dissociation rate. If the dissociation were 100%, the value would be different, and if the stoichiometry of the reaction were ignored (such as not squaring the $[HI]$ term), an incorrect result would be obtained. $K_c = 0.25$ is the unique mathematical result for a 50% dissociation of a reactant in a $2:1:1$ stoichiometric ratio.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.0",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3.0",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "0.5",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "0.25",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "chemical_equilibrium",
+        "equilibrium_constant_calculation",
+        "dissociation_of_hi"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_088",
+      "questionText": "The reaction 2SO2 + O2 <-> 2SO3 will be favored by",
+      "explanation1": "The correct answer is B because the synthesis of $SO_3$ from $SO_2$ and $O_2$ is an exothermic reaction ($\\Delta H < 0$) and involves a decrease in the number of moles of gas (3 moles of reactants to 2 moles of products). According to Le Chatelier's Principle, a decrease in temperature favors the exothermic direction, while high pressure favors the side with fewer moles of gas. Therefore, low temperature and high pressure maximize the yield of $SO_3$.",
+      "explanation2": "Options A, C, and D are incorrect because they violate the principles of equilibrium shift. High temperature would favor the endothermic reverse reaction, leading to the decomposition of $SO_3$. Low pressure would favor the side with more moles (the reactants), reducing the yield. While high pressure is correct in option D, the accompanying high temperature makes it less favorable for the forward exothermic process compared to option B.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "High temperature and low pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Low temperature and high pressure",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Low temperature and low pressure",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "High temperature and high pressure",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "le_chateliers_principle",
+        "chemical_equilibrium",
+        "contact_process"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "DOGAR_ECAT_CHEM_9_089",
+      "questionText": "When H2 and I2 are mixed and equilibrium is attained, then",
+      "explanation1": "The correct answer is D because none of the statements accurately describe the state of dynamic equilibrium for the reaction $H_2 + I_2 \\rightleftharpoons 2HI$. At equilibrium, the rates of the forward and reverse reactions are equal, and the concentrations of reactants and products become constant, but they are not necessarily equal. The reaction does not stop; it continues at the molecular level with no net change in macroscopic properties.",
+      "explanation2": "Option A is incorrect because the amount of $HI$ formed depends on the stoichiometry and initial concentrations, not necessarily equaling the amount of $H_2$ dissociated in simple terms of mass. Option B and C are incorrect because equilibrium is a dynamic state; the dissociation of $HI$ and the formation of $HI$ continue indefinitely at equal rates. The reaction never 'stops completely' in a closed system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Amount of HI formed is equal to the amount of H2 dissociated",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "HI dissociation stops",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The reaction stops completely",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "chemical_equilibrium",
+        "dynamic_equilibrium",
+        "hydrogen_iodide_synthesis"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:36:46.194Z",
+    "totalQuestions": 89
+  }
+}

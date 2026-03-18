@@ -1,0 +1,2007 @@
+{
+  "name": "Electrostatics",
+  "slug": "2y-ch12-electrostatics",
+  "sortOrder": 12,
+  "isFreeDemo": false,
+  "questions": [
+    {
+      "sourceId": "OETP_PHY_2_039",
+      "questionText": "Electric flux is positive when",
+      "explanation1": "By convention in electrostatics, electric flux $\\Phi$ is considered positive when the electric field lines are directed outwards from a closed surface. This corresponds to a positive net charge enclosed within the surface ($Q > 0$). Inward directed lines signify negative flux and an enclosed negative charge.",
+      "explanation2": "Option A is incorrect as inward lines define negative flux. Option C is incorrect because the sign of flux is explicitly dependent on the relative orientation of the field vector and the outward-pointing area vector ($\\Phi = \\vec{E} \\cdot \\vec{A}$).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Field lines are directed inwards",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Field line are directed outwards",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "It does not depend on direction of field lines",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_flux",
+        "gauss_law",
+        "vector_area"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_040",
+      "questionText": "An electron is placed between two charged plates the upper plate is positively charged and the lower plate is negative charged. The electron will",
+      "explanation1": "The upper plate is positive and the lower is negative, creating a downward electric field $\\vec{E}$. An electron carries a negative charge $-e$, and the force on it is $\\vec{F} = q\\vec{E} = (-e)\\vec{E}$. This force acts in the opposite direction to the field lines. Therefore, the electron will be accelerated upwards toward the positive plate.",
+      "explanation2": "Option A is incorrect because negative charges are repelled by negative plates and attracted to positive ones. Option C is incorrect because an electric force exists that must cause acceleration according to Newton's Second Law. Option D is invalid.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deflect downwards",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Deflect upwards",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Go straight",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "electrostatic_force",
+        "motion_of_charges"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_016",
+      "questionText": "If magnitude of charges is doubled and distance between them is halved, the force between them will become?",
+      "explanation1": "Coulomb's Law states $F = k \\frac{q_1 q_2}{r^2}$. If both charges are doubled ($2q_1, 2q_2$) and the distance is halved ($r/2$), the new force $F'$ becomes $k \\frac{(2q_1)(2q_2)}{(r/2)^2} = k \\frac{4q_1 q_2}{r^2/4} = 16 \\left( k \\frac{q_1 q_2}{r^2} \\right) = 16F$. The force increases by a factor of 16 due to the direct proportionality to the product of charges and the inverse square law for distance.",
+      "explanation2": "Option A, B, and C fail to account for the combined effect of both changes. Doubling both charges alone would increase force by 4, and halving the distance alone would increase force by 4. Their combined effect is a multiplicative product ($4 \\times 4 = 16$), not an additive one.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$F$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$4F$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$8F$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$16F$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrostatic_force",
+        "coulombs_law",
+        "inverse_square_law"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_017",
+      "questionText": "Unit of capacitance is:",
+      "explanation1": "The SI unit of capacitance is the Farad ($F$), named after Michael Faraday. One Farad is defined as the capacitance of a capacitor that stores one Coulomb of charge when a potential difference of one Volt is applied across its plates ($1 F = 1 C/V$). Because the Farad is a very large unit, practical capacitors are often rated in $\\mu F$ or $pF$.",
+      "explanation2": "Option B is the unit of electric charge. Option C is the unit of electric potential and electromotive force. Option D is the unit of electrical resistance. These units represent distinct physical quantities in electromagnetism and are not interchangeable with capacitance.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Farad",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Coulomb",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Volt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Ohm",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electrostatics",
+        "capacitance"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_018",
+      "questionText": "Electric potential is a ______ quantity.",
+      "explanation1": "Electric potential is defined as the work done per unit charge in bringing a test charge from infinity to a point in an electric field. Since work and charge are both scalar quantities, electric potential is a scalar quantity. It represents the potential energy per unit charge at a point in space and does not have a spatial direction. Option B is incorrect because electric potential lacks direction, unlike the electric field which is a vector. Option C is incorrect because potential is a derived quantity, not a base SI quantity.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Scalar",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Vector",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Basic",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "electric_potential",
+        "scalars_and_vectors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_019",
+      "questionText": "Flux passing through an area does not depend upon",
+      "explanation1": "The total electric flux passing through a closed surface is determined solely by the enclosed charge and the permittivity of the medium, as stated by Gauss's Law ($\\Phi = q/\\varepsilon$). The geometry or shape of the surface does not affect the net flux, as any closed surface enclosing the same charge will be intersected by the same number of field lines.",
+      "explanation2": "Option A is incorrect because flux is directly proportional to the enclosed charge. Option C is incorrect because the medium's permittivity affects the field strength and thus the flux. Option D is incorrect because the dependence on charge and medium is a fundamental aspect of Gauss's Law.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Charge enclosed",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Shape of hypothetical surface",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Medium",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and c",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_flux",
+        "gauss_law",
+        "gaussian_surface"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_038",
+      "questionText": "Which of the following can't be used as a dielectric in a capacitor",
+      "explanation1": "A dielectric must be an electrical insulator to prevent the flow of charge between the plates of a capacitor while allowing for polarization. Iron is a metallic conductor; if used as a dielectric, it would create a short circuit between the plates, discharging the capacitor and preventing it from storing energy.",
+      "explanation2": "Options A (Air) and B (Wax) are excellent insulators and are commonly used as dielectrics. Option D is incorrect because only iron among the list is a conductor. The primary function of a dielectric is to increase capacitance without allowing current flow.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Air",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Wax",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Iron",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "All of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "dielectrics",
+        "conductors_and_insulators"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_001",
+      "questionText": "Unit of $CV^2$ is equivalent to that of?",
+      "explanation1": "The expression $\\frac{1}{2}CV^2$ represents the energy stored in a capacitor. Since energy is the capacity to do work, its unit is the Joule ($J$). Dimensional analysis confirms this: $C = [M^{-1}L^{-2}T^4I^2]$ and $V = [ML^2T^{-3}I^{-1}]$, thus $CV^2 = [ML^2T^{-2}]$, which corresponds exactly to the dimensions of energy. While work and energy share the same units, in the context of electrostatics, $CV^2$ is fundamentally defined as energy stored in a capacitor, making Energy the most direct and appropriate answer. Option C is incorrect because power is the rate of energy transfer ($J/s$), which involves an additional time dimension. Option D is false as a clear physical equivalence exists.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energy",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Work",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Power",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units_and_dimensions",
+        "capacitance",
+        "electrostatic_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_002",
+      "questionText": "Two identical conducting spheres A and B carry equal charge Q. They are separated by a distance much larger than their diameters. A third identical conducting sphere C carries charge 2Q. Sphere C is first touched to A, then to B, and finally removed. As a result, the electrostatic force between A and B, which was originally F, becomes:",
+      "explanation1": "Initially, $F = k \\frac{Q^2}{r^2}$. When $C$ (charge $2Q$) touches $A$ (charge $Q$), they share charge equally: $Q_A' = Q_C' = \\frac{Q+2Q}{2} = 1.5Q$. When $C$ (now $1.5Q$) touches $B$ (charge $Q$), they share: $Q_B' = Q_C'' = \\frac{1.5Q+Q}{2} = 1.25Q$. The new force is $F' = k \\frac{(1.5Q)(1.25Q)}{r^2} = k \\frac{(3/2)(5/4)Q^2}{r^2} = \\frac{15}{8}F$.",
+      "explanation2": "Option A is incorrect because it underestimates the charge transfer. Option C and D fail to account for the sequential nature of the contact, where the charge on sphere C changes after the first contact with A before it interacts with B. The principle of conservation of charge and equal distribution among identical conductors must be applied at each step.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$F/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$15F/8$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$5F/7$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$2F/5$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatic_force",
+        "coulombs_law",
+        "charging_by_conduction"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_003",
+      "questionText": "If the electric field is $E = F/q$ then $q$ is?",
+      "explanation1": "By definition, the electric field $\\vec{E}$ is the force experienced per unit charge, expressed as $\\vec{E} = \\frac{\\vec{F}}{q}$. Comparing this to the given relation $E = F/q$, it is evident that $F$ represents the force and $q$ represents the positive test charge used to measure the field intensity at a point. Option B is incorrect because while a negative charge could be used, the standard definition of electric field intensity relies on a positive test charge. Option C is incorrect as it assigns the denominator to force, which would result in units of $C/N$, the inverse of field strength. Option D is invalid given the direct correspondence with the field formula.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive test charge",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Negative charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Force",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "test_charge",
+        "electric_field_intensity",
+        "electrostatic_definitions"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_004",
+      "questionText": "In $E = F/Q$, the charge is",
+      "explanation1": "In the definition of electric field $\\vec{E} = \\frac{\\vec{F}}{Q}$, the charge $Q$ refers to the charge experiencing the electrostatic force. Physically, any charge—whether positive or negative—will experience a force in an electric field. The sign of the charge determines the direction of the force relative to the field lines but does not restrict the validity of the equation.",
+      "explanation2": "Option A is incorrect because it confuses the general charge $Q$ with the convention of using a 'positive test charge' for mapping. Option B is wrong as negative charges are equally susceptible to electric fields. Option D is logically inconsistent as a 'charge less' entity cannot experience an electrostatic force defined by $F = QE$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Always positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Always negative",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Can be positive or negative",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Charge less",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "electrostatic_force",
+        "charge_properties"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_005",
+      "questionText": "Two negative charges are placed at a distance $d$. A third positive charge is placed exactly midway between them. This positive charge will be in ______ equilibrium.",
+      "explanation1": "A positive charge placed midway between two equal negative charges experiences zero net force at equilibrium. However, if displaced slightly along the line joining the charges, the attractive force from the nearer negative charge increases while that from the farther charge decreases. This net force pulls the charge further from equilibrium, satisfying the criteria for unstable equilibrium.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stable",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Unstable",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Neutral",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coulombs_law",
+        "electrostatic_equilibrium",
+        "stable_unstable_equilibrium"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_006",
+      "questionText": "If the potential difference across a capacitor with capacitance $C$ is 4 V, how much charge accumulates on each plate?",
+      "explanation1": "The fundamental relationship for a capacitor is $Q = CV$. Substituting $V = 4$ V: $Q = C \\times 4 = 4C$. This charge resides as $+4C$ on one plate and $-4C$ on the other. The capacitance $C$ determines how much charge accumulates per unit voltage.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4C$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$2C$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$8C$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatic_potential",
+        "capacitance",
+        "charge_accumulation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_007",
+      "questionText": "Two positive charges are separated by 3m. Another positive charge is placed between them. If the charge is moved along y axis the system will be in ______ equilibrium",
+      "explanation1": "For a positive charge placed between two fixed positive charges, displacement along the y-axis (perpendicular to the joining line) results in a net repulsive force away from the origin. The y-components of the forces from the two fixed charges add up and point in the direction of displacement, pushing the charge further away, thus indicating unstable equilibrium.",
+      "explanation2": "Option A is incorrect because a restoring force towards the center is required for stability, whereas here the force is outward. Option C is incorrect as the force magnitude changes with position. Option D is incorrect because for any positive test charge, the geometric arrangement results in an unstable configuration along the transverse axis.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stable",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Unstable",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Neutral",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Depends on charge",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coulombs_law",
+        "electrostatic_equilibrium",
+        "vector_addition_of_forces"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_008",
+      "questionText": "Product of R and C is",
+      "explanation1": "The product of resistance ($R$) and capacitance ($C$) defines the time constant ($\\tau = RC$) of an RC circuit. Dimensional analysis shows that $R = V/I = [ML^2T^{-3}I^{-2}]$ and $C = Q/V = [M^{-1}L^{-2}T^4I^2]$. Multiplying these yields $[T]$, which is the dimension of time, measured in seconds.",
+      "explanation2": "Option B is incorrect as mass has dimensions of $[M]$. Option C is incorrect because current has dimensions of $[I]$. Option D is incorrect because the product $RC$ has the specific SI unit of seconds and is not a dimensionless quantity, representing the time required to charge a capacitor to approximately 63% of its maximum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Time",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Mass",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Current",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Unit less",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "rc_circuits",
+        "time_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_009",
+      "questionText": "Electric intensity between two plates of a capacitor equals:",
+      "explanation1": "Applying Gauss's Law to the parallel plates of a capacitor, the electric field intensity $E$ is uniform in the region between them. It is given by $E = \\frac{\\sigma}{\\varepsilon_0}$, where $\\sigma$ is the surface charge density and $\\varepsilon_0$ is the permittivity of free space. This assumes the plates are large enough to neglect edge effects.",
+      "explanation2": "Option B is incorrect because it suggests a linear product which is dimensionally inconsistent with field strength. Option C is the reciprocal of the correct relation and does not satisfy the units of $V/m$ or $N/C$. Option D is incorrect as the standard derivation from Gauss's Law yields $\\sigma/\\varepsilon_0$.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{\\sigma}{\\varepsilon_0}$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\sigma \\varepsilon_0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{\\varepsilon_0}{\\sigma}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gauss_law",
+        "electric_intensity",
+        "capacitor_plates"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_010",
+      "questionText": "Energy stored in capacitor is represented by:",
+      "explanation1": "The work done in charging a capacitor is stored as electrostatic potential energy. Since the potential increases linearly with charge ($V = q/C$), the total energy $U$ is the integral $\\int V dq$, which evaluates to $U = \\frac{1}{2}QV$. This can also be expressed as $\\frac{1}{2}CV^2$ or $\\frac{Q^2}{2C}$ using the relation $Q = CV$.",
+      "explanation2": "Option B and C use incorrect coefficients (1/3 and 1/4) that do not arise from the integration of the linear potential-charge relationship. Option D is dimensionally incorrect because $vq^2$ would result in units of $J \\cdot C$, which do not represent energy. The factor of $1/2$ is crucial as it represents the average potential during the charging process.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{2}qv$",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{3}qv$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{4}qv$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{2}vq^2$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "work_done",
+        "capacitance",
+        "electrostatic_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_011",
+      "questionText": "For a proton moving in the direction of the electric field",
+      "explanation1": "Electric field lines point from regions of high electric potential to regions of low electric potential. A proton, being positively charged, naturally experiences a force in the direction of the field. As it moves with the field, it transitions to a lower potential ($V$ decreases). Consequently, its potential energy $U = qV$ also decreases as it converts to kinetic energy.",
+      "explanation2": "Options A, B, and C are incorrect because they contradict the fundamental principle that positive charges move toward lower potential to minimize their potential energy. An increase in potential energy would require external work against the field, and an increase in electric potential would imply moving against the field lines.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its potential energy increases and its electric potential decreases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Its potential energy increases and its electric potential increases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Its potential energy decreases and its electric potential increases",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Its potential energy decreases and its electric potential decreases",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "potential_energy",
+        "motion_of_charges",
+        "electric_potential"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_012",
+      "questionText": "If electron is moving along positive x axis and where $V = 5x + 3$ then it",
+      "explanation1": "The electric field is the negative gradient of the potential, $E = -\\frac{dV}{dx}$. Given $V = 5x + 3$, we find $E = -5$ N/C (pointing along the negative x-axis). An electron carries a negative charge $-e$, so the force $\\vec{F} = q\\vec{E} = (-e)(-5\\hat{i}) = 5e\\hat{i}$. Since the force is in the same direction as the motion (+x axis), the electron speeds up.",
+      "explanation2": "Option A and B are incorrect because there is no component of the electric field along the y-axis to cause vertical deflection. Option C is incorrect because the force acts in the direction of velocity, increasing the kinetic energy rather than opposing it. The acceleration is constant and positive in the direction of motion.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deflect down",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Deflect up",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Speed down",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Speed up",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electric_field",
+        "potential_gradient",
+        "acceleration_of_charges"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_013",
+      "questionText": "If a potential difference of V appears on the plates of a capacitor with capacitance C, then energy stored will be:",
+      "explanation1": "The electrostatic energy $U$ stored in a capacitor is given by the formula $U = \\frac{1}{2}CV^2$. This energy is stored in the electric field established between the plates. The formula is derived from the work required to move increment of charge $dq$ across a potential difference $v$, which is $dW = v dq = (\\frac{q}{C}) dq$. Integrating from 0 to $Q$ yields the result.",
+      "explanation2": "Option A is incorrect because it omits the factor of $1/2$ which arises from the average potential during charging. Option C is dimensionally inconsistent as $C^2V$ does not yield units of Joules. Option D is incorrect because $\\frac{1}{2}CV^2$ is a standard and universally accepted physical relation for capacitive energy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2CV^2$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{2}CV^2$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{2}C^2V$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "electrostatic_energy",
+        "energy_storage"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_014",
+      "questionText": "The unit of the product of RC in the charging of a capacitor is:",
+      "explanation1": "In the context of charging and discharging capacitors, the product of resistance ($R$) and capacitance ($C$) is known as the time constant ($\\tau$). The SI unit for resistance is the Ohm ($\\Omega$) and for capacitance is the Farad ($F$). Multiplying them results in $(\\text{Volt}/\\text{Ampere}) \\times (\\text{Coulomb}/\\text{Volt}) = \\text{Coulomb}/\\text{Ampere} = \\text{second}$.",
+      "explanation2": "Option A is the unit of resistance only. Option B is the unit of capacitance only. Option D is incorrect because the product $RC$ has a clear physical dimension of time, which is essential for determining the rate at which the voltage across a capacitor approaches its final value in an exponential process.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ohm",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Farad",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Second",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of the above",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "units",
+        "rc_circuits",
+        "time_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_015",
+      "questionText": "Flux passing through an area does not depend upon",
+      "explanation1": "According to Gauss's Law, the total electric flux $\\Phi_e$ through a closed surface is equal to the net charge enclosed divided by the permittivity of the medium ($\\Phi_e = \\frac{q}{\\varepsilon_0}$). This flux is independent of the size or shape of the hypothetical Gaussian surface, provided it encloses the same amount of charge.",
+      "explanation2": "Option A is incorrect because the flux depends on the permittivity of the medium. Option C is incorrect as the number of field lines is a geometric representation of the flux itself. The shape of the surface is merely a mathematical convenience and does not influence the physical quantity of flux passing through it.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Medium",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Shape of hypothetical surface",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Numbers of line passing through the area",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_flux",
+        "gauss_law",
+        "gaussian_surface"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_020",
+      "questionText": "If voltage of a capacitor is 60V then what will be the voltage if diamond is present as dielectric",
+      "explanation1": "For an isolated capacitor with a fixed charge $Q$, the introduction of a dielectric material like diamond increases the capacitance ($C = \\varepsilon_r C_0$). Since $V = Q/C$, and the dielectric constant $\\varepsilon_r$ of diamond is greater than 1 (approx. 5.5), the potential difference $V$ must decrease ($V = V_0 / \\varepsilon_r$). Thus, the voltage will be less than 60V.",
+      "explanation2": "Option B is incorrect because an increase in voltage would require an increase in energy or charge, which does not happen when adding a dielectric to an isolated capacitor. Option C is incorrect because it ignores the polarization of the dielectric which reduces the net electric field and potential. Option D is invalid.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Less than 60",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "More than 60",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "60",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "dielectrics",
+        "potential_difference"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_021",
+      "questionText": "When a set of capacitors is connected to the same voltage source, the total energy stored in a parallel combination:",
+      "explanation1": "The energy stored in a capacitor is $U = \\frac{1}{2} C_{eq} V^2$. When capacitors are connected in parallel, the equivalent capacitance $C_{eq}$ is the sum of all individual capacitances, which is always greater than the equivalent capacitance of the same capacitors connected in series. Since energy is directly proportional to capacitance for a fixed voltage $V$, the parallel combination stores significantly more energy.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Is more than when they are connected in series",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Is less than when they are connected in series",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Is equal to when they are connected in series",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cannot be determined",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "conservation_of_energy",
+        "electrostatic_energy",
+        "capacitor_combinations"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_022",
+      "questionText": "Energy required to charge a capacitor of 5 micro farad by connecting D.C source of 20 KV is",
+      "explanation1": "Applying the energy formula $U = \\frac{1}{2}CV^2$, where $C = 5 \\times 10^{-6} F$ and $V = 20 \\times 10^3 V$: $U = 0.5 \\times (5 \\times 10^{-6}) \\times (20 \\times 10^3)^2 = 0.5 \\times 5 \\times 10^{-6} \\times 400 \\times 10^6 = 0.5 \\times 5 \\times 400 = 1000$ Joules. This is equivalent to $1 kJ$.",
+      "explanation2": "Options A, B, and C are incorrect due to calculation errors. $10 kJ$ would require a capacitance 10 times larger, while $2 kJ$ and $5 kJ$ do not follow from the square of the voltage. Precision in unit conversion (microfarads to farads and kilovolts to volts) is necessary to reach the correct result of 1 kJ.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "5 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "2 kJ",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "1 kJ",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "electrostatic_energy",
+        "numerical_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_023",
+      "questionText": "Capacitors store",
+      "explanation1": "A capacitor consists of two conducting plates separated by an insulator. When connected to a source, electrons are moved from one plate to the other. This process ensures that one plate gains a charge $+Q$ and the other gains exactly $-Q$. Therefore, the plates store equal and opposite charges, maintaining overall charge neutrality of the component.",
+      "explanation2": "Option A is incomplete because it doesn't specify the polarity. Option B and D are incorrect because the fundamental mechanism of charging (electron transfer) necessitates that the magnitude of charge on both plates is identical. Any imbalance would violate the principle of charge conservation in an isolated system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equal charges",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Unequal charges",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Equal and opposite charges",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Unequal and opposite charges",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "capacitor_plates",
+        "charge_conservation"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_024",
+      "questionText": "The term 'Faraday of electricity' refers to the charge of:",
+      "explanation1": "One Faraday is a unit of electric charge representing the total charge carried by one mole of electrons. It is calculated as the product of Avogadro's number ($N_A \\approx 6.02 \\times 10^{23}$) and the elementary charge of an electron ($e \\approx 1.6 \\times 10^{-19} C$), resulting in approximately $96,485$ Coulombs. It should not be confused with the 'Farad', which is the SI unit for capacitance.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$ Ampere per second",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$6.02 \\times 10^{23}$ electrons",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Coulomb $\\times$ volt",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrochemistry",
+        "faraday_constant",
+        "charge_of_electron"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_025",
+      "questionText": "If a $2 \\mu F$ capacitor is connected to a 100 V supply through a $1 M\\Omega$ resistor, what is the time constant $\\tau$?",
+      "explanation1": "The time constant $\\tau$ for an RC circuit is defined as the product of the resistance $R$ and the capacitance $C$ ($\\tau = RC$). Given $R = 1 M\\Omega = 10^6 \\Omega$ and $C = 2 \\mu F = 2 \\times 10^{-6} F$, the calculation is $\\tau = (10^6) \\times (2 \\times 10^{-6}) = 2$ seconds.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 seconds",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "3 seconds",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "7 seconds",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "4 seconds",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "rc_circuits",
+        "time_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_026",
+      "questionText": "The value of the permittivity of free space $\\varepsilon_0$ is approximately:",
+      "explanation1": "The permittivity of free space, $\\varepsilon_0$, is a physical constant that describes how an electric field affects, and is affected by, a vacuum. Its value is approximately $8.85 \\times 10^{-12} F/m$ (or $C^2/N \\cdot m^2$). Option A is the Coulomb constant $k$, which is related to permittivity by $k = 1/(4\\pi\\varepsilon_0)$.",
+      "explanation2": null,
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$9 \\times 10^9$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$8.85 \\times 10^{-12}$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$9 \\times 10^{-12}$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "fundamental_constants",
+        "permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_027",
+      "questionText": "A proton is moving in direction of negative x-axis, what will happen to it if potential difference of $V = -10x + 7$ is applied across the field.",
+      "explanation1": "The electric field is $E = -\\frac{dV}{dx}$. For $V = -10x + 7$, $E = -(-10) = 10$ V/m (pointing along the positive x-axis). A proton (positive charge) moving along the negative x-axis experiences a force $F = qE$ in the positive x-axis direction. Since the force opposes the direction of motion, the proton will slow down.",
+      "explanation2": "Option A and B are incorrect as there is no vertical component of the force. Option D is incorrect because the force is directed against the velocity vector, causing negative acceleration (deceleration) rather than an increase in speed. This is a direct application of Work-Energy principles.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deflect upwards",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Deflect downwards",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Slow down",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "Speed up",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatic_force",
+        "potential_gradient",
+        "kinematics_of_charges"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_028",
+      "questionText": "Electrical effects due to friction are studied in:",
+      "explanation1": "Electrostatics is the branch of physics that deals with stationary electric charges and their effects. Charging by friction (the triboelectric effect) results in the transfer of electrons between surfaces, creating static charges. Therefore, effects such as the attraction of hair to a comb or sparks from a carpet are studied within this field.",
+      "explanation2": "Option B refers to the study of charges in motion (currents). Option C deals with heat and temperature. Option D focuses on the relationship between electricity and chemical changes. None of these branches focus on the static accumulation of charge via mechanical friction.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Electrostatics",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Electrodynamics",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Thermodynamics",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Electrochemistry",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "charging_by_friction",
+        "static_electricity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_029",
+      "questionText": "If the medium is changed from air to diamond what would be the effect in potential difference of a capacitor?",
+      "explanation1": "The potential difference $V$ across a capacitor with a fixed charge $Q$ is given by $V = Q/C$. When air is replaced by a dielectric like diamond, the capacitance increases ($C = \\varepsilon_r C_0$). Since $C$ is in the denominator, the potential difference $V$ must decrease proportionally ($V = V_0 / \\varepsilon_r$). Diamond has a high dielectric constant, leading to a significant drop in voltage.",
+      "explanation2": "Option B is incorrect because increasing capacitance at constant charge always lowers the potential. Option C is incorrect as the dielectric polarizes, creating an internal field that opposes the external field, thus reducing the net potential. Option D is incorrect as this is a standard measurable physical effect.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remains same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Not possible",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "electric_potential",
+        "dielectrics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_030",
+      "questionText": "A charge is situated in the center of cube. The electric flux through one of the faces of the cube is.",
+      "explanation1": "By Gauss's Law, the total electric flux $\\Phi$ through a closed surface (like a cube) is $Q/\\varepsilon_0$. For a point charge placed at the exact center of a cube, the flux is distributed equally among all six identical faces due to spherical symmetry of the field. Therefore, the flux through a single face is $\\frac{1}{6} \\Phi = Q/6\\varepsilon_0$.",
+      "explanation2": "Option A is the total flux through all six faces. Options B and C are incorrect as they imply symmetry across 2 or 4 faces respectively, which does not apply to a 6-faced cube. The distribution must be uniform across all faces if the charge is perfectly centered.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Q/\\varepsilon_0$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$Q/2\\varepsilon_0$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$Q/4\\varepsilon_0$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$Q/6\\varepsilon_0$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electric_flux",
+        "gauss_law",
+        "symmetry_in_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_031",
+      "questionText": "The ratio of the Coulomb constant $k$ to the Gravitational constant $G$ has a numerical magnitude starting with:",
+      "explanation1": "The Coulomb constant $k$ is $\\approx 9 \\times 10^9 N \\cdot m^2/C^2$ and the Gravitational constant $G$ is $\\approx 6.67 \\times 10^{-11} N \\cdot m^2/kg^2$. Dividing these gives $\\frac{9 \\times 10^9}{6.67 \\times 10^{-11}} \\approx 1.349 \\times 10^{20}$. The leading digits of this ratio are 13.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "12",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "13",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "14",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "15",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "gravitation",
+        "fundamental_constants"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_032",
+      "questionText": "$Q^2/C$ has the units of?",
+      "explanation1": "The electrostatic potential energy $U$ stored in a capacitor can be expressed as $U = \\frac{Q^2}{2C}$. Since the factor of $1/2$ is dimensionless, the quantity $Q^2/C$ has the same dimensions as energy. Its SI unit is the Joule ($J$), representing the work done to accumulate the charge $Q$ on a capacitor of capacitance $C$.",
+      "explanation2": "Option A, B, and C are incorrect because they represent distinct physical quantities (charge, capacitance, and voltage) which have different dimensions. $Q^2/C = [C^2]/[C/V] = C \\cdot V = \\text{Joule}$. Therefore, it uniquely identifies with energy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Charge",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Capacitance",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Energy",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "dimensional_analysis",
+        "capacitance",
+        "electrostatic_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_033",
+      "questionText": "Unit of Electric Intensity is",
+      "explanation1": "Electric Intensity $\\vec{E}$ is defined as the force experienced per unit test charge, given by $\\vec{E} = \\frac{\\vec{F}}{q}$. The SI unit for force is the Newton ($N$) and for charge is the Coulomb ($C$). Thus, the unit for electric intensity is Newtons per Coulomb ($N/C$). It can also be expressed in Volts per meter ($V/m$).",
+      "explanation2": "Option A ($NC$) is a product of units and has no physical meaning here. Option C ($C/N$) is the reciprocal of the correct unit. Option D is incorrect as $N/C$ is the standard and widely accepted SI unit for electric field strength.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "NC",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "N/C",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "C/N",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electrostatics",
+        "electric_intensity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_034",
+      "questionText": "Two charges are separated by a distance r, in presence of which of the following the force between them will be minimum?",
+      "explanation1": "The electrostatic force between two charges is inversely proportional to the relative permittivity ($\\varepsilon_r$) of the medium ($F = \\frac{F_0}{\\varepsilon_r}$). Among the given options, distilled water has the highest dielectric constant ($\\varepsilon_r \\approx 80$), which significantly reduces the net electric field and force compared to air or vacuum.",
+      "explanation2": "Option B (Oil) has a low $\\varepsilon_r \\approx 2$. Options C (Air) and D (Vacuum) have $\\varepsilon_r \\approx 1$. Since force is minimized by the highest dielectric constant, and distilled water's value is much larger than the others, it results in the minimum force.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Distilled Water",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Oil",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Air",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Vacuum",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "coulombs_law",
+        "dielectrics",
+        "relative_permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_035",
+      "questionText": "Electron volt is the unit of",
+      "explanation1": "The electron volt ($eV$) is a unit of energy defined as the amount of kinetic energy gained or lost by a single electron as it moves through an electric potential difference of one volt. $1 eV = 1.6 \\times 10^{-19} J$. It is commonly used in atomic and nuclear physics to express small energy scales.",
+      "explanation2": "Option B and C are incorrect because Volts and EMF are measures of potential difference, not energy. Option D (Conductance) is the reciprocal of resistance and is measured in Siemens ($S$). The name 'electron volt' combines charge and potential, which by $W = qV$ results in energy.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Energy",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "emf",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Conductance",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "energy_units",
+        "electron_volt",
+        "modern_physics"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_036",
+      "questionText": "The electric field of a point charge is ___ in shape.",
+      "explanation1": "The electric field generated by a point charge is radially directed (outward for positive, inward for negative). Because the field strength depends only on the distance $r$ from the charge ($E \\propto 1/r^2$), any point on a spherical shell centered at the charge will have the same field magnitude. Thus, the field is described as spherically symmetrical.",
+      "explanation2": "Option A is incomplete; while the field has a spherical nature, 'spherically symmetrical' is the precise term describing its invariant magnitude over a sphere's surface. Option C (Plane) describes fields from infinite sheets. Option D (Cylindrical) describes fields from infinite line charges.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spherical",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Spherical symmetrical",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Plane",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Cylindrical",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "symmetry",
+        "electric_field",
+        "point_charge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_037",
+      "questionText": "Two conducting objects X and Y having a charge Q on them exert force F on each other. Now a third conductor having a charge -Q is touched to X and is removed, the new force between X and Y will be:",
+      "explanation1": "Initially, the force is $F = k \\frac{Q^2}{r^2}$. When a conductor with charge $-Q$ is touched to $X$ (which has charge $Q$), the net charge is $Q + (-Q) = 0$. Since they are conductors, they share this charge equally, resulting in $0/2 = 0$ charge on each. The new force between $X$ (now $0$) and $Y$ ($Q$) is $F' = k \\frac{(0)(Q)}{r^2} = 0$.",
+      "explanation2": "Options A, B, and C are numerical multiples of the original force. However, since one of the charges becomes zero after contact with its opposite counterpart, the electrostatic force must vanish entirely. 'None of these' is correct because the expected answer is zero.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$F$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$F/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$2F$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coulombs_law",
+        "charging_by_conduction",
+        "neutralization"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_041",
+      "questionText": "If 60 capacitors each of Capacitance C are connected in series and then in parallel what is the ratio of Cs/Cp?",
+      "explanation1": "For $n = 60$ identical capacitors, the series capacitance is $C_s = C/n = C/60$ and the parallel capacitance is $C_p = nC = 60C$. The ratio $C_s/C_p = (C/60) / (60C) = 1/3600$. This demonstrates that series connection significantly reduces total capacitance compared to a parallel arrangement of the same components.",
+      "explanation2": "Option A and B are incorrect as they represent $1/n$ or $n^2$ without the reciprocal. Option D is a random value. The correct derivation follows directly from the formulas for capacitor combinations: $1/C_s = \\sum 1/C_i$ and $C_p = \\sum C_i$.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/60",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "3600",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "1/3600",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "250",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitor_combinations",
+        "capacitance_ratio",
+        "series_parallel_circuits"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_042",
+      "questionText": "When wood is replaced by air as dielectric. The capacitance of capacitor",
+      "explanation1": "Capacitance is given by $C = \\varepsilon_r C_{air}$. Wood is a dielectric with a relative permittivity $\\varepsilon_r > 1$. When wood is removed and replaced by air (which has $\\varepsilon_r \\approx 1$), the multiplier for capacitance decreases. Consequently, the total capacitance of the capacitor decreases.",
+      "explanation2": "Option A is incorrect as replacing a better dielectric with air always lowers capacitance. Option C is incorrect because the medium between the plates is a primary determinant of capacitance alongside geometry. Option D is invalid as the effect is physically predictable.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Decreases",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Remains Constant",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "dielectrics",
+        "relative_permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_043",
+      "questionText": "0.37q charge is stored on the capacitor, what will be the current?",
+      "explanation1": "In an RC charging circuit, the charge is $q(t) = Q_0(1 - e^{-t/\\tau})$. If $0.37 Q_0$ is stored, then $1 - e^{-t/\\tau} = 0.37$, which implies $e^{-t/\\tau} = 0.63$. The instantaneous current is $I(t) = I_0 e^{-t/\\tau}$. Substituting the value, $I = 0.63 I_0$, meaning the current is 63% of its maximum initial value.",
+      "explanation2": "Option A is incorrect because it confuses the remaining fraction of charge with the current fraction. Option C is a distractor. The sum of the charge percentage and the current percentage at any time $t$ relative to their respective maximums in this specific context (exponential decay/growth) reflects the complementary nature of $e^{-x}$ and $1-e^{-x}$.",
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "37%",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "63%",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "86%",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "rc_circuits",
+        "exponential_growth",
+        "transient_response"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_044",
+      "questionText": "If capacitor is connected with battery and is fully charged then",
+      "explanation1": "When a capacitor is fully charged by a DC source, the potential difference across its plates becomes exactly equal to the EMF of the battery. At this equilibrium state, there is no longer a potential gradient to drive the movement of charges through the circuit. Thus, the charging current drops to zero and stays there.",
+      "explanation2": "Option A is incorrect as it describes the transient state, not the fully charged state. Option C and D are incorrect because the blockage of DC by a fully charged capacitor is a fundamental property of the component, independent of the dielectric material used (assuming it's an ideal insulator).",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Current will flow",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current will not flow",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Depends on the dielectric",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "May or may not flow",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "dc_circuits",
+        "steady_state"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_045",
+      "questionText": "If the angle b/w electric field and vector area A is $\\pi/3$ then electric flux will be?",
+      "explanation1": "Electric flux is defined as $\\Phi = EA \\cos\\theta$, where $\\theta$ is the angle between the electric field $\\vec{E}$ and the normal to the area (vector area $\\vec{A}$). Given $\\theta = \\pi/3 = 60^\\circ$, we have $\\Phi = EA \\cos(60^\\circ)$. Since $\\cos(60^\\circ) = 0.5$, the flux is $0.5 EA$.",
+      "explanation2": "Option A corresponds to $\\sin(60^\\circ)$, which would be correct if the angle was given relative to the plane of the surface. Option C is $\\cos(45^\\circ)$. Option D is mathematically incorrect. One must always use the angle with the normal vector when applying the dot product formula for flux.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.866 EA$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$0.5 EA$",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "$0.707 EA$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$EA/3$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "electric_flux",
+        "vector_dot_product"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_046",
+      "questionText": "When some charge is given to a soap bubble it",
+      "explanation1": "When a soap bubble is charged, the charges distribute themselves uniformly over the surface due to mutual repulsion. This electrostatic repulsion creates an outward 'electrostatic pressure' that opposes the surface tension of the bubble. As a result, the bubble expands to a larger radius to reach a new equilibrium.",
+      "explanation2": "Option B is incorrect because inward pressure would require attractive forces, whereas like charges always repel. Option C is incorrect as the addition of energy in the form of potential energy from charge repulsion must work against surface tension. Option D is incorrect as the bubble stabilizes at a larger size rather than breaking.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increases in size",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Decreases in size",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Remain same",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Collapses",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "surface_tension",
+        "electrostatic_repulsion",
+        "charge_distribution"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_047",
+      "questionText": "What is the change in potential energy if an electron moves 4.5 m in the direction of an electric field of strength 325 N/C?",
+      "explanation1": "The change in potential energy is $\\Delta U = qEd$, where $q = -1.6 \\times 10^{-19}$ C (electron charge), $E = 325$ N/C, and $d = 4.5$ m. Since the electron moves in the direction of the field but has negative charge, $\\Delta U = (-1.6 \\times 10^{-19}) \\times 325 \\times 4.5 \\approx -2.34 \\times 10^{-16}$ J. The magnitude is $2.3 \\times 10^{-16}$ J.",
+      "explanation2": null,
+      "difficulty": "HARD",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5.3 \\times 10^{-16}$ J",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$2.3 \\times 10^{-16}$ J",
+          "isCorrect": true
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "10 J",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "work_done",
+        "electron_motion",
+        "electrostatic_potential_energy"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_048",
+      "questionText": "When two suspended objects are seen to attract each other electrically:",
+      "explanation1": "Electrical attraction occurs in two main scenarios: 1) between two objects with opposite charges, and 2) between a charged object and a neutral conductor or dielectric due to electrostatic induction. Therefore, if attraction is observed, it is possible that both are charged or that only one is charged.",
+      "explanation2": "Option A is too restrictive as it ignores induction. Option B is impossible as uncharged objects do not exert electrostatic forces on each other. Option C is also possible. Choice D correctly encompasses both the 'opposite charges' and 'induction' possibilities, making it the most comprehensive answer.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are both charged",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "They are both uncharged",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Either of them is charged",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Both a and c",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "coulombs_law",
+        "electrostatic_induction",
+        "attraction_repulsion"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_049",
+      "questionText": "If a body A is charged with charge q, and is touched with neutral body B and then with neutral body C. What will be the charge on C after the contact?",
+      "explanation1": "Initially, Body A has charge $q$. When it touches identical neutral Body B, they share charge equally: $q_A = q_B = q/2$. Now, when Body A (with charge $q/2$) touches neutral Body C, they share the remaining charge equally: $q_A' = q_C = (q/2) / 2 = q/4$. Thus, the final charge on Body C is $q/4$.",
+      "explanation2": "Option A assumes no charge transfer. Option B assumes only one contact occurred. Option C is incorrect as the division of charge is binary (halving) at each step of contact between two identical conductors, not a total division by the number of bodies involved sequentially.",
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "$q$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$q/2$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$q/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "$q/4$",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrostatics",
+        "charging_by_conduction",
+        "conservation_of_charge"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_050",
+      "questionText": "What will be the new Surface Density if Electric Intensity is increased to 3 times?",
+      "explanation1": "The electric intensity $E$ near the surface of a conductor is directly proportional to the surface charge density $\\sigma$, according to the formula $E = \\sigma/\\varepsilon_0$. If the electric intensity is increased to 3 times its original value ($E' = 3E$), then the surface charge density must also increase by the same factor ($\\sigma' = 3\\sigma$) to maintain the equality.",
+      "explanation2": "Option A incorrectly assumes a square relationship ($3^2$). Option B and D involve divisions which would decrease the electric field rather than increase it. The relationship between $E$ and $\\sigma$ for a conducting surface is strictly linear and first-order.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "$9\\sigma$",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "$\\sigma/3$",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "$3\\sigma$",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "$\\sigma/27$",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "gauss_law",
+        "electric_field",
+        "surface_charge_density"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_051",
+      "questionText": "If two charged conductors are joined by wire, then which of following will happen?",
+      "explanation1": "When two conductors at different potentials are connected by a wire, a potential gradient exists. This causes charge to flow (current) from the conductor at higher potential to the one at lower potential. This flow continues until both conductors reach the same potential, at which point electrostatic equilibrium is restored.",
+      "explanation2": "Options A, B, and C are all individual components of the physical process. Since they all accurately describe the sequence of events and the final state of the system, 'All of them' is the most accurate choice to describe the complete behavior.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Current will start flowing between them",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Current will flow from higher to lower potential",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "After some time, both will be at same potential",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "All of them",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electric_potential",
+        "electrostatic_equilibrium",
+        "current_flow"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_052",
+      "questionText": "Two charges of same magnitude are placed, the force between the charges will be maximum in presence of which medium?",
+      "explanation1": "Coulomb's Law states that the force between two charges is $F = \\frac{1}{4\\pi\\varepsilon_0\\varepsilon_r} \\frac{q_1 q_2}{r^2}$. The force is inversely proportional to the relative permittivity $\\varepsilon_r$. For Air, $\\varepsilon_r \\approx 1.0006$, which is the lowest among the given materials, thus resulting in the maximum electrostatic force.",
+      "explanation2": "Options A (Glass), B (Water), and C (Mica) all have dielectric constants significantly greater than 1 ($\\varepsilon_r > 3$). These materials polarize and create internal fields that oppose the external field, thereby reducing the net force between the charges compared to its value in air or vacuum.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Glass",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Water",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Mica",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Air",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "electrostatic_force",
+        "coulombs_law",
+        "dielectric_constant"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_053",
+      "questionText": "Unit of permittivity in free space is?",
+      "explanation1": "The permittivity of free space $\\varepsilon_0$ appears in the capacitance formula $C = \\varepsilon_0 A/d$. Solving for $\\varepsilon_0$, we get $\\varepsilon_0 = C d / A$, which leads to units of $(Farad \\cdot meter) / meter^2 = Farad/meter$ ($F/m$). This is the standard SI unit for permittivity, describing the ability of a vacuum to permit electric field lines.",
+      "explanation2": "Option B is the unit of capacitance. Option C is a product of units with no physical relevance. Option D (C/sec) is the Ampere, the unit of current. Permittivity must always have dimensions that relate capacitance to the geometric length scales of the system.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "F/m",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "F",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Fm",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "C/sec",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "capacitance",
+        "permittivity"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_054",
+      "questionText": "Unit of electric field is:",
+      "explanation1": "The electric field $E$ is defined as the force per unit charge, which gives the unit Newtons per Coulomb ($N/C$). Alternatively, using the potential gradient $E = -V/d$, the unit Volts per meter ($V/m$) is also equivalent. Both are standard SI units for measuring the strength of an electric field.",
+      "explanation2": "Option B (Weber/sec) is the unit of Volts (EMF) via Faraday's Law. Option C (Volt/C) is not a standard unit for any common physical quantity. Option D (Joule/sec) is the Watt, the unit of power. Only $N/C$ correctly represents the force-charge ratio of the field.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "N/C",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "Weber/sec",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Volt/C",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Joule/sec",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "si_units",
+        "electrostatics",
+        "electric_field"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_055",
+      "questionText": "Capacitance increases by",
+      "explanation1": "The capacitance of a parallel plate capacitor is $C = \\frac{\\varepsilon_0 A}{d}$. This equation shows that capacitance is directly proportional to the area $A$ of the plates. Increasing the area provides more space for charge accumulation at a given potential, thereby increasing the capacitance of the device.",
+      "explanation2": "Option A and B are incorrect because capacitance is a geometric and material property, independent of the applied voltage or current. Option C is incorrect as capacitance is inversely proportional to the separation $d$; increasing $d$ would decrease the capacitance.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increasing supplied Voltage",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Increasing supplied current",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Increasing the Separation of plates",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "Increasing the Area of Plates",
+          "isCorrect": true
+        }
+      ],
+      "tags": [
+        "capacitance",
+        "parallel_plate_capacitor",
+        "geometry_of_capacitors"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_056",
+      "questionText": "If a closed surface contains two equal and opposite charges. The net electric flux from the surface will be?",
+      "explanation1": "According to Gauss's Law, the net electric flux through any closed surface is proportional to the net charge enclosed ($Q_{net}/\\varepsilon_0$). For a surface containing two equal and opposite charges, the net charge is $Q + (-Q) = 0$. Consequently, the total outward flux must be zero, as every field line starting on the positive charge ends on the negative one within the surface.",
+      "explanation2": "Option A and B are incorrect because they require a non-zero net charge. While there is a local electric field inside the surface, the total flux integrated over the entire boundary is zero because the field lines do not exit the closed volume; they simply connect the two internal charges.",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "key": "A",
+          "text": "Positive",
+          "isCorrect": false
+        },
+        {
+          "key": "B",
+          "text": "Negative",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "Zero",
+          "isCorrect": true
+        },
+        {
+          "key": "D",
+          "text": "None of these",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electric_flux",
+        "gauss_law",
+        "dipole_flux"
+      ],
+      "examHistory": []
+    },
+    {
+      "sourceId": "OETP_PHY_2_057",
+      "questionText": "What happens when a positively charged rod is brought near a neutral metallic sphere?",
+      "explanation1": "When a positive rod is near a neutral sphere, it causes electrostatic induction: electrons move to the side of the sphere closest to the rod. This creates a localized negative charge near the rod and a localized positive charge on the far side. Because the attractive force on the closer negative charges is stronger than the repulsive force on the farther positive charges, the sphere is attracted to the rod. However, because no electrons have entered or left the sphere, its net total charge remains zero.",
+      "explanation2": null,
+      "difficulty": "MEDIUM",
+      "options": [
+        {
+          "key": "A",
+          "text": "The sphere is attracted toward the rod and remains net neutral",
+          "isCorrect": true
+        },
+        {
+          "key": "B",
+          "text": "The sphere is attracted and gains a net negative charge",
+          "isCorrect": false
+        },
+        {
+          "key": "C",
+          "text": "The sphere is repelled and remains net neutral",
+          "isCorrect": false
+        },
+        {
+          "key": "D",
+          "text": "The sphere is repelled and gains a net positive charge",
+          "isCorrect": false
+        }
+      ],
+      "tags": [
+        "electrostatic_induction",
+        "attraction",
+        "neutral_objects"
+      ],
+      "examHistory": []
+    }
+  ],
+  "_meta": {
+    "exportedAt": "2026-03-18T18:39:39.870Z",
+    "totalQuestions": 57
+  }
+}
