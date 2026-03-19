@@ -188,7 +188,7 @@ export default async function LandingPage() {
             <div className="flex items-center gap-3">
               <Logo variant="icon" size="sm" />
               <span className="text-text-tertiary text-sm">
-                &copy; {new Date().getFullYear()} MCQ360
+                &copy; 2024 MCQ360
               </span>
             </div>
             <div className="flex gap-6 text-sm text-text-tertiary">
