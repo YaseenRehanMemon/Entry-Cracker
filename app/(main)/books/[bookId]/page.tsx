@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import { ArrowRight } from "lucide-react";
@@ -9,11 +10,92 @@ import ChapterGrid from "@/components/book/ChapterGrid";
 import { hasBookAccess as checkBookAccess } from "@/lib/access";
 import { getCachedBook } from "@/lib/cached-queries";
 
-export default async function BookDetailPage({
-  params,
-}: {
+const baseUrl = "https://mcq360.com";
+
+interface BookDetailPageProps {
   params: Promise<{ bookId: string }>;
-}) {
+}
+
+export async function generateMetadata({ params }: BookDetailPageProps): Promise<Metadata> {
+  const { bookId } = await params;
+  
+  try {
+    const book = await prisma.book.findUnique({
+      where: { id: bookId },
+      include: {
+        subject: {
+          include: {
+            exam: true,
+          },
+        },
+      },
+    });
+
+    if (!book) {
+      return {
+        title: "Book Not Found | MCQ360",
+      };
+    }
+
+    const examName = book.subject.exam.name;
+    const subjectName = book.subject.name;
+    const totalChapters = await prisma.chapter.count({
+      where: { bookId },
+    });
+    
+    const totalQuestions = await prisma.question.count({
+      where: {
+        chapter: {
+          bookId,
+        },
+      },
+    });
+
+    return {
+      title: `${book.name} MCQs | ${subjectName} ${examName} Practice | MCQ360`,
+      description: `Practice ${totalQuestions.toLocaleString()} MCQs from ${book.name} for ${examName} ${subjectName}. ${totalChapters} chapters with instant feedback and detailed explanations.`,
+      keywords: [
+        `${book.name.toLowerCase()} mcqs`,
+        `${subjectName.toLowerCase()} mcqs for ${examName.toLowerCase()}`,
+        `${examName.toLowerCase()} preparation`,
+        "chapter wise MCQs",
+        "entry test pakistan",
+      ],
+      openGraph: {
+        title: `${book.name} - ${subjectName} ${examName} MCQs`,
+        description: `${totalQuestions.toLocaleString()} MCQs in ${totalChapters} chapters.`,
+        url: `${baseUrl}/books/${bookId}`,
+        type: "website",
+        locale: "en_PK",
+        images: [
+          {
+            url: `${baseUrl}/og-image.png`,
+            width: 1200,
+            height: 630,
+            alt: `${book.name} - MCQ360`,
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${book.name} - ${subjectName} MCQs`,
+        description: `${totalQuestions.toLocaleString()} MCQs for ${examName}.`,
+        images: [`${baseUrl}/og-image.png`],
+      },
+      alternates: {
+        canonical: `${baseUrl}/books/${bookId}`,
+      },
+    };
+  } catch (error) {
+    console.error("Error generating metadata for book:", error);
+    return {
+      title: "MCQ Book | MCQ360",
+      description: "Practice MCQs for MDCAT, ECAT, NUST & NUMS",
+    };
+  }
+}
+
+export default async function BookDetailPage({ params }: BookDetailPageProps) {
   const session = await getServerSession(authOptions);
   const { bookId } = await params;
   const userId = session?.user?.id;
@@ -92,11 +174,11 @@ export default async function BookDetailPage({
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-1.5 text-caption">
+      <nav className="flex items-center gap-1.5 text-caption" aria-label="Breadcrumb">
         <Link href="/library" className="text-text-secondary hover:text-text-primary transition-colors">
           Library
         </Link>
-        <span className="text-text-tertiary">/</span>
+        <span className="text-text-tertiary" aria-hidden="true">/</span>
         <span className="text-text-primary font-medium">{book.name}</span>
       </nav>
 
