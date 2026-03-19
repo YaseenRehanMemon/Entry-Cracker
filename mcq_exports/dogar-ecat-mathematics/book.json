@@ -6951,7 +6951,7 @@
             },
             {
               "key": "D",
-              "text": "A \\ U",
+              "text": "$A \\setminus U$",
               "isCorrect": false
             }
           ],
@@ -18672,7 +18672,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_6_009",
-          "questionText": "A sequence of numbers whose reciprocals form an arithmetic sequence is called a \\dots sequence.",
+          "questionText": "A sequence of numbers whose reciprocals form an arithmetic sequence is called a $\\dots$ sequence.",
           "explanation1": "By definition, a harmonic sequence is a sequence of numbers such that the reciprocals of its terms form an arithmetic sequence. For example, if $a, b, c$ are in arithmetic progression, then $1/a, 1/b, 1/c$ are in harmonic progression.",
           "explanation2": "Option A is incorrect because an arithmetic sequence is defined by a common difference between terms, not their reciprocals. Option B is incorrect as a geometric sequence is defined by a common ratio. Option D is incorrect because the term 'harmonic' specifically identifies this reciprocal relationship.",
           "difficulty": "EASY",
@@ -18707,7 +18707,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_6_010",
-          "questionText": "A function whose domain is the set of natural numbers is called \\dots",
+          "questionText": "A function whose domain is the set of natural numbers is called $\\dots$",
           "explanation1": "A sequence is formally defined as a function whose domain is the set of natural numbers (e.g., $1, 2, 3, \\dots$) and whose range can be any set. Each natural number corresponds to a term in the sequence ($a_1, a_2, a_3, \\dots$).",
           "explanation2": "Option B is incorrect because a series is the sum of the terms of a sequence, not the function itself. Option C is incorrect as an identity function $f(x)=x$ is a specific type of function, not a general definition for sequences. Option D is incorrect because 'onto function' refers to a property of the range, which is irrelevant to the standard definition of a sequence.",
           "difficulty": "EASY",
@@ -22952,7 +22952,7 @@
         {
           "sourceId": "DOGAR_ECAT_MATH_7_058",
           "questionText": "Six boys and 3 girls are to be seated at random, in a row, for a photograph. The probability that no two girls will sit together is",
-          "explanation1": "Total number of people to be seated is $6$ boys and $3$ girls, making a total of $9$ people.\nThe total number of ways to arrange $9$ people in a row is $9!$.\n$n(S) = 9! = 362,880$.\nWe want to find the number of arrangements where no two girls sit together. This can be achieved by first seating the boys and then placing the girls in the spaces created between the boys or at the ends.\n1.  **Arrange the boys:** The $6$ boys can be arranged in $6!$ ways.\n    If we represent boys as 'B', the arrangement looks like:\n    \\_ B \\_ B \\_ B \\_ B \\_ B \\_ B \\_\n    There are $7$ possible positions (marked by '\\_') where the girls can be seated so that no two girls are together.\n2.  **Arrange the girls:** We need to choose $3$ of these $7$ positions for the $3$ girls, and then arrange the $3$ girls in those chosen positions. This is a permutation problem.\n    The number of ways to choose $3$ positions from $7$ and arrange $3$ girls in them is $P(7, 3) = 7! / (7-3)! = 7! / 4! = 7 \\times 6 \\times 5 = 210$.\nThe total number of favorable arrangements (where no two girls sit together) is $n(E) = (\\text{ways to arrange boys}) \\times (\\text{ways to arrange girls})$:\n$n(E) = 6! \\times P(7, 3) = 720 \\times 210 = 151,200$.\nThe probability that no two girls will sit together is $P(E) = n(E) / n(S)$:\n$P(E) = (6! \\times P(7, 3)) / 9! = (6! \\times 7!/4!) / 9!$\nWe can simplify this as:\n$P(E) = (6! \\times (7 \\times 6 \\times 5)) / (9 \\times 8 \\times 7 \\times 6!) = (7 \\times 6 \\times 5) / (9 \\times 8 \\times 7)$\n$P(E) = (6 \\times 5) / (9 \\times 8) = 30 / 72 = 5/12$.",
+          "explanation1": "Total number of people to be seated is $6$ boys and $3$ girls, making a total of $9$ people.\nThe total number of ways to arrange $9$ people in a row is $9!$.\n$n(S) = 9! = 362,880$.\nWe want to find the number of arrangements where no two girls sit together. This can be achieved by first seating the boys and then placing the girls in the spaces created between the boys or at the ends.\n1.  **Arrange the boys:** The $6$ boys can be arranged in $6!$ ways.\n    If we represent boys as 'B', the arrangement looks like:\n    _ B _ B _ B _ B _ B _ B _\n    There are $7$ possible positions (marked by '_') where the girls can be seated so that no two girls are together.\n2.  **Arrange the girls:** We need to choose $3$ of these $7$ positions for the $3$ girls, and then arrange the $3$ girls in those chosen positions. This is a permutation problem.\n    The number of ways to choose $3$ positions from $7$ and arrange $3$ girls in them is $P(7, 3) = 7! / (7-3)! = 7! / 4! = 7 \\times 6 \\times 5 = 210$.\nThe total number of favorable arrangements (where no two girls sit together) is $n(E) = (\\text{ways to arrange boys}) \\times (\\text{ways to arrange girls})$:\n$n(E) = 6! \\times P(7, 3) = 720 \\times 210 = 151,200$.\nThe probability that no two girls will sit together is $P(E) = n(E) / n(S)$:\n$P(E) = (6! \\times P(7, 3)) / 9! = (6! \\times 7!/4!) / 9!$\nWe can simplify this as:\n$P(E) = (6! \\times (7 \\times 6 \\times 5)) / (9 \\times 8 \\times 7 \\times 6!) = (7 \\times 6 \\times 5) / (9 \\times 8 \\times 7)$\n$P(E) = (6 \\times 5) / (9 \\times 8) = 30 / 72 = 5/12$.",
           "explanation2": "Option A is incorrect because $1/2$ assumes a symmetric distribution that doesn't account for the constraints of non-adjacency. Option B is incorrect as $1/6$ underestimates the favorable seating arrangements. Option D is incorrect because $7/12$ would imply the complement probability, failing to correctly evaluate the specific permutation constraints of the gap method.",
           "difficulty": "HARD",
           "options": [
