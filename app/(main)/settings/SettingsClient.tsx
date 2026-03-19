@@ -35,7 +35,7 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-const ACADEMIC_GOALS = ["MDCAT", "ECAT", "NUST", "NUMS"];
+const ACADEMIC_GOALS = ["MDCAT", "ECAT"];
 
 interface UserSettings {
   name: string;

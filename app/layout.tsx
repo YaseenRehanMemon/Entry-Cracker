@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: "MCQ360 - Pakistan's Best MDCAT & ECAT MCQ Practice Platform",
   },
   description:
-    "Practice 16,000+ MCQs from KIPS, STEP, Stars & Dogar books for MDCAT, ECAT, NUST & NUMS 2026. Chapter-wise practice, instant feedback, AI explanations. Join 1,250+ students preparing smarter.",
+    "Practice MCQs from KIPS, STEP, Stars & Dogar books for MDCAT & ECAT. Chapter-wise practice, instant feedback, AI explanations.",
   keywords: [
     "MDCAT preparation",
     "ECAT preparation",
@@ -21,8 +21,6 @@ export const metadata: Metadata = {
     "entry test pakistan",
     "medical entry test",
     "engineering entry test",
-    "NUST NET",
-    "NUMS MDCAT",
     "chapter wise MCQs",
     "past papers MCQs",
     "KIPS books",
@@ -52,7 +50,7 @@ export const metadata: Metadata = {
     siteName: "MCQ360",
     title: "MCQ360 - MDCAT & ECAT MCQ Practice Platform",
     description:
-      "Practice 16,000+ MCQs from top entry test books. Prepare for MDCAT, ECAT, NUST & NUMS 2026 with chapter-wise practice and AI explanations.",
+      "Practice MCQs from top entry test books. Prepare for MDCAT & ECAT with chapter-wise practice and AI explanations.",
     images: [
       {
         url: `${baseUrl}/og-image.png`,
@@ -69,16 +67,15 @@ export const metadata: Metadata = {
     creator: "@mcq360",
     title: "MCQ360 - MDCAT & ECAT MCQ Practice",
     description:
-      "16,000+ MCQs for MDCAT, ECAT, NUST & NUMS 2026. Chapter-wise practice with instant feedback.",
+      "MCQs for MDCAT & ECAT. Chapter-wise practice with instant feedback.",
     images: [`${baseUrl}/og-image.png`],
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", type: "image/x-icon" },
-      { url: "/favicon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
-      { url: "/favicon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-dark.png", type: "image/png", sizes: "512x512" },
     ],
-    apple: "/apple-touch-icon.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
     shortcut: "/favicon.ico",
   },
   manifest: "/site.webmanifest",
@@ -141,7 +138,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     "@type": "EducationalOrganization",
     "name": "MCQ360",
     "url": baseUrl,
-    "description": "Leading MCQ practice platform for Pakistani entry tests - MDCAT, ECAT, NUST, NUMS",
+    "description": "Leading MCQ practice platform for Pakistani entry tests - MDCAT & ECAT",
     "foundingDate": "2024",
     "founders": [
       {

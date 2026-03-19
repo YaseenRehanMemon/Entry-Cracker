@@ -172,8 +172,8 @@ export default function AdminSettingsPage() {
           variant={saved === "bundles" ? "primary" : "secondary"}
           onClick={() =>
             saveSection("bundles", {
-              mdcat_bundle_price: mdcatPrice,
-              full_access_price: fullAccessPrice,
+              mdcat_bundle_price: String(mdcatPrice),
+              full_access_price: String(fullAccessPrice),
             })
           }
         >
@@ -202,7 +202,7 @@ export default function AdminSettingsPage() {
           variant={saved === "duration" ? "primary" : "secondary"}
           onClick={() =>
             saveSection("duration", {
-              default_access_duration_days: defaultDuration,
+              default_access_duration_days: String(defaultDuration),
             })
           }
         >

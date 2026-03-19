@@ -60,6 +60,9 @@ export const BANK_DETAILS = {
   accountNumber: "03001234567",
 };
 
+export const WHATSAPP_NUMBER = "923058216069";
+export const WHATSAPP_DISPLAY = "0305 8216069";
+
 export const DEFAULT_ACCESS_DURATION_DAYS = 365;
 
 export const SUBJECT_COLORS: Record<string, string> = {

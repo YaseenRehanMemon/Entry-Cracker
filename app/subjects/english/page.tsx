@@ -65,7 +65,7 @@ const faqs = [
   {
     question: "Are these English MCQs from entry test books?",
     answer:
-      "Yes! All English MCQs are compiled from top entry test preparation books including KIPS, STEP, Stars Academy, and Dogar Publishers. Questions follow the exact pattern and difficulty level of MDCAT, ECAT, and NUST NET English sections.",
+      "Yes! All English MCQs are compiled from top entry test preparation books including KIPS, STEP, Stars Academy, and Dogar Publishers. Questions follow the exact pattern and difficulty level of MDCAT and ECAT English sections.",
   },
   {
     question: "How can I improve my English vocabulary for entry tests?",
@@ -299,8 +299,6 @@ export default async function EnglishLandingPage() {
             <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
               <Link href="/mdcat" className="hover:text-text-primary transition-colors">MDCAT</Link>
               <Link href="/ecat" className="hover:text-text-primary transition-colors">ECAT</Link>
-              <Link href="/nust" className="hover:text-text-primary transition-colors">NUST</Link>
-              <Link href="/nums" className="hover:text-text-primary transition-colors">NUMS</Link>
               <span className="text-border-default">•</span>
               <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">Biology</Link>
               <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">Chemistry</Link>

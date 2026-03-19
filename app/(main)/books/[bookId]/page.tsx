@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: BookDetailPageProps): Promise
     console.error("Error generating metadata for book:", error);
     return {
       title: "MCQ Book | MCQ360",
-      description: "Practice MCQs for MDCAT, ECAT, NUST & NUMS",
+      description: "Practice MCQs for MDCAT & ECAT",
     };
   }
 }

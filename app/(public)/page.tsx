@@ -3,7 +3,7 @@ import Link from "next/link";
 import LandingNav from "@/components/layout/LandingNav";
 import DemoMcq from "@/components/landing/DemoMcq";
 import BookMarquee from "@/components/landing/BookMarquee";
-import { Rocket, Sparkles, Users, BookOpen, Trophy, LayoutDashboard, Target, Brain } from "lucide-react";
+import { Rocket, Sparkles, Users, BookOpen, Trophy, LayoutDashboard, Target } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s | MCQ360",
     },
     description:
-      `Practice 16,000+ MCQs from KIPS, STEP, Stars & Dogar books for MDCAT, ECAT, NUST & NUMS ${currentYear}. Chapter-wise practice, instant feedback, AI explanations. Join 1,250+ students preparing smarter.`,
+      `Practice MCQs from KIPS, STEP, Stars & Dogar books for MDCAT & ECAT ${currentYear}. Chapter-wise practice, instant feedback, AI explanations.`,
     keywords: [
       "MDCAT preparation",
       "ECAT preparation",
@@ -27,8 +27,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "entry test pakistan",
       "medical entry test",
       "engineering entry test",
-      "NUST NET",
-      "NUMS MDCAT",
       "chapter wise MCQs",
       "past papers MCQs",
       "KIPS books",
@@ -40,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     openGraph: {
       title: "MCQ360 - MDCAT & ECAT MCQ Practice Platform",
-      description: `16,000+ MCQs for MDCAT, ECAT, NUST & NUMS ${currentYear}. Chapter-wise practice with instant feedback and AI explanations.`,
+      description: `MCQs for MDCAT & ECAT ${currentYear}. Chapter-wise practice with instant feedback and AI explanations.`,
       url: baseUrl,
       type: "website",
       locale: "en_PK",
@@ -57,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: "MCQ360 - MDCAT & ECAT MCQ Practice",
-      description: `16,000+ MCQs for MDCAT, ECAT, NUST & NUMS ${currentYear}.`,
+      description: `MCQs for MDCAT & ECAT ${currentYear}.`,
       images: [`${baseUrl}/og-image.png`],
     },
     alternates: {
@@ -70,17 +68,17 @@ const faqs = [
   {
     question: `What is MCQ360?`,
     answer:
-      `MCQ360 is Pakistan's leading online MCQ practice platform for entry test preparation. We offer 16,000+ chapter-wise MCQs from top books like KIPS, STEP, Stars Academy, and Dogar Publishers for MDCAT, ECAT, NUST, and NUMS exams.`,
+      `MCQ360 is Pakistan's leading online MCQ practice platform for entry test preparation. We offer chapter-wise MCQs from top books like KIPS, STEP, Stars Academy, and Dogar Publishers for MDCAT and ECAT exams.`,
   },
   {
     question: `Is MCQ360 free to use?`,
     answer:
-      `Yes! MCQ360 offers free practice with the first 2 chapters of each book. You can access hundreds of MCQs without any payment. For unlimited access to all 16,000+ MCQs, we offer affordable premium plans.`,
+      `Yes! MCQ360 offers free practice with the first 2 chapters of each book. You can access hundreds of MCQs without any payment. For unlimited access to all MCQs, we offer affordable premium plans.`,
   },
   {
     question: `Which exams can I prepare for on MCQ360?`,
     answer:
-      `MCQ360 covers all major Pakistani entry tests: MDCAT (Medical & Dental College Admission Test), ECAT (Engineering Colleges Admission Test), NUST NET (National University of Sciences and Technology Entry Test), and NUMS MDCAT (National University of Medical Sciences).`,
+      `MCQ360 covers major Pakistani entry tests: MDCAT (Medical & Dental College Admission Test) and ECAT (Engineering Colleges Admission Test).`,
   },
   {
     question: `Are the MCQs from authentic sources?`,
@@ -90,7 +88,7 @@ const faqs = [
   {
     question: `How many MCQs are available on MCQ360?`,
     answer:
-      `MCQ360 has over 16,000 MCQs covering Biology, Chemistry, Physics, Mathematics, and English. All questions are organized chapter-wise according to the FSc curriculum and entry test syllabi.`,
+      `MCQ360 has MCQs covering Biology, Chemistry, Physics, Mathematics, and English. All questions are organized chapter-wise according to the FSc curriculum and entry test syllabi.`,
   },
   {
     question: `Can I track my progress on MCQ360?`,
@@ -111,24 +109,27 @@ const faqs = [
 
 export default async function LandingPage() {
   const session = await getServerSession(authOptions);
-  // Fetch real books for the marquee
-  const books = await prisma.book.findMany({
-    include: {
-      subject: {
-        include: {
-          exam: true,
+  
+  const [books, totalQuestions] = await Promise.all([
+    prisma.book.findMany({
+      include: {
+        subject: {
+          include: {
+            exam: true,
+          },
         },
-      },
-      chapters: {
-        include: {
-          _count: {
-            select: { questions: true },
+        chapters: {
+          include: {
+            _count: {
+              select: { questions: true },
+            },
           },
         },
       },
-    },
-    take: 10,
-  });
+      take: 10,
+    }),
+    prisma.question.count(),
+  ]);
 
   const bookData = books.map((book) => ({
     id: book.id,
@@ -136,6 +137,8 @@ export default async function LandingPage() {
     exam: book.subject.exam.name,
     mcqs: book.chapters.reduce((sum, ch) => sum + ch._count.questions, 0),
   }));
+
+  const formatCount = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}k` : n.toString();
 
   return (
     <div className="min-h-screen bg-surface-primary text-text-primary antialiased font-sans overflow-x-hidden">
@@ -176,7 +179,7 @@ export default async function LandingPage() {
             MCQ Practice Platform
           </h1>
           <p className="text-lg text-text-secondary max-w-3xl mx-auto mb-8">
-            Prepare for MDCAT, ECAT, NUST & NUMS {currentYear} with 16,000+ chapter-wise MCQs
+            Prepare for MDCAT & ECAT {currentYear} with {formatCount(totalQuestions)}+ chapter-wise MCQs
             from KIPS, STEP, Stars Academy & Dogar books. Practice online with instant feedback
             and AI-powered explanations.
           </p>
@@ -184,10 +187,10 @@ export default async function LandingPage() {
           {/* Stats Section */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mt-12">
             {[
-              { icon: BookOpen, value: "16,000+", label: "Real MCQs", desc: "From past papers & academies" },
-              { icon: Users, value: "1,250+", label: "Active Students", desc: "Preparing for entry tests" },
+              { icon: BookOpen, value: formatCount(totalQuestions), label: "MCQs", desc: "Chapter-wise questions" },
+              { icon: Users, value: "1,200+", label: "Students", desc: "Active learners" },
               { icon: Target, value: "100%", label: "Syllabus Covered", desc: "FSc + Past Papers" },
-              { icon: Trophy, value: "4", label: "Major Exams", desc: "MDCAT, ECAT, NUST, NUMS" },
+              { icon: Trophy, value: "2", label: "Exams", desc: "MDCAT & ECAT" },
             ].map((stat) => (
               <div key={stat.label} className="text-center group">
                 <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-surface-tertiary text-accent border border-border-default mb-4 group-hover:scale-110 transition-transform duration-300">
@@ -197,75 +200,6 @@ export default async function LandingPage() {
                 <div className="text-sm font-bold uppercase tracking-wider text-accent mb-1">{stat.label}</div>
                 <div className="text-xs text-text-tertiary">{stat.desc}</div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Exam Grid */}
-      <section className="py-20 bg-surface-tertiary/50">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Prepare for Your Exam</h2>
-            <p className="text-text-secondary">Comprehensive MCQ practice for all major entry tests</p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[
-              { name: "MDCAT", href: "/mdcat", desc: "Medical & Dental", mcqs: "16,000+ MCQs", color: "from-emerald-500 to-teal-600" },
-              { name: "ECAT", href: "/ecat", desc: "Engineering", mcqs: "12,000+ MCQs", color: "from-blue-500 to-indigo-600" },
-              { name: "NUST NET", href: "/nust", desc: "NUST Programs", mcqs: "10,000+ MCQs", color: "from-purple-500 to-pink-600" },
-              { name: "NUMS", href: "/nums", desc: "Army Medical", mcqs: "8,000+ MCQs", color: "from-red-500 to-rose-600" },
-            ].map((exam) => (
-              <Link
-                key={exam.name}
-                href={exam.href}
-                className="group relative p-6 rounded-2xl bg-surface-secondary border border-border-default hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/10"
-              >
-                <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${exam.color} opacity-0 group-hover:opacity-5 transition-opacity`} />
-                <div className="relative">
-                  <h3 className="text-xl font-bold text-text-primary mb-1">{exam.name}</h3>
-                  <p className="text-sm text-text-tertiary mb-2">{exam.desc}</p>
-                  <p className="text-lg font-bold text-accent mb-4">{exam.mcqs}</p>
-                  <div className="inline-flex items-center text-sm font-semibold text-accent group-hover:translate-x-1 transition-transform">
-                    Start Practice <Rocket className="h-4 w-4 ml-1" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Subject Grid */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Practice by Subject</h2>
-            <p className="text-text-secondary">Chapter-wise MCQs for all entry test subjects</p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
-            {[
-              { name: "Biology", href: "/subjects/biology", mcqs: "8,000+", color: "from-emerald-500 to-teal-600" },
-              { name: "Chemistry", href: "/subjects/chemistry", mcqs: "7,000+", color: "from-purple-500 to-pink-600" },
-              { name: "Physics", href: "/subjects/physics", mcqs: "6,000+", color: "from-cyan-500 to-blue-600" },
-              { name: "Math", href: "/subjects/mathematics", mcqs: "4,000+", color: "from-indigo-500 to-blue-600" },
-              { name: "English", href: "/subjects/english", mcqs: "2,000+", color: "from-orange-500 to-red-600" },
-            ].map((subject) => (
-              <Link
-                key={subject.name}
-                href={subject.href}
-                className="group relative p-6 rounded-2xl bg-surface-secondary border border-border-default hover:border-accent/50 transition-all duration-300 text-center"
-              >
-                <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${subject.color} opacity-0 group-hover:opacity-5 transition-opacity`} />
-                <div className="relative">
-                  <div className="text-3xl font-bold text-text-primary mb-1">{subject.mcqs}</div>
-                  <div className="text-lg font-bold text-text-primary mb-2">{subject.name}</div>
-                  <div className="text-xs text-text-tertiary mb-4">MCQs</div>
-                  <div className="inline-flex items-center text-sm font-semibold text-accent group-hover:translate-x-1 transition-transform">
-                    Practice <Brain className="h-4 w-4 ml-1" />
-                  </div>
-                </div>
-              </Link>
             ))}
           </div>
         </div>
@@ -328,7 +262,7 @@ export default async function LandingPage() {
               {
                 quote: "MCQ360 is the best practicing app. It's far easier than carrying heavy books around, and the interface is so clean.",
                 name: "Ahmed Khan",
-                badge: "NUST CS 25",
+                badge: `ECAT ${currentYear - 1} Achiever`,
                 initial: "A",
                 color: "bg-indigo-500",
               },
@@ -340,7 +274,7 @@ export default async function LandingPage() {
                 color: "bg-emerald-500",
               },
               {
-                quote: "The mistake book feature saved me so much time during revision. I solved 16,000+ MCQs without touching a single physical book.",
+                quote: "The mistake book feature saved me so much time during revision. I practiced thousands of MCQs without touching a single physical book.",
                 name: "Bilal Sheikh",
                 badge: `ECAT ${currentYear - 1} Aspirant`,
                 initial: "B",
@@ -404,8 +338,6 @@ export default async function LandingPage() {
             <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
               <Link href="/mdcat" className="hover:text-text-primary transition-colors">MDCAT</Link>
               <Link href="/ecat" className="hover:text-text-primary transition-colors">ECAT</Link>
-              <Link href="/nust" className="hover:text-text-primary transition-colors">NUST</Link>
-              <Link href="/nums" className="hover:text-text-primary transition-colors">NUMS</Link>
               <span className="text-border-default">•</span>
               <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">Biology</Link>
               <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">Chemistry</Link>
@@ -448,7 +380,7 @@ export default async function LandingPage() {
             "@type": "WebApplication",
             "name": "MCQ360",
             "url": baseUrl,
-            "description": `Pakistan's best MDCAT & ECAT MCQ practice platform with 16,000+ questions from top entry test books.`,
+            "description": `Pakistan's MDCAT & ECAT MCQ practice platform with questions from top entry test books.`,
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Web",
             "browserRequirements": "Requires JavaScript",
@@ -462,11 +394,6 @@ export default async function LandingPage() {
             "audience": {
               "@type": "EducationalAudience",
               "educationalRole": "student",
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.8",
-              "reviewCount": "250",
             },
           }),
         }}

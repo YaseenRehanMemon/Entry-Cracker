@@ -11,8 +11,6 @@ export default function robots(): MetadataRoute.Robots {
           '/',
           '/mdcat',
           '/ecat',
-          '/nust',
-          '/nums',
           '/subjects/',
           '/library',
           '/pricing',

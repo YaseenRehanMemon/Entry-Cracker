@@ -95,8 +95,8 @@ const topics = [
 
 const examLinks = [
   { name: "MDCAT", href: "/mdcat", mcqs: "88 MCQs in exam" },
-  { name: "NUMS", href: "/nums", mcqs: "80 MCQs in exam" },
-  { name: "All Books", href: "/library", mcqs: "16,000+ total MCQs" },
+  { name: "ECAT", href: "/ecat", mcqs: "30 MCQs in exam" },
+  { name: "All Books", href: "/library", mcqs: "Browse all MCQs" },
 ];
 
 export default async function BiologyLandingPage() {
@@ -112,7 +112,7 @@ export default async function BiologyLandingPage() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600/10 border border-emerald-600/20 mb-6">
               <Dna className="h-4 w-4 text-emerald-600" />
               <span className="text-sm font-semibold text-emerald-600">
-                MDCAT & NUMS Biology
+                MDCAT Biology
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
@@ -182,7 +182,7 @@ export default async function BiologyLandingPage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">Biology Topics</h2>
             <p className="text-text-secondary max-w-2xl mx-auto">
-              Comprehensive coverage of all FSc Biology chapters for MDCAT and NUMS.
+              Comprehensive coverage of all FSc Biology chapters for MDCAT.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -301,8 +301,6 @@ export default async function BiologyLandingPage() {
             <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
               <Link href="/mdcat" className="hover:text-text-primary transition-colors">MDCAT</Link>
               <Link href="/ecat" className="hover:text-text-primary transition-colors">ECAT</Link>
-              <Link href="/nust" className="hover:text-text-primary transition-colors">NUST</Link>
-              <Link href="/nums" className="hover:text-text-primary transition-colors">NUMS</Link>
               <span className="text-border-default">•</span>
               <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">Biology</Link>
               <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">Chemistry</Link>

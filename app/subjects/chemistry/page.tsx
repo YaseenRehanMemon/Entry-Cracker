@@ -298,8 +298,6 @@ export default async function ChemistryLandingPage() {
             <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
               <Link href="/mdcat" className="hover:text-text-primary transition-colors">MDCAT</Link>
               <Link href="/ecat" className="hover:text-text-primary transition-colors">ECAT</Link>
-              <Link href="/nust" className="hover:text-text-primary transition-colors">NUST</Link>
-              <Link href="/nums" className="hover:text-text-primary transition-colors">NUMS</Link>
               <span className="text-border-default">•</span>
               <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">Biology</Link>
               <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">Chemistry</Link>

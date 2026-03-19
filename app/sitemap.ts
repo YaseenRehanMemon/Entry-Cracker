@@ -15,8 +15,6 @@ const staticRoutes: Array<{
   // Exam landing pages
   { url: '/mdcat', priority: 0.9, changeFrequency: 'weekly' },
   { url: '/ecat', priority: 0.9, changeFrequency: 'weekly' },
-  { url: '/nust', priority: 0.9, changeFrequency: 'weekly' },
-  { url: '/nums', priority: 0.9, changeFrequency: 'weekly' },
   
   // Subject landing pages
   { url: '/subjects/biology', priority: 0.8, changeFrequency: 'weekly' },

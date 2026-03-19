@@ -125,7 +125,7 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
 
           {currentStep === 0 && (
             <div className="grid grid-cols-2 gap-3 mt-6">
-              {["MDCAT", "ECAT", "NUST", "NUMS"].map((goal) => (
+              {["MDCAT", "ECAT"].map((goal) => (
                 <button
                   key={goal}
                   onClick={() => {
