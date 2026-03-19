@@ -18025,7 +18025,7 @@
         {
           "sourceId": "KIPS_BIO_6_050",
           "questionText": "How many types of gametes can be produced from genotype AaBbCc?",
-          "explanation1": "For each heterozygous gene pair, there are two possible alleles that can go into a gamete. Since there are three independent heterozygous gene pairs (Aa, Bb, Cc), the number of different gametes produced is 2^n, where n is the number of heterozygous pairs. In this case, 2^3 = 8.",
+          "explanation1": "For each heterozygous gene pair, there are two possible alleles that can go into a gamete. Since there are three independent heterozygous gene pairs (Aa, Bb, Cc), the number of different gametes produced is 2^n, where n is the number of heterozygous pairs. In this case, $2^{3}$ = 8.",
           "explanation2": "The 8 gamete types would be ABC, ABc, AbC, Abc, aBC, aBc, abC, abc.",
           "difficulty": "EASY",
           "options": [
@@ -84753,7 +84753,7 @@
         {
           "sourceId": "KIPS_BIO_17_050",
           "questionText": "The genotype of an individual is RrAa. How many different types of gametes will it produce based on the law of independent assortment?",
-          "explanation1": "For a dihybrid individual with genotype RrAa, there are two heterozygous gene pairs (Rr and Aa). According to the law of independent assortment, each pair of alleles segregates independently. The number of different gamete types produced can be calculated as 2^n, where n is the number of heterozygous pairs. Here, n=2, so 2^2 = 4 different gamete types (RA, Ra, rA, ra).",
+          "explanation1": "For a dihybrid individual with genotype RrAa, there are two heterozygous gene pairs (Rr and Aa). According to the law of independent assortment, each pair of alleles segregates independently. The number of different gamete types produced can be calculated as 2^n, where n is the number of heterozygous pairs. Here, n=2, so $2^{2}$ = 4 different gamete types (RA, Ra, rA, ra).",
           "explanation2": "This is a basic genetic calculation.",
           "difficulty": "EASY",
           "options": [
@@ -91906,29 +91906,29 @@
         },
         {
           "sourceId": "KIPS_BIO_19_049_ch19-unit-4-bio-diversity-acellular-lifevariety-of-life",
-          "questionText": "A bacterium divides every 36 minutes. If a culture containing 10^5 cells/ml is grown for 180 minutes, what will be cell concentration after that period?",
-          "explanation1": "1. Calculate the number of generations: Generations = Total time / Generation time = 180 minutes / 36 minutes = 5 generations.\n2. Calculate the final cell concentration: Final concentration = Initial concentration * 2^(number of generations) = 10^5 * 2^5 = 10^5 * 32 = 32 * 10^5 cells/ml.",
+          "questionText": "A bacterium divides every 36 minutes. If a culture containing $10^{5}$ cells/ml is grown for 180 minutes, what will be cell concentration after that period?",
+          "explanation1": "1. Calculate the number of generations: Generations = Total time / Generation time = 180 minutes / 36 minutes = 5 generations.\n2. Calculate the final cell concentration: Final concentration = Initial concentration * 2^(number of generations) = $10^{5}$ * $2^{5}$ = $10^{5}$ * 32 = 32 * $10^{5}$ cells/ml.",
           "explanation2": "This is a basic calculation of bacterial growth.",
           "difficulty": "MEDIUM",
           "options": [
             {
               "key": "A",
-              "text": "175 * 10^5",
+              "text": "175 * $10^{5}$",
               "isCorrect": false
             },
             {
               "key": "B",
-              "text": "5 * 10^5",
+              "text": "5 * $10^{5}$",
               "isCorrect": false
             },
             {
               "key": "C",
-              "text": "35 * 10^5",
+              "text": "35 * $10^{5}$",
               "isCorrect": false
             },
             {
               "key": "D",
-              "text": "32 * 10^5",
+              "text": "32 * $10^{5}$",
               "isCorrect": true
             }
           ],
