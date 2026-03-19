@@ -10,7 +10,7 @@ import { authOptions } from "@/lib/auth";
 import Logo from "@/components/ui/Logo";
 
 const baseUrl = "https://mcq360.com";
-const currentYear = 2026;
+const currentYear = 2024;
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
