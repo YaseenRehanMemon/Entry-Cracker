@@ -116,7 +116,31 @@ Typical strategy:
 2. Apply conservative regex fixes.
 3. Revalidate JSON + residual scans.
 
-## 7) Validation checklist (always run)
+## 7) Physics formula normalization (`sqrt`, `/` to `\frac`)
+
+### Detect likely plain-text formulas
+
+```bash
+rg -n --glob 'mcq_exports/**/book.json' \
+'V = sqrt\(2gR_e\)|V = sqrt\(gR_e\)|V = sqrt\(2/g R_e\)|mV²/r|mV/r²|mV²/r²'
+```
+
+### Preferred normalized forms
+
+- `V = sqrt(2gR_e)` -> `$V = \sqrt{2gR_e}$`
+- `V = sqrt(gR_e)` -> `$V = \sqrt{gR_e}$`
+- `V = sqrt(2/g R_e)` -> `$V = \sqrt{\frac{2}{gR_e}}$` (or `$V=\sqrt{2R_e/g}$` if intended)
+- `mV²/r` -> `$\frac{mV^{2}}{r}$`
+- `mV/r²` -> `$\frac{mV}{r^{2}}$`
+- `mV²/r²` -> `$\frac{mV^{2}}{r^{2}}$`
+
+### Why use `\frac`
+
+- It removes ambiguity in precedence and grouping.
+- It renders consistently across math engines.
+- It avoids Unicode superscript mixing (`²`) with LaTeX.
+
+## 8) Validation checklist (always run)
 
 ### JSON integrity
 
@@ -132,7 +156,7 @@ rg -n --glob 'mcq_exports/**/book.json' '\\\\times10\^'
 rg -soP '.\^[^\{]' mcq_exports/**/book.json | wc -l
 ```
 
-## 8) Safety notes
+## 9) Safety notes
 
 - Do not run broad substitutions without:
   - sampling first (`head`, frequency tables),
@@ -140,4 +164,3 @@ rg -soP '.\^[^\{]' mcq_exports/**/book.json | wc -l
   - validating JSON immediately after.
 - If a file loses opening `{`, restore it and re-run `jq empty`.
 - Prefer “outside-math-only” edits to avoid damaging already-correct LaTeX.
-

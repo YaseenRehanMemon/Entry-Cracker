@@ -960,8 +960,8 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_1_028",
-          "questionText": "'Â·' is",
-          "explanation1": "The correct answer is C because multiplication (Â·) is a binary operation in the set of real numbers R. For any two real numbers a and b, their product aÂ·b is always a unique real number, satisfying the closure property. The real numbers form a field under addition and multiplication, meaning both operations are well-defined, closed, and satisfy all field axioms across the entire set R.",
+          "questionText": "'\\cdot ' is",
+          "explanation1": "The correct answer is C because multiplication (\\cdot ) is a binary operation in the set of real numbers R. For any two real numbers a and b, their product a\\cdot b is always a unique real number, satisfying the closure property. The real numbers form a field under addition and multiplication, meaning both operations are well-defined, closed, and satisfy all field axioms across the entire set R.",
           "explanation2": null,
           "difficulty": "EASY",
           "options": [
@@ -4628,7 +4628,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_2_070",
-          "questionText": "The set (Q, Â·)",
+          "questionText": "The set (Q, \\cdot )",
           "explanation1": "The correct answer is B because $(\\mathbb{Q}, \\cdot)$ fails the inverse axiom. While $\\mathbb{Q}$ has a multiplicative identity (1) and is closed and associative under multiplication, the element 0 has no multiplicative inverse (there is no $x \\in \\mathbb{Q}$ such that $0 \\cdot x = 1$). For $(\\mathbb{Q}, \\cdot)$ to form a group, we would need to exclude 0, i.e., $(\\mathbb{Q} \\setminus \\{0\\}, \\cdot)$ forms a group.",
           "explanation2": null,
           "difficulty": "EASY",
@@ -19652,7 +19652,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_6_037",
-          "questionText": "$$2 + $2^{2}$ + $2^{3}$ + \\dots + 2^{n} =$$",
+          "questionText": "$$2 + 2^{2} + 2^{3} + \\dots + 2^{n} =$$",
           "explanation1": "This is the sum of a finite geometric series. The first term is $a = 2$. The common ratio is $r = \\frac{2^2}{2} = 2$. The number of terms is $n$. The formula for the sum of the first $n$ terms of a geometric series is $S_n = \\frac{a(r^n - 1)}{r-1}$. Substituting the values: $S_n = \\frac{2(2^n - 1)}{2-1} = \\frac{2(2^n - 1)}{1} = 2(2^n - 1)$.",
           "explanation2": "Option B is incorrect because it uses the exponent $n-1$, which would be correct if the series started at $2^0$ or ended at $2^{n-1}$. Option C is incorrect because it uses a plus sign in the numerator, which contradicts the geometric sum formula. Option D is eliminated since option A is the correct simplification.",
           "difficulty": "MEDIUM",
@@ -20991,7 +20991,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_7_021",
-          "questionText": "$(n+1)n(n-1) = ____$",
+          "questionText": "$\\text{(n+1)n(n-1) =}$",
           "explanation1": "To simplify the expression $(n+1)n(n-1)$, we can relate it to factorials. We know that $k! = k \\times (k-1) \\times (k-2) \\times \\dots \\times 1$. The expression resembles the beginning of $(n+1)!$. Specifically, $(n+1)! = (n+1) \\times n \\times (n-1) \\times (n-2)!$. Therefore, $(n+1)n(n-1) = \\frac{(n+1)!}{(n-2)!}$.",
           "explanation2": "Option B is the reciprocal of the correct expression. Option C is incorrect because $(n+1)!$ includes all terms down to $1$. Option D is incorrect because $\\frac{(n+1)!}{(n+1)}$ simplifies to $n!$, which contains more terms than the original product.",
           "difficulty": "MEDIUM",
@@ -21376,7 +21376,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_7_006",
-          "questionText": "$0! = ____$",
+          "questionText": "$\\text{0! =}$",
           "explanation1": "By definition, $0! = 1$. This convention is adopted to ensure the consistency of mathematical formulas, such as the binomial theorem and permutation/combination formulas.",
           "explanation2": "Option A is incorrect because if $0!$ were $0$, many fundamental formulas in combinatorics, such as those for combinations and permutations, would involve division by zero and become undefined. Options C and D are incorrect as factorials are defined only for non-negative integers, and $1$ is the unique value that satisfies the recursive property $n! = n \\times (n-1)!$ when $n=1$.",
           "difficulty": "EASY",
@@ -21446,7 +21446,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_7_008",
-          "questionText": "$nPr = ____$",
+          "questionText": "$\\text{nPr =}$",
           "explanation1": "The number of permutations of $r$ items chosen from a set of $n$ distinct items, denoted as $nPr$, is given by the formula $nPr = \\frac{n!}{(n-r)!}$.",
           "explanation2": "Option B is incorrect because $\\frac{n!}{r!}$ does not account for the specific number of items left out. Option C is the reciprocal of the correct formula, which would only be valid if the total arrangements were less than $1$. Option D represents $nPn$, which is only a specific case where $r=n$.",
           "difficulty": "EASY",
@@ -21481,7 +21481,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_7_009",
-          "questionText": "$(n-r)! nPr = ____$",
+          "questionText": "$\\text{(n-r)! nPr =}$",
           "explanation1": "We know the formula for permutations is $nPr = \\frac{n!}{(n-r)!}$. Multiplying both sides by $(n-r)!$ gives $(n-r)! \\cdot nPr = (n-r)! \\cdot \\frac{n!}{(n-r)!} = n!$.",
           "explanation2": "Option B is incorrect because $r!$ is not a product of these terms. Option C is incorrect as it represents the formula for $\\frac{1}{r!} \\times nPr$, which is equivalent to $nCr$. Option D is incorrect because a definite algebraic simplification exists.",
           "difficulty": "MEDIUM",
@@ -21726,7 +21726,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_7_016",
-          "questionText": "$nCr = ____$",
+          "questionText": "$\\text{nCr =}$",
           "explanation1": "This is a fundamental property of combinations, known as the symmetry property: choosing $r$ objects from $n$ is equivalent to choosing to leave out $n-r$ objects from $n$. Mathematically, $nCr = \\frac{n!}{r!(n-r)!}$ and $nC(n-r) = \\frac{n!}{(n-r)!(n-(n-r))!} = \\frac{n!}{(n-r)!r!}$. Therefore, $nCr = nC(n-r)$.",
           "explanation2": "Option B is incorrect because $nCr$ and $nCr-1$ are only equal in very specific cases and do not represent a general identity. Option C is the formula for $\\frac{nPr}{1}$, but lacks the $(n-r)!$ term required for combinations.",
           "difficulty": "EASY",
@@ -45802,7 +45802,7 @@
           "options": [
             {
               "key": "A",
-              "text": "x^{â}ˆšx / âˆšx",
+              "text": "x^{ï¿½}ï¿½ï¿½x / âˆšx",
               "isCorrect": false
             },
             {
@@ -46530,7 +46530,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_16_036",
-          "questionText": "âˆ«_0^{Ï}€/4 cos 2x dx =",
+          "questionText": "âˆ«_0^{ï¿½}ï¿½/4 cos 2x dx =",
           "explanation1": "The correct answer is B because the integral of $\\cos 2x$ is $\\frac{\\sin 2x}{2}$. Applying the limits from $0$ to $\\pi/4$, we get $[\\frac{\\sin(\\pi/2)}{2} - \\frac{\\sin 0}{2}] = \\frac{1}{2} - 0 = 1/2$. This process involves the chain rule for integration where the coefficient of $x$ in the trigonometric argument must be accounted for by division.",
           "explanation2": "Option A is incorrect because it misses the division by 2, yielding 1. Option C is incorrect as it results from multiplying by 2 instead of dividing. Option D is incorrect as it introduces unrelated constants involving $\\sqrt{3}$. These errors occur when the student forgets the integration rule for $f(ax)$ or makes mistakes in evaluating the sine function.",
           "difficulty": "MEDIUM",
@@ -46600,7 +46600,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_16_038",
-          "questionText": "âˆ«_0^{Ï}€/2 sin x dx =",
+          "questionText": "âˆ«_0^{ï¿½}ï¿½/2 sin x dx =",
           "explanation1": "The correct answer is B because the antiderivative of $\\sin x$ is $-\\cos x$. Evaluating the definite integral from $0$ to $\\pi/2$ yields $[-\\cos(\\pi/2)] - [-\\cos(0)] = 0 - (-1) = 1$. This is a standard result representing the area under one-quarter of a sine wave cycle. The correct application involves careful management of the negative signs.",
           "explanation2": "Option A is incorrect because it mistakes the integral for the limit itself. Option C is incorrect as it introduces a factor of 1/4. Option D is incorrect as it provides an indefinite integral expression which is inappropriate for a definite integral. These errors reflect a failure to apply the fundamental theorem of calculus correctly.",
           "difficulty": "EASY",
@@ -46915,7 +46915,7 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_16_048",
-          "questionText": "âˆ«_0^{Ï}€/2 (sin x)^{3} cos x dx =",
+          "questionText": "âˆ«_0^{ï¿½}ï¿½/2 (sin x)^{3} cos x dx =",
           "explanation1": "The correct answer is A because using the substitution $u = \\sin x$, the integral becomes $\\int_0^1 u^3 du = \\frac{1}{4}$. This demonstrates how a change of variables simplifies a trigonometric product into a simple power function for easier evaluation and is a classic example of using the power rule for integration on trigonometric functions.",
           "explanation2": "Option B is incorrect because it uses the wrong exponent. Option C is incorrect as it provides a constant unrelated to the power rule. Option D is incorrect as the integrand is positive. These errors reflect a failure to correctly perform the substitution or a lack of understanding of the definite integration process.",
           "difficulty": "MEDIUM",
@@ -55993,19 +55993,19 @@
         },
         {
           "sourceId": "DOGAR_ECAT_MATH_20_026",
-          "questionText": "For any vectors A and B, A Â· B =",
+          "questionText": "For any vectors A and B, A \\cdot  B =",
           "explanation1": "The correct answer is A. The dot product is commutative, meaning $\\mathbf{A} \\cdot \\mathbf{B} = \\mathbf{B} \\cdot \\mathbf{A}$. This follows from the definition $\\mathbf{A} \\cdot \\mathbf{B} = |\\mathbf{A}||\\mathbf{B}|\\cos\\theta$, where the angle $\\theta$ between vectors is the same regardless of order. Option B is incorrect as the negative applies to cross products ($\\mathbf{A} \\times \\mathbf{B} = -\\mathbf{B} \\times \\mathbf{A}$). Option C represents vector addition, not dot product. Option D represents cross product, which yields a vector, not a scalar.",
           "explanation2": null,
           "difficulty": "EASY",
           "options": [
             {
               "key": "A",
-              "text": "B Â· A",
+              "text": "B \\cdot  A",
               "isCorrect": true
             },
             {
               "key": "B",
-              "text": "-(B Â· A)",
+              "text": "-(B \\cdot  A)",
               "isCorrect": false
             },
             {
@@ -56085,7 +56085,7 @@
             },
             {
               "key": "D",
-              "text": "B Â· A",
+              "text": "B \\cdot  A",
               "isCorrect": false
             }
           ],
