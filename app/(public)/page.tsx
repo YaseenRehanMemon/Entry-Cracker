@@ -10,7 +10,7 @@ import { authOptions } from "@/lib/auth";
 import Logo from "@/components/ui/Logo";
 
 const baseUrl = "https://mcq360.com";
-const currentYear = 2024;
+const currentYear = 2026;
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -332,7 +332,7 @@ export default async function LandingPage() {
             <div className="flex items-center gap-3">
               <Logo variant="icon" size="sm" />
               <span className="text-text-tertiary text-sm">
-                &copy; {currentYear} MCQ360
+                &copy; 2024 MCQ360
               </span>
             </div>
             <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">

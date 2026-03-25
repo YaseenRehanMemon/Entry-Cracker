@@ -4,12 +4,12 @@ import { getServerSession } from "next-auth";
 export const metadata: Metadata = { title: "Library | MCQ360" };
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { redirect } from "next/navigation";
 import { SUBJECT_COLORS } from "@/lib/constants";
 import LibraryGrid from "@/components/library/LibraryGrid";
+import LibraryClient from "@/components/library/LibraryClient";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import { getCachedBooks } from "@/lib/cached-queries";
-import { Play, ArrowRight } from "lucide-react";
+import { Play, ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 
 export default async function LibraryPage() {
@@ -18,7 +18,7 @@ export default async function LibraryPage() {
   const role = session?.user?.role || "USER";
   const isAdmin = role === "ADMIN";
 
-  const [books, accessibleIds, lastSession] = await Promise.all([
+  const [books, accessibleIds, lastSession, comingSoonBooks] = await Promise.all([
     getCachedBooks(),
     userId ? getUserAccessibleBookIds(userId, role) : Promise.resolve(new Set<string>()),
     userId 
@@ -28,6 +28,15 @@ export default async function LibraryPage() {
           include: { chapter: { include: { book: true } } }
         })
       : Promise.resolve(null),
+    prisma.book.findMany({
+      where: { isComingSoon: true },
+      include: {
+        subject: {
+          include: { exam: true },
+        },
+      },
+      orderBy: { name: "asc" },
+    }).catch(() => []),
   ]);
 
   // Get per-book attempt stats in a single query (only if logged in)
@@ -96,14 +105,17 @@ export default async function LibraryPage() {
           <h1 className="text-h1 text-text-primary">Library</h1>
           <p className="text-body text-text-secondary mt-1">Browse books by exam</p>
         </div>
-        {userId && (
-          <a
-            href="/library/wrong-questions"
-            className="text-body-sm font-medium text-accent hover:text-accent-hover"
-          >
-            Wrong Questions →
-          </a>
-        )}
+        <div className="flex items-center gap-3">
+          <LibraryClient userId={userId} />
+          {userId && (
+            <a
+              href="/library/wrong-questions"
+              className="text-body-sm font-medium text-accent hover:text-accent-hover"
+            >
+              Wrong Questions →
+            </a>
+          )}
+        </div>
       </div>
 
       {lastSession && (
@@ -137,6 +149,27 @@ export default async function LibraryPage() {
               <a href="/login?callbackUrl=/library" className="px-4 py-2 bg-accent text-white rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity">Sign In</a>
               <a href="/register" className="px-4 py-2 bg-surface-tertiary border border-border-default text-text-primary rounded-lg font-semibold text-sm hover:bg-surface-hover transition-colors">Register</a>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Coming Soon Section */}
+      {comingSoonBooks.length > 0 && (
+        <div className="p-4 rounded-xl bg-surface-secondary border border-border-default">
+          <div className="flex items-center gap-2 mb-3">
+            <Clock className="h-4 w-4 text-accent" />
+            <h2 className="text-body font-semibold text-text-primary">Coming Soon</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {comingSoonBooks.map((book) => (
+              <div
+                key={book.id}
+                className="p-3 rounded-lg bg-surface-tertiary/50 border border-border-default/50"
+              >
+                <p className="text-[10px] font-medium text-text-tertiary uppercase tracking-wide">{book.subject.exam.name} • {book.subject.name}</p>
+                <p className="text-body-sm font-semibold text-text-primary">{book.name}</p>
+              </div>
+            ))}
           </div>
         </div>
       )}

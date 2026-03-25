@@ -29,6 +29,7 @@ export const ADMIN_NAV_LINKS = [
   { label: "Users", href: "/admin/users", icon: Users },
   { label: "Purchases", href: "/admin/purchases", icon: CreditCard },
   { label: "Book Access", href: "/admin/books", icon: BookOpen },
+  { label: "Book Requests", href: "/admin/book-requests", icon: ClipboardList },
   { label: "Content", href: "/admin/content", icon: FileText },
   { label: "Stats", href: "/admin/stats", icon: TrendingUp },
   { label: "Settings", href: "/admin/settings", icon: Settings },

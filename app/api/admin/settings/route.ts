@@ -15,7 +15,7 @@ export async function GET() {
     const [settings, books] = await Promise.all([
       getSiteSettings(),
       prisma.book.findMany({
-        select: { id: true, name: true, price: true },
+        select: { id: true, name: true, price: true, isComingSoon: true },
         orderBy: { name: "asc" },
       }),
     ]);
@@ -62,12 +62,15 @@ export async function PATCH(req: NextRequest) {
       await Promise.all(upserts);
     }
 
-    // Update book prices
+    // Update book prices and coming soon status
     if (bookPrices && Array.isArray(bookPrices)) {
       const updates = bookPrices.map((bp) =>
         prisma.book.update({
           where: { id: bp.id },
-          data: { price: Math.max(0, Math.round(bp.price)) },
+          data: { 
+            price: Math.max(0, Math.round(bp.price)),
+            isComingSoon: bp.isComingSoon ?? false,
+          },
         })
       );
       await Promise.all(updates);

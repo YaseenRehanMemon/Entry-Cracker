@@ -11,6 +11,7 @@ interface BookPrice {
   id: string;
   name: string;
   price: number;
+  isComingSoon: boolean;
 }
 
 export default function AdminSettingsPage() {
@@ -214,13 +215,14 @@ export default function AdminSettingsPage() {
       {/* Book Prices */}
       <section className="border border-border-default rounded-lg p-5 space-y-4">
         <h2 className="text-h3 text-text-primary">Book Prices</h2>
-        <p className="text-body-sm text-text-secondary">Individual book prices (in PKR). Set to 0 for free books.</p>
+        <p className="text-body-sm text-text-secondary">Individual book prices (in PKR). Set to 0 for free books. Mark as "Coming Soon" to show on library page.</p>
         <div className="border border-border-default rounded-md overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border-default bg-surface-tertiary">
                 <th className="text-left px-4 py-2.5 text-caption text-text-tertiary font-medium">Book</th>
-                <th className="text-left px-4 py-2.5 text-caption text-text-tertiary font-medium w-36">Price (Rs.)</th>
+                <th className="text-left px-4 py-2.5 text-caption text-text-tertiary font-medium w-28">Price (Rs.)</th>
+                <th className="text-left px-4 py-2.5 text-caption text-text-tertiary font-medium w-28">Coming Soon</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border-default">
@@ -230,7 +232,7 @@ export default function AdminSettingsPage() {
                   <td className="px-4 py-2.5">
                     <input
                       type="number"
-                      className="h-8 w-28 px-2 rounded border border-border-default bg-surface-secondary text-body-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent"
+                      className="h-8 w-24 px-2 rounded border border-border-default bg-surface-secondary text-body-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent"
                       value={book.price}
                       onChange={(e) => {
                         const updated = [...books];
@@ -239,6 +241,21 @@ export default function AdminSettingsPage() {
                       }}
                       min={0}
                     />
+                  </td>
+                  <td className="px-4 py-2.5">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={book.isComingSoon}
+                        onChange={(e) => {
+                          const updated = [...books];
+                          updated[i] = { ...book, isComingSoon: e.target.checked };
+                          setBooks(updated);
+                        }}
+                        className="w-4 h-4 rounded border-border-default text-accent focus:ring-accent"
+                      />
+                      <span className="text-caption text-text-secondary">{book.isComingSoon ? "Yes" : "No"}</span>
+                    </label>
                   </td>
                 </tr>
               ))}

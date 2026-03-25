@@ -97,6 +97,7 @@ export const adminSettingsPatchSchema = z
         z.object({
           id: z.string().min(1),
           price: z.number().nonnegative(),
+          isComingSoon: z.boolean().optional(),
         })
       )
       .optional(),
