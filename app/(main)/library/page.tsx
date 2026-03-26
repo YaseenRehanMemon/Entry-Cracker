@@ -131,6 +131,10 @@ export default async function LibraryPage() {
         bookCount: examBooks.length,
         questionCount: examBooks.reduce((sum, book) => sum + getTotalQuestionCount(book), 0),
         owned: isAdmin || examBooks.every((book) => accessibleIds.has(book.id)),
+        purchaseHref: userId
+          ? `/pricing?source=library&bundleType=${bundle.id}`
+          : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=library&bundleType=${bundle.id}`)}`,
+        requiresLogin: !userId,
       };
     })
     .filter((bundle): bundle is NonNullable<typeof bundle> => Boolean(bundle))
@@ -195,6 +199,10 @@ export default async function LibraryPage() {
           totalQuestions,
           hasAccess: hasFullAccess,
           href: "/pricing?source=library&offer=FULL_ACCESS",
+          purchaseHref: userId
+            ? "/pricing?source=library&offer=FULL_ACCESS"
+            : `/login?callbackUrl=${encodeURIComponent("/pricing?source=library&offer=FULL_ACCESS")}`,
+          requiresLogin: !userId,
         }}
       />
 

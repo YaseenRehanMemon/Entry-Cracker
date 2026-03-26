@@ -35,6 +35,9 @@ interface BundleItem {
   bookCount: number;
   questionCount: number;
   owned: boolean;
+  pending?: boolean;
+  purchaseHref: string;
+  requiresLogin: boolean;
 }
 
 interface FullAccessSummary {
@@ -44,6 +47,8 @@ interface FullAccessSummary {
   totalQuestions: number;
   hasAccess: boolean;
   href: string;
+  purchaseHref: string;
+  requiresLogin: boolean;
 }
 
 interface LibraryGridProps {
@@ -113,10 +118,10 @@ export default function LibraryGrid({ books, bundles, fullAccess }: LibraryGridP
               Save Rs. {(fullAccess.originalPrice - fullAccess.price).toLocaleString()} against buying books separately.
             </p>
             <Link
-              href={fullAccess.href}
+              href={fullAccess.hasAccess ? fullAccess.href : fullAccess.purchaseHref}
               className="mt-5 inline-flex w-full items-center justify-center gap-2 h-11 px-4 rounded-lg bg-accent text-white font-semibold hover:bg-accent-hover transition-colors"
             >
-              {fullAccess.hasAccess ? "Already included" : "View Full Access"}
+              {fullAccess.hasAccess ? "Already included" : fullAccess.requiresLogin ? "Login to Purchase" : "Purchase Full Access"}
               {!fullAccess.hasAccess && <ArrowRight className="h-4 w-4" />}
             </Link>
           </div>
@@ -219,14 +224,24 @@ export default function LibraryGrid({ books, bundles, fullAccess }: LibraryGridP
                 <p className="text-body-sm text-text-secondary mt-2">
                   Save Rs. {(selectedBundle.originalPrice - selectedBundle.price).toLocaleString()}
                 </p>
-                <Link
-                  href={`/pricing?source=library&bundleType=${selectedBundle.id}`}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 h-11 px-4 rounded-lg text-white font-semibold transition-colors"
-                  style={{ backgroundColor: accent }}
-                >
-                  {selectedBundle.owned ? "Already included" : "View Pack"}
-                  {!selectedBundle.owned && <ArrowRight className="h-4 w-4" />}
-                </Link>
+                {selectedBundle.owned ? (
+                  <div className="mt-4 inline-flex w-full items-center justify-center gap-2 h-11 px-4 rounded-lg border border-border-default bg-surface-secondary text-text-primary font-semibold">
+                    Already included
+                  </div>
+                ) : selectedBundle.pending ? (
+                  <div className="mt-4 inline-flex w-full items-center justify-center gap-2 h-11 px-4 rounded-lg border border-border-default bg-surface-secondary text-text-secondary font-semibold">
+                    Purchase pending
+                  </div>
+                ) : (
+                  <Link
+                    href={selectedBundle.purchaseHref}
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 h-11 px-4 rounded-lg text-white font-semibold transition-colors"
+                    style={{ backgroundColor: accent }}
+                  >
+                    {selectedBundle.requiresLogin ? "Login to Purchase" : "Purchase Pack"}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
               </div>
             </div>
 
