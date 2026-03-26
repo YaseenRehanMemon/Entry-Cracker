@@ -42,6 +42,7 @@ export default function PricingPage() {
   const { data: session } = useSession();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const source = searchParams.get("source");
   const targetBookId = searchParams.get("bookId");
   const targetBundleType = searchParams.get("bundleType");
   const targetOffer = searchParams.get("offer");
@@ -151,23 +152,26 @@ export default function PricingPage() {
   };
 
   const highlightFullAccess = targetOffer === "FULL_ACCESS" || !selectedBook;
+  const isFocusedLibraryEntry = source === "library" && Boolean(targetBundleType || targetBookId);
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-        <div>
-          <h1 className="text-h1 text-text-primary">Choose Access</h1>
-          <p className="text-body text-text-secondary mt-1">
-            Higher-value options come first. Individual books stay available lower in the page.
-          </p>
-        </div>
-        {selectedBook && (
-          <div className="rounded-xl border border-border-default bg-surface-secondary px-4 py-3">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Selected book</p>
-            <p className="text-body font-semibold text-text-primary mt-1">{selectedBook.name}</p>
+      {!isFocusedLibraryEntry && (
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+          <div>
+            <h1 className="text-h1 text-text-primary">Choose Access</h1>
+            <p className="text-body text-text-secondary mt-1">
+              Higher-value options come first. Individual books stay available lower in the page.
+            </p>
           </div>
-        )}
-      </div>
+          {selectedBook && (
+            <div className="rounded-xl border border-border-default bg-surface-secondary px-4 py-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Selected book</p>
+              <p className="text-body font-semibold text-text-primary mt-1">{selectedBook.name}</p>
+            </div>
+          )}
+        </div>
+      )}
 
       <section
         className={cn(
@@ -256,7 +260,7 @@ export default function PricingPage() {
                 <div
                   key={bundle.id}
                   className={cn(
-                    "rounded-2xl border p-5",
+                    "rounded-2xl border p-5 flex flex-col",
                     isFocused ? "border-border-strong bg-surface-primary" : "border-border-default bg-surface-secondary"
                   )}
                 >
@@ -275,7 +279,7 @@ export default function PricingPage() {
                     </span>
                   </div>
 
-                  <p className="text-body-sm text-text-secondary mt-3">{bundle.description}</p>
+                  <p className="text-body-sm text-text-secondary mt-3 min-h-[3.5rem]">{bundle.description}</p>
 
                   {selectedBook && bundle.examSlug === selectedBook.examSlug && (
                     <div className="mt-4 rounded-xl border border-border-default bg-surface-primary/70 px-3 py-2 text-body-sm text-text-secondary">
@@ -283,7 +287,7 @@ export default function PricingPage() {
                     </div>
                   )}
 
-                  <div className="mt-5">
+                  <div className="mt-auto pt-5">
                     {bundle.owned ? (
                       <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
                         <Check className="h-4 w-4" /> Active

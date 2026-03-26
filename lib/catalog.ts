@@ -2,10 +2,10 @@ import { BUNDLE_TYPES } from "@/lib/constants";
 
 export const HIDDEN_LIBRARY_BOOK_SLUGS = new Set(["dogar-mdcat-computer-science"]);
 export const BUNDLE_OFFER_PRICES = {
-  MDCAT_BUNDLE: 1299,
-  ECAT_BUNDLE: 899,
-  NET_BUNDLE: 749,
-  FULL_ACCESS: 2499,
+  MDCAT_BUNDLE: 799,
+  ECAT_BUNDLE: 549,
+  NET_BUNDLE: 349,
+  FULL_ACCESS: 1499,
 } as const;
 
 export interface StructuralChapterLike {
@@ -71,9 +71,9 @@ export function getTotalQuestionCount(book: StructuralBookLike) {
 }
 
 export function getTieredBookPrice(totalQuestions: number) {
-  if (totalQuestions >= 2000) return 349;
-  if (totalQuestions >= 1000) return 299;
-  return 199;
+  if (totalQuestions >= 2000) return 249;
+  if (totalQuestions >= 1000) return 199;
+  return 99;
 }
 
 export function getEffectiveBookPrice(book: StructuralBookLike) {
