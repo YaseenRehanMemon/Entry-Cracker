@@ -11,9 +11,12 @@ type Step = "form" | "success";
 interface PurchaseModalProps {
   open: boolean;
   onClose: () => void;
+  onSuccess?: () => void | Promise<void>;
   itemName: string;
   price: number;
   bookId?: string;
+  bookIds?: string[];
+  bookItems?: Array<{ id: string; name: string; price: number }>;
   bundleType?: string;
   bankDetails: { bankName: string; accountTitle: string; accountNumber: string };
 }
@@ -21,9 +24,12 @@ interface PurchaseModalProps {
 export default function PurchaseModal({
   open,
   onClose,
+  onSuccess,
   itemName,
   price,
   bookId,
+  bookIds,
+  bookItems,
   bundleType,
   bankDetails,
 }: PurchaseModalProps) {
@@ -84,6 +90,7 @@ export default function PurchaseModal({
     try {
       const formData = new FormData();
       if (bookId) formData.append("bookId", bookId);
+      if (bookIds && bookIds.length > 0) formData.append("bookIds", JSON.stringify(bookIds));
       if (bundleType) formData.append("bundleType", bundleType);
       formData.append("screenshot", file);
 
@@ -91,6 +98,12 @@ export default function PurchaseModal({
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.error || "Failed to submit purchase");
+
+      if (onSuccess) {
+        await onSuccess();
+        handleClose();
+        return;
+      }
 
       setStep("success");
     } catch (err) {
@@ -146,6 +159,16 @@ export default function PurchaseModal({
                 <div className="p-4 rounded-xl bg-surface-tertiary">
                   <p className="text-body-sm text-text-secondary">Item</p>
                   <p className="text-body font-semibold text-text-primary mt-0.5">{itemName}</p>
+                  {bookItems && bookItems.length > 0 && (
+                    <div className="mt-3 space-y-1.5">
+                      {bookItems.map((item) => (
+                        <div key={item.id} className="flex items-center justify-between gap-3 text-body-sm text-text-secondary">
+                          <span className="truncate">{item.name}</span>
+                          <span className="shrink-0 text-text-primary">Rs. {item.price.toLocaleString()}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="p-4 rounded-xl bg-surface-tertiary">
                   <p className="text-body-sm text-text-secondary">Amount</p>

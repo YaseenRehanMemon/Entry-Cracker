@@ -113,7 +113,6 @@ export default async function LibraryPage() {
     if (a.hasAccess !== b.hasAccess) return a.hasAccess ? -1 : 1;
     return a.name.localeCompare(b.name);
   });
-
   const totalBooks = bookData.length;
   const totalQuestions = bookData.reduce((sum, book) => sum + book.totalQuestions, 0);
   const hasFullAccess = isAdmin || (bookData.length > 0 && accessibleIds.size >= bookData.length);
@@ -151,7 +150,7 @@ export default async function LibraryPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-h1 text-text-primary">Library</h1>
-          <p className="text-body text-text-secondary mt-1">Start with the strongest offer, then browse by exam</p>
+          <p className="text-body text-text-secondary mt-1">Explore books and packs by exam</p>
         </div>
         <div className="flex items-center gap-3">
           <LibraryClient userId={userId} />

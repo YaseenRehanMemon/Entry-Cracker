@@ -24,13 +24,16 @@ export async function POST(request: Request) {
 
     const formData = await request.formData();
     const bookId = formData.get("bookId") as string | null;
+    const bookIdsRaw = formData.get("bookIds") as string | null;
     const bundleType = formData.get("bundleType") as string | null;
     const screenshot = formData.get("screenshot") as File | null;
+    const bookIds = bookIdsRaw ? JSON.parse(bookIdsRaw) as string[] : [];
 
-    // Validate exactly one of bookId or bundleType
-    if ((!bookId && !bundleType) || (bookId && bundleType)) {
+    const selectionCount = [Boolean(bookId), Boolean(bundleType), bookIds.length > 0].filter(Boolean).length;
+
+    if (selectionCount !== 1) {
       return NextResponse.json(
-        { error: "Specify either a book or a bundle, not both" },
+        { error: "Specify either one book, multiple books, or one bundle" },
         { status: 400 }
       );
     }
@@ -58,8 +61,24 @@ export async function POST(request: Request) {
 
     // Determine amount
     let amount = 0;
+    let multiBookPurchases: Array<{ bookId: string; amount: number }> = [];
     if (bundleType) {
       amount = getBundleOfferPrice(bundleType) ?? BUNDLE_TYPES[bundleType as keyof typeof BUNDLE_TYPES].price;
+    } else if (bookIds.length > 0) {
+      const books = await prisma.book.findMany({
+        where: { id: { in: bookIds } },
+        include: { chapters: { include: { _count: { select: { questions: true } } } } },
+      });
+
+      if (books.length !== bookIds.length) {
+        return NextResponse.json({ error: "One or more books were not found" }, { status: 404 });
+      }
+
+      multiBookPurchases = books.map((book) => ({
+        bookId: book.id,
+        amount: getEffectiveBookPrice(book),
+      }));
+      amount = multiBookPurchases.reduce((sum, item) => sum + item.amount, 0);
     } else if (bookId) {
       const book = await prisma.book.findUnique({
         where: { id: bookId },
@@ -76,19 +95,37 @@ export async function POST(request: Request) {
     }
 
     // Check for duplicate pending purchase
-    const existing = await prisma.purchase.findFirst({
-      where: {
-        userId: session.user.id,
-        status: "PENDING",
-        ...(bookId ? { bookId } : { bundleType }),
-      },
-    });
+    if (bookIds.length > 0) {
+      const existingPurchases = await prisma.purchase.findMany({
+        where: {
+          userId: session.user.id,
+          status: "PENDING",
+          bookId: { in: bookIds },
+        },
+        select: { bookId: true },
+      });
 
-    if (existing) {
-      return NextResponse.json(
-        { error: "You already have a pending purchase for this item" },
-        { status: 409 }
-      );
+      if (existingPurchases.length > 0) {
+        return NextResponse.json(
+          { error: "One or more selected books already have a pending purchase" },
+          { status: 409 }
+        );
+      }
+    } else {
+      const existing = await prisma.purchase.findFirst({
+        where: {
+          userId: session.user.id,
+          status: "PENDING",
+          ...(bookId ? { bookId } : { bundleType }),
+        },
+      });
+
+      if (existing) {
+        return NextResponse.json(
+          { error: "You already have a pending purchase for this item" },
+          { status: 409 }
+        );
+      }
     }
 
     // Save screenshot
@@ -105,6 +142,24 @@ export async function POST(request: Request) {
     const screenshotUrl = `/api/uploads/screenshots/${filename}`;
 
     // Create purchase
+    if (multiBookPurchases.length > 0) {
+      const purchases = await prisma.$transaction(
+        multiBookPurchases.map((item) =>
+          prisma.purchase.create({
+            data: {
+              userId: session.user.id,
+              bookId: item.bookId,
+              bundleType: null,
+              amount: item.amount,
+              screenshotUrl,
+            },
+          })
+        )
+      );
+
+      return NextResponse.json({ purchases, totalAmount: amount }, { status: 201 });
+    }
+
     const purchase = await prisma.purchase.create({
       data: {
         userId: session.user.id,
@@ -115,7 +170,7 @@ export async function POST(request: Request) {
       },
     });
 
-    return NextResponse.json({ purchase }, { status: 201 });
+    return NextResponse.json({ purchase, totalAmount: amount }, { status: 201 });
   } catch (err) {
     console.error("Purchase creation error:", err);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });

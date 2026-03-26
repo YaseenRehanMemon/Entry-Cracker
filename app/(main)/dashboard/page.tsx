@@ -11,6 +11,9 @@ import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
 import { getStreakData } from "@/lib/streaks";
 import { ArrowRight, BookOpen, ChevronRight, CheckCircle2, Sparkles } from "lucide-react";
+import { getUserAccessibleBookIds } from "@/lib/access";
+import { getCachedBooks } from "@/lib/cached-queries";
+import { getTotalQuestionCount, hasMeaningfulChapterStructure } from "@/lib/catalog";
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -18,7 +21,18 @@ export default async function DashboardPage() {
 
   const userId = session.user.id;
 
-  const [totalAttempts, correctAttempts, recentAttempts, uniqueChaptersResult, weakChaptersRaw, activeSession, streakData, userPurchases] =
+  const [
+    totalAttempts,
+    correctAttempts,
+    recentAttempts,
+    uniqueChaptersResult,
+    weakChaptersRaw,
+    activeSession,
+    streakData,
+    userPurchases,
+    accessibleBookIds,
+    allBooks,
+  ] =
     await Promise.all([
       prisma.userAttempt.count({ where: { userId } }),
       prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
@@ -75,6 +89,8 @@ export default async function DashboardPage() {
       }),
       getStreakData(userId),
       prisma.purchase.count({ where: { userId, status: "APPROVED" } }),
+      getUserAccessibleBookIds(userId, session.user.role),
+      getCachedBooks(),
     ]);
 
   const hasAccess = userPurchases > 0;
@@ -92,6 +108,23 @@ export default async function DashboardPage() {
 
   const firstName = session.user.name?.split(" ")[0] || "Student";
   const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+  const unlockedBooks = allBooks
+    .filter((book) => accessibleBookIds.has(book.id))
+    .map((book) => ({
+      id: book.id,
+      name: book.name,
+      questionCount: getTotalQuestionCount(book),
+      chapterCount: book.chapters.length,
+      structured: hasMeaningfulChapterStructure(book.chapters),
+      exam: book.subject.exam.name,
+      subject: book.subject.name,
+    }))
+    .sort((a, b) => {
+      if (a.structured !== b.structured) return a.structured ? -1 : 1;
+      if (b.questionCount !== a.questionCount) return b.questionCount - a.questionCount;
+      return a.name.localeCompare(b.name);
+    })
+    .slice(0, 4);
 
   return (
     <div className="space-y-6">
@@ -170,12 +203,41 @@ export default async function DashboardPage() {
                   </Button>
                 </Link>
               )}
-              <Link href="/library">
+              <Link href={hasAccess ? "/my-library" : "/library"}>
                 <Button variant={hasAccess ? "primary" : "secondary"}>
-                  Browse Library <BookOpen className="h-4 w-4" />
+                  {hasAccess ? "Open My Library" : "Browse Library"} <BookOpen className="h-4 w-4" />
                 </Button>
               </Link>
             </div>
+
+            {hasAccess && unlockedBooks.length > 0 && (
+              <div className="mt-8 space-y-3">
+                <h3 className="text-body font-semibold text-text-primary">Your unlocked books</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {unlockedBooks.map((book) => (
+                    <Link
+                      key={book.id}
+                      href={`/books/${book.id}`}
+                      className="rounded-xl border border-border-default bg-surface-primary/60 p-4 hover:bg-surface-primary transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+                            {book.exam} · {book.subject}
+                          </p>
+                          <p className="text-body font-semibold text-text-primary mt-1">{book.name}</p>
+                        </div>
+                        <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0" />
+                      </div>
+                      <p className="text-body-sm text-text-secondary mt-3">
+                        {book.structured ? `${book.chapterCount} chapters · ` : ""}
+                        {book.questionCount.toLocaleString()} MCQs
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="rounded-2xl border border-border-default bg-surface-secondary p-6 space-y-4">

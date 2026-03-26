@@ -44,25 +44,43 @@ export default function PricingPage() {
   const searchParams = useSearchParams();
   const source = searchParams.get("source");
   const targetBookId = searchParams.get("bookId");
+  const targetBookIds = searchParams.get("bookIds");
   const targetBundleType = searchParams.get("bundleType");
   const targetOffer = searchParams.get("offer");
+  const initialCartIds = useMemo(
+    () => (targetBookIds ? targetBookIds.split(",").filter(Boolean) : []),
+    [targetBookIds]
+  );
 
   const [data, setData] = useState<PricingData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [cartIds, setCartIds] = useState<string[]>(initialCartIds);
+  const [checkoutMessage, setCheckoutMessage] = useState<string | null>(null);
   const [modal, setModal] = useState<{
     open: boolean;
     itemName: string;
     price: number;
     bookId?: string;
+    bookIds?: string[];
+    bookItems?: Array<{ id: string; name: string; price: number }>;
     bundleType?: string;
   }>({ open: false, itemName: "", price: 0 });
 
+  async function loadPricing() {
+    setLoading(true);
+    try {
+      const response = await fetch("/api/pricing");
+      const payload = await response.json();
+      setData(payload);
+    } catch (err) {
+      console.error("[PricingPage] fetch failed:", err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
-    fetch("/api/pricing")
-      .then((r) => r.json())
-      .then((d) => setData(d))
-      .catch((err) => console.error("[PricingPage] fetch failed:", err))
-      .finally(() => setLoading(false));
+    loadPricing();
   }, []);
 
   const selectedBook = useMemo(
@@ -88,6 +106,18 @@ export default function PricingPage() {
       .filter((bundle) => bundle.id !== "FULL_ACCESS")
       .sort((a, b) => b.price - a.price);
   }, [data]);
+
+  const cartBooks = useMemo(
+    () => (data ? data.books.filter((book) => cartIds.includes(book.id)) : []),
+    [data, cartIds]
+  );
+  const cartTotal = cartBooks.reduce((sum, book) => sum + book.price, 0);
+  const cartExamSlug = cartBooks.length > 0 && cartBooks.every((book) => book.examSlug === cartBooks[0].examSlug)
+    ? cartBooks[0].examSlug
+    : null;
+  const cartExamBundle = cartExamSlug
+    ? examBundles.find((bundle) => bundle.examSlug === cartExamSlug) ?? null
+    : null;
 
   const bookGroups = useMemo(() => {
     if (!data) return [];
@@ -135,27 +165,83 @@ export default function PricingPage() {
     );
   }
 
-  const openModal = (itemName: string, price: number, bookId?: string, bundleType?: string) => {
-    setModal({ open: true, itemName, price, bookId, bundleType });
+  const openModal = (
+    itemName: string,
+    price: number,
+    bookId?: string,
+    bundleType?: string,
+    bookIds?: string[],
+    bookItems?: Array<{ id: string; name: string; price: number }>
+  ) => {
+    setModal({ open: true, itemName, price, bookId, bundleType, bookIds, bookItems });
   };
 
-  const startCheckout = (itemName: string, price: number, bookId?: string, bundleType?: string) => {
+  const startCheckout = (
+    itemName: string,
+    price: number,
+    bookId?: string,
+    bundleType?: string,
+    bookIds?: string[],
+    bookItems?: Array<{ id: string; name: string; price: number }>
+  ) => {
     if (!session) {
-      const callback = bundleType
+      const callback = bookIds && bookIds.length > 0
+        ? `/pricing?bookIds=${bookIds.join(",")}`
+        : bundleType
         ? `/pricing?bundleType=${bundleType}${bookId ? `&bookId=${bookId}` : ""}`
         : `/pricing?bookId=${bookId ?? ""}`;
       router.push(`/login?callbackUrl=${encodeURIComponent(callback)}`);
       return;
     }
 
-    openModal(itemName, price, bookId, bundleType);
+    openModal(itemName, price, bookId, bundleType, bookIds, bookItems);
+  };
+
+  const toggleCart = (bookId: string) => {
+    setCartIds((prev) => (
+      prev.includes(bookId)
+        ? prev.filter((id) => id !== bookId)
+        : [...prev, bookId]
+    ));
+  };
+
+  const startCartCheckout = () => {
+    if (cartBooks.length === 0) return;
+    setCheckoutMessage(null);
+    startCheckout(
+      cartBooks.length === 1 ? cartBooks[0].name : `${cartBooks.length} selected books`,
+      cartTotal,
+      undefined,
+      undefined,
+      cartBooks.map((book) => book.id),
+      cartBooks.map((book) => ({ id: book.id, name: book.name, price: book.price }))
+    );
   };
 
   const highlightFullAccess = targetOffer === "FULL_ACCESS" || !selectedBook;
   const isFocusedLibraryEntry = source === "library" && Boolean(targetBundleType || targetBookId);
 
+  const handlePurchaseSuccess = async () => {
+    const purchasedCount = modal.bookIds?.length ?? (modal.bookId || modal.bundleType ? 1 : 0);
+
+    setCartIds((prev) => prev.filter((id) => !(modal.bookIds ?? []).includes(id)));
+    setCheckoutMessage(
+      purchasedCount > 1
+        ? `Thank you. Your ${purchasedCount} selected books are now pending review. Our team will verify the payment and resolve it quickly.`
+        : "Thank you. Your purchase is pending review. Our team will verify the payment and resolve it quickly."
+    );
+    await loadPricing();
+  };
+
   return (
     <div className="space-y-8">
+      {checkoutMessage && (
+        <div className="rounded-2xl border border-success/25 bg-success-bg px-5 py-4">
+          <p className="text-body font-semibold text-text-primary">Thank you for your order.</p>
+          <p className="text-body-sm text-text-secondary mt-1">{checkoutMessage}</p>
+        </div>
+      )}
+
       {!isFocusedLibraryEntry && (
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div>
@@ -313,6 +399,41 @@ export default function PricingPage() {
         </section>
       )}
 
+      {cartBooks.length > 0 && (
+        <section className="rounded-2xl border border-border-default bg-surface-secondary p-5">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Selected books</p>
+              <h2 className="text-h3 text-text-primary mt-2">
+                {cartBooks.length} books · Rs. {cartTotal.toLocaleString()}
+              </h2>
+              <p className="text-body-sm text-text-secondary mt-2">
+                Pay once for the selected books instead of repeating the book-by-book purchase flow.
+              </p>
+              {cartExamBundle && cartExamBundle.price <= cartTotal && (
+                <p className="text-body-sm text-accent mt-2">
+                  Better value available: {cartExamBundle.label} for Rs. {cartExamBundle.price.toLocaleString()}.
+                </p>
+              )}
+              {fullAccessBundle.price <= cartTotal && (
+                <p className="text-body-sm text-accent mt-1">
+                  Full Access is also cheaper at Rs. {fullAccessBundle.price.toLocaleString()}.
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button variant="secondary" onClick={() => setCartIds([])}>
+                Clear cart
+              </Button>
+              <Button onClick={startCartCheckout}>
+                {session ? "Checkout selected books" : "Login to Checkout"}
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="space-y-4">
         <div>
           <h2 className="text-h3 text-text-primary">Individual Books</h2>
@@ -385,12 +506,12 @@ export default function PricingPage() {
                           </div>
                         ) : (
                           <Button
-                            onClick={() => startCheckout(book.name, book.price, book.id)}
-                            variant={isTarget ? "primary" : "secondary"}
+                            onClick={() => toggleCart(book.id)}
+                            variant={cartIds.includes(book.id) ? "primary" : "secondary"}
                             size="sm"
                             className="w-full"
                           >
-                            Buy This Book
+                            {cartIds.includes(book.id) ? "Remove from cart" : "Add to cart"}
                           </Button>
                         )}
                       </div>
@@ -406,9 +527,12 @@ export default function PricingPage() {
       <PurchaseModal
         open={modal.open}
         onClose={() => setModal({ ...modal, open: false })}
+        onSuccess={handlePurchaseSuccess}
         itemName={modal.itemName}
         price={modal.price}
         bookId={modal.bookId}
+        bookIds={modal.bookIds}
+        bookItems={modal.bookItems}
         bundleType={modal.bundleType}
         bankDetails={data.bankDetails}
       />

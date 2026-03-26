@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Library, BarChart3, ClipboardList, Settings } from "lucide-react";
+import { LayoutDashboard, Library, BarChart3, Settings } from "lucide-react";
 
 const TABS = [
   { label: "Home", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Library", href: "/library", icon: Library },
+  { label: "My Library", href: "/my-library", icon: Library },
   { label: "Analytics", href: "/analytics", icon: BarChart3 },
   { label: "Settings", href: "/settings", icon: Settings },
 ];
