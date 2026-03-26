@@ -35,6 +35,7 @@ export default function AdminSettingsPage() {
 
   // Duration
   const [defaultDuration, setDefaultDuration] = useState(365);
+  const [allBooksFree, setAllBooksFree] = useState(false);
 
   // Book prices
   const [books, setBooks] = useState<BookPrice[]>([]);
@@ -57,6 +58,7 @@ export default function AdminSettingsPage() {
         setNetPrice(data.bundlePrices.NET_BUNDLE);
         setFullAccessPrice(data.bundlePrices.FULL_ACCESS);
         setDefaultDuration(data.defaultDuration);
+        setAllBooksFree(data.allBooksFree || false);
         setBooks(data.books || []);
       })
       .catch((err) => console.error("[AdminSettings] fetch failed:", err))
@@ -238,6 +240,39 @@ export default function AdminSettingsPage() {
         >
           {saved === "duration" ? <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
           {saved === "duration" ? "Saved!" : "Save Duration"}
+        </Button>
+      </section>
+
+      {/* Global Promotion */}
+      <section className="border border-border-default rounded-lg p-5 space-y-4">
+        <h2 className="text-h3 text-text-primary">Global Promotion</h2>
+        <p className="text-body-sm text-text-secondary">Enable this to make all books free for everyone on the platform. Turning it off restores original access rules.</p>
+        <div className="flex items-center gap-3">
+          <label className="relative inline-flex items-center cursor-pointer">
+            <input
+              type="checkbox"
+              className="sr-only peer"
+              checked={allBooksFree}
+              onChange={(e) => setAllBooksFree(e.target.checked)}
+            />
+            <div className="w-11 h-6 bg-surface-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+            <span className="ml-3 text-body-sm font-medium text-text-primary">
+              All Books Free Mode
+            </span>
+          </label>
+        </div>
+        <Button
+          size="sm"
+          loading={saving === "promo"}
+          variant={saved === "promo" ? "primary" : "secondary"}
+          onClick={() =>
+            saveSection("promo", {
+              all_books_free: String(allBooksFree),
+            })
+          }
+        >
+          {saved === "promo" ? <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
+          {saved === "promo" ? "Saved!" : "Update Promotion Mode"}
         </Button>
       </section>
 

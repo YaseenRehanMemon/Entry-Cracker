@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { BUNDLE_TYPES } from "@/lib/constants";
+import { getSiteSettings } from "@/lib/settings";
 
 /**
  * Check if a user has access to a specific book.
@@ -15,6 +16,10 @@ export async function hasBookAccess(
   bookId: string
 ): Promise<boolean> {
   if (role === "ADMIN") return true;
+
+  // Global free mode check
+  const settings = await getSiteSettings();
+  if (settings.allBooksFree) return true;
 
   // Check admin-granted access
   const manualAccess = await prisma.userBookAccess.findUnique({
@@ -75,7 +80,9 @@ export async function getUserAccessibleBookIds(
   userId: string,
   role: string
 ): Promise<Set<string>> {
-  if (role === "ADMIN") {
+  // Check global free mode first
+  const settings = await getSiteSettings();
+  if (role === "ADMIN" || settings.allBooksFree) {
     const allBooks = await prisma.book.findMany({ select: { id: true } });
     return new Set(allBooks.map((b: { id: string }) => b.id));
   }

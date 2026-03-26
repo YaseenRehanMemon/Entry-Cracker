@@ -20,6 +20,7 @@ async function fetchSettings() {
       FULL_ACCESS: Number(map.get("full_access_price") ?? BUNDLE_TYPES.FULL_ACCESS.price),
     },
     defaultDuration: Number(map.get("default_access_duration_days") ?? DEFAULT_ACCESS_DURATION_DAYS),
+    allBooksFree: map.get("all_books_free") === "true",
   };
 }
 

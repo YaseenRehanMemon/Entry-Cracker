@@ -35,6 +35,7 @@ const SETTING_KEYS = [
   "net_bundle_price",
   "full_access_price",
   "default_access_duration_days",
+  "all_books_free",
 ];
 
 export async function PATCH(req: NextRequest) {
