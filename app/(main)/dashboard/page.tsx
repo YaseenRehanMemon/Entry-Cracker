@@ -149,127 +149,155 @@ export default async function DashboardPage() {
         ))}
       </div>
 
-      <div className="flex items-center justify-between pt-2">
-        <h2 className="text-h3 text-text-primary">Your Progress</h2>
-        <Link href="/library">
-          <Button variant="secondary" size="sm" className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4" />
-            Browse Library
-          </Button>
-        </Link>
-      </div>
+      {totalAttempts === 0 ? (
+        <div className="grid grid-cols-1 xl:grid-cols-[1.2fr_0.8fr] gap-6 pt-2">
+          <div className="rounded-2xl border border-border-default bg-surface-secondary p-6">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">Start here</p>
+            <h2 className="text-3xl font-black text-text-primary mt-3">
+              {hasAccess ? "Pick a book and start practicing." : "Make the first purchase obvious, then let the user browse."}
+            </h2>
+            <p className="text-body text-text-secondary mt-3 max-w-2xl">
+              {hasAccess
+                ? "Your access is ready. The fastest next step is to enter the library and start solving."
+                : "Show the strongest option first so the user does not bounce between library, book detail, pricing, and another modal before buying."}
+            </p>
 
-      {/* Main grid */}
-      <div className="grid grid-cols-12 gap-6">
-        {/* Left column */}
-        <div className="col-span-12 lg:col-span-8 space-y-6">
-          {activeSession && (
-            <div>
-              <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue where you left off</h2>
-              <Link
-                href={`/books/${activeSession.chapter.bookId}/chapters/${activeSession.chapterId}/practice`}
-                className="flex items-center justify-between px-5 py-5 rounded-xl bg-surface-secondary border border-border-default hover:border-accent/40 transition-all shadow-sm group"
-              >
-                <div className="min-w-0">
-                  <p className="text-body font-bold text-text-primary truncate">
-                    {activeSession.chapter.book.name}
-                  </p>
-                  <p className="text-body-sm text-text-secondary mt-0.5 font-medium">
-                    {activeSession.chapter.name.split(" - ")[0]}
-                  </p>
-                  <div className="flex items-center gap-3 mt-2">
-                    <ProgressBar value={activeSession.currentIndex + 1} max={activeSession.totalQuestions} className="w-24 h-1.5" />
-                    <p className="text-caption text-text-tertiary">
-                      Question {activeSession.currentIndex + 1} of {activeSession.totalQuestions}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 shrink-0 ml-3 bg-accent/10 p-2 rounded-full group-hover:bg-accent group-hover:text-white transition-colors">
-                  <ChevronRight className="h-5 w-5 text-accent group-hover:text-white" />
-                </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {!hasAccess && (
+                <Link href="/pricing?source=dashboard&offer=FULL_ACCESS">
+                  <Button>
+                    Unlock Full Access <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+              )}
+              <Link href="/library">
+                <Button variant={hasAccess ? "primary" : "secondary"}>
+                  Browse Library <BookOpen className="h-4 w-4" />
+                </Button>
               </Link>
             </div>
-          )}
+          </div>
 
-          {recentAttempts.length > 0 && (
-            <div>
-              <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue Learning</h2>
-              <div className="space-y-2">
-                {recentAttempts.slice(0, 3).map((a) => (
+          <div className="rounded-2xl border border-border-default bg-surface-secondary p-6 space-y-4">
+            <h3 className="text-h3 text-text-primary">What you get next</h3>
+            <div className="space-y-3 text-body-sm text-text-secondary">
+              <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
+                Faster path: best-value access options appear before lower-value book-by-book choices.
+              </div>
+              <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
+                Cleaner browsing: books with better structure are surfaced first inside each exam.
+              </div>
+              <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
+                Less confusion: practice and test controls appear only when they are usable.
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="flex items-center justify-between pt-2">
+            <h2 className="text-h3 text-text-primary">Your Progress</h2>
+            <Link href="/library">
+              <Button variant="secondary" size="sm" className="flex items-center gap-2">
+                <BookOpen className="h-4 w-4" />
+                Browse Library
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-12 gap-6">
+            <div className="col-span-12 lg:col-span-8 space-y-6">
+              {activeSession && (
+                <div>
+                  <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue where you left off</h2>
                   <Link
-                    key={a.id}
-                    href={`/books/${a.question.chapter.bookId}/chapters/${a.question.chapterId}/practice`}
-                    className="flex items-center justify-between px-4 py-3.5 rounded-lg bg-surface-secondary border border-border-default hover:bg-surface-hover transition-all shadow-sm"
+                    href={`/books/${activeSession.chapter.bookId}/chapters/${activeSession.chapterId}/practice`}
+                    className="flex items-center justify-between px-5 py-5 rounded-xl bg-surface-secondary border border-border-default hover:border-accent/40 transition-all shadow-sm group"
                   >
                     <div className="min-w-0">
-                      <p className="text-body-sm font-bold text-text-primary truncate">
-                        {a.question.chapter.book.name}
+                      <p className="text-body font-bold text-text-primary truncate">
+                        {activeSession.chapter.book.name}
                       </p>
-                      <p className="text-caption text-text-secondary">
-                        {a.question.chapter.name.split(" - ")[0]}
+                      <p className="text-body-sm text-text-secondary mt-0.5 font-medium">
+                        {activeSession.chapter.name.split(" - ")[0]}
                       </p>
+                      <div className="flex items-center gap-3 mt-2">
+                        <ProgressBar value={activeSession.currentIndex + 1} max={activeSession.totalQuestions} className="w-24 h-1.5" />
+                        <p className="text-caption text-text-tertiary">
+                          Question {activeSession.currentIndex + 1} of {activeSession.totalQuestions}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-tertiary text-text-tertiary border border-border-default uppercase">Practice</span>
-                       <ChevronRight className="h-4 w-4 text-text-tertiary" />
+                    <div className="flex items-center gap-2 shrink-0 ml-3 bg-accent/10 p-2 rounded-full group-hover:bg-accent group-hover:text-white transition-colors">
+                      <ChevronRight className="h-5 w-5 text-accent group-hover:text-white" />
                     </div>
                   </Link>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+                </div>
+              )}
 
-        {/* Right column */}
-        <div className="col-span-12 lg:col-span-4">
-          {weakChapters.length > 0 && (
-            <div>
-              <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Weak Areas</h2>
-              <div className="space-y-3">
-                {weakChapters.map((ch) => (
-                  <div key={ch.name} className="flex items-center gap-3">
-                    <div className="flex-1 min-w-0">
-                      <p className="text-body-sm font-medium text-text-primary">{ch.name.split(" - ")[0]}</p>
-                      <p className="text-caption text-text-tertiary">{ch.subject}</p>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <ProgressBar value={ch.accuracy} color="error" className="w-16" />
-                      <span className="text-caption text-error font-medium w-8 text-right">{ch.accuracy}%</span>
-                    </div>
+              {recentAttempts.length > 0 && (
+                <div>
+                  <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue Learning</h2>
+                  <div className="space-y-2">
+                    {recentAttempts.slice(0, 3).map((a) => (
+                      <Link
+                        key={a.id}
+                        href={`/books/${a.question.chapter.bookId}/chapters/${a.question.chapterId}/practice`}
+                        className="flex items-center justify-between px-4 py-3.5 rounded-lg bg-surface-secondary border border-border-default hover:bg-surface-hover transition-all shadow-sm"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-body-sm font-bold text-text-primary truncate">
+                            {a.question.chapter.book.name}
+                          </p>
+                          <p className="text-caption text-text-secondary">
+                            {a.question.chapter.name.split(" - ")[0]}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-tertiary text-text-tertiary border border-border-default uppercase">Practice</span>
+                          <ChevronRight className="h-4 w-4 text-text-tertiary" />
+                        </div>
+                      </Link>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              )}
             </div>
-          )}
 
-          {weakChapters.length === 0 && totalAttempts > 0 && (
-            <div>
-              <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Performance</h2>
-              <div className="text-center py-6">
-                <CheckCircle2 className="h-8 w-8 text-success mx-auto mb-2" />
-                <p className="text-body font-medium text-text-primary">Great job!</p>
-                <p className="text-body-sm text-text-secondary mt-0.5">No weak areas detected.</p>
-              </div>
+            <div className="col-span-12 lg:col-span-4">
+              {weakChapters.length > 0 && (
+                <div>
+                  <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Weak Areas</h2>
+                  <div className="space-y-3">
+                    {weakChapters.map((ch) => (
+                      <div key={ch.name} className="flex items-center gap-3">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-body-sm font-medium text-text-primary">{ch.name.split(" - ")[0]}</p>
+                          <p className="text-caption text-text-tertiary">{ch.subject}</p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <ProgressBar value={ch.accuracy} color="error" className="w-16" />
+                          <span className="text-caption text-error font-medium w-8 text-right">{ch.accuracy}%</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {weakChapters.length === 0 && (
+                <div>
+                  <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Performance</h2>
+                  <div className="text-center py-6">
+                    <CheckCircle2 className="h-8 w-8 text-success mx-auto mb-2" />
+                    <p className="text-body font-medium text-text-primary">Great job!</p>
+                    <p className="text-body-sm text-text-secondary mt-0.5">No weak areas detected.</p>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </div>
-
-      {totalAttempts === 0 && (
-        <div className="text-center py-10">
-          <div className="w-16 h-16 rounded-md bg-surface-tertiary flex items-center justify-center mx-auto mb-4">
-            <BookOpen className="h-8 w-8 text-text-tertiary" strokeWidth={1.5} />
           </div>
-          <h3 className="text-h2 text-text-primary mb-1.5">Welcome to MCQ360</h3>
-          <p className="text-body text-text-secondary mb-5">
-            Start by picking a book from the Library.
-          </p>
-          <Link href="/library">
-            <Button>
-              Go to Library <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
-        </div>
+        </>
       )}
     </div>
   );

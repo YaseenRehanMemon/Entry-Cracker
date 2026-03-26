@@ -5,10 +5,16 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, Lock } from "lucide-react";
 import ChapterGrid from "@/components/book/ChapterGrid";
 import { hasBookAccess as checkBookAccess } from "@/lib/access";
 import { getCachedBook } from "@/lib/cached-queries";
+import {
+  getBundleIdForExam,
+  getEffectiveBookPrice,
+  getTotalQuestionCount,
+  hasMeaningfulChapterStructure,
+} from "@/lib/catalog";
 
 const baseUrl = "https://mcq360.com";
 
@@ -20,16 +26,7 @@ export async function generateMetadata({ params }: BookDetailPageProps): Promise
   const { bookId } = await params;
   
   try {
-    const book = await prisma.book.findUnique({
-      where: { id: bookId },
-      include: {
-        subject: {
-          include: {
-            exam: true,
-          },
-        },
-      },
-    });
+    const book = await getCachedBook(bookId);
 
     if (!book) {
       return {
@@ -39,17 +36,8 @@ export async function generateMetadata({ params }: BookDetailPageProps): Promise
 
     const examName = book.subject.exam.name;
     const subjectName = book.subject.name;
-    const totalChapters = await prisma.chapter.count({
-      where: { bookId },
-    });
-    
-    const totalQuestions = await prisma.question.count({
-      where: {
-        chapter: {
-          bookId,
-        },
-      },
-    });
+    const totalChapters = book.chapters.length;
+    const totalQuestions = getTotalQuestionCount(book);
 
     return {
       title: `${book.name} MCQs | ${subjectName} ${examName} Practice | MCQ360`,
@@ -107,7 +95,10 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
   const hasBookAccessResult = userId ? await checkBookAccess(userId, role, bookId) : false;
 
   // Get active practice sessions (only if logged in)
-  let activeSessionMap = new Map<string, any>();
+  let activeSessionMap = new Map<
+    string,
+    { chapterId: string; currentIndex: number; totalQuestions: number }
+  >();
   if (userId) {
     const activeSessions = await prisma.practiceSession.findMany({
       where: {
@@ -122,7 +113,9 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
 
   // Get per-chapter + book-level attempt stats via DB aggregation (only if logged in)
   let chapterStatsMap = new Map<string, { solved: number; correct: number; total: number }>();
-  let bookTotals = [{ solved: BigInt(0), correct: BigInt(0), total: BigInt(0) }];
+  let bookTotals: { solved: bigint; correct: bigint; total: bigint }[] = [
+    { solved: BigInt(0), correct: BigInt(0), total: BigInt(0) },
+  ];
 
   if (userId) {
     const [chapterStatsRaw, bookTotalsRaw] = await Promise.all([
@@ -161,7 +154,7 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
         total: Number(r.total),
       }])
     );
-    bookTotals = bookTotalsRaw as any;
+    bookTotals = bookTotalsRaw;
   }
 
   const totalQuestions = book.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
@@ -170,6 +163,9 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
   const totalAttempts  = Number(bookTotals[0]?.total   ?? 0);
   const overallAccuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
   const mastery = totalQuestions > 0 ? Math.round((totalSolved / totalQuestions) * 100) : 0;
+  const hasStructuredChapters = hasMeaningfulChapterStructure(book.chapters);
+  const examBundleId = getBundleIdForExam(book.subject.exam.slug);
+  const bookPrice = getEffectiveBookPrice(book);
 
   return (
     <div className="space-y-6">
@@ -205,59 +201,183 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
 
       {/* Upsell banner for locked books */}
       {!hasBookAccessResult && (
-        <Link
-          href={userId ? `/pricing?bookId=${bookId}` : `/login?callbackUrl=/books/${bookId}`}
-          className="block p-4 rounded-lg bg-accent-subtle border border-accent/20 hover:bg-accent-subtle/80 transition-colors group"
-        >
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-body font-semibold text-accent flex items-center gap-2">
-                {userId ? "Unlock this book" : "Sign in to unlock full access"}
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+        <section className="rounded-2xl border border-accent/20 bg-[linear-gradient(180deg,rgba(19,34,62,0.95),rgba(12,21,38,0.96))] p-5 md:p-6">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
+                {userId ? "Unlock faster" : "Sign in and unlock faster"}
               </p>
-              <p className="text-body-sm text-text-secondary mt-0.5">
-                {book.price > 0 
-                  ? `Get full access to all chapters for Rs. ${book.price.toLocaleString()}`
-                  : "Sign in to start practicing all chapters."}
+              <h2 className="text-2xl font-black text-text-primary mt-3">
+                Show the best option first, then let the user fall back to this single book.
+              </h2>
+              <p className="text-body text-text-secondary mt-3">
+                {book.name} has {totalQuestions.toLocaleString()} MCQs. Instead of pushing chapter controls too early, the page should lead with the strongest purchase path and keep smaller options secondary.
               </p>
+
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href={
+                    userId
+                      ? `/pricing?source=book&bookId=${bookId}&offer=FULL_ACCESS`
+                      : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=book&bookId=${bookId}&offer=FULL_ACCESS`)}`
+                  }
+                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-accent text-white font-semibold hover:bg-accent-hover transition-colors"
+                >
+                  Unlock Full Access
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+
+                {examBundleId && (
+                  <Link
+                    href={
+                      userId
+                        ? `/pricing?source=book&bookId=${bookId}&bundleType=${examBundleId}`
+                        : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=book&bookId=${bookId}&bundleType=${examBundleId}`)}`
+                    }
+                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg border border-border-strong text-text-primary hover:bg-surface-hover transition-colors"
+                  >
+                    View {book.subject.exam.name} Pack
+                  </Link>
+                )}
+
+                {bookPrice > 0 && (
+                  <Link
+                    href={
+                      userId
+                        ? `/pricing?source=book&bookId=${bookId}`
+                        : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=book&bookId=${bookId}`)}`
+                    }
+                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg text-text-secondary hover:text-text-primary transition-colors"
+                  >
+                    Buy This Book for Rs. {bookPrice.toLocaleString()}
+                  </Link>
+                )}
+              </div>
             </div>
-            {book.price > 0 && <span className="text-h3 font-bold text-accent">Rs. {book.price.toLocaleString()}</span>}
+
+            <div className="w-full max-w-sm rounded-2xl border border-border-default bg-surface-primary/75 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">What opens after purchase</p>
+              <div className="mt-4 space-y-3 text-body-sm text-text-secondary">
+                <div className="flex items-start gap-3">
+                  <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                  <span>Practice starts immediately from the book without extra pricing detours.</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                  <span>Chapter navigation appears only when it is useful and structurally meaningful.</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                  <span>Full Access and exam packs stay visible as better-value alternatives.</span>
+                </div>
+              </div>
+            </div>
           </div>
-        </Link>
+        </section>
       )}
 
-      {/* Chapters */}
       <div>
         <h2 className="text-h3 text-text-primary mb-3">
-          Chapters <span className="text-text-tertiary font-normal">({book.chapters.length})</span>
+          {hasStructuredChapters ? "Chapters" : "Book Access"}
+          <span className="text-text-tertiary font-normal"> ({book.chapters.length})</span>
         </h2>
-        <ChapterGrid
-          bookId={bookId}
-          chapters={book.chapters.map((ch: any, i: number) => {
-            const stats = chapterStatsMap.get(ch.id);
-            const canAccess = hasBookAccessResult || ch.isFreeDemo;
-            const solved = stats?.solved || 0;
-            const accuracy = stats && stats.total > 0
-              ? Math.round((stats.correct / stats.total) * 100) : null;
-            const progress = ch._count.questions > 0
-              ? Math.round((solved / ch._count.questions) * 100) : 0;
 
-            const resumeSession = activeSessionMap.get(ch.id) ?? null;
+        {hasBookAccessResult ? (
+          <ChapterGrid
+            bookId={bookId}
+            chapters={book.chapters.map((ch, i: number) => {
+              const stats = chapterStatsMap.get(ch.id);
+              const canAccess = hasBookAccessResult || ch.isFreeDemo;
+              const solved = stats?.solved || 0;
+              const accuracy = stats && stats.total > 0
+                ? Math.round((stats.correct / stats.total) * 100) : null;
+              const progress = ch._count.questions > 0
+                ? Math.round((solved / ch._count.questions) * 100) : 0;
 
-            return {
-              id: ch.id,
-              name: ch.name,
-              index: i + 1,
-              questionCount: ch._count.questions,
-              isFreeDemo: ch.isFreeDemo,
-              canAccess,
-              solved,
-              progress,
-              accuracy,
-              resumeSession,
-            };
-          })}
-        />
+              const resumeSession = activeSessionMap.get(ch.id) ?? null;
+
+              return {
+                id: ch.id,
+                name: ch.name,
+                index: i + 1,
+                questionCount: ch._count.questions,
+                isFreeDemo: ch.isFreeDemo,
+                canAccess,
+                solved,
+                progress,
+                accuracy,
+                resumeSession,
+              };
+            })}
+          />
+        ) : hasStructuredChapters ? (
+          <div className="rounded-2xl border border-border-default bg-surface-secondary overflow-hidden">
+            <div className="px-5 py-4 border-b border-border-default">
+              <p className="text-body text-text-secondary">
+                Preview the book structure first. Practice and test controls stay hidden until the user can actually use them.
+              </p>
+            </div>
+            <div className="divide-y divide-border-default">
+              {book.chapters.map((chapter, index: number) => {
+                const canTryDemo = Boolean(userId && chapter.isFreeDemo);
+                const demoHref = `/books/${bookId}/chapters/${chapter.id}/practice`;
+
+                return (
+                  <div key={chapter.id} className="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+                          Ch {index + 1}
+                        </span>
+                        {chapter.isFreeDemo && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-accent/10 text-accent border border-accent/20">
+                            {userId ? "Demo available" : "Demo after sign-in"}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-body font-semibold text-text-primary mt-1">{chapter.name}</p>
+                      <p className="text-body-sm text-text-secondary mt-1">
+                        {chapter._count.questions.toLocaleString()} MCQs
+                      </p>
+                    </div>
+
+                    {canTryDemo ? (
+                      <Link
+                        href={demoHref}
+                        className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg border border-border-strong text-text-primary hover:bg-surface-hover transition-colors"
+                      >
+                        Try Demo
+                      </Link>
+                    ) : (
+                      <div className="inline-flex items-center gap-2 text-body-sm text-text-tertiary">
+                        <Lock className="h-4 w-4" />
+                        Locked
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+                Single collection format
+              </p>
+              <h3 className="text-xl font-bold text-text-primary mt-2">
+                This book is currently best understood as one MCQ collection, not a chapter-by-chapter navigator.
+              </h3>
+              <p className="text-body text-text-secondary mt-3">
+                Showing a single chapter card here creates the wrong mental model. For now, keep the page focused on value, pricing, and total question volume instead of a fake chapter interface.
+              </p>
+              <div className="mt-5 inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-border-default bg-surface-primary text-body font-semibold text-text-primary">
+                <BookOpen className="h-4 w-4 text-accent" />
+                {totalQuestions.toLocaleString()} MCQs in {book.name}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

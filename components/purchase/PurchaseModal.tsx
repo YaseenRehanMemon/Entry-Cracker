@@ -2,11 +2,11 @@
 
 import { useState, useRef, useEffect } from "react";
 import Button from "@/components/ui/Button";
-import { X, Copy, Check, Upload, ImageIcon } from "lucide-react";
+import { X, Copy, Check, ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import useFocusTrap from "@/hooks/useFocusTrap";
 
-type Step = "confirm" | "bank" | "upload" | "success";
+type Step = "form" | "success";
 
 interface PurchaseModalProps {
   open: boolean;
@@ -27,7 +27,7 @@ export default function PurchaseModal({
   bundleType,
   bankDetails,
 }: PurchaseModalProps) {
-  const [step, setStep] = useState<Step>("confirm");
+  const [step, setStep] = useState<Step>("form");
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -101,7 +101,7 @@ export default function PurchaseModal({
   };
 
   const handleClose = () => {
-    setStep("confirm");
+    setStep("form");
     setFile(null);
     setPreview(null);
     if (previewUrlRef.current) {
@@ -114,29 +114,25 @@ export default function PurchaseModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
       <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
 
-      {/* Modal */}
       <div
         ref={modalRef}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Purchase"
-        className="relative w-full max-w-md bg-surface-primary border border-border-default rounded-lg shadow-lg"
+        className="relative w-full max-w-2xl bg-surface-primary border border-border-default rounded-2xl shadow-lg"
       >
-        {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border-default">
           <h2 className="text-h3 text-text-primary">
-            {step === "success" ? "Purchase Submitted" : "Purchase"}
+            {step === "success" ? "Purchase Submitted" : "Complete Purchase"}
           </h2>
           <button onClick={handleClose} className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer">
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Body */}
         <div className="px-5 py-5">
           {error && (
             <div className="mb-4 px-3 py-2 rounded-md bg-error-bg text-error text-body-sm font-medium">
@@ -144,137 +140,129 @@ export default function PurchaseModal({
             </div>
           )}
 
-          {step === "confirm" && (
-            <div className="space-y-4">
-              <div className="p-4 rounded-md bg-surface-tertiary">
-                <p className="text-body-sm text-text-secondary">Item</p>
-                <p className="text-body font-semibold text-text-primary mt-0.5">{itemName}</p>
+          {step === "form" && (
+            <div className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="p-4 rounded-xl bg-surface-tertiary">
+                  <p className="text-body-sm text-text-secondary">Item</p>
+                  <p className="text-body font-semibold text-text-primary mt-0.5">{itemName}</p>
+                </div>
+                <div className="p-4 rounded-xl bg-surface-tertiary">
+                  <p className="text-body-sm text-text-secondary">Amount</p>
+                  <p className="text-h2 font-bold text-accent mt-0.5">Rs. {price.toLocaleString()}</p>
+                </div>
               </div>
-              <div className="p-4 rounded-md bg-surface-tertiary">
-                <p className="text-body-sm text-text-secondary">Amount</p>
-                <p className="text-h2 font-bold text-accent mt-0.5">Rs. {price.toLocaleString()}</p>
-              </div>
-              <Button onClick={() => setStep("bank")} className="w-full">
-                Continue to Payment
-              </Button>
-            </div>
-          )}
 
-          {step === "bank" && (
-            <div className="space-y-4">
               <p className="text-body-sm text-text-secondary">
-                Transfer <span className="font-semibold text-text-primary">Rs. {price.toLocaleString()}</span> to the following account:
+                Send the payment, then upload the screenshot here. This keeps the purchase flow on one screen instead of pushing the user through multiple confirmation steps.
               </p>
-              {[
-                { label: "Bank / Wallet", value: bankDetails.bankName, field: "bank" },
-                { label: "Account Title", value: bankDetails.accountTitle, field: "title" },
-                { label: "Account Number", value: bankDetails.accountNumber, field: "number" },
-              ].map((item) => (
-                <div key={item.field} className="flex items-center justify-between p-3 rounded-md bg-surface-tertiary">
-                  <div>
-                    <p className="text-caption text-text-tertiary">{item.label}</p>
-                    <p className="text-body font-medium text-text-primary">{item.value}</p>
-                  </div>
-                  <button
-                    onClick={() => handleCopy(item.value, item.field)}
-                    className="p-1.5 rounded-md hover:bg-surface-hover transition-colors cursor-pointer"
+
+              <div className="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-4">
+                <div className="space-y-3">
+                  {[
+                    { label: "Bank / Wallet", value: bankDetails.bankName, field: "bank" },
+                    { label: "Account Title", value: bankDetails.accountTitle, field: "title" },
+                    { label: "Account Number", value: bankDetails.accountNumber, field: "number" },
+                  ].map((item) => (
+                    <div key={item.field} className="flex items-center justify-between p-3 rounded-xl bg-surface-tertiary">
+                      <div>
+                        <p className="text-caption text-text-tertiary">{item.label}</p>
+                        <p className="text-body font-medium text-text-primary">{item.value}</p>
+                      </div>
+                      <button
+                        onClick={() => handleCopy(item.value, item.field)}
+                        className="p-1.5 rounded-md hover:bg-surface-hover transition-colors cursor-pointer"
+                      >
+                        {copied === item.field ? (
+                          <Check className="h-4 w-4 text-success" />
+                        ) : (
+                          <Copy className="h-4 w-4 text-text-tertiary" />
+                        )}
+                      </button>
+                    </div>
+                  ))}
+
+                  <a
+                    href="https://wa.me/923058216069?text=Hi%2C%20I%20need%20help%20with%20payment%20for%20MCQ360."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3 rounded-xl bg-[#25D366]/10 border border-[#25D366]/20 hover:bg-[#25D366]/15 transition-colors"
                   >
-                    {copied === item.field ? (
-                      <Check className="h-4 w-4 text-success" />
-                    ) : (
-                      <Copy className="h-4 w-4 text-text-tertiary" />
+                    <div>
+                      <p className="text-caption text-[#25D366]">WhatsApp Support</p>
+                      <p className="text-body font-medium text-text-primary">0305 8216069</p>
+                    </div>
+                    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-[#25D366]">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                    </svg>
+                  </a>
+
+                  <div className="p-3 rounded-xl bg-warning-bg">
+                    <p className="text-body-sm text-warning font-medium">
+                      Send exactly Rs. {price.toLocaleString()} and upload the proof right away.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <div
+                    onClick={() => inputRef.current?.click()}
+                    className={cn(
+                      "flex min-h-64 flex-col items-center justify-center gap-2 p-6 border-2 border-dashed rounded-xl cursor-pointer transition-colors",
+                      preview
+                        ? "border-accent bg-accent-subtle/30"
+                        : "border-border-default hover:border-border-strong bg-surface-tertiary"
                     )}
-                  </button>
+                  >
+                    {preview ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={preview} alt="Screenshot preview" className="max-h-56 rounded-md object-contain" />
+                    ) : (
+                      <>
+                        <ImageIcon className="h-8 w-8 text-text-tertiary" />
+                        <p className="text-body-sm text-text-secondary text-center">
+                          Click to select the payment screenshot
+                        </p>
+                        <p className="text-caption text-text-tertiary">JPG, PNG, or WebP · Max 5MB</p>
+                      </>
+                    )}
+                  </div>
+
+                  <input
+                    ref={inputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+
+                  {file && (
+                    <p className="text-caption text-text-secondary truncate">
+                      Selected: {file.name}
+                    </p>
+                  )}
+
+                  <Button
+                    onClick={handleSubmit}
+                    disabled={!file}
+                    loading={submitting}
+                    className="w-full"
+                  >
+                    Submit Payment Proof
+                  </Button>
                 </div>
-              ))}
-              
-              <a
-                href="https://wa.me/923058216069?text=Hi%2C%20I%20need%20help%20with%20payment%20for%20MCQ360."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 rounded-md bg-[#25D366]/10 border border-[#25D366]/20 hover:bg-[#25D366]/15 transition-colors"
-              >
-                <div>
-                  <p className="text-caption text-[#25D366]">WhatsApp Support</p>
-                  <p className="text-body font-medium text-text-primary">0305 8216069</p>
-                </div>
-                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-[#25D366]">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                </svg>
-              </a>
-              
-              <div className="p-3 rounded-md bg-warning-bg">
-                <p className="text-body-sm text-warning font-medium">
-                  Send exactly Rs. {price.toLocaleString()} — mismatched amounts may delay approval.
-                </p>
               </div>
-              <Button onClick={() => setStep("upload")} className="w-full">
-                I&apos;ve Sent the Payment
-              </Button>
-            </div>
-          )}
-
-          {step === "upload" && (
-            <div className="space-y-4">
-              <p className="text-body-sm text-text-secondary">
-                Upload a screenshot of your payment confirmation.
-              </p>
-
-              <div
-                onClick={() => inputRef.current?.click()}
-                className={cn(
-                  "flex flex-col items-center justify-center gap-2 p-6 border-2 border-dashed rounded-lg cursor-pointer transition-colors",
-                  preview
-                    ? "border-accent bg-accent-subtle/30"
-                    : "border-border-default hover:border-border-strong bg-surface-tertiary"
-                )}
-              >
-                {preview ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={preview} alt="Screenshot preview" className="max-h-48 rounded-md object-contain" />
-                ) : (
-                  <>
-                    <ImageIcon className="h-8 w-8 text-text-tertiary" />
-                    <p className="text-body-sm text-text-secondary">Click to select screenshot</p>
-                    <p className="text-caption text-text-tertiary">JPG, PNG, or WebP · Max 5MB</p>
-                  </>
-                )}
-              </div>
-
-              <input
-                ref={inputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-
-              {file && (
-                <p className="text-caption text-text-secondary truncate">
-                  Selected: {file.name}
-                </p>
-              )}
-
-              <Button
-                onClick={handleSubmit}
-                disabled={!file}
-                loading={submitting}
-                className="w-full"
-              >
-                <Upload className="h-4 w-4" />
-                Submit for Review
-              </Button>
             </div>
           )}
 
           {step === "success" && (
-            <div className="text-center space-y-3">
+            <div className="text-center space-y-3 py-4">
               <div className="w-14 h-14 mx-auto rounded-full bg-success-bg flex items-center justify-center">
                 <Check className="h-7 w-7 text-success" />
               </div>
-              <h3 className="text-h3 text-text-primary">Purchase Submitted!</h3>
+              <h3 className="text-h3 text-text-primary">Purchase Submitted</h3>
               <p className="text-body-sm text-text-secondary">
-                Your payment is under review. Admin will verify and approve it within 24 hours.
+                Your payment proof is under review. Approval should happen within 24 hours.
               </p>
               <Button onClick={handleClose} variant="secondary" className="w-full mt-4">
                 Done

@@ -31,6 +31,8 @@ const SETTING_KEYS = [
   "account_title",
   "account_number",
   "mdcat_bundle_price",
+  "ecat_bundle_price",
+  "net_bundle_price",
   "full_access_price",
   "default_access_duration_days",
 ];

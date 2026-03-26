@@ -5,19 +5,25 @@ import { prisma } from "@/lib/db";
 import { BUNDLE_TYPES } from "@/lib/constants";
 import { getSiteSettings } from "@/lib/settings";
 import { getUserAccessibleBookIds } from "@/lib/access";
+import {
+  getBundleOfferPrice,
+  getBundleOriginalPrice,
+  getEffectiveBookPrice,
+  isHiddenFromLibraryGrouping,
+} from "@/lib/catalog";
 
 export async function GET() {
   try {
     const session = await getServerSession(authOptions);
     const userId = session?.user?.id;
     const role = session?.user?.role || "USER";
-
     const siteSettings = await getSiteSettings();
 
     const [books, accessibleIds, pendingPurchases] = await Promise.all([
       prisma.book.findMany({
         include: {
           subject: { include: { exam: true } },
+          chapters: { include: { _count: { select: { questions: true } } } },
         },
         orderBy: { name: "asc" },
       }),
@@ -34,10 +40,12 @@ export async function GET() {
     const pendingBookIds = new Set((pendingPurchases as PurchaseSelect[]).filter((p) => p.bookId).map((p) => p.bookId!));
     const pendingBundles = new Set((pendingPurchases as PurchaseSelect[]).filter((p) => p.bundleType).map((p) => p.bundleType!));
 
-    const bookList = books.map((b: (typeof books)[number]) => ({
+    const bookList = books
+      .filter((b) => !isHiddenFromLibraryGrouping(b))
+      .map((b: (typeof books)[number]) => ({
       id: b.id,
       name: b.name,
-      price: b.price,
+      price: getEffectiveBookPrice(b),
       subject: b.subject.name,
       exam: b.subject.exam.name,
       examSlug: b.subject.exam.slug,
@@ -47,7 +55,12 @@ export async function GET() {
 
     const bundles = Object.values(BUNDLE_TYPES).map((bundle) => ({
       ...bundle,
-      price: siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices],
+      price: getBundleOfferPrice(bundle.id) ?? bundle.price,
+      originalPrice: bundle.examSlug
+        ? getBundleOriginalPrice(
+            books.filter((b) => !isHiddenFromLibraryGrouping(b) && b.subject.exam.slug === bundle.examSlug)
+          )
+        : getBundleOriginalPrice(books.filter((b) => !isHiddenFromLibraryGrouping(b))),
       owned: role === "ADMIN" || (
         bundle.examSlug
           ? bookList.filter((b: { examSlug: string; owned: boolean }) => b.examSlug === bundle.examSlug).every((b: { owned: boolean }) => b.owned)

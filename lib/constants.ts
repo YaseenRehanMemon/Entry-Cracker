@@ -42,15 +42,29 @@ export const BUNDLE_TYPES = {
   MDCAT_BUNDLE: {
     id: "MDCAT_BUNDLE",
     label: "MDCAT Bundle",
-    description: "All MDCAT books",
-    price: 2499,
+    description: "Best for MDCAT students who want all MDCAT books",
+    price: 1299,
     examSlug: "mdcat",
+  },
+  ECAT_BUNDLE: {
+    id: "ECAT_BUNDLE",
+    label: "ECAT Bundle",
+    description: "Best for ECAT students who want all ECAT books",
+    price: 899,
+    examSlug: "ecat",
+  },
+  NET_BUNDLE: {
+    id: "NET_BUNDLE",
+    label: "NET Bundle",
+    description: "Best for NET students who want all NET books",
+    price: 749,
+    examSlug: "net",
   },
   FULL_ACCESS: {
     id: "FULL_ACCESS",
     label: "Full Access",
-    description: "All books on the platform",
-    price: 3999,
+    description: "All books on the platform with the highest savings",
+    price: 2499,
     examSlug: null,
   },
 } as const;
@@ -75,4 +89,3 @@ export const SUBJECT_COLORS: Record<string, string> = {
   "Computer Science": "#06B6D4",
   Intelligence: "#EC4899",
 };
-

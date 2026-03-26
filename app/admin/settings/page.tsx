@@ -29,6 +29,8 @@ export default function AdminSettingsPage() {
 
   // Bundle prices
   const [mdcatPrice, setMdcatPrice] = useState(0);
+  const [ecatPrice, setEcatPrice] = useState(0);
+  const [netPrice, setNetPrice] = useState(0);
   const [fullAccessPrice, setFullAccessPrice] = useState(0);
 
   // Duration
@@ -51,6 +53,8 @@ export default function AdminSettingsPage() {
         setAccountTitle(data.bankDetails.accountTitle);
         setAccountNumber(data.bankDetails.accountNumber);
         setMdcatPrice(data.bundlePrices.MDCAT_BUNDLE);
+        setEcatPrice(data.bundlePrices.ECAT_BUNDLE);
+        setNetPrice(data.bundlePrices.NET_BUNDLE);
         setFullAccessPrice(data.bundlePrices.FULL_ACCESS);
         setDefaultDuration(data.defaultDuration);
         setBooks(data.books || []);
@@ -63,7 +67,10 @@ export default function AdminSettingsPage() {
     setSaving(section);
     setSaved(null);
     
-    const body: Record<string, any> = {};
+    const body: {
+      settings?: Record<string, string | number>;
+      bookPrices?: Array<{ id: string; price: number }>;
+    } = {};
     if (payload) body.settings = payload;
     if (bookPrices) body.bookPrices = bookPrices.map((b) => ({ id: b.id, price: b.price }));
     
@@ -145,7 +152,7 @@ export default function AdminSettingsPage() {
       <section className="border border-border-default rounded-lg p-5 space-y-4">
         <h2 className="text-h3 text-text-primary">Bundle Pricing</h2>
         <p className="text-body-sm text-text-secondary">Prices for bundle packages (in PKR).</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <div>
             <label className={labelClass}>MDCAT Bundle (Rs.)</label>
             <input
@@ -153,6 +160,26 @@ export default function AdminSettingsPage() {
               className={inputClass}
               value={mdcatPrice}
               onChange={(e) => setMdcatPrice(Number(e.target.value))}
+              min={0}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>ECAT Bundle (Rs.)</label>
+            <input
+              type="number"
+              className={inputClass}
+              value={ecatPrice}
+              onChange={(e) => setEcatPrice(Number(e.target.value))}
+              min={0}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>NET Bundle (Rs.)</label>
+            <input
+              type="number"
+              className={inputClass}
+              value={netPrice}
+              onChange={(e) => setNetPrice(Number(e.target.value))}
               min={0}
             />
           </div>
@@ -174,6 +201,8 @@ export default function AdminSettingsPage() {
           onClick={() =>
             saveSection("bundles", {
               mdcat_bundle_price: String(mdcatPrice),
+              ecat_bundle_price: String(ecatPrice),
+              net_bundle_price: String(netPrice),
               full_access_price: String(fullAccessPrice),
             })
           }
@@ -215,7 +244,7 @@ export default function AdminSettingsPage() {
       {/* Book Prices */}
       <section className="border border-border-default rounded-lg p-5 space-y-4">
         <h2 className="text-h3 text-text-primary">Book Prices</h2>
-        <p className="text-body-sm text-text-secondary">Individual book prices (in PKR). Set to 0 for free books. Mark as "Coming Soon" to show on library page.</p>
+        <p className="text-body-sm text-text-secondary">Individual book prices (in PKR). Set to 0 for free books. Mark as &quot;Coming Soon&quot; to show on library page.</p>
         <div className="border border-border-default rounded-md overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

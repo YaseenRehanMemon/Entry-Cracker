@@ -11,6 +11,16 @@ import { getUserAccessibleBookIds } from "@/lib/access";
 import { getCachedBooks } from "@/lib/cached-queries";
 import { Play, ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
+import { BUNDLE_TYPES } from "@/lib/constants";
+import {
+  getBundleOfferPrice,
+  getBundleOriginalPrice,
+  getEffectiveBookPrice,
+  getSeriesLabel,
+  getTotalQuestionCount,
+  hasMeaningfulChapterStructure,
+  isHiddenFromLibraryGrouping,
+} from "@/lib/catalog";
 
 export default async function LibraryPage() {
   const session = await getServerSession(authOptions);
@@ -71,8 +81,10 @@ export default async function LibraryPage() {
     );
   }
 
-  const bookData = books.map((b: (typeof books)[number]) => {
-    const totalQuestions = b.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
+  const visibleBooks = books.filter((book) => !isHiddenFromLibraryGrouping(book));
+
+  const bookData = visibleBooks.map((b: (typeof books)[number]) => {
+    const totalQuestions = getTotalQuestionCount(b);
     const hasAccess = isAdmin || accessibleIds.has(b.id);
     const hasFreeDemo = b.chapters.some((ch: { isFreeDemo: boolean }) => ch.isFreeDemo);
     const stats = bookStatsMap.get(b.id);
@@ -82,12 +94,16 @@ export default async function LibraryPage() {
       name: b.name,
       subject: b.subject.name,
       exam: b.subject.exam.name,
+      examSlug: b.subject.exam.slug,
+      slug: b.slug,
       chapterCount: b.chapters.length,
       totalQuestions,
       hasAccess,
       hasFreeDemo,
-      price: b.price,
+      price: getEffectiveBookPrice(b),
       subjectColor: SUBJECT_COLORS[b.subject.name] || b.coverColor,
+      seriesLabel: getSeriesLabel(b.name),
+      hasMeaningfulChapterStructure: hasMeaningfulChapterStructure(b.chapters),
       attempted: stats?.attempted || 0,
       accuracy: stats?.accuracy ?? null,
     };
@@ -98,12 +114,40 @@ export default async function LibraryPage() {
     return a.name.localeCompare(b.name);
   });
 
+  const totalBooks = bookData.length;
+  const totalQuestions = bookData.reduce((sum, book) => sum + book.totalQuestions, 0);
+  const hasFullAccess = isAdmin || (bookData.length > 0 && accessibleIds.size >= bookData.length);
+  const bundleCards = Object.values(BUNDLE_TYPES)
+    .filter((bundle) => bundle.examSlug)
+    .map((bundle) => {
+      const examBooks = visibleBooks.filter((book) => book.subject.exam.slug === bundle.examSlug);
+      if (examBooks.length === 0) return null;
+
+      return {
+        ...bundle,
+        id: bundle.id,
+        price: getBundleOfferPrice(bundle.id) ?? bundle.price,
+        originalPrice: getBundleOriginalPrice(examBooks),
+        bookCount: examBooks.length,
+        questionCount: examBooks.reduce((sum, book) => sum + getTotalQuestionCount(book), 0),
+        owned: isAdmin || examBooks.every((book) => accessibleIds.has(book.id)),
+      };
+    })
+    .filter((bundle): bundle is NonNullable<typeof bundle> => Boolean(bundle))
+    .sort((a, b) => {
+      const order = ["MDCAT_BUNDLE", "ECAT_BUNDLE", "NET_BUNDLE"];
+      return order.indexOf(a.id) - order.indexOf(b.id);
+    });
+
+  const fullAccessOriginalPrice = bundleCards.reduce((sum, bundle) => sum + bundle.originalPrice, 0);
+  const fullAccessOfferPrice = getBundleOfferPrice("FULL_ACCESS") ?? BUNDLE_TYPES.FULL_ACCESS.price;
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-h1 text-text-primary">Library</h1>
-          <p className="text-body text-text-secondary mt-1">Browse books by exam</p>
+          <p className="text-body text-text-secondary mt-1">Start with the strongest offer, then browse by exam</p>
         </div>
         <div className="flex items-center gap-3">
           <LibraryClient userId={userId} />
@@ -141,17 +185,18 @@ export default async function LibraryPage() {
         </Link>
       )}
 
-      {!userId && (
-        <div className="p-4 rounded-xl bg-surface-secondary border border-border-default">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="text-body-sm text-text-secondary">Sign in to track progress and access demo chapters.</p>
-            <div className="flex gap-2 shrink-0">
-              <a href="/login?callbackUrl=/library" className="px-4 py-2 bg-accent text-white rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity">Sign In</a>
-              <a href="/register" className="px-4 py-2 bg-surface-tertiary border border-border-default text-text-primary rounded-lg font-semibold text-sm hover:bg-surface-hover transition-colors">Register</a>
-            </div>
-          </div>
-        </div>
-      )}
+      <LibraryGrid
+        books={bookData}
+        bundles={bundleCards}
+        fullAccess={{
+          price: fullAccessOfferPrice,
+          originalPrice: fullAccessOriginalPrice,
+          totalBooks,
+          totalQuestions,
+          hasAccess: hasFullAccess,
+          href: "/pricing?source=library&offer=FULL_ACCESS",
+        }}
+      />
 
       {/* Coming Soon Section */}
       {comingSoonBooks.length > 0 && (
@@ -174,7 +219,6 @@ export default async function LibraryPage() {
         </div>
       )}
 
-      <LibraryGrid books={bookData} />
     </div>
   );
 }

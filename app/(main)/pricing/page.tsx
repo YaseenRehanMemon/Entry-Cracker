@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import PurchaseModal from "@/components/purchase/PurchaseModal";
-import { Loader2, Crown, BookOpen, Check, Clock, Sparkles, ArrowUpCircle } from "lucide-react";
+import { Loader2, Crown, Check, Clock, ArrowRight, Layers3, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSearchParams } from "next/navigation";
 
@@ -26,6 +26,7 @@ interface BundlePricing {
   label: string;
   description: string;
   price: number;
+  originalPrice: number;
   examSlug: string | null;
   owned: boolean;
   pending: boolean;
@@ -42,6 +43,8 @@ export default function PricingPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const targetBookId = searchParams.get("bookId");
+  const targetBundleType = searchParams.get("bundleType");
+  const targetOffer = searchParams.get("offer");
 
   const [data, setData] = useState<PricingData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -61,29 +64,58 @@ export default function PricingPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Count how many unowned MDCAT books exist for upsell
-  const mdcatUpsell = useMemo(() => {
+  const selectedBook = useMemo(
+    () => data?.books.find((book) => book.id === targetBookId) ?? null,
+    [data, targetBookId]
+  );
+  const fullAccessBundle = useMemo(
+    () => data?.bundles.find((bundle) => bundle.id === "FULL_ACCESS") ?? null,
+    [data]
+  );
+  const selectedExamBundle = useMemo(() => {
     if (!data) return null;
-    const mdcatBooks = data.books.filter((b) => b.examSlug === "mdcat" && !b.owned);
-    const mdcatBundle = data.bundles.find((b) => b.id === "MDCAT_BUNDLE");
-    if (mdcatBooks.length >= 2 && mdcatBundle && !mdcatBundle.owned) {
-      const individualTotal = mdcatBooks.reduce((s, b) => s + b.price, 0);
-      const savings = individualTotal - mdcatBundle.price;
-      if (savings > 0) return { count: mdcatBooks.length, savings, bundlePrice: mdcatBundle.price };
+    if (targetBundleType) {
+      return data.bundles.find((bundle) => bundle.id === targetBundleType) ?? null;
     }
-    return null;
+    if (!selectedBook) return null;
+    return data.bundles.find((bundle) => bundle.examSlug === selectedBook.examSlug) ?? null;
+  }, [data, selectedBook, targetBundleType]);
+
+  const examBundles = useMemo(() => {
+    if (!data) return [];
+    return data.bundles
+      .filter((bundle) => bundle.id !== "FULL_ACCESS")
+      .sort((a, b) => b.price - a.price);
   }, [data]);
 
-  // Sort books to put target book at top
-  const sortedBooks = useMemo(() => {
+  const bookGroups = useMemo(() => {
     if (!data) return [];
-    if (!targetBookId) return data.books;
-    
-    return [...data.books].sort((a, b) => {
-      if (a.id === targetBookId) return -1;
-      if (b.id === targetBookId) return 1;
-      return 0;
-    });
+    const byExam = new Map<string, { exam: string; examSlug: string; books: BookPricing[] }>();
+
+    for (const book of data.books) {
+      const existing = byExam.get(book.examSlug);
+      if (existing) {
+        existing.books.push(book);
+      } else {
+        byExam.set(book.examSlug, {
+          exam: book.exam,
+          examSlug: book.examSlug,
+          books: [book],
+        });
+      }
+    }
+
+    return Array.from(byExam.values())
+      .map((group) => ({
+        ...group,
+        books: group.books.sort((a, b) => {
+          if (a.id === targetBookId) return -1;
+          if (b.id === targetBookId) return 1;
+          if (a.owned !== b.owned) return a.owned ? -1 : 1;
+          return a.name.localeCompare(b.name);
+        }),
+      }))
+      .sort((a, b) => a.exam.localeCompare(b.exam));
   }, [data, targetBookId]);
 
   if (loading) {
@@ -94,7 +126,7 @@ export default function PricingPage() {
     );
   }
 
-  if (!data) {
+  if (!data || !fullAccessBundle) {
     return (
       <div className="text-center py-20">
         <p className="text-body text-text-secondary">Failed to load pricing.</p>
@@ -106,161 +138,167 @@ export default function PricingPage() {
     setModal({ open: true, itemName, price, bookId, bundleType });
   };
 
+  const startCheckout = (itemName: string, price: number, bookId?: string, bundleType?: string) => {
+    if (!session) {
+      const callback = bundleType
+        ? `/pricing?bundleType=${bundleType}${bookId ? `&bookId=${bookId}` : ""}`
+        : `/pricing?bookId=${bookId ?? ""}`;
+      router.push(`/login?callbackUrl=${encodeURIComponent(callback)}`);
+      return;
+    }
+
+    openModal(itemName, price, bookId, bundleType);
+  };
+
+  const highlightFullAccess = targetOffer === "FULL_ACCESS" || !selectedBook;
+
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-h1 text-text-primary">Pricing</h1>
-        <p className="text-body text-text-secondary mt-1">Unlock books to access all chapters and MCQs</p>
-      </div>
-
-      {/* Bundles */}
-      <div>
-        <h2 className="text-h3 text-text-primary mb-4">Bundles</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {data.bundles.map((bundle) => {
-            const isBestValue = bundle.id === "FULL_ACCESS";
-            return (
-              <div
-                key={bundle.id}
-                className={cn(
-                  "relative flex flex-col p-5 rounded-lg border-2 transition-all",
-                  isBestValue
-                    ? "border-accent bg-accent-subtle/20"
-                    : "border-border-default bg-surface-secondary"
-                )}
-              >
-                {isBestValue && (
-                  <div className="absolute -top-3 left-4">
-                    <Badge variant="accent" className="px-2.5 py-1">
-                      <Sparkles className="h-3 w-3 mr-1" />
-                      BEST VALUE
-                    </Badge>
-                  </div>
-                )}
-
-                <div className="flex items-center gap-2 mb-2">
-                  <Crown className="h-5 w-5 text-accent" />
-                  <h3 className="text-body font-bold text-text-primary">{bundle.label}</h3>
-                </div>
-
-                <p className="text-body-sm text-text-secondary mb-4">{bundle.description}</p>
-
-                <div className="mt-auto">
-                  <p className="text-h2 font-bold text-text-primary">
-                    Rs. {bundle.price.toLocaleString()}
-                    <span className="text-body-sm font-normal text-text-tertiary"> / year</span>
-                  </p>
-
-                    <div className="mt-3">
-                      {bundle.owned ? (
-                        <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
-                          <Check className="h-4 w-4" /> Active
-                        </div>
-                      ) : bundle.pending ? (
-                        <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
-                          <Clock className="h-4 w-4" /> Pending Review
-                        </div>
-                      ) : !session ? (
-                        <Button
-                          onClick={() => router.push("/login?callbackUrl=/pricing")}
-                          className="w-full"
-                          variant={isBestValue ? "primary" : "secondary"}
-                        >
-                          Buy Now
-                        </Button>
-                      ) : (
-                        <Button
-                          onClick={() => openModal(bundle.label, bundle.price, undefined, bundle.id)}
-                          className="w-full"
-                          variant={isBestValue ? "primary" : "secondary"}
-                        >
-                          Buy Bundle
-                        </Button>
-                      )}
-                    </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Upsell banner */}
-      {mdcatUpsell && (
-        <div className="p-4 rounded-lg bg-accent-subtle border border-accent/20">
-          <p className="text-body font-medium text-accent">
-            Buying {mdcatUpsell.count} MDCAT books individually? Save Rs.{" "}
-            {mdcatUpsell.savings.toLocaleString()} with the MDCAT Bundle at Rs.{" "}
-            {mdcatUpsell.bundlePrice.toLocaleString()}!
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div>
+          <h1 className="text-h1 text-text-primary">Choose Access</h1>
+          <p className="text-body text-text-secondary mt-1">
+            Higher-value options come first. Individual books stay available lower in the page.
           </p>
         </div>
-      )}
+        {selectedBook && (
+          <div className="rounded-xl border border-border-default bg-surface-secondary px-4 py-3">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Selected book</p>
+            <p className="text-body font-semibold text-text-primary mt-1">{selectedBook.name}</p>
+          </div>
+        )}
+      </div>
 
-      {/* Individual Books */}
-      {sortedBooks.length > 0 && (
-        <div>
-          <h2 className="text-h3 text-text-primary mb-4">Individual Books</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {sortedBooks.map((book) => {
-              const isTarget = book.id === targetBookId;
+      <section
+        className={cn(
+          "rounded-2xl border p-6 bg-surface-secondary",
+          highlightFullAccess ? "border-border-strong" : "border-border-default"
+        )}
+      >
+        <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border-default bg-surface-primary text-[11px] font-bold uppercase tracking-[0.22em] text-text-secondary">
+              <Crown className="h-3.5 w-3.5" />
+              Primary offer
+            </div>
+            <h2 className="text-3xl font-black text-text-primary mt-4">Full Access</h2>
+            <p className="text-body text-text-secondary mt-3">
+              This is the default recommendation because it removes repeated purchase decisions and gives the user the cleanest route back into practice.
+            </p>
+
+            {selectedBook && (
+              <div className="mt-4 rounded-xl border border-border-default bg-surface-primary/70 px-4 py-3">
+                <p className="text-body-sm text-text-secondary">
+                  Here for <span className="font-semibold text-text-primary">{selectedBook.name}</span>? You can still buy that single book below, but Full Access is the faster long-term path.
+                </p>
+              </div>
+            )}
+
+            <div className="mt-5 flex flex-wrap gap-3 text-body-sm text-text-secondary">
+              <span className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-primary border border-border-default">
+                <Layers3 className="h-4 w-4 text-accent" />
+                All exams
+              </span>
+              <span className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-primary border border-border-default">
+                <BookOpen className="h-4 w-4 text-accent" />
+                All books
+              </span>
+            </div>
+          </div>
+
+          <div className="w-full max-w-sm rounded-2xl border border-border-default bg-surface-primary p-5">
+            <p className="text-caption text-text-tertiary line-through">
+              Rs. {fullAccessBundle.originalPrice.toLocaleString()}
+            </p>
+            <p className="text-4xl font-black text-text-primary">
+              Rs. {fullAccessBundle.price.toLocaleString()}
+            </p>
+            <p className="text-body-sm text-text-secondary mt-2">
+              {fullAccessBundle.description} Save Rs. {(fullAccessBundle.originalPrice - fullAccessBundle.price).toLocaleString()}.
+            </p>
+
+            <div className="mt-5">
+              {fullAccessBundle.owned ? (
+                <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
+                  <Check className="h-4 w-4" /> Active
+                </div>
+              ) : fullAccessBundle.pending ? (
+                <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
+                  <Clock className="h-4 w-4" /> Pending Review
+                </div>
+              ) : (
+                <Button
+                  onClick={() => startCheckout(fullAccessBundle.label, fullAccessBundle.price, undefined, fullAccessBundle.id)}
+                  className="w-full"
+                >
+                  Unlock Full Access
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {examBundles.length > 0 && (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-h3 text-text-primary">Exam Packs</h2>
+            <p className="text-body-sm text-text-secondary mt-1">
+              These come before individual books because they are the next best purchase step after Full Access.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            {examBundles.map((bundle) => {
+              const isFocused = bundle.id === selectedExamBundle?.id;
+
               return (
                 <div
-                  key={book.id}
+                  key={bundle.id}
                   className={cn(
-                    "flex flex-col p-4 rounded-lg border transition-all",
-                    isTarget 
-                      ? "border-accent ring-1 ring-accent bg-accent-subtle/10" 
-                      : "border-border-default bg-surface-secondary"
+                    "rounded-2xl border p-5",
+                    isFocused ? "border-border-strong bg-surface-primary" : "border-border-default bg-surface-secondary"
                   )}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-1.5">
-                      <Badge variant="neutral">{book.exam}</Badge>
-                      <Badge variant="neutral">{book.subject}</Badge>
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                        {(bundle.examSlug ?? "all").toUpperCase()}
+                      </p>
+                      <h3 className="text-xl font-bold text-text-primary mt-1">{bundle.label}</h3>
                     </div>
-                    {isTarget && (
-                      <div className="flex items-center gap-1 text-[10px] font-bold text-accent uppercase tracking-wider">
-                        <ArrowUpCircle className="h-3 w-3" />
-                        Selected
-                      </div>
-                    )}
+                    <span className="text-caption text-text-tertiary line-through">
+                      Rs. {bundle.originalPrice.toLocaleString()}
+                    </span>
+                    <span className="text-xl font-black text-text-primary">
+                      Rs. {bundle.price.toLocaleString()}
+                    </span>
                   </div>
 
-                  <h3 className="text-body font-semibold text-text-primary line-clamp-2 mb-2">
-                    {book.name}
-                  </h3>
+                  <p className="text-body-sm text-text-secondary mt-3">{bundle.description}</p>
 
-                  <div className="mt-auto">
-                    <p className="text-h3 font-bold text-text-primary mb-3">
-                      Rs. {book.price.toLocaleString()}
-                    </p>
+                  {selectedBook && bundle.examSlug === selectedBook.examSlug && (
+                    <div className="mt-4 rounded-xl border border-border-default bg-surface-primary/70 px-3 py-2 text-body-sm text-text-secondary">
+                      Includes <span className="font-semibold text-text-primary">{selectedBook.name}</span>.
+                    </div>
+                  )}
 
-                    {book.owned ? (
+                  <div className="mt-5">
+                    {bundle.owned ? (
                       <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
-                        <Check className="h-4 w-4" /> Owned
+                        <Check className="h-4 w-4" /> Active
                       </div>
-                    ) : book.pending ? (
+                    ) : bundle.pending ? (
                       <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
                         <Clock className="h-4 w-4" /> Pending Review
                       </div>
-                    ) : !session ? (
-                      <Button
-                        onClick={() => router.push(`/login?callbackUrl=/pricing?bookId=${book.id}`)}
-                        variant="secondary"
-                        size="sm"
-                        className="w-full"
-                      >
-                        Buy Now
-                      </Button>
                     ) : (
                       <Button
-                        onClick={() => openModal(book.name, book.price, book.id)}
-                        variant={isTarget ? "primary" : "secondary"}
-                        size="sm"
+                        onClick={() => startCheckout(bundle.label, bundle.price, undefined, bundle.id)}
+                        variant={isFocused ? "primary" : "secondary"}
                         className="w-full"
                       >
-                        <BookOpen className="h-4 w-4" />
-                        Buy Book
+                        Buy {bundle.label}
                       </Button>
                     )}
                   </div>
@@ -268,8 +306,98 @@ export default function PricingPage() {
               );
             })}
           </div>
-        </div>
+        </section>
       )}
+
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-h3 text-text-primary">Individual Books</h2>
+          <p className="text-body-sm text-text-secondary mt-1">
+            Individual titles are still available, but they come after the stronger platform-wide and exam-wide options.
+          </p>
+        </div>
+
+        <div className="space-y-5">
+          {bookGroups.map((group) => (
+            <div key={group.examSlug} className="rounded-2xl border border-border-default bg-surface-secondary overflow-hidden">
+              <div className="px-5 py-4 border-b border-border-default flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <h3 className="text-body font-semibold text-text-primary">{group.exam}</h3>
+                  <p className="text-caption text-text-secondary">
+                    {group.books.length} books
+                  </p>
+                </div>
+                {group.examSlug === selectedBook?.examSlug && selectedExamBundle && (
+                  <div className="text-body-sm text-text-secondary">
+                    Better value:
+                    <button
+                      onClick={() =>
+                        startCheckout(selectedExamBundle.label, selectedExamBundle.price, undefined, selectedExamBundle.id)
+                      }
+                      className="ml-2 inline-flex items-center gap-1 text-accent font-semibold hover:text-accent-hover"
+                    >
+                      {selectedExamBundle.label}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="p-4 grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
+                {group.books.map((book) => {
+                  const isTarget = book.id === targetBookId;
+
+                  return (
+                    <div
+                      key={book.id}
+                      className={cn(
+                        "rounded-xl border p-4",
+                        isTarget
+                          ? "border-accent bg-accent-subtle/10"
+                          : "border-border-default bg-surface-primary/50"
+                      )}
+                    >
+                      <div className="flex items-center gap-2 mb-2 flex-wrap">
+                        <Badge variant="neutral">{book.subject}</Badge>
+                        {isTarget && <Badge variant="accent">Selected</Badge>}
+                      </div>
+
+                      <h4 className="text-body font-semibold text-text-primary min-h-12">
+                        {book.name}
+                      </h4>
+
+                      <p className="text-h3 font-bold text-text-primary mt-3">
+                        Rs. {book.price.toLocaleString()}
+                      </p>
+
+                      <div className="mt-4">
+                        {book.owned ? (
+                          <div className="flex items-center gap-1.5 text-success text-body-sm font-medium">
+                            <Check className="h-4 w-4" /> Owned
+                          </div>
+                        ) : book.pending ? (
+                          <div className="flex items-center gap-1.5 text-warning text-body-sm font-medium">
+                            <Clock className="h-4 w-4" /> Pending Review
+                          </div>
+                        ) : (
+                          <Button
+                            onClick={() => startCheckout(book.name, book.price, book.id)}
+                            variant={isTarget ? "primary" : "secondary"}
+                            size="sm"
+                            className="w-full"
+                          >
+                            Buy This Book
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <PurchaseModal
         open={modal.open}
@@ -280,18 +408,6 @@ export default function PricingPage() {
         bundleType={modal.bundleType}
         bankDetails={data.bankDetails}
       />
-
-      <a
-        href="https://wa.me/923058216069?text=Hi%2C%20I%20have%20a%20question%20about%20MCQ360%20pricing."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 bg-[#25D366] text-white rounded-full shadow-lg hover:bg-[#20BA5A] transition-all hover:scale-105"
-      >
-        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-        </svg>
-        <span className="text-sm font-semibold hidden sm:inline">Chat on WhatsApp</span>
-      </a>
     </div>
   );
 }

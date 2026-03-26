@@ -15,6 +15,8 @@ async function fetchSettings() {
     },
     bundlePrices: {
       MDCAT_BUNDLE: Number(map.get("mdcat_bundle_price") ?? BUNDLE_TYPES.MDCAT_BUNDLE.price),
+      ECAT_BUNDLE: Number(map.get("ecat_bundle_price") ?? BUNDLE_TYPES.ECAT_BUNDLE.price),
+      NET_BUNDLE: Number(map.get("net_bundle_price") ?? BUNDLE_TYPES.NET_BUNDLE.price),
       FULL_ACCESS: Number(map.get("full_access_price") ?? BUNDLE_TYPES.FULL_ACCESS.price),
     },
     defaultDuration: Number(map.get("default_access_duration_days") ?? DEFAULT_ACCESS_DURATION_DAYS),
