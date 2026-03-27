@@ -139,7 +139,7 @@ export default function DemoMcq() {
             if (selected) {
               if (opt.isCorrect) state = "correct";
               else if (isSelected) state = "wrong";
-              else state = "disabled";
+              else state = "default";
             } else if (isSelected) {
               state = "selected";
             }
@@ -166,9 +166,11 @@ export default function DemoMcq() {
           </p>
         ) : (
           <div className="space-y-4 animate-slide-up">
-            <div className={`flex items-center gap-3 p-3 rounded-lg ${isCorrect ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'}`}>
-              {isCorrect ? <CheckCircle2 className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
-              <span className="font-bold">{isCorrect ? "Correct! Excellent work." : "Oops! Incorrect answer."}</span>
+            <div className={`flex items-center gap-3 p-3 rounded-lg border ${isCorrect ? "bg-success/15 border-success text-success" : "bg-error/15 border-error text-error"}`}>
+              <div className={`w-8 h-8 rounded-md flex items-center justify-center ${isCorrect ? "bg-success/20" : "bg-error/20"}`}>
+                {isCorrect ? <CheckCircle2 className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
+              </div>
+              <span className="font-semibold">{isCorrect ? "Correct! Excellent work." : "Oops! Incorrect answer."}</span>
             </div>
 
             {!showExplanation ? (

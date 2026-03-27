@@ -7,7 +7,6 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import Button from "@/components/ui/Button";
 import { getUserAccessibleBookIds } from "@/lib/access";
-import { getCachedBooks } from "@/lib/cached-queries";
 import { getTotalQuestionCount, hasMeaningfulChapterStructure, isHiddenFromLibraryGrouping } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "My Library | MCQ360" };
@@ -20,7 +19,14 @@ export default async function MyLibraryPage() {
   const role = session.user.role || "USER";
 
   const [books, accessibleIds, lastSession] = await Promise.all([
-    getCachedBooks(),
+    prisma.book.findMany({
+      include: {
+        subject: { include: { exam: true } },
+        chapters: {
+          include: { _count: { select: { questions: true } } },
+        },
+      },
+    }),
     getUserAccessibleBookIds(userId, role),
     prisma.practiceSession.findFirst({
       where: { userId, isComplete: false },

@@ -303,7 +303,7 @@ export default function PracticeClient({
     if (practice.phase === "revealed") {
       if (optKey === practice.correctOption) return "correct" as const;
       if (optKey === practice.selectedOption && !practice.isCorrect) return "wrong" as const;
-      return "disabled" as const;
+      return "default" as const;
     }
     return "default" as const;
   };
@@ -424,19 +424,16 @@ export default function PracticeClient({
         {practice.phase === "revealed" && (
           <div className="animate-slide-down mt-6 space-y-4">
             <div
-              className={`relative overflow-hidden flex items-center gap-3 px-4 py-4 rounded-xl border shadow-sm ${
-                practice.isCorrect 
-                  ? "bg-white dark:bg-emerald-500/5 border-emerald-200 dark:border-emerald-500/30" 
-                  : "bg-white dark:bg-rose-500/5 border-rose-200 dark:border-rose-500/30"
+              className={`flex items-center gap-3 px-4 py-4 rounded-lg border ${
+                practice.isCorrect
+                  ? "bg-success/15 border-success"
+                  : "bg-error/15 border-error"
               }`}
             >
-              {/* Accent Sidebar */}
-              <div className={`absolute inset-y-0 left-0 w-1.5 ${practice.isCorrect ? "bg-emerald-500" : "bg-rose-500"}`} />
-              
-              <div className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center border ${
-                practice.isCorrect 
-                  ? "bg-emerald-100 border-emerald-500/20 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400" 
-                  : "bg-rose-100 border-rose-500/20 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400"
+              <div className={`shrink-0 w-8 h-8 rounded-md flex items-center justify-center ${
+                practice.isCorrect
+                  ? "bg-success/20 text-success"
+                  : "bg-error/20 text-error"
               }`}>
                 {practice.isCorrect ? (
                   <CheckCircle2 className="h-5 w-5" strokeWidth={3} />
@@ -446,8 +443,8 @@ export default function PracticeClient({
               </div>
               
               <div className="flex flex-col">
-                <span className={`text-sm font-black uppercase tracking-tight ${
-                  practice.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"
+                <span className={`text-sm font-semibold ${
+                  practice.isCorrect ? "text-success" : "text-error"
                 }`}>
                   {practice.isCorrect ? "Correct! Excellent work." : "Oops! That's Incorrect."}
                 </span>

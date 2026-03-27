@@ -20,8 +20,20 @@ const TOPIC_RE = /^(topic|unit)\s+(\d+)\s*:\s*(.+)/i;
 // Strips suffix like " - Self Assessment Test.Practice" or " - Past Paper MCQs"
 const SUFFIX_RE = /\s*-\s*(?:Self Assessment|Past Paper|SAT).*$/i;
 
+function sanitizeChapterLabel(value: string): string {
+  return value
+    .replace(/\^\{-\}/g, "-")
+    .replace(/\^\{\+\}/g, "+")
+    .replace(/\$/g, "")
+    .replace(/[{}\\]/g, "")
+    .replace(/\s*-\s*/g, " - ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function parseChapter(ch: ChapterItem): ParsedChapter {
-  const topicMatch = ch.name.match(TOPIC_RE);
+  const normalizedName = sanitizeChapterLabel(ch.name);
+  const topicMatch = normalizedName.match(TOPIC_RE);
   if (topicMatch) {
     const rawName = topicMatch[3].trim();
     const suffixMatch = rawName.match(SUFFIX_RE);
@@ -32,11 +44,11 @@ function parseChapter(ch: ChapterItem): ParsedChapter {
       suffix: suffixMatch ? suffixMatch[0].replace(/^\s*-\s*/, "").trim() : null,
     };
   }
-  const suffixMatch = ch.name.match(SUFFIX_RE);
+  const suffixMatch = normalizedName.match(SUFFIX_RE);
   return {
     ...ch,
     topicNum: null,
-    displayName: suffixMatch ? ch.name.replace(SUFFIX_RE, "").trim() : ch.name,
+    displayName: suffixMatch ? normalizedName.replace(SUFFIX_RE, "").trim() : normalizedName,
     suffix: suffixMatch ? suffixMatch[0].replace(/^\s*-\s*/, "").trim() : null,
   };
 }
