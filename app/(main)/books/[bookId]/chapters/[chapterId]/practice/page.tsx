@@ -7,14 +7,18 @@ import { hasBookAccess } from "@/lib/access";
 
 export default async function PracticePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ bookId: string; chapterId: string }>;
+  searchParams: Promise<{ count?: string }>;
 }) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
 
   const { bookId, chapterId } = await params;
+  const { count } = await searchParams;
   const userId = session.user.id;
+  const limit = count ? parseInt(count) : 20;
 
   // 1. Check access
   const chapter = await prisma.chapter.findUnique({
@@ -32,6 +36,8 @@ export default async function PracticePage({
 
   // 2. Fetch initial questions (Page 1) + Session
   const PAGE_SIZE = 20;
+  const fetchCount = Math.min(limit, PAGE_SIZE);
+
   const [totalQuestions, questions, dbSession] = await Promise.all([
     prisma.question.count({ where: { chapterId } }),
     prisma.question.findMany({
@@ -44,14 +50,15 @@ export default async function PracticePage({
         examHistory: { select: { examName: true, year: true, session: true } },
       },
       orderBy: { sourceId: "asc" },
-      take: PAGE_SIZE,
+      take: fetchCount,
     }),
     prisma.practiceSession.findUnique({
       where: { userId_chapterId: { userId, chapterId } },
     }),
   ]);
 
-  const totalPages = Math.ceil(totalQuestions / PAGE_SIZE);
+  const finalTotalQuestions = Math.min(totalQuestions, limit);
+  const totalPages = Math.ceil(finalTotalQuestions / PAGE_SIZE);
 
   return (
     <PracticeClient
@@ -59,7 +66,7 @@ export default async function PracticePage({
       chapterId={chapterId}
       userId={userId}
       initialQuestions={questions as any}
-      initialTotalQuestions={totalQuestions}
+      initialTotalQuestions={finalTotalQuestions}
       initialTotalPages={totalPages}
       initialChapterName={chapter.name}
       initialBookName={chapter.book.name}

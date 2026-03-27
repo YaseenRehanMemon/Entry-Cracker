@@ -11,9 +11,9 @@ interface TopicCardProps {
   bookId: string;
   expanded: boolean;
   onToggle: () => void;
-  mode: "practice" | "test";
   isAdmin?: boolean;
   onReport?: (id: string, name: string) => void;
+  onSelect?: (ch: ParsedChapter) => void;
 }
 
 export default function TopicCard({
@@ -21,21 +21,20 @@ export default function TopicCard({
   bookId,
   expanded,
   onToggle,
-  mode,
   isAdmin,
   onReport,
+  onSelect,
 }: TopicCardProps) {
   const hasSingleChapter = group.chapters.length === 1;
   const singleChapter = hasSingleChapter ? group.chapters[0] : null;
 
   if (singleChapter) {
-    const targetUrl = `/books/${bookId}/chapters/${singleChapter.id}/${mode}`;
     return (
       <div className="group relative">
-        <Link
-          href={singleChapter.canAccess ? targetUrl : "#"}
+        <button
+          onClick={() => singleChapter.canAccess && onSelect?.(singleChapter)}
           className={cn(
-            "block bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all duration-150 hover:border-accent/40",
+            "w-full text-left bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all duration-150 hover:border-accent/40 cursor-pointer",
             !singleChapter.canAccess && "opacity-60 cursor-not-allowed"
           )}
         >
@@ -65,11 +64,11 @@ export default function TopicCard({
               </div>
             </div>
             <div className="flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-3 py-1.5 rounded-full border border-accent/10">
-              {mode === "practice" ? <BookIcon className="h-3 w-3" /> : <Timer className="h-3 w-3" />}
-              {mode}
+              <BookIcon className="h-3 w-3" />
+              Practice & Test
             </div>
           </div>
-        </Link>
+        </button>
         {isAdmin && onReport && (
           <button
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); onReport(singleChapter.id, singleChapter.name); }}
@@ -107,7 +106,7 @@ export default function TopicCard({
       {expanded && (
         <div className="border-t border-border-default">
           {group.chapters.map((ch) => (
-            <SubChapterRow key={ch.id} ch={ch} bookId={bookId} mode={mode} isAdmin={isAdmin} onReport={onReport} />
+            <SubChapterRow key={ch.id} ch={ch} bookId={bookId} isAdmin={isAdmin} onReport={onReport} onSelect={onSelect} />
           ))}
         </div>
       )}
@@ -118,21 +117,20 @@ export default function TopicCard({
 interface SubChapterRowProps {
   ch: ParsedChapter;
   bookId: string;
-  mode: "practice" | "test";
   isAdmin?: boolean;
   onReport?: (id: string, name: string) => void;
+  onSelect?: (ch: ParsedChapter) => void;
 }
 
-export function SubChapterRow({ ch, bookId, mode, isAdmin, onReport }: SubChapterRowProps) {
+export function SubChapterRow({ ch, bookId, isAdmin, onReport, onSelect }: SubChapterRowProps) {
   const label = ch.suffix || "MCQs";
-  const targetUrl = `/books/${bookId}/chapters/${ch.id}/${mode}`;
 
   return (
     <div className="group relative">
-      <Link
-        href={ch.canAccess ? targetUrl : "#"}
+      <button
+        onClick={() => ch.canAccess && onSelect?.(ch)}
         className={cn(
-          "flex items-center justify-between px-4 py-3.5 border-b border-border-default last:border-b-0 hover:bg-surface-hover/50 transition-colors",
+          "flex items-center justify-between w-full px-4 py-3.5 border-b border-border-default last:border-b-0 hover:bg-surface-hover/50 transition-colors cursor-pointer",
           !ch.canAccess && "opacity-60 cursor-not-allowed"
         )}
       >
@@ -145,7 +143,7 @@ export function SubChapterRow({ ch, bookId, mode, isAdmin, onReport }: SubChapte
           {!ch.canAccess && <Lock className="h-3 w-3 text-text-tertiary" />}
           <ArrowRight className="h-3.5 w-3.5 text-text-tertiary" />
         </div>
-      </Link>
+      </button>
       {isAdmin && onReport && (
         <button
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); onReport(ch.id, ch.name); }}

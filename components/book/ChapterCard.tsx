@@ -9,20 +9,18 @@ import type { ParsedChapter } from "./types";
 interface ChapterCardProps {
   ch: ParsedChapter;
   bookId: string;
-  mode: "practice" | "test";
   isAdmin?: boolean;
   onReport?: (id: string, name: string) => void;
+  onSelect?: (ch: ParsedChapter) => void;
 }
 
-export default function ChapterCard({ ch, bookId, mode, isAdmin, onReport }: ChapterCardProps) {
-  const targetUrl = `/books/${bookId}/chapters/${ch.id}/${mode}`;
-
+export default function ChapterCard({ ch, bookId, isAdmin, onReport, onSelect }: ChapterCardProps) {
   return (
     <div className="group relative h-full">
-      <Link
-        href={ch.canAccess ? targetUrl : "#"}
+      <button
+        onClick={() => ch.canAccess && onSelect?.(ch)}
         className={cn(
-          "relative flex flex-col h-full bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all hover:border-accent/40",
+          "relative flex flex-col w-full text-left h-full bg-surface-secondary border border-border-default rounded-lg p-4 border-l-[4px] border-l-accent shadow-sm transition-all hover:border-accent/40 cursor-pointer",
           !ch.canAccess && "opacity-60 cursor-not-allowed"
         )}
       >
@@ -36,10 +34,10 @@ export default function ChapterCard({ ch, bookId, mode, isAdmin, onReport }: Cha
           {ch.accuracy !== null && <span className="font-bold text-accent">{ch.accuracy}% accuracy</span>}
         </div>
         <div className="mt-4 flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-2 py-1 rounded border border-accent/10 self-start">
-          {mode === "practice" ? <BookIcon className="h-3 w-3" /> : <Timer className="h-3 w-3" />}
-          {mode}
+          <BookIcon className="h-3 w-3" />
+          Practice & Test
         </div>
-      </Link>
+      </button>
       {isAdmin && onReport && (
         <button
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); onReport(ch.id, ch.name); }}

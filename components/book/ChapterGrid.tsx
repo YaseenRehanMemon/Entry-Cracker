@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { BookOpen, Search, Book as BookIcon, Timer } from "lucide-react";
-import Button from "@/components/ui/Button";
+import { BookOpen, Search, Book as BookIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSession } from "next-auth/react";
 import { ChapterReportModal } from "@/components/ui/modals";
 import TopicCard from "./TopicCard";
 import ChapterCard from "./ChapterCard";
+import SessionLauncherModal from "./SessionLauncherModal";
 import type { ChapterItem, ParsedChapter, TopicGroup } from "./types";
 
 interface ChapterGridProps {
@@ -80,8 +80,8 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
   const isAdmin = session?.user?.role === "ADMIN";
   const [query, setQuery] = useState("");
   const [expandedTopics, setExpandedTopics] = useState<Set<number>>(new Set());
-  const [mode, setMode] = useState<"practice" | "test">("practice");
   const [reportChapter, setReportChapter] = useState<{ id: string; name: string } | null>(null);
+  const [launcherChapter, setLauncherChapter] = useState<ParsedChapter | null>(null);
 
   const parsed = useMemo(() => chapters.map(parseChapter), [chapters]);
 
@@ -154,35 +154,8 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
 
   return (
     <div className="space-y-6">
-      {/* Mode Selector & Search */}
-      <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
-        <div className="flex p-1 bg-surface-tertiary rounded-lg border border-border-default w-full md:w-auto">
-          <button
-            onClick={() => setMode("practice")}
-            className={cn(
-              "flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2 rounded-md text-caption font-black uppercase tracking-wider transition-all duration-200 cursor-pointer",
-              mode === "practice"
-                ? "bg-surface-secondary text-accent shadow-sm border border-border-default"
-                : "text-text-tertiary hover:text-text-secondary"
-            )}
-          >
-            <BookIcon className="h-3.5 w-3.5" />
-            Practice
-          </button>
-          <button
-            onClick={() => setMode("test")}
-            className={cn(
-              "flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2 rounded-md text-caption font-black uppercase tracking-wider transition-all duration-200 cursor-pointer",
-              mode === "test"
-                ? "bg-surface-secondary text-accent shadow-sm border border-border-default"
-                : "text-text-tertiary hover:text-text-secondary"
-            )}
-          >
-            <Timer className="h-3.5 w-3.5" />
-            Test Mode
-          </button>
-        </div>
-
+      {/* Search */}
+      <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-end">
         <div className="relative w-full md:w-64">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary pointer-events-none" />
           <input
@@ -205,9 +178,9 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
                 bookId={bookId}
                 expanded={expandedTopics.has(group.topicNum)}
                 onToggle={() => toggleTopic(group.topicNum)}
-                mode={mode}
                 isAdmin={isAdmin}
                 onReport={(id, name) => setReportChapter({ id, name })}
+                onSelect={(ch) => setLauncherChapter(ch)}
               />
             ))}
             {filteredGroups.ungrouped.length > 0 && (
@@ -215,7 +188,14 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
                 <p className="text-overline text-text-tertiary mb-3">Other</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {filteredGroups.ungrouped.map((ch) => (
-                    <ChapterCard key={ch.id} ch={ch} bookId={bookId} mode={mode} isAdmin={isAdmin} onReport={(id, name) => setReportChapter({ id, name })} />
+                    <ChapterCard 
+                      key={ch.id} 
+                      ch={ch} 
+                      bookId={bookId} 
+                      isAdmin={isAdmin} 
+                      onReport={(id, name) => setReportChapter({ id, name })} 
+                      onSelect={(ch) => setLauncherChapter(ch)}
+                    />
                   ))}
                 </div>
               </div>
@@ -224,7 +204,14 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {filteredFlat.map((ch) => (
-              <ChapterCard key={ch.id} ch={ch} bookId={bookId} mode={mode} isAdmin={isAdmin} onReport={(id, name) => setReportChapter({ id, name })} />
+              <ChapterCard 
+                key={ch.id} 
+                ch={ch} 
+                bookId={bookId} 
+                isAdmin={isAdmin} 
+                onReport={(id, name) => setReportChapter({ id, name })} 
+                onSelect={(ch) => setLauncherChapter(ch)}
+              />
             ))}
           </div>
         )
@@ -241,6 +228,17 @@ export default function ChapterGrid({ bookId, chapters }: ChapterGridProps) {
           chapterId={reportChapter.id}
           chapterName={reportChapter.name}
           onClose={() => setReportChapter(null)}
+        />
+      )}
+
+      {launcherChapter && (
+        <SessionLauncherModal
+          isOpen={!!launcherChapter}
+          onClose={() => setLauncherChapter(null)}
+          bookId={bookId}
+          chapterId={launcherChapter.id}
+          chapterName={launcherChapter.name}
+          questionCount={launcherChapter.questionCount}
         />
       )}
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState, useMemo } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import useTestMode from "@/hooks/useTestMode";
 import useTimer from "@/hooks/useTimer";
 import MCQOption from "@/components/ui/MCQOption";
@@ -18,9 +18,20 @@ import { cn } from "@/lib/utils";
 
 export default function TestPage() {
   const params = useParams();
+  const searchParams = useSearchParams();
   const router = useRouter();
   const bookId = params.bookId as string;
   const chapterId = params.chapterId as string;
+
+  // Read config from URL
+  const config = useMemo(() => {
+    const count = searchParams.get("count");
+    const time = searchParams.get("time");
+    return {
+      questionCount: count ? parseInt(count) : QUESTIONS_PER_TEST,
+      timeLimitMs: time ? parseInt(time) * 60 * 1000 : TEST_TIME_LIMIT_MS,
+    };
+  }, [searchParams]);
 
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [showPalette, setShowPalette] = useState(false);
@@ -31,7 +42,7 @@ export default function TestPage() {
 
   const timer = useTimer({
     mode: "countdown",
-    initialMs: test.timeLimitMs || TEST_TIME_LIMIT_MS,
+    initialMs: test.timeLimitMs || config.timeLimitMs,
     warningThresholds: [300_000, 60_000, 30_000],
     onWarning: (remainingMs) => {
       if (remainingMs <= 30_000) {
@@ -61,14 +72,14 @@ export default function TestPage() {
 
   // Start test
   useEffect(() => {
-    test.startTest(chapterId, QUESTIONS_PER_TEST, TEST_TIME_LIMIT_MS);
+    test.startTest(chapterId, config.questionCount, config.timeLimitMs);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chapterId]);
+  }, [chapterId, config]);
 
   // Start timer when test becomes active
   useEffect(() => {
     if (test.status === "active" && !timer.isRunning) {
-      timer.reset(test.timeLimitMs || TEST_TIME_LIMIT_MS);
+      timer.reset(test.timeLimitMs || config.timeLimitMs);
       timer.start();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
