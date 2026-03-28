@@ -12,6 +12,7 @@ import { useSearchParams } from "next/navigation";
 
 interface BookPricing {
   id: string;
+  slug: string;
   name: string;
   price: number;
   subject: string;
@@ -28,6 +29,13 @@ interface BundlePricing {
   price: number;
   originalPrice: number;
   examSlug: string | null;
+  includedBooks: Array<{
+    id: string;
+    slug: string;
+    name: string;
+    exam: string;
+    subject: string;
+  }>;
   owned: boolean;
   pending: boolean;
 }
@@ -56,6 +64,7 @@ export default function PricingPage() {
   const [loading, setLoading] = useState(true);
   const [cartIds, setCartIds] = useState<string[]>(initialCartIds);
   const [checkoutMessage, setCheckoutMessage] = useState<string | null>(null);
+  const [bundleDetailsOpen, setBundleDetailsOpen] = useState<string | null>(null);
   const [modal, setModal] = useState<{
     open: boolean;
     itemName: string;
@@ -341,6 +350,7 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {examBundles.map((bundle) => {
               const isFocused = bundle.id === selectedExamBundle?.id;
+              const showBundleDetails = bundleDetailsOpen === bundle.id;
 
               return (
                 <div
@@ -366,6 +376,48 @@ export default function PricingPage() {
                   </div>
 
                   <p className="text-body-sm text-text-secondary mt-3 min-h-[3.5rem]">{bundle.description}</p>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBundleDetailsOpen((current) => (current === bundle.id ? null : bundle.id))
+                    }
+                    className="mt-4 inline-flex items-center gap-2 text-body-sm font-semibold text-accent hover:text-accent-hover transition-colors cursor-pointer self-start"
+                  >
+                    {showBundleDetails ? "Hide what’s included" : "See what’s included"}
+                    <ArrowRight
+                      className={cn("h-3.5 w-3.5 transition-transform", showBundleDetails && "rotate-90")}
+                    />
+                  </button>
+
+                  {showBundleDetails && (
+                    <div className="mt-4 rounded-xl border border-border-default bg-surface-primary/70 p-4">
+                      <div className="flex items-center justify-between gap-3 flex-wrap">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                          Included in {bundle.label}
+                        </p>
+                        <span className="text-caption text-text-secondary">
+                          {bundle.includedBooks.length} items
+                        </span>
+                      </div>
+
+                      <div className="mt-3 grid grid-cols-1 gap-2">
+                        {bundle.includedBooks.map((includedBook) => (
+                          <div
+                            key={includedBook.id}
+                            className="rounded-lg border border-border-default bg-surface-secondary px-3 py-2"
+                          >
+                            <p className="text-body-sm font-medium text-text-primary">
+                              {includedBook.name}
+                            </p>
+                            <p className="text-caption text-text-secondary mt-0.5">
+                              {includedBook.exam} • {includedBook.subject}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {selectedBook && bundle.examSlug === selectedBook.examSlug && (
                     <div className="mt-4 rounded-xl border border-border-default bg-surface-primary/70 px-3 py-2 text-body-sm text-text-secondary">

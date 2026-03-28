@@ -44,6 +44,7 @@ export async function GET() {
       .filter((b) => !isHiddenFromStorefront(b))
       .map((b: (typeof books)[number]) => ({
       id: b.id,
+      slug: b.slug,
       name: b.name,
       price: getEffectiveBookPrice(b),
       subject: b.subject.name,
@@ -57,6 +58,13 @@ export async function GET() {
       ...bundle,
       price: siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices] ?? bundle.price,
       originalPrice: getBundleOriginalPrice(getBooksForBundle(bundle.id, books)),
+      includedBooks: getBooksForBundle(bundle.id, books).map((b) => ({
+        id: b.id,
+        slug: b.slug,
+        name: b.name,
+        exam: b.subject.exam.name,
+        subject: b.subject.name,
+      })),
       owned: role === "ADMIN" || (
         getBooksForBundle(bundle.id, books).every((b) => accessibleIds.has(b.id))
       ),

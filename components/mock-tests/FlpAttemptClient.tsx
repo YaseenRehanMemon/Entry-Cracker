@@ -129,6 +129,30 @@ export default function FlpAttemptClient({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [currentQuestion, next, prev, selectAnswer, status]);
 
+  const activeSectionName = currentQuestion?.sectionName ?? "General";
+  const sectionGroups = useMemo(() => {
+    const groups = new Map<
+      string,
+      { total: number; answered: number; start: number }
+    >();
+    questions.forEach((question, index) => {
+      const sectionName = question.sectionName ?? "General";
+      const current = groups.get(sectionName) ?? {
+        total: 0,
+        answered: 0,
+        start: index,
+      };
+      current.total += 1;
+      if (answers.has(question.id)) current.answered += 1;
+      groups.set(sectionName, current);
+    });
+    return Array.from(groups.entries()).map(([sectionName, value]) => ({
+      sectionName,
+      ...value,
+      active: activeSectionName === sectionName,
+    }));
+  }, [activeSectionName, answers, questions]);
+
   if (status === "loading" || status === "idle") {
     return (
       <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto">
@@ -166,28 +190,6 @@ export default function FlpAttemptClient({
   const flaggedCount = flagged.size;
   const selectedOption = answers.get(q.id);
   const isFlagged = flagged.has(q.id);
-  const sectionGroups = useMemo(() => {
-    const groups = new Map<
-      string,
-      { total: number; answered: number; start: number }
-    >();
-    questions.forEach((question, index) => {
-      const sectionName = question.sectionName ?? "General";
-      const current = groups.get(sectionName) ?? {
-        total: 0,
-        answered: 0,
-        start: index,
-      };
-      current.total += 1;
-      if (answers.has(question.id)) current.answered += 1;
-      groups.set(sectionName, current);
-    });
-    return Array.from(groups.entries()).map(([sectionName, value]) => ({
-      sectionName,
-      ...value,
-      active: (q.sectionName ?? "General") === sectionName,
-    }));
-  }, [answers, q.sectionName, questions]);
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[radial-gradient(circle_at_top,#23386a_0%,#182648_42%,#101a31_100%)] text-white">
