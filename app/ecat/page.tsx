@@ -82,7 +82,7 @@ const faqs = [
   {
     question: "How can I practice ECAT MCQs for free?",
     answer:
-      "MCQ360 offers free practice with the first 2 chapters of each book. You can access hundreds of ECAT MCQs without any payment. For complete access to all 12,000+ MCQs across all subjects, affordable premium plans are available.",
+      "MCQ360 offers free practice through selected demo chapters across many books. You can access hundreds of ECAT MCQs without any payment. For complete access to all 12,000+ MCQs across all subjects, affordable premium plans are available.",
   },
 ];
 
@@ -144,7 +144,7 @@ export default async function ECATLandingPage() {
               </Link>
             </div>
             <p className="text-sm text-text-tertiary mt-4">
-              No credit card required • First 2 chapters free
+              No credit card required • Free demo chapters available
             </p>
           </div>
         </div>

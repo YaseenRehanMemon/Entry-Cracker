@@ -158,6 +158,8 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
   }
 
   const totalQuestions = book.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
+  const freeDemoChapters = book.chapters.filter((ch) => ch.isFreeDemo);
+  const firstFreeChapter = freeDemoChapters[0] ?? null;
   const totalSolved   = Number(bookTotals[0]?.solved  ?? 0);
   const totalCorrect  = Number(bookTotals[0]?.correct ?? 0);
   const totalAttempts  = Number(bookTotals[0]?.total   ?? 0);
@@ -211,10 +213,33 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
                 Show the best option first, then let the user fall back to this single book.
               </h2>
               <p className="text-body text-text-secondary mt-3">
-                {book.name} has {totalQuestions.toLocaleString()} MCQs. Instead of pushing chapter controls too early, the page should lead with the strongest purchase path and keep smaller options secondary.
+                {book.name} has {totalQuestions.toLocaleString()} MCQs.
+                {freeDemoChapters.length > 0
+                  ? ` Start with ${freeDemoChapters.length} free ${freeDemoChapters.length === 1 ? "chapter" : "chapters"} first, then unlock the rest only if the quality feels right.`
+                  : " This book does not have a free demo chapter, so the page should make the purchase path clear without pretending there is a free start."}
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
+                {firstFreeChapter && userId && (
+                  <Link
+                    href={`/books/${bookId}/chapters/${firstFreeChapter.id}/practice`}
+                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-white text-slate-900 font-semibold hover:bg-slate-100 transition-colors"
+                  >
+                    Start Free Chapter
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+
+                {firstFreeChapter && !userId && (
+                  <Link
+                    href={`/login?callbackUrl=${encodeURIComponent(`/books/${bookId}`)}`}
+                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-white text-slate-900 font-semibold hover:bg-slate-100 transition-colors"
+                  >
+                    Sign In to Start Free
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+
                 <Link
                   href={
                     userId
@@ -258,6 +283,12 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
             <div className="w-full max-w-sm rounded-2xl border border-border-default bg-surface-primary/75 p-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">What opens after purchase</p>
               <div className="mt-4 space-y-3 text-body-sm text-text-secondary">
+                {freeDemoChapters.length > 0 && (
+                  <div className="flex items-start gap-3">
+                    <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                    <span>{freeDemoChapters.length} free {freeDemoChapters.length === 1 ? "chapter is" : "chapters are"} already available before purchase.</span>
+                  </div>
+                )}
                 <div className="flex items-start gap-3">
                   <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
                   <span>Practice starts immediately from the book without extra pricing detours.</span>
@@ -314,7 +345,9 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
           <div className="rounded-2xl border border-border-default bg-surface-secondary overflow-hidden">
             <div className="px-5 py-4 border-b border-border-default">
               <p className="text-body text-text-secondary">
-                Preview the book structure first. Practice and test controls stay hidden until the user can actually use them.
+                {freeDemoChapters.length > 0
+                  ? `Free chapters are available below. Start there first, then unlock the book only when you need the locked chapters.`
+                  : "Preview the book structure first. Practice and test controls stay hidden until the user can actually use them."}
               </p>
             </div>
             <div className="divide-y divide-border-default">

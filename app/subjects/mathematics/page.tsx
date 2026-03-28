@@ -80,7 +80,7 @@ const faqs = [
   {
     question: "Can I practice Mathematics MCQs for free?",
     answer:
-      "Yes! MCQ360 offers free practice with the first 2 chapters of each Mathematics book. Access hundreds of Mathematics MCQs without payment. For complete access to all 4,000+ MCQs, affordable premium plans are available.",
+      "Yes! MCQ360 offers free practice through selected Mathematics demo chapters. Access hundreds of Mathematics MCQs without payment. For complete access to all 4,000+ MCQs, affordable premium plans are available.",
   },
 ];
 
@@ -140,7 +140,7 @@ export default async function MathematicsLandingPage() {
               </Link>
             </div>
             <p className="text-sm text-text-tertiary mt-4">
-              No credit card required • First 2 chapters free
+              No credit card required • Free demo chapters available
             </p>
           </div>
         </div>

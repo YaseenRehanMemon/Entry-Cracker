@@ -6,10 +6,10 @@ import { BUNDLE_TYPES } from "@/lib/constants";
 import { getSiteSettings } from "@/lib/settings";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import {
-  getBundleOfferPrice,
+  getBooksForBundle,
   getBundleOriginalPrice,
   getEffectiveBookPrice,
-  isHiddenFromLibraryGrouping,
+  isHiddenFromStorefront,
 } from "@/lib/catalog";
 
 export async function GET() {
@@ -41,7 +41,7 @@ export async function GET() {
     const pendingBundles = new Set((pendingPurchases as PurchaseSelect[]).filter((p) => p.bundleType).map((p) => p.bundleType!));
 
     const bookList = books
-      .filter((b) => !isHiddenFromLibraryGrouping(b))
+      .filter((b) => !isHiddenFromStorefront(b))
       .map((b: (typeof books)[number]) => ({
       id: b.id,
       name: b.name,
@@ -55,16 +55,10 @@ export async function GET() {
 
     const bundles = Object.values(BUNDLE_TYPES).map((bundle) => ({
       ...bundle,
-      price: getBundleOfferPrice(bundle.id) ?? bundle.price,
-      originalPrice: bundle.examSlug
-        ? getBundleOriginalPrice(
-            books.filter((b) => !isHiddenFromLibraryGrouping(b) && b.subject.exam.slug === bundle.examSlug)
-          )
-        : getBundleOriginalPrice(books.filter((b) => !isHiddenFromLibraryGrouping(b))),
+      price: siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices] ?? bundle.price,
+      originalPrice: getBundleOriginalPrice(getBooksForBundle(bundle.id, books)),
       owned: role === "ADMIN" || (
-        bundle.examSlug
-          ? bookList.filter((b: { examSlug: string; owned: boolean }) => b.examSlug === bundle.examSlug).every((b: { owned: boolean }) => b.owned)
-          : bookList.every((b: { owned: boolean }) => b.owned)
+        getBooksForBundle(bundle.id, books).every((b) => accessibleIds.has(b.id))
       ),
       pending: pendingBundles.has(bundle.id),
     }));

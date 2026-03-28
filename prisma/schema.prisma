@@ -28,6 +28,7 @@ model User {
   approvedPurchases Purchase[]        @relation("PurchaseApprover")
   purchases         Purchase[]
   testSessions      TestSession[]
+  flpSessions       FlpSession[]
   attempts          UserAttempt[]
   bookAccess        UserBookAccess[]
   sessions          UserSession[]
@@ -114,6 +115,7 @@ model Book {
   chapters      Chapter[]
   purchases     Purchase[]
   userAccess    UserBookAccess[]
+  flpSessions   FlpSession[]
 }
 
 model Chapter {
@@ -147,6 +149,7 @@ model Question {
   chapter      Chapter       @relation(fields: [chapterId], references: [id])
   tags         QuestionTag[]
   testAnswers  TestAnswer[]
+  flpAnswers   FlpAnswer[]
   attempts     UserAttempt[]
   reports      QuestionReport[]
 
@@ -240,6 +243,39 @@ model TestSession {
   @@index([userId, status])
 }
 
+model FlpSession {
+  id             String      @id @default(cuid())
+  userId         String
+  bookId         String
+  totalQuestions Int
+  timeLimitMs    Int
+  startedAt      DateTime    @default(now())
+  submittedAt    DateTime?
+  score          Int?
+  status         String      @default("IN_PROGRESS")
+  answers        FlpAnswer[]
+  book           Book        @relation(fields: [bookId], references: [id])
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([bookId])
+}
+
+model FlpAnswer {
+  id           String     @id @default(cuid())
+  flpSessionId String
+  questionId   String
+  selectedOption String?
+  isFlagged    Boolean    @default(false)
+  orderIndex   Int
+  sectionName  String?
+  question     Question   @relation(fields: [questionId], references: [id])
+  flpSession   FlpSession @relation(fields: [flpSessionId], references: [id], onDelete: Cascade)
+
+  @@unique([flpSessionId, questionId])
+  @@index([flpSessionId, orderIndex])
+}
+
 model TestAnswer {
   id             String      @id @default(cuid())
   testSessionId  String
@@ -290,6 +326,7 @@ model PracticeSession {
   skippedCount   Int      @default(0)
   elapsedMs      Int      @default(0)
   isComplete     Boolean  @default(false)
+  results        Json?
   startedAt      DateTime @default(now())
   lastActiveAt   DateTime @updatedAt
   chapter        Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)

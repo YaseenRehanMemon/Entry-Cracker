@@ -80,7 +80,7 @@ const faqs = [
   {
     question: "Can I practice Chemistry MCQs for free?",
     answer:
-      "Yes! MCQ360 offers free practice with the first 2 chapters of each Chemistry book. Access hundreds of Chemistry MCQs without payment. For complete access to all 7,000+ MCQs, affordable premium plans are available.",
+      "Yes! MCQ360 offers free practice through selected Chemistry demo chapters. Access hundreds of Chemistry MCQs without payment. For complete access to all 7,000+ MCQs, affordable premium plans are available.",
   },
 ];
 
@@ -140,7 +140,7 @@ export default async function ChemistryLandingPage() {
               </Link>
             </div>
             <p className="text-sm text-text-tertiary mt-4">
-              No credit card required • First 2 chapters free
+              No credit card required • Free demo chapters available
             </p>
           </div>
         </div>

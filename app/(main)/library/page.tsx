@@ -9,17 +9,18 @@ import LibraryGrid from "@/components/library/LibraryGrid";
 import LibraryClient from "@/components/library/LibraryClient";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import { getCachedBooks } from "@/lib/cached-queries";
+import { getSiteSettings } from "@/lib/settings";
 import { Play, ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 import { BUNDLE_TYPES } from "@/lib/constants";
 import {
-  getBundleOfferPrice,
+  getBooksForBundle,
   getBundleOriginalPrice,
   getEffectiveBookPrice,
   getSeriesLabel,
   getTotalQuestionCount,
   hasMeaningfulChapterStructure,
-  isHiddenFromLibraryGrouping,
+  isHiddenFromStorefront,
 } from "@/lib/catalog";
 
 export default async function LibraryPage() {
@@ -28,7 +29,7 @@ export default async function LibraryPage() {
   const role = session?.user?.role || "USER";
   const isAdmin = role === "ADMIN";
 
-  const [books, accessibleIds, lastSession, comingSoonBooks] = await Promise.all([
+  const [books, accessibleIds, lastSession, comingSoonBooks, siteSettings] = await Promise.all([
     getCachedBooks(),
     userId ? getUserAccessibleBookIds(userId, role) : Promise.resolve(new Set<string>()),
     userId 
@@ -47,6 +48,7 @@ export default async function LibraryPage() {
       },
       orderBy: { name: "asc" },
     }).catch(() => []),
+    getSiteSettings(),
   ]);
 
   // Get per-book attempt stats in a single query (only if logged in)
@@ -81,7 +83,7 @@ export default async function LibraryPage() {
     );
   }
 
-  const visibleBooks = books.filter((book) => !isHiddenFromLibraryGrouping(book));
+  const visibleBooks = books.filter((book) => !isHiddenFromStorefront(book));
 
   const bookData = visibleBooks.map((b: (typeof books)[number]) => {
     const totalQuestions = getTotalQuestionCount(b);
@@ -120,16 +122,17 @@ export default async function LibraryPage() {
     .filter((bundle) => bundle.examSlug)
     .map((bundle) => {
       const examBooks = visibleBooks.filter((book) => book.subject.exam.slug === bundle.examSlug);
-      if (examBooks.length === 0) return null;
+      const bundleBooks = getBooksForBundle(bundle.id, visibleBooks);
+      if (bundleBooks.length === 0) return null;
 
       return {
         ...bundle,
         id: bundle.id,
-        price: getBundleOfferPrice(bundle.id) ?? bundle.price,
-        originalPrice: getBundleOriginalPrice(examBooks),
-        bookCount: examBooks.length,
-        questionCount: examBooks.reduce((sum, book) => sum + getTotalQuestionCount(book), 0),
-        owned: isAdmin || examBooks.every((book) => accessibleIds.has(book.id)),
+        price: siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices] ?? bundle.price,
+        originalPrice: getBundleOriginalPrice(bundleBooks),
+        bookCount: bundleBooks.length,
+        questionCount: bundleBooks.reduce((sum, book) => sum + getTotalQuestionCount(book), 0),
+        owned: isAdmin || bundleBooks.every((book) => accessibleIds.has(book.id)),
         purchaseHref: userId
           ? `/pricing?source=library&bundleType=${bundle.id}`
           : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=library&bundleType=${bundle.id}`)}`,
@@ -142,8 +145,8 @@ export default async function LibraryPage() {
       return order.indexOf(a.id) - order.indexOf(b.id);
     });
 
-  const fullAccessOriginalPrice = bundleCards.reduce((sum, bundle) => sum + bundle.originalPrice, 0);
-  const fullAccessOfferPrice = getBundleOfferPrice("FULL_ACCESS") ?? BUNDLE_TYPES.FULL_ACCESS.price;
+  const fullAccessOriginalPrice = getBundleOriginalPrice(getBooksForBundle("FULL_ACCESS", visibleBooks));
+  const fullAccessOfferPrice = siteSettings.bundlePrices.FULL_ACCESS ?? BUNDLE_TYPES.FULL_ACCESS.price;
 
   return (
     <div className="space-y-6">

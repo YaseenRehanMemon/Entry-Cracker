@@ -79,7 +79,7 @@ const faqs = [
   {
     question: "Can I practice MDCAT MCQs for free?",
     answer:
-      "Yes! MCQ360 offers free practice with the first 2 chapters of each book. You can try hundreds of MCQs without any payment. For full access to all 16,000+ MCQs, premium plans are available at affordable prices.",
+      "Yes! MCQ360 offers free practice through selected demo chapters across many books. You can try hundreds of MCQs without any payment. For full access to all 16,000+ MCQs, premium plans are available at affordable prices.",
   },
   {
     question: "How is MCQ360 different from physical books?",
@@ -158,7 +158,7 @@ export default async function MDCATLandingPage() {
               </Link>
             </div>
             <p className="text-sm text-text-tertiary mt-4">
-              No credit card required • First 2 chapters free
+              No credit card required • Free demo chapters available
             </p>
           </div>
         </div>

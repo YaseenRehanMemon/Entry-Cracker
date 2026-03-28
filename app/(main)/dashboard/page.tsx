@@ -10,7 +10,7 @@ import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
 import { getStreakData } from "@/lib/streaks";
-import { ArrowRight, BookOpen, ChevronRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronRight, CheckCircle2, ClipboardList, Sparkles } from "lucide-react";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import { getCachedBooks } from "@/lib/cached-queries";
 import { getTotalQuestionCount, hasMeaningfulChapterStructure } from "@/lib/catalog";
@@ -94,6 +94,7 @@ export default async function DashboardPage() {
     ]);
 
   const hasAccess = userPurchases > 0;
+  const shouldShowGettingStarted = totalAttempts === 0 && !hasAccess;
 
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
   const uniqueChapters = Number(uniqueChaptersResult[0]?.count ?? 0);
@@ -203,9 +204,21 @@ export default async function DashboardPage() {
                   </Button>
                 </Link>
               )}
+              {shouldShowGettingStarted && (
+                <Link href="/getting-started">
+                  <Button variant="primary">
+                    Start Free Practice <Sparkles className="h-4 w-4" />
+                  </Button>
+                </Link>
+              )}
               <Link href={hasAccess ? "/my-library" : "/library"}>
                 <Button variant={hasAccess ? "primary" : "secondary"}>
                   {hasAccess ? "Open My Library" : "Browse Library"} <BookOpen className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href="/mock-tests">
+                <Button variant="secondary">
+                  Mock Tests <ClipboardList className="h-4 w-4" />
                 </Button>
               </Link>
             </div>
@@ -243,28 +256,36 @@ export default async function DashboardPage() {
           <div className="rounded-2xl border border-border-default bg-surface-secondary p-6 space-y-4">
             <h3 className="text-h3 text-text-primary">What you get next</h3>
             <div className="space-y-3 text-body-sm text-text-secondary">
-              <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
-                Faster path: best-value access options appear before lower-value book-by-book choices.
-              </div>
-              <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
-                Cleaner browsing: books with better structure are surfaced first inside each exam.
-              </div>
-              <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
-                Less confusion: practice and test controls appear only when they are usable.
+                <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
+                  Start free first: new users should reach demo chapters before they need to think about payment.
+                </div>
+                <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
+                  Cleaner browsing: books with free demos and better structure should surface more clearly.
+                </div>
+                <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
+                  Less confusion: locked content should upsell only after the free path is obvious.
+                </div>
               </div>
             </div>
-          </div>
         </div>
       ) : (
         <>
           <div className="flex items-center justify-between pt-2">
             <h2 className="text-h3 text-text-primary">Your Progress</h2>
-            <Link href="/library">
-              <Button variant="secondary" size="sm" className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4" />
-                Browse Library
-              </Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href="/mock-tests">
+                <Button variant="secondary" size="sm" className="flex items-center gap-2">
+                  <ClipboardList className="h-4 w-4" />
+                  Mock Tests
+                </Button>
+              </Link>
+              <Link href="/library">
+                <Button variant="secondary" size="sm" className="flex items-center gap-2">
+                  <BookOpen className="h-4 w-4" />
+                  Browse Library
+                </Button>
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-12 gap-6">

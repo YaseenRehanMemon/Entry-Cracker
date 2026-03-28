@@ -78,6 +78,13 @@ export async function PATCH(request: Request) {
 
     const purchase = await prisma.purchase.findUnique({
       where: { id: purchaseId },
+      include: {
+        book: {
+          include: {
+            subject: true,
+          },
+        },
+      },
     });
 
     if (!purchase) {
@@ -89,7 +96,14 @@ export async function PATCH(request: Request) {
     }
 
     if (action === "approve") {
-      const days = durationDays || DEFAULT_ACCESS_DURATION_DAYS;
+      const isForeverFlpPurchase =
+        Boolean(purchase.bookId) && purchase.book?.subject.name === "Mock Tests";
+      const days =
+        durationDays !== undefined
+          ? durationDays
+          : isForeverFlpPurchase
+            ? 0
+            : DEFAULT_ACCESS_DURATION_DAYS;
       const startDate = new Date();
       const endDate = days === 0 ? null : new Date(startDate.getTime() + days * 24 * 60 * 60 * 1000);
 

@@ -26,7 +26,10 @@ export default function ChapterCard({ ch, bookId, isAdmin, onReport, onSelect }:
       >
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-black text-text-tertiary uppercase">Ch {ch.index}</span>
-          {!ch.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary" />}
+          <div className="flex items-center gap-2">
+            {ch.isFreeDemo && <Badge variant="accent">FREE</Badge>}
+            {!ch.canAccess && <Lock className="h-3.5 w-3.5 text-text-tertiary" />}
+          </div>
         </div>
         <h3 className="text-body font-bold text-text-primary leading-tight mb-2">{ch.displayName}</h3>
         <div className="flex items-center gap-3 text-caption text-text-tertiary">
@@ -35,7 +38,7 @@ export default function ChapterCard({ ch, bookId, isAdmin, onReport, onSelect }:
         </div>
         <div className="mt-4 flex items-center gap-2 text-accent font-bold text-[10px] uppercase tracking-widest bg-accent/5 px-2 py-1 rounded border border-accent/10 self-start">
           <BookIcon className="h-3 w-3" />
-          Practice & Test
+          {ch.isFreeDemo ? "Start Free" : "Practice & Test"}
         </div>
       </button>
       {isAdmin && onReport && (

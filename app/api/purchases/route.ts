@@ -6,6 +6,7 @@ import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { BUNDLE_TYPES } from "@/lib/constants";
 import { getBundleOfferPrice, getEffectiveBookPrice } from "@/lib/catalog";
+import { getSiteSettings } from "@/lib/settings";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -63,7 +64,10 @@ export async function POST(request: Request) {
     let amount = 0;
     let multiBookPurchases: Array<{ bookId: string; amount: number }> = [];
     if (bundleType) {
-      amount = getBundleOfferPrice(bundleType) ?? BUNDLE_TYPES[bundleType as keyof typeof BUNDLE_TYPES].price;
+      const siteSettings = await getSiteSettings();
+      amount = siteSettings.bundlePrices[bundleType as keyof typeof siteSettings.bundlePrices]
+        ?? getBundleOfferPrice(bundleType)
+        ?? BUNDLE_TYPES[bundleType as keyof typeof BUNDLE_TYPES].price;
     } else if (bookIds.length > 0) {
       const books = await prisma.book.findMany({
         where: { id: { in: bookIds } },

@@ -49,6 +49,7 @@ interface PracticeClientProps {
     skippedCount: number;
     elapsedMs: number;
     isComplete: boolean;
+    results?: any;
     startedAt: string;
     lastActiveAt: string;
   } | null;
@@ -105,8 +106,8 @@ export default function PracticeClient({
       // Prefer localStorage (has full results map)
       setSavedSession(existing);
       setResumeDecision("prompt");
-    } else if (dbSession && !dbSession.isComplete && dbSession.currentIndex > 0) {
-      // Fallback to DB session (cross-device sync, but no results map)
+    } else if (dbSession && !dbSession.isComplete && (dbSession.currentIndex > 0 || (dbSession.results && dbSession.results.length > 0))) {
+      // Fallback to DB session (cross-device sync)
       const dbToSession: PersistedPracticeSession = {
         version: 1,
         chapterId,
@@ -120,7 +121,7 @@ export default function PracticeClient({
           incorrect: dbSession.incorrectCount,
           skipped: dbSession.skippedCount,
         },
-        results: [], // Results map is lost on cross-device
+        results: dbSession.results || [],
         skippedIndices: [],
         elapsedMs: dbSession.elapsedMs,
         savedAt: Date.now(),

@@ -1,12 +1,19 @@
 import { BUNDLE_TYPES } from "@/lib/constants";
 
 export const HIDDEN_LIBRARY_BOOK_SLUGS = new Set(["dogar-mdcat-computer-science"]);
+export const HIDDEN_LIBRARY_EXAM_SLUGS = new Set(["flps-mcqs-database"]);
 export const BUNDLE_OFFER_PRICES = {
-  MDCAT_BUNDLE: 799,
-  ECAT_BUNDLE: 549,
-  NET_BUNDLE: 349,
-  FULL_ACCESS: 1499,
+  MDCAT_BUNDLE: 699,
+  ECAT_BUNDLE: 649,
+  NET_BUNDLE: 549,
+  FULL_ACCESS: 1199,
 } as const;
+export const NET_BUNDLE_EXTRA_BOOK_SLUGS = new Set([
+  "kips-fung-math",
+  "kips-fung-physics",
+  "net-engineering-flp-1",
+  "net-engineering-flp-2",
+]);
 
 export interface StructuralChapterLike {
   isFreeDemo?: boolean;
@@ -77,12 +84,51 @@ export function getTieredBookPrice(totalQuestions: number) {
 }
 
 export function getEffectiveBookPrice(book: StructuralBookLike) {
-  return getTieredBookPrice(getTotalQuestionCount(book));
+  return book.price > 0 ? book.price : getTieredBookPrice(getTotalQuestionCount(book));
 }
 
 export function isHiddenFromLibraryGrouping(book: { slug?: string; name: string }) {
   if (book.slug && HIDDEN_LIBRARY_BOOK_SLUGS.has(book.slug)) return true;
+  if (book.slug?.startsWith("flps-mcqs-database-")) return true;
   return book.name.trim().toLowerCase() === "dogar mdcat computer science";
+}
+
+export function isHiddenFromStorefront(book: {
+  slug?: string;
+  name: string;
+  subject?: { exam?: { slug?: string } };
+}) {
+  if (isHiddenFromLibraryGrouping(book)) return true;
+  return book.subject?.exam?.slug
+    ? HIDDEN_LIBRARY_EXAM_SLUGS.has(book.subject.exam.slug)
+    : false;
+}
+
+export function isBookIncludedInBundle<T extends StructuralBookLike>(
+  bundleId: keyof typeof BUNDLE_TYPES | string,
+  book: T
+) {
+  if (isHiddenFromStorefront(book)) return false;
+
+  if (bundleId === "FULL_ACCESS") return true;
+
+  if (bundleId === "NET_BUNDLE") {
+    return (
+      book.subject?.exam.slug === "net" ||
+      (book.slug ? NET_BUNDLE_EXTRA_BOOK_SLUGS.has(book.slug) : false)
+    );
+  }
+
+  const bundle = BUNDLE_TYPES[bundleId as keyof typeof BUNDLE_TYPES];
+  if (!bundle?.examSlug) return false;
+  return book.subject?.exam.slug === bundle.examSlug;
+}
+
+export function getBooksForBundle<T extends StructuralBookLike>(
+  bundleId: keyof typeof BUNDLE_TYPES | string,
+  books: T[]
+) {
+  return books.filter((book) => isBookIncludedInBundle(bundleId, book));
 }
 
 export function getBundleOfferPrice(bundleId: keyof typeof BUNDLE_OFFER_PRICES | string) {

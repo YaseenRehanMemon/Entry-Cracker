@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { chapterId, currentIndex, totalQuestions, correctCount, incorrectCount, skippedCount, elapsedMs, isComplete } = parsed.data;
+    const { chapterId, currentIndex, totalQuestions, correctCount, incorrectCount, skippedCount, elapsedMs, isComplete, results } = parsed.data;
 
     // Verify chapter exists and user has access to the book
     const chapter = await prisma.chapter.findUnique({
@@ -57,6 +57,7 @@ export async function POST(request: Request) {
         skippedCount,
         elapsedMs,
         isComplete,
+        results: results ?? undefined,
       },
       update: {
         currentIndex,
@@ -66,6 +67,7 @@ export async function POST(request: Request) {
         skippedCount,
         elapsedMs,
         isComplete,
+        results: results ?? undefined,
       },
     });
 

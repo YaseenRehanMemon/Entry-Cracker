@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
+import { FLP_SUBJECT_NAME } from "@/lib/flps";
 
 export const getCachedBooks = unstable_cache(
   async () => {
@@ -50,12 +51,19 @@ export const getCachedChapter = unstable_cache(
 export const getCachedBooksForMockTests = unstable_cache(
   async () => {
     return prisma.book.findMany({
+      where: {
+        subject: {
+          name: FLP_SUBJECT_NAME,
+        },
+      },
       include: {
+        subject: { include: { exam: true } },
         chapters: {
           select: { id: true, name: true, isFreeDemo: true, _count: { select: { questions: true } } },
           orderBy: { sortOrder: "asc" },
         },
       },
+      orderBy: { name: "asc" },
     });
   },
   ["books-mock-tests"],

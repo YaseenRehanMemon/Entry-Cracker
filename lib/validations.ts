@@ -48,10 +48,31 @@ export const testUpdateSchema = z.object({
   isFlagged: z.boolean().optional(),
 });
 
+export const flpStartSchema = z.object({
+  bookId: z.string().min(1),
+  timeLimitMs: z
+    .number()
+    .int()
+    .min(60 * 60 * 1000)
+    .max(5 * 60 * 60 * 1000)
+    .optional(),
+});
+
+export const flpUpdateSchema = z.object({
+  questionId: z.string().min(1),
+  selectedOption: z.string().max(1).optional(),
+  isFlagged: z.boolean().optional(),
+});
+
+export const flpSubmitSchema = z.object({
+  sessionId: z.string().min(1),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type PracticeSubmitInput = z.infer<typeof practiceSubmitSchema>;
 export type TestStartInput = z.infer<typeof testStartSchema>;
+export type FlpStartInput = z.infer<typeof flpStartSchema>;
 export const practiceSessionSchema = z.object({
   chapterId: z.string().min(1),
   currentIndex: z.number().int().nonnegative(),
@@ -61,9 +82,12 @@ export const practiceSessionSchema = z.object({
   skippedCount: z.number().int().nonnegative(),
   elapsedMs: z.number().int().nonnegative(),
   isComplete: z.boolean(),
+  results: z.any().optional(),
 });
 
 export type TestUpdateInput = z.infer<typeof testUpdateSchema>;
+export type FlpUpdateInput = z.infer<typeof flpUpdateSchema>;
+export type FlpSubmitInput = z.infer<typeof flpSubmitSchema>;
 export type PracticeSessionInput = z.infer<typeof practiceSessionSchema>;
 
 // Admin schemas

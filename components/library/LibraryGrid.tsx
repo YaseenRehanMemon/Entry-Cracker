@@ -279,14 +279,19 @@ function BookCard({ book }: { book: BookItem }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 mb-2 flex-wrap">
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
-              {book.subject}
+        <div className="flex items-center gap-2 mb-2 flex-wrap">
+          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+            {book.subject}
+          </span>
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-secondary text-text-secondary border border-border-default">
+            {book.seriesLabel}
+          </span>
+          {!book.hasAccess && book.hasFreeDemo && (
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-accent/10 text-accent border border-accent/20">
+              Free demo
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-secondary text-text-secondary border border-border-default">
-              {book.seriesLabel}
-            </span>
-          </div>
+          )}
+        </div>
           <h3 className="text-body font-semibold text-text-primary">{book.name}</h3>
         </div>
 
@@ -327,10 +332,10 @@ function BookCard({ book }: { book: BookItem }) {
       ) : (
         <div className="mt-4 pt-3 border-t border-border-default/60 flex items-center justify-between">
           <span className="text-[11px] font-medium text-text-secondary">
-            {book.hasAccess ? "Continue into the book" : "View details"}
+            {book.hasAccess ? "Continue into the book" : book.hasFreeDemo ? "Start free chapter" : "View details"}
           </span>
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-primary">
-            {book.hasAccess ? "Open" : "Explore"}
+            {book.hasAccess ? "Open" : book.hasFreeDemo ? "Start Free" : "Explore"}
             <ArrowRight className="h-3 w-3" />
           </span>
         </div>

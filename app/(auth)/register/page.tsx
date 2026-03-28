@@ -52,7 +52,7 @@ export default function RegisterPage() {
       if (result?.error) {
         window.location.href = "/login";
       } else {
-        window.location.href = "/dashboard";
+        window.location.href = "/getting-started";
       }
     } catch {
       setError("Something went wrong");
@@ -128,7 +128,7 @@ export default function RegisterPage() {
         type="button"
         variant="secondary"
         className="w-full flex items-center justify-center gap-2.5 h-10"
-        onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+        onClick={() => signIn("google", { callbackUrl: "/getting-started" })}
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24">
           <path

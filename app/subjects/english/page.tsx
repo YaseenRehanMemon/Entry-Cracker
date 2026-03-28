@@ -80,7 +80,7 @@ const faqs = [
   {
     question: "Can I practice English MCQs for free?",
     answer:
-      "Yes! MCQ360 offers free practice with the first 2 chapters of each English book. Access hundreds of English MCQs without payment. For complete access to all 2,000+ MCQs, affordable premium plans are available.",
+      "Yes! MCQ360 offers free practice through selected English demo chapters. Access hundreds of English MCQs without payment. For complete access to all 2,000+ MCQs, affordable premium plans are available.",
   },
 ];
 
@@ -141,7 +141,7 @@ export default async function EnglishLandingPage() {
               </Link>
             </div>
             <p className="text-sm text-text-tertiary mt-4">
-              No credit card required • First 2 chapters free
+              No credit card required • Free demo chapters available
             </p>
           </div>
         </div>

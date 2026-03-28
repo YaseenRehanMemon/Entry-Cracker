@@ -73,7 +73,7 @@ const faqs = [
   {
     question: `Is MCQ360 free to use?`,
     answer:
-      `Yes! MCQ360 offers free practice with the first 2 chapters of each book. You can access hundreds of MCQs without any payment. For unlimited access to all MCQs, we offer affordable premium plans.`,
+      `Yes! MCQ360 offers free practice through selected demo chapters in many books. You can access hundreds of MCQs without any payment before deciding whether to unlock more.`,
   },
   {
     question: `Which exams can I prepare for on MCQ360?`,
@@ -103,7 +103,7 @@ const faqs = [
   {
     question: `How do I get started with MCQ360?`,
     answer:
-      `Simply create a free account, browse the library to select your exam and subject, choose a book and chapter, and start practicing. Your first 2 chapters in each book are completely free!`,
+      `Simply create a free account, browse the library to select your exam and subject, choose a book, and start with any available demo chapter. Once you want more, you can unlock the full book or a larger plan.`,
   },
 ];
 
@@ -244,7 +244,7 @@ export default async function LandingPage() {
           </div>
           {!session && (
             <p className="text-text-tertiary text-sm mt-6">
-              No credit card required. First 2 chapters free.
+              No credit card required. Start with available free demo chapters.
             </p>
           )}
         </div>

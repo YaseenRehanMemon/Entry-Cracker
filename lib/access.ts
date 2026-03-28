@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { BUNDLE_TYPES } from "@/lib/constants";
 import { getSiteSettings } from "@/lib/settings";
+import { getBooksForBundle, isBookIncludedInBundle } from "@/lib/catalog";
 
 /**
  * Check if a user has access to a specific book.
@@ -56,17 +57,19 @@ export async function hasBookAccess(
   // Fetch book once before the loop
   const book = await prisma.book.findUnique({
     where: { id: bookId },
-    select: { subject: { select: { exam: { select: { slug: true } } } } },
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      subject: { select: { name: true, exam: { select: { slug: true, name: true } } } },
+      chapters: { select: { _count: { select: { questions: true } } } },
+      price: true,
+    },
   });
 
   // Check if any bundle covers this book
   for (const bp of bundlePurchases) {
-    if (bp.bundleType === "FULL_ACCESS") return true;
-
-    const bundleDef = BUNDLE_TYPES[bp.bundleType as keyof typeof BUNDLE_TYPES];
-    if (bundleDef && "examSlug" in bundleDef && bundleDef.examSlug && book) {
-      if (book.subject.exam.slug === bundleDef.examSlug) return true;
-    }
+    if (book && isBookIncludedInBundle(bp.bundleType as keyof typeof BUNDLE_TYPES, book)) return true;
   }
 
   return false;
@@ -128,21 +131,18 @@ export async function getUserAccessibleBookIds(
     const allBooks = await prisma.book.findMany({ select: { id: true } });
     for (const b of allBooks) accessibleIds.add(b.id);
   } else {
-    // Check exam-specific bundles
-    const examSlugs: string[] = [];
-    for (const bt of bundleTypes) {
-      const bundleDef = BUNDLE_TYPES[bt as keyof typeof BUNDLE_TYPES];
-      if (bundleDef && "examSlug" in bundleDef && bundleDef.examSlug) {
-        examSlugs.push(bundleDef.examSlug);
-      }
-    }
-
-    if (examSlugs.length > 0) {
-      const bundleBooks = await prisma.book.findMany({
-        where: { subject: { exam: { slug: { in: examSlugs } } } },
-        select: { id: true },
+    if (bundleTypes.length > 0) {
+      const allBooks = await prisma.book.findMany({
+        include: {
+          subject: { include: { exam: true } },
+          chapters: { include: { _count: { select: { questions: true } } } },
+        },
       });
-      for (const b of bundleBooks) accessibleIds.add(b.id);
+
+      for (const bt of bundleTypes) {
+        const bundleBooks = getBooksForBundle(bt as keyof typeof BUNDLE_TYPES, allBooks);
+        for (const b of bundleBooks) accessibleIds.add(b.id);
+      }
     }
   }
 

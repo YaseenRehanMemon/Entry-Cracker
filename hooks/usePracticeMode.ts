@@ -185,6 +185,7 @@ export default function usePracticeMode({
           skippedCount: currentState.stats.skipped,
           elapsedMs: elapsedMsRef.current,
           isComplete: currentState.isComplete,
+          results: Array.from(resultsRef.current.entries()),
         }),
       }).catch(() => {});
     },
@@ -207,6 +208,17 @@ export default function usePracticeMode({
     saveSession(state);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.currentIndex, state.stats.correct, state.stats.incorrect, state.stats.skipped, state.isComplete]);
+
+  // --- Heartbeat Sync (Every 30 seconds) ---
+  useEffect(() => {
+    if (state.isComplete) return;
+    
+    const interval = setInterval(() => {
+      saveSession(stateRef.current);
+    }, 30000);
+
+    return () => clearInterval(interval);
+  }, [state.isComplete, saveSession]);
 
   // beforeunload: synchronous localStorage save only
   const stateRef = useRef(state);
