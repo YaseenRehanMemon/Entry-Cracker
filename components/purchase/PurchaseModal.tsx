@@ -126,7 +126,7 @@ export default function PurchaseModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 sm:flex sm:items-center sm:justify-center sm:p-4">
       <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
 
       <div
@@ -135,9 +135,9 @@ export default function PurchaseModal({
         role="dialog"
         aria-modal="true"
         aria-label="Purchase"
-        className="relative w-full max-w-2xl bg-surface-primary border border-border-default rounded-2xl shadow-lg"
+        className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-surface-primary shadow-lg sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl sm:border sm:border-border-default"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border-default">
+        <div className="flex items-center justify-between border-b border-border-default px-4 py-4 sm:px-5">
           <h2 className="text-h3 text-text-primary">
             {step === "success" ? "Purchase Submitted" : "Complete Purchase"}
           </h2>
@@ -146,7 +146,7 @@ export default function PurchaseModal({
           </button>
         </div>
 
-        <div className="px-5 py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4 pb-28 sm:px-5 sm:py-5 sm:pb-5">
           {error && (
             <div className="mb-4 px-3 py-2 rounded-md bg-error-bg text-error text-body-sm font-medium">
               {error}
@@ -180,7 +180,7 @@ export default function PurchaseModal({
                 Send the payment, then upload the screenshot here. This keeps the purchase flow on one screen instead of pushing the user through multiple confirmation steps.
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-4">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-[1.1fr_0.9fr]">
                 <div className="space-y-3">
                   {[
                     { label: "Bank / Wallet", value: bankDetails.bankName, field: "bank" },
@@ -231,7 +231,7 @@ export default function PurchaseModal({
                   <div
                     onClick={() => inputRef.current?.click()}
                     className={cn(
-                      "flex min-h-64 flex-col items-center justify-center gap-2 p-6 border-2 border-dashed rounded-xl cursor-pointer transition-colors",
+                      "flex min-h-44 flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 transition-colors cursor-pointer sm:min-h-64 sm:p-6",
                       preview
                         ? "border-accent bg-accent-subtle/30"
                         : "border-border-default hover:border-border-strong bg-surface-tertiary"
@@ -239,7 +239,7 @@ export default function PurchaseModal({
                   >
                     {preview ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={preview} alt="Screenshot preview" className="max-h-56 rounded-md object-contain" />
+                      <img src={preview} alt="Screenshot preview" className="max-h-40 rounded-md object-contain sm:max-h-56" />
                     ) : (
                       <>
                         <ImageIcon className="h-8 w-8 text-text-tertiary" />
@@ -264,15 +264,6 @@ export default function PurchaseModal({
                       Selected: {file.name}
                     </p>
                   )}
-
-                  <Button
-                    onClick={handleSubmit}
-                    disabled={!file}
-                    loading={submitting}
-                    className="w-full"
-                  >
-                    Submit Payment Proof
-                  </Button>
                 </div>
               </div>
             </div>
@@ -293,6 +284,29 @@ export default function PurchaseModal({
             </div>
           )}
         </div>
+
+        {step === "form" && (
+          <div className="absolute inset-x-0 bottom-0 border-t border-border-default bg-surface-primary/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-surface-primary/80 sm:static sm:border-t sm:px-5 sm:py-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <p className="text-body-sm font-semibold text-text-primary">
+                  Submit payment proof
+                </p>
+                <p className="text-caption text-text-tertiary">
+                  {file ? `Ready to submit ${file.name}` : "Upload your screenshot to continue"}
+                </p>
+              </div>
+              <Button
+                onClick={handleSubmit}
+                disabled={!file}
+                loading={submitting}
+                className="w-full sm:w-auto sm:min-w-[220px]"
+              >
+                Submit Payment Proof
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -244,8 +244,8 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
                 <Link
                   href={
                     userId
-                      ? `/pricing?source=book&bookId=${bookId}&offer=FULL_ACCESS`
-                      : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=book&bookId=${bookId}&offer=FULL_ACCESS`)}`
+                      ? `/library?source=book&bookId=${bookId}&offer=FULL_ACCESS&checkout=1`
+                      : `/login?callbackUrl=${encodeURIComponent(`/library?source=book&bookId=${bookId}&offer=FULL_ACCESS&checkout=1`)}`
                   }
                   className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-accent text-white font-semibold hover:bg-accent-hover transition-colors"
                 >
@@ -257,8 +257,8 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
                   <Link
                     href={
                       userId
-                        ? `/pricing?source=book&bookId=${bookId}&bundleType=${examBundleId}`
-                        : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=book&bookId=${bookId}&bundleType=${examBundleId}`)}`
+                        ? `/library?source=book&bookId=${bookId}&bundleType=${examBundleId}&checkout=1`
+                        : `/login?callbackUrl=${encodeURIComponent(`/library?source=book&bookId=${bookId}&bundleType=${examBundleId}&checkout=1`)}`
                     }
                     className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg border border-border-strong text-text-primary hover:bg-surface-hover transition-colors"
                   >
@@ -270,8 +270,8 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
                   <Link
                     href={
                       userId
-                        ? `/pricing?source=book&bookId=${bookId}`
-                        : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=book&bookId=${bookId}`)}`
+                        ? `/library?source=book&bookId=${bookId}&checkout=1`
+                        : `/login?callbackUrl=${encodeURIComponent(`/library?source=book&bookId=${bookId}&checkout=1`)}`
                     }
                     className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg text-text-secondary hover:text-text-primary transition-colors"
                   >

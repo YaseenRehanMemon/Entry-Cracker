@@ -29,6 +29,12 @@ interface DemoChapter {
   questionCount: number;
 }
 
+interface DemoRecommendation extends DemoChapter {
+  examName: string;
+  subjectName: string;
+  label: string;
+}
+
 interface DemoSubject {
   key: string;
   examName: string;
@@ -167,6 +173,8 @@ const FEATURED_QUESTIONS: HardcodedQuestion[] = [
   }
 ];
 
+const ENGINEERING_EXAMS = new Set(["ECAT", "NET"]);
+
 export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProps) {
   const exams = useMemo(() => {
     const uniqueExams = [...new Set(subjects.map((s) => s.examName))];
@@ -205,6 +213,33 @@ export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProp
     [selectedSubjectKey, subjects, subjectsForExam]
   );
 
+  const chapterMetaMap = useMemo(() => {
+    const map = new Map<string, DemoRecommendation>();
+
+    for (const subject of subjects) {
+      for (const chapter of subject.chapters) {
+        if (map.has(chapter.id)) continue;
+        map.set(chapter.id, {
+          ...chapter,
+          examName: subject.examName,
+          subjectName: subject.subjectName,
+          label: subject.label,
+        });
+      }
+    }
+
+    if (!map.has(FEATURED_CHAPTER.id)) {
+      map.set(FEATURED_CHAPTER.id, {
+        ...FEATURED_CHAPTER,
+        examName: "NET",
+        subjectName: "Physics",
+        label: "NET Physics",
+      });
+    }
+
+    return map;
+  }, [subjects]);
+
   const chapters = selectedSubject?.chapters ?? [];
 
   const currentHardcodedQuestion = hardcodedQuestions[currentIndex] ?? null;
@@ -212,6 +247,36 @@ export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProp
   const currentQuestion = questionSource === "hardcoded" ? currentHardcodedQuestion : currentApiQuestion;
   const totalQuestions = questionSource === "hardcoded" ? hardcodedQuestions.length : apiQuestions.length;
   const callbackUrl = getGuestDemoCallbackUrl(activeChapter?.bookId, activeChapter?.id);
+  const activeChapterMeta = activeChapter ? chapterMetaMap.get(activeChapter.id) ?? null : null;
+  const recommendedChapters = useMemo(() => {
+    const allChapters = Array.from(chapterMetaMap.values())
+      .filter((chapter) => chapter.id !== activeChapter?.id)
+      .sort((a, b) => {
+        if (b.questionCount !== a.questionCount) return b.questionCount - a.questionCount;
+        if (a.examName !== b.examName) return a.examName.localeCompare(b.examName);
+        if (a.subjectName !== b.subjectName) return a.subjectName.localeCompare(b.subjectName);
+        return a.bookName.localeCompare(b.bookName);
+      });
+
+    const pickFirst = (predicate: (chapter: DemoRecommendation) => boolean) =>
+      allChapters.find(predicate) ?? null;
+
+    const picks: DemoRecommendation[] = [];
+    const addIfUnique = (chapter: DemoRecommendation | null) => {
+      if (!chapter || picks.some((item) => item.id === chapter.id)) return;
+      picks.push(chapter);
+    };
+
+    addIfUnique(pickFirst((chapter) => chapter.examName === "MDCAT"));
+    addIfUnique(pickFirst((chapter) => ENGINEERING_EXAMS.has(chapter.examName)));
+
+    for (const chapter of allChapters) {
+      if (picks.length >= 2) break;
+      addIfUnique(chapter);
+    }
+
+    return picks;
+  }, [activeChapter?.id, chapterMetaMap]);
 
   useEffect(() => {
     if (subjectsForExam.length > 0 && !selectedSubjectKey) {
@@ -313,7 +378,7 @@ export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProp
     setTimeout(() => {
       setExplanationLoading(false);
       setShowExplanation(true);
-    }, 1000);
+    }, 500);
   };
 
   const handleSelect = (optionKey: string) => {
@@ -391,7 +456,7 @@ export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProp
               </h2>
               <p className="text-xs text-text-tertiary truncate sm:text-sm">
                 {stage === "practice" && activeChapter
-                  ? `NET Physics • ${activeChapter.bookName}`
+                  ? `${activeChapterMeta?.label ?? "Demo Session"} • ${activeChapter.bookName}`
                   : "Pick a subject and start solving"}
               </p>
             </div>
@@ -838,25 +903,90 @@ export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProp
 
       {/* Signup Stage */}
       {stage === "signup" && (
-        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-warning/20 bg-warning/10 text-warning sm:h-14 sm:w-14">
-            <Lock className="h-5 w-5 sm:h-6 sm:w-6" />
-          </div>
-          <div className="text-center">
-            <h3 className="text-xl font-bold text-text-primary sm:text-2xl">Keep going from your account</h3>
-            <p className="mt-2 text-sm text-text-secondary sm:text-base">
-              Sign in or create an account to continue practicing {activeChapter?.name}.
-            </p>
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+          <div className="rounded-2xl border border-warning/20 bg-warning/10 p-4 sm:p-5">
+            <div className="flex items-start gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-warning/20 bg-surface-secondary text-warning">
+                <Lock className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-warning">
+                  Demo Chapter Completed
+                </p>
+                <h3 className="mt-1 text-xl font-bold text-text-primary sm:text-2xl">
+                  Continue this chapter from your account
+                </h3>
+                <p className="mt-2 text-sm text-text-secondary sm:text-base">
+                  {activeChapter?.name}
+                  {activeChapter ? ` from ${activeChapter.bookName}` : ""} is locked now. Sign up or sign in to continue this exact chapter.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 grid gap-2 sm:grid-cols-2 sm:gap-3">
+              <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="block">
+                <Button className="w-full bg-accent text-white hover:bg-accent-hover">Create Free Account</Button>
+              </Link>
+              <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="block">
+                <Button variant="secondary" className="w-full">Sign In</Button>
+              </Link>
+            </div>
           </div>
 
-          <div className="grid gap-2 sm:gap-3 sm:grid-cols-2">
-            <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="block">
-              <Button className="w-full bg-accent text-white hover:bg-accent-hover">Create Free Account</Button>
-            </Link>
-            <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="block">
-              <Button variant="secondary" className="w-full">Sign In</Button>
-            </Link>
-          </div>
+          {recommendedChapters.length > 0 && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-text-tertiary">
+                    Watch Next Style Demo Picks
+                  </p>
+                  <h4 className="mt-1 text-lg font-bold text-text-primary">Try another demo chapter</h4>
+                </div>
+                <span className="rounded-full border border-border-default bg-surface-tertiary px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-text-secondary">
+                  No login needed
+                </span>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {recommendedChapters.map((chapter) => (
+                  <button
+                    key={chapter.id}
+                    type="button"
+                    onClick={() => startChapter(chapter)}
+                    className="group rounded-2xl border border-border-default bg-surface-tertiary p-4 text-left transition-all hover:border-border-strong hover:bg-surface-hover"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-accent">
+                            {chapter.examName}
+                          </span>
+                          <span className="rounded-full border border-border-default px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-text-secondary">
+                            {chapter.subjectName}
+                          </span>
+                        </div>
+                        <h5 className="mt-3 text-base font-bold text-text-primary">{chapter.bookName}</h5>
+                        <p className="mt-1 text-sm text-text-secondary">{chapter.name}</p>
+                      </div>
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-transform group-hover:scale-105">
+                        <Play className="h-4 w-4" />
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-border-default pt-3">
+                      <span className="text-xs font-medium text-text-tertiary">
+                        {chapter.questionCount.toLocaleString()} MCQs
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                        Try Demo
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <button
             type="button"

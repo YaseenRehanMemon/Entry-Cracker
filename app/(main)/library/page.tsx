@@ -31,6 +31,7 @@ interface LibraryPageProps {
     bookIds?: string;
     bundleType?: string;
     offer?: string;
+    checkout?: string;
   }>;
 }
 
@@ -237,6 +238,7 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
         initialTargetBookIds={params.bookIds ? params.bookIds.split(",").filter(Boolean) : []}
         initialTargetBundleType={params.bundleType ?? null}
         initialTargetOffer={params.offer ?? null}
+        initialOpenCheckout={params.checkout === "1"}
       />
 
       {/* Coming Soon Section */}

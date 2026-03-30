@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ProgressBar from "@/components/ui/ProgressBar";
@@ -63,6 +63,7 @@ interface LibraryGridProps {
   initialTargetBookIds?: string[];
   initialTargetBundleType?: string | null;
   initialTargetOffer?: string | null;
+  initialOpenCheckout?: boolean;
 }
 
 export default function LibraryGrid({
@@ -76,6 +77,7 @@ export default function LibraryGrid({
   initialTargetBookIds = [],
   initialTargetBundleType,
   initialTargetOffer,
+  initialOpenCheckout = false,
 }: LibraryGridProps) {
   const router = useRouter();
   const initialExamFromIntent =
@@ -112,6 +114,7 @@ export default function LibraryGrid({
     bundleType?: string;
   }>({ open: false, itemName: "", price: 0 });
   const detailsRef = useRef<HTMLDivElement | null>(null);
+  const hasAutoOpenedCheckoutRef = useRef(false);
 
   const selectedBundle = bundles.find((bundle) => bundle.examSlug === selectedExam) ?? bundles[0] ?? null;
   const selectedBooks = useMemo(
@@ -255,6 +258,52 @@ export default function LibraryGrid({
     router.refresh();
     setModal((current) => ({ ...current, open: false }));
   };
+
+  useEffect(() => {
+    if (!initialOpenCheckout || !isLoggedIn || hasAutoOpenedCheckoutRef.current) return;
+
+    if (initialTargetBookIds.length > 0) {
+      const initialCartBooks = books.filter((book) => initialTargetBookIds.includes(book.id));
+      if (initialCartBooks.length > 0) {
+        hasAutoOpenedCheckoutRef.current = true;
+        openModal(
+          initialCartBooks.length === 1 ? initialCartBooks[0].name : `${initialCartBooks.length} selected books`,
+          initialCartBooks.reduce((sum, book) => sum + book.price, 0),
+          undefined,
+          undefined,
+          initialCartBooks.map((book) => book.id),
+          initialCartBooks.map((book) => ({ id: book.id, name: book.name, price: book.price }))
+        );
+        return;
+      }
+    }
+
+    if (initialTargetOffer === "FULL_ACCESS") {
+      hasAutoOpenedCheckoutRef.current = true;
+      openModal("Full Access", fullAccess.price, undefined, "FULL_ACCESS");
+      return;
+    }
+
+    if (targetBundle) {
+      hasAutoOpenedCheckoutRef.current = true;
+      openModal(targetBundle.label, targetBundle.price, undefined, targetBundle.id);
+      return;
+    }
+
+    if (targetBook) {
+      hasAutoOpenedCheckoutRef.current = true;
+      openModal(targetBook.name, targetBook.price, targetBook.id);
+    }
+  }, [
+    books,
+    fullAccess.price,
+    initialOpenCheckout,
+    initialTargetBookIds,
+    initialTargetOffer,
+    isLoggedIn,
+    targetBook,
+    targetBundle,
+  ]);
 
   return (
     <div className="space-y-6">
