@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { X, ArrowRight, ArrowLeft, BookOpen, Target, BarChart3, Bookmark } from "lucide-react";
+import { useState } from "react";
+import { useSession } from "next-auth/react";
+import { X, ArrowRight, BookOpen, Target, BarChart3, Bookmark } from "lucide-react";
 import Button from "@/components/ui/Button";
+import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import { cn } from "@/lib/utils";
 
 interface Step {
@@ -50,10 +52,17 @@ interface WelcomeTourProps {
 }
 
 export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
+  const { update } = useSession();
   const [currentStep, setCurrentStep] = useState(0);
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
+  const [goalSaved, setGoalSaved] = useState(false);
+  const [goalSaving, setGoalSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const requiresGoalSelection = currentStep === 0 && (!selectedGoal || !goalSaved);
 
   const saveGoal = async (goal: string) => {
+    setGoalSaving(true);
+    setSaveError(null);
     try {
       // First get current name to avoid overwriting with placeholder
       const res = await fetch("/api/settings");
@@ -68,8 +77,16 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
           name: data.user?.name || "Student" 
         }),
       });
+      await update({ academicGoals: [goal] });
+      setGoalSaved(true);
+      return true;
     } catch (err) {
       console.error("Failed to save goal:", err);
+      setGoalSaved(false);
+      setSaveError("We couldn't save your exam selection. Please try again.");
+      return false;
+    } finally {
+      setGoalSaving(false);
     }
   };
 
@@ -87,13 +104,14 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
 
   const handlePrev = () => {
     if (currentStep === 0) {
-      onComplete();
+      return;
     } else {
       setCurrentStep((prev) => prev - 1);
     }
   };
 
   const handleSkip = () => {
+    if (requiresGoalSelection) return;
     onComplete();
   };
 
@@ -108,10 +126,16 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
           <h2 className="text-h3 text-text-primary">
             Step {currentStep + 1} of {STEPS.length}
           </h2>
-          <Button variant="ghost" size="sm" onClick={handleSkip}>
-            <X className="h-4 w-4" />
-            Skip
-          </Button>
+          {!requiresGoalSelection ? (
+            <Button variant="ghost" size="sm" onClick={handleSkip}>
+              <X className="h-4 w-4" />
+              Skip
+            </Button>
+          ) : (
+            <div className="text-caption text-text-tertiary">
+              Select an exam to continue
+            </div>
+          )}
         </div>
 
         {/* Content */}
@@ -124,25 +148,37 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
           <p className="text-body text-text-secondary leading-relaxed">{step.description}</p>
 
           {currentStep === 0 && (
-            <div className="grid grid-cols-2 gap-3 mt-6">
-              {["MDCAT", "ECAT"].map((goal) => (
-                <button
-                  key={goal}
-                  onClick={() => {
-                    setSelectedGoal(goal);
-                    saveGoal(goal);
-                  }}
-                  className={cn(
-                    "p-4 rounded-xl border-2 transition-all text-center font-bold",
-                    selectedGoal === goal
-                      ? "border-accent bg-accent-subtle text-accent shadow-md"
-                      : "border-border-default bg-surface-secondary text-text-secondary hover:border-accent/40"
-                  )}
-                >
-                  {goal}
-                </button>
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-3 gap-3 mt-6">
+                {["MDCAT", "ECAT", "NET"].map((goal) => (
+                  <button
+                    key={goal}
+                    onClick={async () => {
+                      setSelectedGoal(goal);
+                      setGoalSaved(false);
+                      await saveGoal(goal);
+                    }}
+                    disabled={goalSaving}
+                    className={cn(
+                      "p-4 rounded-xl border-2 transition-all text-center font-bold disabled:opacity-60 disabled:cursor-not-allowed",
+                      selectedGoal === goal
+                        ? "border-accent bg-accent-subtle text-accent shadow-md"
+                        : "border-border-default bg-surface-secondary text-text-secondary hover:border-accent/40"
+                    )}
+                  >
+                    {goal}
+                  </button>
+                ))}
+              </div>
+              {goalSaving && (
+                <p className="text-body-sm text-text-tertiary mt-3">
+                  Saving your exam preference...
+                </p>
+              )}
+              {saveError && (
+                <p className="text-body-sm text-error mt-3">{saveError}</p>
+              )}
+            </>
           )}
 
           {/* Progress dots */}
@@ -162,14 +198,22 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between p-4 border-t border-border-default bg-surface-tertiary">
-          <Button variant="secondary" onClick={handlePrev}>
-            {currentStep === 0 ? "Skip" : "Back"}
-          </Button>
-          <Button onClick={handleNext}>
-            {currentStep === STEPS.length - 1 ? "Get Started" : "Next"}
-            {currentStep < STEPS.length - 1 && <ArrowRight className="h-4 w-4 ml-1" />}
-          </Button>
+        <div className="border-t border-border-default bg-surface-tertiary p-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <Button variant="secondary" onClick={handlePrev} disabled={currentStep === 0}>
+              Back
+            </Button>
+            <Button onClick={handleNext} loading={goalSaving}>
+              {currentStep === STEPS.length - 1 ? "Get Started" : "Next"}
+              {currentStep < STEPS.length - 1 && <ArrowRight className="h-4 w-4 ml-1" />}
+            </Button>
+          </div>
+          <WhatsAppHelpLink
+            message="Hi, I need help choosing the right MCQ360 exam and getting started."
+            label="Need help choosing your exam?"
+            description="Chat on WhatsApp"
+            className="mt-3 w-full justify-start"
+          />
         </div>
       </div>
     </div>

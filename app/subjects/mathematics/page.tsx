@@ -140,7 +140,7 @@ export default async function MathematicsLandingPage() {
               </Link>
             </div>
             <p className="text-sm text-text-tertiary mt-4">
-              No credit card required • Free demo chapters available
+              No credit card required • Free account unlocks demo chapters
             </p>
           </div>
         </div>

@@ -1,4 +1,5 @@
 export type Role = "USER" | "ADMIN";
+export type AcademicGoal = "MDCAT" | "ECAT" | "NET";
 export type Difficulty = "EASY" | "MEDIUM" | "HARD";
 export type AttemptMode = "PRACTICE" | "TEST";
 export type TestStatus = "IN_PROGRESS" | "COMPLETED";
@@ -26,6 +27,7 @@ export interface SessionUser {
   name: string;
   email: string;
   role: Role;
+  academicGoals?: AcademicGoal[];
 }
 
 export interface QuestionOption {

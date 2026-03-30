@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import PurchaseModal from "@/components/purchase/PurchaseModal";
+import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import { Loader2, Crown, Check, Clock, ArrowRight, Layers3, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSearchParams } from "next/navigation";
@@ -50,6 +51,7 @@ export default function PricingPage() {
   const { data: session } = useSession();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const preferredExamSlug = session?.user?.academicGoals?.[0]?.toLowerCase() ?? null;
   const source = searchParams.get("source");
   const targetBookId = searchParams.get("bookId");
   const targetBookIds = searchParams.get("bookIds");
@@ -105,16 +107,26 @@ export default function PricingPage() {
     if (targetBundleType) {
       return data.bundles.find((bundle) => bundle.id === targetBundleType) ?? null;
     }
-    if (!selectedBook) return null;
-    return data.bundles.find((bundle) => bundle.examSlug === selectedBook.examSlug) ?? null;
-  }, [data, selectedBook, targetBundleType]);
+    if (selectedBook) {
+      return data.bundles.find((bundle) => bundle.examSlug === selectedBook.examSlug) ?? null;
+    }
+    if (preferredExamSlug) {
+      return data.bundles.find((bundle) => bundle.examSlug === preferredExamSlug) ?? null;
+    }
+    return null;
+  }, [data, preferredExamSlug, selectedBook, targetBundleType]);
 
   const examBundles = useMemo(() => {
     if (!data) return [];
     return data.bundles
       .filter((bundle) => bundle.id !== "FULL_ACCESS")
-      .sort((a, b) => b.price - a.price);
-  }, [data]);
+      .sort((a, b) => {
+        const aPreferred = a.examSlug === preferredExamSlug ? 1 : 0;
+        const bPreferred = b.examSlug === preferredExamSlug ? 1 : 0;
+        if (aPreferred !== bPreferred) return bPreferred - aPreferred;
+        return b.price - a.price;
+      });
+  }, [data, preferredExamSlug]);
 
   const cartBooks = useMemo(
     () => (data ? data.books.filter((book) => cartIds.includes(book.id)) : []),
@@ -155,8 +167,13 @@ export default function PricingPage() {
           return a.name.localeCompare(b.name);
         }),
       }))
-      .sort((a, b) => a.exam.localeCompare(b.exam));
-  }, [data, targetBookId]);
+      .sort((a, b) => {
+        const aPreferred = a.examSlug === preferredExamSlug ? 1 : 0;
+        const bPreferred = b.examSlug === preferredExamSlug ? 1 : 0;
+        if (aPreferred !== bPreferred) return bPreferred - aPreferred;
+        return a.exam.localeCompare(b.exam);
+      });
+  }, [data, targetBookId, preferredExamSlug]);
 
   if (loading) {
     return (
@@ -227,7 +244,8 @@ export default function PricingPage() {
     );
   };
 
-  const highlightFullAccess = targetOffer === "FULL_ACCESS" || !selectedBook;
+  const highlightFullAccess =
+    targetOffer === "FULL_ACCESS" || (!selectedBook && !selectedExamBundle);
   const isFocusedLibraryEntry = source === "library" && Boolean(targetBundleType || targetBookId);
 
   const handlePurchaseSuccess = async () => {
@@ -259,11 +277,17 @@ export default function PricingPage() {
               Higher-value options come first. Individual books stay available lower in the page.
             </p>
           </div>
-          {selectedBook && (
+          {selectedBook ? (
             <div className="rounded-xl border border-border-default bg-surface-secondary px-4 py-3">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Selected book</p>
               <p className="text-body font-semibold text-text-primary mt-1">{selectedBook.name}</p>
             </div>
+          ) : (
+            <WhatsAppHelpLink
+              message="Hi, I need help choosing the right MCQ360 plan."
+              label="Need help choosing a plan?"
+              description="Ask on WhatsApp"
+            />
           )}
         </div>
       )}

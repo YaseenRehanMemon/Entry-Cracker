@@ -6,8 +6,17 @@ import { ArrowRight, BookOpen, ClipboardList, Crown, Sparkles } from "lucide-rea
 import { authOptions } from "@/lib/auth";
 import { getCachedBooks } from "@/lib/cached-queries";
 import { getUserAccessibleBookIds } from "@/lib/access";
-import { getEffectiveBookPrice, getSeriesLabel, getTotalQuestionCount, hasMeaningfulChapterStructure, isHiddenFromStorefront } from "@/lib/catalog";
+import {
+  getEffectiveBookPrice,
+  getSeriesLabel,
+  getTotalQuestionCount,
+  hasMeaningfulChapterStructure,
+  isHiddenFromStorefront,
+  matchesAcademicGoal,
+} from "@/lib/catalog";
 import Button from "@/components/ui/Button";
+import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
+import type { AcademicGoal } from "@/types";
 
 export const metadata: Metadata = {
   title: "Getting Started | MCQ360",
@@ -19,6 +28,15 @@ export default async function GettingStartedPage() {
 
   const userId = session.user.id;
   const role = session.user.role || "USER";
+  const preferredGoal = session.user.academicGoals?.[0] ?? null;
+  const plansHref =
+    preferredGoal === "MDCAT"
+      ? "/pricing?source=getting-started&bundleType=MDCAT_BUNDLE"
+      : preferredGoal === "ECAT"
+        ? "/pricing?source=getting-started&bundleType=ECAT_BUNDLE"
+        : preferredGoal === "NET"
+          ? "/pricing?source=getting-started&bundleType=NET_BUNDLE"
+          : "/pricing?source=getting-started&offer=FULL_ACCESS";
 
   const [books, accessibleIds] = await Promise.all([
     getCachedBooks(),
@@ -26,8 +44,12 @@ export default async function GettingStartedPage() {
   ]);
 
   const visibleBooks = books.filter((book) => !isHiddenFromStorefront(book));
+  const academicGoals = session.user.academicGoals ?? [];
+  const matchesSelectedGoals = (goal: AcademicGoal[]) => (book: (typeof visibleBooks)[number]) =>
+    goal.length === 0 || goal.some((selectedGoal) => matchesAcademicGoal(book, selectedGoal));
 
   const freeDemoBooks = visibleBooks
+    .filter(matchesSelectedGoals(academicGoals))
     .map((book) => {
       const freeChapters = book.chapters.filter((chapter) => chapter.isFreeDemo);
       const firstFreeChapter = freeChapters[0] ?? null;
@@ -55,7 +77,10 @@ export default async function GettingStartedPage() {
     .slice(0, 6);
 
   const unlockedBooks = visibleBooks
-    .filter((book) => accessibleIds.has(book.id))
+    .filter((book) => {
+      if (!accessibleIds.has(book.id)) return false;
+      return matchesSelectedGoals(academicGoals)(book);
+    })
     .slice(0, 3);
 
   return (
@@ -108,12 +133,19 @@ export default async function GettingStartedPage() {
           <Link href="/library">
             <Button variant="secondary">Browse Library</Button>
           </Link>
-          <Link href="/pricing?source=getting-started&offer=FULL_ACCESS">
+          <Link href={plansHref}>
             <Button variant="secondary">
-              See Plans <Crown className="h-4 w-4" />
+              {preferredGoal ? `See ${preferredGoal} Plans` : "See Plans"} <Crown className="h-4 w-4" />
             </Button>
           </Link>
         </div>
+
+        <WhatsAppHelpLink
+          message={`Hi, I need help getting started with ${preferredGoal ?? "MCQ360"}.`}
+          label="Need help before you start?"
+          description="Ask on WhatsApp"
+          className="mt-6"
+        />
       </section>
 
       {freeDemoBooks.length > 0 && (

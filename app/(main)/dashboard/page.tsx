@@ -9,17 +9,28 @@ import Link from "next/link";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
+import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import { getStreakData } from "@/lib/streaks";
-import { ArrowRight, BookOpen, ChevronRight, CheckCircle2, ClipboardList, Sparkles } from "lucide-react";
+import { BookOpen, ChevronRight, CheckCircle2, ClipboardList, Sparkles } from "lucide-react";
 import { getUserAccessibleBookIds } from "@/lib/access";
-import { getCachedBooks } from "@/lib/cached-queries";
-import { getTotalQuestionCount, hasMeaningfulChapterStructure } from "@/lib/catalog";
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
 
   const userId = session.user.id;
+  const preferredGoal = session.user.academicGoals?.[0] ?? null;
+  const preferredBundleType =
+    preferredGoal === "MDCAT"
+      ? "MDCAT_BUNDLE"
+      : preferredGoal === "ECAT"
+        ? "ECAT_BUNDLE"
+        : preferredGoal === "NET"
+          ? "NET_BUNDLE"
+          : null;
+  const pricingHref = preferredBundleType
+    ? `/pricing?source=dashboard&bundleType=${preferredBundleType}`
+    : "/pricing?source=dashboard&offer=FULL_ACCESS";
 
   const [
     totalAttempts,
@@ -29,9 +40,7 @@ export default async function DashboardPage() {
     weakChaptersRaw,
     activeSession,
     streakData,
-    userPurchases,
     accessibleBookIds,
-    allBooks,
   ] =
     await Promise.all([
       prisma.userAttempt.count({ where: { userId } }),
@@ -88,13 +97,12 @@ export default async function DashboardPage() {
         },
       }),
       getStreakData(userId),
-      prisma.purchase.count({ where: { userId, status: "APPROVED" } }),
       getUserAccessibleBookIds(userId, session.user.role),
-      getCachedBooks(),
     ]);
 
-  const hasAccess = userPurchases > 0;
-  const shouldShowGettingStarted = totalAttempts === 0 && !hasAccess;
+  if (totalAttempts === 0) redirect("/getting-started");
+
+  const hasAccess = accessibleBookIds.size > 0;
 
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
   const uniqueChapters = Number(uniqueChaptersResult[0]?.count ?? 0);
@@ -109,23 +117,18 @@ export default async function DashboardPage() {
 
   const firstName = session.user.name?.split(" ")[0] || "Student";
   const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
-  const unlockedBooks = allBooks
-    .filter((book) => accessibleBookIds.has(book.id))
-    .map((book) => ({
-      id: book.id,
-      name: book.name,
-      questionCount: getTotalQuestionCount(book),
-      chapterCount: book.chapters.length,
-      structured: hasMeaningfulChapterStructure(book.chapters),
-      exam: book.subject.exam.name,
-      subject: book.subject.name,
-    }))
-    .sort((a, b) => {
-      if (a.structured !== b.structured) return a.structured ? -1 : 1;
-      if (b.questionCount !== a.questionCount) return b.questionCount - a.questionCount;
-      return a.name.localeCompare(b.name);
-    })
-    .slice(0, 4);
+  const recentChapterEntries = recentAttempts
+    .filter((attempt) => attempt.question?.chapter?.book)
+    .reduce<typeof recentAttempts>((items, attempt) => {
+      const alreadyIncluded = items.some(
+        (item) => item.question.chapterId === attempt.question.chapterId
+      );
+      if (alreadyIncluded) return items;
+      if (activeSession && attempt.question.chapterId === activeSession.chapterId) return items;
+      items.push(attempt);
+      return items;
+    }, [])
+    .slice(0, 3);
 
   return (
     <div className="space-y-6">
@@ -160,9 +163,9 @@ export default async function DashboardPage() {
               <p className="text-sm text-text-secondary">You&apos;re currently on the free plan. Upgrade to unlock all 16,000+ MCQs and AI explanations.</p>
             </div>
           </div>
-          <Link href="/pricing">
+          <Link href={pricingHref}>
             <Button size="sm" className="font-bold whitespace-nowrap px-6">
-              Upgrade Now
+              {preferredGoal ? `See ${preferredGoal} Plans` : "Upgrade Now"}
             </Button>
           </Link>
         </div>
@@ -183,93 +186,7 @@ export default async function DashboardPage() {
         ))}
       </div>
 
-      {totalAttempts === 0 ? (
-        <div className="grid grid-cols-1 xl:grid-cols-[1.2fr_0.8fr] gap-6 pt-2">
-          <div className="rounded-2xl border border-border-default bg-surface-secondary p-6">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">Start here</p>
-            <h2 className="text-3xl font-black text-text-primary mt-3">
-              {hasAccess ? "Pick a book and start practicing." : "Make the first purchase obvious, then let the user browse."}
-            </h2>
-            <p className="text-body text-text-secondary mt-3 max-w-2xl">
-              {hasAccess
-                ? "Your access is ready. The fastest next step is to enter the library and start solving."
-                : "Show the strongest option first so the user does not bounce between library, book detail, pricing, and another modal before buying."}
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              {!hasAccess && (
-                <Link href="/pricing?source=dashboard&offer=FULL_ACCESS">
-                  <Button>
-                    Unlock Full Access <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-              )}
-              {shouldShowGettingStarted && (
-                <Link href="/getting-started">
-                  <Button variant="primary">
-                    Start Free Practice <Sparkles className="h-4 w-4" />
-                  </Button>
-                </Link>
-              )}
-              <Link href={hasAccess ? "/my-library" : "/library"}>
-                <Button variant={hasAccess ? "primary" : "secondary"}>
-                  {hasAccess ? "Open My Library" : "Browse Library"} <BookOpen className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/mock-tests">
-                <Button variant="secondary">
-                  Mock Tests <ClipboardList className="h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-
-            {hasAccess && unlockedBooks.length > 0 && (
-              <div className="mt-8 space-y-3">
-                <h3 className="text-body font-semibold text-text-primary">Your unlocked books</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {unlockedBooks.map((book) => (
-                    <Link
-                      key={book.id}
-                      href={`/books/${book.id}`}
-                      className="rounded-xl border border-border-default bg-surface-primary/60 p-4 hover:bg-surface-primary transition-colors"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
-                            {book.exam} · {book.subject}
-                          </p>
-                          <p className="text-body font-semibold text-text-primary mt-1">{book.name}</p>
-                        </div>
-                        <ChevronRight className="h-4 w-4 text-text-tertiary shrink-0" />
-                      </div>
-                      <p className="text-body-sm text-text-secondary mt-3">
-                        {book.structured ? `${book.chapterCount} chapters · ` : ""}
-                        {book.questionCount.toLocaleString()} MCQs
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="rounded-2xl border border-border-default bg-surface-secondary p-6 space-y-4">
-            <h3 className="text-h3 text-text-primary">What you get next</h3>
-            <div className="space-y-3 text-body-sm text-text-secondary">
-                <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
-                  Start free first: new users should reach demo chapters before they need to think about payment.
-                </div>
-                <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
-                  Cleaner browsing: books with free demos and better structure should surface more clearly.
-                </div>
-                <div className="rounded-xl border border-border-default bg-surface-primary/60 p-4">
-                  Less confusion: locked content should upsell only after the free path is obvious.
-                </div>
-              </div>
-            </div>
-        </div>
-      ) : (
-        <>
+      <>
           <div className="flex items-center justify-between pt-2">
             <h2 className="text-h3 text-text-primary">Your Progress</h2>
             <div className="flex items-center gap-2">
@@ -318,11 +235,11 @@ export default async function DashboardPage() {
                 </div>
               )}
 
-              {recentAttempts.length > 0 && (
+              {recentChapterEntries.length > 0 && (
                 <div>
                   <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue Learning</h2>
                   <div className="space-y-2">
-                    {recentAttempts.slice(0, 3).map((a) => (
+                    {recentChapterEntries.map((a) => (
                       <Link
                         key={a.id}
                         href={`/books/${a.question.chapter.bookId}/chapters/${a.question.chapterId}/practice`}
@@ -348,6 +265,12 @@ export default async function DashboardPage() {
             </div>
 
             <div className="col-span-12 lg:col-span-4">
+              <WhatsAppHelpLink
+                message="Hi, I need help deciding what to practice next on MCQ360."
+                label="Need study help?"
+                description="Ask on WhatsApp"
+                className="mb-4 w-full justify-start"
+              />
               {weakChapters.length > 0 && (
                 <div>
                   <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Weak Areas</h2>
@@ -380,8 +303,7 @@ export default async function DashboardPage() {
               )}
             </div>
           </div>
-        </>
-      )}
+      </>
     </div>
   );
 }

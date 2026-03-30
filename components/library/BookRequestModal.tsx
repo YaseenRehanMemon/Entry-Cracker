@@ -127,6 +127,7 @@ export default function BookRequestModal({ open, onClose, onSuccess }: BookReque
                 <option value="">Select...</option>
                 <option value="MDCAT">MDCAT</option>
                 <option value="ECAT">ECAT</option>
+                <option value="NET">NET</option>
               </select>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import type { AcademicGoal } from "@/types";
 import { BUNDLE_TYPES } from "@/lib/constants";
 
 export const HIDDEN_LIBRARY_BOOK_SLUGS = new Set(["dogar-mdcat-computer-science"]);
@@ -14,6 +15,11 @@ export const NET_BUNDLE_EXTRA_BOOK_SLUGS = new Set([
   "net-engineering-flp-1",
   "net-engineering-flp-2",
 ]);
+export const GOAL_EXTRA_BOOK_SLUGS: Record<AcademicGoal, Set<string>> = {
+  MDCAT: new Set(),
+  ECAT: new Set(["kips-fung-math", "kips-fung-physics"]),
+  NET: new Set(["kips-fung-math", "kips-fung-physics"]),
+};
 
 export interface StructuralChapterLike {
   isFreeDemo?: boolean;
@@ -122,6 +128,18 @@ export function isBookIncludedInBundle<T extends StructuralBookLike>(
   const bundle = BUNDLE_TYPES[bundleId as keyof typeof BUNDLE_TYPES];
   if (!bundle?.examSlug) return false;
   return book.subject?.exam.slug === bundle.examSlug;
+}
+
+export function matchesAcademicGoal<T extends StructuralBookLike>(
+  book: T,
+  goal: AcademicGoal
+) {
+  if (isHiddenFromStorefront(book)) return false;
+
+  const examSlug = book.subject?.exam.slug?.toUpperCase();
+  if (examSlug === goal) return true;
+
+  return book.slug ? GOAL_EXTRA_BOOK_SLUGS[goal].has(book.slug) : false;
 }
 
 export function getBooksForBundle<T extends StructuralBookLike>(

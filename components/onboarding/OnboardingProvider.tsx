@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { useSession } from "next-auth/react";
 import WelcomeTour from "@/components/onboarding/WelcomeTour";
-import { hasCompletedOnboarding, markOnboardingCompleted } from "@/lib/onboarding";
+import { markOnboardingCompleted } from "@/lib/onboarding";
 
 interface OnboardingProviderProps {
   children: ReactNode;
@@ -11,26 +11,15 @@ interface OnboardingProviderProps {
 
 export default function OnboardingProvider({ children }: OnboardingProviderProps) {
   const { data: session } = useSession();
-  const [showTour, setShowTour] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    // Only show tour if user is logged in and hasn't completed it
-    if (session?.user?.id && !hasCompletedOnboarding()) {
-      setShowTour(true);
-    }
-    setIsLoaded(true);
-  }, [session]);
+  const [dismissedThisVisit, setDismissedThisVisit] = useState(false);
+  const userGoals = session?.user?.academicGoals;
+  const hasGoals = Boolean(userGoals && userGoals.length > 0);
+  const showTour = Boolean(session?.user?.id && !dismissedThisVisit && !hasGoals);
 
   const handleTourComplete = () => {
     markOnboardingCompleted();
-    setShowTour(false);
+    setDismissedThisVisit(true);
   };
-
-  // Don't render until we know onboarding status
-  if (!isLoaded) {
-    return null;
-  }
 
   return (
     <>

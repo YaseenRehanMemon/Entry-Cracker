@@ -34,6 +34,7 @@ interface BundleItem {
   originalPrice: number;
   bookCount: number;
   questionCount: number;
+  includedBookIds: string[];
   owned: boolean;
   pending?: boolean;
   purchaseHref: string;
@@ -55,23 +56,33 @@ interface LibraryGridProps {
   books: BookItem[];
   bundles: BundleItem[];
   fullAccess: FullAccessSummary;
+  initialSelectedExam?: string | null;
 }
 
-export default function LibraryGrid({ books, bundles, fullAccess }: LibraryGridProps) {
-  const [selectedExam, setSelectedExam] = useState<string>(bundles[0]?.examSlug ?? "mdcat");
+export default function LibraryGrid({
+  books,
+  bundles,
+  fullAccess,
+  initialSelectedExam,
+}: LibraryGridProps) {
+  const [selectedExam, setSelectedExam] = useState<string>(
+    bundles.some((bundle) => bundle.examSlug === initialSelectedExam)
+      ? (initialSelectedExam ?? bundles[0]?.examSlug ?? "mdcat")
+      : (bundles[0]?.examSlug ?? "mdcat")
+  );
   const detailsRef = useRef<HTMLDivElement | null>(null);
 
   const selectedBundle = bundles.find((bundle) => bundle.examSlug === selectedExam) ?? bundles[0] ?? null;
   const selectedBooks = useMemo(
     () =>
       books
-        .filter((book) => book.examSlug === selectedExam)
+        .filter((book) => selectedBundle?.includedBookIds.includes(book.id))
         .sort((a, b) => {
           if (a.hasAccess !== b.hasAccess) return a.hasAccess ? -1 : 1;
           if (b.totalQuestions !== a.totalQuestions) return b.totalQuestions - a.totalQuestions;
           return a.name.localeCompare(b.name);
         }),
-    [books, selectedExam]
+    [books, selectedBundle]
   );
   const selectedAttempted = selectedBooks.reduce((sum, book) => sum + book.attempted, 0);
   const selectedQuestions = selectedBooks.reduce((sum, book) => sum + book.totalQuestions, 0);

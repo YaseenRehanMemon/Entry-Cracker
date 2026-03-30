@@ -1,5 +1,5 @@
 import "next-auth";
-import type { Role } from "./index";
+import type { AcademicGoal, Role } from "./index";
 
 declare module "next-auth" {
   interface Session {
@@ -9,6 +9,7 @@ declare module "next-auth" {
       email?: string | null;
       image?: string | null;
       role: Role;
+      academicGoals: AcademicGoal[];
     };
   }
 
@@ -16,6 +17,7 @@ declare module "next-auth" {
     id: string;
     role: Role;
     isActive: boolean;
+    academicGoals: AcademicGoal[];
   }
 }
 
@@ -26,5 +28,6 @@ declare module "next-auth/jwt" {
     isActive: boolean;
     sessionToken: string;
     refreshedAt?: number;
+    academicGoals: AcademicGoal[];
   }
 }

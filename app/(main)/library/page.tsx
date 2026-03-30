@@ -7,6 +7,7 @@ import { prisma } from "@/lib/db";
 import { SUBJECT_COLORS } from "@/lib/constants";
 import LibraryGrid from "@/components/library/LibraryGrid";
 import LibraryClient from "@/components/library/LibraryClient";
+import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import { getCachedBooks } from "@/lib/cached-queries";
 import { getSiteSettings } from "@/lib/settings";
@@ -28,6 +29,7 @@ export default async function LibraryPage() {
   const userId = session?.user?.id;
   const role = session?.user?.role || "USER";
   const isAdmin = role === "ADMIN";
+  const preferredExamSlug = session?.user?.academicGoals?.[0]?.toLowerCase() ?? null;
 
   const [books, accessibleIds, lastSession, comingSoonBooks, siteSettings] = await Promise.all([
     getCachedBooks(),
@@ -121,7 +123,6 @@ export default async function LibraryPage() {
   const bundleCards = Object.values(BUNDLE_TYPES)
     .filter((bundle) => bundle.examSlug)
     .map((bundle) => {
-      const examBooks = visibleBooks.filter((book) => book.subject.exam.slug === bundle.examSlug);
       const bundleBooks = getBooksForBundle(bundle.id, visibleBooks);
       if (bundleBooks.length === 0) return null;
 
@@ -132,6 +133,7 @@ export default async function LibraryPage() {
         originalPrice: getBundleOriginalPrice(bundleBooks),
         bookCount: bundleBooks.length,
         questionCount: bundleBooks.reduce((sum, book) => sum + getTotalQuestionCount(book), 0),
+        includedBookIds: bundleBooks.map((book) => book.id),
         owned: isAdmin || bundleBooks.every((book) => accessibleIds.has(book.id)),
         purchaseHref: userId
           ? `/pricing?source=library&bundleType=${bundle.id}`
@@ -168,6 +170,13 @@ export default async function LibraryPage() {
         </div>
       </div>
 
+      <WhatsAppHelpLink
+        message="Hi, I need help choosing the right books or bundle on MCQ360."
+        label="Need help choosing books?"
+        description="Ask on WhatsApp"
+        className="w-full sm:w-auto"
+      />
+
       {lastSession && (
         <Link
           href={`/books/${lastSession.chapter.bookId}/chapters/${lastSession.chapterId}/practice`}
@@ -194,6 +203,7 @@ export default async function LibraryPage() {
       <LibraryGrid
         books={bookData}
         bundles={bundleCards}
+        initialSelectedExam={preferredExamSlug}
         fullAccess={{
           price: fullAccessOfferPrice,
           originalPrice: fullAccessOriginalPrice,

@@ -35,7 +35,7 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-const ACADEMIC_GOALS = ["MDCAT", "ECAT"];
+const ACADEMIC_GOALS = ["MDCAT", "ECAT", "NET"];
 
 interface UserSettings {
   name: string;
@@ -57,7 +57,7 @@ interface DeviceSession {
 }
 
 export default function SettingsClient() {
-  const { data: session } = useSession();
+  const { data: session, update } = useSession();
   const [activeTab, setActiveTab] = useState<TabId>("profile");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -152,6 +152,13 @@ export default function SettingsClient() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save");
+      await update({
+        user: {
+          ...session?.user,
+          name,
+        },
+        academicGoals: Array.from(selectedGoals),
+      });
       setMessage({ type: "success", text: "Profile updated successfully" });
       clearMessage();
     } catch (err) {
@@ -593,7 +600,7 @@ export default function SettingsClient() {
                 <p className="text-body-sm text-text-secondary mb-4">
                   Have questions or facing issues? Contact our support team.
                 </p>
-                <a href="mailto:support@entrycracker.com">
+                <a href="mailto:support@mcq360.com">
                   <Button variant="primary">
                     <Mail className="h-4 w-4" />
                     Contact Support

@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
+import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import { Mail, Lock } from "lucide-react";
 
 function LoginForm() {
@@ -86,9 +87,12 @@ function LoginForm() {
             required
           />
           <div className="text-right mt-1.5">
-            <Link href="/login" className="text-caption text-accent hover:underline font-medium">
-              Forgot password?
-            </Link>
+            <a
+              href="mailto:support@mcq360.com?subject=MCQ360%20Password%20Help"
+              className="text-caption text-accent hover:underline font-medium"
+            >
+              Need password help?
+            </a>
           </div>
         </div>
         <Button type="submit" loading={loading} className="w-full">
@@ -138,6 +142,13 @@ function LoginForm() {
           Create an account
         </Link>
       </p>
+
+      <WhatsAppHelpLink
+        message="Hi, I need help signing in to MCQ360."
+        label="Need quick login help?"
+        description="Chat on WhatsApp"
+        className="mt-5 w-full justify-start"
+      />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Badge from "@/components/ui/Badge";
+import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import { ArrowRight, BookOpen, Lock } from "lucide-react";
 import ChapterGrid from "@/components/book/ChapterGrid";
 import { hasBookAccess as checkBookAccess } from "@/lib/access";
@@ -278,6 +279,13 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
                   </Link>
                 )}
               </div>
+
+              <WhatsAppHelpLink
+                message={`Hi, I need help deciding whether to buy ${book.name} or a bigger MCQ360 plan.`}
+                label="Need help before buying?"
+                description="Ask on WhatsApp"
+                className="mt-5"
+              />
             </div>
 
             <div className="w-full max-w-sm rounded-2xl border border-border-default bg-surface-primary/75 p-5">

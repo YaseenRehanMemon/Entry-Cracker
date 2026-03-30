@@ -172,7 +172,7 @@ export default async function LandingPage() {
       <section className="py-16 border-y border-border-default">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 text-center">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-text-primary">
-            Pakistan's Best{" "}
+            Pakistan&apos;s Best{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-600">
               MDCAT & ECAT
             </span>{" "}
@@ -244,7 +244,7 @@ export default async function LandingPage() {
           </div>
           {!session && (
             <p className="text-text-tertiary text-sm mt-6">
-              No credit card required. Start with available free demo chapters.
+              No credit card required. Create a free account to access demo chapters.
             </p>
           )}
         </div>

@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "./db";
 import { headers } from "next/headers";
-import type { Role } from "@/types";
+import type { AcademicGoal, Role } from "@/types";
 
 export const SESSION_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 export const SESSION_STALE_MS = SESSION_MAX_AGE_SECONDS * 1000;
@@ -80,6 +80,7 @@ export const authOptions: NextAuthOptions = {
           name: user.name,
           role: user.role as Role,
           isActive: user.isActive,
+          academicGoals: user.academicGoals as AcademicGoal[],
         };
       },
     }),
@@ -108,6 +109,7 @@ export const authOptions: NextAuthOptions = {
             image: user.image,
             role: "USER",
             isActive: true,
+            academicGoals: [],
           },
         });
 
@@ -124,10 +126,11 @@ export const authOptions: NextAuthOptions = {
         user.id = dbUser.id;
         user.role = dbUser.role as Role;
         user.isActive = dbUser.isActive;
+        user.academicGoals = dbUser.academicGoals as AcademicGoal[];
       }
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
       // Initial sign-in
       if (user) {
         // Create a new session record
@@ -156,9 +159,19 @@ export const authOptions: NextAuthOptions = {
         token.id = user.id;
         token.role = user.role;
         token.isActive = user.isActive;
+        token.academicGoals = user.academicGoals ?? [];
         token.sessionToken = sessionToken;
         token.refreshedAt = Date.now();
         return token;
+      }
+
+      if (trigger === "update") {
+        if (session?.user?.name) {
+          token.name = session.user.name;
+        }
+        if (session?.academicGoals) {
+          token.academicGoals = session.academicGoals as AcademicGoal[];
+        }
       }
 
       // Periodic re-validation (every 5 minutes)
@@ -170,7 +183,7 @@ export const authOptions: NextAuthOptions = {
         const [dbUser, dbSession] = await Promise.all([
           prisma.user.findUnique({
             where: { id: token.id as string },
-            select: { role: true, isActive: true },
+            select: { role: true, isActive: true, academicGoals: true },
           }),
           prisma.userSession.findUnique({
             where: { sessionToken: token.sessionToken as string },
@@ -200,6 +213,7 @@ export const authOptions: NextAuthOptions = {
 
         token.role = dbUser.role as Role;
         token.isActive = dbUser.isActive;
+        token.academicGoals = dbUser.academicGoals as AcademicGoal[];
         token.refreshedAt = Date.now();
       }
 
@@ -209,6 +223,7 @@ export const authOptions: NextAuthOptions = {
       if (session.user) {
         session.user.id = token.id;
         session.user.role = token.role;
+        session.user.academicGoals = (token.academicGoals as AcademicGoal[]) ?? [];
       }
       return session;
     },
