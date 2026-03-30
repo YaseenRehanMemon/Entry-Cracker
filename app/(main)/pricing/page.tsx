@@ -1,15 +1,14 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { Suspense, useState, useEffect, useMemo } from "react";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import PurchaseModal from "@/components/purchase/PurchaseModal";
 import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import { Loader2, Crown, Check, Clock, ArrowRight, Layers3, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useSearchParams } from "next/navigation";
 
 interface BookPricing {
   id: string;
@@ -47,7 +46,7 @@ interface PricingData {
   bankDetails: { bankName: string; accountTitle: string; accountNumber: string };
 }
 
-export default function PricingPage() {
+function PricingPageContent() {
   const { data: session } = useSession();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -613,5 +612,21 @@ export default function PricingPage() {
         bankDetails={data.bankDetails}
       />
     </div>
+  );
+}
+
+function PricingPageFallback() {
+  return (
+    <div className="flex items-center justify-center py-20">
+      <Loader2 className="h-6 w-6 animate-spin text-accent" />
+    </div>
+  );
+}
+
+export default function PricingPage() {
+  return (
+    <Suspense fallback={<PricingPageFallback />}>
+      <PricingPageContent />
+    </Suspense>
   );
 }
