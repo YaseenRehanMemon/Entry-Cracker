@@ -28,6 +28,7 @@ function LoginForm() {
   const callbackUrl = rawCallbackUrl.startsWith("/") && !rawCallbackUrl.startsWith("//")
     ? rawCallbackUrl
     : "/dashboard";
+  const registerHref = `/register?callbackUrl=${encodeURIComponent(callbackUrl)}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -138,7 +139,7 @@ function LoginForm() {
 
       <p className="mt-5 text-center text-body-sm text-text-secondary">
         Don&apos;t have an account?{" "}
-        <Link href="/register" className="text-accent hover:underline font-medium">
+        <Link href={registerHref} className="text-accent hover:underline font-medium">
           Create an account
         </Link>
       </p>

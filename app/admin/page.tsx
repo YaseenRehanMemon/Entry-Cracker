@@ -14,11 +14,13 @@ export default async function AdminDashboardPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
   if (session.user.role !== "ADMIN") redirect("/dashboard");
-  const [users, questions, attempts, correct, recentUsers, pendingPurchases, activeSessions] = await Promise.all([
+  const [users, questions, attempts, correct, guestAttempts, guestSessions, recentUsers, pendingPurchases, activeSessions] = await Promise.all([
     prisma.user.count(),
     prisma.question.count(),
     prisma.userAttempt.count(),
     prisma.userAttempt.count({ where: { isCorrect: true } }),
+    prisma.guestPracticeAttempt.count(),
+    prisma.guestPracticeSession.count(),
     prisma.user.findMany({
       orderBy: { createdAt: "desc" },
       take: 5,
@@ -34,12 +36,14 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       <h1 className="text-h1 text-text-primary">Admin Dashboard</h1>
 
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-8 gap-3">
         {[
           { label: "USERS", value: users },
           { label: "ACTIVE SESSIONS", value: activeSessions },
           { label: "QUESTIONS", value: questions.toLocaleString() },
           { label: "ATTEMPTS", value: attempts.toLocaleString() },
+          { label: "GUEST SESSIONS", value: guestSessions.toLocaleString() },
+          { label: "GUEST ATTEMPTS", value: guestAttempts.toLocaleString() },
           { label: "ACCURACY", value: `${accuracy}%` },
           { label: "PENDING PURCHASES", value: pendingPurchases, highlight: pendingPurchases > 0 },
         ].map((s) => (

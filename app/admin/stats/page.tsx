@@ -10,11 +10,13 @@ export default async function AdminStatsPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
   if (session.user.role !== "ADMIN") redirect("/dashboard");
-  const [users, questions, attempts, correct, topUsers] = await Promise.all([
+  const [users, questions, attempts, correct, guestSessions, guestAttempts, topUsers] = await Promise.all([
     prisma.user.count(),
     prisma.question.count(),
     prisma.userAttempt.count(),
     prisma.userAttempt.count({ where: { isCorrect: true } }),
+    prisma.guestPracticeSession.count(),
+    prisma.guestPracticeAttempt.count(),
     prisma.user.findMany({
       select: {
         id: true,
@@ -45,11 +47,13 @@ export default async function AdminStatsPage() {
     <div className="space-y-6">
       <h1 className="text-h1 text-text-primary">Platform Stats</h1>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
         {[
           { label: "USERS", value: users },
           { label: "QUESTIONS", value: questions.toLocaleString() },
           { label: "ATTEMPTS", value: attempts.toLocaleString() },
+          { label: "GUEST SESSIONS", value: guestSessions.toLocaleString() },
+          { label: "GUEST ATTEMPTS", value: guestAttempts.toLocaleString() },
           { label: "ACCURACY", value: `${accuracy}%` },
         ].map((s) => (
           <div key={s.label} className="bg-surface-tertiary rounded-md p-3">

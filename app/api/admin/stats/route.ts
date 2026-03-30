@@ -10,17 +10,21 @@ export async function GET() {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
-    const [users, questions, attempts, correct] = await Promise.all([
+    const [users, questions, attempts, correct, guestSessions, guestAttempts] = await Promise.all([
       prisma.user.count(),
       prisma.question.count(),
       prisma.userAttempt.count(),
       prisma.userAttempt.count({ where: { isCorrect: true } }),
+      prisma.guestPracticeSession.count(),
+      prisma.guestPracticeAttempt.count(),
     ]);
 
     return NextResponse.json({
       users,
       questions,
       attempts,
+      guestSessions,
+      guestAttempts,
       accuracy: attempts > 0 ? Math.round((correct / attempts) * 100) : 0,
     });
   } catch (error) {

@@ -39,8 +39,9 @@ function checkRateLimit(ip: string, endpoint: string, limit: number): boolean {
 export async function proxy(request: NextRequest) {
   const { method, nextUrl } = request;
   const pathname = nextUrl.pathname;
+  const isGuestDemoApi = pathname.startsWith("/api/guest-demo/");
 
-  if (pathname === "/api/health" || pathname === "/api/pricing") {
+  if (pathname === "/api/health" || pathname === "/api/pricing" || isGuestDemoApi) {
     return NextResponse.next();
   }
 
@@ -82,7 +83,7 @@ export async function proxy(request: NextRequest) {
     return res;
   }
 
-  if (pathname.startsWith("/api/") && !pathname.startsWith("/api/auth/")) {
+  if (pathname.startsWith("/api/") && !pathname.startsWith("/api/auth/") && !isGuestDemoApi) {
     if (!token) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }

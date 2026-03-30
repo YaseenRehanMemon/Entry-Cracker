@@ -1,16 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import { User, Mail, Lock } from "lucide-react";
 
-export default function RegisterPage() {
+function RegisterForm() {
   const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const searchParams = useSearchParams();
+  const rawCallbackUrl = searchParams.get("callbackUrl") ?? searchParams.get("callback") ?? "/getting-started";
+  const callbackUrl = rawCallbackUrl.startsWith("/") && !rawCallbackUrl.startsWith("//")
+    ? rawCallbackUrl
+    : "/getting-started";
+  const loginHref = `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`;
 
   const update = (field: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -45,14 +52,15 @@ export default function RegisterPage() {
         redirect: false,
         email: form.email,
         password: form.password,
+        callbackUrl,
       });
 
       setLoading(false);
 
       if (result?.error) {
-        window.location.href = "/login";
+        window.location.href = loginHref;
       } else {
-        window.location.href = "/getting-started";
+        window.location.href = callbackUrl;
       }
     } catch {
       setError("Something went wrong");
@@ -128,7 +136,7 @@ export default function RegisterPage() {
         type="button"
         variant="secondary"
         className="w-full flex items-center justify-center gap-2.5 h-10"
-        onClick={() => signIn("google", { callbackUrl: "/getting-started" })}
+        onClick={() => signIn("google", { callbackUrl })}
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24">
           <path
@@ -153,10 +161,18 @@ export default function RegisterPage() {
 
       <p className="mt-5 text-center text-body-sm text-text-secondary">
         Already have an account?{" "}
-        <Link href="/login" className="text-accent hover:underline font-medium">
+        <Link href={loginHref} className="text-accent hover:underline font-medium">
           Sign in
         </Link>
       </p>
     </>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense>
+      <RegisterForm />
+    </Suspense>
   );
 }

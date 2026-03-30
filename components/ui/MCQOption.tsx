@@ -62,7 +62,7 @@ export default function MCQOption({
       </div>
 
       {/* Text Content */}
-      <div className="text-sm sm:text-base leading-relaxed flex-1 text-text-primary">
+      <div className="text-base sm:text-lg leading-relaxed flex-1 text-text-primary">
         <MathText text={text} />
       </div>
 

@@ -24,14 +24,25 @@ import {
   isHiddenFromStorefront,
 } from "@/lib/catalog";
 
-export default async function LibraryPage() {
+interface LibraryPageProps {
+  searchParams: Promise<{
+    source?: string;
+    bookId?: string;
+    bookIds?: string;
+    bundleType?: string;
+    offer?: string;
+  }>;
+}
+
+export default async function LibraryPage({ searchParams }: LibraryPageProps) {
   const session = await getServerSession(authOptions);
   const userId = session?.user?.id;
   const role = session?.user?.role || "USER";
   const isAdmin = role === "ADMIN";
   const preferredExamSlug = session?.user?.academicGoals?.[0]?.toLowerCase() ?? null;
+  const params = await searchParams;
 
-  const [books, accessibleIds, lastSession, comingSoonBooks, siteSettings] = await Promise.all([
+  const [books, accessibleIds, lastSession, comingSoonBooks, siteSettings, pendingPurchases] = await Promise.all([
     getCachedBooks(),
     userId ? getUserAccessibleBookIds(userId, role) : Promise.resolve(new Set<string>()),
     userId 
@@ -51,7 +62,17 @@ export default async function LibraryPage() {
       orderBy: { name: "asc" },
     }).catch(() => []),
     getSiteSettings(),
+    userId
+      ? prisma.purchase.findMany({
+          where: { userId, status: "PENDING" },
+          select: { bookId: true, bundleType: true },
+        })
+      : Promise.resolve([]),
   ]);
+
+  type PendingPurchase = { bookId: string | null; bundleType: string | null };
+  const pendingBookIds = new Set((pendingPurchases as PendingPurchase[]).filter((purchase) => purchase.bookId).map((purchase) => purchase.bookId!));
+  const pendingBundleTypes = new Set((pendingPurchases as PendingPurchase[]).filter((purchase) => purchase.bundleType).map((purchase) => purchase.bundleType!));
 
   // Get per-book attempt stats in a single query (only if logged in)
   let bookStatsMap = new Map<string, { attempted: number; accuracy: number | null }>();
@@ -103,6 +124,7 @@ export default async function LibraryPage() {
       chapterCount: b.chapters.length,
       totalQuestions,
       hasAccess,
+      pending: pendingBookIds.has(b.id),
       hasFreeDemo,
       price: getEffectiveBookPrice(b),
       subjectColor: SUBJECT_COLORS[b.subject.name] || b.coverColor,
@@ -135,10 +157,7 @@ export default async function LibraryPage() {
         questionCount: bundleBooks.reduce((sum, book) => sum + getTotalQuestionCount(book), 0),
         includedBookIds: bundleBooks.map((book) => book.id),
         owned: isAdmin || bundleBooks.every((book) => accessibleIds.has(book.id)),
-        purchaseHref: userId
-          ? `/pricing?source=library&bundleType=${bundle.id}`
-          : `/login?callbackUrl=${encodeURIComponent(`/pricing?source=library&bundleType=${bundle.id}`)}`,
-        requiresLogin: !userId,
+        pending: pendingBundleTypes.has(bundle.id),
       };
     })
     .filter((bundle): bundle is NonNullable<typeof bundle> => Boolean(bundle))
@@ -210,12 +229,14 @@ export default async function LibraryPage() {
           totalBooks,
           totalQuestions,
           hasAccess: hasFullAccess,
-          href: "/pricing?source=library&offer=FULL_ACCESS",
-          purchaseHref: userId
-            ? "/pricing?source=library&offer=FULL_ACCESS"
-            : `/login?callbackUrl=${encodeURIComponent("/pricing?source=library&offer=FULL_ACCESS")}`,
-          requiresLogin: !userId,
+          pending: pendingBundleTypes.has("FULL_ACCESS"),
         }}
+        bankDetails={siteSettings.bankDetails}
+        isLoggedIn={Boolean(userId)}
+        initialTargetBookId={params.bookId ?? null}
+        initialTargetBookIds={params.bookIds ? params.bookIds.split(",").filter(Boolean) : []}
+        initialTargetBundleType={params.bundleType ?? null}
+        initialTargetOffer={params.offer ?? null}
       />
 
       {/* Coming Soon Section */}

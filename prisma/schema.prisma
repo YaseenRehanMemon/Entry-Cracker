@@ -37,6 +37,41 @@ model User {
   bookRequests      BookRequest[]
 }
 
+model GuestPracticeSession {
+  id               String                 @id @default(cuid())
+  guestSessionKey  String                 @unique
+  landingSource    String?
+  firstExamSlug    String?
+  firstSubjectName String?
+  firstBookId      String?
+  firstChapterId   String?
+  convertedUserId  String?
+  createdAt        DateTime               @default(now())
+  lastSeenAt       DateTime               @default(now())
+  attempts         GuestPracticeAttempt[]
+
+  @@index([createdAt])
+  @@index([convertedUserId])
+}
+
+model GuestPracticeAttempt {
+  id                     String               @id @default(cuid())
+  guestPracticeSessionId String
+  questionId             String
+  chapterId              String
+  bookId                 String
+  selectedOption         String
+  isCorrect              Boolean
+  timeTakenMs            Int?
+  createdAt              DateTime             @default(now())
+  guestPracticeSession   GuestPracticeSession @relation(fields: [guestPracticeSessionId], references: [id], onDelete: Cascade)
+
+  @@index([guestPracticeSessionId, createdAt])
+  @@index([chapterId, createdAt])
+  @@index([bookId, createdAt])
+  @@unique([guestPracticeSessionId, questionId])
+}
+
 model ChapterReport {
   id           String   @id @default(cuid())
   userId       String
@@ -136,22 +171,23 @@ model Chapter {
 }
 
 model Question {
-  id           String        @id @default(cuid())
-  sourceId     String        @unique
-  questionText String
-  explanation1 String?
-  explanation2 String?
-  difficulty   String        @default("MEDIUM")
-  chapterId    String
-  bookmarks    Bookmark[]
-  examHistory  ExamHistory[]
-  options      Option[]
-  chapter      Chapter       @relation(fields: [chapterId], references: [id])
-  tags         QuestionTag[]
-  testAnswers  TestAnswer[]
-  flpAnswers   FlpAnswer[]
-  attempts     UserAttempt[]
-  reports      QuestionReport[]
+  id            String        @id @default(cuid())
+  sourceId      String        @unique
+  questionText  String
+  explanation1  String?
+  explanation2  String?
+  difficulty    String        @default("MEDIUM")
+  featuredOrder Int?
+  chapterId     String
+  bookmarks     Bookmark[]
+  examHistory   ExamHistory[]
+  options       Option[]
+  chapter       Chapter       @relation(fields: [chapterId], references: [id])
+  tags          QuestionTag[]
+  testAnswers   TestAnswer[]
+  flpAnswers    FlpAnswer[]
+  attempts      UserAttempt[]
+  reports       QuestionReport[]
 
   @@index([chapterId])
 }
