@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { X, ArrowRight, BookOpen, Target, BarChart3, Bookmark } from "lucide-react";
 import Button from "@/components/ui/Button";
 import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
@@ -53,6 +54,7 @@ interface WelcomeTourProps {
 
 export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
   const { update } = useSession();
+  const router = useRouter();
   const [currentStep, setCurrentStep] = useState(0);
   const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
   const [goalSaved, setGoalSaved] = useState(false);
@@ -78,6 +80,7 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
         }),
       });
       await update({ academicGoals: [goal] });
+      router.refresh();
       setGoalSaved(true);
       return true;
     } catch (err) {
