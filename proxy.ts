@@ -41,7 +41,7 @@ export async function proxy(request: NextRequest) {
   const pathname = nextUrl.pathname;
   const isGuestDemoApi = pathname.startsWith("/api/guest-demo/");
 
-  if (pathname === "/api/health" || pathname === "/api/pricing" || isGuestDemoApi) {
+  if (pathname === "/api/health" || pathname === "/api/pricing" || pathname === "/api/promo" || isGuestDemoApi) {
     return NextResponse.next();
   }
 

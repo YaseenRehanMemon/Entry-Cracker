@@ -3,6 +3,7 @@ import Link from "next/link";
 import LandingNav from "@/components/layout/LandingNav";
 import DemoMcq from "@/components/landing/DemoMcq";
 import BookMarquee from "@/components/landing/BookMarquee";
+import ActivePromoBanner from "@/components/promo/ActivePromoBanner";
 import { Rocket, Sparkles, Users, BookOpen, Trophy, LayoutDashboard, Target } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getServerSession } from "next-auth";
@@ -262,6 +263,9 @@ export default async function LandingPage() {
   return (
     <div className="min-h-screen bg-surface-primary text-text-primary antialiased font-sans overflow-x-hidden">
       <LandingNav />
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-4">
+        <ActivePromoBanner />
+      </div>
 
       {/* Hero Section */}
       <section className="relative pt-20 sm:pt-28 pb-24 overflow-hidden">
@@ -465,7 +469,6 @@ export default async function LandingPage() {
               <Link href="/subjects/english" className="hover:text-text-primary transition-colors">English</Link>
               <span className="text-border-default">•</span>
               <Link href="/library" className="hover:text-text-primary transition-colors">Library</Link>
-              <Link href="/pricing" className="hover:text-text-primary transition-colors">Pricing</Link>
             </div>
           </div>
         </div>

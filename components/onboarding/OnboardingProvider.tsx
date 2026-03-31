@@ -3,7 +3,7 @@
 import { ReactNode, useState } from "react";
 import { useSession } from "next-auth/react";
 import WelcomeTour from "@/components/onboarding/WelcomeTour";
-import { markOnboardingCompleted } from "@/lib/onboarding";
+import { markOnboardingCompleted, hasCompletedOnboarding } from "@/lib/onboarding";
 
 interface OnboardingProviderProps {
   children: ReactNode;
@@ -12,9 +12,7 @@ interface OnboardingProviderProps {
 export default function OnboardingProvider({ children }: OnboardingProviderProps) {
   const { data: session } = useSession();
   const [dismissedThisVisit, setDismissedThisVisit] = useState(false);
-  const userGoals = session?.user?.academicGoals;
-  const hasGoals = Boolean(userGoals && userGoals.length > 0);
-  const showTour = Boolean(session?.user?.id && !dismissedThisVisit && !hasGoals);
+  const showTour = Boolean(session?.user?.id && !dismissedThisVisit && !hasCompletedOnboarding());
 
   const handleTourComplete = () => {
     markOnboardingCompleted();

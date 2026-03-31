@@ -394,7 +394,7 @@ export default function FlpAttemptClient({
                 goTo(index);
                 setShowPalette(false);
               }}
-              className="[&>button]:w-11 [&>button]:h-10 [&>button]:rounded-[10px] [&>button]:border [&>button]:border-[#3259dd] [&>button]:bg-transparent [&>button]:text-[#4f79ff] [&>button]:hover:bg-[#1e3360]"
+              className="[&>button]:min-w-[44px] [&>button]:min-h-[44px] [&>button]:rounded-[10px] [&>button]:border [&>button]:border-[#3259dd] [&>button]:bg-transparent [&>button]:text-[#4f79ff] [&>button]:hover:bg-[#1e3360]"
             />
 
             <div className="mt-4 border-t border-white/10 pt-4 text-xs text-white/60">

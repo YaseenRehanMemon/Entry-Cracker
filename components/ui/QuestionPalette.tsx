@@ -52,7 +52,7 @@ export default function QuestionPalette({
             aria-label={`Question ${i + 1}, ${stateLabel}`}
             aria-current={isCurrent ? "true" : undefined}
             className={cn(
-              "relative w-10 h-10 rounded-lg text-caption font-semibold transition-colors duration-150 cursor-pointer",
+              "relative min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg text-caption font-semibold transition-colors duration-150 cursor-pointer",
               "flex items-center justify-center hover:bg-surface-hover",
               {
                 "bg-surface-tertiary text-text-tertiary": !hasAnswer && !isFlagged && !isCurrent,

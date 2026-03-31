@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import Button from "@/components/ui/Button";
+import { usePromo } from "@/components/providers/PromoProvider";
+import { applyPromoDiscount } from "@/lib/promo";
 import { X, Copy, Check, ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import useFocusTrap from "@/hooks/useFocusTrap";
@@ -42,7 +44,11 @@ export default function PurchaseModal({
   const inputRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const previewUrlRef = useRef<string | null>(null);
+  const { promo, promoCode } = usePromo();
   useFocusTrap(modalRef, open);
+
+  const effectivePrice = bundleType ? applyPromoDiscount(price, promo) : price;
+  const bundleDiscountAmount = bundleType && promo ? price - effectivePrice : 0;
 
   useEffect(() => {
     if (open) {
@@ -92,6 +98,7 @@ export default function PurchaseModal({
       if (bookId) formData.append("bookId", bookId);
       if (bookIds && bookIds.length > 0) formData.append("bookIds", JSON.stringify(bookIds));
       if (bundleType) formData.append("bundleType", bundleType);
+      if (bundleType && promoCode) formData.append("promoCode", promoCode);
       formData.append("screenshot", file);
 
       const res = await fetch("/api/purchases", { method: "POST", body: formData });
@@ -135,9 +142,10 @@ export default function PurchaseModal({
         role="dialog"
         aria-modal="true"
         aria-label="Purchase"
-        className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-surface-primary shadow-lg sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl sm:border sm:border-border-default"
+        className="relative flex flex-col w-full bg-surface-primary shadow-lg sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-border-default"
+        style={{ height: "100dvh" }}
       >
-        <div className="flex items-center justify-between border-b border-border-default px-4 py-4 sm:px-5">
+        <div className="shrink-0 flex items-center justify-between border-b border-border-default px-4 py-4 sm:px-5">
           <h2 className="text-h3 text-text-primary">
             {step === "success" ? "Purchase Submitted" : "Complete Purchase"}
           </h2>
@@ -146,7 +154,7 @@ export default function PurchaseModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-4 pb-28 sm:px-5 sm:py-5 sm:pb-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4 pb-40 sm:pb-5 sm:px-5 sm:py-5">
           {error && (
             <div className="mb-4 px-3 py-2 rounded-md bg-error-bg text-error text-body-sm font-medium">
               {error}
@@ -172,9 +180,25 @@ export default function PurchaseModal({
                 </div>
                 <div className="p-4 rounded-xl bg-surface-tertiary">
                   <p className="text-body-sm text-text-secondary">Amount</p>
-                  <p className="text-h2 font-bold text-accent mt-0.5">Rs. {price.toLocaleString()}</p>
+                  {bundleType && promo ? (
+                    <>
+                      <p className="text-body-sm text-text-tertiary line-through mt-0.5">Rs. {price.toLocaleString()}</p>
+                      <p className="text-h2 font-bold text-accent mt-0.5">Rs. {effectivePrice.toLocaleString()}</p>
+                    </>
+                  ) : (
+                    <p className="text-h2 font-bold text-accent mt-0.5">Rs. {effectivePrice.toLocaleString()}</p>
+                  )}
                 </div>
               </div>
+
+              {bundleType && promo && (
+                <div className="rounded-xl border border-accent/20 bg-accent/8 px-4 py-3">
+                  <p className="text-body-sm font-semibold text-text-primary">
+                    {promo.label} applied: you saved Rs. {bundleDiscountAmount.toLocaleString()} on this bundle.
+                  </p>
+                  <p className="mt-1 text-caption text-text-secondary">{promo.message}</p>
+                </div>
+              )}
 
               <p className="text-body-sm text-text-secondary">
                 Send the payment, then upload the screenshot here. This keeps the purchase flow on one screen instead of pushing the user through multiple confirmation steps.
@@ -222,7 +246,7 @@ export default function PurchaseModal({
 
                   <div className="p-3 rounded-xl bg-warning-bg">
                     <p className="text-body-sm text-warning font-medium">
-                      Send exactly Rs. {price.toLocaleString()} and upload the proof right away.
+                      Send exactly Rs. {effectivePrice.toLocaleString()} and upload the proof right away.
                     </p>
                   </div>
                 </div>
@@ -286,9 +310,12 @@ export default function PurchaseModal({
         </div>
 
         {step === "form" && (
-          <div className="absolute inset-x-0 bottom-0 border-t border-border-default bg-surface-primary/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-surface-primary/80 sm:static sm:border-t sm:px-5 sm:py-4">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
+          <div
+            className="sticky bottom-0 shrink-0 border-t border-border-default bg-surface-primary px-4 py-4 sm:px-5 sm:py-4"
+            style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+          >
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0 hidden sm:block">
                 <p className="text-body-sm font-semibold text-text-primary">
                   Submit payment proof
                 </p>
@@ -302,7 +329,7 @@ export default function PurchaseModal({
                 loading={submitting}
                 className="w-full sm:w-auto sm:min-w-[220px]"
               >
-                Submit Payment Proof
+                {file ? "Submit Payment Proof" : "Select Screenshot Above"}
               </Button>
             </div>
           </div>

@@ -47,15 +47,15 @@ export default function SessionLauncherModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-8 sm:items-center sm:p-6 sm:pt-6 overflow-y-auto">
       <div 
         className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
         onClick={onClose}
       />
       
-      <div className="relative w-full max-w-lg bg-surface-primary rounded-2xl shadow-2xl border border-border-default overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300">
+      <div className="relative w-full max-w-lg bg-surface-primary rounded-2xl shadow-2xl border border-border-default overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-300 my-auto flex flex-col max-h-[calc(100dvh-4rem)]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-border-default flex items-center justify-between">
+        <div className="shrink-0 px-6 py-5 border-b border-border-default flex items-center justify-between">
           <div>
             <h3 className="text-h3 text-text-primary">Start Session</h3>
             <p className="text-body-sm text-text-tertiary mt-1 truncate max-w-[300px]">
@@ -70,7 +70,7 @@ export default function SessionLauncherModal({
           </button>
         </div>
 
-        <div className="p-6 space-y-8">
+        <div className="p-6 space-y-8 overflow-y-auto flex-1">
           {/* Mode Selection */}
           <div className="space-y-3">
             <label className="text-caption font-bold uppercase tracking-wider text-text-tertiary">
@@ -167,7 +167,7 @@ export default function SessionLauncherModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-5 bg-surface-secondary/50 border-t border-border-default flex flex-col sm:flex-row gap-3">
+        <div className="shrink-0 px-6 py-5 bg-surface-secondary/50 border-t border-border-default flex flex-col sm:flex-row gap-3" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
           <Button 
             variant="secondary" 
             className="flex-1 order-2 sm:order-1"

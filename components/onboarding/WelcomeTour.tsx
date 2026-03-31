@@ -80,7 +80,6 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
         }),
       });
       await update({ academicGoals: [goal] });
-      router.refresh();
       setGoalSaved(true);
       return true;
     } catch (err) {
@@ -99,6 +98,7 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
       return;
     }
     if (currentStep === STEPS.length - 1) {
+      router.refresh();
       onComplete();
     } else {
       setCurrentStep((prev) => prev + 1);
@@ -115,6 +115,7 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
 
   const handleSkip = () => {
     if (requiresGoalSelection) return;
+    router.refresh();
     onComplete();
   };
 
@@ -122,10 +123,10 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
   const Icon = step.icon;
 
   return (
-    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-      <div className="bg-surface-primary rounded-lg border border-border-default max-w-lg w-full overflow-hidden">
+    <div className="fixed inset-0 bg-black/70 flex items-start justify-center z-50 p-4 pt-8 sm:items-center sm:pt-4 overflow-y-auto">
+      <div className="bg-surface-primary rounded-lg border border-border-default max-w-lg w-full overflow-hidden my-auto flex flex-col max-h-[calc(100dvh-4rem)]">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-border-default">
+        <div className="shrink-0 flex items-center justify-between p-4 border-b border-border-default">
           <h2 className="text-h3 text-text-primary">
             Step {currentStep + 1} of {STEPS.length}
           </h2>
@@ -142,7 +143,7 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-6 overflow-y-auto flex-1">
           <div className={cn("w-16 h-16 rounded-lg flex items-center justify-center mb-4", step.color)}>
             <Icon className="h-8 w-8 text-white" />
           </div>
@@ -152,7 +153,7 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
 
           {currentStep === 0 && (
             <>
-              <div className="grid grid-cols-3 gap-3 mt-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
                 {["MDCAT", "ECAT", "NET"].map((goal) => (
                   <button
                     key={goal}
@@ -163,7 +164,7 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
                     }}
                     disabled={goalSaving}
                     className={cn(
-                      "p-4 rounded-xl border-2 transition-all text-center font-bold disabled:opacity-60 disabled:cursor-not-allowed",
+                      "min-h-[48px] py-4 px-6 rounded-xl border-2 transition-all text-center font-bold disabled:opacity-60 disabled:cursor-not-allowed",
                       selectedGoal === goal
                         ? "border-accent bg-accent-subtle text-accent shadow-md"
                         : "border-border-default bg-surface-secondary text-text-secondary hover:border-accent/40"
@@ -201,7 +202,7 @@ export default function WelcomeTour({ onComplete }: WelcomeTourProps) {
         </div>
 
         {/* Footer */}
-        <div className="border-t border-border-default bg-surface-tertiary p-4">
+        <div className="shrink-0 border-t border-border-default bg-surface-tertiary p-4" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <Button variant="secondary" onClick={handlePrev} disabled={currentStep === 0}>
               Back

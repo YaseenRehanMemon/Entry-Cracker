@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Suspense } from "react";
 import "./globals.css";
 import SessionProvider from "@/components/providers/SessionProvider";
+import { PromoProvider } from "@/components/providers/PromoProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
 
@@ -194,7 +196,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="min-h-screen bg-surface-primary text-text-primary antialiased font-sans">
         <SessionProvider>
           <ThemeProvider>
-            <ToastProvider>{children}</ToastProvider>
+            <ToastProvider>
+              <Suspense fallback={children}>
+                <PromoProvider>{children}</PromoProvider>
+              </Suspense>
+            </ToastProvider>
           </ThemeProvider>
         </SessionProvider>
       </body>

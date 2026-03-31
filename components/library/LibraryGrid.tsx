@@ -3,9 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import ActivePromoBanner from "@/components/promo/ActivePromoBanner";
+import { usePromo } from "@/components/providers/PromoProvider";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import PurchaseModal from "@/components/purchase/PurchaseModal";
+import { applyPromoDiscount } from "@/lib/promo";
 import { ArrowRight, BookOpen, Check, Clock, Lock, MoveRight, ShoppingCart, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -80,8 +83,27 @@ export default function LibraryGrid({
   initialOpenCheckout = false,
 }: LibraryGridProps) {
   const router = useRouter();
+  const { promo } = usePromo();
+  const isFlpBook = (book: BookItem) => book.subject === "Mock Tests" || book.slug?.startsWith("net-engineering-flp-") === true;
+  const regularBooks = useMemo(() => books.filter((book) => !isFlpBook(book)), [books]);
+  const flpBooks = useMemo(() => books.filter((book) => isFlpBook(book)), [books]);
+  const discountedBundles = useMemo(
+    () =>
+      bundles.map((bundle) => ({
+        ...bundle,
+        discountedPrice: applyPromoDiscount(bundle.price, promo),
+      })),
+    [bundles, promo]
+  );
+  const discountedFullAccess = useMemo(
+    () => ({
+      ...fullAccess,
+      discountedPrice: applyPromoDiscount(fullAccess.price, promo),
+    }),
+    [fullAccess, promo]
+  );
   const initialExamFromIntent =
-    bundles.find((bundle) => bundle.id === initialTargetBundleType)?.examSlug
+    discountedBundles.find((bundle) => bundle.id === initialTargetBundleType)?.examSlug
     ?? books.find((book) => book.id === initialTargetBookId)?.examSlug
     ?? (
       initialTargetBookIds.length > 0
@@ -94,12 +116,15 @@ export default function LibraryGrid({
         : null
     )
     ?? initialSelectedExam
-    ?? bundles[0]?.examSlug
+    ?? discountedBundles[0]?.examSlug
     ?? "mdcat";
   const [selectedExam, setSelectedExam] = useState<string>(
-    bundles.some((bundle) => bundle.examSlug === initialExamFromIntent)
+    discountedBundles.some((bundle) => bundle.examSlug === initialExamFromIntent)
       ? initialExamFromIntent
-      : (bundles[0]?.examSlug ?? "mdcat")
+      : (discountedBundles[0]?.examSlug ?? "mdcat")
+  );
+  const [activeTab, setActiveTab] = useState<"books" | "flps">(
+    books.find((book) => book.id === initialTargetBookId && isFlpBook(book)) ? "flps" : "books"
   );
   const [cartIds, setCartIds] = useState<string[]>(initialTargetBookIds);
   const [checkoutMessage, setCheckoutMessage] = useState<string | null>(null);
@@ -116,10 +141,10 @@ export default function LibraryGrid({
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const hasAutoOpenedCheckoutRef = useRef(false);
 
-  const selectedBundle = bundles.find((bundle) => bundle.examSlug === selectedExam) ?? bundles[0] ?? null;
+  const selectedBundle = discountedBundles.find((bundle) => bundle.examSlug === selectedExam) ?? discountedBundles[0] ?? null;
   const selectedBooks = useMemo(
     () =>
-      books
+      regularBooks
         .filter((book) => selectedBundle?.includedBookIds.includes(book.id))
         .sort((a, b) => {
           if (a.hasAccess !== b.hasAccess) return a.hasAccess ? -1 : 1;
@@ -127,14 +152,14 @@ export default function LibraryGrid({
           if (b.totalQuestions !== a.totalQuestions) return b.totalQuestions - a.totalQuestions;
           return a.name.localeCompare(b.name);
         }),
-    [books, selectedBundle]
+    [regularBooks, selectedBundle]
   );
   const selectedAttempted = selectedBooks.reduce((sum, book) => sum + book.attempted, 0);
   const selectedQuestions = selectedBooks.reduce((sum, book) => sum + book.totalQuestions, 0);
   const progressPct = selectedQuestions > 0 ? Math.round((selectedAttempted / selectedQuestions) * 100) : 0;
   const accent = getExamAccent(selectedExam);
   const targetBook = books.find((book) => book.id === initialTargetBookId) ?? null;
-  const targetBundle = bundles.find((bundle) => bundle.id === initialTargetBundleType) ?? null;
+  const targetBundle = discountedBundles.find((bundle) => bundle.id === initialTargetBundleType) ?? null;
   const highlightFullAccess = initialTargetOffer === "FULL_ACCESS" || (!targetBook && !targetBundle);
 
   const cartBooks = useMemo(
@@ -146,13 +171,13 @@ export default function LibraryGrid({
     ? cartBooks[0].examSlug
     : null;
   const cartExamBundle = cartExamSlug
-    ? bundles.find((bundle) => bundle.examSlug === cartExamSlug) ?? null
+    ? discountedBundles.find((bundle) => bundle.examSlug === cartExamSlug) ?? null
     : null;
 
   const bookGroups = useMemo(() => {
     const byExam = new Map<string, { exam: string; examSlug: string; books: BookItem[] }>();
 
-    for (const book of books) {
+    for (const book of regularBooks) {
       const existing = byExam.get(book.examSlug);
       if (existing) {
         existing.books.push(book);
@@ -182,7 +207,7 @@ export default function LibraryGrid({
         if (aPreferred !== bPreferred) return bPreferred - aPreferred;
         return a.exam.localeCompare(b.exam);
       });
-  }, [books, initialSelectedExam, initialTargetBookId]);
+  }, [regularBooks, initialSelectedExam, initialTargetBookId]);
 
   if (books.length === 0) {
     return (
@@ -263,8 +288,8 @@ export default function LibraryGrid({
     if (!initialOpenCheckout || !isLoggedIn || hasAutoOpenedCheckoutRef.current) return;
 
     if (initialTargetBookIds.length > 0) {
-      const initialCartBooks = books.filter((book) => initialTargetBookIds.includes(book.id));
-      if (initialCartBooks.length > 0) {
+        const initialCartBooks = books.filter((book) => initialTargetBookIds.includes(book.id));
+        if (initialCartBooks.length > 0) {
         hasAutoOpenedCheckoutRef.current = true;
         openModal(
           initialCartBooks.length === 1 ? initialCartBooks[0].name : `${initialCartBooks.length} selected books`,
@@ -296,7 +321,7 @@ export default function LibraryGrid({
     }
   }, [
     books,
-    fullAccess.price,
+    discountedFullAccess.discountedPrice,
     initialOpenCheckout,
     initialTargetBookIds,
     initialTargetOffer,
@@ -307,6 +332,8 @@ export default function LibraryGrid({
 
   return (
     <div className="space-y-6">
+      <ActivePromoBanner />
+
       {checkoutMessage && (
         <div className="rounded-2xl border border-success/25 bg-success-bg px-5 py-4">
           <p className="text-body font-semibold text-text-primary">Thank you for your order.</p>
@@ -314,6 +341,7 @@ export default function LibraryGrid({
         </div>
       )}
 
+      {/* Global Plans & Offers */}
       <section className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
           <div className="max-w-2xl">
@@ -340,11 +368,16 @@ export default function LibraryGrid({
               Rs. {fullAccess.originalPrice.toLocaleString()}
             </p>
             <p className="text-3xl font-black text-text-primary mt-1">
-              Rs. {fullAccess.price.toLocaleString()}
+              Rs. {discountedFullAccess.discountedPrice.toLocaleString()}
             </p>
             <p className="text-body-sm text-text-secondary mt-2">
-              Save Rs. {(fullAccess.originalPrice - fullAccess.price).toLocaleString()} against buying books separately.
+              Save Rs. {(fullAccess.originalPrice - discountedFullAccess.discountedPrice).toLocaleString()} against buying books separately.
             </p>
+            {promo && (
+              <p className="mt-2 text-caption font-semibold text-accent">
+                {promo.discountPercent}% Reddit promo applied
+              </p>
+            )}
             {fullAccess.hasAccess ? (
               <div className="mt-5 inline-flex w-full items-center justify-center gap-2 h-11 px-4 rounded-lg border border-border-default bg-surface-secondary text-text-primary font-semibold">
                 Already included
@@ -365,7 +398,7 @@ export default function LibraryGrid({
         </div>
       </section>
 
-      {bundles.length > 0 && selectedBundle && (
+      {discountedBundles.length > 0 && selectedBundle && (
         <section className="space-y-4">
           <div>
             <h2 className="text-h3 text-text-primary">Choose an Exam Pack</h2>
@@ -375,7 +408,7 @@ export default function LibraryGrid({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {bundles.map((bundle) => {
+            {discountedBundles.map((bundle) => {
               const selected = bundle.examSlug === selectedExam;
               const bundleAccent = getExamAccent(bundle.examSlug ?? "mdcat");
 
@@ -418,9 +451,14 @@ export default function LibraryGrid({
                       Rs. {bundle.originalPrice.toLocaleString()}
                     </span>
                     <span className="text-xl font-black" style={{ color: selected ? bundleAccent : undefined }}>
-                      Rs. {bundle.price.toLocaleString()}
+                      Rs. {bundle.discountedPrice.toLocaleString()}
                     </span>
                   </div>
+                  {promo && (
+                    <p className="mt-2 text-[11px] font-semibold" style={{ color: selected ? bundleAccent : "var(--color-accent)" }}>
+                      {promo.discountPercent}% promo applied
+                    </p>
+                  )}
                 </button>
               );
             })}
@@ -449,11 +487,16 @@ export default function LibraryGrid({
                   Rs. {selectedBundle.originalPrice.toLocaleString()}
                 </p>
                 <p className="text-3xl font-black mt-1" style={{ color: accent }}>
-                  Rs. {selectedBundle.price.toLocaleString()}
+                  Rs. {selectedBundle.discountedPrice.toLocaleString()}
                 </p>
                 <p className="text-body-sm text-text-secondary mt-2">
-                  Save Rs. {(selectedBundle.originalPrice - selectedBundle.price).toLocaleString()}
+                  Save Rs. {(selectedBundle.originalPrice - selectedBundle.discountedPrice).toLocaleString()}
                 </p>
+                {promo && (
+                  <p className="mt-2 text-caption font-semibold text-accent">
+                    {promo.label} applied
+                  </p>
+                )}
                 {selectedBundle.owned ? (
                   <div className="mt-4 inline-flex w-full items-center justify-center gap-2 h-11 px-4 rounded-lg border border-border-default bg-surface-secondary text-text-primary font-semibold">
                     Already included
@@ -496,14 +539,14 @@ export default function LibraryGrid({
               <p className="text-body-sm text-text-secondary mt-2">
                 Keep the cart on the Library page so users can discover and buy without bouncing to a separate screen.
               </p>
-              {cartExamBundle && cartExamBundle.price <= cartTotal && (
+              {cartExamBundle && cartExamBundle.discountedPrice <= cartTotal && (
                 <p className="text-body-sm text-accent mt-2">
-                  Better value available: {cartExamBundle.label} for Rs. {cartExamBundle.price.toLocaleString()}.
+                  Better value available: {cartExamBundle.label} for Rs. {cartExamBundle.discountedPrice.toLocaleString()}.
                 </p>
               )}
-              {fullAccess.price <= cartTotal && (
+              {discountedFullAccess.discountedPrice <= cartTotal && (
                 <p className="text-body-sm text-accent mt-1">
-                  Full Access is also cheaper at Rs. {fullAccess.price.toLocaleString()}.
+                  Full Access is also cheaper at Rs. {discountedFullAccess.discountedPrice.toLocaleString()}.
                 </p>
               )}
             </div>
@@ -520,52 +563,118 @@ export default function LibraryGrid({
         </section>
       )}
 
-      <section className="space-y-4">
-        <div>
-          <h2 className="text-h3 text-text-primary">Books</h2>
-          <p className="text-body-sm text-text-secondary mt-1">
-            Browse, compare, add to cart, or open a book detail page from the same library surface.
-          </p>
-        </div>
-
-        <div className="space-y-5">
-          {bookGroups.map((group) => (
-            <div key={group.examSlug} className="rounded-2xl border border-border-default bg-surface-secondary overflow-hidden">
-              <div className="px-5 py-4 border-b border-border-default flex items-center justify-between gap-3 flex-wrap">
-                <div>
-                  <h3 className="text-body font-semibold text-text-primary">{group.exam}</h3>
-                  <p className="text-caption text-text-secondary">{group.books.length} books</p>
-                </div>
-                {group.examSlug === targetBook?.examSlug && bundles.find((bundle) => bundle.examSlug === group.examSlug) && (
-                  <button
-                    onClick={() => {
-                      const groupBundle = bundles.find((bundle) => bundle.examSlug === group.examSlug);
-                      if (!groupBundle) return;
-                      startCheckout(groupBundle.label, groupBundle.price, undefined, groupBundle.id);
-                    }}
-                    className="inline-flex items-center gap-1 text-body-sm font-semibold text-accent hover:text-accent-hover"
-                  >
-                    Better value: {bundles.find((bundle) => bundle.examSlug === group.examSlug)?.label}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                )}
+      {/* Tab Switcher */}
+      <section className="rounded-2xl border border-border-default bg-surface-secondary p-2">
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            { key: "books" as const, label: "Books", count: regularBooks.length },
+            { key: "flps" as const, label: "FLPs", count: flpBooks.length },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key)}
+              className={cn(
+                "rounded-xl px-4 py-3 text-left transition-colors",
+                activeTab === tab.key
+                  ? "bg-surface-primary border border-border-strong shadow-sm"
+                  : "border border-transparent hover:bg-surface-hover"
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-body font-semibold text-text-primary">{tab.label}</span>
+                <span className="rounded-full border border-border-default bg-surface-secondary px-2.5 py-1 text-[11px] font-semibold text-text-secondary">
+                  {tab.count}
+                </span>
               </div>
-
-              <div className="p-4 grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
-                {group.books.map((book) => (
-                  <BookCard
-                    key={book.id}
-                    book={book}
-                    inCart={cartIds.includes(book.id)}
-                    isTarget={book.id === initialTargetBookId}
-                    onToggleCart={() => toggleCart(book.id)}
-                  />
-                ))}
-              </div>
-            </div>
+            </button>
           ))}
         </div>
       </section>
+
+      {/* Tab Content */}
+      {activeTab === "books" && (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-h3 text-text-primary">Books</h2>
+            <p className="text-body-sm text-text-secondary mt-1">
+              Browse, compare, add to cart, or open a book detail page from the same library surface.
+            </p>
+          </div>
+
+          <div className="space-y-5">
+            {bookGroups.map((group) => (
+              <div key={group.examSlug} className="rounded-2xl border border-border-default bg-surface-secondary overflow-hidden">
+                <div className="px-5 py-4 border-b border-border-default flex items-center justify-between gap-3 flex-wrap">
+                  <div>
+                    <h3 className="text-body font-semibold text-text-primary">{group.exam}</h3>
+                    <p className="text-caption text-text-secondary">{group.books.length} books</p>
+                  </div>
+                  {group.examSlug === targetBook?.examSlug && discountedBundles.find((bundle) => bundle.examSlug === group.examSlug) && (
+                    <button
+                      onClick={() => {
+                        const groupBundle = discountedBundles.find((bundle) => bundle.examSlug === group.examSlug);
+                        if (!groupBundle) return;
+                        startCheckout(groupBundle.label, groupBundle.price, undefined, groupBundle.id);
+                      }}
+                      className="inline-flex items-center gap-1 text-body-sm font-semibold text-accent hover:text-accent-hover"
+                    >
+                      Better value: {discountedBundles.find((bundle) => bundle.examSlug === group.examSlug)?.label}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="p-4 grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
+                  {group.books.map((book) => (
+                    <BookCard
+                      key={book.id}
+                      book={book}
+                      inCart={cartIds.includes(book.id)}
+                      isTarget={book.id === initialTargetBookId}
+                      onToggleCart={() => toggleCart(book.id)}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {activeTab === "flps" && (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-h3 text-text-primary">FLPs</h2>
+            <p className="text-body-sm text-text-secondary mt-1">
+              Full-length papers stay separate from chapter-wise books so the library does not mix two different practice modes.
+            </p>
+          </div>
+
+          {flpBooks.length > 0 ? (
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3">
+              {flpBooks.map((book) => (
+                <FlpCard
+                  key={book.id}
+                  book={book}
+                  isTarget={book.id === initialTargetBookId}
+                  isLoggedIn={isLoggedIn}
+                  inCart={cartIds.includes(book.id)}
+                  onToggleCart={() => toggleCart(book.id)}
+                  onPurchase={() => startCheckout(book.name, book.price, book.id)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-border-default bg-surface-secondary p-6 text-center">
+              <p className="text-body font-semibold text-text-primary">No FLPs available</p>
+              <p className="mt-2 text-body-sm text-text-secondary">
+                Add mock tests to the catalog and they will appear here automatically.
+              </p>
+            </div>
+          )}
+        </section>
+      )}
 
       <PurchaseModal
         open={modal.open}
@@ -758,6 +867,117 @@ function BookCard({
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+function FlpCard({
+  book,
+  isTarget,
+  isLoggedIn,
+  onPurchase,
+  inCart,
+  onToggleCart,
+}: {
+  book: BookItem;
+  isTarget: boolean;
+  isLoggedIn: boolean;
+  onPurchase: () => void;
+  inCart: boolean;
+  onToggleCart: () => void;
+}) {
+  return (
+    <div
+      className={cn(
+        "rounded-2xl border p-5",
+        isTarget ? "border-accent bg-accent-subtle/10" : "border-border-default bg-surface-secondary"
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
+              {book.exam}
+            </span>
+            <span className="rounded-full border border-border-default px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-text-secondary">
+              FLP
+            </span>
+          </div>
+          <h3 className="mt-3 text-lg font-bold text-text-primary">{book.name}</h3>
+          <div className="mt-2 flex items-center gap-2 text-[11px] text-text-secondary flex-wrap">
+            <span>{book.totalQuestions.toLocaleString()} MCQs</span>
+            <span className="w-0.5 h-0.5 rounded-full bg-border-default" />
+            <span>{book.chapterCount} sections</span>
+          </div>
+        </div>
+
+        {book.hasAccess ? (
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-success">
+            <Check className="h-3.5 w-3.5" /> Owned
+          </span>
+        ) : book.pending ? (
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-warning">
+            <Clock className="h-3.5 w-3.5" /> Pending
+          </span>
+        ) : (
+          <div className="text-right">
+            <div className="inline-flex items-center gap-1 text-text-tertiary">
+              <Lock className="h-3.5 w-3.5" />
+            </div>
+            <span className="mt-1 block text-body-sm font-bold text-text-primary">
+              Rs. {book.price.toLocaleString()}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-4 pt-4 border-t border-border-default/60">
+        {book.hasAccess ? (
+          <Link
+            href={`/mock-tests/${book.id}`}
+            className="inline-flex w-full items-center justify-center gap-2 h-10 rounded-lg bg-accent text-white font-semibold hover:bg-accent-hover transition-colors"
+          >
+            Open FLP
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        ) : book.pending ? (
+          <div className="inline-flex w-full items-center justify-center gap-2 h-10 rounded-lg border border-border-default bg-surface-primary text-text-secondary font-semibold">
+            <Clock className="h-4 w-4" />
+            Purchase pending
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <div className="flex gap-2">
+              <Button
+                variant={inCart ? "primary" : "secondary"}
+                onClick={onToggleCart}
+                className="flex-1"
+              >
+                {inCart ? (
+                  <>
+                    <X className="h-4 w-4" />
+                    Remove
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="h-4 w-4" />
+                    Add to Cart
+                  </>
+                )}
+              </Button>
+              <Button className="flex-1" onClick={onPurchase}>
+                {isLoggedIn ? "Unlock FLP" : "Login to Unlock"}
+              </Button>
+            </div>
+            <Link
+              href={`/mock-tests/${book.id}`}
+              className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-border-strong bg-transparent px-3 py-2 text-body-sm font-medium text-text-primary hover:bg-surface-hover transition-colors"
+            >
+              Explore <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

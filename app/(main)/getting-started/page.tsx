@@ -10,7 +10,9 @@ import {
   isHiddenFromStorefront,
   matchesAcademicGoal,
 } from "@/lib/catalog";
+import { getSiteSettings } from "@/lib/settings";
 import Button from "@/components/ui/Button";
+import BundlePurchaseButton from "@/components/purchase/BundlePurchaseButton";
 import type { AcademicGoal } from "@/types";
 
 export const metadata: Metadata = {
@@ -44,14 +46,22 @@ export default async function GettingStartedPage({ searchParams }: GettingStarte
 
   const { source, chapterId, bookId } = await searchParams;
   const preferredGoal = session.user.academicGoals?.[0] ?? null;
-  const plansHref =
-    preferredGoal === "MDCAT"
-      ? "/pricing?source=getting-started&bundleType=MDCAT_BUNDLE"
-      : preferredGoal === "ECAT"
-        ? "/pricing?source=getting-started&bundleType=ECAT_BUNDLE"
-        : preferredGoal === "NET"
-          ? "/pricing?source=getting-started&bundleType=NET_BUNDLE"
-          : "/pricing?source=getting-started&offer=FULL_ACCESS";
+  const siteSettings = await getSiteSettings();
+
+  const getBundleInfo = () => {
+    if (preferredGoal === "MDCAT") {
+      return { type: "MDCAT_BUNDLE" as const, price: siteSettings.bundlePrices.MDCAT_BUNDLE };
+    }
+    if (preferredGoal === "ECAT") {
+      return { type: "ECAT_BUNDLE" as const, price: siteSettings.bundlePrices.ECAT_BUNDLE };
+    }
+    if (preferredGoal === "NET") {
+      return { type: "NET_BUNDLE" as const, price: siteSettings.bundlePrices.NET_BUNDLE };
+    }
+    return { type: "FULL_ACCESS" as const, price: siteSettings.bundlePrices.FULL_ACCESS };
+  };
+
+  const bundleInfo = getBundleInfo();
 
   const selectedChapter = chapterId ? await getCachedChapter(chapterId) : null;
   const selectedDemoHref =
@@ -175,11 +185,16 @@ export default async function GettingStartedPage({ searchParams }: GettingStarte
               Open pricing when you want the full book, bundle, or complete access path.
             </p>
             <div className="mt-5">
-              <Link href={plansHref}>
-                <Button variant="secondary" className="w-full">
-                  {preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
-                </Button>
-              </Link>
+              <BundlePurchaseButton
+                bundleType={bundleInfo.type}
+                isLoggedIn={Boolean(session?.user)}
+                bankDetails={siteSettings.bankDetails}
+                price={bundleInfo.price}
+                mode="view"
+                label={preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
+                variant="secondary"
+                className="w-full"
+              />
             </div>
           </div>
         </div>

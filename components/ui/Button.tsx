@@ -30,9 +30,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               variant === "danger",
           },
           {
-            "h-8 px-3 text-body-sm rounded-md": size === "sm",
-            "h-9 px-4 text-body rounded-md": size === "md",
-            "h-10 px-5 text-body rounded-md": size === "lg",
+            "min-h-11 h-11 px-4 text-body-sm rounded-lg": size === "sm",
+            "min-h-11 h-11 px-4 text-body rounded-lg": size === "md",
+            "min-h-12 h-12 px-5 text-body rounded-lg": size === "lg",
           },
           className
         )}

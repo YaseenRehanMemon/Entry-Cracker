@@ -20,7 +20,6 @@ export default function LandingNav() {
         {/* Center: Links (Desktop only) */}
         <div className="hidden md:flex items-center justify-center gap-8">
           <Link href="/library" className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Library</Link>
-          <Link href="/pricing" className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Pricing</Link>
         </div>
 
         {/* Right: Actions */}

@@ -36,6 +36,11 @@ const SETTING_KEYS = [
   "full_access_price",
   "default_access_duration_days",
   "all_books_free",
+  "promo_code",
+  "promo_label",
+  "promo_message",
+  "promo_discount_percent",
+  "promo_enabled",
 ];
 
 export async function PATCH(req: NextRequest) {

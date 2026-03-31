@@ -4,12 +4,13 @@ import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BookOpen, Lock } from "lucide-react";
 import Badge from "@/components/ui/Badge";
-import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
-import { ArrowRight, BookOpen, Lock } from "lucide-react";
 import ChapterGrid from "@/components/book/ChapterGrid";
+import BookPurchaseSection from "@/components/book/BookPurchaseSection";
 import { hasBookAccess as checkBookAccess } from "@/lib/access";
 import { getCachedBook } from "@/lib/cached-queries";
+import { getSiteSettings } from "@/lib/settings";
 import {
   getBundleIdForExam,
   getEffectiveBookPrice,
@@ -94,6 +95,7 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
   if (!book) notFound();
 
   const hasBookAccessResult = userId ? await checkBookAccess(userId, role, bookId) : false;
+  const siteSettings = await getSiteSettings();
 
   // Get active practice sessions (only if logged in)
   let activeSessionMap = new Map<
@@ -204,115 +206,19 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
 
       {/* Upsell banner for locked books */}
       {!hasBookAccessResult && (
-        <section className="rounded-2xl border border-accent/20 bg-[linear-gradient(180deg,rgba(19,34,62,0.95),rgba(12,21,38,0.96))] p-5 md:p-6">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-                {userId ? "Unlock faster" : "Sign in and unlock faster"}
-              </p>
-              <h2 className="text-2xl font-black text-text-primary mt-3">
-                Show the best option first, then let the user fall back to this single book.
-              </h2>
-              <p className="text-body text-text-secondary mt-3">
-                {book.name} has {totalQuestions.toLocaleString()} MCQs.
-                {freeDemoChapters.length > 0
-                  ? ` Start with ${freeDemoChapters.length} free ${freeDemoChapters.length === 1 ? "chapter" : "chapters"} first, then unlock the rest only if the quality feels right.`
-                  : " This book does not have a free demo chapter, so the page should make the purchase path clear without pretending there is a free start."}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                {firstFreeChapter && userId && (
-                  <Link
-                    href={`/books/${bookId}/chapters/${firstFreeChapter.id}/practice`}
-                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-white text-slate-900 font-semibold hover:bg-slate-100 transition-colors"
-                  >
-                    Start Free Chapter
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-
-                {firstFreeChapter && !userId && (
-                  <Link
-                    href={`/login?callbackUrl=${encodeURIComponent(`/books/${bookId}`)}`}
-                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-white text-slate-900 font-semibold hover:bg-slate-100 transition-colors"
-                  >
-                    Sign In to Start Free
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-
-                <Link
-                  href={
-                    userId
-                      ? `/library?source=book&bookId=${bookId}&offer=FULL_ACCESS&checkout=1`
-                      : `/login?callbackUrl=${encodeURIComponent(`/library?source=book&bookId=${bookId}&offer=FULL_ACCESS&checkout=1`)}`
-                  }
-                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-accent text-white font-semibold hover:bg-accent-hover transition-colors"
-                >
-                  Unlock Full Access
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-
-                {examBundleId && (
-                  <Link
-                    href={
-                      userId
-                        ? `/library?source=book&bookId=${bookId}&bundleType=${examBundleId}&checkout=1`
-                        : `/login?callbackUrl=${encodeURIComponent(`/library?source=book&bookId=${bookId}&bundleType=${examBundleId}&checkout=1`)}`
-                    }
-                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg border border-border-strong text-text-primary hover:bg-surface-hover transition-colors"
-                  >
-                    View {book.subject.exam.name} Pack
-                  </Link>
-                )}
-
-                {bookPrice > 0 && (
-                  <Link
-                    href={
-                      userId
-                        ? `/library?source=book&bookId=${bookId}&checkout=1`
-                        : `/login?callbackUrl=${encodeURIComponent(`/library?source=book&bookId=${bookId}&checkout=1`)}`
-                    }
-                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg text-text-secondary hover:text-text-primary transition-colors"
-                  >
-                    Buy This Book for Rs. {bookPrice.toLocaleString()}
-                  </Link>
-                )}
-              </div>
-
-              <WhatsAppHelpLink
-                message={`Hi, I need help deciding whether to buy ${book.name} or a bigger MCQ360 plan.`}
-                label="Need help before buying?"
-                description="Ask on WhatsApp"
-                className="mt-5"
-              />
-            </div>
-
-            <div className="w-full max-w-sm rounded-2xl border border-border-default bg-surface-primary/75 p-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">What opens after purchase</p>
-              <div className="mt-4 space-y-3 text-body-sm text-text-secondary">
-                {freeDemoChapters.length > 0 && (
-                  <div className="flex items-start gap-3">
-                    <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                    <span>{freeDemoChapters.length} free {freeDemoChapters.length === 1 ? "chapter is" : "chapters are"} already available before purchase.</span>
-                  </div>
-                )}
-                <div className="flex items-start gap-3">
-                  <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                  <span>Practice starts immediately from the book without extra pricing detours.</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                  <span>Chapter navigation appears only when it is useful and structurally meaningful.</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                  <span>Full Access and exam packs stay visible as better-value alternatives.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <BookPurchaseSection
+          bookId={bookId}
+          bookName={book.name}
+          bookPrice={bookPrice}
+          totalQuestions={totalQuestions}
+          freeDemoCount={freeDemoChapters.length}
+          firstFreeChapterId={firstFreeChapter?.id ?? null}
+          examName={book.subject.exam.name}
+          examBundleId={examBundleId}
+          isLoggedIn={Boolean(userId)}
+          userId={userId ?? null}
+          bankDetails={siteSettings.bankDetails}
+        />
       )}
 
       <div>

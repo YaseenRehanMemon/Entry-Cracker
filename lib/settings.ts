@@ -1,6 +1,29 @@
 import { prisma } from "@/lib/db";
 import { BANK_DETAILS, BUNDLE_TYPES, DEFAULT_ACCESS_DURATION_DAYS } from "@/lib/constants";
 
+export interface SiteSettings {
+  bankDetails: {
+    bankName: string;
+    accountTitle: string;
+    accountNumber: string;
+  };
+  bundlePrices: {
+    MDCAT_BUNDLE: number;
+    ECAT_BUNDLE: number;
+    NET_BUNDLE: number;
+    FULL_ACCESS: number;
+  };
+  defaultDuration: number;
+  allBooksFree: boolean;
+  promoCampaign: {
+    code: string;
+    label: string;
+    message: string;
+    discountPercent: number;
+    enabled: boolean;
+  };
+}
+
 let cache: { value: Awaited<ReturnType<typeof fetchSettings>>; expiresAt: number } | null = null;
 
 async function fetchSettings() {
@@ -21,6 +44,13 @@ async function fetchSettings() {
     },
     defaultDuration: Number(map.get("default_access_duration_days") ?? DEFAULT_ACCESS_DURATION_DAYS),
     allBooksFree: map.get("all_books_free") === "true",
+    promoCampaign: {
+      code: map.get("promo_code") ?? "",
+      label: map.get("promo_label") ?? "",
+      message: map.get("promo_message") ?? "",
+      discountPercent: Number(map.get("promo_discount_percent") ?? 0),
+      enabled: map.get("promo_enabled") === "true",
+    },
   };
 }
 

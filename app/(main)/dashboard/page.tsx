@@ -10,9 +10,11 @@ import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
 import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
+import BundlePurchaseButton from "@/components/purchase/BundlePurchaseButton";
 import { getStreakData } from "@/lib/streaks";
 import { BookOpen, ChevronRight, CheckCircle2, ClipboardList, Sparkles } from "lucide-react";
 import { getUserAccessibleBookIds } from "@/lib/access";
+import { getSiteSettings } from "@/lib/settings";
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -20,17 +22,22 @@ export default async function DashboardPage() {
 
   const userId = session.user.id;
   const preferredGoal = session.user.academicGoals?.[0] ?? null;
-  const preferredBundleType =
-    preferredGoal === "MDCAT"
-      ? "MDCAT_BUNDLE"
-      : preferredGoal === "ECAT"
-        ? "ECAT_BUNDLE"
-        : preferredGoal === "NET"
-          ? "NET_BUNDLE"
-          : null;
-  const pricingHref = preferredBundleType
-    ? `/pricing?source=dashboard&bundleType=${preferredBundleType}`
-    : "/pricing?source=dashboard&offer=FULL_ACCESS";
+  const siteSettings = await getSiteSettings();
+
+  const getBundleInfo = () => {
+    if (preferredGoal === "MDCAT") {
+      return { type: "MDCAT_BUNDLE" as const, price: siteSettings.bundlePrices.MDCAT_BUNDLE };
+    }
+    if (preferredGoal === "ECAT") {
+      return { type: "ECAT_BUNDLE" as const, price: siteSettings.bundlePrices.ECAT_BUNDLE };
+    }
+    if (preferredGoal === "NET") {
+      return { type: "NET_BUNDLE" as const, price: siteSettings.bundlePrices.NET_BUNDLE };
+    }
+    return { type: "FULL_ACCESS" as const, price: siteSettings.bundlePrices.FULL_ACCESS };
+  };
+
+  const bundleInfo = getBundleInfo();
 
   const [
     totalAttempts,
@@ -163,11 +170,16 @@ export default async function DashboardPage() {
               <p className="text-sm text-text-secondary">You&apos;re currently on the free plan. Upgrade to unlock all 16,000+ MCQs and AI explanations.</p>
             </div>
           </div>
-          <Link href={pricingHref}>
-            <Button size="sm" className="font-bold whitespace-nowrap px-6">
-              {preferredGoal ? `See ${preferredGoal} Plans` : "Upgrade Now"}
-            </Button>
-          </Link>
+          <BundlePurchaseButton
+            bundleType={bundleInfo.type}
+            isLoggedIn={Boolean(session?.user)}
+            bankDetails={siteSettings.bankDetails}
+            price={bundleInfo.price}
+            mode={preferredGoal ? "view" : "purchase"}
+            label={preferredGoal ? `See ${preferredGoal} Plans` : "Upgrade Now"}
+            size="sm"
+            className="font-bold whitespace-nowrap px-6"
+          />
         </div>
       )}
 

@@ -36,6 +36,11 @@ export default function AdminSettingsPage() {
   // Duration
   const [defaultDuration, setDefaultDuration] = useState(365);
   const [allBooksFree, setAllBooksFree] = useState(false);
+  const [promoCode, setPromoCode] = useState("");
+  const [promoLabel, setPromoLabel] = useState("");
+  const [promoMessage, setPromoMessage] = useState("");
+  const [promoDiscountPercent, setPromoDiscountPercent] = useState(25);
+  const [promoEnabled, setPromoEnabled] = useState(false);
 
   // Book prices
   const [books, setBooks] = useState<BookPrice[]>([]);
@@ -59,6 +64,11 @@ export default function AdminSettingsPage() {
         setFullAccessPrice(data.bundlePrices.FULL_ACCESS);
         setDefaultDuration(data.defaultDuration);
         setAllBooksFree(data.allBooksFree || false);
+        setPromoCode(data.promoCampaign?.code || "");
+        setPromoLabel(data.promoCampaign?.label || "");
+        setPromoMessage(data.promoCampaign?.message || "");
+        setPromoDiscountPercent(data.promoCampaign?.discountPercent || 25);
+        setPromoEnabled(data.promoCampaign?.enabled || false);
         setBooks(data.books || []);
       })
       .catch((err) => console.error("[AdminSettings] fetch failed:", err))
@@ -240,6 +250,84 @@ export default function AdminSettingsPage() {
         >
           {saved === "duration" ? <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
           {saved === "duration" ? "Saved!" : "Save Duration"}
+        </Button>
+      </section>
+
+      <section className="border border-border-default rounded-lg p-5 space-y-4">
+        <h2 className="text-h3 text-text-primary">Reddit Promo Campaign</h2>
+        <p className="text-body-sm text-text-secondary">
+          Configure one promo link that unlocks bundle-only discounts for visitors coming from Reddit.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className={labelClass}>Promo Code</label>
+            <input
+              className={inputClass}
+              value={promoCode}
+              onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+              placeholder="NUSTNEWBIES"
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Promo Label</label>
+            <input
+              className={inputClass}
+              value={promoLabel}
+              onChange={(e) => setPromoLabel(e.target.value)}
+              placeholder="NUST Newbies"
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Discount Percent</label>
+            <input
+              type="number"
+              className={inputClass}
+              value={promoDiscountPercent}
+              onChange={(e) => setPromoDiscountPercent(Number(e.target.value))}
+              min={1}
+              max={100}
+            />
+          </div>
+          <div className="flex items-end">
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                className="sr-only peer"
+                checked={promoEnabled}
+                onChange={(e) => setPromoEnabled(e.target.checked)}
+              />
+              <div className="w-11 h-6 bg-surface-tertiary peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+              <span className="ml-3 text-body-sm font-medium text-text-primary">
+                Promo Enabled
+              </span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label className={labelClass}>Promo Message</label>
+          <textarea
+            className="w-full min-h-24 px-3 py-2 rounded-md border border-border-default bg-surface-secondary text-body-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent"
+            value={promoMessage}
+            onChange={(e) => setPromoMessage(e.target.value)}
+            placeholder="You unlocked 25% off all bundles. Let's crack NUST."
+          />
+        </div>
+        <Button
+          size="sm"
+          loading={saving === "reddit-promo"}
+          variant={saved === "reddit-promo" ? "primary" : "secondary"}
+          onClick={() =>
+            saveSection("reddit-promo", {
+              promo_code: promoCode.trim().toUpperCase(),
+              promo_label: promoLabel.trim(),
+              promo_message: promoMessage.trim(),
+              promo_discount_percent: String(Math.max(0, Math.min(100, Math.round(promoDiscountPercent)))),
+              promo_enabled: String(promoEnabled),
+            })
+          }
+        >
+          {saved === "reddit-promo" ? <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
+          {saved === "reddit-promo" ? "Saved!" : "Save Reddit Promo"}
         </Button>
       </section>
 

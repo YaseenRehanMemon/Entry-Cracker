@@ -5,6 +5,8 @@ import { prisma } from "@/lib/db";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { BUNDLE_TYPES } from "@/lib/constants";
+import { applyPromoDiscount } from "@/lib/promo";
+import { resolvePromoCampaign } from "@/lib/promo-server";
 import { getBundleOfferPrice, getEffectiveBookPrice } from "@/lib/catalog";
 import { getSiteSettings } from "@/lib/settings";
 
@@ -27,6 +29,7 @@ export async function POST(request: Request) {
     const bookId = formData.get("bookId") as string | null;
     const bookIdsRaw = formData.get("bookIds") as string | null;
     const bundleType = formData.get("bundleType") as string | null;
+    const promoCode = formData.get("promoCode") as string | null;
     const screenshot = formData.get("screenshot") as File | null;
     const bookIds = bookIdsRaw ? JSON.parse(bookIdsRaw) as string[] : [];
 
@@ -65,9 +68,11 @@ export async function POST(request: Request) {
     let multiBookPurchases: Array<{ bookId: string; amount: number }> = [];
     if (bundleType) {
       const siteSettings = await getSiteSettings();
-      amount = siteSettings.bundlePrices[bundleType as keyof typeof siteSettings.bundlePrices]
+      const baseAmount = siteSettings.bundlePrices[bundleType as keyof typeof siteSettings.bundlePrices]
         ?? getBundleOfferPrice(bundleType)
         ?? BUNDLE_TYPES[bundleType as keyof typeof BUNDLE_TYPES].price;
+      const promo = resolvePromoCampaign(promoCode, siteSettings);
+      amount = applyPromoDiscount(baseAmount, promo);
     } else if (bookIds.length > 0) {
       const books = await prisma.book.findMany({
         where: { id: { in: bookIds } },

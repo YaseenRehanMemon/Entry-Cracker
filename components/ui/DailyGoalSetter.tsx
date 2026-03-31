@@ -53,9 +53,9 @@ export default function DailyGoalSetter({
       </Button>
 
       {isOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-surface-primary rounded-lg border border-border-default p-6 max-w-sm w-full">
-            <div className="flex items-center justify-between mb-4">
+        <div className="fixed inset-0 bg-black/50 flex items-start justify-center z-50 p-4 pt-8 sm:items-center sm:pt-4 overflow-y-auto">
+          <div className="bg-surface-primary rounded-lg border border-border-default p-6 max-w-sm w-full my-auto max-h-[calc(100dvh-4rem)] flex flex-col">
+            <div className="shrink-0 flex items-center justify-between mb-4">
               <h2 className="text-h3 text-text-primary">Set Daily Goal</h2>
               <Button
                 variant="ghost"
@@ -71,7 +71,7 @@ export default function DailyGoalSetter({
               How many questions do you want to solve daily?
             </p>
 
-            <div className="space-y-2 mb-6">
+            <div className="space-y-2 mb-6 overflow-y-auto flex-1">
               {GOAL_OPTIONS.map((goal) => (
                 <button
                   key={goal}
@@ -88,7 +88,7 @@ export default function DailyGoalSetter({
               ))}
             </div>
 
-            <div className="flex gap-2">
+            <div className="shrink-0 flex gap-2">
               <Button
                 variant="secondary"
                 className="flex-1"

@@ -65,18 +65,18 @@ export default function BookRequestModal({ open, onClose, onSuccess }: BookReque
   const inputClass = "w-full h-9 px-3 rounded-md border border-border-default bg-surface-secondary text-body-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-8 sm:items-center sm:pt-4 overflow-y-auto">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-surface-primary border border-border-default rounded-lg shadow-lg">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-border-default">
+      <div className="relative w-full max-w-md bg-surface-primary border border-border-default rounded-lg shadow-lg my-auto flex flex-col max-h-[calc(100dvh-4rem)]">
+        <div className="shrink-0 flex items-center justify-between px-5 py-4 border-b border-border-default">
           <h2 className="text-h3 text-text-primary">Request a Book</h2>
-          <button onClick={onClose} className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer">
+          <button onClick={onClose} className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer p-1">
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 space-y-4">
+        <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto flex-1">
           {error && (
             <div className="px-3 py-2 rounded-md bg-error-bg text-error text-body-sm font-medium">
               {error}
