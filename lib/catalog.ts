@@ -9,6 +9,7 @@ export const BUNDLE_OFFER_PRICES = {
   NET_BUNDLE: 549,
   FULL_ACCESS: 1199,
 } as const;
+export const FLP_FALLBACK_PRICE = 149;
 export const NET_BUNDLE_EXTRA_BOOK_SLUGS = new Set([
   "kips-fung-math",
   "kips-fung-physics",
@@ -90,6 +91,14 @@ export function getTieredBookPrice(totalQuestions: number) {
 }
 
 export function getEffectiveBookPrice(book: StructuralBookLike) {
+  const isFlp =
+    book.subject?.name === "Mock Tests" ||
+    book.slug?.startsWith("net-engineering-flp-") === true;
+
+  if (isFlp) {
+    return book.price > 0 ? book.price : FLP_FALLBACK_PRICE;
+  }
+
   return book.price > 0 ? book.price : getTieredBookPrice(getTotalQuestionCount(book));
 }
 
