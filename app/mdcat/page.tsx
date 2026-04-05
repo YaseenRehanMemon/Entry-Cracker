@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Users, Trophy, Clock, CheckCircle, ArrowRight, Brain, Target } from "lucide-react";
 import LandingNav from "@/components/layout/LandingNav";
-import Logo from "@/components/ui/Logo";
-import { prisma } from "@/lib/db";
+import PublicFooter from "@/components/layout/PublicFooter";
 
 const baseUrl = "https://mcq360.com";
 const currentYear = 2026;
@@ -102,18 +101,38 @@ const subjects = [
   { name: "English", slug: "english", mcqs: "1,000+", color: "from-orange-500 to-red-600" },
 ];
 
+const preparationPillars = [
+  {
+    title: "Build chapter control before mixed tests",
+    description:
+      "Most MDCAT students underperform because they jump into random MCQs too early. The stronger route is to finish one chapter, solve its MCQs, review mistakes, and only then move into mixed revision.",
+  },
+  {
+    title: "Use Biology and Chemistry to create score stability",
+    description:
+      "Biology and Chemistry usually carry the widest recall load. They reward repetition and explanation review more than last-minute cramming. A stable MCQ system helps convert reading into recall.",
+  },
+  {
+    title: "Track wrong questions, not only correct ones",
+    description:
+      "Wrong attempts are the clearest signal of what still breaks under pressure. When your platform shows weak chapters and repeated error patterns, revision becomes targeted instead of random.",
+  },
+];
+
+const weeklyPlan = [
+  "Study one concept block and solve its chapter-wise MCQs the same day.",
+  "Reserve one session only for reviewing wrongly attempted questions.",
+  "Mix older weak chapters into the week so recall does not decay.",
+  "Use one timed session weekly to measure exam-speed improvement.",
+];
+
+const relatedGuides = [
+  { title: "How To Prepare For MDCAT Effectively", href: "/guides/mdcat-preparation-guide" },
+  { title: "MDCAT Biology Preparation Strategy", href: "/guides/mdcat-biology-preparation-strategy" },
+  { title: "MDCAT Chemistry Preparation Strategy", href: "/guides/mdcat-chemistry-preparation-strategy" },
+];
+
 export default async function MDCATLandingPage() {
-  // Fetch real book count for MDCAT subjects
-  const mdcatBooks = await prisma.book.findMany({
-    where: {
-      subject: {
-        exam: { slug: "mdcat" },
-      },
-    },
-    include: {
-      subject: true,
-    },
-  });
 
   return (
     <div className="min-h-screen bg-surface-primary text-text-primary">
@@ -269,6 +288,66 @@ export default async function MDCATLandingPage() {
         </div>
       </section>
 
+      <section className="py-20 border-t border-border-default bg-surface-secondary/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 space-y-12">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">A better MDCAT preparation structure</h2>
+            <p className="text-text-secondary leading-relaxed text-lg">
+              Public landing pages are useful only when they actually help students think more clearly
+              about prep. If your MDCAT routine still depends on scattered books, screenshots, and
+              random MCQ sets, your revision quality usually stays weak. Structured practice works
+              better because it turns preparation into something measurable.
+            </p>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {preparationPillars.map((pillar) => (
+              <div key={pillar.title} className="rounded-3xl border border-border-default bg-surface-primary p-7">
+                <h3 className="text-2xl font-bold mb-3">{pillar.title}</h3>
+                <p className="text-text-secondary leading-relaxed">{pillar.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="rounded-3xl border border-border-default bg-surface-secondary p-8">
+            <h2 className="text-3xl font-bold mb-4">A realistic weekly MDCAT routine</h2>
+            <p className="text-text-secondary leading-relaxed mb-6">
+              Students usually need a system that keeps theory, practice, and revision connected.
+              The point is not to stay busy all day. The point is to make sure each week produces
+              stronger recall, cleaner accuracy, and fewer repeated mistakes.
+            </p>
+            <div className="space-y-4">
+              {weeklyPlan.map((item, index) => (
+                <div key={item} className="flex gap-4 rounded-2xl border border-border-default bg-surface-primary p-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 font-bold text-accent">
+                    {index + 1}
+                  </div>
+                  <p className="text-text-secondary leading-relaxed">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl border border-border-default bg-surface-secondary p-8">
+            <h2 className="text-2xl font-bold mb-4">Related MDCAT guides</h2>
+            <div className="space-y-4">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.href}
+                  href={guide.href}
+                  className="block rounded-2xl border border-border-default bg-surface-primary p-5 hover:border-accent/50 transition-colors"
+                >
+                  <h3 className="font-bold text-lg">{guide.title}</h3>
+                  <p className="mt-2 text-sm text-text-tertiary">Read guide</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-6">
@@ -323,45 +402,7 @@ export default async function MDCATLandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-border-default">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <Logo variant="icon" size="sm" />
-              <span className="text-text-tertiary text-sm">
-                &copy; {currentYear} MCQ360
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
-              <Link href="/mdcat" className="hover:text-text-primary transition-colors">
-                MDCAT
-              </Link>
-              <Link href="/ecat" className="hover:text-text-primary transition-colors">
-                ECAT
-              </Link>
-              <span className="text-border-default">•</span>
-              <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">
-                Biology
-              </Link>
-              <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">
-                Chemistry
-              </Link>
-              <Link href="/subjects/physics" className="hover:text-text-primary transition-colors">
-                Physics
-              </Link>
-              <Link
-                href="/subjects/mathematics"
-                className="hover:text-text-primary transition-colors"
-              >
-                Mathematics
-              </Link>
-              <Link href="/subjects/english" className="hover:text-text-primary transition-colors">
-                English
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter />
 
       {/* JSON-LD FAQ Schema */}
       <script

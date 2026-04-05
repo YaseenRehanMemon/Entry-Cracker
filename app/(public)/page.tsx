@@ -8,8 +8,8 @@ import { Rocket, Sparkles, Users, BookOpen, Trophy, LayoutDashboard, Target } fr
 import { prisma } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import Logo from "@/components/ui/Logo";
 import { GOAL_EXTRA_BOOK_SLUGS } from "@/lib/catalog";
+import PublicFooter from "@/components/layout/PublicFooter";
 
 const baseUrl = "https://mcq360.com";
 const currentYear = 2026;
@@ -448,31 +448,7 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12 border-t border-border-default">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <Logo variant="icon" size="sm" />
-              <span className="text-text-tertiary text-sm">
-                &copy; 2024 MCQ360
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
-              <Link href="/mdcat" className="hover:text-text-primary transition-colors">MDCAT</Link>
-              <Link href="/ecat" className="hover:text-text-primary transition-colors">ECAT</Link>
-              <span className="text-border-default">•</span>
-              <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">Biology</Link>
-              <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">Chemistry</Link>
-              <Link href="/subjects/physics" className="hover:text-text-primary transition-colors">Physics</Link>
-              <Link href="/subjects/mathematics" className="hover:text-text-primary transition-colors">Mathematics</Link>
-              <Link href="/subjects/english" className="hover:text-text-primary transition-colors">English</Link>
-              <span className="text-border-default">•</span>
-              <Link href="/library" className="hover:text-text-primary transition-colors">Library</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter />
 
       {/* JSON-LD FAQ Schema */}
       <script

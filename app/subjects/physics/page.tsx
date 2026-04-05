@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Zap, Users, Trophy, ArrowRight, Brain, Target, Ruler, Lightbulb } from "lucide-react";
 import LandingNav from "@/components/layout/LandingNav";
-import Logo from "@/components/ui/Logo";
+import PublicFooter from "@/components/layout/PublicFooter";
 
 const baseUrl = "https://mcq360.com";
 const currentYear = 2026;
@@ -95,6 +95,17 @@ const examLinks = [
   { name: "MDCAT", href: "/mdcat", mcqs: "58 MCQs in exam" },
   { name: "ECAT", href: "/ecat", mcqs: "30 MCQs in exam" },
   { name: "All Books", href: "/library", mcqs: "16,000+ total MCQs" },
+];
+
+const studyNotes = [
+  "Physics scores usually rise when students review both the concept and the failure pattern behind each wrong MCQ.",
+  "Timed chapter sets are useful because Physics often breaks down through speed pressure, not only weak theory.",
+  "Repeated exposure to formulas, units, graphs, and application-style questions matters more than passive reading.",
+];
+
+const relatedGuides = [
+  { title: "MDCAT Physics Preparation Strategy", href: "/guides/mdcat-physics-preparation-strategy" },
+  { title: "ECAT Physics Preparation Strategy", href: "/guides/ecat-physics-preparation-strategy" },
 ];
 
 export default async function PhysicsLandingPage() {
@@ -233,6 +244,38 @@ export default async function PhysicsLandingPage() {
         </div>
       </section>
 
+      <section className="py-20 border-t border-border-default bg-surface-secondary/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-3xl border border-border-default bg-surface-primary p-8">
+            <h2 className="text-3xl font-bold mb-4">How Physics practice should be structured</h2>
+            <p className="text-text-secondary leading-relaxed mb-6">
+              Physics becomes more manageable when practice is tied to a chapter and then reviewed
+              carefully. Students often know the idea but still lose marks through rushed setup,
+              sign mistakes, or formula confusion. That is exactly the type of error pattern a
+              chapter-wise system can surface early.
+            </p>
+            <div className="space-y-4">
+              {studyNotes.map((item) => (
+                <div key={item} className="rounded-2xl border border-border-default bg-surface-secondary p-5 text-text-secondary">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl border border-border-default bg-surface-primary p-8">
+            <h2 className="text-2xl font-bold mb-4">Related guides</h2>
+            <div className="space-y-4">
+              {relatedGuides.map((guide) => (
+                <Link key={guide.href} href={guide.href} className="block rounded-2xl border border-border-default bg-surface-secondary p-5 hover:border-cyan-600/50 transition-colors">
+                  <h3 className="font-bold">{guide.title}</h3>
+                  <p className="mt-2 text-sm text-text-tertiary">Read guide</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-6">
@@ -286,29 +329,7 @@ export default async function PhysicsLandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12 border-t border-border-default">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <Logo variant="icon" size="sm" />
-              <span className="text-text-tertiary text-sm">
-                &copy; {currentYear} MCQ360
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
-              <Link href="/mdcat" className="hover:text-text-primary transition-colors">MDCAT</Link>
-              <Link href="/ecat" className="hover:text-text-primary transition-colors">ECAT</Link>
-              <span className="text-border-default">•</span>
-              <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">Biology</Link>
-              <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">Chemistry</Link>
-              <Link href="/subjects/physics" className="hover:text-text-primary transition-colors">Physics</Link>
-              <Link href="/subjects/mathematics" className="hover:text-text-primary transition-colors">Mathematics</Link>
-              <Link href="/subjects/english" className="hover:text-text-primary transition-colors">English</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter />
 
       {/* JSON-LD FAQ Schema */}
       <script

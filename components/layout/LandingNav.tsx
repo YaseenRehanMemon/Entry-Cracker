@@ -1,13 +1,12 @@
-"use client";
-
 import Link from "next/link";
 import { LayoutDashboard, User } from "lucide-react";
-import { useSession } from "next-auth/react";
 import Logo from "@/components/ui/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
-export default function LandingNav() {
-  const { data: session } = useSession();
+export default async function LandingNav() {
+  const session = await getServerSession(authOptions);
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border-default/50 bg-surface-primary/70 backdrop-blur-xl">
@@ -20,6 +19,8 @@ export default function LandingNav() {
         {/* Center: Links (Desktop only) */}
         <div className="hidden md:flex items-center justify-center gap-8">
           <Link href="/library" className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Library</Link>
+          <Link href="/guides" className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Guides</Link>
+          <Link href="/about" className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">About</Link>
         </div>
 
         {/* Right: Actions */}

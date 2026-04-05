@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Languages, Users, Trophy, ArrowRight, Brain, Target, BookOpen, PenTool } from "lucide-react";
 import LandingNav from "@/components/layout/LandingNav";
-import Logo from "@/components/ui/Logo";
+import PublicFooter from "@/components/layout/PublicFooter";
 
 const baseUrl = "https://mcq360.com";
 const currentYear = 2026;
@@ -95,6 +95,17 @@ const examLinks = [
   { name: "MDCAT", href: "/mdcat", mcqs: "30 MCQs in exam" },
   { name: "ECAT", href: "/ecat", mcqs: "10 MCQs in exam" },
   { name: "All Books", href: "/library", mcqs: "16,000+ total MCQs" },
+];
+
+const studyNotes = [
+  "English can become a score booster when grammar, vocabulary, and comprehension are practiced consistently.",
+  "Students usually improve faster when they review why an option is wrong, not only why one answer is correct.",
+  "Chapter-wise or topic-wise English practice helps identify whether the weak area is grammar, vocabulary, or comprehension speed.",
+];
+
+const relatedGuides = [
+  { title: "How To Fix Wrong MCQs And Weak Chapters", href: "/guides/how-to-fix-wrong-mcqs-and-weak-chapters" },
+  { title: "Why Chapter-Wise MCQ Practice Works Better", href: "/guides/why-chapter-wise-mcq-practice-works" },
 ];
 
 export default async function EnglishLandingPage() {
@@ -233,6 +244,37 @@ export default async function EnglishLandingPage() {
         </div>
       </section>
 
+      <section className="py-20 border-t border-border-default bg-surface-secondary/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-3xl border border-border-default bg-surface-primary p-8">
+            <h2 className="text-3xl font-bold mb-4">How to improve English MCQ performance</h2>
+            <p className="text-text-secondary leading-relaxed mb-6">
+              English often looks easier than science subjects, which is exactly why students ignore
+              its weak areas too long. Stronger performance usually comes from treating grammar,
+              vocabulary, and comprehension as separate trainable parts instead of one vague subject.
+            </p>
+            <div className="space-y-4">
+              {studyNotes.map((item) => (
+                <div key={item} className="rounded-2xl border border-border-default bg-surface-secondary p-5 text-text-secondary">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl border border-border-default bg-surface-primary p-8">
+            <h2 className="text-2xl font-bold mb-4">Related guides</h2>
+            <div className="space-y-4">
+              {relatedGuides.map((guide) => (
+                <Link key={guide.href} href={guide.href} className="block rounded-2xl border border-border-default bg-surface-secondary p-5 hover:border-orange-600/50 transition-colors">
+                  <h3 className="font-bold">{guide.title}</h3>
+                  <p className="mt-2 text-sm text-text-tertiary">Read guide</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-6">
@@ -286,29 +328,7 @@ export default async function EnglishLandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12 border-t border-border-default">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <Logo variant="icon" size="sm" />
-              <span className="text-text-tertiary text-sm">
-                &copy; {currentYear} MCQ360
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
-              <Link href="/mdcat" className="hover:text-text-primary transition-colors">MDCAT</Link>
-              <Link href="/ecat" className="hover:text-text-primary transition-colors">ECAT</Link>
-              <span className="text-border-default">•</span>
-              <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">Biology</Link>
-              <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">Chemistry</Link>
-              <Link href="/subjects/physics" className="hover:text-text-primary transition-colors">Physics</Link>
-              <Link href="/subjects/mathematics" className="hover:text-text-primary transition-colors">Mathematics</Link>
-              <Link href="/subjects/english" className="hover:text-text-primary transition-colors">English</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter />
 
       {/* JSON-LD FAQ Schema */}
       <script

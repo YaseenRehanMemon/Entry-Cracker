@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { prisma } from '@/lib/db';
+import { PUBLIC_GUIDES } from '@/lib/public-guides';
 
 const baseUrl = 'https://mcq360.com';
 
@@ -26,45 +26,23 @@ const staticRoutes: Array<{
   // Other public pages
   { url: '/library', priority: 0.7, changeFrequency: 'weekly' },
   { url: '/pricing', priority: 0.6, changeFrequency: 'monthly' },
+  { url: '/about', priority: 0.6, changeFrequency: 'monthly' },
+  { url: '/contact', priority: 0.5, changeFrequency: 'monthly' },
+  { url: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' },
+  { url: '/terms', priority: 0.3, changeFrequency: 'yearly' },
+  { url: '/guides', priority: 0.7, changeFrequency: 'weekly' },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-
-  // Fetch books from database for dynamic book pages
-  let bookUrls: Array<{
-    url: string;
-    priority: number;
-    changeFrequency: MetadataRoute.Sitemap[0]['changeFrequency'];
-  }> = [];
-
-  try {
-    const books = await prisma.book.findMany({
-      select: { slug: true },
-      where: {
-        // Only include books that have chapters with questions
-        chapters: {
-          some: {
-            questions: {
-              some: {},
-            },
-          },
-        },
-      },
-    });
-
-    bookUrls = books.map((book) => ({
-      url: `/books/${book.slug}`,
-      priority: 0.7,
-      changeFrequency: 'monthly',
-    }));
-  } catch (error) {
-    console.error('Error fetching books for sitemap:', error);
-    // Continue with just static routes if DB is unavailable
-  }
+  const guideUrls = PUBLIC_GUIDES.map((guide) => ({
+    url: `/guides/${guide.slug}`,
+    priority: 0.6,
+    changeFrequency: 'monthly' as const,
+  }));
 
   // Combine all routes
-  const allRoutes = [...staticRoutes, ...bookUrls];
+  const allRoutes = [...staticRoutes, ...guideUrls];
 
   return allRoutes.map((route) => ({
     url: `${baseUrl}${route.url}`,

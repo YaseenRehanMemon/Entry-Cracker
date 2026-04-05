@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator, Users, Trophy, Clock, CheckCircle, ArrowRight, Brain, Target } from "lucide-react";
 import LandingNav from "@/components/layout/LandingNav";
-import Logo from "@/components/ui/Logo";
+import PublicFooter from "@/components/layout/PublicFooter";
 
 const baseUrl = "https://mcq360.com";
 const currentYear = 2026;
@@ -98,6 +98,37 @@ const subjects = [
   { name: "Physics", slug: "physics", mcqs: "3,500+", color: "from-cyan-500 to-blue-600", exam: "ECAT" },
   { name: "Chemistry", slug: "chemistry", mcqs: "3,000+", color: "from-purple-500 to-pink-600", exam: "ECAT" },
   { name: "English", slug: "english", mcqs: "1,000+", color: "from-orange-500 to-red-600", exam: "ECAT" },
+];
+
+const preparationAngles = [
+  {
+    title: "Treat timing as part of preparation",
+    description:
+      "ECAT is not only a syllabus exam. It is also a speed exam. If timing starts too late in your preparation, you usually discover slow chapters when it is already expensive to fix them.",
+  },
+  {
+    title: "Negative marking changes decision quality",
+    description:
+      "Students need to train for answer selection, not only answer finding. The right routine teaches when to attempt, when to narrow options, and when to protect the score instead of forcing a guess.",
+  },
+  {
+    title: "Mathematics and Physics need repeated exposure",
+    description:
+      "These subjects improve through repeated solving, not one-time understanding. Chapter-wise sets, timed blocks, and post-test review are what convert theory into score.",
+  },
+];
+
+const scoreHabits = [
+  "Use chapter-wise practice until the weak formulas and patterns become obvious.",
+  "Run short timed sessions during the week instead of relying only on full mocks.",
+  "Track careless mistakes separately from conceptual mistakes.",
+  "Review the slowest chapters first after every timed test.",
+];
+
+const relatedGuides = [
+  { title: "How To Prepare For ECAT With Better Speed And Accuracy", href: "/guides/ecat-preparation-guide" },
+  { title: "ECAT Mathematics Preparation Strategy", href: "/guides/ecat-mathematics-preparation-strategy" },
+  { title: "ECAT Physics Preparation Strategy", href: "/guides/ecat-physics-preparation-strategy" },
 ];
 
 export default async function ECATLandingPage() {
@@ -254,6 +285,66 @@ export default async function ECATLandingPage() {
         </div>
       </section>
 
+      <section className="py-20 border-t border-border-default bg-surface-secondary/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 space-y-12">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">How serious ECAT students should practice</h2>
+            <p className="text-text-secondary leading-relaxed text-lg">
+              Good ECAT preparation is usually visible in the routine, not in motivation. Students
+              who improve steadily tend to combine chapter control, timed sets, negative-marking
+              discipline, and review. That is why the public side of MCQ360 focuses on study
+              structure instead of only selling access.
+            </p>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {preparationAngles.map((item) => (
+              <div key={item.title} className="rounded-3xl border border-border-default bg-surface-primary p-7">
+                <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
+                <p className="text-text-secondary leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="rounded-3xl border border-border-default bg-surface-secondary p-8">
+            <h2 className="text-3xl font-bold mb-4">ECAT habits that usually lift scores</h2>
+            <p className="text-text-secondary leading-relaxed mb-6">
+              Students who keep missing expected scores usually have one of three issues: they solve
+              too randomly, they ignore timing too long, or they fail to review mistakes carefully
+              enough. A stronger weekly routine usually looks like this:
+            </p>
+            <div className="space-y-4">
+              {scoreHabits.map((habit, index) => (
+                <div key={habit} className="flex gap-4 rounded-2xl border border-border-default bg-surface-primary p-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600/10 font-bold text-blue-600">
+                    {index + 1}
+                  </div>
+                  <p className="text-text-secondary leading-relaxed">{habit}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-3xl border border-border-default bg-surface-secondary p-8">
+            <h2 className="text-2xl font-bold mb-4">Related ECAT guides</h2>
+            <div className="space-y-4">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.href}
+                  href={guide.href}
+                  className="block rounded-2xl border border-border-default bg-surface-primary p-5 hover:border-blue-600/50 transition-colors"
+                >
+                  <h3 className="font-bold text-lg">{guide.title}</h3>
+                  <p className="mt-2 text-sm text-text-tertiary">Read guide</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-6">
@@ -307,29 +398,7 @@ export default async function ECATLandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12 border-t border-border-default">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <Logo variant="icon" size="sm" />
-              <span className="text-text-tertiary text-sm">
-                &copy; {currentYear} MCQ360
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm text-text-tertiary justify-center">
-              <Link href="/mdcat" className="hover:text-text-primary transition-colors">MDCAT</Link>
-              <Link href="/ecat" className="hover:text-text-primary transition-colors">ECAT</Link>
-              <span className="text-border-default">•</span>
-              <Link href="/subjects/biology" className="hover:text-text-primary transition-colors">Biology</Link>
-              <Link href="/subjects/chemistry" className="hover:text-text-primary transition-colors">Chemistry</Link>
-              <Link href="/subjects/physics" className="hover:text-text-primary transition-colors">Physics</Link>
-              <Link href="/subjects/mathematics" className="hover:text-text-primary transition-colors">Mathematics</Link>
-              <Link href="/subjects/english" className="hover:text-text-primary transition-colors">English</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter />
 
       {/* JSON-LD FAQ Schema */}
       <script
