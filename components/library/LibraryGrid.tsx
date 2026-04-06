@@ -8,6 +8,7 @@ import { usePromo } from "@/components/providers/PromoProvider";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import PurchaseModal from "@/components/purchase/PurchaseModal";
+import { useToast } from "@/components/ui/Toast";
 import { applyPromoDiscount } from "@/lib/promo";
 import { ArrowRight, BookOpen, Check, Clock, Lock, MoveRight, ShoppingCart, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -83,7 +84,8 @@ export default function LibraryGrid({
   initialOpenCheckout = false,
 }: LibraryGridProps) {
   const router = useRouter();
-  const { promo } = usePromo();
+  const { promo, promoCode, applying, applyPromoCode, clearPromo } = usePromo();
+  const { toast } = useToast();
   const isFlpBook = (book: BookItem) => book.subject === "Mock Tests" || book.slug?.startsWith("net-engineering-flp-") === true;
   const regularBooks = useMemo(() => books.filter((book) => !isFlpBook(book)), [books]);
   const flpBooks = useMemo(() => books.filter((book) => isFlpBook(book)), [books]);
@@ -128,7 +130,7 @@ export default function LibraryGrid({
   );
   const [cartIds, setCartIds] = useState<string[]>(initialTargetBookIds);
   const [checkoutMessage, setCheckoutMessage] = useState<string | null>(null);
-  const [bundleDetailsOpen, setBundleDetailsOpen] = useState<string | null>(initialTargetBundleType ?? null);
+  const [promoInput, setPromoInput] = useState("");
   const [modal, setModal] = useState<{
     open: boolean;
     itemName: string;
@@ -209,15 +211,6 @@ export default function LibraryGrid({
       });
   }, [regularBooks, initialSelectedExam, initialTargetBookId]);
 
-  if (books.length === 0) {
-    return (
-      <div className="text-center py-16">
-        <BookOpen className="h-12 w-12 text-text-tertiary mx-auto mb-4" strokeWidth={1.5} />
-        <p className="text-body font-medium text-text-primary">No books available</p>
-      </div>
-    );
-  }
-
   const openModal = (
     itemName: string,
     price: number,
@@ -228,6 +221,70 @@ export default function LibraryGrid({
   ) => {
     setModal({ open: true, itemName, price, bookId, bundleType, bookIds, bookItems });
   };
+
+  useEffect(() => {
+    if (!initialOpenCheckout || !isLoggedIn || hasAutoOpenedCheckoutRef.current) return;
+
+    let nextModal:
+      | Parameters<typeof openModal>
+      | null = null;
+
+    if (initialTargetBookIds.length > 0) {
+      const initialCartBooks = books.filter((book) => initialTargetBookIds.includes(book.id));
+      if (initialCartBooks.length > 0) {
+        hasAutoOpenedCheckoutRef.current = true;
+        nextModal = [
+          initialCartBooks.length === 1 ? initialCartBooks[0].name : `${initialCartBooks.length} selected books`,
+          initialCartBooks.reduce((sum, book) => sum + book.price, 0),
+          undefined,
+          undefined,
+          initialCartBooks.map((book) => book.id),
+          initialCartBooks.map((book) => ({ id: book.id, name: book.name, price: book.price }))
+        ];
+      }
+    }
+
+    if (!nextModal && initialTargetOffer === "FULL_ACCESS") {
+      hasAutoOpenedCheckoutRef.current = true;
+      nextModal = ["Full Access", fullAccess.price, undefined, "FULL_ACCESS"];
+    }
+
+    if (!nextModal && targetBundle) {
+      hasAutoOpenedCheckoutRef.current = true;
+      nextModal = [targetBundle.label, targetBundle.price, undefined, targetBundle.id];
+    }
+
+    if (!nextModal && targetBook) {
+      hasAutoOpenedCheckoutRef.current = true;
+      nextModal = [targetBook.name, targetBook.price, targetBook.id];
+    }
+
+    if (!nextModal) return;
+
+    const timeoutId = window.setTimeout(() => {
+      openModal(...nextModal!);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [
+    books,
+    fullAccess.price,
+    initialOpenCheckout,
+    initialTargetBookIds,
+    initialTargetOffer,
+    isLoggedIn,
+    targetBook,
+    targetBundle,
+  ]);
+
+  if (books.length === 0) {
+    return (
+      <div className="text-center py-16">
+        <BookOpen className="h-12 w-12 text-text-tertiary mx-auto mb-4" strokeWidth={1.5} />
+        <p className="text-body font-medium text-text-primary">No books available</p>
+      </div>
+    );
+  }
 
   const startCheckout = (
     itemName: string,
@@ -259,6 +316,23 @@ export default function LibraryGrid({
     setCheckoutMessage(null);
   };
 
+  const handlePromoSubmit = async () => {
+    const result = await applyPromoCode(promoInput);
+
+    if (result.reason === "already_applied") {
+      toast("This promo code is already applied", "success");
+      return;
+    }
+
+    if (!result.ok) {
+      toast("Invalid promo code", "error");
+      return;
+    }
+
+    setPromoInput("");
+    toast("Promo code applied", "success");
+  };
+
   const startCartCheckout = () => {
     if (cartBooks.length === 0) return;
     setCheckoutMessage(null);
@@ -284,55 +358,49 @@ export default function LibraryGrid({
     setModal((current) => ({ ...current, open: false }));
   };
 
-  useEffect(() => {
-    if (!initialOpenCheckout || !isLoggedIn || hasAutoOpenedCheckoutRef.current) return;
-
-    if (initialTargetBookIds.length > 0) {
-        const initialCartBooks = books.filter((book) => initialTargetBookIds.includes(book.id));
-        if (initialCartBooks.length > 0) {
-        hasAutoOpenedCheckoutRef.current = true;
-        openModal(
-          initialCartBooks.length === 1 ? initialCartBooks[0].name : `${initialCartBooks.length} selected books`,
-          initialCartBooks.reduce((sum, book) => sum + book.price, 0),
-          undefined,
-          undefined,
-          initialCartBooks.map((book) => book.id),
-          initialCartBooks.map((book) => ({ id: book.id, name: book.name, price: book.price }))
-        );
-        return;
-      }
-    }
-
-    if (initialTargetOffer === "FULL_ACCESS") {
-      hasAutoOpenedCheckoutRef.current = true;
-      openModal("Full Access", fullAccess.price, undefined, "FULL_ACCESS");
-      return;
-    }
-
-    if (targetBundle) {
-      hasAutoOpenedCheckoutRef.current = true;
-      openModal(targetBundle.label, targetBundle.price, undefined, targetBundle.id);
-      return;
-    }
-
-    if (targetBook) {
-      hasAutoOpenedCheckoutRef.current = true;
-      openModal(targetBook.name, targetBook.price, targetBook.id);
-    }
-  }, [
-    books,
-    discountedFullAccess.discountedPrice,
-    initialOpenCheckout,
-    initialTargetBookIds,
-    initialTargetOffer,
-    isLoggedIn,
-    targetBook,
-    targetBundle,
-  ]);
-
   return (
     <div className="space-y-6">
       <ActivePromoBanner />
+
+      <section className="rounded-2xl border border-border-default bg-surface-secondary p-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">Promo code</p>
+            <h2 className="mt-2 text-h3 text-text-primary">Apply bundle discount</h2>
+            <p className="mt-2 text-body-sm text-text-secondary">
+              Enter a valid code directly here. If another code is active, the new valid one replaces it.
+            </p>
+          </div>
+
+          <div className="w-full lg:max-w-xl">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <input
+                value={promoInput}
+                onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                placeholder="Enter promo code"
+                className="h-11 flex-1 rounded-lg border border-border-default bg-surface-primary px-4 text-body text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent"
+              />
+              <Button onClick={handlePromoSubmit} loading={applying} className="sm:min-w-32">
+                Apply Code
+              </Button>
+            </div>
+
+            {promoCode && promo && (
+              <div className="mt-3 flex flex-col gap-3 rounded-xl border border-accent/20 bg-accent/8 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-body-sm font-semibold text-text-primary">{promo.code} is active</p>
+                  <p className="mt-1 text-caption text-text-secondary">
+                    {promo.discountPercent}% off bundles on this device.
+                  </p>
+                </div>
+                <Button variant="secondary" size="sm" onClick={clearPromo}>
+                  Remove Code
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
 
       {checkoutMessage && (
         <div className="rounded-2xl border border-success/25 bg-success-bg px-5 py-4">

@@ -1,0 +1,166 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oxanium:wght@600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{margin:0;background:#08111f;}
+.post{width:540px;height:540px;background:#0D1B2E;border-radius:18px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:32px 36px 28px;font-family:'DM Sans',sans-serif;margin:16px auto;}
+.gbg{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,0.055) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.055) 1px,transparent 1px);background-size:40px 40px;}
+.gc{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.22) 0%,transparent 68%);top:-120px;right:-80px;pointer-events:none;}
+.gc2{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,0.1) 0%,transparent 65%);bottom:-60px;left:-50px;pointer-events:none;}
+.strike-line{position:absolute;width:1.5px;height:130%;background:linear-gradient(to bottom,transparent,rgba(59,130,246,0.13) 40%,rgba(59,130,246,0.07) 70%,transparent);top:-15%;right:188px;transform:rotate(-10deg);pointer-events:none;}
+
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;}
+.live-pill{display:flex;align-items:center;gap:7px;background:rgba(59,130,246,0.12);border:1px solid rgba(96,165,250,0.28);padding:5px 14px;border-radius:999px;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#60A5FA;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.live-pill span{font-size:10px;font-weight:600;color:#93C5FD;letter-spacing:.1em;text-transform:uppercase;}
+
+.mid{position:relative;z-index:3;flex:1;display:flex;gap:24px;align-items:stretch;padding:18px 0 10px;}
+
+.left{display:flex;flex-direction:column;justify-content:space-between;flex:1;}
+
+.crossed{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.book-icon{width:36px;height:44px;background:#132038;border:1px solid rgba(255,255,255,0.08);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex-shrink:0;position:relative;}
+.book-icon::after{content:'';position:absolute;inset:0;background:rgba(239,68,68,0.18);border-radius:4px;}
+.book-line{width:18px;height:2px;background:rgba(255,255,255,0.15);border-radius:1px;}
+.cross-svg{flex-shrink:0;}
+.crossed-text{font-size:11px;color:#475569;line-height:1.4;}
+.crossed-text strong{color:#64748B;display:block;font-size:12px;margin-bottom:1px;}
+
+.headline{font-family:'Oxanium',sans-serif;font-weight:800;line-height:0.96;letter-spacing:-0.03em;margin-bottom:14px;}
+.headline .small-line{font-size:13px;color:#475569;font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px;}
+.headline .big{font-size:42px;color:#fff;display:block;line-height:0.95;}
+.headline .big .blue{color:#3B82F6;}
+.headline .sub-line{font-size:15px;color:#60A5FA;display:block;margin-top:6px;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0;}
+
+.features{display:flex;flex-direction:column;gap:7px;}
+.feat-row{display:flex;align-items:center;gap:9px;}
+.feat-check{width:16px;height:16px;border-radius:50%;background:rgba(59,130,246,0.2);border:1px solid rgba(96,165,250,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.feat-row span{font-size:11.5px;color:#94A3B8;}
+.feat-row span strong{color:#CBD5E1;font-weight:600;}
+
+.right{display:flex;flex-direction:column;gap:8px;width:148px;flex-shrink:0;}
+
+.phone-mock{background:#0f1e33;border:1px solid rgba(59,130,246,0.2);border-radius:12px;padding:10px;flex:1;display:flex;flex-direction:column;gap:6px;}
+.pm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;}
+.pm-dot{width:5px;height:5px;border-radius:50%;background:#3B82F6;}
+.pm-label{font-size:8px;color:#475569;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.pm-bar-wrap{background:rgba(255,255,255,0.06);border-radius:999px;height:3px;overflow:hidden;}
+.pm-bar{height:100%;border-radius:999px;background:#3B82F6;}
+.pm-row{display:flex;justify-content:space-between;align-items:center;}
+.pm-ch{font-size:9px;color:#64748B;}
+.pm-pct{font-size:9px;color:#60A5FA;font-weight:600;}
+
+.ai-card{background:#0f1e33;border:1px solid rgba(59,130,246,0.2);border-radius:12px;padding:10px;}
+.ai-top{font-size:8px;color:#475569;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;}
+.ai-bubble{background:rgba(59,130,246,0.12);border-radius:6px;padding:6px 8px;margin-bottom:4px;}
+.ai-bubble p{font-size:8.5px;color:#93C5FD;line-height:1.4;}
+.ai-wrong{font-size:8px;color:#EF4444;margin-bottom:4px;}
+.ai-explain{font-size:8px;color:#64748B;line-height:1.4;}
+
+.price-card{background:#132038;border:1px solid rgba(96,165,250,0.2);border-radius:12px;padding:10px;text-align:center;}
+.pc-old{font-size:9px;color:#475569;text-decoration:line-through;display:block;}
+.pc-new{font-family:'Oxanium',sans-serif;font-size:20px;font-weight:800;color:#fff;}
+.pc-label{font-size:8.5px;color:#60A5FA;margin-top:2px;}
+
+.bottom{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);padding-top:14px;}
+.url{font-size:12px;color:#3B82F6;font-weight:600;letter-spacing:.02em;}
+.bottom-tags{display:flex;gap:6px;}
+.btag{font-size:9.5px;color:#60A5FA;background:rgba(59,130,246,0.1);border:1px solid rgba(96,165,250,0.2);padding:3px 10px;border-radius:999px;font-weight:600;letter-spacing:.04em;}
+</style>
+
+<div class="post">
+  <div class="gbg"></div><div class="gc"></div><div class="gc2"></div><div class="strike-line"></div>
+
+  <div class="top">
+    <svg width="120" height="29" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="4" width="40" height="40" rx="8" fill="white"/>
+      <circle cx="20" cy="24" r="15" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3 2" opacity="0.4"/>
+      <text x="20" y="29" text-anchor="middle" fill="#3B82F6" font-family="system-ui" font-size="14" font-weight="700" letter-spacing="-1">360</text>
+      <text x="56" y="32" fill="white" font-family="system-ui" font-size="28" font-weight="700" letter-spacing="-1">MCQ</text>
+      <text x="132" y="32" fill="#60A5FA" font-family="system-ui" font-size="28" font-weight="700" letter-spacing="-1">360</text>
+    </svg>
+    <div class="live-pill"><div class="live-dot"></div><span>Now Live</span></div>
+  </div>
+
+  <div class="mid">
+    <div class="left">
+
+      <div class="crossed">
+        <div class="book-icon">
+          <div class="book-line"></div><div class="book-line"></div><div class="book-line"></div>
+          <svg style="position:absolute;width:36px;height:44px;" viewBox="0 0 36 44"><line x1="6" y1="6" x2="30" y2="38" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/><line x1="30" y1="6" x2="6" y2="38" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="crossed-text">
+          <strong>No expensive hard copies</strong>
+          Rs. 2,000+ per book. Outdated. Heavy.
+        </div>
+      </div>
+
+      <div class="headline">
+        <span class="small-line">Your entire prep.</span>
+        <span class="big">One<br><span class="blue">Platform.</span></span>
+        <span class="sub-line">Everything you need to crack entry tests.</span>
+      </div>
+
+      <div class="features">
+        <div class="feat-row">
+          <div class="feat-check"><svg width="8" height="8" viewBox="0 0 10 10"><polyline points="2,5 4,8 8,2" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong>All books</strong> — MDCAT, ECAT, NET</span>
+        </div>
+        <div class="feat-row">
+          <div class="feat-check"><svg width="8" height="8" viewBox="0 0 10 10"><polyline points="2,5 4,8 8,2" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong>Full-length mock tests</strong> — real exam feel</span>
+        </div>
+        <div class="feat-row">
+          <div class="feat-check"><svg width="8" height="8" viewBox="0 0 10 10"><polyline points="2,5 4,8 8,2" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong>AI explanations</strong> — every wrong answer</span>
+        </div>
+        <div class="feat-row">
+          <div class="feat-check"><svg width="8" height="8" viewBox="0 0 10 10"><polyline points="2,5 4,8 8,2" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong>Weak chapter tracking</strong> — fix gaps fast</span>
+        </div>
+        <div class="feat-row">
+          <div class="feat-check"><svg width="8" height="8" viewBox="0 0 10 10"><polyline points="2,5 4,8 8,2" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong>21,759+ MCQs</strong> — chapter-wise, timed</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="right">
+      <div class="phone-mock">
+        <div class="pm-top"><div class="pm-dot"></div><div class="pm-label">Progress</div></div>
+        <div class="pm-row"><div class="pm-ch">Biology</div><div class="pm-pct">84%</div></div>
+        <div class="pm-bar-wrap"><div class="pm-bar" style="width:84%;"></div></div>
+        <div class="pm-row" style="margin-top:4px;"><div class="pm-ch">Chemistry</div><div class="pm-pct">61%</div></div>
+        <div class="pm-bar-wrap"><div class="pm-bar" style="width:61%;background:#60A5FA;"></div></div>
+        <div class="pm-row" style="margin-top:4px;"><div class="pm-ch">Physics</div><div class="pm-pct">47%</div></div>
+        <div class="pm-bar-wrap"><div class="pm-bar" style="width:47%;background:#93C5FD;"></div></div>
+        <div style="margin-top:6px;font-size:8px;color:#EF4444;">Weak: Cell Division, Waves</div>
+      </div>
+
+      <div class="ai-card">
+        <div class="ai-top">AI Explanation</div>
+        <div class="ai-wrong">You answered: Lipase</div>
+        <div class="ai-bubble"><p>Catalase breaks H₂O₂ into water + oxygen. Lipase breaks down fats.</p></div>
+        <div class="ai-explain">Remember: catalase = catalyst for peroxide.</div>
+      </div>
+
+      <div class="price-card">
+        <span class="pc-old">Rs. 1,093</span>
+        <div class="pc-new">Rs. 699</div>
+        <div class="pc-label">Full MDCAT bundle</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="url">mcq360.com</div>
+    <div class="bottom-tags">
+      <div class="btag">MDCAT</div>
+      <div class="btag">ECAT</div>
+      <div class="btag">NET</div>
+    </div>
+  </div>
+</div>

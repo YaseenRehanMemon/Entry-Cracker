@@ -1,0 +1,256 @@
+[
+  {
+    "id": "sir-zohaib-089-008",
+    "status": "FIXED",
+    "patch": {
+      "question_text": "Wave nature of light cannot explain the photoelectric effect because, in the photoelectric effect, it is observed that",
+      "options": [
+        {
+          "key": "A",
+          "text": "For frequencies below a certain threshold value, photoelectric emission does not occur irrespective of intensity."
+        },
+        {
+          "key": "B",
+          "text": "The maximum kinetic energy of emitted electrons is independent of the intensity of the incident radiation."
+        },
+        {
+          "key": "C",
+          "text": "There is essentially no time lag between the incidence of suitable radiation and the emission of photoelectrons."
+        },
+        {
+          "key": "D",
+          "text": "All of these observations."
+        }
+      ],
+      "correct_option": "D",
+      "explanation1": "Classical wave theory fails because photoelectric emission shows three key facts simultaneously: a threshold frequency exists, the maximum kinetic energy depends on frequency rather than intensity, and emission starts without measurable delay once the threshold is exceeded. Together these observations support the photon picture.",
+      "explanation2": "If light energy were delivered continuously as a wave, very intense low-frequency light should eventually eject electrons and a time delay could occur while energy accumulates. In reality, no emission occurs below the threshold frequency, the electron energy is set by frequency, and the emission is effectively instantaneous. Therefore the correct choice is that all these observations contradict the simple wave description.",
+      "needs_review": false,
+      "review_reason": "Repaired from duplicate complete source item found in chunk 091 question 11."
+    },
+    "justification": "The broken item appears complete elsewhere in the extracted corpus with the missing options restored and the intended answer clearly being 'All'."
+  },
+  {
+    "id": "sir-zohaib-091-004",
+    "status": "FIXED",
+    "patch": {
+      "question_text": "What is the frequency of the photon produced when an electron of $20\\text{ keV}$ is brought to rest in a collision with a heavy nucleus?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$4.84 \\times 10^{18}\\text{ Hz}$"
+        },
+        {
+          "key": "B",
+          "text": "$48.4 \\times 10^{18}\\text{ Hz}$"
+        },
+        {
+          "key": "C",
+          "text": "$484 \\times 10^{18}\\text{ Hz}$"
+        },
+        {
+          "key": "D",
+          "text": "$4.84 \\times 10^{16}\\text{ Hz}$"
+        }
+      ],
+      "correct_option": "A",
+      "explanation1": "When the electron is stopped, its kinetic energy is emitted as a photon: $E = 20\\text{ keV} = 20 \\times 10^3 \\times 1.6 \\times 10^{-19}\\text{ J} = 3.2 \\times 10^{-15}\\text{ J}$. Using $E = hf$, $f = E/h = \\dfrac{3.2 \\times 10^{-15}}{6.63 \\times 10^{-34}} \\approx 4.84 \\times 10^{18}\\text{ Hz}$.",
+      "explanation2": "This is a direct photon-energy conversion problem. A $20\\text{ keV}$ electron gives a photon of the same energy when it is completely stopped in bremsstrahlung. Dividing that energy by Planck's constant gives a frequency of about $4.84 \\times 10^{18}\\text{ Hz}$.",
+      "needs_review": false,
+      "review_reason": "Repaired from duplicate complete source item found in chunk 093 question 116."
+    },
+    "justification": "The broken version had energy-valued options in joules, but the same question exists elsewhere in the source with the correct frequency-valued options and answer."
+  },
+  {
+    "id": "sir-zohaib-094-005",
+    "status": "FIXED",
+    "patch": {
+      "question_text": "What is the uncertainty in the momentum of an electron if it is found to exist in a region equal to the diameter of a hydrogen atom?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.05 \\times 10^{-34}\\text{ N}\\cdot\\text{s}$"
+        },
+        {
+          "key": "B",
+          "text": "$1.05 \\times 10^{-24}\\text{ N}\\cdot\\text{s}$"
+        },
+        {
+          "key": "C",
+          "text": "$1.05 \\times 10^{-10}\\text{ N}\\cdot\\text{s}$"
+        },
+        {
+          "key": "D",
+          "text": "$1.05 \\times 10^{-19}\\text{ N}\\cdot\\text{s}$"
+        }
+      ],
+      "correct_option": "B",
+      "explanation1": "Using Heisenberg's uncertainty principle, $\\Delta x\\,\\Delta p \\sim \\hbar$. For a hydrogen-atom-sized region, $\\Delta x \\approx 10^{-10}\\text{ m}$. Hence $\\Delta p \\approx \\dfrac{1.05 \\times 10^{-34}}{10^{-10}} \\approx 1.05 \\times 10^{-24}\\text{ N}\\cdot\\text{s}$.",
+      "explanation2": "Momentum uncertainty has units of $\\text{kg m s}^{-1}$, which is equivalent to $\\text{N}\\cdot\\text{s}$. Atomic-scale confinement always gives a momentum spread on the order of $10^{-24}\\text{ N}\\cdot\\text{s}$, so option B is the correct repaired answer.",
+      "needs_review": false,
+      "review_reason": "Repaired from duplicate complete source items in chunks 088/091; original broken version had incorrect J.s units."
+    },
+    "justification": "The same question appears multiple times elsewhere in the dataset with proper momentum units and a stable correct answer of B."
+  },
+  {
+    "id": "sir-zohaib-094-006",
+    "status": "FIXED",
+    "patch": {
+      "question_text": "Determine the minimum uncertainty in the position of a particle of mass $5\\text{ g}$ moving with a speed of $2\\text{ m s}^{-1}$. The momentum can be determined to an accuracy of 1 part in a thousand.",
+      "options": [
+        {
+          "key": "A",
+          "text": "$5.27 \\times 10^{-30}\\text{ m}$"
+        },
+        {
+          "key": "B",
+          "text": "$5.27 \\times 10^{-29}\\text{ m}$"
+        },
+        {
+          "key": "C",
+          "text": "$5.27 \\times 10^{-28}\\text{ m}$"
+        },
+        {
+          "key": "D",
+          "text": "$5.27 \\times 10^{-31}\\text{ m}$"
+        }
+      ],
+      "correct_option": "A",
+      "explanation1": "The particle momentum is $p = mv = 0.005 \\times 2 = 0.01\\text{ kg m s}^{-1}$. Since the accuracy is 1 part in 1000, $\\Delta p = 10^{-3}p = 10^{-5}\\text{ kg m s}^{-1}$. Using $\\Delta x\\,\\Delta p \\ge \\hbar/2$, we get $\\Delta x_{\\min} = \\dfrac{1.055 \\times 10^{-34}}{2 \\times 10^{-5}} \\approx 5.27 \\times 10^{-30}\\text{ m}$.",
+      "explanation2": "This item was originally a 5-option question whose correct result was not present in the visible A-D set. Rewriting it as a clean 4-option MCQ gives the physically correct minimum position uncertainty of about $5.3 \\times 10^{-30}\\text{ m}$.",
+      "needs_review": false,
+      "review_reason": "Rewritten into a genuine 4-option MCQ from first principles because the original visible options omitted the correct result."
+    },
+    "justification": "The stem is complete and solvable; only the visible answer set was broken. A safe 4-option repair can be built from the exact uncertainty calculation."
+  },
+  {
+    "id": "sir-zohaib-097-005",
+    "status": "FIXED",
+    "patch": {
+      "question_text": "If the half-life of a radioactive substance is $20\\text{ minutes}$, then the percentage decay in $1\\text{ hour}$ is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "$50\\%$"
+        },
+        {
+          "key": "B",
+          "text": "$75\\%$"
+        },
+        {
+          "key": "C",
+          "text": "$87.5\\%$"
+        },
+        {
+          "key": "D",
+          "text": "$93.75\\%$"
+        }
+      ],
+      "correct_option": "C",
+      "explanation1": "One hour is $60$ minutes, which is $3$ half-lives. After $3$ half-lives the remaining fraction is $\\left(\\tfrac12\\right)^3 = \\tfrac18 = 12.5\\%$. Therefore the percentage that has decayed is $100\\% - 12.5\\% = 87.5\\%$.",
+      "explanation2": "Every $20$ minutes the undecayed amount halves. So the sequence is $100\\% \\to 50\\% \\to 25\\% \\to 12.5\\%$ remaining after an hour. Hence the decay is $87.5\\%$, making option C correct.",
+      "needs_review": false,
+      "review_reason": "Rewritten into a genuine 4-option MCQ because the original answer set did not contain the correct decay percentage."
+    },
+    "justification": "The physics is straightforward and deterministic; only the options were defective."
+  },
+  {
+    "id": "sir-zohaib-101-001",
+    "status": "UNSALVAGEABLE",
+    "patch": null,
+    "justification": "The question explicitly depends on a missing circuit diagram. The visible text is insufficient to reconstruct the topology safely, so the item should remain excluded."
+  },
+  {
+    "id": "sir-zohaib-101-002",
+    "status": "FIXED",
+    "patch": {
+      "question_text": "The half-life of radium is $1600$ years. If $160\\text{ g}$ of radium is initially present, how much will remain undecayed after $80000$ years?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.42 \\times 10^{-13}\\text{ g}$"
+        },
+        {
+          "key": "B",
+          "text": "$5\\text{ g}$"
+        },
+        {
+          "key": "C",
+          "text": "$10\\text{ g}$"
+        },
+        {
+          "key": "D",
+          "text": "$80\\text{ g}$"
+        }
+      ],
+      "correct_option": "A",
+      "explanation1": "The number of half-lives is $n = \\dfrac{80000}{1600} = 50$. The remaining mass is $m = 160\\left(\\tfrac12\\right)^{50}\\text{ g} \\approx 1.42 \\times 10^{-13}\\text{ g}$.",
+      "explanation2": "After every $1600$ years the mass halves. Repeating that process $50$ times leaves an extremely tiny amount, not a whole-number gram value. The correct remaining mass is approximately $1.42 \\times 10^{-13}\\text{ g}$.",
+      "needs_review": false,
+      "review_reason": "Rewritten into a genuine 4-option MCQ because the original visible options omitted the correct answer and likely relied on a removed fifth option."
+    },
+    "justification": "The stem is complete and the correct value follows exactly from radioactive decay. The original A-D set was broken because the correct answer had been lost."
+  },
+  {
+    "id": "sir-zohaib-101-003",
+    "status": "FIXED",
+    "patch": {
+      "question_text": "The wavelength of the first line of the Balmer series is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\dfrac{4}{3R}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\dfrac{9}{5R}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\dfrac{36}{5R}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\dfrac{9R}{5}$"
+        }
+      ],
+      "correct_option": "C",
+      "explanation1": "The first Balmer line corresponds to the transition $n=3 \\to n=2$. Using the Rydberg formula, $\\dfrac{1}{\\lambda} = R\\left(\\dfrac{1}{2^2} - \\dfrac{1}{3^2}\\right) = R\\left(\\dfrac14 - \\dfrac19\\right) = \\dfrac{5R}{36}$. Hence $\\lambda = \\dfrac{36}{5R}$.",
+      "explanation2": "Balmer-series lines end at $n=2$, and the first line starts from $n=3$. Evaluating the Rydberg expression gives $1/\\lambda = 5R/36$, so the wavelength is $36/(5R)$.",
+      "needs_review": false,
+      "review_reason": "Rewritten into a genuine 4-option MCQ because the original visible options omitted the correct expression."
+    },
+    "justification": "This is a standard, fully solvable Rydberg-formula item; only the visible answer set was defective."
+  },
+  {
+    "id": "sir-zohaib-102-006",
+    "status": "FIXED",
+    "patch": {
+      "question_text": "The half-life of a radioactive substance is $6.93\\text{ s}$. Calculate its decay constant.",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.1\\text{ s}^{-1}$"
+        },
+        {
+          "key": "B",
+          "text": "$0.231\\text{ s}^{-1}$"
+        },
+        {
+          "key": "C",
+          "text": "$0.693\\text{ s}^{-1}$"
+        },
+        {
+          "key": "D",
+          "text": "$2.31\\text{ s}^{-1}$"
+        }
+      ],
+      "correct_option": "A",
+      "explanation1": "For radioactive decay, $\\lambda = \\dfrac{\\ln 2}{T_{1/2}}$. Thus $\\lambda = \\dfrac{0.693}{6.93\\text{ s}} = 0.1\\text{ s}^{-1}$.",
+      "explanation2": "The decay constant is inversely related to half-life. Dividing $0.693$ by $6.93\\text{ s}$ gives $0.1\\text{ s}^{-1}$, so option A is the correct repaired answer.",
+      "needs_review": false,
+      "review_reason": "Rewritten into a genuine 4-option MCQ because the original visible options omitted the correct value, which had been a removed fifth option."
+    },
+    "justification": "The stem is complete and mathematically unambiguous; only the answer set was broken by loss of the correct fifth option."
+  }
+]

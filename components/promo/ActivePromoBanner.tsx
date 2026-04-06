@@ -29,7 +29,7 @@ export default function ActivePromoBanner({ className }: ActivePromoBannerProps)
             {promo.label}
           </p>
           <p className="mt-1 text-body font-semibold text-text-primary">
-            {promo.discountPercent}% off all bundles is unlocked on this device.
+            {promo.discountPercent}% off bundles is active on this device.
           </p>
           <p className="mt-1 text-body-sm text-text-secondary">{promo.message}</p>
         </div>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics XI Notes - SHM, Waves & Sound</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --container-bg: #161b22;
+            --text-color: #c9d1d9;
+            --heading-color: #58a6ff;
+            --accent-primary: #3fb950;
+            --accent-secondary: #f0883e;
+            --math-color: #79c0ff;
+            --border-color: #30363d;
+            --card-bg: #21262d;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--text-color);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 10px 0;
+        }
+
+        h1 span.highlight {
+            color: var(--heading-color);
+            font-weight: 800;
+        }
+
+        h2.subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-primary);
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+
+        .youtube-link {
+            display: inline-block;
+            background: rgba(240, 136, 62, 0.1);
+            color: var(--accent-secondary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        h3.section-title {
+            color: var(--heading-color);
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        ul.notes-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul.notes-list > li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        ul.notes-list > li:hover {
+            transform: translateX(5px);
+            color: #fff;
+        }
+
+        ul.notes-list > li::before {
+            content: "❖";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent-primary);
+            font-size: 1.1rem;
+        }
+
+        /* --- Math Formatting --- */
+        .math {
+            font-family: 'Noto Serif', serif;
+            color: var(--math-color);
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        .math-symbol {
+            font-style: normal;
+        }
+
+        .fraction {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.85em;
+            margin: 0 0.3em;
+        }
+
+        .fraction > span {
+            display: block;
+            padding: 0.1em;
+        }
+
+        .fraction .numerator {
+            border-bottom: 1px solid var(--math-color);
+        }
+
+        .sqrt {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 0.1em;
+        }
+
+        .sqrt::before {
+            content: "\221A";
+            font-style: normal;
+            font-weight: bold;
+        }
+
+        .radicand {
+            border-top: 1px solid var(--math-color);
+            padding: 0 0.1em;
+            margin-left: -0.1em;
+        }
+
+        /* --- Table / Combinations Box --- */
+        .combinations-box {
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent-secondary);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+
+        .combinations-title {
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .combinations-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .combinations-table th {
+            background: #d2b48c; /* Tan color from original */
+            color: #000;
+            padding: 8px;
+            font-size: 0.9rem;
+            border: 1px solid #b89b74;
+        }
+
+        .combinations-table td {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            font-family: 'Noto Serif', serif;
+            color: var(--math-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #8b949e;
+        }
+
+        .page-badge {
+            background: var(--accent-secondary);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.4rem; }
+            h2.subtitle { font-size: 1rem; }
+            .fraction { font-size: 0.75em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><span class="highlight">MDCAT & ECAT</span> PREPARATION NOTES</h1>
+        <h2 class="subtitle">Fast revision course Physics XI Chap 06</h2>
+        <div class="youtube-link">(For more information: YouTube channel: Physics Lover Academy)</div>
+    </header>
+
+    <h3 class="section-title">Shortcut tricks & key points (SHM waves & Sound)</h3>
+
+    <ul class="notes-list">
+        <li>Periodic motion is the motion in which a body has constant time period.</li>
+        <li>Simple harmonic motion and uniform circular motion, both are periodic motions.</li>
+        <li>In case of SHM, the phase difference between displacement & velocity of particle is <span class="math">90&deg;</span> or <span class="math"><span class="fraction"><span class="numerator">&pi;</span><span>2</span></span></span> rad. The phase difference between displacement & acceleration of particle is <span class="math">180&deg;</span> or <span class="math">&pi;</span> rad. The phase difference between acceleration & velocity of particle is <span class="math">90&deg;</span> or <span class="math"><span class="fraction"><span class="numerator">&pi;</span><span>2</span></span></span> rad. Instantaneous velocity: <span class="math">v<sub>ins</sub> = x<sub>0</sub>&omega;<span class="sqrt"><span class="radicand">x<sub>0</sub><sup>2</sup> - x<sup>2</sup></span></span></span> &amp; <span class="math">v<sub>max</sub> = &plusmn; x<sub>0</sub>&omega;</span></li>
+        <li>SHM must be harmonic and periodic. Total energy of oscillating particle in SHM is <span class="math">E = <span class="fraction"><span class="numerator">1</span><span>2</span></span> kx<sub>0</sub><sup>2</sup></span></li>
+        <li>The oscillations in which amplitude (or energy) gradually decreases with time are called Damped oscillations.</li>
+        <li>The oscillations in which amplitude (or energy) remains same are called Un-damped oscillations.</li>
+        <li>Time period (and frequency) of spring block system depend upon mass. <span class="math">T = 2&pi;<span class="sqrt"><span class="radicand"><span class="fraction"><span class="numerator">m</span><span>k</span></span></span></span></span>, k = spring constant (<span class="math">T = <span class="fraction"><span class="numerator">1</span><span>f</span></span></span>)</li>
+        <li>Time period (and frequency) of simple pendulum does not depend upon mass of bob. <span class="math">T = 2&pi;<span class="sqrt"><span class="radicand"><span class="fraction"><span class="numerator">l</span><span>g</span></span></span></span></span> where <span class="math">l = length</span></li>
+        <li>A wave is a traveling disturbance that transfers energy and momentum.</li>
+        <li>The waves which require medium for propagation are called mechanical waves.</li>
+        <li>The waves which do not require medium for propagation are called non mechanical/electromagnetic waves.</li>
+        <li>Longitudinal waves are those in which particles of medium vibrate parallel to the direction of wave propagation.</li>
+        <li>Transverse waves are those in which particles of medium vibrate perpendicular to the direction of wave propagation. Such as String waves, water waves, light waves, radio waves, X-rays and gamma rays.</li>
+        <li>Speed of waves in string is <span class="math">v = <span class="sqrt"><span class="radicand"><span class="fraction"><span class="numerator">T</span><span>&mu;</span></span></span></span></span> where <span class="math">&mu;</span> = mass per unit length and T = tension in string.</li>
+    </ul>
+
+    <div class="combinations-box">
+        <div class="combinations-title">Series & parallel combination of springs: =></div>
+        <table class="combinations-table">
+            <thead>
+                <tr>
+                    <th>Quantity</th>
+                    <th>In Parallel</th>
+                    <th>In Series</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Equivalent spring constant</td>
+                    <td>k<sub>eq</sub> = k<sub>1</sub> + k<sub>2</sub></td>
+                    <td>
+                        <span class="fraction"><span class="numerator">1</span><span>k<sub>eq</sub></span></span> = 
+                        <span class="fraction"><span class="numerator">1</span><span>k<sub>1</sub></span></span> + 
+                        <span class="fraction"><span class="numerator">1</span><span>k<sub>2</sub></span></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <ul class="notes-list">
+        <li>All transverse waves (either mechanical or electromagnetic) can be polarized.<br>When a wave is reflected from a denser medium (or fixed end) it suffers phase change of <span class="math">180&deg;</span> or <span class="math">&pi;</span> rad.</li>
+        <li>Sound waves are mechanical as well as longitudinal. Frequency range of sound: (Infrasonic: <span class="math">f &lt; 20 Hz</span>) (Audible frequency: whose frequency from <span class="math">20Hz</span> to <span class="math">20000 Hz</span> and ultrasonic: <span class="math">f &gt; 20000 Hz</span>)</li>
+        <li>Speed of waves depend upon the properties of medium. As Speed of sound by Newton's formula <span class="math">v = <span class="sqrt"><span class="radicand"><span class="fraction"><span class="numerator">E</span><span>&rho;</span></span></span></span></span> where E = Modulus of elasticity and <span class="math">&rho;</span> = density. Laplace correction in speed of sound <span class="math">v = <span class="sqrt"><span class="radicand"><span class="fraction"><span class="numerator">&gamma;P</span><span>&rho;</span></span></span></span> = <span class="sqrt"><span class="radicand"><span class="fraction"><span class="numerator">&gamma;RT</span><span>M</span></span></span></span></span>. <span class="math">v<sub>T</sub> = v<sub>0</sub> + 0.6&Delta;t</span></li>
+        <li>Speed of sound does not depend upon pressure but changes with change in temperature in a gas. <span class="math">v &prop; <span class="sqrt"><span class="radicand">T</span></span></span></li>
+        <li>Sound waves do not pass through vacuum. Speed of sound is greatest in solid.</li>
+        <li>Frequency, phase and color does not change by change medium.</li>
+        <li>Fundamental frequency: <span class="math">f<sub>1</sub> = <span class="fraction"><span class="numerator">v</span><span>2L</span></span></span>. Frequency in n<sup>th</sup> harmonic <span class="math">f<sub>n</sub> = <span class="fraction"><span class="numerator">nv</span><span>2L</span></span> = <span class="fraction"><span class="numerator">n</span><span>2L</span></span><span class="sqrt"><span class="radicand"><span class="fraction"><span class="numerator">T</span><span>&mu;</span></span></span></span></span> and wavelength <span class="math">&lambda;<sub>n</sub> = <span class="fraction"><span class="numerator">2L</span><span>n</span></span></span></li>
+        <li>In standing waves: (i) Energy does not transport (ii) All the particles do not vibrate with same amplitude (iii) Those points whose amplitude is zero are called Nodes (iv) Those points whose amplitude is maximum are called Antinodes. (v) All the particles vibrating between consecutive nodes are in same phase. (vi) Distance between two consecutive nodes or antinodes is <span class="math"><span class="fraction"><span class="numerator">&lambda;</span><span>2</span></span></span> (vii) Distance between adjacent node and antinode is <span class="math"><span class="fraction"><span class="numerator">&lambda;</span><span>4</span></span></span></li>
+        <li>Stationary waves can also be produced in sound waves, as in organ pipes.</li>
+        <li>Open pipe: Fundamental frequency: <span class="math">f<sub>1</sub> = <span class="fraction"><span class="numerator">v</span><span>2L</span></span></span> and <span class="math">f<sub>n</sub> = n f<sub>n</sub></span> (All the harmonics are present)</li>
+        <li>Closed pipe: Fundamental frequency: <span class="math">f<sub>1</sub> = <span class="fraction"><span class="numerator">v</span><span>4L</span></span></span> and <span class="math">f<sub>n</sub> = n f<sub>n</sub></span> where n = 1,3,5 (Odd harmonics are present)</li>
+        <li>Beat phenomenon is the result of superposition of two sound waves of slightly different frequency. <span class="math">f<sub>b</sub> = f<sub>1</sub> - f<sub>2</sub></span></li>
+        <li>Energy (as well as Power and intensity) of waves directly depends upon square of amplitude. <span class="math">I &prop; (amplitude)<sup>2</sup></span></li>
+        <li>Apparent change in frequency of sound due to relative motion between source & observer can be found by Doppler's effect: <span class="math">f' = (<span class="fraction"><span class="numerator">v &plusmn; v<sub>o</sub></span><span>v &plusmn; v<sub>s</sub></span></span>)f</span></li>
+        <li>Doppler's is also applicable for light waves.</li>
+    </ul>
+
+    <footer>
+        <div>COMPOSED BY: ENGR. ZUHAIB AHMED BHATTI (B.E MECHANICAL & MSC. PHYSICS)</div>
+        <div class="page-badge">1</div>
+    </footer>
+</div>
+
+</body>
+</html>

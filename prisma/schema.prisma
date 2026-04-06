@@ -346,6 +346,17 @@ model Purchase {
   @@index([userId, status])
 }
 
+model PromoCode {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  label           String
+  message         String
+  discountPercent Int
+  enabled         Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
 model SiteSetting {
   key   String @id
   value String

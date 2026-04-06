@@ -71,7 +71,7 @@ export async function POST(request: Request) {
       const baseAmount = siteSettings.bundlePrices[bundleType as keyof typeof siteSettings.bundlePrices]
         ?? getBundleOfferPrice(bundleType)
         ?? BUNDLE_TYPES[bundleType as keyof typeof BUNDLE_TYPES].price;
-      const promo = resolvePromoCampaign(promoCode, siteSettings);
+      const promo = await resolvePromoCampaign(promoCode);
       amount = applyPromoDiscount(baseAmount, promo);
     } else if (bookIds.length > 0) {
       const books = await prisma.book.findMany({

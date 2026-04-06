@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSiteSettings } from "@/lib/settings";
 import { resolvePromoCampaign } from "@/lib/promo-server";
 
 export async function GET(request: NextRequest) {
   try {
     const code = request.nextUrl.searchParams.get("code");
-    const settings = await getSiteSettings();
-    const promo = resolvePromoCampaign(code, settings);
+    const promo = await resolvePromoCampaign(code);
 
     return NextResponse.json({
       valid: Boolean(promo),

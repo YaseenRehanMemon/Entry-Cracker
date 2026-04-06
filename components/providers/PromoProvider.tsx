@@ -17,6 +17,11 @@ interface PromoContextValue {
   promo: ActivePromoCampaign | null;
   promoCode: string | null;
   loading: boolean;
+  applying: boolean;
+  applyPromoCode: (code: string) => Promise<{
+    ok: boolean;
+    reason: "applied" | "already_applied" | "invalid";
+  }>;
   clearPromo: () => void;
 }
 
@@ -24,6 +29,8 @@ const PromoContext = createContext<PromoContextValue>({
   promo: null,
   promoCode: null,
   loading: true,
+  applying: false,
+  applyPromoCode: async () => ({ ok: false, reason: "invalid" }),
   clearPromo: () => {},
 });
 
@@ -48,6 +55,7 @@ export function PromoProvider({ children }: { children: React.ReactNode }) {
   const [promo, setPromo] = useState<ActivePromoCampaign | null>(null);
   const [promoCode, setPromoCode] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [applying, setApplying] = useState(false);
   const requestIdRef = useRef(0);
 
   const clearPromo = useCallback(() => {
@@ -55,6 +63,37 @@ export function PromoProvider({ children }: { children: React.ReactNode }) {
     setPromo(null);
     setPromoCode(null);
   }, []);
+
+  const applyPromoCode = useCallback(async (rawCode: string) => {
+    const code = normalizePromoCode(rawCode);
+
+    if (!code) {
+      return { ok: false, reason: "invalid" as const };
+    }
+
+    if (promoCode === code && promo) {
+      return { ok: true, reason: "already_applied" as const };
+    }
+
+    setApplying(true);
+
+    try {
+      const data = await fetchPromo(code);
+
+      if (!data.valid || !data.promo) {
+        return { ok: false, reason: "invalid" as const };
+      }
+
+      localStorage.setItem(PROMO_STORAGE_KEY, data.promo.code);
+      setPromo(data.promo);
+      setPromoCode(data.promo.code);
+      return { ok: true, reason: "applied" as const };
+    } catch {
+      return { ok: false, reason: "invalid" as const };
+    } finally {
+      setApplying(false);
+    }
+  }, [promo, promoCode]);
 
   useEffect(() => {
     const queryPromo = normalizePromoCode(searchParams.get("promo"));
@@ -110,8 +149,8 @@ export function PromoProvider({ children }: { children: React.ReactNode }) {
   }, [clearPromo, searchParams, toast]);
 
   const value = useMemo(
-    () => ({ promo, promoCode, loading, clearPromo }),
-    [promo, promoCode, loading, clearPromo]
+    () => ({ promo, promoCode, loading, applying, applyPromoCode, clearPromo }),
+    [promo, promoCode, loading, applying, applyPromoCode, clearPromo]
   );
 
   return <PromoContext.Provider value={value}>{children}</PromoContext.Provider>;

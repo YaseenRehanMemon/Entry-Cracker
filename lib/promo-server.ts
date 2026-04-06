@@ -1,43 +1,66 @@
-import { getSiteSettings, type SiteSettings } from "@/lib/settings";
+import { prisma } from "@/lib/db";
 import {
   clampDiscountPercent,
   normalizePromoCode,
   type ActivePromoCampaign,
 } from "@/lib/promo";
 
-export function getActivePromoCampaign(settings: SiteSettings): ActivePromoCampaign | null {
-  const code = normalizePromoCode(settings.promoCampaign.code);
-  const discountPercent = clampDiscountPercent(settings.promoCampaign.discountPercent);
-
-  if (!settings.promoCampaign.enabled || !code || discountPercent <= 0) {
-    return null;
-  }
+function serializePromoCode(promo: {
+  id: string;
+  code: string;
+  label: string;
+  message: string;
+  discountPercent: number;
+}) {
+  const code = normalizePromoCode(promo.code);
+  const discountPercent = clampDiscountPercent(promo.discountPercent);
 
   return {
+    id: promo.id,
     code,
-    label: settings.promoCampaign.label.trim() || code,
+    label: promo.label.trim() || code,
     message:
-      settings.promoCampaign.message.trim() ||
-      `${discountPercent}% off all bundles unlocked. Let's crack it.`,
+      promo.message.trim() ||
+      `${discountPercent}% off all bundles unlocked.`,
     discountPercent,
-  };
+    appliesTo: "BUNDLES" as const,
+  } satisfies ActivePromoCampaign;
 }
 
-export function resolvePromoCampaign(
-  inputCode: string | null | undefined,
-  settings: SiteSettings
-) {
-  const activePromo = getActivePromoCampaign(settings);
+export async function getActivePromoCampaigns() {
+  const promos = await prisma.promoCode.findMany({
+    where: { enabled: true },
+    orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }],
+  });
+
+  return promos
+    .map(serializePromoCode)
+    .filter((promo) => promo.code && promo.discountPercent > 0);
+}
+
+export async function resolvePromoCampaign(inputCode: string | null | undefined) {
   const normalizedCode = normalizePromoCode(inputCode);
 
-  if (!activePromo || !normalizedCode) {
+  if (!normalizedCode) {
     return null;
   }
 
-  return activePromo.code === normalizedCode ? activePromo : null;
-}
+  const promo = await prisma.promoCode.findUnique({
+    where: { code: normalizedCode },
+    select: {
+      id: true,
+      code: true,
+      label: true,
+      message: true,
+      discountPercent: true,
+      enabled: true,
+    },
+  });
 
-export async function getResolvedPromoCampaign(inputCode: string | null | undefined) {
-  const settings = await getSiteSettings();
-  return resolvePromoCampaign(inputCode, settings);
+  if (!promo?.enabled) {
+    return null;
+  }
+
+  const serialized = serializePromoCode(promo);
+  return serialized.discountPercent > 0 ? serialized : null;
 }

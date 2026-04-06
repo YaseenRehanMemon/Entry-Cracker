@@ -20,7 +20,7 @@ export async function GET(request: Request) {
     const userId = session?.user?.id;
     const role = session?.user?.role || "USER";
     const siteSettings = await getSiteSettings();
-    const promo = resolvePromoCampaign(new URL(request.url).searchParams.get("promo"), siteSettings);
+    const promo = await resolvePromoCampaign(new URL(request.url).searchParams.get("promo"));
 
     const [books, accessibleIds, pendingPurchases] = await Promise.all([
       prisma.book.findMany({
