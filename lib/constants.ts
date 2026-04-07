@@ -61,6 +61,16 @@ export const BUNDLE_TYPES = {
     price: 549,
     examSlug: "net",
   },
+  SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE: {
+    id: "SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE",
+    label: "Sir Zuhaib MDCAT ECAT Complete Physics Bundle",
+    shortLabel: "Sir Zuhaib Physics",
+    badgeLabel: "ZUHAIB PHYSICS",
+    description: "Includes Sir Zuhaib Physics MCQs and notes for MDCAT and ECAT students.",
+    price: 699,
+    originalPrice: 999,
+    examSlug: "zuhaib-physics",
+  },
   FULL_ACCESS: {
     id: "FULL_ACCESS",
     label: "Full Access",

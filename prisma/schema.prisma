@@ -69,7 +69,6 @@ model GuestPracticeAttempt {
   @@index([guestPracticeSessionId, createdAt])
   @@index([chapterId, createdAt])
   @@index([bookId, createdAt])
-  @@unique([guestPracticeSessionId, questionId])
 }
 
 model ChapterReport {
@@ -143,14 +142,41 @@ model Book {
   slug          String           @unique
   description   String?
   coverColor    String           @default("#1152d4")
+  type          String           @default("MCQ")  // MCQ, NOTES
   subjectId     String
   price         Int              @default(0)
+  paymentBankName String?
+  paymentAccountTitle String?
+  paymentAccountNumber String?
   isComingSoon  Boolean          @default(false)
   subject       Subject          @relation(fields: [subjectId], references: [id])
   chapters      Chapter[]
+  notes         BookNote[]
   purchases     Purchase[]
   userAccess    UserBookAccess[]
   flpSessions   FlpSession[]
+}
+
+model BookNote {
+  id           String   @id @default(cuid())
+  bookId       String
+  slug         String
+  label        String
+  title        String
+  chapter      String
+  subject      String
+  exam         String
+  teacherName  String
+  sortOrder    Int
+  chapterSlugs String[]
+  blocks       Json
+  sourceIssues Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  book         Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([bookId, slug])
+  @@index([bookId, sortOrder])
 }
 
 model Chapter {

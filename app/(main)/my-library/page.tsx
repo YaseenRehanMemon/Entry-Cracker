@@ -25,6 +25,9 @@ export default async function MyLibraryPage() {
         chapters: {
           include: { _count: { select: { questions: true } } },
         },
+        _count: {
+          select: { notes: true },
+        },
       },
     }),
     getUserAccessibleBookIds(userId, role),
@@ -42,13 +45,22 @@ export default async function MyLibraryPage() {
       name: book.name,
       questionCount: getTotalQuestionCount(book),
       chapterCount: book.chapters.length,
+      noteCount: (book as any)._count?.notes ?? 0,
+      type: (book as any).type,
       structured: hasMeaningfulChapterStructure(book.chapters),
       exam: book.subject.exam.name,
       subject: book.subject.name,
     }))
     .sort((a, b) => {
+      // Notes usually go after MCQs or keep alphabetical
+      if (a.type !== b.type) return a.type === "MCQ" ? -1 : 1;
       if (a.structured !== b.structured) return a.structured ? -1 : 1;
-      if (b.questionCount !== a.questionCount) return b.questionCount - a.questionCount;
+      if (b.type === "MCQ" && a.type === "MCQ" && b.questionCount !== a.questionCount) {
+        return b.questionCount - a.questionCount;
+      }
+      if (b.type === "NOTES" && a.type === "NOTES" && b.noteCount !== a.noteCount) {
+        return b.noteCount - a.noteCount;
+      }
       return a.name.localeCompare(b.name);
     });
 
@@ -58,7 +70,7 @@ export default async function MyLibraryPage() {
         <div>
           <h1 className="text-h1 text-text-primary">My Library</h1>
           <p className="text-body text-text-secondary mt-1">
-            Your purchased books live here. Explore more only when you want additional books.
+            Your purchased books and notes live here.
           </p>
         </div>
         <Link href="/library">
@@ -76,7 +88,7 @@ export default async function MyLibraryPage() {
               <Play className="h-5 w-5 fill-current" />
             </div>
             <div>
-              <p className="text-[10px] font-bold text-accent uppercase tracking-widest">Continue</p>
+              <p className="text-[10px] font-bold text-accent uppercase tracking-widest">Continue MCQs</p>
               <h3 className="text-body font-bold text-text-primary">{lastSession.chapter.book.name}</h3>
               <p className="text-caption text-text-secondary">
                 {lastSession.chapter.name.split(" - ")[0]} • Q {lastSession.currentIndex + 1}/{lastSession.totalQuestions}
@@ -100,24 +112,41 @@ export default async function MyLibraryPage() {
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
                     {book.exam} · {book.subject}
                   </p>
-                  <h3 className="text-body font-semibold text-text-primary mt-1">{book.name}</h3>
+                  <div className="flex items-center gap-2 mt-1">
+                    <h3 className="text-body font-semibold text-text-primary truncate">{book.name}</h3>
+                    {book.type === "NOTES" && (
+                      <span className="shrink-0 px-1.5 py-0.5 rounded bg-info/10 text-info text-[9px] font-bold uppercase tracking-wider border border-info/20">
+                        Notes
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <ArrowRight className="h-4 w-4 text-text-tertiary shrink-0" />
               </div>
 
               <div className="mt-3 flex items-center gap-2 text-[11px] text-text-secondary flex-wrap">
-                {book.structured && (
+                {book.type === "MCQ" ? (
                   <>
-                    <span>{book.chapterCount} chapters</span>
-                    <span className="w-0.5 h-0.5 rounded-full bg-border-default" />
+                    {book.structured && (
+                      <>
+                        <span>{book.chapterCount} chapters</span>
+                        <span className="w-0.5 h-0.5 rounded-full bg-border-default" />
+                      </>
+                    )}
+                    <span>{book.questionCount.toLocaleString()} MCQs</span>
                   </>
+                ) : (
+                  <span>{book.noteCount} note units</span>
                 )}
-                <span>{book.questionCount.toLocaleString()} MCQs</span>
               </div>
 
               <div className="mt-4 pt-3 border-t border-border-default/60 flex items-center justify-between">
-                <span className="text-[11px] font-medium text-text-secondary">Open book</span>
-                <span className="text-[11px] font-semibold text-accent">Start</span>
+                <span className="text-[11px] font-medium text-text-secondary">
+                  {book.type === "MCQ" ? "Open book" : "Read notes"}
+                </span>
+                <span className="text-[11px] font-semibold text-accent">
+                  {book.type === "MCQ" ? "Start" : "Open"}
+                </span>
               </div>
             </Link>
           ))}

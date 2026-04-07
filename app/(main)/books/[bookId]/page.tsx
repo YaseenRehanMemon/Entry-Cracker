@@ -1,22 +1,23 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Lock } from "lucide-react";
+import { BookOpen, Lock, NotebookTabs } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import ChapterGrid from "@/components/book/ChapterGrid";
 import BookPurchaseSection from "@/components/book/BookPurchaseSection";
 import { hasBookAccess as checkBookAccess } from "@/lib/access";
 import { getCachedBook } from "@/lib/cached-queries";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, resolvePaymentDetails } from "@/lib/settings";
 import {
   getBundleIdForExam,
   getEffectiveBookPrice,
   getTotalQuestionCount,
   hasMeaningfulChapterStructure,
 } from "@/lib/catalog";
+import { hasNotesForBook } from "@/lib/teacher-notes";
 
 const baseUrl = "https://mcq360.com";
 
@@ -40,6 +41,38 @@ export async function generateMetadata({ params }: BookDetailPageProps): Promise
     const subjectName = book.subject.name;
     const totalChapters = book.chapters.length;
     const totalQuestions = getTotalQuestionCount(book);
+
+    if (book.type === "NOTES") {
+      const notesCount = book._count?.notes ?? 0;
+      return {
+        title: `${book.name} | ${subjectName} ${examName} Notes | MCQ360`,
+        description: `Read ${notesCount} digital note units from ${book.name} for ${examName} ${subjectName}. Teacher-authored notes with formulas, examples, and revision points.`,
+        openGraph: {
+          title: `${book.name} - ${subjectName} ${examName} Notes`,
+          description: `${notesCount} digital note units for ${examName} ${subjectName}.`,
+          url: `${baseUrl}/books/${bookId}`,
+          type: "website",
+          locale: "en_PK",
+          images: [
+            {
+              url: `${baseUrl}/og-image.png`,
+              width: 1200,
+              height: 630,
+              alt: `${book.name} - MCQ360`,
+            },
+          ],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: `${book.name} - ${subjectName} Notes`,
+          description: `${notesCount} digital note units for ${examName}.`,
+          images: [`${baseUrl}/og-image.png`],
+        },
+        alternates: {
+          canonical: `${baseUrl}/books/${bookId}`,
+        },
+      };
+    }
 
     return {
       title: `${book.name} MCQs | ${subjectName} ${examName} Practice | MCQ360`,
@@ -94,6 +127,11 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
   const book = await getCachedBook(bookId);
   if (!book) notFound();
 
+  // If this is a NOTES book, redirect to its dedicated notes list view
+  if (book.type === "NOTES") {
+    redirect(`/books/${bookId}/notes`);
+  }
+
   const hasBookAccessResult = userId ? await checkBookAccess(userId, role, bookId) : false;
   const siteSettings = await getSiteSettings();
 
@@ -116,61 +154,67 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
 
   // Get per-chapter + book-level attempt stats via DB aggregation (only if logged in)
   let chapterStatsMap = new Map<string, { solved: number; correct: number; total: number }>();
-  let bookTotals: { solved: bigint; correct: bigint; total: bigint }[] = [
-    { solved: BigInt(0), correct: BigInt(0), total: BigInt(0) },
-  ];
+  let totalSolved = 0;
+  let totalCorrect = 0;
+  let totalAttempts = 0;
 
   if (userId) {
-    const [chapterStatsRaw, bookTotalsRaw] = await Promise.all([
-      prisma.$queryRaw<
-        { chapterId: string; solved: bigint; correct: bigint; total: bigint }[]
-      >`
-        SELECT
-          q."chapterId",
-          COUNT(DISTINCT ua."questionId")               AS solved,
-          COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
-          COUNT(*)                                       AS total
-        FROM "UserAttempt" ua
-        JOIN "Question" q  ON q.id  = ua."questionId"
-        JOIN "Chapter"  ch ON ch.id = q."chapterId"
-        WHERE ua."userId" = ${userId}
-          AND ch."bookId" = ${bookId}
-        GROUP BY q."chapterId"
-      `,
-      prisma.$queryRaw<[{ solved: bigint; correct: bigint; total: bigint }]>`
-        SELECT
-          COUNT(DISTINCT ua."questionId")               AS solved,
-          COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
-          COUNT(*)                                       AS total
-        FROM "UserAttempt" ua
-        JOIN "Question" q  ON q.id  = ua."questionId"
-        JOIN "Chapter"  ch ON ch.id = q."chapterId"
-        WHERE ua."userId" = ${userId}
-          AND ch."bookId" = ${bookId}
-      `,
-    ]);
-    
-    chapterStatsMap = new Map(
-      chapterStatsRaw.map((r) => [r.chapterId, {
-        solved: Number(r.solved),
-        correct: Number(r.correct),
-        total: Number(r.total),
-      }])
-    );
-    bookTotals = bookTotalsRaw;
+    try {
+      const [chapterStatsRaw, bookTotalsRaw] = await Promise.all([
+        prisma.$queryRaw<any[]>`
+          SELECT
+            q."chapterId",
+            COUNT(DISTINCT ua."questionId")               AS solved,
+            COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+            COUNT(*)                                       AS total
+          FROM "UserAttempt" ua
+          JOIN "Question" q  ON q.id  = ua."questionId"
+          JOIN "Chapter"  ch ON ch.id = q."chapterId"
+          WHERE ua."userId" = ${userId}
+            AND ch."bookId" = ${bookId}
+          GROUP BY q."chapterId"
+        `,
+        prisma.$queryRaw<any[]>`
+          SELECT
+            COUNT(DISTINCT ua."questionId")               AS solved,
+            COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+            COUNT(*)                                       AS total
+          FROM "UserAttempt" ua
+          JOIN "Question" q  ON q.id  = ua."questionId"
+          JOIN "Chapter"  ch ON ch.id = q."chapterId"
+          WHERE ua."userId" = ${userId}
+            AND ch."bookId" = ${bookId}
+        `,
+      ]);
+      
+      chapterStatsMap = new Map(
+        chapterStatsRaw.map((r) => [r.chapterId, {
+          solved: Number(r.solved ?? 0),
+          correct: Number(r.correct ?? 0),
+          total: Number(r.total ?? 0),
+        }])
+      );
+
+      if (bookTotalsRaw?.[0]) {
+        totalSolved = Number(bookTotalsRaw[0].solved ?? 0);
+        totalCorrect = Number(bookTotalsRaw[0].correct ?? 0);
+        totalAttempts = Number(bookTotalsRaw[0].total ?? 0);
+      }
+    } catch (error) {
+      console.error("Error fetching attempt stats:", error);
+    }
   }
 
   const totalQuestions = book.chapters.reduce((sum: number, ch: { _count: { questions: number } }) => sum + ch._count.questions, 0);
   const freeDemoChapters = book.chapters.filter((ch) => ch.isFreeDemo);
   const firstFreeChapter = freeDemoChapters[0] ?? null;
-  const totalSolved   = Number(bookTotals[0]?.solved  ?? 0);
-  const totalCorrect  = Number(bookTotals[0]?.correct ?? 0);
-  const totalAttempts  = Number(bookTotals[0]?.total   ?? 0);
   const overallAccuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
   const mastery = totalQuestions > 0 ? Math.round((totalSolved / totalQuestions) * 100) : 0;
   const hasStructuredChapters = hasMeaningfulChapterStructure(book.chapters);
   const examBundleId = getBundleIdForExam(book.subject.exam.slug);
   const bookPrice = getEffectiveBookPrice(book);
+  const hasNotes = await hasNotesForBook(book.slug);
+  const paymentDetails = resolvePaymentDetails(siteSettings, book);
 
   return (
     <div className="space-y-6">
@@ -217,8 +261,32 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
           examBundleId={examBundleId}
           isLoggedIn={Boolean(userId)}
           userId={userId ?? null}
-          bankDetails={siteSettings.bankDetails}
+          bankDetails={paymentDetails}
         />
+      )}
+
+      {hasNotes && (
+        <div className="rounded-2xl border border-border-default bg-surface-secondary p-5 shadow-sm">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-full bg-accent/8 px-3 py-1 text-caption font-semibold text-accent">
+                <NotebookTabs className="h-3.5 w-3.5" />
+                Teacher Notes
+              </div>
+              <h2 className="text-h2 text-text-primary">Read the chapter notes for this book</h2>
+              <p className="max-w-2xl text-body text-text-secondary">
+                Open the teacher-authored notes in a digital reading layout with formulas, examples, and revision points grouped by unit.
+              </p>
+            </div>
+            <Link
+              href={`/books/${bookId}/notes`}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-body font-semibold text-text-inverse transition-colors hover:bg-accent-hover"
+            >
+              <NotebookTabs className="h-4 w-4" />
+              Open Notes
+            </Link>
+          </div>
+        </div>
       )}
 
       <div>

@@ -10,7 +10,7 @@ import LibraryClient from "@/components/library/LibraryClient";
 import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import { getCachedBooks } from "@/lib/cached-queries";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, resolveBundlePaymentDetails, resolvePaymentDetails } from "@/lib/settings";
 import { Play, ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 import { BUNDLE_TYPES } from "@/lib/constants";
@@ -118,12 +118,15 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
     return {
       id: b.id,
       name: b.name,
+      type: b.type,
       subject: b.subject.name,
       exam: b.subject.exam.name,
       examSlug: b.subject.exam.slug,
       slug: b.slug,
       chapterCount: b.chapters.length,
       totalQuestions,
+      noteCount: b._count?.notes ?? 0,
+      paymentDetails: resolvePaymentDetails(siteSettings, b),
       hasAccess,
       pending: pendingBookIds.has(b.id),
       hasFreeDemo,
@@ -153,17 +156,18 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
         ...bundle,
         id: bundle.id,
         price: siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices] ?? bundle.price,
-        originalPrice: getBundleOriginalPrice(bundleBooks),
+        originalPrice: getBundleOriginalPrice(bundleBooks, bundle.id),
         bookCount: bundleBooks.length,
         questionCount: bundleBooks.reduce((sum, book) => sum + getTotalQuestionCount(book), 0),
         includedBookIds: bundleBooks.map((book) => book.id),
+        paymentDetails: resolveBundlePaymentDetails(siteSettings, bundle.id),
         owned: isAdmin || bundleBooks.every((book) => accessibleIds.has(book.id)),
         pending: pendingBundleTypes.has(bundle.id),
       };
     })
     .filter((bundle): bundle is NonNullable<typeof bundle> => Boolean(bundle))
     .sort((a, b) => {
-      const order = ["MDCAT_BUNDLE", "ECAT_BUNDLE", "NET_BUNDLE"];
+      const order = ["MDCAT_BUNDLE", "ECAT_BUNDLE", "NET_BUNDLE", "SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE"];
       return order.indexOf(a.id) - order.indexOf(b.id);
     });
 

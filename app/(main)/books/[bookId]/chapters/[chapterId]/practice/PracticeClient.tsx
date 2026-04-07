@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import usePracticeMode from "@/hooks/usePracticeMode";
 import useTimer from "@/hooks/useTimer";
 import MCQOption from "@/components/ui/MCQOption";
@@ -40,6 +41,10 @@ interface PracticeClientProps {
   initialTotalPages: number;
   initialChapterName: string;
   initialBookName: string;
+  noteLink?: {
+    href: string;
+    label: string;
+  } | null;
   dbSession?: {
     id: string;
     currentIndex: number;
@@ -64,6 +69,7 @@ export default function PracticeClient({
   initialTotalPages,
   initialChapterName,
   initialBookName,
+  noteLink,
   dbSession,
 }: PracticeClientProps) {
   const router = useRouter();
@@ -325,6 +331,14 @@ export default function PracticeClient({
             <span className="text-body font-semibold text-text-primary">
               {practice.currentIndex + 1}/{practice.totalQuestions}
             </span>
+            {noteLink ? (
+              <Link
+                href={noteLink.href}
+                className="hidden md:inline-flex items-center rounded-full border border-border-default bg-surface-secondary px-3 py-1 text-caption text-accent hover:border-accent/40"
+              >
+                Read Notes
+              </Link>
+            ) : null}
           </div>
 
           <div className="flex items-center gap-2">

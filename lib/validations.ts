@@ -122,6 +122,9 @@ export const adminSettingsPatchSchema = z
           id: z.string().min(1),
           price: z.number().nonnegative(),
           isComingSoon: z.boolean().optional(),
+          paymentBankName: z.string().optional(),
+          paymentAccountTitle: z.string().optional(),
+          paymentAccountNumber: z.string().optional(),
         })
       )
       .optional(),

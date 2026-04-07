@@ -74,12 +74,17 @@ export async function getGuestDemoAttemptCount(sessionId: string): Promise<numbe
 }
 
 export async function getGuestDemoChapterAttemptCount(sessionId: string, chapterId: string): Promise<number> {
-  return prisma.guestPracticeAttempt.count({
+  const rows = await prisma.guestPracticeAttempt.findMany({
     where: {
       guestPracticeSessionId: sessionId,
       chapterId,
     },
+    select: {
+      questionId: true,
+    },
   });
+
+  return new Set(rows.map((row) => row.questionId)).size;
 }
 
 export async function touchGuestDemoSession(sessionId: string) {

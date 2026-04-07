@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import Link from "next/link";
 import MathText from "@/components/ui/MathTextDynamic";
 import MCQOption from "@/components/ui/MCQOption";
@@ -201,6 +201,8 @@ export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProp
   const [showExplanation, setShowExplanation] = useState(false);
   const [explanationLoading, setExplanationLoading] = useState(false);
   const [hasAutoStarted, setHasAutoStarted] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
 
   const subjectsForExam = useMemo(
     () => subjects.filter((s) => s.examName === selectedExam),
@@ -277,6 +279,16 @@ export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProp
 
     return picks;
   }, [activeChapter?.id, chapterMetaMap]);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if ((stage === "practice" || stage === "signup") && containerRef.current) {
+      containerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [currentIndex, stage]);
 
   useEffect(() => {
     if (subjectsForExam.length > 0 && !selectedSubjectKey) {
@@ -442,7 +454,10 @@ export default function DemoMcq({ subjects, autoStartFirstChapter }: DemoMcqProp
   }
 
   return (
-    <div className="w-full rounded-2xl border border-border-default bg-surface-secondary overflow-hidden shadow-lg">
+    <div 
+      ref={containerRef}
+      className="w-full rounded-2xl border border-border-default bg-surface-secondary overflow-hidden shadow-lg scroll-mt-20"
+    >
       {/* Compact Header */}
       <div className="border-b border-border-default bg-surface-tertiary/50 px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex items-center justify-between gap-3">

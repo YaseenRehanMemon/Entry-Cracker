@@ -1,10 +1,15 @@
+import { readFileSync } from "fs";
+import { join } from "path";
 import NotesRenderer from "@/components/notes/NotesRenderer";
-import { unitOneNotePreview } from "@/lib/notes-preview";
+import type { ChapterNotePreview } from "@/lib/notes-preview";
 
 export const metadata = {
   title: "Notes Preview",
 };
 
 export default function NotesPreviewPage() {
-  return <NotesRenderer note={unitOneNotePreview} />;
+  const filePath = join(process.cwd(), "Books", "unit1.json");
+  const note = JSON.parse(readFileSync(filePath, "utf-8")) as ChapterNotePreview;
+
+  return <NotesRenderer note={note} />;
 }

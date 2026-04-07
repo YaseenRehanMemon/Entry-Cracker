@@ -12,7 +12,7 @@ import { prisma } from "@/lib/db";
 import { hasBookAccess } from "@/lib/access";
 import { getEffectiveBookPrice, getTotalQuestionCount } from "@/lib/catalog";
 import { getFlpBook, isFlpBookLike } from "@/lib/flps";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, resolvePaymentDetails } from "@/lib/settings";
 
 interface FlpDetailPageProps {
   params: Promise<{ bookId: string }>;
@@ -63,6 +63,7 @@ export default async function FlpDetailPage({ params }: FlpDetailPageProps) {
   const totalQuestions = getTotalQuestionCount(book);
   const displayPrice = getEffectiveBookPrice(book);
   const siteSettings = await getSiteSettings();
+  const paymentDetails = resolvePaymentDetails(siteSettings, book);
 
   return (
     <div className="space-y-6">
@@ -159,7 +160,7 @@ export default async function FlpDetailPage({ params }: FlpDetailPageProps) {
                   price={displayPrice}
                   type="flp"
                   isLoggedIn={Boolean(session?.user)}
-                  bankDetails={siteSettings.bankDetails}
+                  bankDetails={paymentDetails}
                   showAddToCart
                   addToCartUrl={`/library?bookIds=${bookId}`}
                 />

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { Prisma } from "@prisma/client";
 import { getSiteSettings, invalidateSettingsCache } from "@/lib/settings";
 import { adminSettingsPatchSchema } from "@/lib/validations";
 
@@ -14,14 +15,35 @@ export async function GET() {
 
     const [settings, books] = await Promise.all([
       getSiteSettings(),
-      prisma.book.findMany({
-        select: { id: true, name: true, price: true, isComingSoon: true },
-        orderBy: { name: "asc" },
-      }),
+      prisma.$queryRaw<Array<{
+        id: string;
+        name: string;
+        slug: string;
+        price: number;
+        isComingSoon: boolean;
+        type: string;
+        paymentBankName: string | null;
+        paymentAccountTitle: string | null;
+        paymentAccountNumber: string | null;
+      }>>(Prisma.sql`
+        SELECT
+          id,
+          name,
+          slug,
+          price,
+          "isComingSoon",
+          type,
+          "paymentBankName",
+          "paymentAccountTitle",
+          "paymentAccountNumber"
+        FROM "Book"
+        ORDER BY name ASC
+      `),
     ]);
 
     return NextResponse.json({ ...settings, books });
-  } catch {
+  } catch (error) {
+    console.error("[GET /api/admin/settings]", error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }
@@ -33,6 +55,10 @@ const SETTING_KEYS = [
   "mdcat_bundle_price",
   "ecat_bundle_price",
   "net_bundle_price",
+  "sir_zuhaib_complete_physics_bundle_price",
+  "sir_zuhaib_bundle_bank_name",
+  "sir_zuhaib_bundle_account_title",
+  "sir_zuhaib_bundle_account_number",
   "full_access_price",
   "default_access_duration_days",
   "all_books_free",
@@ -73,13 +99,16 @@ export async function PATCH(req: NextRequest) {
     // Update book prices and coming soon status
     if (bookPrices && Array.isArray(bookPrices)) {
       const updates = bookPrices.map((bp) =>
-        prisma.book.update({
-          where: { id: bp.id },
-          data: { 
-            price: Math.max(0, Math.round(bp.price)),
-            isComingSoon: bp.isComingSoon ?? false,
-          },
-        })
+        prisma.$executeRaw(Prisma.sql`
+          UPDATE "Book"
+          SET
+            price = ${Math.max(0, Math.round(bp.price))},
+            "isComingSoon" = ${bp.isComingSoon ?? false},
+            "paymentBankName" = ${bp.paymentBankName?.trim() || null},
+            "paymentAccountTitle" = ${bp.paymentAccountTitle?.trim() || null},
+            "paymentAccountNumber" = ${bp.paymentAccountNumber?.trim() || null}
+          WHERE id = ${bp.id}
+        `)
       );
       await Promise.all(updates);
     }
@@ -87,7 +116,8 @@ export async function PATCH(req: NextRequest) {
     invalidateSettingsCache();
 
     return NextResponse.json({ success: true });
-  } catch {
+  } catch (error) {
+    console.error("[PATCH /api/admin/settings]", error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }

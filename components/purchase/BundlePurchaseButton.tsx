@@ -10,6 +10,7 @@ interface BundlePurchaseButtonProps {
   bundleType: keyof typeof BUNDLE_TYPES | "FULL_ACCESS";
   isLoggedIn: boolean;
   bankDetails: { bankName: string; accountTitle: string; accountNumber: string };
+  bankDetailsOverride?: { bankName: string; accountTitle: string; accountNumber: string };
   price: number;
   mode?: "view" | "purchase";
   label?: string;
@@ -22,6 +23,7 @@ export default function BundlePurchaseButton({
   bundleType,
   isLoggedIn,
   bankDetails,
+  bankDetailsOverride,
   price,
   mode = "purchase",
   label,
@@ -80,7 +82,7 @@ export default function BundlePurchaseButton({
         itemName={displayLabel}
         price={price}
         bundleType={bundleType}
-        bankDetails={bankDetails}
+        bankDetails={bankDetailsOverride ?? bankDetails}
       />
     </>
   );

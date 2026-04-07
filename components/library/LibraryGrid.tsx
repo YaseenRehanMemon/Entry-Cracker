@@ -17,11 +17,14 @@ export interface BookItem {
   id: string;
   name: string;
   slug?: string;
+  type?: string;
   subject: string;
   exam: string;
   examSlug: string;
   chapterCount: number;
   totalQuestions: number;
+  noteCount?: number;
+  paymentDetails?: { bankName: string; accountTitle: string; accountNumber: string };
   hasAccess: boolean;
   pending: boolean;
   hasFreeDemo: boolean;
@@ -36,6 +39,8 @@ export interface BookItem {
 interface BundleItem {
   id: string;
   label: string;
+  shortLabel?: string;
+  badgeLabel?: string;
   description: string;
   examSlug: string | null;
   price: number;
@@ -43,6 +48,7 @@ interface BundleItem {
   bookCount: number;
   questionCount: number;
   includedBookIds: string[];
+  paymentDetails?: { bankName: string; accountTitle: string; accountNumber: string };
   owned: boolean;
   pending?: boolean;
 }
@@ -139,6 +145,7 @@ export default function LibraryGrid({
     bookIds?: string[];
     bookItems?: Array<{ id: string; name: string; price: number }>;
     bundleType?: string;
+    bankDetailsOverride?: { bankName: string; accountTitle: string; accountNumber: string };
   }>({ open: false, itemName: "", price: 0 });
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const hasAutoOpenedCheckoutRef = useRef(false);
@@ -217,9 +224,10 @@ export default function LibraryGrid({
     bookId?: string,
     bundleType?: string,
     bookIds?: string[],
-    bookItems?: Array<{ id: string; name: string; price: number }>
+    bookItems?: Array<{ id: string; name: string; price: number }>,
+    bankDetailsOverride?: { bankName: string; accountTitle: string; accountNumber: string }
   ) => {
-    setModal({ open: true, itemName, price, bookId, bundleType, bookIds, bookItems });
+    setModal({ open: true, itemName, price, bookId, bundleType, bookIds, bookItems, bankDetailsOverride });
   };
 
   useEffect(() => {
@@ -251,7 +259,7 @@ export default function LibraryGrid({
 
     if (!nextModal && targetBundle) {
       hasAutoOpenedCheckoutRef.current = true;
-      nextModal = [targetBundle.label, targetBundle.price, undefined, targetBundle.id];
+      nextModal = [targetBundle.label, targetBundle.price, undefined, targetBundle.id, undefined, undefined, targetBundle.paymentDetails];
     }
 
     if (!nextModal && targetBook) {
@@ -292,7 +300,8 @@ export default function LibraryGrid({
     bookId?: string,
     bundleType?: string,
     bookIds?: string[],
-    bookItems?: Array<{ id: string; name: string; price: number }>
+    bookItems?: Array<{ id: string; name: string; price: number }>,
+    bankDetailsOverride?: { bankName: string; accountTitle: string; accountNumber: string }
   ) => {
     if (!isLoggedIn) {
       const callback = bookIds && bookIds.length > 0
@@ -304,7 +313,7 @@ export default function LibraryGrid({
       return;
     }
 
-    openModal(itemName, price, bookId, bundleType, bookIds, bookItems);
+    openModal(itemName, price, bookId, bundleType, bookIds, bookItems, bankDetailsOverride);
   };
 
   const toggleCart = (bookId: string) => {
@@ -456,9 +465,9 @@ export default function LibraryGrid({
               </div>
             ) : (
               <Button
-                className="mt-5 w-full"
-                onClick={() => startCheckout("Full Access", fullAccess.price, undefined, "FULL_ACCESS")}
-              >
+                    className="mt-5 w-full"
+                    onClick={() => startCheckout("Full Access", fullAccess.price, undefined, "FULL_ACCESS")}
+                  >
                 {isLoggedIn ? "Purchase Full Access" : "Login to Purchase"}
               </Button>
             )}
@@ -502,7 +511,7 @@ export default function LibraryGrid({
                 >
                   <div className="flex items-start justify-between gap-3">
                     <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-text-tertiary">
-                      {bundle.examSlug?.toUpperCase()}
+                      {bundle.badgeLabel ?? bundle.examSlug?.toUpperCase()}
                     </p>
                     <span className={cn(
                       "inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.16em]",
@@ -512,7 +521,7 @@ export default function LibraryGrid({
                       <MoveRight className="h-3 w-3" />
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-text-primary mt-2">{bundle.examSlug?.toUpperCase()}</h3>
+                  <h3 className="text-xl font-bold text-text-primary mt-2">{bundle.shortLabel ?? bundle.examSlug?.toUpperCase()}</h3>
                   <p className="text-caption mt-2">{bundle.bookCount} books • {bundle.questionCount.toLocaleString()} MCQs</p>
                   <div className="mt-4 flex items-baseline gap-2">
                     <span className="text-caption text-text-tertiary line-through">
@@ -539,7 +548,7 @@ export default function LibraryGrid({
             >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-text-tertiary">
-                  {selectedBundle.examSlug?.toUpperCase()} pack
+                  {(selectedBundle.badgeLabel ?? selectedBundle.examSlug?.toUpperCase())} pack
                 </p>
                 <h3 className="text-2xl font-black text-text-primary mt-2">{selectedBundle.label}</h3>
                 <p className="text-body-sm text-text-secondary mt-2 max-w-2xl">{selectedBundle.description}</p>
@@ -576,7 +585,7 @@ export default function LibraryGrid({
                 ) : (
                   <Button
                     className="mt-4 w-full"
-                    onClick={() => startCheckout(selectedBundle.label, selectedBundle.price, undefined, selectedBundle.id)}
+                    onClick={() => startCheckout(selectedBundle.label, selectedBundle.price, undefined, selectedBundle.id, undefined, undefined, selectedBundle.paymentDetails)}
                   >
                     {isLoggedIn ? "Purchase Pack" : "Login to Purchase"}
                   </Button>
@@ -683,7 +692,7 @@ export default function LibraryGrid({
                       onClick={() => {
                         const groupBundle = discountedBundles.find((bundle) => bundle.examSlug === group.examSlug);
                         if (!groupBundle) return;
-                        startCheckout(groupBundle.label, groupBundle.price, undefined, groupBundle.id);
+                        startCheckout(groupBundle.label, groupBundle.price, undefined, groupBundle.id, undefined, undefined, groupBundle.paymentDetails);
                       }}
                       className="inline-flex items-center gap-1 text-body-sm font-semibold text-accent hover:text-accent-hover"
                     >
@@ -729,7 +738,7 @@ export default function LibraryGrid({
                   isLoggedIn={isLoggedIn}
                   inCart={cartIds.includes(book.id)}
                   onToggleCart={() => toggleCart(book.id)}
-                  onPurchase={() => startCheckout(book.name, book.price, book.id)}
+                  onPurchase={() => startCheckout(book.name, book.price, book.id, undefined, undefined, undefined, book.paymentDetails)}
                 />
               ))}
             </div>
@@ -754,7 +763,7 @@ export default function LibraryGrid({
         bookIds={modal.bookIds}
         bookItems={modal.bookItems}
         bundleType={modal.bundleType}
-        bankDetails={bankDetails}
+        bankDetails={modal.bankDetailsOverride ?? bankDetails}
       />
     </div>
   );
@@ -823,6 +832,8 @@ function BookCard({
   isTarget: boolean;
   onToggleCart: () => void;
 }) {
+  const isNotesBook = book.type === "NOTES";
+
   return (
     <div
       className={cn(
@@ -839,6 +850,11 @@ function BookCard({
             <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-secondary text-text-secondary border border-border-default">
               {book.seriesLabel}
             </span>
+            {isNotesBook && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-info/10 text-info border border-info/20">
+                Notes
+              </span>
+            )}
             {!book.hasAccess && book.hasFreeDemo && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-accent/10 text-accent border border-accent/20">
                 Free demo
@@ -847,13 +863,19 @@ function BookCard({
           </div>
           <h3 className="text-body font-semibold text-text-primary">{book.name}</h3>
           <div className="mt-2 flex items-center gap-2 text-[11px] text-text-secondary flex-wrap">
-            {book.hasMeaningfulChapterStructure && (
+            {isNotesBook ? (
+              <span>{(book.noteCount ?? 0).toLocaleString()} note units</span>
+            ) : (
               <>
-                <span>{book.chapterCount} chapters</span>
-                <span className="w-0.5 h-0.5 rounded-full bg-border-default" />
+                {book.hasMeaningfulChapterStructure && (
+                  <>
+                    <span>{book.chapterCount} chapters</span>
+                    <span className="w-0.5 h-0.5 rounded-full bg-border-default" />
+                  </>
+                )}
+                <span>{book.totalQuestions.toLocaleString()} MCQs</span>
               </>
             )}
-            <span>{book.totalQuestions.toLocaleString()} MCQs</span>
           </div>
         </div>
 
@@ -879,7 +901,7 @@ function BookCard({
         </div>
       </div>
 
-      {book.hasAccess && book.attempted > 0 ? (
+      {!isNotesBook && book.hasAccess && book.attempted > 0 ? (
         <div className="mt-3 pt-3 border-t border-border-default/60 space-y-2">
           <div className="flex items-center justify-between text-[11px] font-medium">
             <span className="text-text-secondary">
@@ -917,20 +939,24 @@ function BookCard({
                 )}
               </Button>
               <Link href={`/books/${book.id}`} className="inline-flex flex-1 items-center justify-center gap-1 h-8 px-3 rounded-md border border-border-strong bg-transparent text-text-primary text-body-sm font-medium hover:bg-surface-hover transition-colors">
-                Explore <ArrowRight className="h-3 w-3" />
+                {isNotesBook ? "Preview" : "Explore"} <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
           ) : (
             <div className="flex items-center justify-end">
               <Link href={`/books/${book.id}`} className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-primary">
-                {book.hasAccess ? "Continue" : "Explore"} <ArrowRight className="h-3 w-3" />
+                {book.hasAccess ? (isNotesBook ? "Read notes" : "Continue") : (isNotesBook ? "Preview" : "Explore")} <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
           )}
 
           {!book.hasAccess && !book.pending && (
             <p className="text-[11px] text-text-tertiary">
-              {book.hasFreeDemo ? "Free demo available in book details." : "Buy single book without taking the full pack."}
+              {isNotesBook
+                ? "Buy this notes book separately and open the digital reader."
+                : book.hasFreeDemo
+                  ? "Free demo available in book details."
+                  : "Buy single book without taking the full pack."}
             </p>
           )}
         </div>

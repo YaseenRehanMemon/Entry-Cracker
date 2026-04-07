@@ -68,36 +68,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Question not available" }, { status: 404 });
     }
 
-    const existingAttempt = await prisma.guestPracticeAttempt.findUnique({
-      where: {
-        guestPracticeSessionId_questionId: {
-          guestPracticeSessionId: guestSession.sessionId,
-          questionId,
-        },
-      },
-      select: {
-        id: true,
-        isCorrect: true,
-        selectedOption: true,
-      },
-    });
-
-    if (existingAttempt) {
-      const correctOption = question.options.find((option) => option.isCorrect)?.key ?? null;
-      const currentCount = await getGuestDemoChapterAttemptCount(guestSession.sessionId, chapterId);
-      const response = NextResponse.json({
-        isCorrect: existingAttempt.isCorrect,
-        correctOption,
-        explanation: pickExplanation(question.explanation1, question.explanation2),
-        remainingAttempts: Math.max(0, GUEST_DEMO_LIMIT - currentCount),
-        signupRequired: currentCount >= GUEST_DEMO_LIMIT,
-      });
-
-      return attachGuestDemoCookie(response, guestSession.guestSessionKey);
-    }
-
     const correctOption = question.options.find((option) => option.isCorrect)?.key ?? null;
     const isCorrect = correctOption === selectedOption;
+    const hadQuestionAttemptBefore = !!(await prisma.guestPracticeAttempt.findFirst({
+      where: {
+        guestPracticeSessionId: guestSession.sessionId,
+        chapterId,
+        questionId,
+      },
+      select: { id: true },
+    }));
 
     await prisma.guestPracticeAttempt.create({
       data: {
@@ -113,7 +93,7 @@ export async function POST(request: Request) {
 
     await touchGuestDemoSession(guestSession.sessionId);
 
-    const nextCount = usedAttempts + 1;
+    const nextCount = usedAttempts + (hadQuestionAttemptBefore ? 0 : 1);
     const remainingAttempts = Math.max(0, GUEST_DEMO_LIMIT - nextCount);
     const response = NextResponse.json({
       isCorrect,

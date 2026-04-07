@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { redirect, notFound } from "next/navigation";
 import PracticeClient from "./PracticeClient";
 import { hasBookAccess } from "@/lib/access";
+import { getMappedNoteForChapter } from "@/lib/teacher-notes";
 
 export default async function PracticePage({
   params,
@@ -23,7 +24,14 @@ export default async function PracticePage({
   // 1. Check access
   const chapter = await prisma.chapter.findUnique({
     where: { id: chapterId },
-    select: { id: true, isFreeDemo: true, bookId: true, name: true, book: { select: { name: true } } },
+    select: {
+      id: true,
+      slug: true,
+      isFreeDemo: true,
+      bookId: true,
+      name: true,
+      book: { select: { name: true, slug: true } },
+    },
   });
 
   if (!chapter || chapter.bookId !== bookId) notFound();
@@ -59,6 +67,7 @@ export default async function PracticePage({
 
   const finalTotalQuestions = Math.min(totalQuestions, limit);
   const totalPages = Math.ceil(finalTotalQuestions / PAGE_SIZE);
+  const noteMapping = await getMappedNoteForChapter(chapter.book.slug, chapter.slug);
 
   return (
     <PracticeClient
@@ -70,6 +79,10 @@ export default async function PracticePage({
       initialTotalPages={totalPages}
       initialChapterName={chapter.name}
       initialBookName={chapter.book.name}
+      noteLink={noteMapping ? {
+        href: `/books/${noteMapping.bookId}/notes/${noteMapping.noteSlug}`,
+        label: noteMapping.label,
+      } : null}
       dbSession={dbSession ? {
         ...dbSession,
         startedAt: dbSession.startedAt.toISOString(),

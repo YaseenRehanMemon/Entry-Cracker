@@ -11,8 +11,10 @@ export interface SiteSettings {
     MDCAT_BUNDLE: number;
     ECAT_BUNDLE: number;
     NET_BUNDLE: number;
+    SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE: number;
     FULL_ACCESS: number;
   };
+  sirZuhaibBundlePaymentDetails: PaymentDetails;
   defaultDuration: number;
   allBooksFree: boolean;
   promoCampaign: {
@@ -22,6 +24,12 @@ export interface SiteSettings {
     discountPercent: number;
     enabled: boolean;
   };
+}
+
+export interface PaymentDetails {
+  bankName: string;
+  accountTitle: string;
+  accountNumber: string;
 }
 
 let cache: { value: Awaited<ReturnType<typeof fetchSettings>>; expiresAt: number } | null = null;
@@ -40,7 +48,15 @@ async function fetchSettings() {
       MDCAT_BUNDLE: Number(map.get("mdcat_bundle_price") ?? BUNDLE_TYPES.MDCAT_BUNDLE.price),
       ECAT_BUNDLE: Number(map.get("ecat_bundle_price") ?? BUNDLE_TYPES.ECAT_BUNDLE.price),
       NET_BUNDLE: Number(map.get("net_bundle_price") ?? BUNDLE_TYPES.NET_BUNDLE.price),
+      SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE: Number(
+        map.get("sir_zuhaib_complete_physics_bundle_price") ?? BUNDLE_TYPES.SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE.price
+      ),
       FULL_ACCESS: Number(map.get("full_access_price") ?? BUNDLE_TYPES.FULL_ACCESS.price),
+    },
+    sirZuhaibBundlePaymentDetails: {
+      bankName: map.get("sir_zuhaib_bundle_bank_name") ?? "",
+      accountTitle: map.get("sir_zuhaib_bundle_account_title") ?? "",
+      accountNumber: map.get("sir_zuhaib_bundle_account_number") ?? "",
     },
     defaultDuration: Number(map.get("default_access_duration_days") ?? DEFAULT_ACCESS_DURATION_DAYS),
     allBooksFree: map.get("all_books_free") === "true",
@@ -65,4 +81,34 @@ export async function getSiteSettings() {
 
 export function invalidateSettingsCache() {
   cache = null;
+}
+
+export function resolvePaymentDetails(
+  siteSettings: SiteSettings,
+  book?: {
+    paymentBankName?: string | null;
+    paymentAccountTitle?: string | null;
+    paymentAccountNumber?: string | null;
+  } | null
+): PaymentDetails {
+  return {
+    bankName: book?.paymentBankName?.trim() || siteSettings.bankDetails.bankName,
+    accountTitle: book?.paymentAccountTitle?.trim() || siteSettings.bankDetails.accountTitle,
+    accountNumber: book?.paymentAccountNumber?.trim() || siteSettings.bankDetails.accountNumber,
+  };
+}
+
+export function resolveBundlePaymentDetails(
+  siteSettings: SiteSettings,
+  bundleType?: string | null
+): PaymentDetails {
+  if (bundleType === "SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE") {
+    return {
+      bankName: siteSettings.sirZuhaibBundlePaymentDetails.bankName || siteSettings.bankDetails.bankName,
+      accountTitle: siteSettings.sirZuhaibBundlePaymentDetails.accountTitle || siteSettings.bankDetails.accountTitle,
+      accountNumber: siteSettings.sirZuhaibBundlePaymentDetails.accountNumber || siteSettings.bankDetails.accountNumber,
+    };
+  }
+
+  return siteSettings.bankDetails;
 }

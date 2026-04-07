@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { applyPromoDiscount } from "@/lib/promo";
 import { resolvePromoCampaign } from "@/lib/promo-server";
 import { BUNDLE_TYPES } from "@/lib/constants";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, resolveBundlePaymentDetails } from "@/lib/settings";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import {
   getBooksForBundle,
@@ -64,7 +64,7 @@ export async function GET(request: Request) {
         siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices] ?? bundle.price,
         promo
       ),
-      originalPrice: getBundleOriginalPrice(getBooksForBundle(bundle.id, books)),
+      originalPrice: getBundleOriginalPrice(getBooksForBundle(bundle.id, books), bundle.id),
       includedBooks: getBooksForBundle(bundle.id, books).map((b) => ({
         id: b.id,
         slug: b.slug,
@@ -72,6 +72,7 @@ export async function GET(request: Request) {
         exam: b.subject.exam.name,
         subject: b.subject.name,
       })),
+      bankDetails: resolveBundlePaymentDetails(siteSettings, bundle.id),
       owned: role === "ADMIN" || (
         getBooksForBundle(bundle.id, books).every((b) => accessibleIds.has(b.id))
       ),

@@ -7,8 +7,13 @@ export const BUNDLE_OFFER_PRICES = {
   MDCAT_BUNDLE: 699,
   ECAT_BUNDLE: 649,
   NET_BUNDLE: 549,
+  SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE: 699,
   FULL_ACCESS: 1199,
 } as const;
+export const SIR_ZUHAIB_BUNDLE_BOOK_SLUGS = new Set([
+  "sir-zohaib-physics-mcqs",
+  "sir-zohaib-physics-notes",
+]);
 export const FLP_FALLBACK_PRICE = 149;
 export const NET_BUNDLE_EXTRA_BOOK_SLUGS = new Set([
   "kips-fung-math",
@@ -34,6 +39,7 @@ export interface StructuralBookLike {
   name: string;
   slug?: string;
   price: number;
+  type?: string;
   chapters: StructuralChapterLike[];
   subject?: {
     name: string;
@@ -125,6 +131,16 @@ export function isBookIncludedInBundle<T extends StructuralBookLike>(
 ) {
   if (isHiddenFromStorefront(book)) return false;
 
+  if (bundleId === "SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE") {
+    return book.slug ? SIR_ZUHAIB_BUNDLE_BOOK_SLUGS.has(book.slug) : false;
+  }
+
+  if (book.slug && SIR_ZUHAIB_BUNDLE_BOOK_SLUGS.has(book.slug)) {
+    return bundleId === "FULL_ACCESS";
+  }
+
+  if (book.type === "NOTES") return false;
+
   if (bundleId === "FULL_ACCESS") return true;
 
   if (bundleId === "NET_BUNDLE") {
@@ -165,6 +181,12 @@ export function getBundleOfferPrice(bundleId: keyof typeof BUNDLE_OFFER_PRICES |
   return null;
 }
 
-export function getBundleOriginalPrice<T extends StructuralBookLike>(books: T[]) {
+export function getBundleOriginalPrice<T extends StructuralBookLike>(
+  books: T[],
+  bundleId?: keyof typeof BUNDLE_TYPES | string
+) {
+  if (bundleId === "SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE") {
+    return BUNDLE_TYPES.SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE.originalPrice;
+  }
   return books.reduce((sum, book) => sum + getEffectiveBookPrice(book), 0);
 }
