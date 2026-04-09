@@ -67,8 +67,8 @@ export const BUNDLE_TYPES = {
     shortLabel: "Sir Zuhaib Physics",
     badgeLabel: "ZUHAIB PHYSICS",
     description: "Includes Sir Zuhaib Physics MCQs and notes for MDCAT and ECAT students.",
-    price: 699,
-    originalPrice: 999,
+    price: 499,
+    originalPrice: 799,
     examSlug: "zuhaib-physics",
   },
   FULL_ACCESS: {

@@ -10,6 +10,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { GOAL_EXTRA_BOOK_SLUGS } from "@/lib/catalog";
 import PublicFooter from "@/components/layout/PublicFooter";
+import { redirect } from "next/navigation";
 
 const baseUrl = "https://mcq360.com";
 const currentYear = 2026;
@@ -111,6 +112,9 @@ const faqs = [
 
 export default async function LandingPage() {
   const session = await getServerSession(authOptions);
+  if (session?.user?.id) {
+    redirect("/dashboard");
+  }
   const [books, totalQuestions, demoBooks] = await Promise.all([
     prisma.book.findMany({
       include: {

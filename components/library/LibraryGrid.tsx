@@ -787,6 +787,8 @@ function CompactSelectedBookCard({
 }: {
   book: BookItem;
 }) {
+  const isNotesBook = book.type === "NOTES";
+
   return (
     <div className="rounded-xl border border-border-default bg-surface-primary/70 p-4">
       <div className="flex items-start justify-between gap-3">
@@ -804,13 +806,19 @@ function CompactSelectedBookCard({
           </div>
           <h4 className="mt-2 text-body font-semibold text-text-primary">{book.name}</h4>
           <div className="mt-2 flex items-center gap-2 text-[11px] text-text-secondary flex-wrap">
-            {book.hasMeaningfulChapterStructure && (
+            {isNotesBook ? (
+              <span>{book.chapterCount} chapters</span>
+            ) : (
               <>
-                <span>{book.chapterCount} chapters</span>
-                <span className="w-0.5 h-0.5 rounded-full bg-border-default" />
+                {book.hasMeaningfulChapterStructure && (
+                  <>
+                    <span>{book.chapterCount} chapters</span>
+                    <span className="w-0.5 h-0.5 rounded-full bg-border-default" />
+                  </>
+                )}
+                <span>{book.totalQuestions.toLocaleString()} MCQs</span>
               </>
             )}
-            <span>{book.totalQuestions.toLocaleString()} MCQs</span>
           </div>
         </div>
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent bg-accent/10 border border-accent/20 rounded-full px-2.5 py-1">

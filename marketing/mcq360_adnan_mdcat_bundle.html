@@ -1,0 +1,141 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Oxanium:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{margin:0;min-height:100vh;background:#08111f;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;padding:16px;}
+.post{width:540px;height:540px;background:#070f1c;border-radius:18px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:26px 30px 22px;font-family:'DM Sans',sans-serif;margin:0 auto;}
+.gbg{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,0.055) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.055) 1px,transparent 1px);background-size:40px 40px;}
+.gc{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.2) 0%,transparent 68%);top:-110px;right:-80px;pointer-events:none;}
+.gc2{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,0.09) 0%,transparent 65%);bottom:-50px;left:-40px;pointer-events:none;}
+.accent-line{position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,transparent,#3B82F6 25%,#60A5FA 75%,transparent);}
+
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;}
+.teacher-pill{display:flex;align-items:center;gap:7px;background:rgba(59,130,246,0.13);border:1px solid rgba(96,165,250,0.3);padding:5px 14px;border-radius:999px;}
+.teacher-pill span{font-size:10px;font-weight:700;color:#93C5FD;letter-spacing:.1em;text-transform:uppercase;}
+
+.hero{position:relative;z-index:3;display:flex;align-items:stretch;gap:16px;flex:1;padding:12px 0 8px;}
+.hero-left{display:flex;flex-direction:column;justify-content:space-between;flex:1;}
+
+.teacher-name{font-size:10px;font-weight:700;color:#60A5FA;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+.hero-title{font-family:'Oxanium',sans-serif;font-size:29px;font-weight:800;color:#fff;line-height:0.94;margin-bottom:10px;}
+.hero-title span{color:#3B82F6;}
+.hero-sub{font-size:11px;color:#64748B;margin-bottom:12px;line-height:1.45;}
+.hero-sub strong{color:#94A3B8;}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
+.price-main{font-family:'Oxanium',sans-serif;font-size:28px;font-weight:800;color:#fff;line-height:1;}
+.price-orig{font-size:12px;color:#475569;text-decoration:line-through;}
+.price-save{background:#3B82F6;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:999px;}
+.exam-row{display:flex;gap:6px;margin-bottom:12px;}
+.etag{font-size:9.5px;font-weight:700;color:#60A5FA;background:rgba(59,130,246,0.1);border:1px solid rgba(96,165,250,0.2);padding:3px 12px;border-radius:999px;letter-spacing:.06em;}
+
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.feat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:9px;padding:7px 9px;display:flex;align-items:flex-start;gap:7px;}
+.feat-icon-wrap{width:20px;height:20px;border-radius:6px;background:rgba(59,130,246,0.15);border:1px solid rgba(96,165,250,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.feat-text strong{display:block;font-size:10px;color:#CBD5E1;font-weight:600;margin-bottom:1px;}
+.feat-text span{font-size:9px;color:#64748B;line-height:1.3;}
+
+.hero-right{display:flex;flex-direction:column;gap:8px;width:138px;flex-shrink:0;}
+.photo-wrap{width:138px;height:186px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(59,130,246,0.25);background:#050b15;flex-shrink:0;position:relative;}
+.photo-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(7,15,28,0.8));z-index:1;pointer-events:none;}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+
+.promo-card{background:#0f1e33;border:1.5px solid rgba(96,165,250,0.38);border-radius:12px;padding:10px;text-align:center;flex:1;}
+.promo-label{font-size:8px;color:#475569;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;}
+.promo-code{font-family:'Oxanium',sans-serif;font-size:16px;font-weight:800;color:#60A5FA;}
+.promo-sub{font-size:8px;color:#334155;margin-top:4px;line-height:1.4;}
+
+.stats-row{position:relative;z-index:3;display:flex;gap:0;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;overflow:hidden;}
+.stat-item{flex:1;padding:8px 6px;text-align:center;border-right:1px solid rgba(255,255,255,0.06);}
+.stat-item:last-child{border-right:none;}
+.stat-n{font-family:'Oxanium',sans-serif;font-size:13px;font-weight:800;color:#60A5FA;line-height:1;}
+.stat-l{font-size:8px;color:#475569;margin-top:2px;}
+
+.bottom{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);padding-top:11px;}
+.url{font-size:12px;color:#3B82F6;font-weight:600;}
+.cta-btn{display:flex;align-items:center;gap:6px;background:#3B82F6;color:#fff;font-size:10px;font-weight:600;padding:7px 15px;border-radius:999px;}
+</style>
+
+<div class="post" id="post">
+  <div class="gbg"></div><div class="gc"></div><div class="gc2"></div><div class="accent-line"></div>
+
+  <div class="top">
+    <svg width="110" height="27" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="4" width="40" height="40" rx="8" fill="white"/>
+      <circle cx="20" cy="24" r="15" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3 2" opacity="0.4"/>
+      <text x="20" y="29" text-anchor="middle" fill="#3B82F6" font-family="system-ui" font-size="14" font-weight="700" letter-spacing="-1">360</text>
+      <text x="56" y="32" fill="white" font-family="system-ui" font-size="28" font-weight="700" letter-spacing="-1">MCQ</text>
+      <text x="132" y="32" fill="#60A5FA" font-family="system-ui" font-size="28" font-weight="700" letter-spacing="-1">360</text>
+    </svg>
+    <div class="teacher-pill">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="#60A5FA"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>Adnan Reference</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div>
+        <div class="teacher-name">Adnan Ahmed</div>
+        <div class="hero-title">MDCAT<br><span>Bundle</span><br>7 Books +<br>7606 MCQs</div>
+        <div class="hero-sub">Complete MDCAT prep with <strong>Dogar + KIPS</strong> books, chapter-wise practice, and exam-focused coverage.</div>
+        <div class="price-row">
+          <div class="price-main">25% Off</div>
+          <div class="price-save">ASPIRANTS25</div>
+        </div>
+        <div class="exam-row">
+          <div class="etag">Biology</div>
+          <div class="etag">Chemistry</div>
+          <div class="etag">Physics</div>
+          <div class="etag">English</div>
+        </div>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon-wrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="feat-text"><strong>7 Top Books</strong><span>Dogar + KIPS combo</span></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon-wrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="feat-text"><strong>7606 MCQs</strong><span>Chapter-wise prep</span></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon-wrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="feat-text"><strong>101 Chapters</strong><span>Broad MDCAT coverage</span></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon-wrap"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="feat-text"><strong>AI Explanations</strong><span>Understand wrong answers</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-wrap">
+        <img id="photo" src="./adnan-cropped.png" alt="Adnan Ahmed">
+      </div>
+      <div class="promo-card">
+        <div class="promo-label">Promo Code</div>
+        <div class="promo-code">ASPIRANTS25</div>
+        <div class="promo-sub">Get 25% off on the MDCAT Bundle with the code ASPIRANTS25.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-n">7606</div><div class="stat-l">Total MCQs</div></div>
+    <div class="stat-item"><div class="stat-n">101</div><div class="stat-l">Chapters</div></div>
+    <div class="stat-item"><div class="stat-n">7</div><div class="stat-l">Books</div></div>
+    <div class="stat-item"><div class="stat-n">25% OFF</div><div class="stat-l">Promo Active</div></div>
+  </div>
+
+  <div class="bottom">
+    <div class="url">mcq360.com</div>
+    <div class="cta-btn">Use ASPIRANTS25 →</div>
+  </div>
+</div>
+
+<script>
+document.getElementById('photo').addEventListener('error', () => {
+  const img = document.getElementById('photo');
+  img.style.display = 'none';
+});
+</script>

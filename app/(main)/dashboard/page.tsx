@@ -1,20 +1,40 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getServerSession } from "next-auth";
-
-export const metadata: Metadata = { title: "Dashboard | MCQ360" };
+import { redirect } from "next/navigation";
+import type { LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  BookOpen,
+  Bookmark,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardList,
+  Library,
+  Play,
+  Settings,
+  Sparkles,
+  Target,
+} from "lucide-react";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { redirect } from "next/navigation";
-import Link from "next/link";
+import { getUserAccessibleBookIds } from "@/lib/access";
+import { getSiteSettings } from "@/lib/settings";
+import { getStreakData } from "@/lib/streaks";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
-import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import BundlePurchaseButton from "@/components/purchase/BundlePurchaseButton";
-import { getStreakData } from "@/lib/streaks";
-import { BookOpen, ChevronRight, CheckCircle2, ClipboardList, Sparkles } from "lucide-react";
-import { getUserAccessibleBookIds } from "@/lib/access";
-import { getSiteSettings } from "@/lib/settings";
+import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
+
+export const metadata: Metadata = { title: "Dashboard | MCQ360" };
+
+type BundleInfo =
+  | { type: "MDCAT_BUNDLE"; price: number }
+  | { type: "ECAT_BUNDLE"; price: number }
+  | { type: "NET_BUNDLE"; price: number }
+  | { type: "FULL_ACCESS"; price: number };
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -24,20 +44,7 @@ export default async function DashboardPage() {
   const preferredGoal = session.user.academicGoals?.[0] ?? null;
   const siteSettings = await getSiteSettings();
 
-  const getBundleInfo = () => {
-    if (preferredGoal === "MDCAT") {
-      return { type: "MDCAT_BUNDLE" as const, price: siteSettings.bundlePrices.MDCAT_BUNDLE };
-    }
-    if (preferredGoal === "ECAT") {
-      return { type: "ECAT_BUNDLE" as const, price: siteSettings.bundlePrices.ECAT_BUNDLE };
-    }
-    if (preferredGoal === "NET") {
-      return { type: "NET_BUNDLE" as const, price: siteSettings.bundlePrices.NET_BUNDLE };
-    }
-    return { type: "FULL_ACCESS" as const, price: siteSettings.bundlePrices.FULL_ACCESS };
-  };
-
-  const bundleInfo = getBundleInfo();
+  const bundleInfo = getBundleInfo(preferredGoal, siteSettings);
 
   const [
     totalAttempts,
@@ -48,88 +55,87 @@ export default async function DashboardPage() {
     activeSession,
     streakData,
     accessibleBookIds,
-  ] =
-    await Promise.all([
-      prisma.userAttempt.count({ where: { userId } }),
-      prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
-      prisma.userAttempt.findMany({
-        where: { userId },
-        orderBy: { createdAt: "desc" },
-        take: 5,
-        include: {
-          question: {
-            include: { chapter: { include: { book: true } } },
-          },
+  ] = await Promise.all([
+    prisma.userAttempt.count({ where: { userId } }),
+    prisma.userAttempt.count({ where: { userId, isCorrect: true } }),
+    prisma.userAttempt.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      take: 6,
+      include: {
+        question: {
+          include: { chapter: { include: { book: true } } },
         },
-      }),
-      prisma.$queryRaw<[{ count: bigint }]>`
-        SELECT COUNT(DISTINCT q."chapterId") AS count
-        FROM "UserAttempt" ua
-        JOIN "Question" q ON q.id = ua."questionId"
-        WHERE ua."userId" = ${userId}
-      `,
-      prisma.$queryRaw<
-        { chapterId: string; name: string; subject: string; correct: bigint; total: bigint }[]
-      >`
-        SELECT
-          q."chapterId",
-          ch.name,
-          s.name AS subject,
-          COUNT(*) FILTER (WHERE ua."isCorrect" = true)  AS correct,
-          COUNT(*)                                         AS total
-        FROM "UserAttempt" ua
-        JOIN "Question"    q  ON q.id        = ua."questionId"
-        JOIN "Chapter"     ch ON ch.id       = q."chapterId"
-        JOIN "Book"        b  ON b.id        = ch."bookId"
-        JOIN "Subject"     s  ON s.id        = b."subjectId"
-        WHERE ua."userId" = ${userId}
-        GROUP BY q."chapterId", ch.name, s.name
-        HAVING COUNT(*) >= 3
-          AND (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) < 0.60
-        ORDER BY
-          (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) ASC
-        LIMIT 4
-      `,
-      prisma.practiceSession.findFirst({
-        where: {
-          userId,
-          isComplete: false,
-          lastActiveAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
+      },
+    }),
+    prisma.$queryRaw<[{ count: bigint }]>`
+      SELECT COUNT(DISTINCT q."chapterId") AS count
+      FROM "UserAttempt" ua
+      JOIN "Question" q ON q.id = ua."questionId"
+      WHERE ua."userId" = ${userId}
+    `,
+    prisma.$queryRaw<
+      { chapterId: string; name: string; bookId: string; subject: string; correct: bigint; total: bigint }[]
+    >`
+      SELECT
+        q."chapterId",
+        ch.name,
+        ch."bookId",
+        s.name AS subject,
+        COUNT(*) FILTER (WHERE ua."isCorrect" = true) AS correct,
+        COUNT(*) AS total
+      FROM "UserAttempt" ua
+      JOIN "Question" q ON q.id = ua."questionId"
+      JOIN "Chapter" ch ON ch.id = q."chapterId"
+      JOIN "Book" b ON b.id = ch."bookId"
+      JOIN "Subject" s ON s.id = b."subjectId"
+      WHERE ua."userId" = ${userId}
+      GROUP BY q."chapterId", ch.name, ch."bookId", s.name
+      HAVING COUNT(*) >= 3
+        AND (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) < 0.60
+      ORDER BY
+        (COUNT(*) FILTER (WHERE ua."isCorrect" = true))::float / COUNT(*) ASC
+      LIMIT 4
+    `,
+    prisma.practiceSession.findFirst({
+      where: {
+        userId,
+        isComplete: false,
+        lastActiveAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
+      },
+      orderBy: { lastActiveAt: "desc" },
+      include: {
+        chapter: {
+          include: { book: true },
         },
-        orderBy: { lastActiveAt: "desc" },
-        include: {
-          chapter: {
-            include: { book: true },
-          },
-        },
-      }),
-      getStreakData(userId),
-      getUserAccessibleBookIds(userId, session.user.role),
-    ]);
-
-  if (totalAttempts === 0) redirect("/getting-started");
+      },
+    }),
+    getStreakData(userId),
+    getUserAccessibleBookIds(userId, session.user.role),
+  ]);
 
   const hasAccess = accessibleBookIds.size > 0;
-
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
   const uniqueChapters = Number(uniqueChaptersResult[0]?.count ?? 0);
+  const firstName = session.user.name?.split(" ")[0] || "Student";
+  const today = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+  });
 
-  const weakChapters = weakChaptersRaw.map((ch) => ({
-    name: ch.name,
-    subject: ch.subject,
-    correct: Number(ch.correct),
-    total: Number(ch.total),
-    accuracy: Math.round((Number(ch.correct) / Number(ch.total)) * 100),
+  const weakChapters = weakChaptersRaw.map((chapter) => ({
+    chapterId: chapter.chapterId,
+    bookId: chapter.bookId,
+    name: chapter.name,
+    subject: chapter.subject,
+    accuracy: Math.round((Number(chapter.correct) / Number(chapter.total)) * 100),
   }));
 
-  const firstName = session.user.name?.split(" ")[0] || "Student";
-  const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
   const recentChapterEntries = recentAttempts
     .filter((attempt) => attempt.question?.chapter?.book)
     .reduce<typeof recentAttempts>((items, attempt) => {
-      const alreadyIncluded = items.some(
-        (item) => item.question.chapterId === attempt.question.chapterId
-      );
+      const alreadyIncluded = items.some((item) => item.question.chapterId === attempt.question.chapterId);
       if (alreadyIncluded) return items;
       if (activeSession && attempt.question.chapterId === activeSession.chapterId) return items;
       items.push(attempt);
@@ -137,185 +143,434 @@ export default async function DashboardPage() {
     }, [])
     .slice(0, 3);
 
-  return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-h1 text-text-primary">Good to see you, {firstName}</h1>
-          <p className="text-body text-text-secondary mt-1">
-            You&apos;ve solved {totalAttempts} questions so far.
-          </p>
-        </div>
-        <div className="flex items-center gap-4">
-          <StreakCounter
-            streak={streakData.currentStreak}
-            todayCount={streakData.todayCount}
-            dailyGoal={streakData.dailyGoal}
-            size="md"
-          />
-          <span className="text-body-sm text-text-tertiary hidden sm:block">{today}</span>
-        </div>
-      </div>
+  const primaryAction = getPrimaryAction({
+    activeSession,
+    hasAccess,
+    totalAttempts,
+  });
 
-      {/* Upgrade Banner */}
-      {!hasAccess && (
-        <div className="p-5 rounded-xl bg-surface-secondary border border-accent/20 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-              <Sparkles className="h-6 w-6 text-accent" />
-            </div>
-            <div>
-              <p className="font-bold text-text-primary">Unlock Full Prep Power</p>
-              <p className="text-sm text-text-secondary">You&apos;re currently on the free plan. Upgrade to unlock all 16,000+ MCQs and AI explanations.</p>
-            </div>
+  const quickActions = [
+    {
+      title: primaryAction.title,
+      description: primaryAction.description,
+      href: primaryAction.href,
+      cta: primaryAction.cta,
+      icon: primaryAction.icon,
+      accentColor: "#3d6df2",
+      highlighted: true,
+    },
+    {
+      title: "My Library",
+      description: hasAccess
+        ? "Open your purchased books, notes, and approved content."
+        : "Your approved books will start showing here as soon as they unlock.",
+      href: "/my-library",
+      cta: hasAccess ? "Open My Library" : "View Empty Library",
+      icon: Library,
+      accentColor: "#20b486",
+    },
+    {
+      title: hasAccess ? "Pricing" : "Plans & Bundles",
+      description: hasAccess
+        ? "Browse more books, demo chapters, notes, and bundles."
+        : "Choose the fastest way to unlock the books you actually need.",
+      href: hasAccess ? "/pricing" : bundleInfo.type === "FULL_ACCESS" ? "/pricing?offer=FULL_ACCESS" : `/pricing?bundleType=${bundleInfo.type}`,
+      cta: hasAccess ? "Open Pricing" : "See Plans",
+      icon: BookOpen,
+      accentColor: "#f59e0b",
+    },
+    {
+      title: "Mock Tests",
+      description: "Start timed full-length papers without digging through the store first.",
+      href: "/mock-tests",
+      cta: "Open Mock Tests",
+      icon: ClipboardList,
+      accentColor: "#8b5cf6",
+    },
+    {
+      title: "Saved Questions",
+      description: "Review bookmarked questions and return to the chapters that matter.",
+      href: "/saved",
+      cta: "Open Saved",
+      icon: Bookmark,
+      accentColor: "#ef4444",
+    },
+    {
+      title: "Analytics",
+      description: "See progress, accuracy, and where your performance is slipping.",
+      href: "/analytics",
+      cta: "View Analytics",
+      icon: BarChart3,
+      accentColor: "#06b6d4",
+    },
+    {
+      title: "Settings",
+      description: "Update goals, profile details, notifications, and password settings.",
+      href: "/settings",
+      cta: "Open Settings",
+      icon: Settings,
+      accentColor: "#64748b",
+    },
+  ];
+
+  return (
+    <div className="space-y-8">
+      <section className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-text-tertiary">
+              Study Center
+            </p>
+            <h1 className="mt-3 text-3xl font-black text-text-primary">
+              Good to see you, {firstName}
+            </h1>
+            <p className="mt-3 text-body text-text-secondary">
+              One clean place to continue studying, open your library, buy what you still need, and jump straight into tests.
+            </p>
           </div>
-          <BundlePurchaseButton
-            bundleType={bundleInfo.type}
-            isLoggedIn={Boolean(session?.user)}
-            bankDetails={siteSettings.bankDetails}
-            price={bundleInfo.price}
-            mode={preferredGoal ? "view" : "purchase"}
-            label={preferredGoal ? `See ${preferredGoal} Plans` : "Upgrade Now"}
-            size="sm"
-            className="font-bold whitespace-nowrap px-6"
-          />
+
+          <div className="flex flex-col items-start gap-3 lg:items-end">
+            <StreakCounter
+              streak={streakData.currentStreak}
+              todayCount={streakData.todayCount}
+              dailyGoal={streakData.dailyGoal}
+              size="md"
+            />
+            <span className="text-body-sm text-text-tertiary">{today}</span>
+          </div>
         </div>
+
+        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            { label: "Questions Solved", value: totalAttempts.toLocaleString() },
+            { label: "Accuracy", value: `${accuracy}%` },
+            { label: "Correct", value: correctAttempts.toLocaleString() },
+            { label: "Chapters Touched", value: uniqueChapters.toString() },
+          ].map((item) => (
+            <div key={item.label} className="rounded-xl border border-border-default bg-surface-primary px-4 py-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-text-tertiary">
+                {item.label}
+              </p>
+              <p className="mt-2 text-2xl font-black text-text-primary">{item.value}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {!hasAccess && (
+        <section className="rounded-2xl border border-accent/20 bg-surface-secondary p-5 md:p-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              <div>
+                <h2 className="text-h3 text-text-primary">Unlock the books first</h2>
+                <p className="mt-2 text-body-sm text-text-secondary">
+                  The fastest next step is to open plans, buy the right pack, and stop bouncing through the marketing flow.
+                </p>
+              </div>
+            </div>
+
+            <BundlePurchaseButton
+              bundleType={bundleInfo.type}
+              isLoggedIn={Boolean(session.user)}
+              bankDetails={siteSettings.bankDetails}
+              price={bundleInfo.price}
+              mode="view"
+              label={preferredGoal ? `See ${preferredGoal} Plans` : "See Plans"}
+              size="sm"
+              className="whitespace-nowrap px-6 font-semibold"
+            />
+          </div>
+        </section>
       )}
 
-      {/* Stat bar */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {[
-          { label: "QUESTIONS SOLVED", value: totalAttempts.toLocaleString() },
-          { label: "ACCURACY", value: `${accuracy}%` },
-          { label: "CORRECT", value: correctAttempts.toLocaleString() },
-          { label: "CHAPTERS", value: uniqueChapters.toString() },
-        ].map((s) => (
-          <div key={s.label} className="bg-surface-secondary rounded-lg p-4 border border-border-default border-l-[4px] border-accent shadow-sm">
-            <p className="text-[10px] font-bold tracking-wider text-text-tertiary uppercase">{s.label}</p>
-            <p className="text-2xl font-black text-text-primary mt-1">{s.value}</p>
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div>
+            <h2 className="text-h3 text-text-primary">Where do you want to go?</h2>
+            <p className="mt-1 text-body-sm text-text-secondary">
+              Use this as your logged-in home instead of going back through the website landing page.
+            </p>
           </div>
-        ))}
-      </div>
+          <WhatsAppHelpLink
+            message="Hi, I need help deciding what to open next on MCQ360."
+            label="Need study help?"
+            description="Ask on WhatsApp"
+            className="w-full sm:w-auto"
+          />
+        </div>
 
-      <>
-          <div className="flex items-center justify-between pt-2">
-            <h2 className="text-h3 text-text-primary">Your Progress</h2>
-            <div className="flex items-center gap-2">
-              <Link href="/mock-tests">
-                <Button variant="secondary" size="sm" className="flex items-center gap-2">
-                  <ClipboardList className="h-4 w-4" />
-                  Mock Tests
-                </Button>
-              </Link>
-              <Link href="/library">
-                <Button variant="secondary" size="sm" className="flex items-center gap-2">
-                  <BookOpen className="h-4 w-4" />
-                  Browse Library
-                </Button>
-              </Link>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {quickActions.map((action) => (
+            <ActionCard key={action.title} {...action} />
+          ))}
+        </div>
+      </section>
+
+      <section className="grid grid-cols-1 gap-6 xl:grid-cols-[1.35fr_0.95fr]">
+        <div className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-h3 text-text-primary">Continue from where you stopped</h2>
+              <p className="mt-1 text-body-sm text-text-secondary">
+                The fastest way back into study should stay obvious.
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-12 gap-6">
-            <div className="col-span-12 lg:col-span-8 space-y-6">
-              {activeSession && (
-                <div>
-                  <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue where you left off</h2>
+          <div className="mt-5 space-y-3">
+            {activeSession ? (
+              <Link
+                href={`/books/${activeSession.chapter.bookId}/chapters/${activeSession.chapterId}/practice`}
+                className="flex items-center justify-between rounded-xl border border-accent/20 bg-surface-primary px-5 py-5 transition-all hover:border-accent/40"
+              >
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
+                    Active practice session
+                  </p>
+                  <h3 className="mt-2 text-body font-semibold text-text-primary">
+                    {activeSession.chapter.book.name}
+                  </h3>
+                  <p className="mt-1 text-body-sm text-text-secondary">
+                    {activeSession.chapter.name.split(" - ")[0]}
+                  </p>
+                  <div className="mt-3 flex items-center gap-3">
+                    <ProgressBar value={activeSession.currentIndex + 1} max={activeSession.totalQuestions} className="w-28 h-1.5" />
+                    <span className="text-caption text-text-tertiary">
+                      Q {activeSession.currentIndex + 1}/{activeSession.totalQuestions}
+                    </span>
+                  </div>
+                </div>
+                <div className="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                  <ChevronRight className="h-5 w-5" />
+                </div>
+              </Link>
+            ) : recentChapterEntries.length > 0 ? (
+              recentChapterEntries.map((attempt) => (
+                <Link
+                  key={attempt.id}
+                  href={`/books/${attempt.question.chapter.bookId}/chapters/${attempt.question.chapterId}/practice`}
+                  className="flex items-center justify-between rounded-xl border border-border-default bg-surface-primary px-4 py-4 transition-colors hover:bg-surface-hover"
+                >
+                  <div className="min-w-0">
+                    <p className="text-body-sm font-semibold text-text-primary truncate">
+                      {attempt.question.chapter.book.name}
+                    </p>
+                    <p className="mt-1 text-caption text-text-secondary">
+                      {attempt.question.chapter.name.split(" - ")[0]}
+                    </p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-text-tertiary" />
+                </Link>
+              ))
+            ) : (
+              <div className="rounded-xl border border-border-default bg-surface-primary px-5 py-5">
+                <p className="text-body font-semibold text-text-primary">No study history yet</p>
+                <p className="mt-2 text-body-sm text-text-secondary">
+                  Start with one chapter or open plans first. After that, this section becomes your quickest return path.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link href={hasAccess ? "/getting-started" : "/library"}>
+                    <Button size="sm">{hasAccess ? "Start First Session" : "Open Library"}</Button>
+                  </Link>
+                  {!hasAccess && (
+                    <Link href={bundleInfo.type === "FULL_ACCESS" ? "/library?offer=FULL_ACCESS" : `/library?bundleType=${bundleInfo.type}`}>
+                      <Button variant="secondary" size="sm">See Plans</Button>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <div className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
+            <h2 className="text-h3 text-text-primary">Today</h2>
+            <div className="mt-4 space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                    <Target className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-body font-semibold text-text-primary">
+                      {streakData.todayCount} / {streakData.dailyGoal} MCQs
+                    </p>
+                    <p className="text-body-sm text-text-secondary">Daily goal progress</p>
+                  </div>
+                </div>
+                {streakData.goalReached ? (
+                  <span className="text-body-sm font-semibold text-success">Reached</span>
+                ) : (
+                  <span className="text-body-sm font-semibold text-text-secondary">
+                    {streakData.dailyGoal - streakData.todayCount} left
+                  </span>
+                )}
+              </div>
+              <ProgressBar value={streakData.todayCount} max={streakData.dailyGoal} className="h-2" />
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
+            <h2 className="text-h3 text-text-primary">Focus Areas</h2>
+            <div className="mt-4 space-y-3">
+              {weakChapters.length > 0 ? (
+                weakChapters.map((chapter) => (
                   <Link
-                    href={`/books/${activeSession.chapter.bookId}/chapters/${activeSession.chapterId}/practice`}
-                    className="flex items-center justify-between px-5 py-5 rounded-xl bg-surface-secondary border border-border-default hover:border-accent/40 transition-all shadow-sm group"
+                    key={chapter.chapterId}
+                    href={`/books/${chapter.bookId}/chapters/${chapter.chapterId}/practice`}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-border-default bg-surface-primary px-4 py-3 transition-colors hover:bg-surface-hover"
                   >
                     <div className="min-w-0">
-                      <p className="text-body font-bold text-text-primary truncate">
-                        {activeSession.chapter.book.name}
+                      <p className="text-body-sm font-semibold text-text-primary truncate">
+                        {chapter.name.split(" - ")[0]}
                       </p>
-                      <p className="text-body-sm text-text-secondary mt-0.5 font-medium">
-                        {activeSession.chapter.name.split(" - ")[0]}
-                      </p>
-                      <div className="flex items-center gap-3 mt-2">
-                        <ProgressBar value={activeSession.currentIndex + 1} max={activeSession.totalQuestions} className="w-24 h-1.5" />
-                        <p className="text-caption text-text-tertiary">
-                          Question {activeSession.currentIndex + 1} of {activeSession.totalQuestions}
-                        </p>
-                      </div>
+                      <p className="mt-1 text-caption text-text-secondary">{chapter.subject}</p>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0 ml-3 bg-accent/10 p-2 rounded-full group-hover:bg-accent group-hover:text-white transition-colors">
-                      <ChevronRight className="h-5 w-5 text-accent group-hover:text-white" />
-                    </div>
+                    <span className="shrink-0 text-body-sm font-semibold text-error">
+                      {chapter.accuracy}%
+                    </span>
                   </Link>
-                </div>
-              )}
-
-              {recentChapterEntries.length > 0 && (
-                <div>
-                  <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Continue Learning</h2>
-                  <div className="space-y-2">
-                    {recentChapterEntries.map((a) => (
-                      <Link
-                        key={a.id}
-                        href={`/books/${a.question.chapter.bookId}/chapters/${a.question.chapterId}/practice`}
-                        className="flex items-center justify-between px-4 py-3.5 rounded-lg bg-surface-secondary border border-border-default hover:bg-surface-hover transition-all shadow-sm"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-body-sm font-bold text-text-primary truncate">
-                            {a.question.chapter.book.name}
-                          </p>
-                          <p className="text-caption text-text-secondary">
-                            {a.question.chapter.name.split(" - ")[0]}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-tertiary text-text-tertiary border border-border-default uppercase">Practice</span>
-                          <ChevronRight className="h-4 w-4 text-text-tertiary" />
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="col-span-12 lg:col-span-4">
-              <WhatsAppHelpLink
-                message="Hi, I need help deciding what to practice next on MCQ360."
-                label="Need study help?"
-                description="Ask on WhatsApp"
-                className="mb-4 w-full justify-start"
-              />
-              {weakChapters.length > 0 && (
-                <div>
-                  <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Weak Areas</h2>
-                  <div className="space-y-3">
-                    {weakChapters.map((ch) => (
-                      <div key={ch.name} className="flex items-center gap-3">
-                        <div className="flex-1 min-w-0">
-                          <p className="text-body-sm font-medium text-text-primary">{ch.name.split(" - ")[0]}</p>
-                          <p className="text-caption text-text-tertiary">{ch.subject}</p>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <ProgressBar value={ch.accuracy} color="error" className="w-16" />
-                          <span className="text-caption text-error font-medium w-8 text-right">{ch.accuracy}%</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {weakChapters.length === 0 && (
-                <div>
-                  <h2 className="text-body-sm font-bold text-text-tertiary uppercase tracking-wider mb-3">Performance</h2>
-                  <div className="text-center py-6">
-                    <CheckCircle2 className="h-8 w-8 text-success mx-auto mb-2" />
-                    <p className="text-body font-medium text-text-primary">Great job!</p>
-                    <p className="text-body-sm text-text-secondary mt-0.5">No weak areas detected.</p>
+                ))
+              ) : (
+                <div className="rounded-xl border border-border-default bg-surface-primary px-4 py-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-success/10 text-success">
+                      <CheckCircle2 className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-body font-semibold text-text-primary">No weak areas right now</p>
+                      <p className="mt-1 text-body-sm text-text-secondary">
+                        Keep your rhythm going and this section will flag dips when they appear.
+                      </p>
+                    </div>
                   </div>
                 </div>
               )}
             </div>
           </div>
-      </>
+        </div>
+      </section>
     </div>
+  );
+}
+
+function getBundleInfo(
+  preferredGoal: "MDCAT" | "ECAT" | "NET" | null | undefined,
+  siteSettings: Awaited<ReturnType<typeof getSiteSettings>>
+): BundleInfo {
+  if (preferredGoal === "MDCAT") {
+    return { type: "MDCAT_BUNDLE", price: siteSettings.bundlePrices.MDCAT_BUNDLE };
+  }
+  if (preferredGoal === "ECAT") {
+    return { type: "ECAT_BUNDLE", price: siteSettings.bundlePrices.ECAT_BUNDLE };
+  }
+  if (preferredGoal === "NET") {
+    return { type: "NET_BUNDLE", price: siteSettings.bundlePrices.NET_BUNDLE };
+  }
+  return { type: "FULL_ACCESS", price: siteSettings.bundlePrices.FULL_ACCESS };
+}
+
+function getPrimaryAction({
+  activeSession,
+  hasAccess,
+  totalAttempts,
+}: {
+  activeSession: {
+    chapterId: string;
+    chapter: {
+      bookId: string;
+      name: string;
+      book: { name: string };
+    };
+  } | null;
+  hasAccess: boolean;
+  totalAttempts: number;
+}) {
+  if (activeSession) {
+    return {
+      title: "Continue Practice",
+      description: `${activeSession.chapter.book.name} · ${activeSession.chapter.name.split(" - ")[0]}`,
+      href: `/books/${activeSession.chapter.bookId}/chapters/${activeSession.chapterId}/practice`,
+      cta: "Resume Session",
+      icon: Play,
+    };
+  }
+
+  if (!hasAccess) {
+    return {
+      title: "Open Plans",
+      description: "Start with a bundle or book instead of looping through the public site again.",
+      href: "/library",
+      cta: "See Plans",
+      icon: Sparkles,
+    };
+  }
+
+  if (totalAttempts === 0) {
+    return {
+      title: "Start First Session",
+      description: "Choose a chapter and begin studying without extra setup.",
+      href: "/getting-started",
+      cta: "Get Started",
+      icon: Play,
+    };
+  }
+
+  return {
+    title: "Continue Studying",
+    description: "Jump back into your books and keep your momentum without hunting for the next step.",
+    href: "/my-library",
+    cta: "Open My Library",
+    icon: Play,
+  };
+}
+
+function ActionCard({
+  title,
+  description,
+  href,
+  cta,
+  icon: Icon,
+  accentColor,
+  highlighted = false,
+}: {
+  title: string;
+  description: string;
+  href: string;
+  cta: string;
+  icon: LucideIcon;
+  accentColor: string;
+  highlighted?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group rounded-2xl border bg-surface-secondary p-5 transition-colors hover:bg-surface-hover ${
+        highlighted ? "shadow-sm border-border-strong" : "border-border-default"
+      }`}
+      style={{
+        boxShadow: highlighted ? `inset 0 3px 0 ${accentColor}` : undefined,
+      }}
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div
+          className="flex h-12 w-12 items-center justify-center rounded-lg text-text-primary"
+          style={{ backgroundColor: `${accentColor}1a`, color: accentColor }}
+        >
+          <Icon className="h-6 w-6" />
+        </div>
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-primary text-text-tertiary transition-colors group-hover:text-text-primary">
+          <ArrowRight className="h-4 w-4" />
+        </span>
+      </div>
+
+      <h3 className="mt-5 text-xl font-bold text-text-primary">{title}</h3>
+      <p className="mt-2 text-body-sm text-text-secondary">{description}</p>
+      <p className="mt-5 text-body-sm font-semibold" style={{ color: accentColor }}>{cta}</p>
+    </Link>
   );
 }
