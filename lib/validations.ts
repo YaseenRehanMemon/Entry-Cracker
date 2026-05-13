@@ -1,5 +1,7 @@
 import { z } from "zod/v4";
 
+export const questionDifficultySchema = z.enum(["EASY", "MEDIUM", "HARD"]);
+
 // Shared password validation schema
 export const passwordSchema = z
   .string()
@@ -34,6 +36,7 @@ export const practiceSubmitSchema = z.object({
 export const testStartSchema = z.object({
   chapterId: z.string().min(1),
   questionCount: z.number().int().min(1).max(100).optional().default(20),
+  difficulty: questionDifficultySchema.optional(),
   timeLimitMs: z
     .number()
     .int()
@@ -121,6 +124,7 @@ export const adminSettingsPatchSchema = z
         z.object({
           id: z.string().min(1),
           price: z.number().nonnegative(),
+          isEnabled: z.boolean().optional(),
           isComingSoon: z.boolean().optional(),
           paymentBankName: z.string().optional(),
           paymentAccountTitle: z.string().optional(),

@@ -41,7 +41,15 @@ export async function GET() {
       `),
     ]);
 
-    return NextResponse.json({ ...settings, books });
+    const disabledIds = new Set(settings.disabledBookIds);
+
+    return NextResponse.json({
+      ...settings,
+      books: books.map((book) => ({
+        ...book,
+        isEnabled: !disabledIds.has(book.id),
+      })),
+    });
   } catch (error) {
     console.error("[GET /api/admin/settings]", error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
@@ -67,6 +75,7 @@ const SETTING_KEYS = [
   "promo_message",
   "promo_discount_percent",
   "promo_enabled",
+  "disabled_book_ids",
 ];
 
 export async function PATCH(req: NextRequest) {
@@ -111,6 +120,16 @@ export async function PATCH(req: NextRequest) {
         `)
       );
       await Promise.all(updates);
+
+      const disabledBookIds = bookPrices
+        .filter((book) => book.isEnabled === false)
+        .map((book) => book.id);
+
+      await prisma.siteSetting.upsert({
+        where: { key: "disabled_book_ids" },
+        update: { value: JSON.stringify(disabledBookIds) },
+        create: { key: "disabled_book_ids", value: JSON.stringify(disabledBookIds) },
+      });
     }
 
     invalidateSettingsCache();

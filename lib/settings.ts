@@ -17,6 +17,7 @@ export interface SiteSettings {
   sirZuhaibBundlePaymentDetails: PaymentDetails;
   defaultDuration: number;
   allBooksFree: boolean;
+  disabledBookIds: string[];
   promoCampaign: {
     code: string;
     label: string;
@@ -37,6 +38,16 @@ let cache: { value: Awaited<ReturnType<typeof fetchSettings>>; expiresAt: number
 async function fetchSettings() {
   const rows = await prisma.siteSetting.findMany();
   const map = new Map(rows.map((r) => [r.key, r.value]));
+  let disabledBookIds: string[] = [];
+  try {
+    const raw = map.get("disabled_book_ids");
+    const parsed = raw ? JSON.parse(raw) : [];
+    disabledBookIds = Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === "string")
+      : [];
+  } catch {
+    disabledBookIds = [];
+  }
 
   return {
     bankDetails: {
@@ -60,6 +71,7 @@ async function fetchSettings() {
     },
     defaultDuration: Number(map.get("default_access_duration_days") ?? DEFAULT_ACCESS_DURATION_DAYS),
     allBooksFree: map.get("all_books_free") === "true",
+    disabledBookIds,
     promoCampaign: {
       code: map.get("promo_code") ?? "",
       label: map.get("promo_label") ?? "",

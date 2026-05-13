@@ -41,6 +41,7 @@ interface PracticeClientProps {
   initialTotalPages: number;
   initialChapterName: string;
   initialBookName: string;
+  difficulty?: "EASY" | "MEDIUM" | "HARD" | null;
   noteLink?: {
     href: string;
     label: string;
@@ -69,6 +70,7 @@ export default function PracticeClient({
   initialTotalPages,
   initialChapterName,
   initialBookName,
+  difficulty,
   noteLink,
   dbSession,
 }: PracticeClientProps) {
@@ -97,22 +99,30 @@ export default function PracticeClient({
   });
 
   const fetchPage = useCallback(async (pageNum: number) => {
+    const params = new URLSearchParams({
+      mode: "practice",
+      page: String(pageNum),
+      pageSize: String(PAGE_SIZE),
+    });
+    if (difficulty) {
+      params.set("difficulty", difficulty);
+    }
     const res = await fetch(
-      `/api/chapters/${chapterId}/questions?mode=practice&page=${pageNum}&pageSize=${PAGE_SIZE}`
+      `/api/chapters/${chapterId}/questions?${params.toString()}`
     );
     if (!res.ok) throw new Error("Failed to load");
     return res.json();
-  }, [chapterId]);
+  }, [chapterId, difficulty]);
 
   useEffect(() => {
     // Check for saved session on mount
     const existing = loadSession(userId, chapterId);
     
-    if (existing && existing.totalQuestions === initialTotalQuestions) {
+    if (!difficulty && existing && existing.totalQuestions === initialTotalQuestions) {
       // Prefer localStorage (has full results map)
       setSavedSession(existing);
       setResumeDecision("prompt");
-    } else if (dbSession && !dbSession.isComplete && (dbSession.currentIndex > 0 || (dbSession.results && dbSession.results.length > 0))) {
+    } else if (!difficulty && dbSession && !dbSession.isComplete && (dbSession.currentIndex > 0 || (dbSession.results && dbSession.results.length > 0))) {
       // Fallback to DB session (cross-device sync)
       const dbToSession: PersistedPracticeSession = {
         version: 1,
@@ -138,7 +148,7 @@ export default function PracticeClient({
     } else {
       setResumeDecision("fresh");
     }
-  }, [userId, chapterId, initialTotalQuestions, dbSession, bookId, initialChapterName, initialBookName]);
+  }, [userId, chapterId, initialTotalQuestions, dbSession, bookId, initialChapterName, initialBookName, difficulty]);
 
   // Start timer once decision is made (not during prompt)
   useEffect(() => {

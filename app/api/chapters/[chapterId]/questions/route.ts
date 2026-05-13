@@ -40,6 +40,12 @@ export async function GET(
     const { searchParams } = new URL(request.url);
     const mode = searchParams.get("mode") || "practice";
     const limit = parseInt(searchParams.get("limit") || "0");
+    const difficultyParam = searchParams.get("difficulty");
+    const difficulty =
+      difficultyParam === "EASY" || difficultyParam === "MEDIUM" || difficultyParam === "HARD"
+        ? difficultyParam
+        : null;
+    const where = difficulty ? { chapterId, difficulty } : { chapterId };
 
     const isPractice = mode === "practice";
 
@@ -51,9 +57,9 @@ export async function GET(
       const skip = (page - 1) * pageSize;
 
       const [totalQuestions, questions] = await Promise.all([
-        prisma.question.count({ where: { chapterId } }),
+        prisma.question.count({ where }),
         prisma.question.findMany({
-          where: { chapterId },
+          where,
           include: {
             options: {
               select: { id: true, key: true, text: true, isCorrect: true },
@@ -86,6 +92,7 @@ export async function GET(
     const randomIds = await prisma.$queryRaw<{ id: string }[]>`
       SELECT id FROM "Question"
       WHERE "chapterId" = ${chapterId}
+      ${difficulty ? prisma.$queryRaw`AND "difficulty" = ${difficulty}` : prisma.$queryRaw``}
       ORDER BY RANDOM()
       LIMIT ${effectiveLimit}
     `;

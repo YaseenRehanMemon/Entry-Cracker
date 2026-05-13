@@ -22,11 +22,14 @@ import { prisma } from "@/lib/db";
 import { getUserAccessibleBookIds } from "@/lib/access";
 import { getSiteSettings } from "@/lib/settings";
 import { getStreakData } from "@/lib/streaks";
+import { getCachedBooks } from "@/lib/cached-queries";
+import { getTotalQuestionCount, isHiddenFromStorefront, matchesAcademicGoal } from "@/lib/catalog";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
 import BundlePurchaseButton from "@/components/purchase/BundlePurchaseButton";
 import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
+import type { AcademicGoal } from "@/types";
 
 export const metadata: Metadata = { title: "Dashboard | MCQ360" };
 
@@ -143,6 +146,41 @@ export default async function DashboardPage() {
     }, [])
     .slice(0, 3);
 
+  const isFirstTimeUser = totalAttempts === 0 && !hasAccess;
+  const disabledBookIds = new Set(siteSettings.disabledBookIds);
+
+  const demoCards = isFirstTimeUser
+    ? (await getCachedBooks())
+        .map((book) => ({ ...book, isEnabled: !disabledBookIds.has(book.id) }))
+        .filter((book) => !isHiddenFromStorefront(book))
+        .filter((book) => {
+          const goals = session.user.academicGoals ?? [];
+          return goals.length === 0 || goals.some((goal) => matchesAcademicGoal(book, goal as AcademicGoal));
+        })
+        .flatMap((book) =>
+          book.chapters
+            .filter((chapter) => chapter.isFreeDemo)
+            .map((chapter) => ({
+              href: `/books/${book.id}/chapters/${chapter.id}/practice`,
+              chapterName: chapter.name,
+              bookName: book.name,
+              examName: book.subject.exam.name,
+              subjectName: book.subject.name,
+              chapterQuestionCount: chapter._count.questions,
+              bookQuestionCount: getTotalQuestionCount(book),
+            }))
+        )
+        .sort((a, b) => {
+          if (a.examName !== b.examName) return a.examName.localeCompare(b.examName);
+          if (a.subjectName !== b.subjectName) return a.subjectName.localeCompare(b.subjectName);
+          if (a.bookName !== b.bookName) return a.bookName.localeCompare(b.bookName);
+          return a.chapterName.localeCompare(b.chapterName);
+        })
+        .slice(0, 4)
+    : [];
+
+  const primaryDemo = demoCards[0] ?? null;
+
   const primaryAction = getPrimaryAction({
     activeSession,
     hasAccess,
@@ -240,21 +278,23 @@ export default async function DashboardPage() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[
-            { label: "Questions Solved", value: totalAttempts.toLocaleString() },
-            { label: "Accuracy", value: `${accuracy}%` },
-            { label: "Correct", value: correctAttempts.toLocaleString() },
-            { label: "Chapters Touched", value: uniqueChapters.toString() },
-          ].map((item) => (
-            <div key={item.label} className="rounded-xl border border-border-default bg-surface-primary px-4 py-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-text-tertiary">
-                {item.label}
-              </p>
-              <p className="mt-2 text-2xl font-black text-text-primary">{item.value}</p>
-            </div>
-          ))}
-        </div>
+        {!isFirstTimeUser && (
+          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[
+              { label: "Questions Solved", value: totalAttempts.toLocaleString() },
+              { label: "Accuracy", value: `${accuracy}%` },
+              { label: "Correct", value: correctAttempts.toLocaleString() },
+              { label: "Chapters Touched", value: uniqueChapters.toString() },
+            ].map((item) => (
+              <div key={item.label} className="rounded-xl border border-border-default bg-surface-primary px-4 py-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-text-tertiary">
+                  {item.label}
+                </p>
+                <p className="mt-2 text-2xl font-black text-text-primary">{item.value}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {!hasAccess && (
@@ -286,6 +326,112 @@ export default async function DashboardPage() {
         </section>
       )}
 
+      {isFirstTimeUser && (
+        <section className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
+                Start Here
+              </p>
+              <h2 className="mt-3 text-2xl font-black text-text-primary">
+                New user? Start MCQ practice or check plans in one place.
+              </h2>
+              <p className="mt-3 text-body-sm text-text-secondary">
+                This keeps getting started, dashboard, and routing in the same page so you do not bounce through extra screens.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-border-default bg-surface-primary p-5">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                <Play className="h-6 w-6" />
+              </div>
+              <h3 className="mt-4 text-xl font-bold text-text-primary">
+                {primaryDemo ? "Start Demo Chapter Practice" : "Browse Demo Chapters"}
+              </h3>
+              <p className="mt-2 text-body-sm text-text-secondary">
+                {primaryDemo
+                  ? `${primaryDemo.examName} · ${primaryDemo.subjectName} · ${primaryDemo.chapterName}`
+                  : "No matching demo chapter was found for your current state."}
+              </p>
+              {primaryDemo && (
+                <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
+                  <span className="rounded-full border border-border-default bg-surface-secondary px-2.5 py-1 text-text-secondary">
+                    {primaryDemo.bookName}
+                  </span>
+                  <span className="rounded-full border border-border-default bg-surface-secondary px-2.5 py-1 text-text-secondary">
+                    {primaryDemo.chapterQuestionCount.toLocaleString()} chapter MCQs
+                  </span>
+                </div>
+              )}
+              <div className="mt-5">
+                <Link href={primaryDemo?.href ?? "/library"}>
+                  <Button className="w-full">
+                    {primaryDemo ? "Start Demo Chapter Practice" : "Browse Library"}
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-border-default bg-surface-primary p-5">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              <h3 className="mt-4 text-xl font-bold text-text-primary">
+                {preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
+              </h3>
+              <p className="mt-2 text-body-sm text-text-secondary">
+                Open pricing when you want the full book, bundle, or complete access path.
+              </p>
+              <div className="mt-5">
+                <BundlePurchaseButton
+                  bundleType={bundleInfo.type}
+                  isLoggedIn={Boolean(session.user)}
+                  bankDetails={siteSettings.bankDetails}
+                  price={bundleInfo.price}
+                  mode="view"
+                  label={preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
+                  variant="secondary"
+                  className="w-full"
+                />
+              </div>
+            </div>
+          </div>
+
+          {demoCards.length > 1 && (
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {demoCards.slice(1).map((card) => (
+                <Link
+                  key={`${card.bookName}-${card.chapterName}`}
+                  href={card.href}
+                  className="rounded-2xl border border-border-default bg-surface-primary p-5 transition-colors hover:bg-surface-hover"
+                >
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+                    {card.examName} · {card.subjectName}
+                  </p>
+                  <h3 className="mt-2 text-body font-semibold text-text-primary">{card.bookName}</h3>
+                  <p className="mt-2 text-body-sm text-text-secondary">
+                    Demo chapter: <span className="font-semibold text-text-primary">{card.chapterName}</span>
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-text-secondary">
+                    <span className="rounded-full border border-border-default bg-surface-secondary px-2.5 py-1">
+                      {card.chapterQuestionCount.toLocaleString()} chapter MCQs
+                    </span>
+                    <span className="rounded-full border border-border-default bg-surface-secondary px-2.5 py-1">
+                      {card.bookQuestionCount.toLocaleString()} book MCQs
+                    </span>
+                  </div>
+                  <p className="mt-5 text-body-sm font-semibold text-accent">Practice Demo Chapter</p>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {!isFirstTimeUser && (
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
@@ -308,7 +454,9 @@ export default async function DashboardPage() {
           ))}
         </div>
       </section>
+      )}
 
+      {!isFirstTimeUser && (
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-[1.35fr_0.95fr]">
         <div className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
           <div className="flex items-center justify-between gap-3">
@@ -454,6 +602,7 @@ export default async function DashboardPage() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

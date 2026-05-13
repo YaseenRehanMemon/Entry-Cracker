@@ -1,408 +1,130 @@
-# MCQ360
-
-MCQ360 is a full-stack MCQ practice platform for Pakistani entry-test preparation. It is built around chapter-wise question practice, timed testing, mock-test flows, paid book and bundle access, and an admin panel for content and operations.
-
-The app is aimed at exams such as:
-
-- MDCAT
-- ECAT
-- NET
-
-It supports:
-
-- public landing/demo flows
-- authenticated student practice and testing
-- bundle and book purchases with admin approval
-- guest-demo attempt tracking
-- admin analytics, reports, access control, and settings
-
-## Stack
-
-- Next.js 16 App Router
-- React 19
-- TypeScript
-- PostgreSQL
-- Prisma with `@prisma/adapter-pg`
-- NextAuth.js
-- Tailwind CSS v4
-- KaTeX / `react-katex`
-- Zod
-
-## What The App Does
-
-### Student-facing
-
-- Browse books by exam and subject
-- Practice MCQs chapter-wise
-- Run timed test sessions
-- Run FLP/mock-test sessions
-- Save bookmarks and review weak areas
-- Track progress, attempts, and streaks
-- Unlock books or bundles through purchase flow
-- Use a free landing-page demo before signup
-
-### Admin-facing
-
-- Review and approve purchases
-- Manage users and active sessions
-- View platform and landing-demo stats
-- Resolve chapter/question reports
-- Configure site settings and active promo campaign
-- Manage access and content-related operations
-
-## High-Level Architecture
-
-The repo is organized around a standard Next.js App Router structure:
-
-### `app/`
-
-- `app/(public)`:
-  public landing page and guest-demo entry flow
-- `app/(auth)`:
-  login and registration
-- `app/(main)`:
-  authenticated student pages such as dashboard, library, books, pricing, saved items, settings, mock tests, analytics, and getting started
-- `app/admin`:
-  admin dashboard, stats, purchases, users, reports, content, book requests, and settings
-- `app/api`:
-  route handlers for auth-adjacent flows, books, chapters, practice, test, FLP, purchases, promo, uploads, sessions, settings, stats, and admin actions
-- `app/ecat`, `app/mdcat`, `app/subjects/*`:
-  public SEO pages
-
-### `components/`
-
-- `components/landing`:
-  landing page sections and guest demo UI
-- `components/book`:
-  book/chapter purchase and launch UI
-- `components/library`:
-  library browsing and request UI
-- `components/mock-tests`:
-  FLP/mock-test attempt and result clients
-- `components/purchase`:
-  purchase CTA and modal flow
-- `components/layout`:
-  app shell, nav, sidebar, admin layout
-- `components/admin`:
-  admin-facing lists and management helpers
-- `components/providers`:
-  session, promo, and theme providers
-- `components/ui`:
-  reusable UI primitives
-
-### `lib/`
-
-Core business logic lives here:
-
-- `lib/auth.ts`:
-  NextAuth config, Google + credentials auth, and device/session limiting
-- `lib/access.ts`:
-  access checks for books/bundles
-- `lib/catalog.ts`:
-  exam/book catalog helpers
-- `lib/settings.ts`:
-  cached site settings
-- `lib/promo.ts` and `lib/promo-server.ts`:
-  promo parsing and bundle discount resolution
-- `lib/guest-demo.ts`:
-  guest landing demo session helpers
-- `lib/practiceSession.ts`:
-  practice flow helpers
-- `lib/streaks.ts`:
-  streak calculations
-- `lib/db.ts`:
-  Prisma client setup
-
-### `prisma/`
-
-- `prisma/schema.prisma`:
-  full database schema
-- `prisma/seed.ts`:
-  main seed/import entrypoint
-- `prisma/seed-new.ts`:
-  alternate seed path
+# MCQ360 - Application Report
+
+### What Is MCQ360?
+
+**MCQ360** is Pakistan's premier online MCQ (Multiple Choice Question) practice and preparation platform for students taking **MDCAT** (Medical & Dental College Admission Test) and **ECAT** (Engineering Colleges Admission Test) — Pakistan's two major entry exams for higher education admission.
+
+It's essentially a digital question bank that lets students practice thousands of MCQs from well-known test prep books **without needing physical books**. Questions include LaTeX math rendering, explanations, and are organized chapter-wise.
+
+---
+
+### Target Audience
+
+- **High school/FSc students** in Pakistan preparing for MDCAT or ECAT
+- Students from **KIPS, STEP, Stars Academy, and Dogar Publishers** book users
+- Age group: ~16-20 years old
+
+---
+
+### Core Features
+
+1. **Chapter-wise MCQ Practice** — Practice questions by book chapter with instant answer feedback
+2. **Test Mode (Timed)** — Timed mock tests per chapter with scoring
+3. **Mock Tests (Full-length)** — Timed complete papers by book (FLP = Full Length Paper)
+4. **Notes Section** — Study notes from teachers (Sir Zohaib, etc.), organized by chapter, rendered with LaTeX
+5. **Bookmarks** — Save questions for later review
+6. **Mistake Book (Wrong Questions)** — Dedicated view of incorrectly answered questions
+7. **Analytics Dashboard** — Tracks accuracy, weak areas, chapters touched, streaks
+8. **Daily Goal + Streaks** — Gamified daily MCQ targets
+9. **Library Store** — Browse books by exam (MDCAT/ECAT), subject, and series
+10. **Pricing & Bundles** — MDCAT Bundle, ECAT Bundle, Full Access, etc. — purchase via bank transfer with admin approval
+11. **User Access Control** — Books unlocked after purchase approval
+12. **Content Reporting** — Users can report wrong answers, typos, or math issues
+13. **Question Reporting** — Admin panel for managing reports
+14. **Guest Practice** — Users can try demo chapters without registering
+
+---
+
+### Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | Next.js 16 (React 19, App Router), Tailwind CSS v4 |
+| **Backend** | Next.js API Routes + Prisma ORM |
+| **Database** | PostgreSQL (on Oracle Cloud) |
+| **Auth** | NextAuth.js v4 |
+| **Math Rendering** | KaTeX (`react-katex`) |
+| **Deployment** | PM2 + Caddy (reverse proxy) on Oracle Cloud Ubuntu |
+| **Validation** | Zod |
+| **Icons** | Lucide React |
+| **Payments** | Manual bank transfer → admin approval workflow |
+
+---
+
+### Data Models (Core Entities)
+
+- **User** — accounts, goals, settings, streaks
+- **Exam** — MDCAT, ECAT
+- **Subject** — Biology, Chemistry, Physics, Mathematics, English
+- **Book** — Named books (KIPS, STEP, Stars, Dogar), priced individually
+- **Chapter** — Chapters within books, some marked free demo
+- **Question** — MCQ text, difficulty, explanations (explanation1, explanation2)
+- **Option** — A/B/C/D options per question with `isCorrect` flag
+- **Tag / QuestionTag** — Question categorization
+- **ExamHistory** — Past exam questions (which exam/year/session)
+- **PracticeSession** — Tracks in-progress practice with progress
+- **TestSession** — Timed chapter test
+- **FlpSession** — Full-length paper mock test
+- **UserAttempt** — Each MCQ attempt, stores correct/incorrect + time
+- **Purchase** — Payment requests (pending → approved), bank transfer flow
+- **Bookmark** — Saved questions
+- **ChapterReport / QuestionReport** — Content quality reports
+- **BookRequest** — Users request new books
+- **GuestPracticeSession / GuestPracticeAttempt** — Anonymous practice
+
+---
+
+### Content Structure
+
+Books are organized by:
+- **Exam** → **Subject** → **Book** → **Chapter** → **Questions**
+
+Example paths:
+- `/subjects/biology` — subject-level landing
+- `/ecat` — ECAT-specific library
+- `/mdcat` — MDCAT (redirects to subjects)
+- `/books/[bookId]/chapters/[chapterId]/practice` — practice page
+- `/books/[bookId]/chapters/[chapterId]/test` — timed test page
+- `/mock-tests/[bookId]` — full-length mock tests
+
+---
+
+### Pricing & Access Model
+
+- **Free demo chapters** — Some chapters are freely accessible
+- **Individual book purchase** — Via bank transfer, admin approves
+- **Bundles** — MDCAT Bundle, ECAT Bundle, Full Access
+- **Manual payment flow** — Screenshot upload → admin approval → access granted
+- **No Stripe/payment gateway** — purely manual bank-based purchase
+
+---
+
+### Key User Flows
 
-### `scripts/`
-
-Utility scripts for:
-
-- import/export of books
-- rebuilding book data
-- LaTeX cleanup
-- Gemini-assisted review/explanation workflows
-- admin bootstrap and maintenance
-- FLP/mock-test content preparation
-
-See [scripts/README.md](/home/yaseen/projects/Entry-Cracker/scripts/README.md) for the book import/export workflow details.
-
-## Core Domain Models
-
-From `prisma/schema.prisma`, the main entities are:
+1. **Guest** → Browse landing page → Try demo chapter (guest mode, no account)
+2. **Register** → Set academic goal (MDCAT/ECAT) → Browse library → Request purchase → Pay via bank → Admin approves → Access books
+3. **Practice** → Select chapter → Answer MCQs → Instant feedback → Bookmarks/Review → Session tracked
+4. **Test** → Start timed test → Answer all → Submit → See score + review
+5. **Mock Test** → Select book → Full paper → Timed → Results
+6. **Analytics** → View accuracy, weak chapters, streak progress
 
-- `User`
-- `UserSession`
-- `Exam`
-- `Subject`
-- `Book`
-- `Chapter`
-- `Question`
-- `Option`
-- `UserAttempt`
-- `PracticeSession`
-- `TestSession`
-- `FlpSession`
-- `Purchase`
-- `UserBookAccess`
-- `Bookmark`
-- `QuestionReport`
-- `ChapterReport`
-- `BookRequest`
-- `GuestPracticeSession`
-- `GuestPracticeAttempt`
+---
 
-In practice, the app is built around:
+### Platform URLs / Slugs
 
-- an exam → subject → book → chapter → question hierarchy
-- paid access to books and bundles
-- tracked student attempts and sessions
-- guest-demo attempts before signup
+- Landing: `mcq360.com` (public marketing page)
+- Dashboard: `/dashboard`
+- Library: `/library` (book store)
+- My Library: `/my-library` (purchased books)
+- Analytics: `/analytics`
+- Pricing: `/pricing`
+- Mock Tests: `/mock-tests`
+- Saved: `/saved`
+- Wrong Questions: `/library/wrong-questions`
+- Admin: `/admin` (books, purchases, users, reports, content, settings)
 
-## Authentication
+---
 
-Authentication is implemented with NextAuth and supports:
+### Summary
 
-- Google sign-in
-- email/password credentials
-
-The app also tracks active device sessions in the database and enforces a max active-session limit for non-admin users in `lib/auth.ts`.
-
-## Purchases And Access
-
-The purchase system supports:
-
-- book purchases
-- bundle purchases
-- promo-based discounting for bundles
-- screenshot upload for payment proof
-- admin approval flow
-- direct user access grants
-
-Relevant code:
-
-- `app/api/purchases/route.ts`
-- `components/purchase/PurchaseModal.tsx`
-- `components/purchase/BundlePurchaseButton.tsx`
-- `lib/access.ts`
-- `lib/promo*.ts`
-
-## Guest Demo And Landing Tracking
-
-The landing page includes a guest demo flow backed by:
-
-- `app/api/guest-demo/[chapterId]/questions/route.ts`
-- `app/api/guest-demo/submit/route.ts`
-- `components/landing/DemoMcq.tsx`
-- `lib/guest-demo.ts`
-
-This flow uses a guest session cookie and stores anonymous landing-demo activity in:
-
-- `GuestPracticeSession`
-- `GuestPracticeAttempt`
-
-Admin pages also surface landing-demo counts and recent rows through:
-
-- `app/admin/page.tsx`
-- `app/admin/stats/page.tsx`
-- `app/api/admin/stats/route.ts`
-
-## Promo System
-
-The app includes an admin-configurable promo system for bundle discounts.
-
-It supports:
-
-- one active promo campaign in admin settings
-- query-param capture from public links such as `?promo=...`
-- client-side promo persistence
-- bundle price adjustment in pricing and checkout
-- server-side promo validation during purchase creation
-
-Relevant files:
-
-- `app/admin/settings/page.tsx`
-- `app/api/promo/route.ts`
-- `app/api/pricing/route.ts`
-- `app/api/purchases/route.ts`
-- `components/providers/PromoProvider.tsx`
-- `components/promo/ActivePromoBanner.tsx`
-
-## Local Development
-
-### Requirements
-
-- Node.js 20+
-- npm
-- PostgreSQL
-
-### Install
-
-```bash
-npm install
-```
-
-### Environment Variables
-
-At minimum, local development needs:
-
-```env
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DB_NAME
-NEXTAUTH_SECRET=your-random-secret
-NEXTAUTH_URL=http://localhost:3000
-GOOGLE_CLIENT_ID=your-google-client-id
-GOOGLE_CLIENT_SECRET=your-google-client-secret
-```
-
-Additional env vars used in the repo:
-
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | PostgreSQL connection string |
-| `DB_POOL_MAX` | Optional DB pool size override |
-| `NEXTAUTH_SECRET` | NextAuth JWT/session secret |
-| `NEXTAUTH_URL` | Base URL for auth callbacks |
-| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
-| `UPLOADS_DIR` | Base directory for payment screenshot uploads |
-| `SETTINGS_CACHE_TTL_MS` | Cache TTL for site settings |
-| `GEMINI_API_KEYS` | JSON array of Gemini API keys for AI/admin scripts and question solving |
-| `GOOGLE_SITE_VERIFICATION` | Google site verification token |
-| `BING_SITE_VERIFICATION` | Bing site verification token |
-| `NEXT_PUBLIC_GA_ID` | Google Analytics measurement ID |
-| `SEED_DATA_DIR` | Seed/import data directory override |
-| `EXPORT_DIR` | Export/import directory override for scripts |
-
-### Database Setup
-
-Generate Prisma client and sync the database schema:
-
-```bash
-npx prisma generate
-npx prisma db push
-```
-
-Seed data if needed:
-
-```bash
-npm run seed
-```
-
-### Run The App
-
-```bash
-npm run dev
-```
-
-Then open:
-
-```text
-http://localhost:3000
-```
-
-## Available npm Scripts
-
-From `package.json`:
-
-```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
-npm run seed
-npm run export:books
-npm run import:books
-npm run update:latex
-npm run replace:dogar-ecat
-npm run import:dogar-ecat-fixed
-```
-
-### Script Notes
-
-- `npm run seed`:
-  loads data into the database using `prisma/seed.ts`
-- `npm run export:books`:
-  exports current DB book data into `mcq_exports/`
-- `npm run import:books`:
-  imports book data from `mcq_exports/`
-- `npm run update:latex`:
-  runs LaTeX cleanup/update workflow
-
-There are also many direct `tsx`, `js`, and `py` scripts under `scripts/` for one-off maintenance and content processing.
-
-## Suggested First-Time Local Setup
-
-```bash
-npm install
-npx prisma generate
-npx prisma db push
-npm run seed
-npm run dev
-```
-
-If you do not want to seed immediately, skip `npm run seed` and import data later through the scripts.
-
-## Deployment Notes
-
-For production you should ensure:
-
-- PostgreSQL is reachable from the app environment
-- `NEXTAUTH_URL` is set to the production origin
-- `NEXTAUTH_SECRET` is set
-- Google OAuth redirect URLs match the deployed domain
-- `UPLOADS_DIR` points to persistent storage if local disk is not durable
-- any required Prisma schema changes are applied before new code is rolled out
-
-Typical production flow:
-
-```bash
-npm install
-npx prisma generate
-npx prisma db push
-npm run build
-npm run start
-```
-
-## Content Data
-
-The repo contains a large MCQ export/import corpus under:
-
-- `mcq_exports/`
-
-This is used by import/export and rebuild workflows. The repository also includes many maintenance scripts for curated book pipelines and AI-assisted enrichment.
-
-## Repo Notes
-
-- The app uses App Router and server route handlers, not the legacy `pages/` API structure.
-- The codebase mixes product code and data/content tooling in the same repository.
-- Some scripts are environment-specific and assume access to local datasets or Gemini API keys.
-- Public pages, student flows, and admin flows are all shipped from the same app.
-
-## Verification
-
-After local setup, basic checks are:
-
-```bash
-npm run build
-```
-
-And manual smoke tests:
-
-- landing page loads
-- login/register work
-- library and books render
-- practice/test flows load
-- purchase modal opens
-- admin pages load for admin users
-
-## License
-
-No explicit license file is currently documented in this repository. If this project is intended to be open source, add a `LICENSE` file and update this section accordingly.
+**MCQ360** is a vertically-integrated test prep platform purpose-built for Pakistan's MDCAT/ECAT market. It replaces physical test prep books with a modern web app featuring chapter-wise MCQ practice, LaTeX math rendering, timed tests, mock exams, notes, analytics, streaks, and a manual purchase system. It's monetized through bundled book packs and full access subscriptions.

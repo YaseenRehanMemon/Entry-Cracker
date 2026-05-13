@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import type { Difficulty } from "@/types";
 
 interface SessionLauncherModalProps {
   isOpen: boolean;
@@ -25,6 +26,7 @@ interface SessionLauncherModalProps {
 }
 
 const QUESTION_COUNTS = [5, 10, 20, 50, "All"];
+const DIFFICULTY_OPTIONS: Array<"All" | Difficulty> = ["All", "EASY", "MEDIUM", "HARD"];
 
 export default function SessionLauncherModal({
   isOpen,
@@ -37,12 +39,17 @@ export default function SessionLauncherModal({
   const router = useRouter();
   const [mode, setMode] = useState<"practice" | "test">("practice");
   const [count, setCount] = useState<number | "All">(20);
+  const [difficulty, setDifficulty] = useState<"All" | Difficulty>("All");
 
   if (!isOpen) return null;
 
   const handleLaunch = () => {
     const finalCount = count === "All" ? questionCount : count;
-    router.push(`/books/${bookId}/chapters/${chapterId}/${mode}?count=${finalCount}`);
+    const search = new URLSearchParams({ count: String(finalCount) });
+    if (difficulty !== "All") {
+      search.set("difficulty", difficulty);
+    }
+    router.push(`/books/${bookId}/chapters/${chapterId}/${mode}?${search.toString()}`);
     onClose();
   };
 
@@ -147,6 +154,31 @@ export default function SessionLauncherModal({
                     )}
                   >
                     {q}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <label className="text-caption font-bold uppercase tracking-wider text-text-tertiary">
+              Difficulty
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {DIFFICULTY_OPTIONS.map((option) => {
+                const isSelected = difficulty === option;
+                return (
+                  <button
+                    key={option}
+                    onClick={() => setDifficulty(option)}
+                    className={cn(
+                      "px-4 py-2 rounded-lg border text-sm font-semibold transition-all",
+                      isSelected
+                        ? "bg-text-primary text-surface-primary border-text-primary shadow-sm"
+                        : "bg-surface-secondary border-border-default text-text-secondary hover:border-text-tertiary"
+                    )}
+                  >
+                    {option === "All" ? "All Levels" : option.charAt(0) + option.slice(1).toLowerCase()}
                   </button>
                 );
               })}

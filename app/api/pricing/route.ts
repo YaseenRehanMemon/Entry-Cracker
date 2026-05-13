@@ -20,6 +20,7 @@ export async function GET(request: Request) {
     const userId = session?.user?.id;
     const role = session?.user?.role || "USER";
     const siteSettings = await getSiteSettings();
+    const disabledBookIds = new Set(siteSettings.disabledBookIds);
     const promo = await resolvePromoCampaign(new URL(request.url).searchParams.get("promo"));
 
     const [books, accessibleIds, pendingPurchases] = await Promise.all([
@@ -43,7 +44,12 @@ export async function GET(request: Request) {
     const pendingBookIds = new Set((pendingPurchases as PurchaseSelect[]).filter((p) => p.bookId).map((p) => p.bookId!));
     const pendingBundles = new Set((pendingPurchases as PurchaseSelect[]).filter((p) => p.bundleType).map((p) => p.bundleType!));
 
-    const bookList = books
+    const storefrontBooks = books.map((book) => ({
+      ...book,
+      isEnabled: !disabledBookIds.has(book.id),
+    }));
+
+    const bookList = storefrontBooks
       .filter((b) => !isHiddenFromStorefront(b))
       .map((b: (typeof books)[number]) => ({
       id: b.id,
@@ -64,8 +70,8 @@ export async function GET(request: Request) {
         siteSettings.bundlePrices[bundle.id as keyof typeof siteSettings.bundlePrices] ?? bundle.price,
         promo
       ),
-      originalPrice: getBundleOriginalPrice(getBooksForBundle(bundle.id, books), bundle.id),
-      includedBooks: getBooksForBundle(bundle.id, books).map((b) => ({
+      originalPrice: getBundleOriginalPrice(getBooksForBundle(bundle.id, storefrontBooks), bundle.id),
+      includedBooks: getBooksForBundle(bundle.id, storefrontBooks).map((b) => ({
         id: b.id,
         slug: b.slug,
         name: b.name,
@@ -74,7 +80,7 @@ export async function GET(request: Request) {
       })),
       bankDetails: resolveBundlePaymentDetails(siteSettings, bundle.id),
       owned: role === "ADMIN" || (
-        getBooksForBundle(bundle.id, books).every((b) => accessibleIds.has(b.id))
+        getBooksForBundle(bundle.id, storefrontBooks).every((b) => accessibleIds.has(b.id))
       ),
       pending: pendingBundles.has(bundle.id),
     }));

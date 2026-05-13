@@ -39,6 +39,7 @@ export interface StructuralBookLike {
   name: string;
   slug?: string;
   price: number;
+  isEnabled?: boolean;
   type?: string;
   chapters: StructuralChapterLike[];
   subject?: {
@@ -117,8 +118,10 @@ export function isHiddenFromLibraryGrouping(book: { slug?: string; name: string 
 export function isHiddenFromStorefront(book: {
   slug?: string;
   name: string;
+  isEnabled?: boolean;
   subject?: { exam?: { slug?: string } };
 }) {
+  if (book.isEnabled === false) return true;
   if (isHiddenFromLibraryGrouping(book)) return true;
   return book.subject?.exam?.slug
     ? HIDDEN_LIBRARY_EXAM_SLUGS.has(book.subject.exam.slug)

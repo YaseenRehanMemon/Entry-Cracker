@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { chapterId, questionCount, timeLimitMs } = parsed.data;
+    const { chapterId, questionCount, difficulty, timeLimitMs } = parsed.data;
 
     const chapter = await prisma.chapter.findUnique({
       where: { id: chapterId },
@@ -44,6 +44,7 @@ export async function POST(request: Request) {
     const randomIds = await prisma.$queryRaw<{ id: string }[]>`
       SELECT id FROM "Question"
       WHERE "chapterId" = ${chapterId}
+      ${difficulty ? prisma.$queryRaw`AND "difficulty" = ${difficulty}` : prisma.$queryRaw``}
       ORDER BY RANDOM()
       LIMIT ${questionCount}
     `;

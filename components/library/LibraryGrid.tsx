@@ -782,12 +782,16 @@ function getExamAccent(examSlug: string) {
   }
 }
 
+function isNotesLikeBook(book: Pick<BookItem, "type" | "noteCount" | "name">) {
+  return book.type === "NOTES" || (book.noteCount ?? 0) > 0 || /\bnotes\b/i.test(book.name);
+}
+
 function CompactSelectedBookCard({
   book,
 }: {
   book: BookItem;
 }) {
-  const isNotesBook = book.type === "NOTES";
+  const isNotesBook = isNotesLikeBook(book);
 
   return (
     <div className="rounded-xl border border-border-default bg-surface-primary/70 p-4">
@@ -840,7 +844,7 @@ function BookCard({
   isTarget: boolean;
   onToggleCart: () => void;
 }) {
-  const isNotesBook = book.type === "NOTES";
+  const isNotesBook = isNotesLikeBook(book);
 
   return (
     <div
@@ -872,7 +876,15 @@ function BookCard({
           <h3 className="text-body font-semibold text-text-primary">{book.name}</h3>
           <div className="mt-2 flex items-center gap-2 text-[11px] text-text-secondary flex-wrap">
             {isNotesBook ? (
-              <span>{(book.noteCount ?? 0).toLocaleString()} note units</span>
+              <>
+                <span>{book.chapterCount} chapters</span>
+                {(book.noteCount ?? 0) > 0 && (
+                  <>
+                    <span className="w-0.5 h-0.5 rounded-full bg-border-default" />
+                    <span>{(book.noteCount ?? 0).toLocaleString()} note units</span>
+                  </>
+                )}
+              </>
             ) : (
               <>
                 {book.hasMeaningfulChapterStructure && (

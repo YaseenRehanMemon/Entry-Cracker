@@ -70,6 +70,7 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
         })
       : Promise.resolve([]),
   ]);
+  const disabledBookIds = new Set(siteSettings.disabledBookIds);
 
   type PendingPurchase = { bookId: string | null; bundleType: string | null };
   const pendingBookIds = new Set((pendingPurchases as PendingPurchase[]).filter((purchase) => purchase.bookId).map((purchase) => purchase.bookId!));
@@ -107,7 +108,9 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
     );
   }
 
-  const visibleBooks = books.filter((book) => !isHiddenFromStorefront(book));
+  const visibleBooks = books
+    .map((book) => ({ ...book, isEnabled: !disabledBookIds.has(book.id) }))
+    .filter((book) => !isHiddenFromStorefront(book));
 
   const bookData = visibleBooks.map((b: (typeof books)[number]) => {
     const totalQuestions = getTotalQuestionCount(b);
@@ -246,14 +249,14 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
       />
 
       {/* Coming Soon Section */}
-      {comingSoonBooks.length > 0 && (
+      {comingSoonBooks.filter((book) => !disabledBookIds.has(book.id)).length > 0 && (
         <div className="p-4 rounded-xl bg-surface-secondary border border-border-default">
           <div className="flex items-center gap-2 mb-3">
             <Clock className="h-4 w-4 text-accent" />
             <h2 className="text-body font-semibold text-text-primary">Coming Soon</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {comingSoonBooks.map((book) => (
+            {comingSoonBooks.filter((book) => !disabledBookIds.has(book.id)).map((book) => (
               <div
                 key={book.id}
                 className="p-3 rounded-lg bg-surface-tertiary/50 border border-border-default/50"

@@ -2,20 +2,27 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { getSiteSettings } from "@/lib/settings";
 
 export async function GET() {
   try {
-    const books = await prisma.book.findMany({
-      where: { isComingSoon: true },
-      include: {
-        subject: {
-          include: { exam: true },
+    const [books, siteSettings] = await Promise.all([
+      prisma.book.findMany({
+        where: { isComingSoon: true },
+        include: {
+          subject: {
+            include: { exam: true },
+          },
         },
-      },
-      orderBy: { name: "asc" },
-    });
+        orderBy: { name: "asc" },
+      }),
+      getSiteSettings(),
+    ]);
+    const disabledBookIds = new Set(siteSettings.disabledBookIds);
 
-    return NextResponse.json({ books });
+    return NextResponse.json({
+      books: books.filter((book) => !disabledBookIds.has(book.id)),
+    });
   } catch {
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }

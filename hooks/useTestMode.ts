@@ -37,14 +37,19 @@ export default function useTestMode() {
 
   const sessionIdRef = useRef<string | null>(null);
 
-  const startTest = useCallback(async (chapterId: string, questionCount = 20, timeLimitMs = 30 * 60 * 1000) => {
+  const startTest = useCallback(async (
+    chapterId: string,
+    questionCount = 20,
+    timeLimitMs = 30 * 60 * 1000,
+    difficulty?: "EASY" | "MEDIUM" | "HARD"
+  ) => {
     setState((s) => ({ ...s, status: "loading", error: null }));
 
     try {
       const res = await fetch("/api/test/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chapterId, questionCount, timeLimitMs }),
+        body: JSON.stringify({ chapterId, questionCount, timeLimitMs, difficulty }),
       });
 
       if (!res.ok) throw new Error("Failed to start test");

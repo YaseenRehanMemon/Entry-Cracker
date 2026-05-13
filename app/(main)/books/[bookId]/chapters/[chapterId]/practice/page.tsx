@@ -11,15 +11,19 @@ export default async function PracticePage({
   searchParams,
 }: {
   params: Promise<{ bookId: string; chapterId: string }>;
-  searchParams: Promise<{ count?: string }>;
+  searchParams: Promise<{ count?: string; difficulty?: string }>;
 }) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
 
   const { bookId, chapterId } = await params;
-  const { count } = await searchParams;
+  const { count, difficulty: difficultyParam } = await searchParams;
   const userId = session.user.id;
   const limit = count ? parseInt(count) : 20;
+  const difficulty =
+    difficultyParam === "EASY" || difficultyParam === "MEDIUM" || difficultyParam === "HARD"
+      ? difficultyParam
+      : null;
 
   // 1. Check access
   const chapter = await prisma.chapter.findUnique({
@@ -47,9 +51,9 @@ export default async function PracticePage({
   const fetchCount = Math.min(limit, PAGE_SIZE);
 
   const [totalQuestions, questions, dbSession] = await Promise.all([
-    prisma.question.count({ where: { chapterId } }),
+    prisma.question.count({ where: difficulty ? { chapterId, difficulty } : { chapterId } }),
     prisma.question.findMany({
-      where: { chapterId },
+      where: difficulty ? { chapterId, difficulty } : { chapterId },
       include: {
         options: {
           select: { id: true, key: true, text: true, isCorrect: true },
@@ -60,9 +64,11 @@ export default async function PracticePage({
       orderBy: { sourceId: "asc" },
       take: fetchCount,
     }),
-    prisma.practiceSession.findUnique({
-      where: { userId_chapterId: { userId, chapterId } },
-    }),
+    difficulty
+      ? Promise.resolve(null)
+      : prisma.practiceSession.findUnique({
+          where: { userId_chapterId: { userId, chapterId } },
+        }),
   ]);
 
   const finalTotalQuestions = Math.min(totalQuestions, limit);
@@ -79,6 +85,7 @@ export default async function PracticePage({
       initialTotalPages={totalPages}
       initialChapterName={chapter.name}
       initialBookName={chapter.book.name}
+      difficulty={difficulty}
       noteLink={noteMapping ? {
         href: `/books/${noteMapping.bookId}/notes/${noteMapping.noteSlug}`,
         label: noteMapping.label,

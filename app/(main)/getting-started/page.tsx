@@ -47,6 +47,7 @@ export default async function GettingStartedPage({ searchParams }: GettingStarte
   const { source, chapterId, bookId } = await searchParams;
   const preferredGoal = session.user.academicGoals?.[0] ?? null;
   const siteSettings = await getSiteSettings();
+  const disabledBookIds = new Set(siteSettings.disabledBookIds);
 
   const getBundleInfo = () => {
     if (preferredGoal === "MDCAT") {
@@ -70,7 +71,9 @@ export default async function GettingStartedPage({ searchParams }: GettingStarte
       : null;
 
   const books = await getCachedBooks();
-  const visibleBooks = books.filter((book) => !isHiddenFromStorefront(book));
+  const visibleBooks = books
+    .map((book) => ({ ...book, isEnabled: !disabledBookIds.has(book.id) }))
+    .filter((book) => !isHiddenFromStorefront(book));
   const academicGoals = session.user.academicGoals ?? [];
   const matchesSelectedGoals = (goal: AcademicGoal[]) => (book: (typeof visibleBooks)[number]) =>
     goal.length === 0 || goal.some((selectedGoal) => matchesAcademicGoal(book, selectedGoal));

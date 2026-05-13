@@ -15,6 +15,7 @@ import BookmarkButton from "@/components/ui/BookmarkButton";
 import { ArrowLeft, ArrowRight, Flag, Loader2, XCircle, CheckCircle2, Pause, Play, Send, X } from "lucide-react";
 import { QUESTIONS_PER_TEST, TEST_TIME_LIMIT_MS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import type { Difficulty } from "@/types";
 
 export default function TestPage() {
   const params = useParams();
@@ -27,9 +28,15 @@ export default function TestPage() {
   const config = useMemo(() => {
     const count = searchParams.get("count");
     const time = searchParams.get("time");
+    const difficulty = searchParams.get("difficulty");
+    const parsedDifficulty: Difficulty | undefined =
+      difficulty === "EASY" || difficulty === "MEDIUM" || difficulty === "HARD"
+        ? difficulty
+        : undefined;
     return {
       questionCount: count ? parseInt(count) : QUESTIONS_PER_TEST,
       timeLimitMs: time ? parseInt(time) * 60 * 1000 : TEST_TIME_LIMIT_MS,
+      difficulty: parsedDifficulty,
     };
   }, [searchParams]);
 
@@ -72,7 +79,7 @@ export default function TestPage() {
 
   // Start test
   useEffect(() => {
-    test.startTest(chapterId, config.questionCount, config.timeLimitMs);
+    test.startTest(chapterId, config.questionCount, config.timeLimitMs, config.difficulty);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterId, config]);
 
