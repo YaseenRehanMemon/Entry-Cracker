@@ -27,17 +27,10 @@ import { getTotalQuestionCount, isHiddenFromStorefront, matchesAcademicGoal } fr
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
 import StreakCounter from "@/components/ui/StreakCounter";
-import BundlePurchaseButton from "@/components/purchase/BundlePurchaseButton";
 import WhatsAppHelpLink from "@/components/support/WhatsAppHelpLink";
 import type { AcademicGoal } from "@/types";
 
 export const metadata: Metadata = { title: "Dashboard | MCQ360" };
-
-type BundleInfo =
-  | { type: "MDCAT_BUNDLE"; price: number }
-  | { type: "ECAT_BUNDLE"; price: number }
-  | { type: "NET_BUNDLE"; price: number }
-  | { type: "FULL_ACCESS"; price: number };
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -46,8 +39,6 @@ export default async function DashboardPage() {
   const userId = session.user.id;
   const preferredGoal = session.user.academicGoals?.[0] ?? null;
   const siteSettings = await getSiteSettings();
-
-  const bundleInfo = getBundleInfo(preferredGoal, siteSettings);
 
   const [
     totalAttempts,
@@ -118,6 +109,7 @@ export default async function DashboardPage() {
   ]);
 
   const hasAccess = accessibleBookIds.size > 0;
+  const allBooksFree = siteSettings.allBooksFree;
   const accuracy = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
   const uniqueChapters = Number(uniqueChaptersResult[0]?.count ?? 0);
   const firstName = session.user.name?.split(" ")[0] || "Student";
@@ -184,6 +176,7 @@ export default async function DashboardPage() {
   const primaryAction = getPrimaryAction({
     activeSession,
     hasAccess,
+    allBooksFree,
     totalAttempts,
   });
 
@@ -201,19 +194,23 @@ export default async function DashboardPage() {
       title: "My Library",
       description: hasAccess
         ? "Open your purchased books, notes, and approved content."
-        : "Your approved books will start showing here as soon as they unlock.",
+        : allBooksFree
+          ? "All books are open right now. Use the library as your main study shelf."
+          : "Your approved books will start showing here as soon as they unlock.",
       href: "/my-library",
-      cta: hasAccess ? "Open My Library" : "View Empty Library",
+      cta: hasAccess || allBooksFree ? "Open My Library" : "View Empty Library",
       icon: Library,
       accentColor: "#20b486",
     },
     {
-      title: hasAccess ? "Pricing" : "Plans & Bundles",
-      description: hasAccess
+      title: allBooksFree ? "Explore Library" : hasAccess ? "Pricing" : "Plans & Bundles",
+      description: allBooksFree
+        ? "Everything is unlocked right now. Go straight to books, notes, and mock tests."
+        : hasAccess
         ? "Browse more books, demo chapters, notes, and bundles."
         : "Choose the fastest way to unlock the books you actually need.",
-      href: hasAccess ? "/pricing" : bundleInfo.type === "FULL_ACCESS" ? "/pricing?offer=FULL_ACCESS" : `/pricing?bundleType=${bundleInfo.type}`,
-      cta: hasAccess ? "Open Pricing" : "See Plans",
+      href: allBooksFree ? "/library" : hasAccess ? "/pricing" : "/pricing",
+      cta: allBooksFree ? "Open Library" : hasAccess ? "Open Pricing" : "See Plans",
       icon: BookOpen,
       accentColor: "#f59e0b",
     },
@@ -263,7 +260,9 @@ export default async function DashboardPage() {
               Good to see you, {firstName}
             </h1>
             <p className="mt-3 text-body text-text-secondary">
-              One clean place to continue studying, open your library, buy what you still need, and jump straight into tests.
+      {allBooksFree
+        ? "One clean place to continue studying, open your library, and jump straight into tests."
+        : "One clean place to continue studying, open your library, buy what you still need, and jump straight into tests."}
             </p>
           </div>
 
@@ -297,7 +296,7 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      {!hasAccess && (
+      {!hasAccess && !allBooksFree && (
         <section className="rounded-2xl border border-accent/20 bg-surface-secondary p-5 md:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
@@ -311,17 +310,9 @@ export default async function DashboardPage() {
                 </p>
               </div>
             </div>
-
-            <BundlePurchaseButton
-              bundleType={bundleInfo.type}
-              isLoggedIn={Boolean(session.user)}
-              bankDetails={siteSettings.bankDetails}
-              price={bundleInfo.price}
-              mode="view"
-              label={preferredGoal ? `See ${preferredGoal} Plans` : "See Plans"}
-              size="sm"
-              className="whitespace-nowrap px-6 font-semibold"
-            />
+            <Link href="/pricing">
+              <Button size="sm" className="whitespace-nowrap px-6 font-semibold">See Plans</Button>
+            </Link>
           </div>
         </section>
       )}
@@ -380,22 +371,24 @@ export default async function DashboardPage() {
                 <Sparkles className="h-6 w-6" />
               </div>
               <h3 className="mt-4 text-xl font-bold text-text-primary">
-                {preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
+                {allBooksFree
+                  ? "All books are free right now"
+                  : preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
               </h3>
               <p className="mt-2 text-body-sm text-text-secondary">
-                Open pricing when you want the full book, bundle, or complete access path.
+                {allBooksFree
+                  ? "Skip pricing and open the library directly while free mode is active."
+                  : "Open pricing when you want the full book, bundle, or complete access path."}
               </p>
               <div className="mt-5">
-                <BundlePurchaseButton
-                  bundleType={bundleInfo.type}
-                  isLoggedIn={Boolean(session.user)}
-                  bankDetails={siteSettings.bankDetails}
-                  price={bundleInfo.price}
-                  mode="view"
-                  label={preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
-                  variant="secondary"
-                  className="w-full"
-                />
+                <Link href={allBooksFree ? "/library" : "/pricing"}>
+                  <Button variant="secondary" className="w-full">
+                    {allBooksFree
+                      ? "Open Library"
+                      : preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -517,14 +510,16 @@ export default async function DashboardPage() {
               <div className="rounded-xl border border-border-default bg-surface-primary px-5 py-5">
                 <p className="text-body font-semibold text-text-primary">No study history yet</p>
                 <p className="mt-2 text-body-sm text-text-secondary">
-                  Start with one chapter or open plans first. After that, this section becomes your quickest return path.
+                  {allBooksFree
+                    ? "Start with one chapter. After that, this section becomes your quickest return path."
+                    : "Start with one chapter or open plans first. After that, this section becomes your quickest return path."}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link href={hasAccess ? "/getting-started" : "/library"}>
                     <Button size="sm">{hasAccess ? "Start First Session" : "Open Library"}</Button>
                   </Link>
-                  {!hasAccess && (
-                    <Link href={bundleInfo.type === "FULL_ACCESS" ? "/library?offer=FULL_ACCESS" : `/library?bundleType=${bundleInfo.type}`}>
+                  {!hasAccess && !allBooksFree && (
+                    <Link href="/pricing">
                       <Button variant="secondary" size="sm">See Plans</Button>
                     </Link>
                   )}
@@ -607,25 +602,10 @@ export default async function DashboardPage() {
   );
 }
 
-function getBundleInfo(
-  preferredGoal: "MDCAT" | "ECAT" | "NET" | null | undefined,
-  siteSettings: Awaited<ReturnType<typeof getSiteSettings>>
-): BundleInfo {
-  if (preferredGoal === "MDCAT") {
-    return { type: "MDCAT_BUNDLE", price: siteSettings.bundlePrices.MDCAT_BUNDLE };
-  }
-  if (preferredGoal === "ECAT") {
-    return { type: "ECAT_BUNDLE", price: siteSettings.bundlePrices.ECAT_BUNDLE };
-  }
-  if (preferredGoal === "NET") {
-    return { type: "NET_BUNDLE", price: siteSettings.bundlePrices.NET_BUNDLE };
-  }
-  return { type: "FULL_ACCESS", price: siteSettings.bundlePrices.FULL_ACCESS };
-}
-
 function getPrimaryAction({
   activeSession,
   hasAccess,
+  allBooksFree,
   totalAttempts,
 }: {
   activeSession: {
@@ -637,6 +617,7 @@ function getPrimaryAction({
     };
   } | null;
   hasAccess: boolean;
+  allBooksFree: boolean;
   totalAttempts: number;
 }) {
   if (activeSession) {
@@ -649,13 +630,23 @@ function getPrimaryAction({
     };
   }
 
-  if (!hasAccess) {
+  if (!hasAccess && !allBooksFree) {
     return {
       title: "Open Plans",
       description: "Start with a bundle or book instead of looping through the public site again.",
       href: "/library",
       cta: "See Plans",
       icon: Sparkles,
+    };
+  }
+
+  if (allBooksFree) {
+    return {
+      title: "Open Library",
+      description: "Everything is unlocked right now, so go straight into books and notes.",
+      href: "/library",
+      cta: "Open Library",
+      icon: Play,
     };
   }
 

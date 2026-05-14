@@ -67,6 +67,7 @@ interface LibraryGridProps {
   bundles: BundleItem[];
   fullAccess: FullAccessSummary;
   bankDetails: { bankName: string; accountTitle: string; accountNumber: string };
+  allBooksFree: boolean;
   isLoggedIn: boolean;
   initialSelectedExam?: string | null;
   initialTargetBookId?: string | null;
@@ -81,6 +82,7 @@ export default function LibraryGrid({
   bundles,
   fullAccess,
   bankDetails,
+  allBooksFree,
   isLoggedIn,
   initialSelectedExam,
   initialTargetBookId,
@@ -231,6 +233,7 @@ export default function LibraryGrid({
   };
 
   useEffect(() => {
+    if (allBooksFree) return;
     if (!initialOpenCheckout || !isLoggedIn || hasAutoOpenedCheckoutRef.current) return;
 
     let nextModal:
@@ -275,6 +278,7 @@ export default function LibraryGrid({
 
     return () => window.clearTimeout(timeoutId);
   }, [
+    allBooksFree,
     books,
     fullAccess.price,
     initialOpenCheckout,
@@ -303,6 +307,11 @@ export default function LibraryGrid({
     bookItems?: Array<{ id: string; name: string; price: number }>,
     bankDetailsOverride?: { bankName: string; accountTitle: string; accountNumber: string }
   ) => {
+    if (allBooksFree) {
+      router.push("/my-library");
+      return;
+    }
+
     if (!isLoggedIn) {
       const callback = bookIds && bookIds.length > 0
         ? `/library?bookIds=${bookIds.join(",")}`
@@ -369,8 +378,26 @@ export default function LibraryGrid({
 
   return (
     <div className="space-y-6">
-      <ActivePromoBanner />
+      {!allBooksFree && <ActivePromoBanner />}
 
+      {allBooksFree && (
+        <section className="rounded-2xl border border-accent/20 bg-surface-secondary p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Free mode</p>
+              <h2 className="mt-2 text-h3 text-text-primary">All books are free right now</h2>
+              <p className="mt-2 text-body-sm text-text-secondary">
+                Open any book directly. Purchase steps, promo codes, and bundle offers are hidden while free mode is on.
+              </p>
+            </div>
+            <Link href="/my-library">
+              <Button>Open My Library</Button>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {!allBooksFree && (
       <section className="rounded-2xl border border-border-default bg-surface-secondary p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -410,6 +437,7 @@ export default function LibraryGrid({
           </div>
         </div>
       </section>
+      )}
 
       {checkoutMessage && (
         <div className="rounded-2xl border border-success/25 bg-success-bg px-5 py-4">
@@ -419,6 +447,7 @@ export default function LibraryGrid({
       )}
 
       {/* Global Plans & Offers */}
+      {!allBooksFree && (
       <section className="rounded-2xl border border-border-default bg-surface-secondary p-5 md:p-6">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
           <div className="max-w-2xl">
@@ -474,8 +503,9 @@ export default function LibraryGrid({
           </div>
         </div>
       </section>
+      )}
 
-      {discountedBundles.length > 0 && selectedBundle && (
+      {!allBooksFree && discountedBundles.length > 0 && selectedBundle && (
         <section className="space-y-4">
           <div>
             <h2 className="text-h3 text-text-primary">Choose an Exam Pack</h2>
@@ -605,7 +635,7 @@ export default function LibraryGrid({
         </section>
       )}
 
-      {cartBooks.length > 0 && (
+      {!allBooksFree && cartBooks.length > 0 && (
         <section className="rounded-2xl border border-border-default bg-surface-secondary p-5">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
@@ -675,7 +705,9 @@ export default function LibraryGrid({
           <div>
             <h2 className="text-h3 text-text-primary">Books</h2>
             <p className="text-body-sm text-text-secondary mt-1">
-              Browse, compare, add to cart, or open a book detail page from the same library surface.
+              {allBooksFree
+                ? "Open any book directly from here while everything is unlocked."
+                : "Browse, compare, add to cart, or open a book detail page from the same library surface."}
             </p>
           </div>
 
@@ -707,6 +739,7 @@ export default function LibraryGrid({
                     <BookCard
                       key={book.id}
                       book={book}
+                      allBooksFree={allBooksFree}
                       inCart={cartIds.includes(book.id)}
                       isTarget={book.id === initialTargetBookId}
                       onToggleCart={() => toggleCart(book.id)}
@@ -734,6 +767,7 @@ export default function LibraryGrid({
                 <FlpCard
                   key={book.id}
                   book={book}
+                  allBooksFree={allBooksFree}
                   isTarget={book.id === initialTargetBookId}
                   isLoggedIn={isLoggedIn}
                   inCart={cartIds.includes(book.id)}
@@ -753,18 +787,20 @@ export default function LibraryGrid({
         </section>
       )}
 
-      <PurchaseModal
-        open={modal.open}
-        onClose={() => setModal((current) => ({ ...current, open: false }))}
-        onSuccess={handlePurchaseSuccess}
-        itemName={modal.itemName}
-        price={modal.price}
-        bookId={modal.bookId}
-        bookIds={modal.bookIds}
-        bookItems={modal.bookItems}
-        bundleType={modal.bundleType}
-        bankDetails={modal.bankDetailsOverride ?? bankDetails}
-      />
+      {!allBooksFree && (
+        <PurchaseModal
+          open={modal.open}
+          onClose={() => setModal((current) => ({ ...current, open: false }))}
+          onSuccess={handlePurchaseSuccess}
+          itemName={modal.itemName}
+          price={modal.price}
+          bookId={modal.bookId}
+          bookIds={modal.bookIds}
+          bookItems={modal.bookItems}
+          bundleType={modal.bundleType}
+          bankDetails={modal.bankDetailsOverride ?? bankDetails}
+        />
+      )}
     </div>
   );
 }
@@ -835,11 +871,13 @@ function CompactSelectedBookCard({
 
 function BookCard({
   book,
+  allBooksFree,
   inCart,
   isTarget,
   onToggleCart,
 }: {
   book: BookItem;
+  allBooksFree: boolean;
   inCart: boolean;
   isTarget: boolean;
   onToggleCart: () => void;
@@ -908,6 +946,10 @@ function BookCard({
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-warning">
               <Clock className="h-3.5 w-3.5" /> Pending
             </span>
+          ) : allBooksFree ? (
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent">
+              Open now
+            </span>
           ) : (
             <div className="text-right">
               <div className="inline-flex items-center gap-1 text-text-tertiary">
@@ -938,7 +980,7 @@ function BookCard({
         </div>
       ) : (
         <div className="mt-3 pt-3 border-t border-border-default/60 space-y-3">
-          {!book.hasAccess && !book.pending ? (
+          {!book.hasAccess && !book.pending && !allBooksFree ? (
             <div className="flex gap-2">
               <Button
                 size="sm"
@@ -965,12 +1007,14 @@ function BookCard({
           ) : (
             <div className="flex items-center justify-end">
               <Link href={`/books/${book.id}`} className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-primary">
-                {book.hasAccess ? (isNotesBook ? "Read notes" : "Continue") : (isNotesBook ? "Preview" : "Explore")} <ArrowRight className="h-3 w-3" />
+                {book.hasAccess || allBooksFree
+                  ? (isNotesBook ? "Read notes" : "Open book")
+                  : (isNotesBook ? "Preview" : "Explore")} <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
           )}
 
-          {!book.hasAccess && !book.pending && (
+          {!book.hasAccess && !book.pending && !allBooksFree && (
             <p className="text-[11px] text-text-tertiary">
               {isNotesBook
                 ? "Buy this notes book separately and open the digital reader."
@@ -987,6 +1031,7 @@ function BookCard({
 
 function FlpCard({
   book,
+  allBooksFree,
   isTarget,
   isLoggedIn,
   onPurchase,
@@ -994,6 +1039,7 @@ function FlpCard({
   onToggleCart,
 }: {
   book: BookItem;
+  allBooksFree: boolean;
   isTarget: boolean;
   isLoggedIn: boolean;
   onPurchase: () => void;
@@ -1033,6 +1079,10 @@ function FlpCard({
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-warning">
             <Clock className="h-3.5 w-3.5" /> Pending
           </span>
+        ) : allBooksFree ? (
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent">
+            Open now
+          </span>
         ) : (
           <div className="text-right">
             <div className="inline-flex items-center gap-1 text-text-tertiary">
@@ -1059,6 +1109,14 @@ function FlpCard({
             <Clock className="h-4 w-4" />
             Purchase pending
           </div>
+        ) : allBooksFree ? (
+          <Link
+            href={`/mock-tests/${book.id}`}
+            className="inline-flex w-full items-center justify-center gap-2 h-10 rounded-lg bg-accent text-white font-semibold hover:bg-accent-hover transition-colors"
+          >
+            Open FLP
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         ) : (
           <div className="space-y-2">
             <div className="flex gap-2">

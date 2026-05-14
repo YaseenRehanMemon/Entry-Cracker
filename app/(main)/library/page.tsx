@@ -230,6 +230,7 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
       <LibraryGrid
         books={bookData}
         bundles={bundleCards}
+        allBooksFree={siteSettings.allBooksFree}
         initialSelectedExam={preferredExamSlug}
         fullAccess={{
           price: fullAccessOfferPrice,

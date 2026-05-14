@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Crown } from "lucide-react";
+import { ArrowRight, BookOpen, Crown, Sparkles } from "lucide-react";
 import { authOptions } from "@/lib/auth";
 import { getCachedChapter, getCachedBooks } from "@/lib/cached-queries";
 import {
@@ -12,7 +12,6 @@ import {
 } from "@/lib/catalog";
 import { getSiteSettings } from "@/lib/settings";
 import Button from "@/components/ui/Button";
-import BundlePurchaseButton from "@/components/purchase/BundlePurchaseButton";
 import type { AcademicGoal } from "@/types";
 
 export const metadata: Metadata = {
@@ -48,21 +47,6 @@ export default async function GettingStartedPage({ searchParams }: GettingStarte
   const preferredGoal = session.user.academicGoals?.[0] ?? null;
   const siteSettings = await getSiteSettings();
   const disabledBookIds = new Set(siteSettings.disabledBookIds);
-
-  const getBundleInfo = () => {
-    if (preferredGoal === "MDCAT") {
-      return { type: "MDCAT_BUNDLE" as const, price: siteSettings.bundlePrices.MDCAT_BUNDLE };
-    }
-    if (preferredGoal === "ECAT") {
-      return { type: "ECAT_BUNDLE" as const, price: siteSettings.bundlePrices.ECAT_BUNDLE };
-    }
-    if (preferredGoal === "NET") {
-      return { type: "NET_BUNDLE" as const, price: siteSettings.bundlePrices.NET_BUNDLE };
-    }
-    return { type: "FULL_ACCESS" as const, price: siteSettings.bundlePrices.FULL_ACCESS };
-  };
-
-  const bundleInfo = getBundleInfo();
 
   const selectedChapter = chapterId ? await getCachedChapter(chapterId) : null;
   const selectedDemoHref =
@@ -182,22 +166,24 @@ export default async function GettingStartedPage({ searchParams }: GettingStarte
               <Crown className="h-5 w-5" />
             </div>
             <h2 className="mt-4 text-xl font-bold text-text-primary">
-              {preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
+              {siteSettings.allBooksFree
+                ? "All books are free right now"
+                : preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
             </h2>
             <p className="mt-2 text-body-sm text-text-secondary">
-              Open pricing when you want the full book, bundle, or complete access path.
+              {siteSettings.allBooksFree
+                ? "Skip pricing and open the library directly while free mode is active."
+                : "Open pricing when you want the full book, bundle, or complete access path."}
             </p>
             <div className="mt-5">
-              <BundlePurchaseButton
-                bundleType={bundleInfo.type}
-                isLoggedIn={Boolean(session?.user)}
-                bankDetails={siteSettings.bankDetails}
-                price={bundleInfo.price}
-                mode="view"
-                label={preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
-                variant="secondary"
-                className="w-full"
-              />
+              <Link href={siteSettings.allBooksFree ? "/library" : "/pricing"}>
+                <Button variant="secondary" className="w-full">
+                  {siteSettings.allBooksFree
+                    ? "Open Library"
+                    : preferredGoal ? `View ${preferredGoal} Plans` : "View Plans"}
+                  {siteSettings.allBooksFree ? <Sparkles className="h-4 w-4" /> : <Crown className="h-4 w-4" />}
+                </Button>
+              </Link>
             </div>
           </div>
         </div>

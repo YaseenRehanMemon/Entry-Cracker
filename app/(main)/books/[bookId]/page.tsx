@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Lock, NotebookTabs } from "lucide-react";
 import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
 import ChapterGrid from "@/components/book/ChapterGrid";
 import BookPurchaseSection from "@/components/book/BookPurchaseSection";
 import { hasBookAccess as checkBookAccess } from "@/lib/access";
@@ -134,6 +135,7 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
 
   const hasBookAccessResult = userId ? await checkBookAccess(userId, role, bookId) : false;
   const siteSettings = await getSiteSettings();
+  const canUseBook = hasBookAccessResult || siteSettings.allBooksFree;
 
   // Get active practice sessions (only if logged in)
   let activeSessionMap = new Map<
@@ -249,7 +251,7 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
       </div>
 
       {/* Upsell banner for locked books */}
-      {!hasBookAccessResult && (
+      {!canUseBook && (
         <BookPurchaseSection
           bookId={bookId}
           bookName={book.name}
@@ -263,6 +265,35 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
           userId={userId ?? null}
           bankDetails={paymentDetails}
         />
+      )}
+
+      {siteSettings.allBooksFree && (
+        <section className="rounded-2xl border border-accent/20 bg-surface-secondary p-5 md:p-6">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">Free mode</p>
+              <h2 className="mt-2 text-h3 text-text-primary">
+                {userId ? "This book is unlocked right now" : "Sign in to continue this book"}
+              </h2>
+              <p className="mt-2 text-body-sm text-text-secondary">
+                {userId
+                  ? "Choose any chapter below and start practice or test without purchase steps."
+                  : "Free mode is active, but progress and sessions still need an account. Sign in once and start directly from this book."}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {userId ? (
+                <Link href={firstFreeChapter ? `/books/${bookId}/chapters/${firstFreeChapter.id}/practice` : "#"}>
+                  <Button>{firstFreeChapter ? "Start First Chapter" : "Open Chapters"}</Button>
+                </Link>
+              ) : (
+                <Link href={`/login?callbackUrl=${encodeURIComponent(`/books/${bookId}`)}`}>
+                  <Button>Sign In to Continue</Button>
+                </Link>
+              )}
+            </div>
+          </div>
+        </section>
       )}
 
       {hasNotes && (
@@ -295,12 +326,12 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
           <span className="text-text-tertiary font-normal"> ({book.chapters.length})</span>
         </h2>
 
-        {hasBookAccessResult ? (
+        {canUseBook ? (
           <ChapterGrid
             bookId={bookId}
             chapters={book.chapters.map((ch, i: number) => {
               const stats = chapterStatsMap.get(ch.id);
-              const canAccess = hasBookAccessResult || ch.isFreeDemo;
+              const canAccess = canUseBook || ch.isFreeDemo;
               const solved = stats?.solved || 0;
               const accuracy = stats && stats.total > 0
                 ? Math.round((stats.correct / stats.total) * 100) : null;
