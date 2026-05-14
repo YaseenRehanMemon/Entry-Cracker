@@ -191,36 +191,28 @@ export default async function DashboardPage() {
       highlighted: true,
     },
     {
-      title: "My Library",
-      description: hasAccess
-        ? "Open your purchased books, notes, and approved content."
-        : allBooksFree
-          ? "All books are open right now. Use the library as your main study shelf."
+      title: allBooksFree ? "Study Library" : hasAccess ? "My Library" : "My Library",
+      description: allBooksFree
+        ? "Everything is unlocked right now. Go straight to books, notes, and mock tests."
+        : hasAccess
+          ? "Open your purchased books, notes, and approved content."
           : "Your approved books will start showing here as soon as they unlock.",
-      href: "/my-library",
-      cta: hasAccess || allBooksFree ? "Open My Library" : "View Empty Library",
+      href: allBooksFree ? "/library" : "/my-library",
+      cta: allBooksFree ? "Open Library" : hasAccess ? "Open My Library" : "View Empty Library",
       icon: Library,
       accentColor: "#20b486",
     },
     {
-      title: allBooksFree ? "Explore Library" : hasAccess ? "Pricing" : "Plans & Bundles",
+      title: allBooksFree ? "Mock Tests" : hasAccess ? "Pricing" : "Plans & Bundles",
       description: allBooksFree
-        ? "Everything is unlocked right now. Go straight to books, notes, and mock tests."
+        ? "Start timed full-length papers without digging through the store first."
         : hasAccess
         ? "Browse more books, demo chapters, notes, and bundles."
         : "Choose the fastest way to unlock the books you actually need.",
-      href: allBooksFree ? "/library" : hasAccess ? "/pricing" : "/pricing",
-      cta: allBooksFree ? "Open Library" : hasAccess ? "Open Pricing" : "See Plans",
-      icon: BookOpen,
-      accentColor: "#f59e0b",
-    },
-    {
-      title: "Mock Tests",
-      description: "Start timed full-length papers without digging through the store first.",
-      href: "/mock-tests",
-      cta: "Open Mock Tests",
-      icon: ClipboardList,
-      accentColor: "#8b5cf6",
+      href: allBooksFree ? "/mock-tests" : "/pricing",
+      cta: allBooksFree ? "Open Mock Tests" : hasAccess ? "Open Pricing" : "See Plans",
+      icon: allBooksFree ? ClipboardList : BookOpen,
+      accentColor: allBooksFree ? "#8b5cf6" : "#f59e0b",
     },
     {
       title: "Saved Questions",
@@ -640,22 +632,24 @@ function getPrimaryAction({
     };
   }
 
+  if (totalAttempts === 0) {
+    return {
+      title: "Start First Session",
+      description: allBooksFree
+        ? "Everything is unlocked right now. Choose a chapter and begin studying."
+        : "Choose a chapter and begin studying without extra setup.",
+      href: "/getting-started",
+      cta: "Get Started",
+      icon: Play,
+    };
+  }
+
   if (allBooksFree) {
     return {
       title: "Open Library",
       description: "Everything is unlocked right now, so go straight into books and notes.",
       href: "/library",
       cta: "Open Library",
-      icon: Play,
-    };
-  }
-
-  if (totalAttempts === 0) {
-    return {
-      title: "Start First Session",
-      description: "Choose a chapter and begin studying without extra setup.",
-      href: "/getting-started",
-      cta: "Get Started",
       icon: Play,
     };
   }
