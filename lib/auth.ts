@@ -65,8 +65,18 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Invalid email or password");
         }
 
-        // Device limit check (skip for admins)
-        if (user.role !== "ADMIN") {
+        const siteSettings = await prisma.siteSetting.findMany({
+          where: {
+            key: {
+              in: ["promotion_mode", "all_books_free"],
+            },
+          },
+          select: { key: true, value: true },
+        });
+        const allBooksFree = siteSettings.some((setting) => setting.key === "all_books_free" && setting.value === "true");
+
+        // Device limit check (skip for admins and free mode)
+        if (user.role !== "ADMIN" && !allBooksFree) {
           const activeSessions = await getActiveSessionCount(user.id);
 
           if (activeSessions >= MAX_ACTIVE_SESSIONS) {
@@ -113,13 +123,26 @@ export const authOptions: NextAuthOptions = {
           },
         });
 
-        // Device limit check for Google sign-in (skip for admins)
-        if (dbUser.role !== "ADMIN") {
+        if (!dbUser.isActive) {
+          return "/login?error=Deactivated";
+        }
+
+        const siteSettings = await prisma.siteSetting.findMany({
+          where: {
+            key: {
+              in: ["promotion_mode", "all_books_free"],
+            },
+          },
+          select: { key: true, value: true },
+        });
+        const allBooksFree = siteSettings.some((setting) => setting.key === "all_books_free" && setting.value === "true");
+
+        // Device limit check for Google sign-in (skip for admins and free mode)
+        if (dbUser.role !== "ADMIN" && !allBooksFree) {
           const activeSessions = await getActiveSessionCount(dbUser.id);
 
           if (activeSessions >= MAX_ACTIVE_SESSIONS) {
-            // This will be caught by NextAuth and redirected with error
-            throw new Error("You are already logged in on three devices. Log out on any to continue.");
+            return "/login?error=TooManyDevices";
           }
         }
 
