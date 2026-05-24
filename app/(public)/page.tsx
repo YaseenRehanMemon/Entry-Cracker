@@ -6,8 +6,9 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { GOAL_EXTRA_BOOK_SLUGS } from "@/lib/catalog";
 import PublicFooter from "@/components/layout/PublicFooter";
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, Library } from "lucide-react";
 
 const baseUrl = "https://mcq360.com";
 const currentYear = 2026;
@@ -215,6 +216,17 @@ export default async function LandingPage() {
             Chapter-wise MCQs from KIPS, STEP, Stars Academy & Dogar books.
             Practice with instant feedback and AI-powered explanations.
           </p>
+
+          <div className="mt-8 flex justify-center">
+            <Link
+              href="/library"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-white font-semibold text-body hover:bg-accent-hover transition-colors shadow-md hover:shadow-lg"
+            >
+              <Library className="h-5 w-5" />
+              Browse Library
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
           <div className="mt-10 glass-effect rounded-2xl border border-border-default/40 shadow-md p-5 sm:p-6">
             <DemoMcq subjects={demoSubjects} autoStartFirstChapter />
