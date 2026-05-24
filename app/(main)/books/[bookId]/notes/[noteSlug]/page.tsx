@@ -25,8 +25,8 @@ export default async function BookNoteReaderPage({
   return (
     <div className="space-y-4 sm:space-y-5">
       <nav className="flex flex-wrap items-center gap-1.5 text-caption" aria-label="Breadcrumb">
-        <Link href="/my-library" className="text-text-secondary hover:text-text-primary transition-colors">
-          My Library
+        <Link href="/library" className="text-text-secondary hover:text-text-primary transition-colors">
+          Library
         </Link>
         <span className="text-text-tertiary" aria-hidden="true">/</span>
         <Link href={`/books/${bookId}`} className="text-text-secondary hover:text-text-primary transition-colors">

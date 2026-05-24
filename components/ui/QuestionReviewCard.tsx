@@ -28,7 +28,7 @@ export default function QuestionReviewCard({
   }
 
   return (
-    <div className="bg-surface-secondary border border-border-default rounded-lg p-5">
+    <div className="rounded-2xl glass-effect border border-border-default/20 p-4 sm:p-5">
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <span className="text-body font-semibold text-text-primary">
@@ -73,10 +73,10 @@ export default function QuestionReviewCard({
           return (
             <div
               key={opt.key}
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg border ${bgClass}`}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl border ${bgClass}`}
             >
               <span
-                className={`shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-caption font-semibold ${
+                className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-caption font-semibold ${
                   isCorrectOpt
                     ? "bg-success/20 text-success"
                     : isWrongSelection
@@ -96,9 +96,9 @@ export default function QuestionReviewCard({
 
       {/* Explanation */}
       {explanation && (
-        <div className="mt-4 pt-4 border-t border-border-default">
+        <div className="mt-4 pt-4 border-t border-border-default/50">
           <p className="text-caption font-semibold text-text-secondary mb-2">
-            Explanation:
+            Explanation
           </p>
           <div className="text-body text-text-primary leading-relaxed">
             <MathText text={explanation} />

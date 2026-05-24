@@ -19,8 +19,8 @@ export default async function BookNotesIndexPage({
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-1 sm:px-0">
       <nav className="flex items-center gap-1.5 text-caption" aria-label="Breadcrumb">
-        <Link href="/my-library" className="text-text-secondary hover:text-text-primary transition-colors">
-          My Library
+        <Link href="/library" className="text-text-secondary hover:text-text-primary transition-colors">
+          Library
         </Link>
         <span className="text-text-tertiary" aria-hidden="true">/</span>
         <Link href={`/books/${bookId}`} className="text-text-secondary hover:text-text-primary transition-colors">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BookPlus, Clock } from "lucide-react";
+import { BookPlus } from "lucide-react";
 import Button from "@/components/ui/Button";
 import BookRequestModal from "./BookRequestModal";
 import { useToast } from "@/components/ui/Toast";

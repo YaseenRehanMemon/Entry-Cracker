@@ -222,8 +222,8 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
     <div className="space-y-6">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-1.5 text-caption" aria-label="Breadcrumb">
-        <Link href="/my-library" className="text-text-secondary hover:text-text-primary transition-colors">
-          My Library
+        <Link href="/library" className="text-text-secondary hover:text-text-primary transition-colors">
+          Library
         </Link>
         <span className="text-text-tertiary" aria-hidden="true">/</span>
         <span className="text-text-primary font-medium">{book.name}</span>

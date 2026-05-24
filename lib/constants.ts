@@ -17,9 +17,8 @@ export const APP_TAGLINE = "Har Angle Se Tayyar";
 
 export const NAV_LINKS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "My Library", href: "/my-library", icon: Library },
+  { label: "Library", href: "/library", icon: Library },
   { label: "Mock Tests", href: "/mock-tests", icon: ClipboardList },
-  { label: "Pricing", href: "/pricing", icon: CreditCard },
   { label: "Analytics", href: "/analytics", icon: BarChart3 },
   { label: "Saved", href: "/saved", icon: Bookmark },
   { label: "Settings", href: "/settings", icon: Settings },

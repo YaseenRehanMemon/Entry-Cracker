@@ -33,28 +33,25 @@ export default function MCQOption({
       onClick={onClick}
       disabled={disabled || isRevealed}
       className={cn(
-        "w-full flex items-center gap-3 px-4 py-3 rounded-lg border transition-colors duration-200 text-left cursor-pointer",
+        "w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border transition-all duration-200 text-left cursor-pointer",
         "disabled:cursor-default",
-        isNeutral && "bg-surface-tertiary border-border-default",
-        finalState === "default" && !disabled && "hover:border-border-strong hover:bg-surface-hover",
-        finalState === "selected" && "bg-accent/10 border-accent/40",
-        finalState === "correct" && "bg-success/15 border-success",
-        finalState === "wrong" && "bg-error/15 border-error",
-        finalState === "disabled" && "opacity-70",
+        isNeutral && "bg-surface-secondary/60 backdrop-blur-sm border-border-default",
+        finalState === "default" && !disabled && "hover:border-border-strong hover:bg-surface-hover hover:shadow-sm",
+        finalState === "selected" && "bg-accent/10 border-accent/50 shadow-sm",
+        finalState === "correct" && "bg-success/10 border-success/50 shadow-sm",
+        finalState === "wrong" && "bg-error/10 border-error/50 shadow-sm",
+        finalState === "disabled" && "opacity-60",
       )}
     >
       {/* Option Letter Icon */}
       <div
         className={cn(
-          "shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-caption font-semibold transition-colors duration-200",
+          "shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-caption font-semibold transition-colors duration-200",
           {
             "bg-surface-hover text-text-secondary": isNeutral,
-            "bg-accent/20 text-accent":
-              finalState === "selected",
-            "bg-success/20 text-success":
-              finalState === "correct",
-            "bg-error/20 text-error":
-              finalState === "wrong",
+            "bg-accent/20 text-accent": finalState === "selected",
+            "bg-success/20 text-success": finalState === "correct",
+            "bg-error/20 text-error": finalState === "wrong",
           }
         )}
       >
@@ -62,7 +59,7 @@ export default function MCQOption({
       </div>
 
       {/* Text Content */}
-      <div className="text-base sm:text-lg leading-relaxed flex-1 text-text-primary">
+      <div className="text-body sm:text-base leading-relaxed flex-1 text-text-primary">
         <MathText text={text} />
       </div>
 

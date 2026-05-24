@@ -296,12 +296,19 @@ body {
 
 /* Glass effect for cards */
 .glass-effect {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .dark .glass-effect {
-  background: rgba(20, 29, 47, 0.7);
+  background: rgba(20, 29, 47, 0.6);
+}
+
+/* Dot pattern background */
+.bg-dot-pattern {
+  background-color: var(--color-surface-primary);
+  background-image: radial-gradient(circle, var(--color-border-default) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Pulse animation for active elements */

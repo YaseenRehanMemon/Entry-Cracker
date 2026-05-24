@@ -110,7 +110,7 @@ export default function TestResultsPage() {
 
   return (
     <div className="min-h-screen bg-surface-primary animate-fade-in">
-      <div className="max-w-[760px] mx-auto px-5 lg:px-8 py-8 space-y-8">
+      <div className="max-w-[760px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
         {/* Top actions */}
         <div className="flex items-center justify-between">
           <button
@@ -154,48 +154,48 @@ export default function TestResultsPage() {
 
         {/* Performance Analysis */}
         <div>
-          <h2 className="text-h2 text-text-primary mb-4">Performance Analysis</h2>
-          {/* Main score + stats */}
+          <h2 className="text-lg sm:text-h2 font-semibold text-text-primary mb-4">Performance Analysis</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center border-l-[3px] border-l-success">
-              <p className="text-caption text-text-tertiary">Correct</p>
-              <p className="text-h1 text-success mt-1">{correctCount}</p>
-              <p className="text-caption text-text-secondary mt-0.5">
-                {accuracy}% accuracy
-              </p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center border-l-[3px] border-l-error">
-              <p className="text-caption text-text-tertiary">Wrong</p>
-              <p className="text-h1 text-error mt-1">{wrongCount}</p>
-              <p className="text-caption text-text-secondary mt-0.5">
-                incorrect answers
-              </p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center border-l-[3px] border-l-warning">
-              <p className="text-caption text-text-tertiary">Unattempted</p>
-              <p className="text-h1 text-warning mt-1">{unattemptedCount}</p>
-              <p className="text-caption text-text-secondary mt-0.5">
-                not answered
-              </p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center border-l-[3px] border-l-accent">
-              <p className="text-caption text-text-tertiary">Attempted</p>
-              <p className="text-h1 text-text-primary mt-1">{answeredCount}/{session.answers.length}</p>
-              <p className="text-caption text-text-secondary mt-0.5">
-                questions
-              </p>
-            </div>
+            {(() => {
+              const colorMap: Record<string, string> = {
+                "Correct": "text-success",
+                "Wrong": "text-error",
+                "Unattempted": "text-warning",
+                "Attempted": "text-text-primary",
+              };
+              const borderMap: Record<string, string> = {
+                "Correct": "border-l-success",
+                "Wrong": "border-l-error",
+                "Unattempted": "border-l-warning",
+                "Attempted": "border-l-accent",
+              };
+              const stats = [
+                { label: "Correct", value: correctCount, sub: `${accuracy}% accuracy` },
+                { label: "Wrong", value: wrongCount, sub: "incorrect answers" },
+                { label: "Unattempted", value: unattemptedCount, sub: "not answered" },
+                { label: "Attempted", value: `${answeredCount}/${session.answers.length}`, sub: "questions" },
+              ];
+              return stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className={`rounded-2xl glass-effect border border-border-default/20 px-4 py-4 text-center border-l-[3px] ${borderMap[stat.label]}`}
+                >
+                  <p className="text-overline text-text-tertiary">{stat.label}</p>
+                  <p className={`mt-1.5 text-xl sm:text-2xl font-bold ${colorMap[stat.label]}`}>{stat.value}</p>
+                  <p className="text-caption text-text-secondary mt-0.5">{stat.sub}</p>
+                </div>
+              ));
+            })()}
           </div>
-          {/* Time stats */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
-              <p className="text-caption text-text-tertiary">Average Time</p>
-              <p className="text-h2 text-text-primary mt-1">{formatDuration(avgTime)}</p>
+            <div className="rounded-2xl glass-effect border border-border-default/20 p-4 text-center">
+              <p className="text-overline text-text-tertiary">Average Time</p>
+              <p className="mt-1.5 text-lg sm:text-h2 font-semibold text-text-primary">{formatDuration(avgTime)}</p>
               <p className="text-caption text-text-secondary mt-0.5">per attempted question</p>
             </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
-              <p className="text-caption text-text-tertiary">Total Time</p>
-              <p className="text-h2 text-text-primary mt-1">{formatDuration(timeTaken)}</p>
+            <div className="rounded-2xl glass-effect border border-border-default/20 p-4 text-center">
+              <p className="text-overline text-text-tertiary">Total Time</p>
+              <p className="mt-1.5 text-lg sm:text-h2 font-semibold text-text-primary">{formatDuration(timeTaken)}</p>
               <p className="text-caption text-text-secondary mt-0.5">completion time</p>
             </div>
           </div>
@@ -203,7 +203,7 @@ export default function TestResultsPage() {
 
         {/* Question Review */}
         <div>
-          <h2 className="text-h2 text-text-primary mb-4">Question Review</h2>
+          <h2 className="text-lg sm:text-h2 font-semibold text-text-primary mb-4">Question Review</h2>
           <div className="space-y-4">
             {session.answers.map((a, i) => (
               <QuestionReviewCard

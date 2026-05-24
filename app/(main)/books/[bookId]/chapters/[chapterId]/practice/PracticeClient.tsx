@@ -27,6 +27,7 @@ import {
   X,
   Sparkles,
   Save,
+  ChevronRight,
 } from "lucide-react";
 import type { QuestionWithOptions } from "@/types";
 import { pickExplanation, formatDuration } from "@/lib/utils";
@@ -328,30 +329,30 @@ export default function PracticeClient({
   return (
     <div className="fixed inset-0 z-50 bg-surface-primary overflow-y-auto animate-exam-enter">
       {/* Sticky header */}
-      <div className="sticky top-0 z-10 bg-surface-primary/95 backdrop-blur-sm border-b border-border-default">
-        <div className="max-w-[680px] mx-auto px-5 lg:px-8 flex items-center justify-between h-14">
-          <div className="flex items-center gap-3">
+      <div className="sticky top-0 z-10 glass-effect border-b border-border-default/30">
+        <div className="max-w-[720px] mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => router.push(chapterListUrl)}
-              className="inline-flex items-center gap-1.5 text-body-sm text-text-secondary hover:text-text-primary transition-colors cursor-pointer font-medium"
+              className="inline-flex items-center gap-1.5 text-body-sm text-text-secondary hover:text-text-primary transition-colors cursor-pointer font-medium shrink-0"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">{chapterDisplayName}</span>
+              <span className="hidden sm:inline truncate max-w-[120px]">{chapterDisplayName}</span>
             </button>
-            <span className="text-body font-semibold text-text-primary">
+            <span className="text-body-sm font-semibold text-text-primary px-2 py-0.5 rounded-lg bg-surface-tertiary">
               {practice.currentIndex + 1}/{practice.totalQuestions}
             </span>
             {noteLink ? (
               <Link
                 href={noteLink.href}
-                className="hidden md:inline-flex items-center rounded-full border border-border-default bg-surface-secondary px-3 py-1 text-caption text-accent hover:border-accent/40"
+                className="hidden lg:inline-flex items-center rounded-full border border-border-default/50 bg-surface-secondary/60 px-2.5 py-0.5 text-caption text-accent hover:border-accent/40 transition-colors"
               >
-                Read Notes
+                Notes
               </Link>
             ) : null}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <Timer timeMs={timer.timeMs} />
             <Button
               variant="ghost"
@@ -363,11 +364,11 @@ export default function PracticeClient({
               }}
               className="text-text-secondary"
             >
-              <Save className="h-4 w-4" /> <span className="hidden sm:inline">Save & Quit</span>
+              <Save className="h-4 w-4" /> <span className="hidden sm:inline">Save &amp; Quit</span>
             </Button>
             <button
               onClick={() => router.push(chapterListUrl)}
-              className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer"
+              className="text-text-tertiary hover:text-text-primary transition-colors cursor-pointer p-1"
               title="Exit Practice"
             >
               <X className="h-5 w-5" />
@@ -382,7 +383,7 @@ export default function PracticeClient({
       </div>
 
       {/* Content */}
-      <div className="max-w-[680px] mx-auto px-5 lg:px-8 py-6">
+      <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {practice.waitingForNextPage ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="h-5 w-5 animate-spin text-accent" />
@@ -391,24 +392,8 @@ export default function PracticeClient({
         ) : q ? (
         <>
         <div className="animate-question-enter" key={practice.currentIndex}>
-          {/* Tags above question */}
-          {q.tags && q.tags.filter((t) => t.tag).length > 0 && (
-            <div className="mb-3 flex gap-1.5 flex-wrap">
-              {q.tags
-                .filter((t) => t.tag)
-                .map((t) => (
-                  <span
-                    key={t.tag.name}
-                    className="text-[11px] text-accent bg-accent-subtle px-2 py-0.5 rounded-md font-medium"
-                  >
-                    {t.tag.name}
-                  </span>
-                ))}
-            </div>
-          )}
-
-          {/* Difficulty + exam history */}
-          <div className="flex items-center gap-2 mb-4">
+          {/* Meta row: tags + difficulty + exam history */}
+          <div className="flex items-center gap-2 mb-4 flex-wrap">
             <Badge
               variant={
                 q.difficulty === "EASY" ? "success" : q.difficulty === "HARD" ? "error" : "warning"
@@ -416,22 +401,41 @@ export default function PracticeClient({
             >
               {q.difficulty}
             </Badge>
+            {q.tags && q.tags.filter((t) => t.tag).length > 0 && (
+              <>
+                <span className="w-0.5 h-3 bg-border-default rounded-full" />
+                {q.tags
+                  .filter((t) => t.tag)
+                  .slice(0, 3)
+                  .map((t) => (
+                    <span
+                      key={t.tag.name}
+                      className="text-caption text-text-secondary bg-surface-tertiary px-2 py-0.5 rounded-md font-medium"
+                    >
+                      {t.tag.name}
+                    </span>
+                  ))}
+              </>
+            )}
             {q.examHistory && q.examHistory.length > 0 && (
-              <span className="text-caption text-text-tertiary">
-                {q.examHistory.map((h) => `${h.examName} ${h.year}`).join(", ")}
-              </span>
+              <>
+                <span className="w-0.5 h-3 bg-border-default rounded-full hidden sm:block" />
+                <span className="text-caption text-text-tertiary hidden sm:inline">
+                  {q.examHistory.map((h) => `${h.examName} ${h.year}`).join(", ")}
+                </span>
+              </>
             )}
           </div>
 
-          {/* Question */}
-          <div className="bg-surface-secondary border border-border-default rounded-lg p-5 mb-6">
-            <div className="text-body-lg text-text-primary leading-relaxed">
+          {/* Question card */}
+          <div className="rounded-2xl glass-effect border border-border-default/20 p-5 sm:p-6 mb-6">
+            <div className="text-body sm:text-body-lg text-text-primary leading-relaxed">
               <MathText text={q.questionText} />
             </div>
           </div>
 
           {/* Options */}
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {q.options.map((opt) => (
               <MCQOption
                 key={opt.key}
@@ -445,64 +449,70 @@ export default function PracticeClient({
           </div>
         </div>
 
-        {/* Result + Explain with AI */}
+        {/* Feedback + AI Explanation */}
         {practice.phase === "revealed" && (
-          <div className="animate-slide-down mt-6 space-y-4">
-            <div
-              className={`flex items-center gap-3 px-4 py-4 rounded-lg border ${
+          <div className="animate-slide-up mt-6 space-y-4">
+            {/* Result banner */}
+            <div className="rounded-2xl glass-effect border overflow-hidden">
+              <div className={`flex items-center gap-4 px-4 sm:px-5 py-4 ${
                 practice.isCorrect
-                  ? "bg-success/15 border-success"
-                  : "bg-error/15 border-error"
+                  ? "bg-success/10 border-l-4 border-l-success"
+                  : "bg-error/10 border-l-4 border-l-error"
               }`}
-            >
-              <div className={`shrink-0 w-8 h-8 rounded-md flex items-center justify-center ${
-                practice.isCorrect
-                  ? "bg-success/20 text-success"
-                  : "bg-error/20 text-error"
-              }`}>
-                {practice.isCorrect ? (
-                  <CheckCircle2 className="h-5 w-5" strokeWidth={3} />
-                ) : (
-                  <XCircle className="h-5 w-5" strokeWidth={3} />
-                )}
-              </div>
-              
-              <div className="flex flex-col">
-                <span className={`text-sm font-semibold ${
-                  practice.isCorrect ? "text-success" : "text-error"
+              style={{ borderLeftWidth: 4, marginLeft: -1 }}>
+                <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${
+                  practice.isCorrect
+                    ? "bg-success/20 text-success"
+                    : "bg-error/20 text-error"
                 }`}>
-                  {practice.isCorrect ? "Correct! Excellent work." : "Oops! That's Incorrect."}
-                </span>
-                <span className="text-xs text-text-tertiary font-medium">
-                  {practice.isCorrect ? "You've mastered this concept." : "Review the explanation below to learn why."}
-                </span>
+                  {practice.isCorrect ? (
+                    <CheckCircle2 className="h-5 w-5" strokeWidth={2.5} />
+                  ) : (
+                    <XCircle className="h-5 w-5" strokeWidth={2.5} />
+                  )}
+                </div>
+                <div>
+                  <p className={`text-body font-semibold ${
+                    practice.isCorrect ? "text-success" : "text-error"
+                  }`}>
+                    {practice.isCorrect ? "Correct!" : "Incorrect"}
+                  </p>
+                  <p className="text-body-sm text-text-secondary mt-0.5">
+                    {practice.isCorrect
+                      ? "Great job! You&apos;ve got this concept down."
+                      : "No worries — review the explanation to understand why."}
+                  </p>
+                </div>
               </div>
             </div>
 
+            {/* Explain with AI button */}
             {practice.explanation && !practice.showExplanation && !practice.explanationLoading && (
               <button
                 onClick={practice.showExplanationWithDelay}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border-default bg-surface-secondary hover:bg-surface-hover text-body-sm font-medium text-text-primary transition-colors duration-150 cursor-pointer w-full"
+                className="group flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl glass-effect border border-accent/20 hover:border-accent/40 text-body-sm font-medium text-accent transition-all duration-200 cursor-pointer hover:shadow-sm"
               >
-                <Sparkles className="h-4 w-4 text-accent" />
+                <Sparkles className="h-4 w-4 group-hover:scale-110 transition-transform" />
                 Explain with AI
               </button>
             )}
 
+            {/* Loading state */}
             {practice.explanationLoading && (
-              <div className="flex items-center gap-2.5 px-4 py-3 rounded-lg bg-surface-secondary border border-border-default">
+              <div className="flex items-center gap-3 px-4 py-4 rounded-xl glass-effect border border-border-default/20">
                 <Loader2 className="h-4 w-4 animate-spin text-accent" />
                 <span className="text-body-sm text-text-secondary">Generating explanation...</span>
               </div>
             )}
 
+            {/* AI Explanation panel */}
             {practice.showExplanation && practice.explanation && (
-              <div className="p-4 rounded-lg bg-surface-secondary border border-accent/20 animate-slide-down">
-                <div className="flex items-center gap-2 mb-2.5">
+              <div className="animate-slide-up rounded-2xl glass-effect border border-accent/20 overflow-hidden">
+                <div className="flex items-center gap-2 px-4 sm:px-5 py-3 border-b border-border-default/20">
                   <Sparkles className="h-4 w-4 text-accent" />
-                  <span className="text-caption font-semibold text-accent">AI Explanation</span>
+                  <span className="text-caption font-semibold text-accent tracking-wide uppercase">AI Explanation</span>
                 </div>
-                <div className="text-body text-text-primary leading-relaxed">
+                <div className="px-4 sm:px-5 py-4 text-body text-text-primary leading-relaxed">
                   <MathText text={practice.explanation} />
                 </div>
               </div>
@@ -511,36 +521,36 @@ export default function PracticeClient({
         )}
 
         {practice.error && (
-          <div className="mt-4 p-3 rounded-md bg-error-bg text-error text-body-sm font-medium">
+          <div className="mt-4 p-3 rounded-xl bg-error/10 border border-error/20 text-error text-body-sm font-medium">
             {practice.error}
           </div>
         )}
 
-        {/* Bottom actions bar */}
-        <div className="flex items-center justify-between pt-6 mt-6 border-t border-border-default">
+        {/* Bottom navigation bar */}
+        <div className="flex items-center justify-between pt-5 sm:pt-6 mt-6 border-t border-border-default/30">
           <Button
             variant="ghost"
             size="sm"
             onClick={practice.previousQuestion}
             disabled={practice.currentIndex === 0}
           >
-            <ArrowLeft className="h-4 w-4" /> Prev
+            <ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Prev</span>
           </Button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <BookmarkButton questionId={q.id} size="sm" showLabel />
             <Button variant="ghost" size="sm" className="text-text-tertiary" onClick={() => setShowReportModal(true)}>
-              <AlertTriangle className="h-4 w-4" /> Report
+              <AlertTriangle className="h-4 w-4" /> <span className="hidden sm:inline">Report</span>
             </Button>
           </div>
 
           {practice.phase === "answering" ? (
-            <Button variant="ghost" size="sm" onClick={practice.skip}>
-              Skip <SkipForward className="h-4 w-4" />
+            <Button variant="ghost" size="sm" onClick={practice.skip} className="text-text-tertiary">
+              <span className="hidden sm:inline">Skip</span> <SkipForward className="h-4 w-4" />
             </Button>
           ) : (
             <Button size="sm" onClick={practice.nextQuestion}>
-              Next <ArrowRight className="h-4 w-4" />
+              <span className="hidden sm:inline">Next</span> <ChevronRight className="h-4 w-4" />
             </Button>
           )}
         </div>
@@ -605,15 +615,15 @@ function ReviewScreen({
 
   return (
     <div className="min-h-screen bg-surface-primary animate-fade-in">
-      <div className="max-w-[760px] mx-auto px-5 lg:px-8 py-8 space-y-8">
+      <div className="max-w-[760px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
         {/* Top actions */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <Button
             variant="secondary"
             size="sm"
             onClick={() => window.location.reload()}
           >
-            <RotateCcw className="h-4 w-4" /> Start New Session
+            <RotateCcw className="h-4 w-4" /> <span className="hidden sm:inline">Start New Session</span>
           </Button>
           <Button
             variant="ghost"
@@ -624,42 +634,31 @@ function ReviewScreen({
           </Button>
         </div>
 
-        {/* Performance Analysis */}
+        {/* Performance Summary */}
         <div>
-          <h2 className="text-h2 text-text-primary mb-4">Performance Analysis</h2>
+          <h2 className="text-lg sm:text-h2 font-semibold text-text-primary mb-4">Performance Summary</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
-              <p className="text-caption text-text-tertiary">Overall Score</p>
-              <p className="text-h1 text-text-primary mt-1">{accuracy}%</p>
-              <p className="text-caption text-text-secondary mt-0.5">
-                {stats.correct} out of {attempted} correct
-              </p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
-              <p className="text-caption text-text-tertiary">Questions Status</p>
-              <p className="text-h1 text-text-primary mt-1">
-                {attempted}/{total}
-              </p>
-              <p className="text-caption text-text-secondary mt-0.5">
-                {skipped} skipped
-              </p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
-              <p className="text-caption text-text-tertiary">Average Time</p>
-              <p className="text-h1 text-text-primary mt-1">{formatDuration(avgTimeMs)}</p>
-              <p className="text-caption text-text-secondary mt-0.5">per attempted question</p>
-            </div>
-            <div className="bg-surface-secondary border border-border-default rounded-lg p-4 text-center">
-              <p className="text-caption text-text-tertiary">Total Time</p>
-              <p className="text-h1 text-text-primary mt-1">{formatDuration(totalTimeMs)}</p>
-              <p className="text-caption text-text-secondary mt-0.5">completion time</p>
-            </div>
+            {[
+              { label: "Overall Score", value: `${accuracy}%`, sub: `${stats.correct} of ${attempted} correct` },
+              { label: "Questions Done", value: `${attempted}/${total}`, sub: `${skipped} skipped` },
+              { label: "Avg. Time", value: formatDuration(avgTimeMs), sub: "per question" },
+              { label: "Total Time", value: formatDuration(totalTimeMs), sub: "session duration" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl glass-effect border border-border-default/20 px-4 py-4 text-center"
+              >
+                <p className="text-overline text-text-tertiary">{stat.label}</p>
+                <p className="mt-1.5 text-xl sm:text-2xl font-bold text-text-primary">{stat.value}</p>
+                <p className="text-caption text-text-secondary mt-0.5">{stat.sub}</p>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Question Review */}
         <div>
-          <h2 className="text-h2 text-text-primary mb-4">Question Review</h2>
+          <h2 className="text-lg sm:text-h2 font-semibold text-text-primary mb-4">Question Review</h2>
           {questions.length < totalQuestions && (
             <p className="text-body-sm text-text-secondary text-center mb-4">
               Showing {questions.length} of {totalQuestions} questions (session ended early)
