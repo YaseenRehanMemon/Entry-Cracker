@@ -29,7 +29,7 @@ const EXAM_BRANDING: Record<
     gradient: "bg-[linear-gradient(180deg,#0d1a2d_0%,#122036_100%)]",
     glow: "bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.26),transparent_70%)]",
     badgeClass: "bg-[#2563EB] text-white",
-    logo: "/og-image.png",
+    logo: "/mdcat.png",
   },
   NET: {
     label: "NUST",
