@@ -3,10 +3,22 @@ import { BUNDLE_TYPES } from "@/lib/constants";
 
 export const HIDDEN_LIBRARY_BOOK_SLUGS = new Set(["dogar-mdcat-computer-science"]);
 export const HIDDEN_LIBRARY_EXAM_SLUGS = new Set(["flps-mcqs-database"]);
+export const MDCAT_KIPS_MOCK_BOOK_SLUGS = new Set([
+  "kips-mdcat-biology",
+  "kips-mdcat-chemistry",
+  "kips-mdcat-physics",
+  "kips-mdcat-english",
+  "mcq360-mdcat-grand-mock-2-apprentices-gambit",
+  "mcq360-mdcat-grand-mock-3-challengers-crucible",
+  "mcq360-mdcat-grand-mock-4-conquerors-gauntlet",
+  "mcq360-mdcat-grand-mock-5-champions-finale",
+]);
+
 export const BUNDLE_OFFER_PRICES = {
   MDCAT_BUNDLE: 699,
   ECAT_BUNDLE: 649,
   NET_BUNDLE: 549,
+  MDCAT_KIPS_MOCK_BUNDLE: 999,
   SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE: 699,
   FULL_ACCESS: 1199,
 } as const;
@@ -146,6 +158,10 @@ export function isBookIncludedInBundle<T extends StructuralBookLike>(
 
   if (bundleId === "FULL_ACCESS") return true;
 
+  if (bundleId === "MDCAT_KIPS_MOCK_BUNDLE") {
+    return book.slug ? MDCAT_KIPS_MOCK_BOOK_SLUGS.has(book.slug) : false;
+  }
+
   if (bundleId === "NET_BUNDLE") {
     return (
       book.subject?.exam.slug === "net" ||
@@ -190,6 +206,10 @@ export function getBundleOriginalPrice<T extends StructuralBookLike>(
 ) {
   if (bundleId === "SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE") {
     return BUNDLE_TYPES.SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE.originalPrice;
+  }
+
+  if (bundleId === "MDCAT_KIPS_MOCK_BUNDLE") {
+    return BUNDLE_TYPES.MDCAT_KIPS_MOCK_BUNDLE.originalPrice;
   }
   return books.reduce((sum, book) => sum + getEffectiveBookPrice(book), 0);
 }

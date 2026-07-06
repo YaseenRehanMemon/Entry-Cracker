@@ -1,453 +1,470 @@
 import type { Metadata } from "next";
+import { getServerSession } from "next-auth";
 import Link from "next/link";
-import { BookOpen, Users, Trophy, Clock, CheckCircle, ArrowRight, Brain, Target } from "lucide-react";
+import {
+  Clock,
+  CheckCircle,
+  ArrowRight,
+  Shield,
+  Gift,
+  Trophy,
+  Target,
+  BookOpen,
+  Zap,
+  Sparkles,
+} from "lucide-react";
 import LandingNav from "@/components/layout/LandingNav";
 import PublicFooter from "@/components/layout/PublicFooter";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { getSiteSettings, resolveBundlePaymentDetails } from "@/lib/settings";
+import { BUNDLE_TYPES } from "@/lib/constants";
+import { getEffectiveBookPrice, getTotalQuestionCount } from "@/lib/catalog";
+import MdcatBundleClient from "./MdcatBundleClient";
 
 const baseUrl = "https://mcq360.com";
-const currentYear = 2026;
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: `MDCAT MCQ Practice ${currentYear} | Free Online Preparation | MCQ360`,
+export const metadata: Metadata = {
+  title: "MDCAT Grand Mock Test Bundle — 4 Full Papers + 4 KIPS Books FREE | MCQ360",
+  description:
+    "4 full-length MDCAT Grand Mock Tests (720 MCQs, real exam simulation) + 4 KIPS books included FREE. Bundle at Rs. 999 — save 64%. Individual mock tests also available at Rs. 499 each.",
+  keywords: [
+    "mdcat mock tests pakistan",
+    "mdcat grand mock test bundle",
+    "mdcat preparation 2026",
+    "mdcat full length papers",
+    "mdcat online mock test",
+    "kips mdcat books bundle",
+  ],
+  openGraph: {
+    title: "MDCAT Grand Mock Test Bundle — Save 64% | MCQ360",
     description:
-      `Prepare for MDCAT ${currentYear} with 16,000+ chapter-wise MCQs from KIPS, STEP, Stars & Dogar books. Free online practice with instant feedback, AI explanations, and real exam simulation. Join 1,250+ students.`,
-    keywords: [
-      "mdcat mcq practice",
-      "mdcat preparation online pakistan",
-      "mdcat past papers mcqs",
-      "free mdcat online test",
-      `mdcat ${currentYear} preparation`,
-      "mdcat biology mcqs",
-      "mdcat chemistry mcqs",
-      "mdcat physics mcqs",
-      "mdcat english mcqs",
-      "chapter wise mdcat MCQs",
-      "KIPS MDCAT books",
-      "STEP MDCAT books",
-    ],
-    openGraph: {
-      title: `MDCAT MCQ Practice ${currentYear} | Free Online Preparation`,
-      description: `Master MDCAT ${currentYear} with 16,000+ MCQs from top books. Chapter-wise practice, instant feedback, AI explanations.`,
-      url: `${baseUrl}/mdcat`,
-      type: "website",
-      locale: "en_PK",
-      images: [
-        {
-          url: `${baseUrl}/og-image.png`,
-          width: 1200,
-          height: 630,
-          alt: "MDCAT MCQ Practice Platform - MCQ360",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `MDCAT MCQ Practice ${currentYear}`,
-      description: `Prepare for MDCAT ${currentYear} with 16,000+ chapter-wise MCQs. Free online practice.`,
-      images: [`${baseUrl}/og-image.png`],
-    },
-    alternates: {
-      canonical: `${baseUrl}/mdcat`,
-    },
-  };
+      "4 full-length Grand Mock Tests + 4 KIPS books included FREE. One-time payment of Rs. 999. Start preparing today.",
+    url: `${baseUrl}/mdcat`,
+    type: "website",
+    locale: "en_PK",
+  },
+};
+
+const BUNDLE_SLUGS = [
+  "kips-mdcat-biology",
+  "kips-mdcat-chemistry",
+  "kips-mdcat-physics",
+  "kips-mdcat-english",
+  "mcq360-mdcat-grand-mock-2-apprentices-gambit",
+  "mcq360-mdcat-grand-mock-3-challengers-crucible",
+  "mcq360-mdcat-grand-mock-4-conquerors-gauntlet",
+  "mcq360-mdcat-grand-mock-5-champions-finale",
+];
+
+const MOCK_SPECS = {
+  mcqs: 180,
+  sections: "Bio · Chem · Phy · Eng · IQ",
+  timer: "3-Hour Timer",
+} as const;
+
+const JOURNEY_ICONS = [BookOpen, Target, Zap, Trophy] as const;
+
+const JOURNEY_ACCENTS = [
+  "from-blue-500 to-indigo-600",
+  "from-cyan-500 to-teal-600",
+  "from-amber-500 to-orange-600",
+  "from-rose-500 to-red-600",
+] as const;
+
+const JOURNEY_GLOW = [
+  "shadow-blue-500/20",
+  "shadow-cyan-500/20",
+  "shadow-amber-500/20",
+  "shadow-rose-500/20",
+] as const;
+
+function extractMockMeta(
+  book: { name: string; slug?: string },
+  index: number,
+) {
+  const numMatch = book.name.match(/Mock Test (\d)/);
+  const mockNum = numMatch ? numMatch[1] : String(index + 2);
+  const subtitleMatch = book.name.match(/—\s*(.+)$/);
+  const subtitle = subtitleMatch ? subtitleMatch[1] : "";
+  return { mockNum, subtitle };
 }
 
-// FAQ data for schema and visible content
-const faqs = [
-  {
-    question: `What is MDCAT ${currentYear} and who needs to take it?`,
-    answer:
-      `MDCAT (Medical and Dental College Admission Test) is a mandatory entrance exam for admission to MBBS and BDS programs in Pakistan. All students seeking admission to public and private medical colleges must pass MDCAT ${currentYear} with the required passing score (currently 50% for public colleges, varies for private).`,
-  },
-  {
-    question: "How many MCQs are in the MDCAT exam?",
-    answer:
-      "MDCAT consists of 210 multiple-choice questions to be solved in 3.5 hours (210 minutes). The paper covers Biology (88 MCQs), Chemistry (58 MCQs), Physics (58 MCQs), and English (30 MCQs). Each correct answer carries 1 mark with NO negative marking.",
-  },
-  {
-    question: "What is the best way to prepare for MDCAT?",
-    answer:
-      "The most effective MDCAT preparation strategy includes: (1) Mastering FSc textbook concepts, (2) Practicing chapter-wise MCQs from reputable books like KIPS, STEP, and Stars Academy, (3) Taking timed mock tests to build speed and accuracy, (4) Reviewing mistakes and understanding explanations, and (5) Consistent daily practice of at least 100-200 MCQs.",
-  },
-  {
-    question: "Are these MDCAT MCQs from past papers?",
-    answer:
-      "Yes! MCQ360 includes thousands of MCQs from past MDCAT papers and top entry test books including KIPS, STEP, Stars Academy, and Dogar Publishers. All questions are organized chapter-wise according to the FSc curriculum and updated for the latest MDCAT syllabus.",
-  },
-  {
-    question: "Can I practice MDCAT MCQs for free?",
-    answer:
-      "Yes! MCQ360 offers free practice through selected demo chapters across many books. You can try hundreds of MCQs without any payment. For full access to all 16,000+ MCQs, premium plans are available at affordable prices.",
-  },
-  {
-    question: "How is MCQ360 different from physical books?",
-    answer:
-      "MCQ360 provides instant feedback, detailed AI-powered explanations, progress tracking, mistake books, timed practice modes, and mobile accessibility. Unlike physical books, you can track your performance, identify weak areas, and practice anywhere on any device.",
-  },
-];
+export default async function MdcatLandingPage() {
+  const session = await getServerSession(authOptions);
+  const siteSettings = await getSiteSettings();
+  const bankDetails = resolveBundlePaymentDetails(
+    siteSettings,
+    "MDCAT_KIPS_MOCK_BUNDLE",
+  );
 
-const examStats = [
-  { icon: BookOpen, value: "16,000+", label: "MDCAT MCQs", desc: "From KIPS, STEP, Stars & Dogar" },
-  { icon: Users, value: "1,250+", label: "Active Students", desc: "Preparing for MDCAT" },
-  { icon: Trophy, value: "210", label: "Exam MCQs", desc: "3.5 hours, No negative marking" },
-  { icon: CheckCircle, value: "100%", label: "Syllabus Covered", desc: "FSc + Past Papers" },
-];
+  const allBooks = await prisma.book.findMany({
+    include: {
+      subject: { include: { exam: true } },
+      chapters: { include: { _count: { select: { questions: true } } } },
+    },
+  });
 
-const subjects = [
-  { name: "Biology", slug: "biology", mcqs: "8,000+", color: "from-emerald-500 to-teal-600" },
-  { name: "Chemistry", slug: "chemistry", mcqs: "4,000+", color: "from-purple-500 to-indigo-600" },
-  { name: "Physics", slug: "physics", mcqs: "3,000+", color: "from-blue-500 to-cyan-600" },
-  { name: "English", slug: "english", mcqs: "1,000+", color: "from-orange-500 to-red-600" },
-];
+  const bundle = BUNDLE_TYPES.MDCAT_KIPS_MOCK_BUNDLE;
 
-const preparationPillars = [
-  {
-    title: "Build chapter control before mixed tests",
-    description:
-      "Most MDCAT students underperform because they jump into random MCQs too early. The stronger route is to finish one chapter, solve its MCQs, review mistakes, and only then move into mixed revision.",
-  },
-  {
-    title: "Use Biology and Chemistry to create score stability",
-    description:
-      "Biology and Chemistry usually carry the widest recall load. They reward repetition and explanation review more than last-minute cramming. A stable MCQ system helps convert reading into recall.",
-  },
-  {
-    title: "Track wrong questions, not only correct ones",
-    description:
-      "Wrong attempts are the clearest signal of what still breaks under pressure. When your platform shows weak chapters and repeated error patterns, revision becomes targeted instead of random.",
-  },
-];
+  const bundleBooks = allBooks.filter(
+    (b) => b.slug && BUNDLE_SLUGS.includes(b.slug),
+  );
 
-const weeklyPlan = [
-  "Study one concept block and solve its chapter-wise MCQs the same day.",
-  "Reserve one session only for reviewing wrongly attempted questions.",
-  "Mix older weak chapters into the week so recall does not decay.",
-  "Use one timed session weekly to measure exam-speed improvement.",
-];
+  const kipsBooks = bundleBooks.filter((b) => b.slug?.startsWith("kips-"));
+  const rawMocks = bundleBooks.filter((b) =>
+    b.slug?.startsWith("mcq360-mdcat-grand-mock"),
+  );
 
-const relatedGuides = [
-  { title: "How To Prepare For MDCAT Effectively", href: "/guides/mdcat-preparation-guide" },
-  { title: "MDCAT Biology Preparation Strategy", href: "/guides/mdcat-biology-preparation-strategy" },
-  { title: "MDCAT Chemistry Preparation Strategy", href: "/guides/mdcat-chemistry-preparation-strategy" },
-];
+  const mockBooks = [...rawMocks].sort((a, b) => {
+    const na = parseInt(a.slug?.match(/mock-(\d+)/)?.[1] || "0");
+    const nb = parseInt(b.slug?.match(/mock-(\d+)/)?.[1] || "0");
+    return na - nb;
+  });
 
-export default async function MDCATLandingPage() {
+  const totalKipsQs = kipsBooks.reduce(
+    (s, b) => s + getTotalQuestionCount(b),
+    0,
+  );
+
+  const journey = mockBooks.map((b, i) => ({
+    ...extractMockMeta(b, i),
+    book: b,
+    qCount: getTotalQuestionCount(b),
+    step: i + 1,
+  }));
 
   return (
     <div className="min-h-screen bg-surface-primary text-text-primary">
       <LandingNav />
 
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-16 sm:pt-28 sm:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
+      {/* ================================================================
+          HERO — Dark, bold, sports/premium feel
+          ================================================================ */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#060B18] via-[#0B1424] to-surface-primary pt-24 pb-0 sm:pt-32">
+        {/* Radial glow effects */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(59,130,246,0.18),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_90%_80%,rgba(16,185,129,0.08),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_10%_80%,rgba(245,158,11,0.06),transparent_60%)]" />
+
         <div className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
-              <Brain className="h-4 w-4 text-accent" />
-              <span className="text-sm font-semibold text-accent">
-                MDCAT {currentYear} Preparation
+          {/* ---- Badge ---- */}
+          <div className="flex justify-center mb-6">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/12 border border-amber-500/25 px-4 py-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              <span className="text-xs font-bold tracking-widest uppercase text-amber-400">
+                Limited Bundle Offer
               </span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-              MDCAT MCQ Practice{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-600">
-                {currentYear}
+          </div>
+
+          {/* ---- Headline ---- */}
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-white">
+              4 Grand Mock Tests.
+              <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400">
+                One Complete MDCAT Simulation.
               </span>
             </h1>
-            <p className="text-lg sm:text-xl text-text-secondary mb-8 max-w-3xl mx-auto leading-relaxed">
-              Master MDCAT with {` `}
-              <span className="font-bold text-text-primary">16,000+ chapter-wise MCQs</span>
-              {` `}from KIPS, STEP, Stars Academy & Dogar books. Practice online with instant
-              feedback, AI explanations, and real exam simulation.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/library"
-                className="group inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-accent rounded-2xl hover:opacity-90 transition-all duration-300 shadow-lg shadow-accent/25"
-              >
-                Start Free Practice
-                <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="#how-it-works"
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-text-primary bg-surface-secondary border border-border-default rounded-2xl hover:bg-surface-hover transition-all"
-              >
-                How It Works
-              </Link>
-            </div>
-            <p className="text-sm text-text-tertiary mt-4">
-              No credit card required • Free account unlocks demo chapters
+            <p className="mt-4 text-base sm:text-lg text-gray-400 max-w-xl mx-auto leading-relaxed">
+              From <strong className="text-gray-300">Apprentice</strong> to{" "}
+              <strong className="text-gray-300">Champion</strong> — a
+              progressive 720-MCQ journey that mirrors the real MDCAT. Plus, 4
+              KIPS books included <span className="text-emerald-400 font-semibold">FREE</span>.
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* Stats Section */}
-      <section className="py-16 border-y border-border-default bg-surface-tertiary/30">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {examStats.map((stat) => (
-              <div key={stat.label} className="text-center group">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-surface-secondary text-accent border border-border-default mb-4 group-hover:scale-110 transition-transform duration-300">
-                  <stat.icon className="h-6 w-6" />
-                </div>
-                <div className="text-3xl sm:text-4xl font-bold text-text-primary mb-1">
-                  {stat.value}
-                </div>
-                <div className="text-sm font-bold uppercase tracking-wider text-accent mb-1">
-                  {stat.label}
-                </div>
-                <div className="text-xs text-text-tertiary">{stat.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          {/* ---- Mock Test Journey — The Hero Product ---- */}
+          <div className="mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {journey.map((item, i) => {
+                const Icon = JOURNEY_ICONS[i];
+                return (
+                  <div
+                    key={item.book.id}
+                    className={`group relative rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-sm p-5 sm:p-6 transition-all duration-300 hover:bg-white/[0.07] hover:border-white/[0.15] hover:shadow-xl ${JOURNEY_GLOW[i]}`}
+                  >
+                    {/* Step badge — top right */}
+                    <span className="absolute top-3 right-4 text-4xl sm:text-5xl font-black text-white/[0.06] select-none tabular-nums leading-none">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
 
-      {/* Subject Grid */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">MDCAT Subjects</h2>
-            <p className="text-text-secondary max-w-2xl mx-auto">
-              Comprehensive MCQ coverage for all MDCAT subjects, organized chapter-wise
-              according to FSc curriculum.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {subjects.map((subject) => (
-              <Link
-                key={subject.slug}
-                href={`/subjects/${subject.slug}`}
-                className="group relative p-6 rounded-2xl bg-surface-secondary border border-border-default hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/10"
-              >
-                <div
-                  className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${subject.color} opacity-0 group-hover:opacity-5 transition-opacity`}
-                />
-                <div className="relative">
-                  <div className="text-4xl font-bold text-text-primary mb-2">{subject.mcqs}</div>
-                  <div className="text-lg font-bold text-text-primary mb-1">{subject.name}</div>
-                  <div className="text-sm text-text-tertiary mb-4">MCQs for MDCAT</div>
-                  <div className="inline-flex items-center text-sm font-semibold text-accent group-hover:translate-x-1 transition-transform">
-                    Practice Now <ArrowRight className="h-4 w-4 ml-1" />
+                    {/* Icon */}
+                    <div
+                      className={`relative w-10 h-10 rounded-xl bg-gradient-to-br ${JOURNEY_ACCENTS[i]} flex items-center justify-center mb-4 shadow-lg`}
+                    >
+                      <Icon className="h-5 w-5 text-white" />
+                    </div>
+
+                    {/* Title */}
+                    <div className="mb-3">
+                      <p className="font-bold text-white text-sm leading-tight">
+                        Mock Test {item.mockNum}
+                      </p>
+                      {item.subtitle && (
+                        <p className="text-xs text-gray-400 font-medium mt-0.5">
+                          {item.subtitle}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Specs */}
+                    <div className="space-y-2 text-xs text-gray-500">
+                      <div className="flex items-center gap-2">
+                        <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-br ${JOURNEY_ACCENTS[i]}`} />
+                        <span>{MOCK_SPECS.mcqs} MCQs</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-br ${JOURNEY_ACCENTS[i]}`} />
+                        <span>{MOCK_SPECS.sections}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-br ${JOURNEY_ACCENTS[i]}`} />
+                        <span>{MOCK_SPECS.timer}</span>
+                      </div>
+                    </div>
+
+                    {/* Progress bar hint */}
+                    <div className="mt-4 h-1 rounded-full bg-white/[0.05] overflow-hidden">
+                      <div
+                        className={`h-full bg-gradient-to-r ${JOURNEY_ACCENTS[i]} rounded-full transition-all duration-500`}
+                        style={{ width: `${(i + 1) * 25}%` }}
+                      />
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section id="how-it-works" className="py-20 bg-surface-tertiary/50">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">How MCQ360 Works</h2>
-            <p className="text-text-secondary">Four simple steps to MDCAT success</p>
-          </div>
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              {
-                icon: Target,
-                title: "Choose Your Subject",
-                desc: "Select Biology, Chemistry, Physics, or English from our library",
-                step: "01",
-              },
-              {
-                icon: BookOpen,
-                title: "Pick a Chapter",
-                desc: "Browse chapters from KIPS, STEP, Stars, or Dogar books",
-                step: "02",
-              },
-              {
-                icon: Brain,
-                title: "Practice MCQs",
-                desc: "Solve questions with instant feedback and AI explanations",
-                step: "03",
-              },
-              {
-                icon: Trophy,
-                title: "Track Progress",
-                desc: "Monitor your improvement with detailed analytics",
-                step: "04",
-              },
-            ].map((item) => (
-              <div key={item.title} className="relative">
-                <div className="p-6 rounded-2xl bg-surface-secondary border border-border-default h-full">
-                  <div className="text-5xl font-bold text-accent/20 mb-4">{item.step}</div>
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-accent/10 text-accent mb-4">
-                    <item.icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-text-primary mb-2">{item.title}</h3>
-                  <p className="text-sm text-text-tertiary">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 border-t border-border-default bg-surface-secondary/40">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 space-y-12">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">A better MDCAT preparation structure</h2>
-            <p className="text-text-secondary leading-relaxed text-lg">
-              Public landing pages are useful only when they actually help students think more clearly
-              about prep. If your MDCAT routine still depends on scattered books, screenshots, and
-              random MCQ sets, your revision quality usually stays weak. Structured practice works
-              better because it turns preparation into something measurable.
-            </p>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {preparationPillars.map((pillar) => (
-              <div key={pillar.title} className="rounded-3xl border border-border-default bg-surface-primary p-7">
-                <h3 className="text-2xl font-bold mb-3">{pillar.title}</h3>
-                <p className="text-text-secondary leading-relaxed">{pillar.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="rounded-3xl border border-border-default bg-surface-secondary p-8">
-            <h2 className="text-3xl font-bold mb-4">A realistic weekly MDCAT routine</h2>
-            <p className="text-text-secondary leading-relaxed mb-6">
-              Students usually need a system that keeps theory, practice, and revision connected.
-              The point is not to stay busy all day. The point is to make sure each week produces
-              stronger recall, cleaner accuracy, and fewer repeated mistakes.
-            </p>
-            <div className="space-y-4">
-              {weeklyPlan.map((item, index) => (
-                <div key={item} className="flex gap-4 rounded-2xl border border-border-default bg-surface-primary p-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 font-bold text-accent">
-                    {index + 1}
-                  </div>
-                  <p className="text-text-secondary leading-relaxed">{item}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
-          <div className="rounded-3xl border border-border-default bg-surface-secondary p-8">
-            <h2 className="text-2xl font-bold mb-4">Related MDCAT guides</h2>
-            <div className="space-y-4">
-              {relatedGuides.map((guide) => (
-                <Link
-                  key={guide.href}
-                  href={guide.href}
-                  className="block rounded-2xl border border-border-default bg-surface-primary p-5 hover:border-accent/50 transition-colors"
+
+          {/* ---- Pricing + CTA ---- */}
+          <div className="text-center pb-16 sm:pb-20">
+            <div className="flex items-center justify-center gap-3 sm:gap-4 mb-5 flex-wrap">
+              <span className="text-5xl sm:text-6xl font-black text-white tabular-nums">
+                Rs. 999
+              </span>
+              <span className="text-xl sm:text-2xl text-gray-500 line-through tabular-nums">
+                Rs. 2,792
+              </span>
+              <div className="rounded-full bg-emerald-500/15 border border-emerald-500/25 px-3 py-1">
+                <span className="text-sm font-black text-emerald-400">
+                  Save 64%
+                </span>
+              </div>
+            </div>
+
+            <div className="flex justify-center mb-5">
+              <MdcatBundleClient
+                bundleType="MDCAT_KIPS_MOCK_BUNDLE"
+                price={bundle.price}
+                isLoggedIn={Boolean(session?.user)}
+                bankDetails={bankDetails}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-5 text-sm text-gray-500">
+              {[
+                "One-time payment",
+                "Lifetime access",
+                "Instant activation",
+              ].map((label) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-1.5"
                 >
-                  <h3 className="font-bold text-lg">{guide.title}</h3>
-                  <p className="mt-2 text-sm text-text-tertiary">Read guide</p>
-                </Link>
+                  <CheckCircle className="h-4 w-4 text-emerald-500" />
+                  {label}
+                </span>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-5 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              MDCAT {currentYear} FAQs
+      {/* ================================================================
+          FREE BONUSES — KIPS Books positioned as gifts
+          ================================================================ */}
+      <section className="py-16 sm:py-20 border-t border-border-default bg-surface-tertiary/50">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-4 py-1.5 mb-4">
+              <Gift className="h-4 w-4 text-emerald-600" />
+              <span className="text-xs font-bold tracking-wide uppercase text-emerald-600">
+                Free Bonuses Included
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">
+              4 KIPS Books —{" "}
+              <span className="text-emerald-600">Absolutely FREE</span>
             </h2>
-            <p className="text-text-secondary">
-              Everything you need to know about MDCAT preparation
+            <p className="text-text-secondary max-w-xl mx-auto">
+              When you buy the bundle, you get all 4 KIPS chapter-wise MDCAT
+              books at no extra cost. That&apos;s{" "}
+              <strong className="text-text-primary">
+                {totalKipsQs.toLocaleString()}+ MCQs
+              </strong>{" "}
+              of additional practice.
             </p>
           </div>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="p-6 rounded-2xl bg-surface-secondary border border-border-default"
-              >
-                <h3 className="text-lg font-bold text-text-primary mb-3">{faq.question}</h3>
-                <p className="text-text-secondary leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {kipsBooks.map((b) => {
+              const qCount = getTotalQuestionCount(b);
+              const subject = b.name.replace("KIPS MDCAT ", "").replace(" MDCAT", "");
+              return (
+                <div
+                  key={b.id}
+                  className="relative rounded-2xl border border-border-default bg-surface-secondary p-5 hover:border-emerald-500/30 hover:shadow-lg transition-all duration-300"
+                >
+                  {/* FREE badge */}
+                  <span className="absolute -top-2 -right-2 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-md">
+                    FREE
+                  </span>
+
+                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-3">
+                    <BookOpen className="h-4.5 w-4.5 text-emerald-600" />
+                  </div>
+                  <p className="font-bold text-text-primary text-sm mb-1">
+                    {subject}
+                  </p>
+                  <p className="text-xs text-text-tertiary">
+                    {b.chapters.length} chapters · {qCount.toLocaleString()} MCQs
+                  </p>
+                  <p className="mt-2 text-xs text-text-tertiary line-through">
+                    Rs. {getEffectiveBookPrice(b)}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-accent/10 to-blue-600/10">
-        <div className="max-w-4xl mx-auto px-5 sm:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-            Ready to Ace MDCAT {currentYear}?
+      {/* ================================================================
+          INDIVIDUAL MOCK TESTS — Single purchase cards
+          ================================================================ */}
+      <section id="buy-individual" className="py-16 sm:py-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">
+              Prefer a Single Mock Test?
+            </h2>
+            <p className="text-text-secondary max-w-xl mx-auto">
+              Each Grand Mock Test is available individually at{" "}
+              <strong className="text-text-primary">Rs. 499</strong>. 180 MCQs,
+              5 sections, full 3-hour exam simulation — just like the real
+              MDCAT.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {mockBooks.map((b, i) => {
+              const meta = extractMockMeta(b, i);
+              const qCount = getTotalQuestionCount(b);
+              const price = getEffectiveBookPrice(b);
+              return (
+                <div
+                  key={b.id}
+                  className="group rounded-2xl border border-border-default bg-surface-secondary p-6 flex flex-col hover:border-accent/40 hover:shadow-xl transition-all duration-300"
+                >
+                  {/* Mock number badge */}
+                  <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+                    <span className="text-lg font-black text-accent">
+                      {meta.mockNum}
+                    </span>
+                  </div>
+
+                  <p className="font-bold text-text-primary mb-0.5">
+                    Grand Mock Test {meta.mockNum}
+                  </p>
+                  {meta.subtitle && (
+                    <p className="text-xs text-text-tertiary font-medium mb-3">
+                      {meta.subtitle}
+                    </p>
+                  )}
+
+                  <div className="space-y-1.5 mb-4 text-sm text-text-secondary flex-1">
+                    <p>
+                      <strong className="text-text-primary">{qCount}</strong>{" "}
+                      MCQs
+                    </p>
+                    <p>5 sections (Bio · Chem · Phy · Eng · IQ)</p>
+                    <p className="flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-text-tertiary" />
+                      3-hour timer
+                    </p>
+                  </div>
+
+                  <div className="flex items-baseline gap-2 mb-4">
+                    <span className="text-2xl font-black text-text-primary tabular-nums">
+                      Rs. {price}
+                    </span>
+                  </div>
+
+                  <Link
+                    href={`/mock-tests/${b.id}`}
+                    className="inline-flex items-center justify-center w-full rounded-xl bg-accent px-4 py-3 text-sm font-bold text-white hover:bg-accent-hover transition-colors shadow-md shadow-accent/15"
+                  >
+                    View Details
+                    <ArrowRight className="h-4 w-4 ml-1.5" />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Upsell */}
+          <div className="mt-10 text-center">
+            <p className="text-sm text-text-tertiary">
+              Buying all 4 individually would cost{" "}
+              <span className="line-through">
+                Rs.{" "}
+                {mockBooks
+                  .reduce((s, b) => s + getEffectiveBookPrice(b), 0)
+                  .toLocaleString()}
+              </span>
+              .{" "}
+              <span className="text-text-primary font-semibold">
+                Get the bundle for just Rs. 999 and save big.
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          FINAL CTA — Guarantee + close
+          ================================================================ */}
+      <section className="py-16 sm:py-20 bg-gradient-to-br from-accent/[0.06] to-blue-600/[0.04] border-t border-border-default">
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 text-center">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 mb-6">
+            <Shield className="h-7 w-7 text-accent" />
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">
+            Everything You Need to Ace MDCAT.
           </h2>
-          <p className="text-text-secondary text-lg mb-8 max-w-2xl mx-auto">
-            Join 1,250+ students who are preparing smarter with MCQ360. Start with free
-            chapters today.
+          <p className="text-text-secondary text-lg mb-8 max-w-lg mx-auto">
+            4 full-length mock tests + 4 KIPS books. One payment, lifetime
+            access, zero recurring fees.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/register"
-              className="group inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-accent rounded-2xl hover:opacity-90 transition-all duration-300 shadow-lg"
-            >
-              Create Free Account
-              <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              href="/library"
-              className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-text-primary bg-surface-secondary border border-border-default rounded-2xl hover:bg-surface-hover transition-all"
-            >
-              Browse Free MCQs
-            </Link>
-          </div>
+
+          <MdcatBundleClient
+            bundleType="MDCAT_KIPS_MOCK_BUNDLE"
+            price={bundle.price}
+            isLoggedIn={Boolean(session?.user)}
+            bankDetails={bankDetails}
+            variant="secondary"
+          />
+
+          <p className="mt-5 text-xs text-text-tertiary">
+            Secure payment via JazzCash, EasyPaisa, or bank transfer.
+          </p>
         </div>
       </section>
 
-      {/* Footer */}
       <PublicFooter />
-
-      {/* JSON-LD FAQ Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.answer,
-              },
-            })),
-          }),
-        }}
-      />
-
-      {/* JSON-LD Course Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Course",
-            name: `MDCAT ${currentYear} Preparation Course`,
-            description: `Complete MDCAT preparation with 16,000+ MCQs from KIPS, STEP, Stars Academy, and Dogar books. Chapter-wise practice for Biology, Chemistry, Physics, and English.`,
-            provider: {
-              "@type": "EducationalOrganization",
-              name: "MCQ360",
-              sameAs: baseUrl,
-            },
-            syllabusSections: subjects.map((s) => s.name),
-            educationalCredentialAwarded: "MDCAT Preparation Certificate",
-            hasCourseInstance: {
-              "@type": "CourseInstance",
-              courseMode: "Online",
-              courseWorkload: "PT100H",
-              startDate: `${currentYear}-01-01`,
-            },
-          }),
-        }}
-      />
     </div>
   );
 }

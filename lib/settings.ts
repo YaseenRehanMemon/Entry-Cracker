@@ -11,6 +11,7 @@ export interface SiteSettings {
     MDCAT_BUNDLE: number;
     ECAT_BUNDLE: number;
     NET_BUNDLE: number;
+    MDCAT_KIPS_MOCK_BUNDLE: number;
     SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE: number;
     FULL_ACCESS: number;
   };
@@ -59,6 +60,7 @@ async function fetchSettings() {
       MDCAT_BUNDLE: Number(map.get("mdcat_bundle_price") ?? BUNDLE_TYPES.MDCAT_BUNDLE.price),
       ECAT_BUNDLE: Number(map.get("ecat_bundle_price") ?? BUNDLE_TYPES.ECAT_BUNDLE.price),
       NET_BUNDLE: Number(map.get("net_bundle_price") ?? BUNDLE_TYPES.NET_BUNDLE.price),
+      MDCAT_KIPS_MOCK_BUNDLE: Number(map.get("mdcat_kips_mock_bundle_price") ?? BUNDLE_TYPES.MDCAT_KIPS_MOCK_BUNDLE.price),
       SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE: Number(
         map.get("sir_zuhaib_complete_physics_bundle_price") ?? BUNDLE_TYPES.SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE.price
       ),

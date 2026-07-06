@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ360 Promo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    
+    .glow {
+      box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .stat-number {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="gradient-bg min-h-screen flex items-center justify-center p-8">
+    <div class="max-w-md w-full glow rounded-3xl p-10 card">
+      <!-- Logo & Name -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </div>
+        <h1 class="text-4xl font-extrabold text-white tracking-tight">MCQ360</h1>
+        <p class="text-gray-400 mt-2 text-sm">Entry Test Preparation</p>
+      </div>
+      
+      <!-- Tagline -->
+      <div class="text-center mb-8">
+        <p class="text-2xl text-white font-semibold leading-snug">
+          16,000+ Questions.<br>
+          <span class="text-indigo-400">One Goal.</span>
+        </p>
+      </div>
+      
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-4 mb-8">
+        <div class="text-center p-4 rounded-2xl bg-white/5">
+          <p class="stat-number text-2xl font-bold">16K+</p>
+          <p class="text-gray-400 text-xs mt-1">Questions</p>
+        </div>
+        <div class="text-center p-4 rounded-2xl bg-white/5">
+          <p class="stat-number text-2xl font-bold">5</p>
+          <p class="text-gray-400 text-xs mt-1">Subjects</p>
+        </div>
+        <div class="text-center p-4 rounded-2xl bg-white/5">
+          <p class="stat-number text-2xl font-bold">50+</p>
+          <p class="text-gray-400 text-xs mt-1">Chapters</p>
+        </div>
+      </div>
+      
+      <!-- Subjects -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        <span class="px-3 py-1.5 bg-indigo-500/20 text-indigo-300 text-xs rounded-full border border-indigo-500/30">Physics</span>
+        <span class="px-3 py-1.5 bg-emerald-500/20 text-emerald-300 text-xs rounded-full border border-emerald-500/30">Chemistry</span>
+        <span class="px-3 py-1.5 bg-amber-500/20 text-amber-300 text-xs rounded-full border border-amber-500/30">Biology</span>
+        <span class="px-3 py-1.5 bg-rose-500/20 text-rose-300 text-xs rounded-full border border-rose-500/30">Mathematics</span>
+        <span class="px-3 py-1.5 bg-cyan-500/20 text-cyan-300 text-xs rounded-full border border-cyan-500/30">English</span>
+      </div>
+      
+      <!-- CTA -->
+      <div class="text-center">
+        <p class="text-gray-500 text-xs">Trusted by 10,000+ students</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

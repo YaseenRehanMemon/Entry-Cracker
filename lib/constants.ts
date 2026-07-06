@@ -60,6 +60,16 @@ export const BUNDLE_TYPES = {
     price: 549,
     examSlug: "net",
   },
+  MDCAT_KIPS_MOCK_BUNDLE: {
+    id: "MDCAT_KIPS_MOCK_BUNDLE",
+    label: "MDCAT Ultimate Bundle",
+    shortLabel: "MDCAT Bundle",
+    badgeLabel: "BEST VALUE",
+    description: "4 KIPS MDCAT books + 4 Grand Mock Tests — the complete MDCAT arsenal",
+    price: 999,
+    originalPrice: 2792,
+    examSlug: "mdcat-kips-mock",
+  },
   SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE: {
     id: "SIR_ZUHAIB_COMPLETE_PHYSICS_BUNDLE",
     label: "Sir Zuhaib MDCAT ECAT Complete Physics Bundle",
