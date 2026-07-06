@@ -21,6 +21,7 @@ import { getSiteSettings, resolveBundlePaymentDetails } from "@/lib/settings";
 import { BUNDLE_TYPES } from "@/lib/constants";
 import { getEffectiveBookPrice, getTotalQuestionCount } from "@/lib/catalog";
 import MdcatBundleClient from "./MdcatBundleClient";
+import WhatsAppFloatButton from "./WhatsAppFloatButton";
 
 const baseUrl = "https://mcq360.com";
 
@@ -464,6 +465,7 @@ export default async function MdcatLandingPage() {
         </div>
       </section>
 
+      <WhatsAppFloatButton />
       <PublicFooter />
     </div>
   );
