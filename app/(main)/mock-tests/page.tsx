@@ -40,7 +40,9 @@ const EXAM_BRANDING: Record<
   },
 };
 
-function getPaperLabel(name: string) {
+function getPaperLabel(name: string, examName: string, index: number) {
+  if (examName === "MDCAT") return `MDCAT Mock Test ${Math.max(index, 0) + 1}`;
+
   const nustMatch = name.match(/FLP\s*(\d+)/i);
   if (nustMatch) return `NET Engineering ${nustMatch[1]}`;
   return name.replace(/MCQ360 MDCAT /, "");
@@ -61,15 +63,25 @@ export default async function MockTestsPage() {
       : Promise.resolve(new Set<string>()),
   ]);
 
+  const mdcatMockIds = books
+    .filter((book) => getExamName(book) === "MDCAT")
+    .sort((a, b) => {
+      const na = parseInt(a.slug?.match(/mock-(\d+)/)?.[1] || "0");
+      const nb = parseInt(b.slug?.match(/mock-(\d+)/)?.[1] || "0");
+      return na - nb;
+    })
+    .map((book) => book.id);
+
   const cards = books.map((book) => {
     const unlocked = accessibleIds.has(book.id);
+    const examName = getExamName(book);
     return {
       ...book,
       unlocked,
-      displayName: getPaperLabel(book.name),
+      displayName: getPaperLabel(book.name, examName, mdcatMockIds.indexOf(book.id)),
       totalQuestions: getTotalQuestionCount(book),
       displayPrice: getEffectiveBookPrice(book),
-      examName: getExamName(book),
+      examName,
     };
   });
 
@@ -118,7 +130,7 @@ export default async function MockTestsPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-              {sectionCards.map((book: any) => (
+              {sectionCards.map((book) => (
                 <div
                   key={book.id}
                   className="overflow-hidden rounded-[26px] border border-border-default bg-white shadow-[0_20px_60px_rgba(148,163,184,0.18)] dark:border-[#24355f] dark:bg-[#162340] dark:shadow-[0_20px_60px_rgba(9,16,34,0.26)]"

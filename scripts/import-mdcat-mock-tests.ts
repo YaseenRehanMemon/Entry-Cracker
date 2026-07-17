@@ -46,28 +46,28 @@ interface MockTestJson {
 const MOCK_CONFIGS = [
   {
     file: "MDCAT_2.json",
-    name: "MCQ360 MDCAT Grand Mock Test 2 — The Apprentice's Gambit",
+    name: "MCQ360 MDCAT Mock Test 1",
     slug: "mcq360-mdcat-grand-mock-2-apprentices-gambit",
     coverColor: "#7C3AED",
     sortBase: 1,
   },
   {
     file: "MDCAT_3_Challenging.json",
-    name: "MCQ360 MDCAT Grand Mock Test 3 — The Challenger's Crucible",
+    name: "MCQ360 MDCAT Mock Test 2",
     slug: "mcq360-mdcat-grand-mock-3-challengers-crucible",
     coverColor: "#DC2626",
     sortBase: 2,
   },
   {
     file: "MDCAT_4.json",
-    name: "MCQ360 MDCAT Grand Mock Test 4 — The Conqueror's Gauntlet",
+    name: "MCQ360 MDCAT Mock Test 3",
     slug: "mcq360-mdcat-grand-mock-4-conquerors-gauntlet",
     coverColor: "#2563EB",
     sortBase: 3,
   },
   {
     file: "MDCAT_5.json",
-    name: "MCQ360 MDCAT Grand Mock Test 5 — The Champion's Finale",
+    name: "MCQ360 MDCAT Mock Test 4",
     slug: "mcq360-mdcat-grand-mock-5-champions-finale",
     coverColor: "#D97706",
     sortBase: 4,
@@ -90,7 +90,7 @@ function normalizeDifficulty(d: string): string {
 }
 
 async function main() {
-  console.log("Importing MCQ360 MDCAT Grand Mock Tests...\n");
+  console.log("Importing MCQ360 MDCAT Mock Tests...\n");
 
   const exam = await prisma.exam.upsert({
     where: { slug: "mdcat" },

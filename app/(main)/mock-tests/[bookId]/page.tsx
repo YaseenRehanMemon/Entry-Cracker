@@ -18,6 +18,16 @@ interface FlpDetailPageProps {
   params: Promise<{ bookId: string }>;
 }
 
+function getDisplayBookName(book: { name: string; slug?: string | null; subject: { exam: { name: string } } }) {
+  if (book.subject.exam.name !== "MDCAT") return book.name;
+
+  const mockNum = book.slug?.match(/mock-(\d+)/)?.[1];
+  if (!mockNum) return "MDCAT Mock Test";
+
+  const displayNum = Number(mockNum) > 1 ? Number(mockNum) - 1 : Number(mockNum);
+  return `MDCAT Mock Test ${displayNum}`;
+}
+
 export async function generateMetadata({
   params,
 }: FlpDetailPageProps): Promise<Metadata> {
@@ -28,9 +38,11 @@ export async function generateMetadata({
     return { title: "Mock Test Not Found | MCQ360" };
   }
 
+  const displayName = getDisplayBookName(book);
+
   return {
-    title: `${book.name} | Mock Tests | MCQ360`,
-    description: `${book.name} full-length paper with ${getTotalQuestionCount(book)} questions.`,
+    title: `${displayName} | Mock Tests | MCQ360`,
+    description: `${displayName} full-length paper with ${getTotalQuestionCount(book)} questions.`,
   };
 }
 
@@ -62,6 +74,7 @@ export default async function FlpDetailPage({ params }: FlpDetailPageProps) {
 
   const totalQuestions = getTotalQuestionCount(book);
   const displayPrice = getEffectiveBookPrice(book);
+  const displayName = getDisplayBookName(book);
   const siteSettings = await getSiteSettings();
   const paymentDetails = resolvePaymentDetails(siteSettings, book);
 
@@ -72,7 +85,7 @@ export default async function FlpDetailPage({ params }: FlpDetailPageProps) {
           Mock Tests
         </Link>
         <span className="text-text-tertiary" aria-hidden="true">/</span>
-        <span className="text-text-primary font-medium">{book.name}</span>
+        <span className="text-text-primary font-medium">{displayName}</span>
       </nav>
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
@@ -85,7 +98,7 @@ export default async function FlpDetailPage({ params }: FlpDetailPageProps) {
             </Badge>
           </div>
           <div>
-            <h1 className="text-h1 text-text-primary">{book.name}</h1>
+            <h1 className="text-h1 text-text-primary">{displayName}</h1>
             <p className="mt-2 max-w-3xl text-body text-text-secondary">
               Fixed-order full-length paper built for realistic timed practice and
               post-test review.
@@ -156,7 +169,7 @@ export default async function FlpDetailPage({ params }: FlpDetailPageProps) {
               <div className="space-y-3">
                 <DirectPurchaseSection
                   bookId={bookId}
-                  bookName={book.name}
+                  bookName={displayName}
                   price={displayPrice}
                   type="flp"
                   isLoggedIn={Boolean(session?.user)}

@@ -62,10 +62,10 @@ export const BUNDLE_TYPES = {
   },
   MDCAT_KIPS_MOCK_BUNDLE: {
     id: "MDCAT_KIPS_MOCK_BUNDLE",
-    label: "MDCAT Ultimate Bundle",
+    label: "MDCAT Mock Test Bundle",
     shortLabel: "MDCAT Bundle",
     badgeLabel: "BEST VALUE",
-    description: "4 KIPS MDCAT books + 4 Grand Mock Tests — the complete MDCAT arsenal",
+    description: "4 full-length MDCAT mock tests + 4 KIPS MDCAT books",
     price: 999,
     originalPrice: 2792,
     examSlug: "mdcat-kips-mock",

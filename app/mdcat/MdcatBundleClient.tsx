@@ -44,7 +44,7 @@ export default function MdcatBundleClient({
       <>
         <Button size="lg" className="rounded-2xl px-10 text-lg font-bold shadow-lg shadow-accent/25" onClick={handleBuy}>
           <ShoppingCart className="h-5 w-5 mr-2" />
-          Buy Bundle — Rs. {price.toLocaleString()}
+          Get Access for Rs. {price.toLocaleString()}
         </Button>
         <PurchaseModal
           open={modalOpen}
@@ -61,19 +61,18 @@ export default function MdcatBundleClient({
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row gap-3">
-        <Button size="lg" className="rounded-2xl px-8 text-base font-bold shadow-lg shadow-accent/25" onClick={handleBuy}>
+      <div className="flex flex-col items-center gap-3">
+        <Button size="lg" className="rounded-2xl px-10 text-lg font-bold shadow-lg shadow-accent/25" onClick={handleBuy}>
           <ShoppingCart className="h-5 w-5 mr-2" />
-          Buy Bundle — Rs. {price.toLocaleString()}
+          Get All 4 Mock Tests for Rs. {price.toLocaleString()}
         </Button>
-        <Button
-          variant="secondary"
-          size="lg"
-          className="rounded-2xl px-8 text-base font-bold"
+        <button
+          type="button"
+          className="text-sm font-semibold text-gray-400 underline-offset-4 hover:text-white hover:underline"
           onClick={() => router.push("#buy-individual")}
         >
-          Buy Mock Tests Individually
-        </Button>
+          I only want one mock test
+        </button>
       </div>
       <PurchaseModal
         open={modalOpen}

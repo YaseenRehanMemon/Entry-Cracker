@@ -26,21 +26,21 @@ import WhatsAppFloatButton from "./WhatsAppFloatButton";
 const baseUrl = "https://mcq360.com";
 
 export const metadata: Metadata = {
-  title: "MDCAT Grand Mock Test Bundle — 4 Full Papers + 4 KIPS Books FREE | MCQ360",
+  title: "MDCAT Mock Test Bundle — 4 Full Papers + 4 KIPS Books FREE | MCQ360",
   description:
-    "4 full-length MDCAT Grand Mock Tests (720 MCQs, real exam simulation) + 4 KIPS books included FREE. Bundle at Rs. 999 — save 64%. Individual mock tests also available at Rs. 499 each.",
+    "4 full-length MDCAT mock tests (720 MCQs, real exam simulation) + 4 KIPS books included FREE. Bundle at Rs. 999 — save 64%. Individual mock tests also available at Rs. 499 each.",
   keywords: [
     "mdcat mock tests pakistan",
-    "mdcat grand mock test bundle",
+    "mdcat mock test bundle",
     "mdcat preparation 2026",
     "mdcat full length papers",
     "mdcat online mock test",
     "kips mdcat books bundle",
   ],
   openGraph: {
-    title: "MDCAT Grand Mock Test Bundle — Save 64% | MCQ360",
+    title: "MDCAT Mock Test Bundle — Save 64% | MCQ360",
     description:
-      "4 full-length Grand Mock Tests + 4 KIPS books included FREE. One-time payment of Rs. 999. Start preparing today.",
+      "4 full-length mock tests + 4 KIPS books included FREE. One-time payment of Rs. 999. Start preparing today.",
     url: `${baseUrl}/mdcat`,
     type: "website",
     locale: "en_PK",
@@ -80,15 +80,8 @@ const JOURNEY_GLOW = [
   "shadow-rose-500/20",
 ] as const;
 
-function extractMockMeta(
-  book: { name: string; slug?: string },
-  index: number,
-) {
-  const numMatch = book.name.match(/Mock Test (\d)/);
-  const mockNum = numMatch ? numMatch[1] : String(index + 2);
-  const subtitleMatch = book.name.match(/—\s*(.+)$/);
-  const subtitle = subtitleMatch ? subtitleMatch[1] : "";
-  return { mockNum, subtitle };
+function extractMockMeta(index: number) {
+  return { mockNum: String(index + 1) };
 }
 
 export default async function MdcatLandingPage() {
@@ -129,10 +122,8 @@ export default async function MdcatLandingPage() {
   );
 
   const journey = mockBooks.map((b, i) => ({
-    ...extractMockMeta(b, i),
+    ...extractMockMeta(i),
     book: b,
-    qCount: getTotalQuestionCount(b),
-    step: i + 1,
   }));
 
   return (
@@ -162,21 +153,20 @@ export default async function MdcatLandingPage() {
           {/* ---- Headline ---- */}
           <div className="text-center max-w-3xl mx-auto mb-8">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-white">
-              4 Grand Mock Tests.
+              4 MDCAT Mock Tests.
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400">
-                One Complete MDCAT Simulation.
+                Simple. Full-Length. Exam-Style.
               </span>
             </h1>
             <p className="mt-4 text-base sm:text-lg text-gray-400 max-w-xl mx-auto leading-relaxed">
-              From <strong className="text-gray-300">Apprentice</strong> to{" "}
-              <strong className="text-gray-300">Champion</strong> — a
-              progressive 720-MCQ journey that mirrors the real MDCAT. Plus, 4
+              Pay once and get all 4 full-length MDCAT mock tests: 720 total MCQs,
+              3-hour timer, Biology, Chemistry, Physics, English, and IQ. Plus, 4
               KIPS books included <span className="text-emerald-400 font-semibold">FREE</span>.
             </p>
           </div>
 
-          {/* ---- Mock Test Journey — The Hero Product ---- */}
+          {/* ---- Mock Test Cards — The Hero Product ---- */}
           <div className="mb-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {journey.map((item, i) => {
@@ -203,11 +193,9 @@ export default async function MdcatLandingPage() {
                       <p className="font-bold text-white text-sm leading-tight">
                         Mock Test {item.mockNum}
                       </p>
-                      {item.subtitle && (
-                        <p className="text-xs text-gray-400 font-medium mt-0.5">
-                          {item.subtitle}
-                        </p>
-                      )}
+                      <p className="text-xs text-gray-400 font-medium mt-0.5">
+                        Full MDCAT paper simulation
+                      </p>
                     </div>
 
                     {/* Specs */}
@@ -268,7 +256,7 @@ export default async function MdcatLandingPage() {
               {[
                 "One-time payment",
                 "Lifetime access",
-                "Instant activation",
+                "Quick activation",
               ].map((label) => (
                 <span
                   key={label}
@@ -352,7 +340,7 @@ export default async function MdcatLandingPage() {
               Prefer a Single Mock Test?
             </h2>
             <p className="text-text-secondary max-w-xl mx-auto">
-              Each Grand Mock Test is available individually at{" "}
+              Each MDCAT Mock Test is available individually at{" "}
               <strong className="text-text-primary">Rs. 499</strong>. 180 MCQs,
               5 sections, full 3-hour exam simulation — just like the real
               MDCAT.
@@ -361,7 +349,7 @@ export default async function MdcatLandingPage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {mockBooks.map((b, i) => {
-              const meta = extractMockMeta(b, i);
+              const meta = extractMockMeta(i);
               const qCount = getTotalQuestionCount(b);
               const price = getEffectiveBookPrice(b);
               return (
@@ -377,13 +365,11 @@ export default async function MdcatLandingPage() {
                   </div>
 
                   <p className="font-bold text-text-primary mb-0.5">
-                    Grand Mock Test {meta.mockNum}
+                    MDCAT Mock Test {meta.mockNum}
                   </p>
-                  {meta.subtitle && (
-                    <p className="text-xs text-text-tertiary font-medium mb-3">
-                      {meta.subtitle}
-                    </p>
-                  )}
+                  <p className="text-xs text-text-tertiary font-medium mb-3">
+                    Full-length exam simulation
+                  </p>
 
                   <div className="space-y-1.5 mb-4 text-sm text-text-secondary flex-1">
                     <p>
